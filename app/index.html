@@ -9622,9 +9622,18 @@ window.SignLogic = (function(){
      so the same builder serves the bus lot (in pixels) and the junction (in
      lanes). The roof keeps the vehicle's colour, because seen from above the
      roof is most of what the player reads. */
-  var ROOF = {car:0.78, taxi:0.78, pickup:0.78, suv:0.85, van:0.98, bus:0.98, truck:1.06};
+  var ROOF = {car:0.78, taxi:0.78, taxiB:0.78, pickup:0.78, works:0.78, suv:0.85, police:0.85, utility:0.85, taxiE:0.88, mini:0.89,
+              van:0.98, post:0.98, food:0.98, amb:0.98, bus:0.98, tour:1.5, truck:1.06, fire:0.86, recycle:1.0, tow:0.78, plow:0.86,
+              bikes:0.8, sweeper:0.95, blower:1.04};
   /* Parked and passing cars come in a few body styles; the puzzles keep plain cars. */
-  var CAR_STYLES = ['car', 'suv', 'car', 'taxi', 'pickup'];
+  var CAR_STYLES = ['car', 'suv', 'taxiB', 'taxi', 'pickup', 'mini', 'taxiE', 'car'];
+  /* The Montréal fleet: the vehicles a runner, a street or a car park can show
+     for each size of vehicle the games know about. */
+  var FLEET = {car:['car', 'taxiB', 'suv', 'police', 'mini', 'taxiE', 'taxi', 'pickup'],
+               van:['van', 'post', 'utility', 'food', 'amb'],
+               truck:['truck', 'recycle', 'tow', 'works', 'fire', 'bikes', 'sweeper'],
+               bus:['bus', 'tour'], plow:['plow', 'blower']};
+  function fleetStyle(kind, seed){ var f = FLEET[kind]; return f ? f[((seed | 0) % f.length + f.length) % f.length] : kind; }
   function carStyle(seed){ return CAR_STYLES[((seed | 0) % CAR_STYLES.length + CAR_STYLES.length) % CAR_STYLES.length]; }
   /* The flat top of each vehicle, as shares of its length and width, so a 2D
      overlay (an arrow, the seat dots) can be painted exactly on the roof. */
@@ -9634,8 +9643,191 @@ window.SignLogic = (function(){
     var g = new THREE.Group(), h = wid, r = wid*0.2, b = wid*0.035;
     var body = paint(col.c, shiny), dark = lam(col.d), glass = lam('#1e2d42'), tyre = lam('#1f252e'), hub = lam('#c5cdd8');
     var lampM = lam('#fff3bd', '#a8903a'), tailM = lam('#c0392f', '#4a0d08');
-    var wx = len*0.31, i;
-    if(kind === 'bus'){
+    var wx = len*0.31, i, BL = len;                       // BL: the body's length, shorter for the small machines
+    // the fleet's own liveries: their trim is a neutral dark, not a shade of the colour passed in
+    if({taxiB:1, taxiE:1, mini:1, police:1, fire:1, plow:1, blower:1, recycle:1, tow:1, works:1, utility:1, post:1, food:1, tour:1, bikes:1, sweeper:1, amb:1}[kind]) dark = lam('#2f343d');
+    function P(hex){ return paint(hex, shiny); }
+    function band(x0, x1, y, hh, m){ g.add(box(x1 - x0, hh, wid*1.014, m, (x0 + x1)/2, y, 0)); }
+    function carShape(bm, rm){
+      g.add(slab(len, wid, h*0.37, r, bm, 0, h*0.13, 0, b));
+      g.add(slab(len*0.52, wid*0.86, h*0.27, r*0.8, glass, -len*0.06, h*0.48, 0));
+      g.add(slab(len*0.46, wid*0.8, h*0.07, r*0.8, rm || bm, -len*0.07, h*0.72, 0, b));
+    }
+    function suvShape(bm, rm){
+      g.add(slab(len, wid, h*0.42, r, bm, 0, h*0.13, 0, b));
+      g.add(slab(len*0.66, wid*0.88, h*0.27, r*0.7, glass, -len*0.08, h*0.53, 0));
+      g.add(slab(len*0.64, wid*0.84, h*0.07, r*0.7, rm || bm, -len*0.08, h*0.78, 0, b));
+    }
+    function vanShape(bm){
+      g.add(slab(len, wid, h*0.52, r, bm, 0, h*0.13, 0, b));
+      g.add(slab(len*0.86, wid*0.94, h*0.28, r, glass, -len*0.05, h*0.63, 0));
+      g.add(slab(len*0.88, wid*0.97, h*0.09, r, bm, -len*0.05, h*0.89, 0, b));
+      g.add(box(len*0.36, h*0.28, wid*0.975, bm, -len*0.29, h*0.77, 0));
+      g.add(box(wid*0.07, h*0.28, wid*0.975, bm, len*0.12, h*0.77, 0));
+    }
+    function pickupShape(bm){
+      g.add(slab(len, wid, h*0.37, r, bm, 0, h*0.13, 0, b));
+      g.add(slab(len*0.3, wid*0.86, h*0.27, r*0.7, glass, len*0.1, h*0.48, 0));
+      g.add(slab(len*0.28, wid*0.8, h*0.07, r*0.7, bm, len*0.1, h*0.72, 0, b));
+      g.add(box(len*0.4, h*0.02, wid*0.84, dark, -len*0.25, h*0.505, 0));
+      [-1, 1].forEach(function(sd){ g.add(box(len*0.42, h*0.13, wid*0.07, bm, -len*0.25, h*0.56, sd*wid*0.44)); });
+      g.add(box(len*0.04, h*0.13, wid*0.92, bm, -len*0.465, h*0.56, 0));
+    }
+    function cabShape(bm, cx, cl, tall){                    // the cab of a truck, at the front
+      g.add(slab(cl, wid, h*(tall || 0.4), r*0.6, bm, cx, h*0.13, 0, b));
+      g.add(slab(cl*0.86, wid*0.95, h*0.24, r*0.5, glass, cx + cl*0.04, h*(0.12 + (tall || 0.4)), 0));
+      g.add(slab(cl, wid, h*0.08, r*0.6, bm, cx, h*(0.35 + (tall || 0.4)), 0, b));
+    }
+    function roofSign(m, x, y){
+      g.add(box(len*0.17, h*0.03, wid*0.38, dark, x, y - h*0.015, 0));
+      g.add(slab(len*0.15, wid*0.34, h*0.1, h*0.03, m, x, y, 0));
+    }
+    var RED = lam('#ff4a3d', '#7a1a14'), BLUE = lam('#4a8dff', '#14307a'), AMBER = lam('#ffb43a', '#8a5a10');
+    function lightbar(x, y, cols){
+      g.add(box(len*0.12, h*0.035, wid*0.64, dark, x, y, 0));
+      cols.forEach(function(m, k){ g.add(box(len*0.1, h*0.06, wid*0.6/cols.length, m, x, y + h*0.045, (k - (cols.length - 1)/2)*wid*0.6/cols.length)); });
+    }
+    if(kind === 'taxiB'){                                                               // the classic: white doors, black nose and tail
+      var tw = P('#f2f4f6'), tk = P('#25292f');
+      carShape(tw);
+      g.add(slab(len*0.24, wid*1.012, h*0.375, r, tk, len*0.38, h*0.13, 0, b));
+      g.add(slab(len*0.18, wid*1.012, h*0.375, r, tk, -len*0.41, h*0.13, 0, b));
+      roofSign(lam('#ffc94a', '#c88a10'), -len*0.07, h*0.82);
+    } else if(kind === 'taxiE'){                                                        // the electric one: boxy, white and green
+      var ew = P('#f2f5f4'), eg = P('#2f9a5c');
+      g.add(slab(len, wid, h*0.42, r, ew, 0, h*0.13, 0, b));
+      g.add(slab(len*0.62, wid*0.9, h*0.3, r*0.7, glass, -len*0.06, h*0.53, 0));
+      g.add(slab(len*0.6, wid*0.86, h*0.07, r*0.7, eg, -len*0.06, h*0.81, 0, b));
+      g.add(slab(len*0.28, wid*1.012, h*0.425, r, eg, -len*0.36, h*0.13, 0, b));
+      roofSign(lam('#8cf0a8', '#2a9a4a'), -len*0.06, h*0.9);
+    } else if(kind === 'mini'){                                                         // a tiny car-share car
+      var mw = P('#eef2f0');
+      BL = len*0.72; wx = BL*0.32;
+      g.add(slab(BL, wid*0.94, h*0.42, r, mw, 0, h*0.13, 0, b));
+      g.add(slab(BL*0.68, wid*0.84, h*0.3, r*0.8, glass, -BL*0.06, h*0.53, 0));
+      g.add(slab(BL*0.64, wid*0.8, h*0.07, r*0.8, mw, -BL*0.06, h*0.82, 0, b));
+      g.add(box(BL*0.7, h*0.05, wid*0.955, lam('#45b46a'), 0, h*0.36, 0));
+    } else if(kind === 'police'){                                                       // navy, white doors, red and blue lights
+      suvShape(P('#1f2d50'), P('#f2f4f6'));
+      band(-len*0.24, len*0.2, h*0.34, h*0.2, P('#f2f4f6'));
+      lightbar(-len*0.06, h*0.86, [RED, BLUE]);
+    } else if(kind === 'fire'){                                                         // red, a white stripe, a ladder on top
+      var fr = P('#d8322c'), steel2 = lam('#c9d1db');
+      cabShape(fr, len*0.36, len*0.26, 0.4);
+      g.add(slab(len*0.72, wid, h*0.66, r*0.3, fr, -len*0.13, h*0.13, 0, b));
+      band(-len/2, len/2, h*0.42, h*0.06, lam('#f4f6f8'));
+      for(i = 0; i < 4; i++) g.add(box(len*0.008, h*0.34, wid*1.01, dark, -len*0.45 + i*len*0.16, h*0.56, 0));
+      [-1, 1].forEach(function(sd){ g.add(box(len*0.66, h*0.05, wid*0.06, steel2, -len*0.13, h*0.84, sd*wid*0.28)); });
+      for(i = 0; i < 9; i++) g.add(box(h*0.05, h*0.04, wid*0.56, steel2, -len*0.44 + i*len*0.078, h*0.84, 0));
+      lightbar(len*0.36, h*0.83, [RED, lam('#ffffff', '#8a8a8a'), RED]);
+      wx = len*0.3;
+    } else if(kind === 'plow'){                                                         // orange truck, salt box, big angled blade
+      var po = P('#f28a1e');
+      cabShape(po, len*0.3, len*0.3, 0.42);
+      g.add(box(len*0.58, h*0.08, wid, po, -len*0.2, h*0.3, 0));
+      g.add(slab(len*0.56, wid*0.96, h*0.46, r*0.2, lam('#8a929c'), -len*0.2, h*0.34, 0, b));
+      g.add(box(len*0.5, h*0.06, wid*0.86, lam('#f2f2ee'), -len*0.2, h*0.81, 0));
+      var blade = box(h*0.12, h*0.55, wid*1.45, po, len/2 + h*0.32, h*0.3, 0); blade.rotation.y = 0.32; g.add(blade);
+      var edge = box(h*0.14, h*0.08, wid*1.45, lam('#c9d1db'), len/2 + h*0.34, h*0.06, 0); edge.rotation.y = 0.32; g.add(edge);
+      g.add(cyl(h*0.05, h*0.05, h*0.5, 8, dark, len*0.18, h*0.98, wid*0.36));
+      g.add(box(len*0.06, h*0.07, wid*0.2, AMBER, len*0.3, h*0.86, 0));
+    } else if(kind === 'blower'){                                                       // a sidewalk snowblower
+      var bo = P('#f28a1e');
+      BL = len*0.62; wx = BL*0.3;
+      g.add(slab(BL*0.6, wid*0.8, h*0.5, r, bo, -BL*0.1, h*0.2, 0, b));
+      g.add(slab(BL*0.36, wid*0.7, h*0.32, r*0.6, glass, -BL*0.12, h*0.68, 0));
+      g.add(slab(BL*0.4, wid*0.74, h*0.06, r*0.6, bo, -BL*0.12, h*0.98, 0, b));
+      g.add(box(BL*0.22, h*0.42, wid*1.1, bo, BL*0.4, h*0.3, 0));
+      var aug = cyl(h*0.15, h*0.15, wid*1.0, 10, dark, BL*0.48, h*0.27, 0); aug.rotation.x = Math.PI/2; g.add(aug);
+      var chute = cyl(h*0.07, h*0.08, h*0.6, 8, bo, BL*0.32, h*0.78, -wid*0.22); chute.rotation.z = -0.5; g.add(chute);
+      g.add(box(BL*0.08, h*0.07, wid*0.16, AMBER, -BL*0.12, h*1.06, 0));
+    } else if(kind === 'recycle'){                                                      // white cab, green ribbed body
+      var rw = P('#f2f4f6'), rg = P('#3a9a4a'), rgd = lam('#2c7a3a');
+      cabShape(rw, len*0.36, len*0.26, 0.46);
+      band(len*0.23, len*0.49, h*0.22, h*0.12, rg);
+      g.add(slab(len*0.7, wid*1.02, h*0.86, r*0.35, rg, -len*0.14, h*0.13, 0, b));
+      for(i = 0; i < 7; i++) g.add(box(len*0.02, h*0.8, wid*1.04, rgd, -len*0.45 + i*len*0.1, h*0.56, 0));
+      [-1, 1].forEach(function(sd){ g.add(box(len*0.03, h*0.04, wid*0.08, AMBER, len*0.36, h*0.9, sd*wid*0.3)); });
+      wx = len*0.3;
+    } else if(kind === 'tow'){                                                          // black and orange, a boom and a hook
+      var tb = P('#2a2e36'), to = P('#f28a1e');
+      g.add(slab(len, wid, h*0.38, r, tb, 0, h*0.13, 0, b));
+      band(-len/2, len/2, h*0.24, h*0.12, to);
+      g.add(slab(len*0.26, wid*0.88, h*0.27, r*0.7, glass, len*0.14, h*0.5, 0));
+      g.add(slab(len*0.26, wid*0.84, h*0.07, r*0.7, tb, len*0.14, h*0.75, 0, b));
+      lightbar(len*0.14, h*0.83, [AMBER, AMBER]);
+      g.add(box(len*0.42, h*0.05, wid*0.9, dark, -len*0.24, h*0.52, 0));
+      var boom = box(len*0.42, h*0.1, h*0.14, to, -len*0.2, h*0.84, 0); boom.rotation.z = -0.42; g.add(boom);
+      g.add(box(h*0.025, h*0.34, h*0.025, dark, -len*0.39, h*0.86, 0));
+      g.add(box(h*0.1, h*0.07, h*0.05, lam('#c9d1db'), -len*0.39, h*0.67, 0));
+    } else if(kind === 'works'){                                                        // city works pickup: orange, white doors, cones in the bed
+      pickupShape(P('#f28a1e'));
+      band(-len*0.04, len*0.26, h*0.33, h*0.2, P('#f2f4f6'));
+      g.add(box(len*0.14, h*0.05, wid*0.6, AMBER, len*0.1, h*0.82, 0));
+      [-1, 1].forEach(function(sd){
+        g.add(cyl(h*0.02, h*0.09, h*0.24, 8, lam('#ff7a2a'), -len*0.24, h*0.63, sd*wid*0.2));
+        g.add(cyl(h*0.05, h*0.065, h*0.04, 8, lam('#ffffff'), -len*0.24, h*0.66, sd*wid*0.2));
+      });
+    } else if(kind === 'utility'){                                                      // white utility truck with a ladder on the roof
+      var uw = P('#f2f4f6'), wood2 = lam('#b98a52');
+      suvShape(uw);
+      band(-len/2, len/2, h*0.32, h*0.06, lam('#f28a1e'));
+      [-1, 1].forEach(function(sd){ g.add(box(len*0.6, h*0.035, wid*0.06, wood2, -len*0.08, h*0.9, sd*wid*0.16)); });
+      for(i = 0; i < 7; i++) g.add(box(h*0.03, h*0.03, wid*0.32, wood2, -len*0.36 + i*len*0.09, h*0.9, 0));
+      var pipe = cyl(h*0.05, h*0.05, len*0.5, 8, lam('#c9d1db'), -len*0.08, h*0.9, wid*0.33); pipe.rotation.z = Math.PI/2; g.add(pipe);
+      g.add(box(len*0.05, h*0.06, wid*0.14, AMBER, len*0.2, h*0.89, -wid*0.25));
+    } else if(kind === 'post'){                                                         // a red mail van with a blue skirt
+      vanShape(P('#d93a2f'));
+      band(-len/2, len/2, h*0.22, h*0.12, lam('#2a4a9a'));
+      band(-len/2, len/2, h*0.3, h*0.04, lam('#f2f4f6'));
+    } else if(kind === 'food'){                                                         // a food truck: bright panels, a serving window, an awning
+      vanShape(P('#5cc6c0'));
+      [['#ffd34d', -0.36, 0.36, 0.2], ['#ff7a6a', -0.1, 0.3, 0.18], ['#b98cf0', 0.2, 0.38, 0.16]].forEach(function(q){
+        g.add(box(len*q[3], h*0.16, wid*1.014, lam(q[0]), len*q[1], h*q[2], 0));
+      });
+      g.add(box(len*0.36, h*0.2, wid*0.06, lam('#2a2f3a'), -len*0.18, h*0.66, wid*0.49));
+      for(i = 0; i < 6; i++){
+        var aw = box(len*0.062, h*0.03, wid*0.24, lam(i % 2 ? '#ffffff' : '#ff6a5a'), -len*0.33 + i*len*0.06, h*0.83, wid*0.6);
+        aw.rotation.x = 0.3; g.add(aw);
+      }
+    } else if(kind === 'tour'){                                                         // a red open-top double-decker
+      var trd = P('#d8322c'), cream = lam('#f6efe2'), seat = lam('#3a4150');
+      g.add(slab(len, wid, h*0.5, r, trd, 0, h*0.13, 0, b));
+      g.add(slab(len*0.97, wid*0.96, h*0.26, r, glass, 0, h*0.6, 0));
+      g.add(slab(len, wid, h*0.12, r, trd, 0, h*0.84, 0, b));
+      band(-len/2, len/2, h*0.56, h*0.035, cream);
+      g.add(slab(len*0.97, wid*0.96, h*0.26, r, glass, 0, h*0.96, 0));
+      [-1, 1].forEach(function(sd){ g.add(box(len, h*0.08, wid*0.06, trd, 0, h*1.26, sd*wid*0.47)); });
+      g.add(box(wid*0.06, h*0.08, wid, trd, len/2 - wid*0.03, h*1.26, 0)); g.add(box(wid*0.06, h*0.08, wid, trd, -len/2 + wid*0.03, h*1.26, 0));
+      g.add(box(len*0.96, h*0.03, wid*0.9, lam('#7a3a2e'), 0, h*1.22, 0));
+      for(i = 0; i < 6; i++) [-1, 1].forEach(function(sd){ g.add(box(len*0.05, h*0.12, wid*0.32, seat, -len*0.38 + i*len*0.14, h*1.3, sd*wid*0.2)); });
+      [-1, 1].forEach(function(sd){ g.add(box(len, h*0.025, wid*0.03, cream, 0, h*1.33, sd*wid*0.47)); });
+      for(i = 1; i < 6; i++) g.add(box(wid*0.06, h*0.26, wid*0.99, trd, -len/2 + i*len/6, h*0.73, 0));
+      wx = len*0.34;
+    } else if(kind === 'bikes'){                                                        // a truck carrying bike-share bikes
+      var bn = P('#2a3346'), bb = lam('#3a7fd0');
+      cabShape(bn, len*0.32, len*0.36, 0.4);
+      g.add(box(len*0.62, h*0.06, wid*0.98, lam('#9aa3ad'), -len*0.185, h*0.42, 0));
+      [-1, 1].forEach(function(sd){ g.add(box(len*0.62, h*0.05, wid*0.04, lam('#9aa3ad'), -len*0.185, h*0.62, sd*wid*0.47)); });
+      for(i = 0; i < 4; i++){
+        var bx2 = -len*0.43 + i*len*0.13;
+        [-1, 1].forEach(function(sd){ var wh2 = cyl(h*0.13, h*0.13, h*0.03, 10, tyre, bx2, h*0.58, sd*h*0.16); wh2.rotation.z = Math.PI/2; g.add(wh2); });
+        g.add(box(h*0.035, h*0.035, h*0.34, bb, bx2, h*0.66, 0));
+        g.add(box(h*0.035, h*0.12, h*0.035, bb, bx2, h*0.72, -h*0.1));
+        g.add(box(h*0.06, h*0.03, h*0.1, dark, bx2, h*0.78, -h*0.1));
+        g.add(box(h*0.16, h*0.025, h*0.03, dark, bx2, h*0.78, h*0.14));
+      }
+    } else if(kind === 'sweeper'){                                                      // a street sweeper: brushes under the front
+      var sw2 = P('#f2f4f6');
+      BL = len*0.7; wx = BL*0.3;
+      g.add(slab(BL*0.36, wid*0.95, h*0.5, r*0.6, sw2, BL*0.28, h*0.15, 0, b));
+      g.add(slab(BL*0.3, wid*0.88, h*0.3, r*0.5, glass, BL*0.3, h*0.62, 0));
+      g.add(slab(BL*0.36, wid*0.95, h*0.06, r*0.5, sw2, BL*0.28, h*0.92, 0, b));
+      g.add(slab(BL*0.6, wid, h*0.78, r*0.4, sw2, -BL*0.18, h*0.15, 0, b));
+      g.add(box(BL, h*0.14, wid*1.014, lam('#f28a1e'), 0, h*0.25, 0));
+      [-1, 1].forEach(function(sd){ g.add(cyl(h*0.2, h*0.2, h*0.05, 10, lam('#b8743a'), BL*0.42, h*0.04, sd*wid*0.45)); });
+      g.add(box(BL*0.06, h*0.07, wid*0.18, AMBER, BL*0.28, h*1.0, 0));
+    } else if(kind === 'bus'){
       g.add(slab(len, wid, h*0.46, r, body, 0, h*0.13, 0, b));
       g.add(slab(len*0.985, wid*0.955, h*0.30, r, glass, 0, h*0.57, 0));
       g.add(slab(len, wid, h*0.13, r, body, 0, h*0.85, 0, b));
@@ -9650,7 +9842,8 @@ window.SignLogic = (function(){
       g.add(slab(len, wid, h*0.5, r, white, 0, h*0.13, 0, b));
       g.add(slab(len*0.5, wid*0.92, h*0.26, r*0.8, glass, len*0.18, h*0.6, 0));
       g.add(slab(len*0.62, wid*0.97, h*0.32, r*0.6, white, -len*0.18, h*0.6, 0, b));
-      g.add(box(len*0.98, h*0.08, wid*1.01, red, 0, h*0.38, 0));
+      g.add(box(len*0.98, h*0.07, wid*1.01, lam('#f5c518'), 0, h*0.4, 0));
+      g.add(box(len*0.98, h*0.035, wid*1.012, lam('#2a5ab8'), 0, h*0.34, 0));
       g.add(box(len*0.1, h*0.05, wid*0.5, lam('#ff4a3d', '#7a1a14'), len*0.08, h*0.95, -wid*0.14));
       g.add(box(len*0.1, h*0.05, wid*0.5, lam('#4a8dff', '#14307a'), len*0.08, h*0.95, wid*0.14));
     } else if(kind === 'van'){
@@ -9687,10 +9880,13 @@ window.SignLogic = (function(){
       }
     }
     // small things that make a car read as a car: mirrors, door lines and handles, bumpers, a grille
-    var CARLIKE = {car:1, taxi:1, suv:1, pickup:1};
-    var MIRX = {car:0.2, taxi:0.2, suv:0.25, pickup:0.25, van:0.38, amb:0.43, truck:0.47}[kind];
+    var CARLIKE = {car:1, taxi:1, taxiB:1, taxiE:1, suv:1, police:1, pickup:1, works:1, utility:1, mini:1};
+    var MIRX = {car:0.2, taxi:0.2, taxiB:0.2, taxiE:0.22, mini:0.24, suv:0.25, police:0.25, utility:0.25, pickup:0.25, works:0.25, tow:0.27,
+                van:0.38, post:0.38, food:0.38, amb:0.43, truck:0.47, fire:0.47, recycle:0.47, bikes:0.47, plow:0.43}[kind];
+    var mirM = {amb:'#f6f8fb', taxiB:'#25292f', taxiE:'#f2f5f4', mini:'#eef2f0', police:'#1f2d50', utility:'#f2f4f6', works:'#f28a1e', tow:'#2a2e36',
+                post:'#d93a2f', food:'#5cc6c0', fire:'#d8322c', recycle:'#f2f4f6', bikes:'#2a3346', plow:'#f28a1e'}[kind];
     if(MIRX != null){
-      [-1, 1].forEach(function(sd){ g.add(box(len*0.04, h*0.07, wid*0.09, kind === 'amb' ? lam('#f6f8fb') : body, len*MIRX, h*0.53, sd*(wid/2 + wid*0.035))); });
+      [-1, 1].forEach(function(sd){ g.add(box(len*0.04, h*0.07, wid*0.09, mirM ? lam(mirM) : body, BL/len*len*MIRX, h*0.53, sd*(wid/2 + wid*0.035))); });
     }
     if(CARLIKE[kind]){
       var seamM = lam(tint(col.c, '#000000', .35)), bump = lam('#c9d1db');
@@ -9698,10 +9894,10 @@ window.SignLogic = (function(){
       [kind === 'pickup' ? len*0.14 : len*0.09, kind === 'pickup' ? null : -len*0.16].forEach(function(hx){
         if(hx != null) g.add(box(len*0.05, h*0.025, wid*1.014, bump, hx, h*0.43, 0));     // door handles
       });
-      [-1, 1].forEach(function(sd){ g.add(box(len*0.03, h*0.09, wid*0.94, bump, sd*(len/2 + len*0.004), h*0.2, 0)); });
-      g.add(box(len*0.012, h*0.08, wid*0.36, dark, len/2 + len*0.004, h*0.33, 0));       // the grille
+      [-1, 1].forEach(function(sd){ g.add(box(len*0.03, h*0.09, wid*0.94, bump, sd*(BL/2 + len*0.004), h*0.2, 0)); });
+      g.add(box(len*0.012, h*0.08, wid*0.36, dark, BL/2 + len*0.004, h*0.33, 0));       // the grille
     }
-    g.add(box(len*0.96, h*0.06, wid*0.9, dark, 0, h*0.13, 0));                           // the dark sill
+    g.add(box(BL*0.96, h*0.06, wid*0.9, dark, 0, h*0.13, 0));                            // the dark sill
     var wr = h*0.165;
     [[wx, 1], [wx, -1], [-wx, 1], [-wx, -1]].forEach(function(p){
       var w = cyl(wr, wr, h*0.15, 14, tyre, p[0], wr, p[1]*(wid/2 - h*0.045));
@@ -9710,8 +9906,8 @@ window.SignLogic = (function(){
       hb.rotation.x = Math.PI/2; g.add(hb);
     });
     var ly = h*0.33, lz = wid*0.3;
-    g.add(box(h*0.04, h*0.1, h*0.2, lampM, len/2, ly, lz));  g.add(box(h*0.04, h*0.1, h*0.2, lampM, len/2, ly, -lz));
-    g.add(box(h*0.04, h*0.09, h*0.18, tailM, -len/2, ly, lz)); g.add(box(h*0.04, h*0.09, h*0.18, tailM, -len/2, ly, -lz));
+    g.add(box(h*0.04, h*0.1, h*0.2, lampM, BL/2, ly, lz));  g.add(box(h*0.04, h*0.1, h*0.2, lampM, BL/2, ly, -lz));
+    g.add(box(h*0.04, h*0.09, h*0.18, tailM, -BL/2, ly, lz)); g.add(box(h*0.04, h*0.09, h*0.18, tailM, -BL/2, ly, -lz));
     g.traverse(function(o){ if(o.isMesh) o.material = solidOf(o.material); });     // clean shapes: no wobble on vehicles
     var out = fuse(g);
     out.userData.roof = ROOF[kind] ? ROOF[kind]*h : h*0.78;
@@ -10734,8 +10930,8 @@ window.SignLogic = (function(){
     // Montréal drives on the right: the near lane heads right (east), the far lane heads left (west)
     var bus = put(vehicle('bus', C.COLORS[1], 11.5, 2.6, true), 0, 4.1, Math.PI);
     var car = put(vehicle('car', C.COLORS[0], 4.3, 1.9, true), 0, 7.9, 0);
-    var van = put(vehicle('van', C.COLORS[2], 6.2, 2.1, true), 0, 4.1, Math.PI);
-    var car2 = put(vehicle('taxi', C.COLORS[5], 4.3, 1.9, true), 0, 7.9, 0);
+    var van = put(vehicle('food', C.COLORS[2], 6.2, 2.1, true), 0, 4.1, Math.PI);
+    var car2 = put(vehicle('taxiB', C.COLORS[5], 4.3, 1.9, true), 0, 7.9, 0);
     var movers = [bus, car, van, car2];
 
     var W = 0, H = 0, ctx = canvas.getContext('2d'), look = new THREE.Vector3(), v = new THREE.Vector3();
@@ -10902,7 +11098,7 @@ window.SignLogic = (function(){
       var kind = which === 'B' && it.kindB ? it.kindB : it.kind;
       var hue = which === 'B' && it.hueB != null ? it.hueB : it.hue;
       var aw = which === 'B' && it.awB != null ? it.awB : it.aw;
-      var cs = kind === 'car' ? carStyle(Math.round(Math.abs(it.x || 0)*7)) : '';
+      var cs = kind === 'car' ? carStyle(Math.round(Math.abs(it.x || 0)*7)) : kind === 'van' ? fleetStyle('van', Math.round(Math.abs(it.x || 0)*5)) : '';
       var key = [kind, hue, it.pat, aw, it.v, it.coat, it.skin, cs].join('|'), sc = 1;
       if(!protos[key]){
         var o;
@@ -10925,7 +11121,7 @@ window.SignLogic = (function(){
           case 'bench': o = bench(hue); break;
           case 'cone': o = cone(false); break;
           case 'ticone': o = cone(true); break;
-          case 'van': o = vehicle('van', C.COLORS[hue % C.COLORS.length], 6.2, 2.1, true); break;
+          case 'van': o = vehicle(cs || 'van', C.COLORS[hue % C.COLORS.length], 6.2, 2.1, true); break;
           default: o = vehicle(cs || 'car', C.COLORS[hue % C.COLORS.length], 4.3, 1.9, true);
         }
         protos[key] = o;
@@ -11765,10 +11961,9 @@ window.SignLogic = (function(){
         // short hangers from the top bar, so the board clearly hangs
         [-1, 1].forEach(function(s){ g.add(box(0.05, 0.42, 0.05, steel, s*(half - 0.35), 2.45, 0)); });
       } else {
-        var L = RL_LEN[kind] || 4.3, W = kind === 'bus' ? 2.0 : 1.85, vk = kind === 'plow' ? 'truck' : kind;
+        var L = RL_LEN[kind] || 4.3, W = kind === 'bus' ? 2.0 : 1.85, vk = fleetStyle(kind, hue);
         var vc = kind === 'plow' ? {c:'#f28a1e', d:'#a95a0c'} : colr;
         g = new THREE.Group(); var v = vehicle(vk, vc, L, W, true); g.add(v);
-        if(kind === 'plow') g.add(box(0.25, 0.8, W + 0.5, lam('#ffd21f'), L/2 + 0.35, 0.45, 0));
       }
       g = colorMerge(g, vmat);
       g.userData.kind = kind;
@@ -14159,7 +14354,7 @@ window.SignLogic = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 38;
+  var APP_VERSION = 39;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
