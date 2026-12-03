@@ -3123,7 +3123,7 @@ window.Core = (function(){
       dailyGift:'Daily gift', dailyGiftSub:'Come back every day: each day in a row pays more, and day 7 is a chest.',
       dayN:'Day {n}', collect:'Collect', dailyBack:'Come back tomorrow for {x}.', aChest:'a chest', coinsWord:'coins', tomorrow:'Tomorrow',
       garage:'Garage', slot_helmet:'Helmet', slot_shirt:'Shirt', slot_frame:'Bike', wearing:'Selected', wear:'Use',
-      chestOnly:'From chests', weekTitle:'3-Star Week', weekBody:'Win {n} levels with 3 stars this week to get your reward!', weekReady:'You did it! Collect your reward.', weekGot:'Reward collected. A new week starts on Monday.', weekTick:'{a}/{b} three-star wins this week', tDH:'{d}d {h}h left', tHM:'{h}h {m}m left', continueBtn:'Continue', zoneGift:'Zone gift', zoneGiftNote:'You finished {z}!', z1:'City streets', z2:'By the river', z3:'Green lanes', z4:'Islands and bridges', z5:'Festival nights', zoneN:'Zone {n}', zStops:'Stops {a} to {b}', chestGot:'Gift opened: +{x} coins!', chestLocked:'Finish stop {n} to open this gift.', chestDone:'You already opened this gift.', seasonTour:'By place', newLook:'New look:', albumBtn:'Postcards and photos',
+      chestOnly:'From chests', weekTitle:'3-Star Week', signStart:'Start', weekBody:'Win {n} levels with 3 stars this week to get your reward!', weekReady:'You did it! Collect your reward.', weekGot:'Reward collected. A new week starts on Monday.', weekTick:'{a}/{b} three-star wins this week', tDH:'{d}d {h}h left', tHM:'{h}h {m}m left', continueBtn:'Continue', zoneGift:'Zone gift', zoneGiftNote:'You finished {z}!', z1:'City streets', z2:'By the river', z3:'Green lanes', z4:'Islands and bridges', z5:'Festival nights', zoneN:'Zone {n}', zStops:'Stops {a} to {b}', chestGot:'Gift opened: +{x} coins!', chestLocked:'Finish stop {n} to open this gift.', chestDone:'You already opened this gift.', seasonTour:'By place', newLook:'New look:', albumBtn:'Postcards and photos',
       look_helmet_orange:'Détour orange', look_helmet_red:'Cherry red', look_helmet_blue:'Sky blue', look_helmet_mint:'Mint',
       look_helmet_night:'Midnight', look_helmet_chrome:'Chrome',
       look_shirt_teal:'Teal', look_shirt_maple:'Maple red', look_shirt_lemon:'Lemon', look_shirt_grape:'Grape', look_shirt_snow:'Snow white', look_shirt_navy:'Navy',
@@ -3249,7 +3249,7 @@ window.Core = (function(){
       dailyGift:'Cadeau du jour', dailyGiftSub:'Reviens chaque jour : chaque jour de suite rapporte plus, et le jour 7 est un coffre.',
       dayN:'Jour {n}', collect:'Récupérer', dailyBack:'Reviens demain pour {x}.', aChest:'un coffre', coinsWord:'pièces', tomorrow:'Demain',
       garage:'Garage', slot_helmet:'Casque', slot_shirt:'Chandail', slot_frame:'Vélo', wearing:'Choisi', wear:'Choisir',
-      chestOnly:'Dans les coffres', weekTitle:'Semaine 3 étoiles', weekBody:'Gagne {n} niveaux avec 3 étoiles cette semaine pour ta récompense!', weekReady:'Bravo! Récupère ta récompense.', weekGot:'Récompense reçue. Une nouvelle semaine commence lundi.', weekTick:'{a}/{b} victoires à 3 étoiles cette semaine', tDH:'encore {d} j {h} h', tHM:'encore {h} h {m} min', continueBtn:'Continuer', zoneGift:'Cadeau de zone', zoneGiftNote:'Tu as fini : {z}!', z1:'Rues de la ville', z2:'Au bord du fleuve', z3:'Ruelles vertes', z4:'Îles et ponts', z5:'Soirs de festival', zoneN:'Zone {n}', zStops:'Arrêts {a} à {b}', chestGot:'Cadeau ouvert : +{x} pièces!', chestLocked:'Termine l’arrêt {n} pour ouvrir ce cadeau.', chestDone:'Tu as déjà ouvert ce cadeau.', seasonTour:'Par lieu', newLook:'Nouveau style :', albumBtn:'Cartes postales et photos',
+      chestOnly:'Dans les coffres', weekTitle:'Semaine 3 étoiles', signStart:'Départ', weekBody:'Gagne {n} niveaux avec 3 étoiles cette semaine pour ta récompense!', weekReady:'Bravo! Récupère ta récompense.', weekGot:'Récompense reçue. Une nouvelle semaine commence lundi.', weekTick:'{a}/{b} victoires à 3 étoiles cette semaine', tDH:'encore {d} j {h} h', tHM:'encore {h} h {m} min', continueBtn:'Continuer', zoneGift:'Cadeau de zone', zoneGiftNote:'Tu as fini : {z}!', z1:'Rues de la ville', z2:'Au bord du fleuve', z3:'Ruelles vertes', z4:'Îles et ponts', z5:'Soirs de festival', zoneN:'Zone {n}', zStops:'Arrêts {a} à {b}', chestGot:'Cadeau ouvert : +{x} pièces!', chestLocked:'Termine l’arrêt {n} pour ouvrir ce cadeau.', chestDone:'Tu as déjà ouvert ce cadeau.', seasonTour:'Par lieu', newLook:'Nouveau style :', albumBtn:'Cartes postales et photos',
       look_helmet_orange:'Orange Détour', look_helmet_red:'Rouge cerise', look_helmet_blue:'Bleu ciel', look_helmet_mint:'Menthe',
       look_helmet_night:'Minuit', look_helmet_chrome:'Chrome',
       look_shirt_teal:'Sarcelle', look_shirt_maple:'Rouge érable', look_shirt_lemon:'Citron', look_shirt_grape:'Raisin', look_shirt_snow:'Blanc neige', look_shirt_navy:'Marine',
@@ -14354,7 +14354,7 @@ window.SignLogic = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 39;
+  var APP_VERSION = 40;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -15036,7 +15036,10 @@ window.SignLogic = (function(){
       if(!plc || !plc.lm || plc.lm === 'garland') continue;
       map.marks.push({stop:si, lm:plc.lm, side:stopX(si) > W/2 ? 0 : 1, y:stopY0(si)});
     }
+    var s1x = stopX(1), s1side = s1x > W/2 ? 1 : -1;
+    map.startSign = {x:Math.max(40, Math.min(W - 40, s1x + s1side*74)), y:stopY0(1) - 4};
     var keepOut = map.chests.map(function(ch){ return {x:ch.x, y:ch.y}; });
+    keepOut.push({x:map.startSign.x, y:map.startSign.y - 30, r:44});
     feat.ponds.forEach(function(p){ keepOut.push({x:p.x, y:p.y, r:70}); });
     items = items.filter(function(it){
       if(it.abs) return true;
@@ -15264,6 +15267,38 @@ window.SignLogic = (function(){
     K.drawSprite(c, sp, x, y, ppm);
     return true;
   }
+  /* Painted map props (assets/ui): houses, a shop, trees, lamps, a sailboat and
+     a footbridge. In winter the leafy trees give way to pines; in the fall they
+     turn orange (a tinted copy made once). Until they load, the baked sprites stay. */
+  var PK = {}, PK_OK = false;
+  (function(){
+    var names = ['map_triplex', 'map_stonehouse', 'map_shop', 'map_tree', 'map_pine', 'map_lamp', 'map_boat', 'map_bridge'], left = names.length;
+    names.forEach(function(n){
+      try {
+        var im = new Image();
+        im.onload = function(){
+          PK[n] = im;
+          if(n === 'map_tree'){
+            try {
+              var cv2 = document.createElement('canvas'); cv2.width = im.width; cv2.height = im.height;
+              var x2 = cv2.getContext('2d'); x2.filter = 'hue-rotate(-62deg) saturate(1.3)'; x2.drawImage(im, 0, 0); PK.map_tree_fall = cv2;
+            } catch(e){ PK.map_tree_fall = im; }
+          }
+          if(--left === 0) PK_OK = true;
+        };
+        im.onerror = function(){ left = -1; };
+        im.src = 'assets/ui/' + n + '.webp';
+      } catch(e){ left = -1; }
+    });
+  })();
+  var PK_H = {map_triplex:88, map_stonehouse:74, map_shop:70, map_tree:68, map_tree_fall:68, map_pine:72, map_lamp:48, map_boat:44, map_bridge:50};
+  function drawProp(c, name, x, y, s, flip){
+    var im = PK[name]; if(!im) return;
+    var h = PK_H[name]*s, w = im.width*h/im.height;
+    c.save(); c.translate(x, y + 6); if(flip) c.scale(-1, 1);
+    c.drawImage(im, -w/2, -h, w, h);
+    c.restore();
+  }
   function drawScenery(c){
     if(!map.scenery) buildScenery();
     var W = G.W, i, it, y, x, dir;
@@ -15287,6 +15322,13 @@ window.SignLogic = (function(){
         if(it.kind === 'car') x = px + (it.side ? 52 : -52);
         else if(!it.side) x = Math.min(x, px - 34 - hw);   // never under the path where it bends
         else x = Math.max(x, px + 34 + hw);
+      }
+      if(PK_OK && (it.kind === 'house' || it.kind === 'shop' || it.kind === 'tree' || it.kind === 'pine' || it.kind === 'lamp')){
+        var sid0 = C.season().id;
+        var pn = it.kind === 'house' ? (it.hue % 2 ? 'map_triplex' : 'map_stonehouse') : it.kind === 'shop' ? 'map_shop'
+               : it.kind === 'tree' ? (sid0 === 'winter' ? 'map_pine' : sid0 === 'fall' ? 'map_tree_fall' : 'map_tree') : 'map_' + it.kind;
+        drawProp(c, pn, x, y, it.s, dir < 0);
+        continue;
       }
       if(it.kind === 'house') drawHouse(c, x, y, it.s*0.72, it.hue, dir);
       else if(it.kind === 'shop') drawShop(c, x, y, it.s*0.74, it.hue, dir);
@@ -15385,6 +15427,7 @@ window.SignLogic = (function(){
       }
       c.restore();
       if(sn.id !== 'winter') rv.boats.forEach(function(b2){ drawBoat(c, b2, rv.y); });
+      if(PK_OK) drawProp(c, 'map_bridge', pathXAt(rv.y) > G.W/2 ? 66 : G.W - 66, rv.y + 18, 1, false);   // a footbridge for walkers, away from the path
     });
     // islands in open water
     var sand = sn.id === 'winter' ? '#f4f8fc' : '#f2deb0', cliff = sn.id === 'winter' ? '#c9d8e6' : '#d2ad74';
@@ -15436,6 +15479,7 @@ window.SignLogic = (function(){
   function drawBoat(c, b, ry){
     var span = G.W + 90, x = ((b.o + map.time*b.v) % span + span) % span - 45, y = ry + (b.hue ? 12 : -10);
     var dir = b.v > 0 ? 1 : -1;
+    if(PK_OK){ drawProp(c, 'map_boat', x, y + 8 + Math.sin(map.time*2 + b.o)*1.2, 1, dir < 0); return; }
     c.save(); c.translate(x, y + Math.sin(map.time*2 + b.o)*1.2); c.scale(dir, 1);
     c.fillStyle = 'rgba(255,255,255,.5)'; c.beginPath(); c.ellipse(-16, 5, 10, 2, 0, 0, TAU); c.fill();
     c.fillStyle = b.hue ? '#e8613c' : '#3a6fb0';
@@ -15497,9 +15541,25 @@ window.SignLogic = (function(){
     c.globalAlpha = 1;
   }
   /* A zone's sign, hung across the path where the zone begins. */
+  var RIB_OF = {city:'ribbon_red', river:'ribbon_blue', park:'ribbon_green', islands:'ribbon_blue', festival:'ribbon_red'};
+  var RIB_INK = {ribbon_red:'#7a1424', ribbon_blue:'#1b4a8a', ribbon_green:'#145a24'};
   function drawRibbon(c, zi, y){
     var Z = zoneDef(zi), zn = map.zones[zi], locked = zn.first > C.save.reached;
     var txt = C.t('zoneN').replace('{n}', zi + 1) + ' · ' + C.t(Z.key);
+    if(MK_OK){                                       // your painted ribbon, the zone's name across it
+      var rk = RIB_OF[Z.kind] || 'ribbon_blue', rim = MK[rk], rw = Math.min(G.W - 40, 300), rh = rim.height*rw/rim.width;
+      c.save();
+      if(locked){ c.globalAlpha = 0.9; if('filter' in c) c.filter = 'saturate(0.45) brightness(1.05)'; }
+      c.drawImage(rim, G.W/2 - rw/2, y - rh*0.42, rw, rh);
+      if('filter' in c) c.filter = 'none';
+      c.font = '17px "Lilita One", Nunito, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.lineJoin = 'round'; c.lineWidth = 4; c.strokeStyle = RIB_INK[rk]; c.fillStyle = '#fff';
+      var tx = G.W/2 + (locked ? 10 : 0);
+      C.fitText(c, txt, tx, y - rh*0.42 + rh*0.39, rw*0.66 - (locked ? 22 : 0), true);
+      if(locked) drawPadlock(c, G.W/2 - rw*0.33 + 8, y - rh*0.42 + rh*0.39, 0.75);
+      c.restore();
+      return;
+    }
     c.save();
     c.font = '17px "Lilita One", Nunito, sans-serif';
     var w = Math.min(G.W - 70, c.measureText(txt).width + (locked ? 66 : 44)), h = 34, x = G.W/2 - w/2;
@@ -15541,6 +15601,14 @@ window.SignLogic = (function(){
       c.translate(0, -Math.abs(Math.sin(map.time*4))*7);
     }
     var grey = st === 0;
+    if(MK_OK){                                       // the painted chest: grey and dim until ready, open once claimed
+      var cim = st === 2 ? MK.reward_chest_open : MK.reward_chest_closed, cw = st === 2 ? 60 : 56, chh = cim.height*cw/cim.width;
+      if(grey){ c.globalAlpha = 0.75; if('filter' in c) c.filter = 'grayscale(0.9)'; }
+      if(st === 2) c.globalAlpha = 0.8;
+      c.drawImage(cim, -cw/2, 16 - chh, cw, chh);
+      c.globalAlpha = 1; if('filter' in c) c.filter = 'none';
+    }
+    if(!MK_OK){
     var wood = grey ? '#bdb2a6' : '#d08a4a', woodD = grey ? '#9a8f84' : '#9c5f2c', woodL = grey ? '#cfc6bc' : '#e3a464';
     var band = grey ? '#dcd6ce' : '#f6c744', bandD = grey ? '#b9b2a8' : '#c9961c';
     c.fillStyle = woodD; C.rrect(c, -23, -9, 46, 25, 6); c.fill();               // body
@@ -15560,6 +15628,7 @@ window.SignLogic = (function(){
       c.fillStyle = '#5c3a1d'; c.beginPath(); c.arc(0, -11, 1.6, 0, TAU); c.fill(); c.fillRect(-0.7, -11, 1.4, 4);
       c.fillStyle = 'rgba(255,255,255,.3)'; C.rrect(c, -20, -25, 40, 4, 2); c.fill();
     }
+    }
     if(st === 1){                                    // sparkles and the prize
       for(var k = 0; k < 4; k++){
         var a = map.time*1.6 + k*TAU/4, sx = Math.cos(a)*32, sy = -10 + Math.sin(a)*20, sr = 3 + 1.5*Math.sin(map.time*5 + k);
@@ -15575,7 +15644,7 @@ window.SignLogic = (function(){
       c.fillStyle = '#3a4556'; c.textAlign = 'left'; c.textBaseline = 'middle';
       c.fillText(lbl, -lw/2 + 22, -50.5);
     }
-    if(grey) drawPadlock(c, 0, 2, 0.75);
+    if(grey && !MK_OK) drawPadlock(c, 0, 2, 0.75);
     c.restore();
   }
   function tapChest(ch){
@@ -15612,10 +15681,62 @@ window.SignLogic = (function(){
               traffic:['#36b44a','#1f7a31'], find:['#9a5fd0','#6a3a9a'],
               metro:['#e8413c','#a3271f'], plow:['#26a3c2','#167a93'], run:['#ee5fae','#a92d70']};
   function stopRadius(i){ var cur = Math.min(C.save.reached, DISTRICTS[0].stops); return i === cur ? 31 : i <= cur ? 28 : 24; }
+  /* The painted map kit (assets/ui): stop buttons, the star plaque, your pin
+     and the start sign. Until every picture has loaded (or if they can't), the
+     map draws its own clay buttons instead. */
+  var MK = {}, MK_OK = false;
+  (function(){
+    var names = ['btn_blue', 'btn_gold', 'btn_coral', 'btn_purple', 'btn_stone', 'btn_crown', 'plaque_stars', 'pin', 'signpost',
+                 'reward_chest_closed', 'reward_chest_open', 'ribbon_blue', 'ribbon_green', 'ribbon_red'], left = names.length;
+    names.forEach(function(n){
+      try {
+        var im = new Image();
+        im.onload = function(){ MK[n] = im; if(--left === 0) MK_OK = true; };
+        im.onerror = function(){ left = -1; };
+        im.src = 'assets/ui/' + n + '.webp';
+      } catch(e){ left = -1; }
+    });
+  })();
+  // where the face of each button sits in its picture, as shares of its width and height
+  var MK_FACE = {btn_blue:[0.5, 0.36], btn_gold:[0.5, 0.36], btn_coral:[0.5, 0.412], btn_purple:[0.5, 0.33], btn_stone:[0.5, 0.42], btn_crown:[0.5, 0.6]};
+  var MK_INK = {btn_blue:'#1f4f8a', btn_gold:'#8a5a08', btn_coral:'#a83a24', btn_purple:'#5a3a9a', btn_crown:'#8a5a08'};
+  function drawStopKit(c, i, x, y){
+    var N = DISTRICTS[0].stops, reached = C.save.reached, cur = Math.min(reached, N);
+    var open = i <= reached, current = i === cur, stars = starsAt(i), R = stopRadius(i);
+    var key = !open ? 'btn_stone' : isFinale(i) ? 'btn_crown' : current ? 'btn_coral' : stars ? 'btn_gold' : isHardStop(i) ? 'btn_purple' : 'btn_blue';
+    var im = MK[key], sc = R/181*(current ? 1 + 0.035*Math.sin(map.time*3.2) : 1);
+    if(key === 'btn_coral') sc *= 1.02;
+    var w = im.width*sc, h = im.height*sc, f = MK_FACE[key];
+    c.fillStyle = 'rgba(30,36,48,.2)';
+    c.beginPath(); c.ellipse(x, y + R*0.95, R*1.15, R*0.38, 0, 0, TAU); c.fill();
+    c.drawImage(im, x - w*f[0], y - h*f[1], w, h);
+    if(!open) return;                                         // the stone has its padlock painted on
+    var ny = key === 'btn_crown' ? y - h*f[1] + h*0.8 : y + 1, nf = key === 'btn_crown' ? R*0.62 : R*0.95;
+    c.font = Math.round(nf) + 'px "Lilita One", Nunito, sans-serif';
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.lineJoin = 'round'; c.lineWidth = 5; c.strokeStyle = MK_INK[key];
+    c.strokeText(String(i), x, ny); c.fillStyle = '#fff'; c.fillText(String(i), x, ny);
+    if(!isFinale(i)){                                         // the game, as a small badge
+      var bx = x + R*0.88, by = y - R*0.62;
+      c.fillStyle = 'rgba(30,36,48,.25)'; c.beginPath(); c.arc(bx, by + 1.5, 11, 0, TAU); c.fill();
+      c.fillStyle = '#fff'; c.beginPath(); c.arc(bx, by, 11, 0, TAU); c.fill();
+      gameIcon(c, gameFor(i), bx, by, 8);
+    }
+    if(stars){                                                // the plaque, with the stars not earned greyed out
+      var pl = MK.plaque_stars, pw = R*2.15, ph = pl.height*pw/pl.width, px = x - pw/2, py = y + R*0.78;
+      c.drawImage(pl, px, py, pw, ph);
+      [[0.261, 0.56], [0.503, 0.405], [0.755, 0.514]].forEach(function(q, k){
+        if(k < stars) return;
+        C.shapePath(c, 'star', px + q[0]*pw, py + q[1]*ph, pw*0.105);
+        c.fillStyle = '#e4ddd0'; c.fill(); c.lineWidth = 1.4; c.strokeStyle = '#b8ab96'; c.stroke();
+      });
+    }
+  }
   /* A chunky clay button: a coloured face on a darker base, the stop's number
      big on it, the game as a badge, stars on a plaque below. Locked stops are
      grey stone with a padlock. */
   function drawStop(c, i, x, y){
+    if(MK_OK) return drawStopKit(c, i, x, y);
     var N = DISTRICTS[0].stops, reached = C.save.reached, cur = Math.min(reached, N);
     var open = i <= reached, current = i === cur, stars = starsAt(i);
     var R = stopRadius(i), ext = open ? 8 : 6;
@@ -15663,6 +15784,18 @@ window.SignLogic = (function(){
   function drawToken(c, x, y, R){
     var bob = Math.sin(map.time*3)*4, tip = y - R - 6 + bob, cy = tip - 25;
     var col = C.AVATARS[C.save.avatar] || C.AVATARS[0];
+    var nm0 = String(C.save.name || '').trim();
+    if(MK_OK){                                                // the painted pin, your colour and initial in its face
+      var pin = MK.pin, pw = 46, ph = pin.height*pw/pin.width, top = tip - ph;
+      c.fillStyle = 'rgba(30,36,48,.18)'; c.beginPath(); c.ellipse(x, y - R*0.2, 9 - bob*0.4, 3, 0, 0, TAU); c.fill();
+      c.drawImage(pin, x - pw*0.485, top, pw, ph);
+      var fx = x, fy = top + ph*0.367;
+      c.fillStyle = col; c.beginPath(); c.arc(fx, fy, pw*0.215, 0, TAU); c.fill();
+      c.fillStyle = '#3a4556'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.font = '15px "Lilita One", Nunito, sans-serif';
+      c.fillText(nm0 ? nm0.charAt(0).toUpperCase() : '★', fx, fy + 1);
+      return;
+    }
     c.fillStyle = 'rgba(30,36,48,.18)'; c.beginPath(); c.ellipse(x, y - R*0.2, 9 - bob*0.4, 3, 0, 0, TAU); c.fill();
     c.fillStyle = 'rgba(30,36,48,.22)';
     c.beginPath(); c.arc(x + 1.5, cy + 2, 18, Math.PI*0.8, Math.PI*2.2); c.lineTo(x + 1.5, tip + 2); c.closePath(); c.fill();
@@ -15732,6 +15865,16 @@ window.SignLogic = (function(){
       drawStop(c, i, pos.x, pos.y);
       if(i <= C.save.reached) placeLabel(c, i, pos.x, pos.y, stopRadius(i));
       if(i === cur) curPos = pos;
+    }
+    if(MK_OK && map.startSign){                     // a wooden sign where the route begins
+      var ss = map.startSign, sy2 = ss.y + map.scroll, sg = MK.signpost, sw = 66, sh = sg.height*sw/sg.width;
+      if(sy2 > -80 && sy2 < G.H + 80){
+        c.drawImage(sg, ss.x - sw/2, sy2 - sh, sw, sh);
+        c.save(); c.font = '12px "Lilita One", Nunito, sans-serif'; c.fillStyle = '#fff8ea'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.lineWidth = 3; c.strokeStyle = '#6a3e1c'; c.lineJoin = 'round';
+        C.fitText(c, C.t('signStart'), ss.x - sw*0.06, sy2 - sh + sh*0.335, sw*0.62, true);
+        c.restore();
+      }
     }
     if(curPos) drawToken(c, curPos.x, curPos.y, stopRadius(cur));
     drawBurst(c);
@@ -17039,7 +17182,7 @@ window.SignLogic = (function(){
           if(Math.hypot(ch.x - p.x, ch.y + map.scroll - 8 - p.y) < 34){ tapChest(ch); return; }
         }
         var curS = Math.min(C.save.reached, DISTRICTS[0].stops), cp = stopPos(curS);
-        if(Math.hypot(cp.x - p.x, cp.y - stopRadius(curS) - 31 - p.y) < 22){ C.sfx.tap(); startStop(curS); return; }
+        if(Math.hypot(cp.x - p.x, cp.y - stopRadius(curS) - (MK_OK ? 38 : 31) - p.y) < (MK_OK ? 26 : 22)){ C.sfx.tap(); startStop(curS); return; }
         for(var i = 1; i <= DISTRICTS[0].stops; i++){
           var pos = stopPos(i);
           if(Math.hypot(pos.x - p.x, pos.y - p.y) < stopRadius(i) + 8){

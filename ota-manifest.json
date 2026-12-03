@@ -1,7 +1,7 @@
 {
- "version": 39,
+ "version": 40,
  "api": 1,
- "built": "2026-12-02T23:51:49.025Z",
+ "built": "2026-12-03T00:47:18.978Z",
  "files": {
   "assets/cars/Textures/colormap.png": {
    "sha": "f3622a03a20c6696065cae9cbe391351be873508af190c2ebd1d420c055787a5",
@@ -203,6 +203,30 @@
    "sha": "83765b0e03ae1a118ee24b136a3bbd86a41f697205840fc5caeb86e25d5cd627",
    "size": 1166
   },
+  "assets/ui/btn_blue.webp": {
+   "sha": "70a6c1626f4b8d88b14142b2ace1b42725d3762eb7da24d3a51894ba46b5d853",
+   "size": 19446
+  },
+  "assets/ui/btn_coral.webp": {
+   "sha": "fb5f9338cc55fd93ab5354e90b6d25822c50b3752baaf1f7def0e74cab98134c",
+   "size": 64852
+  },
+  "assets/ui/btn_crown.webp": {
+   "sha": "39572a20234ffdfe1ad847a6a0d687672c90ddf6583900f9476708f6e9831c80",
+   "size": 32246
+  },
+  "assets/ui/btn_gold.webp": {
+   "sha": "5e4b81063f92b2fb73c6437b19976c130accfec9d3ee897d180a6fb6ec9daede",
+   "size": 20702
+  },
+  "assets/ui/btn_purple.webp": {
+   "sha": "7a6c4ab4f686354d622c4c4fad365b6ac2ffef32b892a785ff14e5669f9928b2",
+   "size": 21924
+  },
+  "assets/ui/btn_stone.webp": {
+   "sha": "6c25789e489383edd7b19d7364e1103a96e8a43aee95619479c77c08495e3887",
+   "size": 27990
+  },
   "assets/ui/day_coins_1.webp": {
    "sha": "71666ddd5e3ff3a44da0b84848d6a6b0ca641460c82cb5ba85486cfce2614305",
    "size": 12316
@@ -243,6 +267,46 @@
    "sha": "f510e20c44f0c1c6242980b538a25f8c8209f93371f5d0219581424dbf26a42a",
    "size": 10036
   },
+  "assets/ui/map_boat.webp": {
+   "sha": "86dccd75431a8e1a9616fd43dffe27c21a9cb411f4d67fa43829d1556f006808",
+   "size": 29022
+  },
+  "assets/ui/map_bridge.webp": {
+   "sha": "554815098a7f30ca07fbff2558d7f395edc2773166480c7b87a627ddbd207c92",
+   "size": 35436
+  },
+  "assets/ui/map_lamp.webp": {
+   "sha": "8c82f2bab6674f6adc372c2f2c5b8bc0cf00156d2bd3cce7d931ca3435408a6c",
+   "size": 17420
+  },
+  "assets/ui/map_pine.webp": {
+   "sha": "87d02ea5f4297c354a0d6147df0846eaf65f976914334841559b30cc02a251a2",
+   "size": 25032
+  },
+  "assets/ui/map_shop.webp": {
+   "sha": "1b41863c00dca3e2b4ac81debeb8841e3fefae6d02a3465428df8b2d85e695f1",
+   "size": 44804
+  },
+  "assets/ui/map_stonehouse.webp": {
+   "sha": "64ba604426838f04c61db4d9e1969c72574993e850c757376d39b3f3fc1443c2",
+   "size": 39040
+  },
+  "assets/ui/map_tree.webp": {
+   "sha": "220508a300a66e7a76c2d9d2ad1e4fd7d504ce7443f104b9eee8b92eed165462",
+   "size": 29824
+  },
+  "assets/ui/map_triplex.webp": {
+   "sha": "7a1ec364ddf4e45fbeda459c810e1f0677ee1e5087bba9f6ad8ae0fb2bb1f73e",
+   "size": 40644
+  },
+  "assets/ui/pin.webp": {
+   "sha": "d602eb5a5f8b3717fb8cebd53b709b144fea50351187e6813a31df6047fe28fd",
+   "size": 17338
+  },
+  "assets/ui/plaque_stars.webp": {
+   "sha": "41beb6e1e2375c231c82fb469dabdd33d9a4eb6c5acbd9d49c3c8c6c4fee234d",
+   "size": 22782
+  },
   "assets/ui/reward_chest_closed.webp": {
    "sha": "e913ca1a77e1492eccd1aee69967868b08f497d6d930545576b62aac4d69d05b",
    "size": 33788
@@ -279,9 +343,13 @@
    "sha": "ebfc3410065cc6093aaf0432ef4a9280c65dd992931a8f11eebb2b86f3ec167b",
    "size": 18886
   },
+  "assets/ui/signpost.webp": {
+   "sha": "ebef67842b825aec5e33659e7e2650fa3600e0212ab84e1bf24cca01b6efa8ff",
+   "size": 17740
+  },
   "index.html": {
-   "sha": "bbf1e423c149d8cbab75b21c40dce517e8e55cc3575a7d4f686ec8d81fcb2f5f",
-   "size": 968873
+   "sha": "ee150423b32bddb6c1e5cc546dff097274baabbc872cedf42e2143d05d29952a",
+   "size": 977821
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
