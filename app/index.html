@@ -14354,7 +14354,7 @@ window.SignLogic = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 42;
+  var APP_VERSION = 43;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -14997,9 +14997,18 @@ window.SignLogic = (function(){
       // strings of lights across the street at the festival
       if(kindQ === 'festival') for(si = zq.first; si < zq.last; si += 2) feat.garlands.push({y:stopY0(si) - map.spacing*0.5, sag:22 + (si % 2)*8});
       // a pond in each park zone
+      // it sits between the path and the column of landmarks, at the gap with the most room
       if(kindQ === 'park' && zq.last >= zq.first + 2){
-        var pyy = stopY0(zq.first + 2);
-        feat.ponds.push({x:pathXAt(pyy) > W/2 ? 82 : W - 82, y:pyy - map.spacing*0.5, rx:58, ry:30});
+        var best = null;
+        for(var pk = zq.first; pk < zq.last; pk++){
+          var pyy = (stopY0(pk) + stopY0(pk + 1))/2 + 6, ppx = pathXAt(pyy), right = ppx < W/2;
+          var inner = right ? ppx + 46 : W - (ppx - 46), outer = W - 104, room = outer - inner;
+          if(!best || room > best.room) best = {room:room, y:pyy, right:right, inner:inner};
+        }
+        if(best && best.room >= 116){
+          var pw2 = Math.min(145, best.room + 8), pcx = best.inner + best.room/2;
+          feat.ponds.push({x:best.right ? pcx : W - pcx, y:best.y, rx:pw2/2.5, ry:30*pw2/145});
+        }
       }
     });
     // little bits on the ground: tufts in the park, confetti at the festival
