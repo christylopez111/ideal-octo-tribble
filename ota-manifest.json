@@ -1,7 +1,7 @@
 {
- "version": 40,
+ "version": 41,
  "api": 1,
- "built": "2026-12-03T00:47:18.978Z",
+ "built": "2026-12-03T02:07:20.832Z",
  "files": {
   "assets/cars/Textures/colormap.png": {
    "sha": "f3622a03a20c6696065cae9cbe391351be873508af190c2ebd1d420c055787a5",
@@ -275,21 +275,53 @@
    "sha": "554815098a7f30ca07fbff2558d7f395edc2773166480c7b87a627ddbd207c92",
    "size": 35436
   },
+  "assets/ui/map_bush.webp": {
+   "sha": "9ea0673399e8193ea30c34d0025d1ad21c378095b563a9f480d47810508674dd",
+   "size": 44576
+  },
+  "assets/ui/map_island.webp": {
+   "sha": "63e4e617b8d4f1ed86e4a7c635fff4601613556f4d08690b98dfbe70763d7cff",
+   "size": 40942
+  },
   "assets/ui/map_lamp.webp": {
    "sha": "8c82f2bab6674f6adc372c2f2c5b8bc0cf00156d2bd3cce7d931ca3435408a6c",
    "size": 17420
+  },
+  "assets/ui/map_lights.webp": {
+   "sha": "0d4b2ac4d36c7605bb52e6b37f4b0712969fbf912ade5a122774033f7964ca78",
+   "size": 43968
   },
   "assets/ui/map_pine.webp": {
    "sha": "87d02ea5f4297c354a0d6147df0846eaf65f976914334841559b30cc02a251a2",
    "size": 25032
   },
+  "assets/ui/map_pond.webp": {
+   "sha": "b4f44ed900e0aef4e86c890bc14b6cdf51d84f38d21f147302ac3a79f7629a48",
+   "size": 40918
+  },
+  "assets/ui/map_rink.webp": {
+   "sha": "20e5033c1f28322e4a3a656124544eb1b31ffc2457acb306576e6aee19493e29",
+   "size": 33436
+  },
   "assets/ui/map_shop.webp": {
    "sha": "1b41863c00dca3e2b4ac81debeb8841e3fefae6d02a3465428df8b2d85e695f1",
    "size": 44804
   },
+  "assets/ui/map_snowman.webp": {
+   "sha": "b0761c5432ec4f08fe183ae8483898e77168edf30ebd93d95b372c78ddf9dd58",
+   "size": 36294
+  },
+  "assets/ui/map_stand.webp": {
+   "sha": "ce20991ba1d672869e0a99b816a4da8894b281262f59ab5f6a8ce9d453f6751e",
+   "size": 41878
+  },
   "assets/ui/map_stonehouse.webp": {
    "sha": "64ba604426838f04c61db4d9e1969c72574993e850c757376d39b3f3fc1443c2",
    "size": 39040
+  },
+  "assets/ui/map_tent.webp": {
+   "sha": "a92bbb6e05e69b23aecde64d675be8ab37d37975c1894d4d6ece0172b40d07ab",
+   "size": 39896
   },
   "assets/ui/map_tree.webp": {
    "sha": "220508a300a66e7a76c2d9d2ad1e4fd7d504ce7443f104b9eee8b92eed165462",
@@ -348,8 +380,8 @@
    "size": 17740
   },
   "index.html": {
-   "sha": "ee150423b32bddb6c1e5cc546dff097274baabbc872cedf42e2143d05d29952a",
-   "size": 977821
+   "sha": "6255a61dd75775a4a583c94967d6c701ead7309e3ae017e48a156ecc7f78180a",
+   "size": 979390
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",

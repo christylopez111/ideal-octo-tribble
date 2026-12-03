@@ -14354,7 +14354,7 @@ window.SignLogic = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 40;
+  var APP_VERSION = 41;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -14921,11 +14921,11 @@ window.SignLogic = (function(){
     return A.x + (B.x - A.x)*f;
   }
   var ZONE_PROPS = {
-    city:     [['house',.30],['shop',.14],['mural',.05],['metro',.04],['tree',.12],['pine',.05],['lamp',.10],['car',.14],['cone',.06]],
-    river:    [['house',.20],['tree',.30],['pine',.18],['lamp',.16],['car',.10],['cone',.06]],
-    park:     [['pine',.34],['tree',.38],['lamp',.12],['bench',.10],['cone',.06]],
+    city:     [['house',.30],['shop',.14],['mural',.05],['metro',.04],['tree',.11],['pine',.05],['lamp',.09],['car',.12],['deco',.06],['cone',.04]],
+    river:    [['house',.20],['tree',.28],['pine',.17],['lamp',.14],['car',.09],['deco',.08],['cone',.04]],
+    park:     [['pine',.28],['tree',.32],['lamp',.10],['deco',.16],['bench',.09],['cone',.05]],
     islands:  [],
-    festival: [['shop',.30],['house',.16],['mural',.10],['lamp',.18],['tree',.10],['car',.10],['cone',.06]]
+    festival: [['shop',.20],['tent',.14],['stand',.12],['lights',.10],['house',.10],['mural',.06],['lamp',.12],['tree',.08],['deco',.04],['cone',.04]]
   };
   function pickProp(list, r){
     var acc = 0;
@@ -14982,8 +14982,8 @@ window.SignLogic = (function(){
               if(Math.abs(o.x - e.x) < o.rx + e.rx + 8 && Math.abs(o.y - e.y) < o.ry + e.ry + 8) clash = true;
             }
             if(clash) continue;
-            isl.push(e);
-            items.push({kind:rng() < .55 ? 'pine' : 'tree', abs:true, x:e.x + (rng() - .5)*e.rx*0.6, y:e.y + 4, s:0.75 + rng()*0.2, hue:0, col:0});
+            e.small = true; isl.push(e);
+            items.push({kind:rng() < .55 ? 'pine' : 'tree', abs:true, islet:true, x:e.x + (rng() - .5)*e.rx*0.6, y:e.y + 4, s:0.75 + rng()*0.2, hue:0, col:0});
           }
         }
         wq = {zone:zq.i, top:zq.top, bot:zq.bot, isles:isl, D:null};
@@ -15256,7 +15256,7 @@ window.SignLogic = (function(){
     });
     c.restore();
   }
-  var HALFW = {house:34, shop:30, mural:28, metro:26, pine:16, tree:16, lamp:6, cone:7, bench:12};
+  var HALFW = {house:34, shop:30, mural:28, metro:26, pine:16, tree:16, lamp:6, cone:7, bench:12, tent:30, stand:28, lights:22, deco:16};
   /* Draw a prop as a picture of its 3D model when the device can make one.
      ppm is pixels per metre. Returns false so the caller draws the flat one. */
   function spr(c, kind, hue, dir, x, y, ppm){
@@ -15272,7 +15272,8 @@ window.SignLogic = (function(){
      turn orange (a tinted copy made once). Until they load, the baked sprites stay. */
   var PK = {}, PK_OK = false;
   (function(){
-    var names = ['map_triplex', 'map_stonehouse', 'map_shop', 'map_tree', 'map_pine', 'map_lamp', 'map_boat', 'map_bridge'], left = names.length;
+    var names = ['map_triplex', 'map_stonehouse', 'map_shop', 'map_tree', 'map_pine', 'map_lamp', 'map_boat', 'map_bridge',
+                 'map_pond', 'map_island', 'map_tent', 'map_stand', 'map_lights', 'map_rink', 'map_snowman', 'map_bush'], left = names.length;
     names.forEach(function(n){
       try {
         var im = new Image();
@@ -15291,7 +15292,13 @@ window.SignLogic = (function(){
       } catch(e){ left = -1; }
     });
   })();
-  var PK_H = {map_triplex:88, map_stonehouse:74, map_shop:70, map_tree:68, map_tree_fall:68, map_pine:72, map_lamp:48, map_boat:44, map_bridge:50};
+  var PK_H = {map_triplex:88, map_stonehouse:74, map_shop:70, map_tree:68, map_tree_fall:68, map_pine:72, map_lamp:48, map_boat:44, map_bridge:50,
+              map_tent:70, map_stand:60, map_lights:54, map_snowman:50, map_bush:40};
+  function drawPropW(c, name, x, y, w){            // sized by width, for flat things: ponds, islands, rinks
+    var im = PK[name]; if(!im) return;
+    var h = im.height*w/im.width;
+    c.drawImage(im, x - w/2, y - h, w, h);
+  }
   function drawProp(c, name, x, y, s, flip){
     var im = PK[name]; if(!im) return;
     var h = PK_H[name]*s, w = im.width*h/im.height;
@@ -15307,7 +15314,8 @@ window.SignLogic = (function(){
       if(it.kind !== 'park') continue;
       y = it.y + map.scroll;
       if(y < -120 || y > G.H + 120) continue;
-      drawPark(c, it.side ? W - 74 : 74, y, it.s, it.hue);
+      if(PK_OK) drawPropW(c, C.season().id === 'winter' ? 'map_rink' : 'map_island', it.side ? W - 70 : 70, y + 30, 104*it.s);
+      else drawPark(c, it.side ? W - 74 : 74, y, it.s, it.hue);
     }
     for(i = map.scenery.length - 1; i >= 0; i--){      // then the town, top row first
       it = map.scenery[i];
@@ -15323,6 +15331,14 @@ window.SignLogic = (function(){
         else if(!it.side) x = Math.min(x, px - 34 - hw);   // never under the path where it bends
         else x = Math.max(x, px + 34 + hw);
       }
+      if(it.islet && PK_OK && C.season().id !== 'winter') continue;      // the painted islet brings its own trees
+      if(PK_OK && (it.kind === 'tent' || it.kind === 'stand' || it.kind === 'lights' || it.kind === 'deco')){
+        var dk = it.kind === 'deco' ? (C.season().id === 'winter' ? 'map_snowman' : 'map_bush') : 'map_' + it.kind;
+        drawProp(c, dk, x, y, it.s, dir < 0);
+        continue;
+      }
+      if(it.kind === 'tent' || it.kind === 'stand'){ drawShop(c, x, y, it.s*0.74, it.hue, dir); continue; }
+      if(it.kind === 'lights' || it.kind === 'deco'){ drawLamp(c, x, y, it.s); continue; }
       if(PK_OK && (it.kind === 'house' || it.kind === 'shop' || it.kind === 'tree' || it.kind === 'pine' || it.kind === 'lamp')){
         var sid0 = C.season().id;
         var pn = it.kind === 'house' ? (it.hue % 2 ? 'map_triplex' : 'map_stonehouse') : it.kind === 'shop' ? 'map_shop'
@@ -15444,6 +15460,7 @@ window.SignLogic = (function(){
       c.restore();
       wq.isles.forEach(function(e){
         if(e.y + e.ry < top - 20 || e.y - e.ry > bot + 30) return;
+        if(e.small && PK_OK && sn.id !== 'winter'){ drawPropW(c, 'map_island', e.x, e.y + e.ry*1.25, e.rx*2.6); return; }
         c.fillStyle = 'rgba(40,90,110,.18)'; c.beginPath(); c.ellipse(e.x, e.y + 9, e.rx + 4, e.ry + 3, 0, 0, TAU); c.fill();
         c.fillStyle = cliff; c.beginPath(); c.ellipse(e.x, e.y + 5, e.rx, e.ry, 0, 0, TAU); c.fill();
         c.fillStyle = sand; c.beginPath(); c.ellipse(e.x, e.y, e.rx, e.ry, 0, 0, TAU); c.fill();
@@ -15453,6 +15470,7 @@ window.SignLogic = (function(){
     // ponds
     f.ponds.forEach(function(p){
       if(p.y < top - 60 || p.y > bot + 60) return;
+      if(PK_OK){ drawPropW(c, sn.id === 'winter' ? 'map_rink' : 'map_pond', p.x, p.y + p.ry*1.15, p.rx*2.5); return; }
       c.fillStyle = sn.vergeShade; c.beginPath(); c.ellipse(p.x, p.y + 3, p.rx + 6, p.ry + 5, 0, 0, TAU); c.fill();
       c.fillStyle = wc.w; c.beginPath(); c.ellipse(p.x, p.y, p.rx, p.ry, 0, 0, TAU); c.fill();
       c.fillStyle = wc.hi; c.beginPath(); c.ellipse(p.x - p.rx*0.3, p.y - p.ry*0.35, p.rx*0.35, p.ry*0.18, 0, 0, TAU); c.fill();
