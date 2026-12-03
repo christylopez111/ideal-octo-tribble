@@ -14354,7 +14354,7 @@ window.SignLogic = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 43;
+  var APP_VERSION = 44;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -15054,7 +15054,9 @@ window.SignLogic = (function(){
       if(it.abs) return true;
       for(var m = 0; m < map.marks.length; m++){
         var mk = map.marks[m];
-        if(it.kind !== 'park' && it.side === mk.side && Math.abs(it.y - mk.y) < 52) return false;
+        if(it.side !== mk.side) continue;
+        if(it.kind !== 'park' && Math.abs(it.y - mk.y) < 52) return false;
+        if(it.kind === 'park' && it.y > mk.y - 116 && it.y < mk.y + 60) return false;   // a landmark has its own grass
       }
       var ix = it.side ? W - it.x : it.x;
       for(m = 0; m < keepOut.length; m++){
@@ -15940,7 +15942,7 @@ window.SignLogic = (function(){
       var x = mk.side ? G.W - 58 : 58, h = 58, open = mk.stop <= reached;
       var pm = paintedMark(mk.lm);
       if(pm){                                         // the painted landmark on its patch of grass
-        var pw = 90, ph = pm.img.height*pw/pm.img.width;
+        var pw = Math.min(90, 120*pm.img.width/pm.img.height), ph = pm.img.height*pw/pm.img.width;   // tall ones a little narrower
         c.save(); if(!open) c.globalAlpha = 0.8;
         c.drawImage(open ? pm.img : pm.dim, x - pw/2, y + 30 - ph, pw, ph);
         c.restore();
