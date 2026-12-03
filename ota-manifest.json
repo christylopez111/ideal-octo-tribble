@@ -1,7 +1,7 @@
 {
- "version": 41,
+ "version": 42,
  "api": 1,
- "built": "2026-12-03T02:07:20.832Z",
+ "built": "2026-12-03T02:20:27.108Z",
  "files": {
   "assets/cars/Textures/colormap.png": {
    "sha": "f3622a03a20c6696065cae9cbe391351be873508af190c2ebd1d420c055787a5",
@@ -267,6 +267,38 @@
    "sha": "f510e20c44f0c1c6242980b538a25f8c8209f93371f5d0219581424dbf26a42a",
    "size": 10036
   },
+  "assets/ui/lm_basilica.webp": {
+   "sha": "cda86c40c99d37b3c22eabb06132ab5a5c0ea6a442a1242351c2f205fa73ec0a",
+   "size": 47102
+  },
+  "assets/ui/lm_biosphere.webp": {
+   "sha": "7eb5036f268ce8a5ab9b1268cf252213007d47619bfaa6fd53f87e12a0291123",
+   "size": 46228
+  },
+  "assets/ui/lm_bridge.webp": {
+   "sha": "ca2299d0623b333fa4023b9cf25bcbf9dae02c5b7f9d2aa7dd8ce851bc9a36a1",
+   "size": 46436
+  },
+  "assets/ui/lm_cross.webp": {
+   "sha": "16ffab8772cb0fab3487569036f8b263a6bdb990505be9d2dca5d50f289f9357",
+   "size": 37456
+  },
+  "assets/ui/lm_gate.webp": {
+   "sha": "7909b954ba60d076481fc8dd1bed124d6c4e9b4c6e67fadb114d7880222bbc3e",
+   "size": 49746
+  },
+  "assets/ui/lm_habitat.webp": {
+   "sha": "d5d7950451f7f4c6cc624e7e58188e5125cda893220966d4b7f2dc078926053d",
+   "size": 38780
+  },
+  "assets/ui/lm_olympic.webp": {
+   "sha": "a06f79318f1af3ce4b219cd9b86398414c549091bb947a711b4dc89f5d2d9123",
+   "size": 40992
+  },
+  "assets/ui/lm_oratory.webp": {
+   "sha": "cda23e3c72570d930ba5502da21782f14dc22381fdc23e11ed2b4ccc72800c64",
+   "size": 36290
+  },
   "assets/ui/map_boat.webp": {
    "sha": "86dccd75431a8e1a9616fd43dffe27c21a9cb411f4d67fa43829d1556f006808",
    "size": 29022
@@ -380,8 +412,8 @@
    "size": 17740
   },
   "index.html": {
-   "sha": "6255a61dd75775a4a583c94967d6c701ead7309e3ae017e48a156ecc7f78180a",
-   "size": 979390
+   "sha": "27e8e93700ef463f1754c63a1d02d4fe09cc0b2a9c47bfe3d5168ba972d5da82",
+   "size": 980556
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",

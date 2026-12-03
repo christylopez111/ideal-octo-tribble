@@ -14354,7 +14354,7 @@ window.SignLogic = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 41;
+  var APP_VERSION = 42;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -15901,6 +15901,27 @@ window.SignLogic = (function(){
   }
   /* Each stop's landmark, standing beside the road: the route is a tour of
      the city. Stops not reached yet show theirs faded, as a promise. */
+  /* Painted landmarks (assets/ui/lm_<id>.webp), each loaded the first time the
+     map needs it, with a faded copy for stops not reached yet. A landmark with
+     no painting yet keeps its baked 3D picture. */
+  var LMK = {};
+  function paintedMark(id){
+    if(LMK[id] !== undefined) return LMK[id];
+    LMK[id] = null;
+    try {
+      var im = new Image();
+      im.onload = function(){
+        var dim = im;
+        try {
+          var cv2 = document.createElement('canvas'); cv2.width = im.width; cv2.height = im.height;
+          var x2 = cv2.getContext('2d'); x2.filter = 'grayscale(0.75) brightness(1.08)'; x2.drawImage(im, 0, 0); dim = cv2;
+        } catch(e){}
+        LMK[id] = {img:im, dim:dim};
+      };
+      im.src = 'assets/ui/lm_' + id + '.webp';
+    } catch(e){}
+    return null;
+  }
   function drawMarks(c){
     if(!map.marks) return;
     var K = window.Kit3D, reached = C.save.reached;
@@ -15908,6 +15929,14 @@ window.SignLogic = (function(){
       var mk = map.marks[i], y = mk.y + map.scroll;
       if(y < -120 || y > G.H + 60) continue;
       var x = mk.side ? G.W - 58 : 58, h = 58, open = mk.stop <= reached;
+      var pm = paintedMark(mk.lm);
+      if(pm){                                         // the painted landmark on its patch of grass
+        var pw = 90, ph = pm.img.height*pw/pm.img.width;
+        c.save(); if(!open) c.globalAlpha = 0.8;
+        c.drawImage(open ? pm.img : pm.dim, x - pw/2, y + 30 - ph, pw, ph);
+        c.restore();
+        continue;
+      }
       c.save(); if(!open) c.globalAlpha = 0.5;
       var sp = K && K.available() ? K.landmarkSprite(mk.lm, true) : null;
       if(sp){
