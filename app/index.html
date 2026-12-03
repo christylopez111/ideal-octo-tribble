@@ -1145,6 +1145,19 @@ button:focus-visible{ outline-color:var(--pp-lav-ink); }
 .rwc.dly .cd img.ck{ position:absolute; right:-6px; top:-8px; height:34px; opacity:1; }
 .uikit .rwc.dly .cd.got::after{ display:none; }
 .rwc.dly .cd.now{ background:#ffffff; box-shadow:0 0 0 3px #ffcf6e, 0 4px 0 #c9862a; }
+
+/* ---- painted buttons and badges (image 7) ----
+   Home and settings are painted clay buttons, so the chip behind them is hidden.
+   The game badges have their own white rim, so they lose the drawn ring, except
+   on the stop you play next, which keeps its glowing ring. */
+.iconbtn.painted, .hm-gear.painted{ background:none; border:0; box-shadow:none; padding:0; overflow:visible;
+  -webkit-backdrop-filter:none; backdrop-filter:none; }
+.iconbtn.painted img, .hm-gear.painted img{ width:46px; height:46px; display:block; filter:drop-shadow(0 3px 3px rgba(40,30,60,.22)); }
+.hm-gear.painted img{ width:44px; height:44px; }
+.iconbtn.painted:active, .hm-gear.painted:active{ box-shadow:none; transform:translateY(2px) scale(.96); }
+.rt:not(.now) img.pi{ box-shadow:none; filter:drop-shadow(0 2px 2px rgba(40,30,60,.2)); }
+.rt.done img.pi{ filter:saturate(.55) drop-shadow(0 2px 2px rgba(40,30,60,.2)); }
+.pl-ic img.pi{ box-shadow:none; filter:drop-shadow(0 2px 3px rgba(0,0,0,.22)); }
 </style>
 <script src="lib/three.min.js"></script>
 <script src="lib/GLTFLoader.js"></script>
@@ -14354,7 +14367,7 @@ window.SignLogic = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 44;
+  var APP_VERSION = 45;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -14505,14 +14518,25 @@ window.SignLogic = (function(){
     refresh();
   }
   var GEAR_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>',
-      PAUSE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4.2" height="14" rx="1.6"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.6"/></svg>';
+      PAUSE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4.2" height="14" rx="1.6"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.6"/></svg>',
+      HOME_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M5.6 10v9.2h12.8V10"/></svg>',
+      BACK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+  /* What a corner button shows: home and settings are the painted buttons (the
+     button's own clay is hidden behind them); back and pause stay drawn. Only
+     touched when it changes, so the picture never flickers. */
+  function setArt(b, art){
+    if(b.dataset.art === art) return;
+    b.dataset.art = art;
+    var painted = (art === 'home' || art === 'gear') && !ICP_BAD[art];
+    b.classList.toggle('painted', painted);
+    b.innerHTML = painted ? paintedImg(art) : art === 'home' ? HOME_SVG : art === 'gear' ? GEAR_SVG : art === 'pause' ? PAUSE_SVG : BACK_SVG;
+  }
   function refresh(){
     document.documentElement.lang = C.save.lang;
     // in a level the corner button pauses; elsewhere it opens the settings
     var gb = document.getElementById('gear'), inLvl = screen === 'game' && !!game;
-    if(gb && gb.dataset.mode !== String(inLvl)){
-      gb.dataset.mode = String(inLvl); gb.innerHTML = inLvl ? PAUSE_SVG : GEAR_SVG;
-    }
+    if(gb) setArt(gb, inLvl ? 'pause' : 'gear');
     if(gb) gb.setAttribute('aria-label', C.t(inLvl ? 'pauseBtn' : 'settings'));
     coinTxt.textContent = C.save.coins;
     coinBox.setAttribute('aria-label', C.t('coinsLbl') || 'Coins');
@@ -14521,9 +14545,7 @@ window.SignLogic = (function(){
       titleSub.textContent = totalStars() + ' / ' + (totalStops()*3) + ' ' + C.t('stars');
       btnBack.hidden = false;
       btnBack.setAttribute('aria-label', C.t('home'));
-      btnBack.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" ' +
-        'stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.2 12 4l8.5 7.2"/>' +
-        '<path d="M5.6 10v9.2h12.8V10"/></svg>';
+      setArt(btnBack, 'home');
     } else if(game){
       var lvl = DISTRICTS[0];
       var hardMark = game.isFinale ? '<span class="hard fin">' + C.t('finale') + '</span>'
@@ -14536,8 +14558,7 @@ window.SignLogic = (function(){
         : (C.t(Games[game.isDaily ? 'metro' : game.isEndless ? 'run' : gameFor(gameStop)].titleKey) + (game.subtitle ? ' · ' + game.subtitle : ''));
       btnBack.hidden = false;
       btnBack.setAttribute('aria-label', C.t('backToMap'));
-      btnBack.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" ' +
-        'stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+      setArt(btnBack, 'back');
       bar.querySelectorAll('[data-boost]').forEach(function(b){
         var st = game.boosterState(b.dataset.boost);
         b.disabled = !!st.disabled;
@@ -15747,9 +15768,11 @@ window.SignLogic = (function(){
     c.strokeText(String(i), x, ny); c.fillStyle = '#fff'; c.fillText(String(i), x, ny);
     if(!isFinale(i)){                                         // the game, as a small badge
       var bx = x + R*0.88, by = y - R*0.62;
-      c.fillStyle = 'rgba(30,36,48,.25)'; c.beginPath(); c.arc(bx, by + 1.5, 11, 0, TAU); c.fill();
-      c.fillStyle = '#fff'; c.beginPath(); c.arc(bx, by, 11, 0, TAU); c.fill();
-      gameIcon(c, gameFor(i), bx, by, 8);
+      if(!drawBadge(c, gameFor(i), bx, by, 16)){
+        c.fillStyle = 'rgba(30,36,48,.25)'; c.beginPath(); c.arc(bx, by + 1.5, 11, 0, TAU); c.fill();
+        c.fillStyle = '#fff'; c.beginPath(); c.arc(bx, by, 11, 0, TAU); c.fill();
+        gameIcon(c, gameFor(i), bx, by, 8);
+      }
     }
     if(stars){                                                // the plaque, with the stars not earned greyed out
       var pl = MK.plaque_stars, pw = R*2.15, ph = pl.height*pw/pl.width, px = x - pw/2, py = y + R*0.78;
@@ -15798,10 +15821,12 @@ window.SignLogic = (function(){
     c.lineJoin = 'round'; c.lineWidth = 5; c.strokeStyle = col[1];
     c.strokeText(String(i), x, y + 2); c.fillStyle = '#fff'; c.fillText(String(i), x, y + 2);
     var bx = x + R*0.74, by = y - R*0.7;                    // the game, as a badge
-    c.fillStyle = col[1]; c.beginPath(); c.arc(bx, by + 1.5, 12, 0, TAU); c.fill();
-    c.fillStyle = '#fff'; c.beginPath(); c.arc(bx, by, 12, 0, TAU); c.fill();
-    if(isFinale(i)){ c.fillStyle = '#f5b621'; C.shapePath(c, 'star', bx, by, 7.5); c.fill(); }
-    else gameIcon(c, gameFor(i), bx, by, 8.5);
+    if(isFinale(i) || !drawBadge(c, gameFor(i), bx, by, 16)){
+      c.fillStyle = col[1]; c.beginPath(); c.arc(bx, by + 1.5, 12, 0, TAU); c.fill();
+      c.fillStyle = '#fff'; c.beginPath(); c.arc(bx, by, 12, 0, TAU); c.fill();
+      if(isFinale(i)){ c.fillStyle = '#f5b621'; C.shapePath(c, 'star', bx, by, 7.5); c.fill(); }
+      else gameIcon(c, gameFor(i), bx, by, 8.5);
+    }
     if(stars){
       var py = y + R + ext - 2;
       c.fillStyle = 'rgba(80,60,30,.16)'; C.rrect(c, x - 30, py + 2, 60, 20, 10); c.fill();
@@ -16141,9 +16166,54 @@ window.SignLogic = (function(){
                find:['#9a5fd0','#6a3a9a'], metro:['#e8413c','#a3271f'], plow:['#26a3c2','#167a93'], run:['#ee5fae','#a92d70']};
   Object.keys(HRING).forEach(function(k){ HRING[k] = HRING[k].map(function(h){ return C.softHex(h, 0.8); }); });
   var iconCache = {};
-  /* A stop's badge as an image: the game's colour ring and icon, gold for the finale. */
+  /* Painted icons (assets/ui/ic_<name>.webp): the seven game badges and the
+     home and settings buttons. The map loads each the first time it draws it;
+     the HTML uses the file directly. If one ever fails to load, the drawn icon
+     takes its place. */
+  var ICP = {}, ICP_BAD = {};
+  function paintedIcon(name){
+    if(ICP_BAD[name]) return null;
+    if(ICP[name] !== undefined) return ICP[name];
+    ICP[name] = null;
+    try {
+      var im = new Image();
+      im.onload = function(){ ICP[name] = im; };
+      im.onerror = function(){ ICP_BAD[name] = 1; };
+      im.src = 'assets/ui/ic_' + name + '.webp';
+    } catch(e){ ICP_BAD[name] = 1; }
+    return null;
+  }
+  /* The painted game badge on a map stop, r = its radius; false until it has loaded. */
+  function drawBadge(c, kind, x, y, r){
+    var im = paintedIcon(kind);
+    if(!im) return false;
+    var w = r*2, h = w*im.height/im.width;
+    c.fillStyle = 'rgba(30,36,48,.25)'; c.beginPath(); c.arc(x, y + 2, r*0.92, 0, TAU); c.fill();
+    c.drawImage(im, x - w/2, y - h/2, w, h);
+    return true;
+  }
+  function paintedImg(name){ return '<img alt="" class="pi" data-pi="' + name + '" src="assets/ui/ic_' + name + '.webp">'; }
+  document.addEventListener('error', function(e){
+    var t = e.target, name = t && t.getAttribute && t.getAttribute('data-pi');
+    if(!name) return;
+    ICP_BAD[name] = 1;
+    var b = t.closest('.painted');
+    if(b){ b.classList.remove('painted'); b.innerHTML = name === 'home' ? HOME_SVG : GEAR_SVG; b.dataset.art = ''; }
+    else { t.classList.remove('pi'); t.removeAttribute('data-pi'); t.src = drawnIcon(name, name); }
+  }, true);
+  /* A stop's badge as an image: the painted badge, or the game's colour ring and
+     a drawn icon; gold with a star for the finale. */
   function stopIcon(stop){
-    var fin = isFinale(stop), kind = gameFor(stop), key = fin ? 'finale' : kind;
+    var fin = isFinale(stop), kind = gameFor(stop);
+    if(!fin && !ICP_BAD[kind]) return 'assets/ui/ic_' + kind + '.webp';
+    return drawnIcon(fin ? 'finale' : kind, kind);
+  }
+  function stopImg(stop){
+    var src = stopIcon(stop), pi = src.indexOf('assets/') === 0;
+    return '<img alt=""' + (pi ? ' class="pi" data-pi="' + gameFor(stop) + '"' : '') + ' src="' + src + '">';
+  }
+  function drawnIcon(key, kind){
+    var fin = key === 'finale';
     if(iconCache[key]) return iconCache[key];
     var cv2 = document.createElement('canvas'), R = 48;
     cv2.width = cv2.height = R*2;
@@ -16210,12 +16280,12 @@ window.SignLogic = (function(){
       html += '<span class="rt ' + cls + '">' +
         (i === next && newAt(i) ? '<span class="nw">' + C.t('newShort') + '</span>'
           : i === next && isHardStop(i) && !isFinale(i) ? '<span class="nw hd">' + C.t('hardShort') + '</span>' : '') +
-        '<img alt="" src="' + stopIcon(i) + '">' +
-        (st ? '<span class="st">' + '★★★'.slice(0, st) + '</span>' : '<small>' + i + '</small>') + '</span>';
+        stopImg(i) +
+        (st ?'<span class="st">' + '★★★'.slice(0, st) + '</span>' : '<small>' + i + '</small>') + '</span>';
     }
     $('#hmRoute').innerHTML = html;
     var nid = gameFor(next), gname = C.t(Games[nid].titleKey);
-    $('#hmPlayIc').innerHTML = '<img alt="" src="' + stopIcon(next) + '">';
+    $('#hmPlayIc').innerHTML = stopImg(next);
     $('#hmPlayTxt').textContent = C.t('level') + ' ' + next;
     $('#hmPlayGo').textContent = C.t('play');
     // what you will play, and where in the city
@@ -17292,6 +17362,8 @@ window.SignLogic = (function(){
     if(d != null){ e.preventDefault(); game.go(d); }
   });
   document.getElementById('hmGear').onclick = function(){ C.ensureAudio(); showSettings(); };
+  setArt(document.getElementById('hmGear'), 'gear');
+  LEVEL_GAMES.forEach(paintedIcon);                       // the map's badges, ready before it opens
   // Play goes straight into the next stop: the route strip above it already
   // shows what is coming, so players see the variety without a detour.
   document.getElementById('hmPlay').onclick = function(){

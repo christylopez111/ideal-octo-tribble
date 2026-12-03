@@ -1,7 +1,7 @@
 {
- "version": 44,
+ "version": 45,
  "api": 1,
- "built": "2026-12-03T05:25:45.567Z",
+ "built": "2026-12-03T14:47:46.343Z",
  "files": {
   "assets/cars/Textures/colormap.png": {
    "sha": "f3622a03a20c6696065cae9cbe391351be873508af190c2ebd1d420c055787a5",
@@ -255,6 +255,42 @@
    "sha": "fdf159c5cc0e78766f44f88c7d095c89cf43d1ebccd6f43e7173b475ded28118",
    "size": 22644
   },
+  "assets/ui/ic_bus.webp": {
+   "sha": "390cbdb70a91c8fdf9087b9523b64516ba0876e4b1aa79c5a5117c801fc5ce95",
+   "size": 14378
+  },
+  "assets/ui/ic_find.webp": {
+   "sha": "7e8e7d726ae848ee0ea91e60dbbaaafb22a75a8fe7ed9c4bf825055bb5b41d8a",
+   "size": 12376
+  },
+  "assets/ui/ic_gear.webp": {
+   "sha": "62650eb31617abd1e81d7cd18025cd8673322a677d38e78304bab0e47da2b95a",
+   "size": 8618
+  },
+  "assets/ui/ic_home.webp": {
+   "sha": "87b4db373c948947355fa5625e7c4a81211136ffab716f33a70b1369a26592f7",
+   "size": 8094
+  },
+  "assets/ui/ic_metro.webp": {
+   "sha": "ef77c6da8ff36730fcefe3f63a1bee654c51664d27e5fddd394e12ecbd96a176",
+   "size": 13950
+  },
+  "assets/ui/ic_plow.webp": {
+   "sha": "223ef0adea580456a66fe0919a4e86052be6078982d8dcb95af831efac7f36f9",
+   "size": 14320
+  },
+  "assets/ui/ic_run.webp": {
+   "sha": "8c069ef7fa035ab0716fa2bc1ed862e5eacf379ca4af1e5db146ff3c2cf1251a",
+   "size": 14070
+  },
+  "assets/ui/ic_signs.webp": {
+   "sha": "73c047608767d84009e6291da2ffe574205c8b95927df7c0d6b74e6ac285675a",
+   "size": 11522
+  },
+  "assets/ui/ic_traffic.webp": {
+   "sha": "f95f3d32031ccc20dd3f9e7d21519d91d147700100a2673425bbb72c2a61f13a",
+   "size": 11690
+  },
   "assets/ui/icon_check.webp": {
    "sha": "5b910d813270c437e6df879c8c5a208a82bd84448d46d951a3fd4bdb001e0498",
    "size": 16960
@@ -476,8 +512,8 @@
    "size": 17740
   },
   "index.html": {
-   "sha": "24ee594fcf482adece50dcb11a3f584e8a92f62675f09a48111823c7836e05d7",
-   "size": 981319
+   "sha": "3f337892808c15157d401efcd82dd7579c7948879f4fb89d53b53e4a34d55263",
+   "size": 985087
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
