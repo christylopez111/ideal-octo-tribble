@@ -1,7 +1,7 @@
 {
- "version": 45,
+ "version": 46,
  "api": 1,
- "built": "2026-12-03T14:47:46.343Z",
+ "built": "2026-12-04T03:58:29.050Z",
  "files": {
   "assets/cars/Textures/colormap.png": {
    "sha": "f3622a03a20c6696065cae9cbe391351be873508af190c2ebd1d420c055787a5",
@@ -122,6 +122,34 @@
   "assets/city/pavement.glb": {
    "sha": "60152776325d436761a13eb0c2ec9368b393bc82cf754b63cab810d79639ade9",
    "size": 3620
+  },
+  "assets/fonts/OFL-Fredoka.txt": {
+   "sha": "9bbd4f5f107895d5a213579b73821fadd05105241cf4360e86050199fcfd6034",
+   "size": 4387
+  },
+  "assets/fonts/OFL-Poppins.txt": {
+   "sha": "5c4a92c8f8ce0ab211f4c72889d82383c9644546115d9ba39a4f2d5b8f37014b",
+   "size": 6175
+  },
+  "assets/fonts/fredoka-700.woff2": {
+   "sha": "ee61b48acab42fcfee4e1c398b03bbae7e09d1be8471779c440a97dc85118c16",
+   "size": 15900
+  },
+  "assets/fonts/poppins-500.woff2": {
+   "sha": "cd36de204aca2d5fa263a731f7c20009b5e3d754ba1f1e03c33e93a48f3e7446",
+   "size": 7748
+  },
+  "assets/fonts/poppins-600.woff2": {
+   "sha": "f4e80d9dfd374d02989b87a27b5ed4cb78fbb177c27f1478e9a8b0afb7513149",
+   "size": 8000
+  },
+  "assets/fonts/poppins-700.woff2": {
+   "sha": "9338e65fc077355c7a87ae0d64cc101e23b9bf8ad78ae65f0f319c857311b526",
+   "size": 7816
+  },
+  "assets/fonts/poppins-800.woff2": {
+   "sha": "60bf0aba6526436f3930c58c12047687fbb6bff4dd180cce4613458ed3439ea2",
+   "size": 7824
   },
   "assets/roads/Textures/colormap.png": {
    "sha": "a48e2962661ae44368ffddf3054f80ed8491d082b757dcc3011184cd9a98b185",
@@ -254,6 +282,10 @@
   "assets/ui/deco_winter.webp": {
    "sha": "fdf159c5cc0e78766f44f88c7d095c89cf43d1ebccd6f43e7173b475ded28118",
    "size": 22644
+  },
+  "assets/ui/houses34.webp": {
+   "sha": "d1d2945a6f1d50877230fc0c847a8e0ac44142005297109c44ae4b58d208fbc8",
+   "size": 163980
   },
   "assets/ui/ic_bus.webp": {
    "sha": "390cbdb70a91c8fdf9087b9523b64516ba0876e4b1aa79c5a5117c801fc5ce95",
@@ -399,6 +431,10 @@
    "sha": "09d1ace00d60cf981ea11e3a68161f92e78e9a25ebf6ee6f5662155f4e15358f",
    "size": 32356
   },
+  "assets/ui/logo.webp": {
+   "sha": "266a071ee5527b10ddf8345e707fdcd65d0a97aa8b024e1718234f1e83d7f26c",
+   "size": 80102
+  },
   "assets/ui/map_boat.webp": {
    "sha": "86dccd75431a8e1a9616fd43dffe27c21a9cb411f4d67fa43829d1556f006808",
    "size": 29022
@@ -463,6 +499,42 @@
    "sha": "7a1ec364ddf4e45fbeda459c810e1f0677ee1e5087bba9f6ad8ae0fb2bb1f73e",
    "size": 40644
   },
+  "assets/ui/metro_0.webp": {
+   "sha": "b8fe1fb7e2a08506f8f65edfea869ad643156fd06f0dc04d47fe1e243c0e1657",
+   "size": 11222
+  },
+  "assets/ui/metro_1.webp": {
+   "sha": "a81b5e9df7acc42e433d22fe07d896a8da08d0a02f30c2221bf7081d973fc74d",
+   "size": 11398
+  },
+  "assets/ui/metro_2.webp": {
+   "sha": "e87b10c0d8c7504cf495781c8a96c2bc11b2c521fd65c3e54948c7d88d445c62",
+   "size": 10800
+  },
+  "assets/ui/metro_3.webp": {
+   "sha": "cb5b1c4ec296ad2081708ae98b5e93df2a0ffc17af5d088c36ff64f5a08c91ed",
+   "size": 11334
+  },
+  "assets/ui/metro_4.webp": {
+   "sha": "4263d17cdc2956ef4dd55243d6173a3b004ab30acbca8c15d904106499251e88",
+   "size": 11280
+  },
+  "assets/ui/metro_5.webp": {
+   "sha": "3db962f83e19f8f2a7346823df4499da3b7553d155957b5da69341dbb8b8afaf",
+   "size": 11146
+  },
+  "assets/ui/metro_6.webp": {
+   "sha": "2cafd054ff22e7572d9c2c63e4c4bd7a5e3f071d6081e9b9ee146c83cd4b025c",
+   "size": 11036
+  },
+  "assets/ui/metro_7.webp": {
+   "sha": "8eded47323323ada1841a7606c42c6fc59cd327cd311063c39c6477ffc4668de",
+   "size": 11422
+  },
+  "assets/ui/people.webp": {
+   "sha": "34ea952c4f3a6502cf564a7310ef2cd65ed99f55aff0eb4c42b0a2846d631d88",
+   "size": 108118
+  },
   "assets/ui/pin.webp": {
    "sha": "d602eb5a5f8b3717fb8cebd53b709b144fea50351187e6813a31df6047fe28fd",
    "size": 17338
@@ -470,6 +542,10 @@
   "assets/ui/plaque_stars.webp": {
    "sha": "41beb6e1e2375c231c82fb469dabdd33d9a4eb6c5acbd9d49c3c8c6c4fee234d",
    "size": 22782
+  },
+  "assets/ui/plow.webp": {
+   "sha": "40ebe564c23f53c63886623a995551f40a5d0c750adaec2cd733443673c299c6",
+   "size": 14710
   },
   "assets/ui/reward_chest_closed.webp": {
    "sha": "e913ca1a77e1492eccd1aee69967868b08f497d6d930545576b62aac4d69d05b",
@@ -507,37 +583,61 @@
    "sha": "ebfc3410065cc6093aaf0432ef4a9280c65dd992931a8f11eebb2b86f3ec167b",
    "size": 18886
   },
+  "assets/ui/shops34.webp": {
+   "sha": "4cd0eff19ea250bdc4415601a589d95a21db72a817db751818d69126e4acba61",
+   "size": 157226
+  },
+  "assets/ui/sign_arret.webp": {
+   "sha": "0c3015f43f62b1c0efb3ab7c7812792026309de8a2b8ee23c0a059e7b4929196",
+   "size": 10746
+  },
+  "assets/ui/sign_cross.webp": {
+   "sha": "b4a8a500f431dcbf21299ab90de3874ea34432205f9d6d83b234a4c3af70f886",
+   "size": 10644
+  },
+  "assets/ui/sign_detour.webp": {
+   "sha": "8fe9144792d40a7aaaaf397727bb0c7a12c337779da5454616f0756db206d5f1",
+   "size": 11036
+  },
+  "assets/ui/sign_nopark.webp": {
+   "sha": "862f1b00ff48f75daa185b5d6dedcf9c267b6d33e99a545dbff777c36c9ad0bc",
+   "size": 14352
+  },
+  "assets/ui/sign_oneway.webp": {
+   "sha": "2ba4554df5258c632fbb4547f9b8770ad794c1c0dd07abda2b7ec47ab49733d0",
+   "size": 8162
+  },
+  "assets/ui/sign_park.webp": {
+   "sha": "c4f59d8670857ae50f6c4e1ae24a74931611fa7c5cdaaf6a0580ae2ac98a1dfa",
+   "size": 8896
+  },
+  "assets/ui/sign_speed.webp": {
+   "sha": "9d85077d77103a83efb080ec461d7977455b2454825fb0e7de5f0ce4e4333440",
+   "size": 13432
+  },
+  "assets/ui/sign_tow.webp": {
+   "sha": "8b0a310e936872637c21453eda925d69a073f14d91df7722c2ad4fa28b62324c",
+   "size": 11926
+  },
   "assets/ui/signpost.webp": {
    "sha": "ebef67842b825aec5e33659e7e2650fa3600e0212ab84e1bf24cca01b6efa8ff",
    "size": 17740
   },
+  "assets/ui/skyday.webp": {
+   "sha": "22381b0cd45fc18742a78c8754c2166a63ef5ed8dcf57fc6b9851b0bdf683e98",
+   "size": 81618
+  },
+  "assets/ui/skyline.webp": {
+   "sha": "a3f075cd7ea6579f7833b3c922b9eb5c4cb89030498cb0d515086285b85559be",
+   "size": 89726
+  },
   "index.html": {
-   "sha": "3f337892808c15157d401efcd82dd7579c7948879f4fb89d53b53e4a34d55263",
-   "size": 985087
+   "sha": "5d66ee39a7a8ea060adcae5663ff063e072b09a3dee62af42aa5317bb1443010",
+   "size": 1010382
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
    "size": 96550
-  },
-  "lib/fonts.css": {
-   "sha": "cb6ee1b462277ec9bab4d1ec97e25af7b9851f801ef3853b3706ad13a8178217",
-   "size": 665
-  },
-  "lib/fonts/lilita-one-latin-400-normal.woff2": {
-   "sha": "d2575d4fa3632580aafcbcdf6978b3b57e144b90cf5bd9c2c98194f28b869704",
-   "size": 10672
-  },
-  "lib/fonts/nunito-latin-700-normal.woff2": {
-   "sha": "fa89300b9bbb3bd0f60d6991aa055965d98e2ccca27bf8688fe0c39cdc796846",
-   "size": 16228
-  },
-  "lib/fonts/nunito-latin-800-normal.woff2": {
-   "sha": "2363d3ed037283ebb961e8c4b4917e40a8bc8853cf9965cf1ea7b4daa1df630a",
-   "size": 16520
-  },
-  "lib/fonts/nunito-latin-900-normal.woff2": {
-   "sha": "9ca32f5d8334579387361096944286df451272a557bb09bd906254a623aba99e",
-   "size": 16676
   },
   "lib/three.min.js": {
    "sha": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
