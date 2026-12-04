@@ -1,7 +1,7 @@
 {
- "version": 47,
+ "version": 48,
  "api": 1,
- "built": "2026-12-04T05:53:22.558Z",
+ "built": "2026-12-04T07:25:58.243Z",
  "files": {
   "assets/cars/Textures/colormap.png": {
    "sha": "f3622a03a20c6696065cae9cbe391351be873508af190c2ebd1d420c055787a5",
@@ -655,9 +655,13 @@
    "sha": "a3f075cd7ea6579f7833b3c922b9eb5c4cb89030498cb0d515086285b85559be",
    "size": 89726
   },
+  "assets/ui/walk_shopper.webp": {
+   "sha": "9e8b273fbc216d8cd152d58406f0ea29f109c31ba51bdbd4c1555b670fffed10",
+   "size": 46684
+  },
   "index.html": {
-   "sha": "50ecf3d7ec66332c32db0127f360c80f2ca9c22ff1bb8720a26505b45b5b302e",
-   "size": 1020671
+   "sha": "e2f72340174f5e34da33e6b09e41b3844da52dd8467886129ca590d4b2a32d2a",
+   "size": 1064614
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",

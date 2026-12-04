@@ -3132,7 +3132,7 @@ window.Core = (function(){
       mapTitle:'Montréal', districtDone:'District restored!',
       postcard:'Postcard unlocked', locked:'Finish the stop before',
       backToMap:'Map', total:'Total', district:'District',
-      d1:'City tour', d1sub:'From the Latin Quarter to the Big O',
+      d1:'City tour', d1sub:'All around the city, block by block',
       pc1:'Place Ville Marie',
       pc1txt:'The beacon on top sweeps the sky every night, and every Montrealer has used it to find their way home.',
       gameMetro:'Métro lines', gamePlow:'Snowplow', wonMetro:'All lines running!', wonPlow:'Streets cleared!',
@@ -3258,7 +3258,7 @@ window.Core = (function(){
       mapTitle:'Montréal', districtDone:'Quartier restauré!',
       postcard:'Carte postale débloquée', locked:'Terminez l’arrêt précédent',
       backToMap:'Carte', total:'Total', district:'Quartier',
-      d1:'Tour de ville', d1sub:'Du Quartier latin jusqu’au Stade',
+      d1:'Tour de ville', d1sub:'Toute la ville, quartier par quartier',
       pc1:'Place Ville Marie',
       pc1txt:'Son phare balaie le ciel chaque soir, et tous les Montréalais s’en sont déjà servis pour retrouver leur chemin.',
       gameMetro:'Lignes de métro', gamePlow:'Déneigement', wonMetro:'Toutes les lignes roulent!', wonPlow:'Rues déneigées!',
@@ -4473,7 +4473,309 @@ window.Core = (function(){
     {id:'olympic', name:'Pie-IX', station:'Pie-IX', area:{en:'The Big O', fr:'Le Stade'},
      season:'summer', mood:'dusk', style:'glass', lm:'olympic', lmAt:0.5, lmH:0.9,
      fact:{en:'The Big O’s tower is the tallest leaning tower in the world.',
-           fr:'La tour du Stade est la plus haute tour inclinée du monde.'}}
+           fr:'La tour du Stade est la plus haute tour inclinée du monde.'}},
+    /* The tour goes on (stops 26 to 125): twenty more neighbourhoods, five places each,
+       each place matched to its game. Built from content/tour2.py. */
+    {id:'callieres', name:'Pointe-à-Callière', area:{en:'Old Montréal', fr:'Vieux-Montréal'}, season:'summer', mood:'dusk', style:'greystone', lm:'basilica', ground:'cobble',
+     fact:{en:'The Pointe-à-Callière museum stands where Montréal was founded in 1642.',
+           fr:'Le musée Pointe-à-Callière se trouve là où Montréal a été fondée en 1642.'}},
+    {id:'ramezay', name:'Château Ramezay', area:{en:'Old Montréal', fr:'Vieux-Montréal'}, season:'winter', mood:'dusk', style:'greystone', lm:'cityhall', ground:'cobble',
+     fact:{en:'Château Ramezay was built in 1705 as the home of Montréal’s governor.',
+           fr:'Le château Ramezay a été bâti en 1705 pour le gouverneur de Montréal.'}},
+    {id:'jacquescartierpl', name:'Place Jacques-Cartier', area:{en:'Old Montréal', fr:'Vieux-Montréal'}, season:'summer', mood:'day', style:'greystone', lm:'cityhall', ground:'cobble',
+     fact:{en:'Nelson’s Column has stood at the top of Place Jacques-Cartier since 1809.',
+           fr:'La colonne Nelson se dresse en haut de la place Jacques-Cartier depuis 1809.'}},
+    {id:'bonsecours', name:'Marché Bonsecours', area:{en:'Old Montréal', fr:'Vieux-Montréal'}, season:'spring', mood:'golden', style:'greystone', lm:'dome', water:true, ground:'cobble',
+     fact:{en:'The silver dome of Bonsecours Market has looked over the port since 1847.',
+           fr:'Le dôme argenté du marché Bonsecours veille sur le port depuis 1847.'}},
+    {id:'stpaul', name:'Rue Saint-Paul', area:{en:'Old Montréal', fr:'Vieux-Montréal'}, season:'fall', mood:'morning', style:'greystone', lm:'church', ground:'cobble',
+     fact:{en:'Rue Saint-Paul is the oldest street in Montréal.',
+           fr:'La rue Saint-Paul est la plus vieille rue de Montréal.'}},
+    {id:'quaijc', name:'Quai Jacques-Cartier', area:{en:'Old Port', fr:'Vieux-Port'}, season:'summer', mood:'dusk', style:'greystone', lm:'clocktower', water:true,
+     fact:{en:'The big observation wheel on the Old Port opened in 2017.',
+           fr:'La grande roue du Vieux-Port a ouvert en 2017.'}},
+    {id:'horloge', name:'Quai de l’Horloge', area:{en:'Old Port', fr:'Vieux-Port'}, season:'summer', mood:'golden', style:'greystone', lm:'clocktower', water:true,
+     fact:{en:'The Clock Tower Beach has sand and umbrellas right in the Old Port.',
+           fr:'La plage de l’Horloge offre du sable et des parasols en plein Vieux-Port.'}},
+    {id:'kingedward', name:'Quai King-Edward', area:{en:'Old Port', fr:'Vieux-Port'}, season:'spring', mood:'day', style:'glass', lm:'church', water:true,
+     fact:{en:'The Montréal Science Centre sits on King Edward Pier.',
+           fr:'Le Centre des sciences de Montréal se trouve sur le quai King-Edward.'}},
+    {id:'peelbasin', name:'Bassin Peel', area:{en:'Lachine Canal', fr:'Canal de Lachine'}, season:'winter', mood:'morning', style:'brick', lm:'atwater', water:true,
+     fact:{en:'The Lachine Canal opened in 1825 so ships could get around the Lachine Rapids.',
+           fr:'Le canal de Lachine a ouvert en 1825 pour contourner les rapides de Lachine.'}},
+    {id:'silo5', name:'Silo n° 5', area:{en:'Old Port', fr:'Vieux-Port'}, season:'fall', mood:'morning', style:'brick', lm:'dome', water:true,
+     fact:{en:'Silo No. 5 is a huge old grain elevator at the edge of the port.',
+           fr:'Le silo n° 5 est un immense ancien élévateur à grain au bord du port.'}},
+    {id:'dorchester', name:'Square Dorchester', area:{en:'Downtown', fr:'Centre-ville'}, season:'winter', mood:'dusk', style:'greystone', lm:'pvm',
+     fact:{en:'Square Dorchester is a green square in the middle of the downtown towers.',
+           fr:'Le square Dorchester est un îlot de verdure au milieu des tours du centre-ville.'}},
+    {id:'souterrain', name:'Montréal souterrain', area:{en:'Underground city', fr:'Ville souterraine'}, season:'winter', mood:'night', style:'glass', lm:'pvm',
+     fact:{en:'More than 30 km of tunnels link the downtown towers underground.',
+           fr:'Plus de 30 km de tunnels relient les tours du centre-ville sous terre.'}},
+    {id:'peel', name:'Peel', station:'Peel', area:{en:'Downtown', fr:'Centre-ville'}, season:'fall', mood:'day', style:'glass', lm:'church',
+     fact:{en:'Peel station is decorated with colourful circles set into its walls.',
+           fr:'La station Peel est décorée de cercles colorés incrustés dans ses murs.'}},
+    {id:'beauxarts', name:'Musée des beaux-arts', area:{en:'Rue Sherbrooke', fr:'Rue Sherbrooke'}, season:'spring', mood:'morning', style:'greystone', lm:'dome',
+     fact:{en:'The Montréal Museum of Fine Arts, founded in 1860, is the oldest art museum in Canada.',
+           fr:'Le Musée des beaux-arts de Montréal, fondé en 1860, est le plus ancien musée d’art du Canada.'}},
+    {id:'windsor', name:'Gare Windsor', area:{en:'Downtown', fr:'Centre-ville'}, season:'summer', mood:'golden', style:'greystone', lm:'belltower',
+     fact:{en:'Windsor Station, a stone railway station, opened in 1889.',
+           fr:'La gare Windsor, une gare de pierre, a ouvert en 1889.'}},
+    {id:'chalet', name:'Chalet du Mont-Royal', area:{en:'Mount Royal Park', fr:'Parc du Mont-Royal'}, season:'spring', mood:'morning', style:'park', lm:'cross',
+     fact:{en:'The Mount Royal Chalet, at the top of the park, was built in 1932.',
+           fr:'Le chalet du Mont-Royal, en haut du parc, a été construit en 1932.'}},
+    {id:'tamtams', name:'Monument George-Étienne-Cartier', area:{en:'Parc Jeanne-Mance', fr:'Parc Jeanne-Mance'}, season:'summer', mood:'golden', style:'park', lm:'cross',
+     fact:{en:'Every summer Sunday, drummers gather at the foot of this monument for the Tam-tams.',
+           fr:'Chaque dimanche d’été, des percussionnistes se réunissent au pied de ce monument pour les tam-tams.'}},
+    {id:'kondiaronk', name:'Belvédère Kondiaronk', area:{en:'Mount Royal Park', fr:'Parc du Mont-Royal'}, season:'fall', mood:'golden', style:'park', lm:'pvm',
+     fact:{en:'The Kondiaronk lookout looks over all of downtown and the river.',
+           fr:'Le belvédère Kondiaronk donne sur tout le centre-ville et le fleuve.'}},
+    {id:'camillienhoude', name:'Voie Camillien-Houde', area:{en:'Mount Royal', fr:'Mont Royal'}, season:'winter', mood:'day', style:'park', lm:'olympic',
+     fact:{en:'This road climbs Mount Royal to a lookout facing the east of the city.',
+           fr:'Cette route grimpe le mont Royal jusqu’à un belvédère tourné vers l’est de la ville.'}},
+    {id:'castors', name:'Lac aux Castors', area:{en:'Mount Royal Park', fr:'Parc du Mont-Royal'}, season:'summer', mood:'day', style:'park', lm:'oratory', water:true,
+     fact:{en:'Beaver Lake, on Mount Royal, turns into a skating rink in winter.',
+           fr:'Le lac aux Castors, sur le mont Royal, devient une patinoire en hiver.'}},
+    {id:'laurier', name:'Laurier', station:'Laurier', area:{en:'Plateau-Mont-Royal', fr:'Plateau-Mont-Royal'}, season:'spring', mood:'morning', style:'triplex', lm:'church',
+     fact:{en:'Laurier station is on the orange line, in the heart of the Plateau.',
+           fr:'La station Laurier est sur la ligne orange, au cœur du Plateau.'}},
+    {id:'stlaurent', name:'Boulevard Saint-Laurent', area:{en:'The Main', fr:'La Main'}, season:'fall', mood:'golden', style:'brick', lm:'dome',
+     fact:{en:'Boulevard Saint-Laurent splits Montréal’s addresses into east and west.',
+           fr:'Le boulevard Saint-Laurent sépare les adresses de Montréal entre l’est et l’ouest.'}},
+    {id:'duluth', name:'Rue Duluth', area:{en:'Plateau-Mont-Royal', fr:'Plateau-Mont-Royal'}, season:'summer', mood:'night', style:'triplex', lm:'church',
+     fact:{en:'Rue Duluth is a narrow street of small restaurants and painted houses.',
+           fr:'La rue Duluth est une rue étroite de petits restos et de maisons colorées.'}},
+    {id:'avemontroyal', name:'Avenue du Mont-Royal', area:{en:'Plateau-Mont-Royal', fr:'Plateau-Mont-Royal'}, season:'fall', mood:'day', style:'triplex', lm:'cross',
+     fact:{en:'In summer, Avenue du Mont-Royal closes to cars and becomes a street for walking.',
+           fr:'L’été, l’avenue du Mont-Royal se ferme aux autos et devient piétonne.'}},
+    {id:'princearthur', name:'Rue Prince-Arthur', area:{en:'Plateau-Mont-Royal', fr:'Plateau-Mont-Royal'}, season:'summer', mood:'dusk', style:'victorian', lm:'fountain',
+     fact:{en:'Rue Prince-Arthur is a pedestrian street lined with terraces.',
+           fr:'La rue Prince-Arthur est une rue piétonne bordée de terrasses.'}},
+    {id:'sqcartier', name:'Square Sir-George-Étienne-Cartier', area:{en:'Saint-Henri', fr:'Saint-Henri'}, season:'winter', mood:'morning', style:'brick', lm:'church',
+     fact:{en:'This square of old trees and benches is the green heart of Saint-Henri.',
+           fr:'Ce square aux grands arbres et aux bancs est le cœur vert de Saint-Henri.'}},
+    {id:'stambroise', name:'Rue Saint-Ambroise', area:{en:'Saint-Henri', fr:'Saint-Henri'}, season:'fall', mood:'dusk', style:'brick', lm:'atwater', water:true,
+     fact:{en:'Saint-Henri was once a village of tanners, by the Lachine Canal.',
+           fr:'Saint-Henri était autrefois un village de tanneurs, au bord du canal de Lachine.'}},
+    {id:'notredameouest', name:'Rue Notre-Dame Ouest', area:{en:'Saint-Henri', fr:'Saint-Henri'}, season:'spring', mood:'day', style:'brick', lm:'atwater',
+     fact:{en:'Rue Notre-Dame Ouest is lined with old shops turned into cafés and restaurants.',
+           fr:'La rue Notre-Dame Ouest est bordée d’anciennes boutiques devenues cafés et restaurants.'}},
+    {id:'oscarpeterson', name:'Parc Oscar-Peterson', area:{en:'Little Burgundy', fr:'Petite-Bourgogne'}, season:'summer', mood:'golden', style:'brick', lm:'dome',
+     fact:{en:'Jazz pianist Oscar Peterson grew up in Little Burgundy, and this park bears his name.',
+           fr:'Le pianiste de jazz Oscar Peterson a grandi dans la Petite-Bourgogne, et ce parc porte son nom.'}},
+    {id:'sthenri', name:'Place-Saint-Henri', station:'Place-Saint-Henri', area:{en:'Saint-Henri', fr:'Saint-Henri'}, season:'fall', mood:'morning', style:'brick', lm:'belltower',
+     fact:{en:'Place-Saint-Henri station is on the orange line, near the old village square.',
+           fr:'La station Place-Saint-Henri est sur la ligne orange, près de l’ancienne place du village.'}},
+    {id:'charlevoix', name:'Charlevoix', station:'Charlevoix', area:{en:'Pointe-Saint-Charles', fr:'Pointe-Saint-Charles'}, season:'winter', mood:'dusk', style:'brick', lm:'church',
+     fact:{en:'Charlevoix is a green line station under Pointe-Saint-Charles.',
+           fr:'Charlevoix est une station de la ligne verte sous Pointe-Saint-Charles.'}},
+    {id:'griffintown', name:'Griffintown', area:{en:'Griffintown', fr:'Griffintown'}, season:'spring', mood:'morning', style:'brick', lm:'atwater', water:true,
+     fact:{en:'Griffintown grew up around the canal in the 1800s, home to many Irish families.',
+           fr:'Griffintown a grandi autour du canal au XIXe siècle, avec de nombreuses familles irlandaises.'}},
+    {id:'darling', name:'Fonderie Darling', area:{en:'Griffintown', fr:'Griffintown'}, season:'fall', mood:'day', style:'brick', lm:'atwater',
+     fact:{en:'An old iron foundry here has become an arts centre.',
+           fr:'Une ancienne fonderie de fer est devenue ici un centre d’art.'}},
+    {id:'stgabriel', name:'Écluse Saint-Gabriel', area:{en:'Lachine Canal', fr:'Canal de Lachine'}, season:'summer', mood:'day', style:'brick', lm:'dome', water:true,
+     fact:{en:'Bikes ride all along the Lachine Canal, from the Old Port to Lachine.',
+           fr:'Les vélos longent tout le canal de Lachine, du Vieux-Port jusqu’à Lachine.'}},
+    {id:'victoria', name:'Pont Victoria', area:{en:'Pointe-Saint-Charles', fr:'Pointe-Saint-Charles'}, season:'fall', mood:'golden', style:'brick', lm:'church', water:true,
+     fact:{en:'Victoria Bridge, opened in 1859, was the first bridge across the St. Lawrence.',
+           fr:'Le pont Victoria, ouvert en 1859, a été le premier pont sur le Saint-Laurent.'}},
+    {id:'plageverdun', name:'Plage de Verdun', area:{en:'Verdun', fr:'Verdun'}, season:'summer', mood:'golden', style:'brick', lm:'champlain', water:true,
+     fact:{en:'Verdun opened a city beach on the St. Lawrence in 2019.',
+           fr:'Verdun a ouvert une plage urbaine sur le Saint-Laurent en 2019.'}},
+    {id:'bdlasalle', name:'Boulevard LaSalle', area:{en:'Verdun', fr:'Verdun'}, season:'summer', mood:'day', style:'brick', lm:'champlain', water:true,
+     fact:{en:'Boulevard LaSalle follows the river, with a bike path along the water.',
+           fr:'Le boulevard LaSalle longe le fleuve, avec une piste cyclable au bord de l’eau.'}},
+    {id:'deleglise', name:'De l’Église', station:'De l’Église', area:{en:'Verdun', fr:'Verdun'}, season:'fall', mood:'morning', style:'brick', lm:'church',
+     fact:{en:'De l’Église is a green line station in the middle of Verdun.',
+           fr:'De l’Église est une station de la ligne verte en plein Verdun.'}},
+    {id:'iledessoeurs', name:'Île-des-Sœurs', area:{en:'Nuns’ Island', fr:'Île-des-Sœurs'}, season:'spring', mood:'day', style:'glass', lm:'dome', water:true,
+     fact:{en:'Nuns’ Island is named after the sisters who farmed it for more than two centuries.',
+           fr:'L’île des Sœurs doit son nom aux religieuses qui l’ont cultivée pendant plus de deux siècles.'}},
+    {id:'rueleglise', name:'Rue de l’Église', area:{en:'Verdun', fr:'Verdun'}, season:'winter', mood:'night', style:'brick', lm:'church',
+     fact:{en:'Rue de l’Église is one of Verdun’s main shopping streets.',
+           fr:'La rue de l’Église est l’une des principales rues commerçantes de Verdun.'}},
+    {id:'rapides', name:'Rapides de Lachine', area:{en:'LaSalle', fr:'LaSalle'}, season:'summer', mood:'day', style:'park', lm:'church', water:true,
+     fact:{en:'The Lachine Rapids are so strong that ships needed a canal to get around them.',
+           fr:'Les rapides de Lachine sont si forts que les navires ont eu besoin d’un canal pour les contourner.'}},
+    {id:'angrignon', name:'Angrignon', station:'Angrignon', area:{en:'LaSalle', fr:'LaSalle'}, season:'spring', mood:'morning', style:'brick', lm:'church',
+     fact:{en:'Angrignon is the end of the green line, right beside Parc Angrignon.',
+           fr:'Angrignon est le terminus de la ligne verte, juste à côté du parc Angrignon.'}},
+    {id:'vieuxlachine', name:'Vieux-Lachine', area:{en:'Lachine', fr:'Lachine'}, season:'summer', mood:'golden', style:'greystone', lm:'dome', water:true,
+     fact:{en:'Fur traders once left Lachine by canoe to paddle deep into the continent.',
+           fr:'Les marchands de fourrures partaient jadis de Lachine en canot vers l’intérieur du continent.'}},
+    {id:'marchelachine', name:'Marché de Lachine', area:{en:'Lachine', fr:'Lachine'}, season:'fall', mood:'day', style:'brick', lm:'market',
+     fact:{en:'Lachine has its own public market, open all year round.',
+           fr:'Lachine a son propre marché public, ouvert toute l’année.'}},
+    {id:'renelevesque', name:'Parc René-Lévesque', area:{en:'Lachine', fr:'Lachine'}, season:'fall', mood:'golden', style:'park', lm:'belltower', water:true,
+     fact:{en:'This long point of land on Lac Saint-Louis is full of outdoor sculptures.',
+           fr:'Cette longue pointe sur le lac Saint-Louis est remplie de sculptures en plein air.'}},
+    {id:'circuit', name:'Circuit Gilles-Villeneuve', area:{en:'Île Notre-Dame', fr:'Île Notre-Dame'}, season:'summer', mood:'golden', style:'park', lm:'biosphere', water:true,
+     fact:{en:'Race cars speed around Île Notre-Dame during the Grand Prix.',
+           fr:'Des bolides font le tour de l’île Notre-Dame pendant le Grand Prix.'}},
+    {id:'concorde', name:'Pont de la Concorde', area:{en:'Cité du Havre', fr:'Cité du Havre'}, season:'fall', mood:'dusk', style:'park', lm:'habitat', water:true,
+     fact:{en:'Pont de la Concorde links Cité du Havre to the islands of Parc Jean-Drapeau.',
+           fr:'Le pont de la Concorde relie la Cité du Havre aux îles du parc Jean-Drapeau.'}},
+    {id:'plagejd', name:'Plage Jean-Doré', area:{en:'Île Notre-Dame', fr:'Île Notre-Dame'}, season:'summer', mood:'day', style:'park', lm:'biosphere', water:true,
+     fact:{en:'Île Notre-Dame has a sandy beach whose water is filtered by plants.',
+           fr:'L’île Notre-Dame a une plage de sable dont l’eau est filtrée par des plantes.'}},
+    {id:'bassinolympique', name:'Bassin olympique', area:{en:'Île Notre-Dame', fr:'Île Notre-Dame'}, season:'spring', mood:'morning', style:'park', lm:'clocktower', water:true,
+     fact:{en:'The rowing basin on Île Notre-Dame was built for the 1976 Olympics.',
+           fr:'Le bassin d’aviron de l’île Notre-Dame a été construit pour les Jeux olympiques de 1976.'}},
+    {id:'floralies', name:'Jardins des Floralies', area:{en:'Île Notre-Dame', fr:'Île Notre-Dame'}, season:'summer', mood:'day', style:'park', lm:'fountain', water:true,
+     fact:{en:'These gardens were planted for a big international flower show in 1980.',
+           fr:'Ces jardins ont été plantés pour une grande exposition florale internationale en 1980.'}},
+    {id:'udem', name:'Université-de-Montréal', station:'Université-de-Montréal', area:{en:'Côte-des-Neiges', fr:'Côte-des-Neiges'}, season:'fall', mood:'morning', style:'greystone', lm:'oratory',
+     fact:{en:'Université-de-Montréal station is on the blue line, at the foot of the campus.',
+           fr:'La station Université-de-Montréal est sur la ligne bleue, au pied du campus.'}},
+    {id:'snowdon', name:'Snowdon', station:'Snowdon', area:{en:'Côte-des-Neiges', fr:'Côte-des-Neiges'}, season:'summer', mood:'day', style:'brick', lm:'church',
+     fact:{en:'At Snowdon, the orange and blue métro lines meet.',
+           fr:'À Snowdon, les lignes orange et bleue du métro se croisent.'}},
+    {id:'cdnchemin', name:'Chemin de la Côte-des-Neiges', area:{en:'Côte-des-Neiges', fr:'Côte-des-Neiges'}, season:'winter', mood:'dusk', style:'brick', lm:'dome',
+     fact:{en:'Chemin de la Côte-des-Neiges climbs over the shoulder of Mount Royal.',
+           fr:'Le chemin de la Côte-des-Neiges passe par-dessus l’épaule du mont Royal.'}},
+    {id:'roger', name:'Pavillon Roger-Gaudry', area:{en:'Université de Montréal', fr:'Université de Montréal'}, season:'spring', mood:'golden', style:'greystone', lm:'oratory',
+     fact:{en:'The university’s tall tower, finished in 1943, can be seen from far around.',
+           fr:'La haute tour de l’université, achevée en 1943, se voit de très loin.'}},
+    {id:'queenmary', name:'Chemin Queen-Mary', area:{en:'Côte-des-Neiges', fr:'Côte-des-Neiges'}, season:'winter', mood:'morning', style:'brick', lm:'belltower',
+     fact:{en:'Chemin Queen-Mary leads straight up to Saint Joseph’s Oratory.',
+           fr:'Le chemin Queen-Mary mène tout droit à l’oratoire Saint-Joseph.'}},
+    {id:'bernard', name:'Avenue Bernard', area:{en:'Outremont', fr:'Outremont'}, season:'fall', mood:'golden', style:'greystone', lm:'cross',
+     fact:{en:'Théâtre Outremont, on Avenue Bernard, opened in 1929.',
+           fr:'Le Théâtre Outremont, avenue Bernard, a ouvert en 1929.'}},
+    {id:'outremont', name:'Outremont', station:'Outremont', area:{en:'Outremont', fr:'Outremont'}, season:'spring', mood:'morning', style:'greystone', lm:'cross',
+     fact:{en:'Outremont station is on the blue line.',
+           fr:'La station Outremont est sur la ligne bleue.'}},
+    {id:'avparc', name:'Avenue du Parc', area:{en:'Mile End', fr:'Mile End'}, season:'fall', mood:'day', style:'brick', lm:'church',
+     fact:{en:'Avenue du Parc runs along the east side of Mount Royal.',
+           fr:'L’avenue du Parc longe le flanc est du mont Royal.'}},
+    {id:'parcoutremont', name:'Parc Outremont', area:{en:'Outremont', fr:'Outremont'}, season:'summer', mood:'day', style:'park', lm:'belltower', water:true,
+     fact:{en:'Parc Outremont has a quiet pond in the middle of big old trees.',
+           fr:'Le parc Outremont a un bassin tranquille au milieu de grands arbres.'}},
+    {id:'fairmount', name:'Rue Fairmount', area:{en:'Mile End', fr:'Mile End'}, season:'winter', mood:'dusk', style:'brick', lm:'dome',
+     fact:{en:'Rue Fairmount is famous for bagels baked in wood-fired ovens.',
+           fr:'La rue Fairmount est célèbre pour ses bagels cuits au four à bois.'}},
+    {id:'jarry', name:'Parc Jarry', area:{en:'Villeray', fr:'Villeray'}, season:'summer', mood:'golden', style:'park', lm:'campanile', water:true,
+     fact:{en:'Parc Jarry hosts a big international tennis tournament every summer.',
+           fr:'Le parc Jarry accueille chaque été un grand tournoi international de tennis.'}},
+    {id:'plazasthubert', name:'Plaza Saint-Hubert', area:{en:'Rosemont–La Petite-Patrie', fr:'Rosemont–La Petite-Patrie'}, season:'winter', mood:'dusk', style:'brick', lm:'market',
+     fact:{en:'The sidewalks of Plaza Saint-Hubert are covered by a long glass canopy.',
+           fr:'Les trottoirs de la Plaza Saint-Hubert sont couverts d’une longue marquise de verre.'}},
+    {id:'beaubien', name:'Beaubien', station:'Beaubien', area:{en:'Rosemont–La Petite-Patrie', fr:'Rosemont–La Petite-Patrie'}, season:'fall', mood:'morning', style:'brick', lm:'market',
+     fact:{en:'Beaubien station is on the orange line, one stop from Jean-Talon.',
+           fr:'La station Beaubien est sur la ligne orange, à un arrêt de Jean-Talon.'}},
+    {id:'villeray', name:'Villeray', area:{en:'Villeray', fr:'Villeray'}, season:'summer', mood:'night', style:'triplex', lm:'campanile',
+     fact:{en:'Villeray is full of duplexes and triplexes with outdoor staircases.',
+           fr:'Villeray est rempli de duplex et de triplex aux escaliers extérieurs.'}},
+    {id:'castelnau', name:'Rue De Castelnau', area:{en:'Villeray', fr:'Villeray'}, season:'spring', mood:'day', style:'brick', lm:'fountain',
+     fact:{en:'Rue De Castelnau is a little street of cafés and grocers near the market.',
+           fr:'La rue De Castelnau est une petite rue de cafés et d’épiceries près du marché.'}},
+    {id:'beaubienrue', name:'Rue Beaubien Est', area:{en:'Rosemont', fr:'Rosemont'}, season:'winter', mood:'morning', style:'brick', lm:'botanic',
+     fact:{en:'Rue Beaubien crosses Rosemont from west to east.',
+           fr:'La rue Beaubien traverse Rosemont d’ouest en est.'}},
+    {id:'maisonneuvepark', name:'Parc Maisonneuve', area:{en:'Rosemont', fr:'Rosemont'}, season:'summer', mood:'golden', style:'park', lm:'olympic', water:true,
+     fact:{en:'Parc Maisonneuve is a huge park right beside the Botanical Garden.',
+           fr:'Le parc Maisonneuve est un immense parc juste à côté du Jardin botanique.'}},
+    {id:'masson', name:'Promenade Masson', area:{en:'Old Rosemont', fr:'Vieux-Rosemont'}, season:'spring', mood:'morning', style:'brick', lm:'botanic',
+     fact:{en:'Rue Masson is the main street of Old Rosemont.',
+           fr:'La rue Masson est la rue principale du Vieux-Rosemont.'}},
+    {id:'rosemontst', name:'Rosemont', station:'Rosemont', area:{en:'Rosemont', fr:'Rosemont'}, season:'winter', mood:'dusk', style:'brick', lm:'fountain',
+     fact:{en:'Rosemont station is on the orange line, between Laurier and Beaubien.',
+           fr:'La station Rosemont est sur la ligne orange, entre Laurier et Beaubien.'}},
+    {id:'angus', name:'Technopôle Angus', area:{en:'Rosemont', fr:'Rosemont'}, season:'fall', mood:'day', style:'brick', lm:'church',
+     fact:{en:'The Angus Shops once built railway cars here; today it is a neighbourhood.',
+           fr:'Les usines Angus construisaient ici des wagons; c’est aujourd’hui un quartier.'}},
+    {id:'viau', name:'Viau', station:'Viau', area:{en:'Hochelaga-Maisonneuve', fr:'Hochelaga-Maisonneuve'}, season:'spring', mood:'golden', style:'brick', lm:'olympic',
+     fact:{en:'Viau is a green line station beside the Olympic Park.',
+           fr:'Viau est une station de la ligne verte à côté du Parc olympique.'}},
+    {id:'pieix', name:'Boulevard Pie-IX', area:{en:'Hochelaga-Maisonneuve', fr:'Hochelaga-Maisonneuve'}, season:'fall', mood:'morning', style:'brick', lm:'church',
+     fact:{en:'Boulevard Pie-IX runs right past the Olympic Stadium.',
+           fr:'Le boulevard Pie-IX passe juste devant le Stade olympique.'}},
+    {id:'biodome', name:'Biodôme', area:{en:'Olympic Park', fr:'Parc olympique'}, season:'winter', mood:'day', style:'glass', lm:'olympic',
+     fact:{en:'The Biodôme fills the old Olympic velodrome with a rainforest and a seashore.',
+           fr:'Le Biodôme remplit l’ancien vélodrome olympique d’une forêt tropicale et d’un bord de mer.'}},
+    {id:'ontario', name:'Promenade Ontario', area:{en:'Hochelaga-Maisonneuve', fr:'Hochelaga-Maisonneuve'}, season:'winter', mood:'dusk', style:'brick', lm:'dome',
+     fact:{en:'Rue Ontario is the lively main street of Hochelaga-Maisonneuve.',
+           fr:'La rue Ontario est l’artère animée d’Hochelaga-Maisonneuve.'}},
+    {id:'marchemaisonneuve', name:'Marché Maisonneuve', area:{en:'Hochelaga-Maisonneuve', fr:'Hochelaga-Maisonneuve'}, season:'summer', mood:'day', style:'greystone', lm:'market',
+     fact:{en:'The grand building of Maisonneuve Market opened in 1914.',
+           fr:'Le grand édifice du marché Maisonneuve a ouvert en 1914.'}},
+    {id:'visitation', name:'Île de la Visitation', area:{en:'Ahuntsic', fr:'Ahuntsic'}, season:'summer', mood:'golden', style:'park', lm:'church', water:true,
+     fact:{en:'Île de la Visitation keeps the ruins of old mills on the Rivière des Prairies.',
+           fr:'L’île de la Visitation garde les ruines de vieux moulins sur la rivière des Prairies.'}},
+    {id:'gouin', name:'Boulevard Gouin', area:{en:'Ahuntsic', fr:'Ahuntsic'}, season:'fall', mood:'golden', style:'brick', lm:'church', water:true,
+     fact:{en:'Boulevard Gouin is the longest street on the island of Montréal.',
+           fr:'Le boulevard Gouin est la plus longue rue de l’île de Montréal.'}},
+    {id:'henribourassa', name:'Henri-Bourassa', station:'Henri-Bourassa', area:{en:'Ahuntsic', fr:'Ahuntsic'}, season:'winter', mood:'dusk', style:'brick', lm:'fountain',
+     fact:{en:'Henri-Bourassa was the end of the orange line until it reached Laval in 2007.',
+           fr:'Henri-Bourassa a été le terminus de la ligne orange jusqu’à son arrivée à Laval en 2007.'}},
+    {id:'fleury', name:'Rue Fleury', area:{en:'Ahuntsic', fr:'Ahuntsic'}, season:'spring', mood:'day', style:'brick', lm:'belltower',
+     fact:{en:'Rue Fleury is the main shopping street of Ahuntsic.',
+           fr:'La rue Fleury est la principale rue commerçante d’Ahuntsic.'}},
+    {id:'eglisevisitation', name:'Église de la Visitation', area:{en:'Sault-au-Récollet', fr:'Sault-au-Récollet'}, season:'fall', mood:'morning', style:'greystone', lm:'church', water:true,
+     fact:{en:'Built in the 1750s, it is the oldest church still standing on the island of Montréal.',
+           fr:'Bâtie dans les années 1750, c’est la plus vieille église encore debout sur l’île de Montréal.'}},
+    {id:'fredericback', name:'Parc Frédéric-Back', area:{en:'Saint-Michel', fr:'Saint-Michel'}, season:'summer', mood:'day', style:'park', lm:'festival',
+     fact:{en:'Parc Frédéric-Back was a quarry, then a dump, and is now a big park.',
+           fr:'Le parc Frédéric-Back a été une carrière, puis un dépotoir, avant de devenir un grand parc.'}},
+    {id:'bdstmichel', name:'Boulevard Saint-Michel', area:{en:'Saint-Michel', fr:'Saint-Michel'}, season:'winter', mood:'day', style:'brick', lm:'church',
+     fact:{en:'Boulevard Saint-Michel crosses the whole neighbourhood from south to north.',
+           fr:'Le boulevard Saint-Michel traverse tout le quartier du sud au nord.'}},
+    {id:'tohu', name:'La TOHU', area:{en:'Saint-Michel', fr:'Saint-Michel'}, season:'summer', mood:'night', style:'glass', lm:'festival',
+     fact:{en:'La TOHU is a round hall built for circus shows.',
+           fr:'La TOHU est une salle ronde construite pour les spectacles de cirque.'}},
+    {id:'cirque', name:'École nationale de cirque', area:{en:'Saint-Michel', fr:'Saint-Michel'}, season:'spring', mood:'golden', style:'glass', lm:'fountain',
+     fact:{en:'Acrobats from around the world train at Montréal’s National Circus School.',
+           fr:'Des acrobates du monde entier s’entraînent à l’École nationale de cirque de Montréal.'}},
+    {id:'stmichel', name:'Saint-Michel', station:'Saint-Michel', area:{en:'Saint-Michel', fr:'Saint-Michel'}, season:'fall', mood:'morning', style:'brick', lm:'church',
+     fact:{en:'Saint-Michel is the end of the blue line.',
+           fr:'Saint-Michel est le terminus de la ligne bleue.'}},
+    {id:'sherbrookeouest', name:'Rue Sherbrooke Ouest', area:{en:'Notre-Dame-de-Grâce', fr:'Notre-Dame-de-Grâce'}, season:'winter', mood:'dusk', style:'greystone', lm:'oratory',
+     fact:{en:'Rue Sherbrooke crosses most of the island, about 30 km from end to end.',
+           fr:'La rue Sherbrooke traverse presque toute l’île, environ 30 km d’un bout à l’autre.'}},
+    {id:'westmountpark', name:'Parc Westmount', area:{en:'Westmount', fr:'Westmount'}, season:'spring', mood:'morning', style:'victorian', lm:'oratory', water:true,
+     fact:{en:'The library in Westmount Park opened in 1899.',
+           fr:'La bibliothèque du parc Westmount a ouvert en 1899.'}},
+    {id:'monkland', name:'Avenue Monkland', area:{en:'Notre-Dame-de-Grâce', fr:'Notre-Dame-de-Grâce'}, season:'summer', mood:'golden', style:'brick', lm:'church',
+     fact:{en:'Avenue Monkland is the café street of Notre-Dame-de-Grâce.',
+           fr:'L’avenue Monkland est la rue des cafés de Notre-Dame-de-Grâce.'}},
+    {id:'westmountsq', name:'Westmount Square', area:{en:'Westmount', fr:'Westmount'}, season:'fall', mood:'dusk', style:'glass', lm:'pvm',
+     fact:{en:'The black towers of Westmount Square were designed by Ludwig Mies van der Rohe.',
+           fr:'Les tours noires de Westmount Square ont été conçues par Ludwig Mies van der Rohe.'}},
+    {id:'vendome', name:'Vendôme', station:'Vendôme', area:{en:'Notre-Dame-de-Grâce', fr:'Notre-Dame-de-Grâce'}, season:'winter', mood:'morning', style:'brick', lm:'dome',
+     fact:{en:'At Vendôme, the métro meets commuter trains.',
+           fr:'À Vendôme, le métro rejoint les trains de banlieue.'}},
+    {id:'beaudry', name:'Beaudry', station:'Beaudry', area:{en:'Le Village', fr:'Le Village'}, season:'summer', mood:'dusk', style:'triplex', lm:'garland',
+     fact:{en:'The entrance of Beaudry station wears the rainbow colours of the Village.',
+           fr:'L’entrée de la station Beaudry arbore les couleurs arc-en-ciel du Village.'}},
+    {id:'theatrestdenis', name:'Théâtre Saint-Denis', area:{en:'Latin Quarter', fr:'Quartier latin'}, season:'fall', mood:'night', style:'greystone', lm:'belltower',
+     fact:{en:'Théâtre Saint-Denis has put on shows since 1916.',
+           fr:'Le Théâtre Saint-Denis présente des spectacles depuis 1916.'}},
+    {id:'stdenissud', name:'Rue Saint-Denis Sud', area:{en:'Latin Quarter', fr:'Quartier latin'}, season:'spring', mood:'golden', style:'victorian', lm:'belltower',
+     fact:{en:'Students from UQAM fill the terraces of the Latin Quarter.',
+           fr:'Les étudiants de l’UQAM remplissent les terrasses du Quartier latin.'}},
+    {id:'grandebiblio', name:'Grande Bibliothèque', area:{en:'Latin Quarter', fr:'Quartier latin'}, season:'fall', mood:'day', style:'glass', lm:'fountain',
+     fact:{en:'The Grande Bibliothèque, opened in 2005, lends books to all of Québec.',
+           fr:'La Grande Bibliothèque, ouverte en 2005, prête des livres à tout le Québec.'}},
+    {id:'emiliegamelin', name:'Parc Émilie-Gamelin', area:{en:'Latin Quarter', fr:'Quartier latin'}, season:'winter', mood:'night', style:'brick', lm:'festival',
+     fact:{en:'Parc Émilie-Gamelin sits right beside Berri-UQAM station.',
+           fr:'Le parc Émilie-Gamelin est juste à côté de la station Berri-UQAM.'}},
+    {id:'tranquille', name:'Esplanade Tranquille', area:{en:'Quartier des spectacles', fr:'Quartier des spectacles'}, season:'summer', mood:'golden', style:'glass', lm:'festival',
+     fact:{en:'Esplanade Tranquille is a public square with a skating rink in winter.',
+           fr:'L’esplanade Tranquille est une place publique avec une patinoire en hiver.'}},
+    {id:'jazz', name:'Rue Jeanne-Mance', area:{en:'Quartier des spectacles', fr:'Quartier des spectacles'}, season:'summer', mood:'night', style:'glass', lm:'festival',
+     fact:{en:'Every summer the district hosts one of the biggest jazz festivals in the world.',
+           fr:'Chaque été, le quartier accueille l’un des plus grands festivals de jazz au monde.'}},
+    {id:'placefestivals', name:'Place des Festivals', area:{en:'Quartier des spectacles', fr:'Quartier des spectacles'}, season:'summer', mood:'night', style:'glass', lm:'fountain',
+     fact:{en:'In summer, hundreds of fountain jets dance in Place des Festivals.',
+           fr:'L’été, des centaines de jets d’eau dansent sur la place des Festivals.'}},
+    {id:'mac', name:'Musée d’art contemporain', area:{en:'Quartier des spectacles', fr:'Quartier des spectacles'}, season:'spring', mood:'day', style:'glass', lm:'church',
+     fact:{en:'Canada’s first museum of contemporary art opened in Montréal in 1964.',
+           fr:'Le premier musée d’art contemporain du Canada a ouvert à Montréal en 1964.'}},
+    {id:'stlaurentst', name:'Saint-Laurent', station:'Saint-Laurent', area:{en:'Quartier des spectacles', fr:'Quartier des spectacles'}, season:'fall', mood:'dusk', style:'glass', lm:'belltower',
+     fact:{en:'Saint-Laurent station is on the green line, under the festival district.',
+           fr:'La station Saint-Laurent est sur la ligne verte, sous le quartier des festivals.'}}
   ];
   var COUNT = P.length - 1;
 
@@ -4507,7 +4809,23 @@ window.Core = (function(){
   }
 
   var current = null;
-  function forStop(stop){ return P[((Math.max(1, stop) - 1) % COUNT) + 1]; }
+  /* Past the last place the tour goes round again, a season and a time of day later, so the
+     same corner looks new (winter places stay snowy: the plow needs its snow). */
+  var LAP_SEASON = {spring:'summer', summer:'fall', fall:'winter', winter:'winter'};
+  var LAP_MOOD = {morning:'golden', day:'dusk', golden:'night', dusk:'morning', night:'day'};
+  var lapCache = {};
+  function forStop(stop){
+    var i = Math.max(1, stop), base = P[((i - 1) % COUNT) + 1], lap = Math.floor((i - 1)/COUNT);
+    if(!lap) return base;
+    var key = base.id + '#' + lap;
+    if(!lapCache[key]){
+      var v = {}, k;
+      for(k in base) v[k] = base[k];
+      for(k = 0; k < lap; k++){ v.season = LAP_SEASON[v.season] || v.season; v.mood = LAP_MOOD[v.mood] || v.mood; }
+      lapCache[key] = v;
+    }
+    return lapCache[key];
+  }
   /* The daily puzzle tours the city too: a different place each day. */
   function forDay(dayIndex){ return P[(((dayIndex*7) % COUNT) + COUNT) % COUNT + 1]; }
   function enter(place){
@@ -11123,7 +11441,7 @@ window.SignLogic = (function(){
     // turned to the camera like the houses. They face right in the painting, so anyone
     // walking left is mirrored; a small bounce stands in for their steps.
     var FOLK = [{r:[106, 8, 128, 240], v:1.25, z:0.35}, {r:[450, 16, 123, 232], v:0.75, z:0.9}, {r:[788, 9, 129, 239], v:1.4, z:0.35},
-                {r:[105, 276, 130, 228], v:3.1, z:0.9, run:1}, {r:[419, 265, 185, 239], v:1.0, z:0.35}, {r:[749, 268, 206, 236], v:1.15, z:0.9}];
+                {r:[105, 276, 130, 228], v:3.1, z:0.9, run:1, face:-1}, {r:[419, 265, 185, 239], v:1.0, z:0.35}, {r:[749, 268, 206, 236], v:1.15, z:0.9}];
     var walkers = [], FOLK_R = 24;
     (function(){
       try {
@@ -11145,22 +11463,62 @@ window.SignLogic = (function(){
               var dir = k % 2 ? -1 : 1;
               g.position.set(masc.position.x - FOLK_R + 8 + k*FOLK_R*2/FOLK.length, 0.03, f.z);
               scene.add(g);
-              walkers.push({g:g, card:card, dir:dir, v:f.v, run:!!f.run, ph:k*1.3});
+              walkers.push({g:g, card:card, dir:dir, face:f.face || 1, v:f.v, run:!!f.run, ph:k*1.3});
             });
             HOME_SKY.folk = true;
+            loadWalks();
           } catch(e){}
         };
         im.src = 'assets/ui/people.webp';
       } catch(e){}
     })();
+    /* The player's painted walk cycles (assets/ui/walk_<name>.webp): each person in a few steps,
+       lined up on one ground line, all facing right. Once a person's strip loads, their still
+       picture is swapped for the steps, played by the distance walked so their feet never slide,
+       a step every so often like stop-motion clay. A person with no strip keeps the little bounce. */
+    var WALKS = [{k:0, file:'walk_shopper', n:4, cw:137, ch:256, anchor:0.5099, step:0.42, v:1.5}];
+    function loadWalks(){
+      WALKS.forEach(function(W0){
+        var wk = walkers[W0.k]; if(!wk) return;
+        try {
+          var im2 = new Image();
+          im2.onload = function(){
+            if(gone) return;
+            try {
+              var tx = new THREE.Texture(im2); if(FX.pbr) tx.encoding = THREE.sRGBEncoding; tx.anisotropy = 4; tx.needsUpdate = true;
+              var m2 = new THREE.MeshBasicMaterial({map:tx, transparent:true, alphaTest:0.04, depthWrite:true, color:new THREE.Color(0.9, 0.88, 0.95)});
+              var h = 2.05*W0.ch/(W0.ch - 8), w = h*W0.cw/W0.ch, geos = [], f;
+              for(f = 0; f < W0.n; f++){
+                var gq = new THREE.PlaneGeometry(w, h);
+                gq.translate(-(W0.anchor - 0.5)*w, h/2 - h*4/W0.ch, 0);       // the head over the spot, the feet on the ground
+                var uv2 = gq.attributes.uv, U0 = f/W0.n, U1 = (f + 1)/W0.n;
+                uv2.setXY(0, U0, 1); uv2.setXY(1, U1, 1); uv2.setXY(2, U0, 0); uv2.setXY(3, U1, 0); uv2.needsUpdate = true;
+                geos.push(gq);
+              }
+              wk.card.material = m2; wk.card.geometry = geos[0];
+              wk.frames = geos; wk.stepLen = W0.step; wk.dist = W0.k*0.37; wk.v = W0.v; wk.face = 1;
+              HOME_SKY.walks = (HOME_SKY.walks || 0) + 1;
+            } catch(e){}
+          };
+          im2.src = 'assets/ui/' + W0.file + '.webp';
+        } catch(e){}
+      });
+    }
     function moveWalkers(dt){
       for(var i = 0; i < walkers.length; i++){
         var wk = walkers[i], g = wk.g, cx = masc.position.x;
         g.position.x += wk.dir*wk.v*dt;
         if(g.position.x > cx + FOLK_R) g.position.x -= FOLK_R*2;               // off one edge, back in at the other
         if(g.position.x < cx - FOLK_R) g.position.x += FOLK_R*2;
+        wk.card.rotation.y = camYaw; wk.card.scale.x = wk.dir*wk.face;   // always facing the way they go
+        if(wk.frames){                                                      // real steps, by the distance walked
+          wk.dist += wk.v*dt;
+          var fr = wk.frames[Math.floor(wk.dist/wk.stepLen) % wk.frames.length];
+          if(wk.card.geometry !== fr) wk.card.geometry = fr;
+          wk.card.position.y = 0; wk.card.rotation.z = 0;
+          continue;
+        }
         var step = wk.run ? 9 : 6.5;
-        wk.card.rotation.y = camYaw; wk.card.scale.x = wk.dir;
         wk.card.position.y = Math.abs(Math.sin(t0*step + wk.ph))*(wk.run ? 0.16 : 0.07);
         wk.card.rotation.z = Math.sin(t0*step + wk.ph)*0.025*wk.dir;
       }
@@ -12557,7 +12915,7 @@ window.SignLogic = (function(){
     },
     quality:function(){ return q.level; },
     onQuality:function(fn){ q.onChange = fn; },
-    available:available, vehicle:vehicle, cone:cone, house:house, tower:tower, STYLE:STYLE, lotView:lotView, trafficView:trafficView, homeView:homeView, fronts:function(){ var f = PAINTED.houses, sh = PAINTED.shops; return {ready:!!f.tex, bad:!!f.bad, shops:{ready:!!sh.tex, bad:!!sh.bad}, skyline:HOME_SKY.ready, folk:!!HOME_SKY.folk}; }, findView:findView, runView:runView, bmxRider:bmxRider, riderPreview:riderPreview,
+    available:available, vehicle:vehicle, cone:cone, house:house, tower:tower, STYLE:STYLE, lotView:lotView, trafficView:trafficView, homeView:homeView, fronts:function(){ var f = PAINTED.houses, sh = PAINTED.shops; return {ready:!!f.tex, bad:!!f.bad, shops:{ready:!!sh.tex, bad:!!sh.bad}, skyline:HOME_SKY.ready, folk:!!HOME_SKY.folk, walks:HOME_SKY.walks || 0}; }, findView:findView, runView:runView, bmxRider:bmxRider, riderPreview:riderPreview,
     bake:bake, sprite:sprite, drawSprite:drawSprite, setBudget:setBudget, KX:KX, KY:KY, ROOF:ROOF, ROOFBOX:ROOFBOX,
     landmark:landmark, landmarkSprite:landmarkSprite, addLandmark:addLandmark,
     setFX:setFX, fx:function(){ return FX.tier; }, fxVersion:function(){ return FX.version; }, fxDebug:FXDBG,
@@ -12827,7 +13185,8 @@ window.SignLogic = (function(){
        has its own colours and art. */
     var TILES = ['#173764', '#1f4a3c', '#4a2f24', '#33285a', '#4a2430', '#1f4650', '#3a3f4c', '#5a3a1f'];
     function paintStatic(c){
-      var PL = window.Places, place = PL.current(), ti = place ? PL.list.indexOf(place) % TILES.length : 0;
+      var PL = window.Places, place = PL.current(), ti = 0, k;
+      if(place) for(k = 0; k < PL.list.length; k++) if(PL.list[k] && PL.list[k].id === place.id){ ti = k % TILES.length; break; }   // by id: the second tour hands out seasonal copies
       var g = c.createLinearGradient(0, 0, 0, G.H);
       g.addColorStop(0, TILES[ti]); g.addColorStop(1, PL.mix(TILES[ti], '#050a16', .45));
       c.fillStyle = g; c.fillRect(0, 0, G.W, G.H);
@@ -14646,7 +15005,7 @@ window.SignLogic = (function(){
 
   /* ---------- content: districts and stops ---------- */
   var DISTRICTS = [{
-    id:'downtown', nameKey:'d1', subKey:'d1sub', stops:25,
+    id:'downtown', nameKey:'d1', subKey:'d1sub', stops:225,
     landmarkKey:'pc1', postcardKey:'pc1txt',
     sky:['#9fc4e4','#dce9f5'], brick:'#9b4838'
   }];
@@ -14659,11 +15018,34 @@ window.SignLogic = (function(){
        Stops 12 to 25 a sawtooth: hard stops at 12, 16, 19 and 23 (a
                       game's level 5 or 10 is its hard level), each
                       followed by a lighter stop, and the finale at 25.
-     Each entry is [game, that game's level number]. Past the district the
-     route repeats, a little harder each lap. */
+     Stops 26 to 125 tour twenty more neighbourhoods, each place matched to its
+       game; stops 126 to 225 go round the city again in other seasons, harder.
+       Two hard stops never come one after the other (content/tour2.py).
+     Each entry is [game, that game's level number]. Past the end the route
+     repeats, a little harder each lap. */
   var ROUTE = [['bus',1],['metro',1],['signs',1],['traffic',1],['run',1],['plow',1],['find',1],['metro',2],['bus',3],['signs',3],
                ['traffic',3],['plow',5],['metro',4],['run',2],['find',4],['signs',5],['traffic',4],['metro',6],['bus',5],['plow',6],
-               ['signs',6],['run',3],['metro',10],['find',6],['bus',6]];
+               ['signs',6],['run',3],['metro',10],['find',6],['bus',6],['signs',7],['plow',7],['find',7],['traffic',5],['bus',7],
+               ['traffic',6],['run',4],['signs',8],['plow',8],['bus',8],['bus',9],['signs',9],['metro',11],['find',8],['traffic',7],
+               ['signs',10],['traffic',8],['run',5],['plow',9],['run',6],['traffic',9],['bus',10],['signs',11],['traffic',10],['traffic',11],
+               ['plow',10],['bus',11],['find',9],['run',7],['metro',12],['metro',13],['find',10],['signs',12],['run',8],['traffic',12],
+               ['run',9],['bus',12],['metro',14],['find',11],['plow',11],['run',10],['metro',15],['find',12],['bus',13],['signs',13],
+               ['traffic',13],['traffic',14],['run',11],['signs',14],['find',13],['metro',16],['traffic',15],['bus',14],['find',14],['plow',12],
+               ['find',15],['traffic',16],['bus',15],['run',12],['signs',15],['traffic',17],['plow',13],['metro',17],['signs',16],['bus',16],
+               ['plow',14],['run',13],['find',16],['metro',18],['bus',17],['metro',19],['bus',18],['signs',17],['plow',15],['find',17],
+               ['run',14],['bus',19],['metro',20],['find',18],['signs',18],['run',15],['plow',16],['signs',19],['find',19],['metro',21],
+               ['plow',17],['find',20],['traffic',18],['bus',20],['metro',22],['metro',23],['bus',21],['traffic',19],['signs',20],['find',21],
+               ['run',16],['traffic',20],['signs',21],['find',22],['metro',24],['bus',22],['metro',25],['signs',22],['traffic',21],['run',17],
+               ['plow',18],['find',23],['metro',26],['bus',23],['signs',23],['traffic',22],['plow',19],['metro',27],['run',18],['find',24],
+               ['signs',24],['traffic',23],['metro',28],['bus',24],['plow',20],['signs',26],['run',19],['metro',29],['find',25],['bus',26],
+               ['signs',27],['plow',21],['find',26],['traffic',24],['bus',27],['traffic',25],['run',20],['signs',28],['plow',22],['bus',28],
+               ['bus',29],['signs',29],['metro',30],['find',27],['traffic',26],['signs',30],['traffic',27],['run',21],['plow',23],['run',22],
+               ['traffic',28],['bus',30],['signs',31],['traffic',29],['traffic',30],['plow',24],['bus',31],['find',28],['run',23],['metro',31],
+               ['metro',32],['find',29],['signs',32],['run',24],['traffic',31],['run',25],['bus',32],['metro',33],['find',30],['plow',26],
+               ['run',26],['metro',34],['find',31],['bus',33],['signs',33],['traffic',32],['traffic',33],['run',27],['signs',34],['find',32],
+               ['metro',35],['traffic',34],['bus',34],['find',33],['plow',27],['find',34],['traffic',35],['bus',36],['run',28],['signs',35],
+               ['traffic',36],['plow',28],['metro',36],['signs',36],['bus',37],['plow',29],['run',29],['find',35],['metro',37],['bus',38],
+               ['metro',38],['bus',39],['signs',37],['plow',30],['find',36]];
   /* Levels from the update server. The route above is built in; a newer one
      can come from levels.json in the update repo. The game fetches it quietly,
      checks every entry, keeps it, and plays it from the next start. So levels
@@ -14733,7 +15115,7 @@ window.SignLogic = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 47;
+  var APP_VERSION = 48;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -14761,8 +15143,28 @@ window.SignLogic = (function(){
   ];
   var CHEST_COINS = [60, 80, 100, 120, 200];
   var TAU = Math.PI*2;
+  /* Zones 6 to 25 are neighbourhoods of their own; zones 26 to 45 are the second tour of zones
+     1 to 20 (shown with a "II"). Their looks come from the first five, by kind. */
+  var ZONES2 = [{en: 'Old Montréal', fr: 'Vieux-Montréal', kind: 'city'}, {en: 'Old Port', fr: 'Vieux-Port', kind: 'river'}, {en: 'Downtown', fr: 'Centre-ville', kind: 'city'}, {en: 'Mount Royal', fr: 'Mont Royal', kind: 'park'}, {en: 'Plateau summer', fr: 'Plateau en été', kind: 'festival'}, {en: 'Saint-Henri', fr: 'Saint-Henri', kind: 'city'}, {en: 'Lachine Canal', fr: 'Canal de Lachine', kind: 'river'}, {en: 'Verdun', fr: 'Verdun', kind: 'river'}, {en: 'Lachine', fr: 'Lachine', kind: 'river'}, {en: 'Île Notre-Dame', fr: 'Île Notre-Dame', kind: 'islands'}, {en: 'Côte-des-Neiges', fr: 'Côte-des-Neiges', kind: 'city'}, {en: 'Outremont', fr: 'Outremont', kind: 'city'}, {en: 'Petite-Patrie', fr: 'Petite-Patrie', kind: 'festival'}, {en: 'Rosemont', fr: 'Rosemont', kind: 'park'}, {en: 'Hochelaga', fr: 'Hochelaga', kind: 'city'}, {en: 'Ahuntsic', fr: 'Ahuntsic', kind: 'park'}, {en: 'Saint-Michel', fr: 'Saint-Michel', kind: 'park'}, {en: 'Westmount and NDG', fr: 'Westmount et NDG', kind: 'city'}, {en: 'Latin Quarter', fr: 'Quartier latin', kind: 'festival'}, {en: 'Festival square', fr: 'Place des festivals', kind: 'festival'}];
   function zoneOf(stop){ return Math.floor((Math.max(1, stop) - 1)/5); }
-  function zoneDef(z){ return ZONES[((z % ZONES.length) + ZONES.length) % ZONES.length]; }   // a longer route from the update server goes round the looks again
+  var zoneCache = {};
+  function zoneDef(z){
+    z = Math.max(0, z);
+    if(zoneCache[z]) return zoneCache[z];
+    var per = ZONES.length + ZONES2.length, base = z % per, Z, src;
+    if(base < ZONES.length){ src = ZONES[base]; Z = {key:src.key, kind:src.kind, col:src.col, deep:src.deep}; }
+    else {
+      var e = ZONES2[base - ZONES.length];
+      src = ZONES.filter(function(q){ return q.kind === e.kind; })[0] || ZONES[0];
+      Z = {name:e, kind:e.kind, col:src.col, deep:src.deep};
+    }
+    Z.lap = Math.floor(z/per);
+    return (zoneCache[z] = Z);
+  }
+  function zoneName(z){
+    var Z = zoneDef(z), nm = Z.name ? (C.save.lang === 'fr' ? Z.name.fr : Z.name.en) : C.t(Z.key);
+    return Z.lap ? nm + ' ' + ['', 'II', 'III', 'IV', 'V'][Math.min(Z.lap, 4)] : nm;
+  }
   function chestCoins(z){ return CHEST_COINS[Math.min(z, CHEST_COINS.length - 1)]; }
   function stopX(i){ return G.W/2 + Math.sin(i*0.82)*map.amp; }
   function stopY0(i){ return map.bottom - (i - 1)*map.spacing - zoneOf(i)*map.gap; }   // before scrolling
@@ -15128,6 +15530,8 @@ window.SignLogic = (function(){
     clearTimeout(placeTimer); placeTag.classList.remove('show');
     if(!p) return;
     placeTag.querySelector('b').textContent = Places.name(p);
+    var nmLen = Places.name(p).length;                         // the longest names step down a size so they stay whole
+    placeTag.querySelector('b').style.fontSize = nmLen > 27 ? '15px' : nmLen > 21 ? '17.5px' : '';
     placeTag.querySelector('.ar').textContent = Places.area(p) === Places.name(p) ? '' : Places.area(p);
     placeTag.querySelector('p').textContent = Places.fact(p);
     var ph = placeTag.querySelector('.ph'), src = Places.photoSrc(p);
@@ -15453,6 +15857,7 @@ window.SignLogic = (function(){
       return true;
     });
     map.scenery = settleScenery(items, keepOut);
+    map.marks.forEach(function(mk){ paintedMark(mk.lm); });     // fetch the paintings now, not when each scrolls into view
   }
   /* Everything is laid out once where it will be drawn, then anything that would overlap
      something already placed is left out: landmarks, stops, their names, gift chests and the
@@ -15463,15 +15868,25 @@ window.SignLogic = (function(){
   function settleScenery(items, keepOut){
     var W = G.W, fixed = [], placed = [], parks = [], d = DISTRICTS[0], si;
     function hit(a, b){ return a[0] < b[2] - 2 && a[2] > b[0] + 2 && a[1] < b[3] - 2 && a[3] > b[1] + 2; }
-    (map.marks || []).forEach(function(mk){ var x = mk.side ? W - 58 : 58; fixed.push([x - 46, mk.y - 86, x + 46, mk.y + 32]); });
-    (map.chests || []).forEach(function(ch){ fixed.push([ch.x - 32, ch.y - 42, ch.x + 32, ch.y + 22]); });
-    if(map.startSign) fixed.push([map.startSign.x - 36, map.startSign.y - 62, map.startSign.x + 36, map.startSign.y + 6]);
-    ((map.feat && map.feat.ponds) || []).forEach(function(pd){ fixed.push([pd.x - pd.rx*1.3, pd.y - pd.ry*1.6, pd.x + pd.rx*1.3, pd.y + pd.ry*1.5]); });
+    // boxes are filed in bands 200 high, so a long route only compares neighbours
+    function file(list, b){ list.push(b); for(var k = Math.floor(b[1]/200); k <= Math.floor(b[3]/200); k++){ var L = (list.bands = list.bands || {})[k] || (list.bands[k] = []); L.push(b); } }
+    function near(list, b){
+      var out = [], k, seen = [];
+      for(k = Math.floor(b[1]/200) - 1; k <= Math.floor(b[3]/200) + 1; k++){
+        var L = list.bands && list.bands[k]; if(!L) continue;
+        for(var j = 0; j < L.length; j++) if(seen.indexOf(L[j]) < 0){ seen.push(L[j]); out.push(L[j]); }
+      }
+      return out;
+    }
+    (map.marks || []).forEach(function(mk){ var x = mk.side ? W - 58 : 58; file(fixed, [x - 46, mk.y - 86, x + 46, mk.y + 32]); });
+    (map.chests || []).forEach(function(ch){ file(fixed, [ch.x - 32, ch.y - 42, ch.x + 32, ch.y + 22]); });
+    if(map.startSign) file(fixed, [map.startSign.x - 36, map.startSign.y - 62, map.startSign.x + 36, map.startSign.y + 6]);
+    ((map.feat && map.feat.ponds) || []).forEach(function(pd){ file(fixed, [pd.x - pd.rx*1.3, pd.y - pd.ry*1.6, pd.x + pd.rx*1.3, pd.y + pd.ry*1.5]); });
     for(si = 1; si <= d.stops; si++){
       var sx = stopX(si), sy = stopY0(si), r = 31, nm = Places.name(Places.forStop(si)) || '';
-      fixed.push([sx - r - 4, sy - r - 8, sx + r + 4, sy + r + 34]);                       // the stop and its stars
+      file(fixed, [sx - r - 4, sy - r - 8, sx + r + 4, sy + r + 34]);                       // the stop and its stars
       var lw = Math.min(130, nm.length*6.4 + 14), lx = sx > W/2 ? sx - r - 8 - lw : sx + r + 8;
-      if(nm) fixed.push([lx - 3, sy - 13, lx + lw + 3, sy + 13]);                          // its name
+      if(nm) file(fixed, [lx - 3, sy - 13, lx + lw + 3, sy + 13]);                          // its name
     }
     function drawX(it){                                // the same placement drawScenery uses
       if(it.abs) return it.x;
@@ -15492,18 +15907,18 @@ window.SignLogic = (function(){
       var it = o.it, x = drawX(it), bx;
       if(it.kind === 'park'){
         bx = [x - 52*it.s, it.y - 22, x + 52*it.s, it.y + 32];
-        if(fixed.some(function(f){ return hit(bx, f); })) return;
-        parks.push(bx); it.dx = x; keep.push(o); return;
+        if(near(fixed, bx).some(function(f){ return hit(bx, f); })) return;
+        file(parks, bx); it.dx = x; keep.push(o); return;
       }
       if(it.islet){ it.dx = x; keep.push(o); return; }                  // islets keep to their own little islands
       var hw = (HALFW[it.kind] || 20)*it.s*0.86, h = (PROP_H[it.kind] || 40)*it.s;
       bx = [x - hw, it.y - h*0.72, x + hw, it.y + 6];
-      if(fixed.some(function(f){ return hit(bx, f); })) return;
-      if(placed.some(function(f){ return hit(bx, f); })) return;
+      if(near(fixed, bx).some(function(f){ return hit(bx, f); })) return;
+      if(near(placed, bx).some(function(f){ return hit(bx, f); })) return;
       var big = PROP_RANK[it.kind] != null && PROP_RANK[it.kind] <= 1;
-      if(big && parks.some(function(f){ return hit(bx, f); })) return;  // trees and lamps may stand in a pocket park, buildings may not
+      if(big && near(parks, bx).some(function(f){ return hit(bx, f); })) return;  // trees and lamps may stand in a pocket park, buildings may not
       if(x - hw < -6 || x + hw > W + 6) return;                          // never cut off at the edge of the screen
-      placed.push(bx); it.dx = x; keep.push(o);
+      file(placed, bx); it.dx = x; keep.push(o);
     });
     keep.sort(function(a, b){ return a.n - b.n; });
     return keep.map(function(o){ return o.it; });
@@ -16107,7 +16522,7 @@ window.SignLogic = (function(){
   var RIB_INK = {ribbon_red:'#7a1424', ribbon_blue:'#1b4a8a', ribbon_green:'#145a24'};
   function drawRibbon(c, zi, y){
     var Z = zoneDef(zi), zn = map.zones[zi], locked = zn.first > C.save.reached;
-    var txt = C.t('zoneN').replace('{n}', zi + 1) + ' · ' + C.t(Z.key);
+    var txt = C.t('zoneN').replace('{n}', zi + 1) + ' · ' + zoneName(zi);
     if(MK_OK){                                       // your painted ribbon, the zone's name across it
       var rk = RIB_OF[Z.kind] || 'ribbon_blue', rim = MK[rk], rw = Math.min(G.W - 40, 300), rh = rim.height*rw/rim.width;
       c.save();
@@ -16223,7 +16638,7 @@ window.SignLogic = (function(){
       if(window.Rewards && window.Rewards.showReward){
         setTimeout(function(){
           if(screen !== 'map' || !ov.hidden) return;
-          window.Rewards.showReward({title:C.t('zoneGift'), coins:n, art:'chest', tone:'green', note:C.t('zoneGiftNote').replace('{z}', C.t(zoneDef(ch.zone).key))});
+          window.Rewards.showReward({title:C.t('zoneGift'), coins:n, art:'chest', tone:'green', note:C.t('zoneGiftNote').replace('{z}', zoneName(ch.zone))});
         }, 650);                                        // after the coins have burst out of the chest
       } else toast(C.t('chestGot').replace('{x}', n));
     } else if(st === 0){ C.sfx.bump(); toast(C.t('chestLocked').replace('{n}', ch.stop)); }
@@ -16391,7 +16806,7 @@ window.SignLogic = (function(){
     for(i = zn.first; i <= zn.last; i++) if(starsAt(i)) done++;
     c.textAlign = 'left'; c.fillStyle = '#3a4556';
     c.font = '18px "Fredoka", "Poppins Text", sans-serif';
-    C.fitText(c, C.t(Z.key), x + 52, y + 18, w - 150);
+    C.fitText(c, zoneName(zi), x + 52, y + 18, w - 150);
     c.font = '800 11.5px "Poppins Text", sans-serif'; c.fillStyle = '#7a8494';
     C.fitText(c, C.t('zStops').replace('{a}', zn.first).replace('{b}', zn.last) + '  ·  ' + done + '/' + (zn.last - zn.first + 1), x + 52, y + 35, w - 150);
     // the whole route so far: a little flag and a count
@@ -16452,7 +16867,7 @@ window.SignLogic = (function(){
   /* Painted landmarks (assets/ui/lm_<id>.webp), each loaded the first time the
      map needs it, with a faded copy for stops not reached yet. A landmark with
      no painting yet keeps its baked 3D picture. */
-  var LMK = {};
+  var LMK = {}, LMK_BAD = {};
   function paintedMark(id){
     if(LMK[id] !== undefined) return LMK[id];
     LMK[id] = null;
@@ -16466,6 +16881,7 @@ window.SignLogic = (function(){
         } catch(e){}
         LMK[id] = {img:im, dim:dim};
       };
+      im.onerror = function(){ LMK_BAD[id] = 1; };
       im.src = 'assets/ui/lm_' + id + '.webp';
     } catch(e){}
     return null;
@@ -16478,6 +16894,7 @@ window.SignLogic = (function(){
       if(y < -120 || y > G.H + 60) continue;
       var x = mk.side ? G.W - 58 : 58, h = 58, open = mk.stop <= reached;
       var pm = paintedMark(mk.lm);
+      if(!pm && !LMK_BAD[mk.lm]) continue;           // its painting is on its way: no point building a 3D stand-in for a moment
       if(pm){                                         // the painted landmark on its patch of grass
         var pw = Math.min(90, 120*pm.img.width/pm.img.height), ph = pm.img.height*pw/pm.img.width;   // tall ones a little narrower
         c.save(); if(!open) c.globalAlpha = 0.8;
@@ -16922,10 +17339,11 @@ window.SignLogic = (function(){
   }
   /* Real photos of the stops: each one shows once its stop is cleared. */
   function albumHTML(){
-    var out = '';
+    var out = '', shown = {};
     for(var stop = 1; stop <= DISTRICTS[0].stops; stop++){
       var p = Places.forStop(stop), src = Places.photoSrc(p);
-      if(!src) continue;
+      if(!src || shown[p.id]) continue;                       // the second tour passes the same places: one photo each
+      shown[p.id] = 1;
       var open = starsAt(stop) > 0;
       out += '<figure' + (open ? '' : ' class="lockd"') + '><img src="' + src + '" alt="">' +
              '<figcaption>' + (open ? esc(Places.name(p)) + '<i>' + esc(Places.photoBy(p)) + '</i>'
