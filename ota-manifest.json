@@ -1,7 +1,7 @@
 {
- "version": 46,
+ "version": 47,
  "api": 1,
- "built": "2026-12-04T03:58:29.050Z",
+ "built": "2026-12-04T05:53:22.558Z",
  "files": {
   "assets/cars/Textures/colormap.png": {
    "sha": "f3622a03a20c6696065cae9cbe391351be873508af190c2ebd1d420c055787a5",
@@ -282,6 +282,30 @@
   "assets/ui/deco_winter.webp": {
    "sha": "fdf159c5cc0e78766f44f88c7d095c89cf43d1ebccd6f43e7173b475ded28118",
    "size": 22644
+  },
+  "assets/ui/g_park.webp": {
+   "sha": "0685036a88a1c947ca289ac719e2b49306d8895461f15b47b31fe21a8a713990",
+   "size": 20294
+  },
+  "assets/ui/g_pave.webp": {
+   "sha": "f71bc7e62498f0a31c76b6453f102cdef811bcdca227be57d153fdfb66c6fcf3",
+   "size": 8282
+  },
+  "assets/ui/g_plaza.webp": {
+   "sha": "bea758d2a7ccbb0bae7418fee706b294086bc97dd2a687c8efc08f9af58454c5",
+   "size": 11514
+  },
+  "assets/ui/g_river.webp": {
+   "sha": "a3a27d3559167ca634d700b0908f1c961f49755cd9d9a307533feecb77df285a",
+   "size": 11922
+  },
+  "assets/ui/g_snow.webp": {
+   "sha": "7bbd7c5b3e1e9e53d09397276e4e6d7015239be580ec352ed7847a66791f943a",
+   "size": 6924
+  },
+  "assets/ui/g_water.webp": {
+   "sha": "f0e02c1fca16d64a5772a7c22737cbaaec60f08d8de961ef90b40e57ea0a7ec8",
+   "size": 3912
   },
   "assets/ui/houses34.webp": {
    "sha": "d1d2945a6f1d50877230fc0c847a8e0ac44142005297109c44ae4b58d208fbc8",
@@ -632,8 +656,8 @@
    "size": 89726
   },
   "index.html": {
-   "sha": "5d66ee39a7a8ea060adcae5663ff063e072b09a3dee62af42aa5317bb1443010",
-   "size": 1010382
+   "sha": "50ecf3d7ec66332c32db0127f360c80f2ca9c22ff1bb8720a26505b45b5b302e",
+   "size": 1020671
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
