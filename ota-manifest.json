@@ -1,7 +1,7 @@
 {
- "version": 51,
+ "version": 52,
  "api": 1,
- "built": "2026-12-05T04:27:06.026Z",
+ "built": "2026-12-05T10:03:31.441Z",
  "files": {
   "assets/cars/Textures/colormap.png": {
    "sha": "f3622a03a20c6696065cae9cbe391351be873508af190c2ebd1d420c055787a5",
@@ -298,6 +298,10 @@
   "assets/ui/deco_winter.webp": {
    "sha": "fdf159c5cc0e78766f44f88c7d095c89cf43d1ebccd6f43e7173b475ded28118",
    "size": 22644
+  },
+  "assets/ui/folk.webp": {
+   "sha": "a01938bd0ecabdca738f13918544d2399704c6e7ce3238fa6aafb6510b44954d",
+   "size": 173272
   },
   "assets/ui/fronts.webp": {
    "sha": "ff8edd0bd4fd4099892935ce5d84dd809756695c3a18001cb0a6fbf92bc9c1bb",
@@ -784,8 +788,8 @@
    "size": 52548
   },
   "index.html": {
-   "sha": "b43aa76fc7563f6ca74bfdd2fb018afcb049749cdffbfa0f10fc6556443532b7",
-   "size": 1135792
+   "sha": "3553111e0d6982ec98bfa600d88a2fdeaa28d08c747d1b4543956c3d2fe36279",
+   "size": 1138894
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
