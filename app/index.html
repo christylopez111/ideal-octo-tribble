@@ -11390,6 +11390,10 @@ window.SignLogic = (function(){
        clay style (pastel colourways, soft raised edges, brown outline). w, h: their width and height
        in metres, before the game scales them. */
     backrow:{file:'assets/ui/backrow.webp', W:2048, H:2048, info:[{r:[4, 4, 473, 640], w:20.64, h:28.0}, {r:[483, 4, 473, 640], w:20.64, h:28.0}, {r:[962, 4, 473, 640], w:20.64, h:28.0}, {r:[1441, 4, 387, 640], w:15.06, h:25.0}, {r:[4, 650, 387, 640], w:15.06, h:25.0}, {r:[397, 650, 387, 640], w:15.06, h:25.0}, {r:[790, 650, 470, 640], w:12.46, h:17.0}, {r:[1266, 650, 470, 640], w:12.46, h:17.0}, {r:[4, 1296, 470, 640], w:12.46, h:17.0}, {r:[480, 1296, 382, 640], w:16.64, h:28.0}, {r:[868, 1296, 382, 640], w:16.64, h:28.0}, {r:[1256, 1296, 382, 640], w:16.64, h:28.0}]},
+    /* the back of the player's painted bus (assets/ui/busback.webp), made symmetric: its white body as
+       grey shading on the left (tinted to the bus's colour), the rest at the same place on the right
+       (dx). body: where the body's sides are across the picture (the mirrors stick out past them). */
+    busback:{file:'assets/ui/busback.webp', W:1100, H:672, dx:550, r:[8, 8, 530, 652], body:[0.0868, 0.9132]},
     // the BMX ride's painted obstacles (assets/ui/obst.webp): barrier, cones, snowbank, low brick wall
     obst:{file:'assets/ui/obst.webp', W:1024, H:1024, info:[
       {r:[10, 82, 492, 348], ar:0.7064}, {r:[522, 86, 492, 340], ar:0.692},
@@ -11570,6 +11574,7 @@ window.SignLogic = (function(){
     if(PAINTED.props) withPainted('props', function(){}, function(){}); // and its street furniture
     if(PAINTED.cars) withPainted('cars', function(){}, function(){});   // and its vehicles
     if(PAINTED.rider) withPainted('rider', function(){}, function(){}); // and the boy on his BMX
+    if(PAINTED.busback) withPainted('busback', function(){}, function(){}); // and the back of the bus
     if(PAINTED.signs) withPainted('signs', function(){}, function(){}); // and its signs and finish arch
     ['houses', 'shops'].forEach(function(nm){
       withPainted(nm, function(t){ got[nm] = t; settle(); }, function(){ got[nm] = null; settle(); });
@@ -13120,7 +13125,7 @@ window.SignLogic = (function(){
     var CR = PAINTED.cars, crGeo = {}, crMats = {};
     if(CR && !CR.tex && !CR.bad) withPainted('cars', function(){}, function(){});
     var crOn = !!(CR && CR.tex);
-    var tyreG = null, hubG = null, tyreM = null, hubM = null; var CR_OUT = null;
+    var tyreG = null, hubG = null, tyreM = null, hubM = null; var CR_OUT = null, CR_BUS = null, CR_BUS2 = null;
     function carGeo(kind){
       if(crGeo[kind]) return crGeo[kind];
       var D = CR.info[kind], pts = D.pts, n = pts.length/2, L = D.L, W = D.W, k = CR.pxm, i;
@@ -13175,6 +13180,30 @@ window.SignLogic = (function(){
       if(RL_LEN[kind]) g.scale.x = RL_LEN[kind]/D.L;                  // as long as the ride says it is
       // the dark brown outline, as round the player's paintings: a shell a little larger, seen from inside
       if(!CR_OUT){ CR_OUT = new THREE.MeshBasicMaterial({color:0x3a2418, side:THREE.BackSide}); extraMats.push(CR_OUT); }
+      // the bus: the player's painted back, tinted to its colour, over the drawn one (what a rider sees most)
+      var BB = PAINTED.busback;
+      if(kind === 'bus' && BB && BB.tex){
+        if(!CR_BUS){
+          CR_BUS = new THREE.MeshBasicMaterial({map:BB.tex, vertexColors:true, alphaTest:0.4, side:THREE.FrontSide, color:new THREE.Color(MT[0], MT[1], MT[2])});
+          // the details layer is pulled forward in depth, so it never flickers through the body layer from afar
+          CR_BUS2 = CR_BUS.clone(); CR_BUS2.polygonOffset = true; CR_BUS2.polygonOffsetFactor = -2; CR_BUS2.polygonOffsetUnits = -4;
+          extraMats.push(CR_BUS, CR_BUS2);
+        }
+        var bwid = D.W/(BB.body[1] - BB.body[0]), bhgt = D.Hm*1.05, r0 = BB.r, tc = col(colr.c), bP = [], bU = [], bC = [];
+        [0, BB.dx].forEach(function(dx, layer){
+          var U0 = (r0[0] + dx)/BB.W, U1 = (r0[0] + dx + r0[2])/BB.W, Vt = 1 - r0[1]/BB.H, Vb = 1 - (r0[1] + r0[3])/BB.H;
+          var x = -D.L/2 - (0.07 + layer*0.01)*D.L/(RL_LEN[kind] || D.L), c = layer ? [1, 1, 1] : [tc.r, tc.g, tc.b];   // just behind, whatever the stretch
+          // seen from behind (from -x), its left is -z
+          var q = [[x, 0, -bwid/2, U0, Vb], [x, 0, bwid/2, U1, Vb], [x, bhgt, bwid/2, U1, Vt], [x, bhgt, -bwid/2, U0, Vt]];
+          [q[0], q[1], q[2], q[0], q[2], q[3]].forEach(function(v){ bP.push(v[0], v[1], v[2]); bU.push(v[3], v[4]); bC.push(c[0], c[1], c[2]); });   // facing back (-x)
+        });
+        var bg2 = new THREE.BufferGeometry();
+        bg2.setAttribute('position', new THREE.Float32BufferAttribute(bP, 3)); bg2.setAttribute('uv', new THREE.Float32BufferAttribute(bU, 2));
+        bg2.setAttribute('color', new THREE.Float32BufferAttribute(bC, 3)); bg2.computeBoundingSphere(); bg2.userData.fused = true;
+        bg2.addGroup(0, 6, 0); bg2.addGroup(6, 6, 1);
+        var bm2 = new THREE.Mesh(bg2, [CR_BUS, CR_BUS2]); bm2.castShadow = false;
+        g.add(bm2);
+      }
       var shell = new THREE.Mesh(body.geometry, CR_OUT);
       shell.scale.set(1 + 0.09/D.L, 1 + 0.07/D.Hm, 1 + 0.09/D.W); shell.position.y = -0.03; shell.castShadow = false; g.add(shell);
       var wg = new THREE.Group();
@@ -15904,7 +15933,7 @@ window.SignLogic = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 50;
+  var APP_VERSION = 51;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
