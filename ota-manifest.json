@@ -1,7 +1,7 @@
 {
- "version": 54,
+ "version": 55,
  "api": 1,
- "built": "2026-12-05T11:45:16.644Z",
+ "built": "2026-12-05T15:07:15.974Z",
  "files": {
   "assets/cars/Textures/colormap.png": {
    "sha": "f3622a03a20c6696065cae9cbe391351be873508af190c2ebd1d420c055787a5",
@@ -270,6 +270,10 @@
   "assets/ui/busback.webp": {
    "sha": "8fb6f77e7742e52101388f20371675f4fe52c1fc0b7b7e79bfe526e7ee760980",
    "size": 56302
+  },
+  "assets/ui/busside.webp": {
+   "sha": "074e453030bc638664a7beb6bc8365346e167afb50d1c18ef1a805696a7b9c5e",
+   "size": 48892
   },
   "assets/ui/cars.webp": {
    "sha": "62b8a43381198a7da7a15e292c47d1446fb96491e46273ec61a5e5045fe90a6f",
@@ -591,6 +595,10 @@
    "sha": "19a1789613e71869f19f43ed4bf97e9db17328596f50095343030a575206e570",
    "size": 85776
   },
+  "assets/ui/pc_downtown.webp": {
+   "sha": "fedbc3aaf288d5bc8627e423c755e51183204d99ad94e72d3eee734cde5088d2",
+   "size": 79576
+  },
   "assets/ui/people.webp": {
    "sha": "34ea952c4f3a6502cf564a7310ef2cd65ed99f55aff0eb4c42b0a2846d631d88",
    "size": 108118
@@ -804,8 +812,8 @@
    "size": 52548
   },
   "index.html": {
-   "sha": "16767976886514b54365d25f628b52f63428e922bc8ff57443e644ad18036c92",
-   "size": 1152250
+   "sha": "87f55249cd8d513945663fc58c3eec6c349107de40edc3bb14efc0bc9c7db3c4",
+   "size": 1153932
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
@@ -816,36 +824,36 @@
    "size": 603445
   },
   "photos/berri-band.jpg": {
-   "sha": "508545a1dd17f56ff0000962c05a692aaffdd6ba1a25ae1470e191f9358ea3dc",
-   "size": 226852
+   "sha": "df39bbde4d4d9d468319fe28aa5082dad3d504f86b8c67b2bdea51c68a6b740b",
+   "size": 178777
   },
   "photos/berri.jpg": {
-   "sha": "8b9aedfafe48a515fa8395624509d1a56f0d0e80d32acd54848ea21403ad7076",
-   "size": 154295
+   "sha": "9825c111c0daf48a6592092d736997e7db15e4cca9ef93e35db33a70e4e8964c",
+   "size": 162570
   },
   "photos/carrestlouis-band.jpg": {
-   "sha": "4d2e2873fa516f0d7adf582165d22e090709256b34318babab4dfc9a18d90aac",
-   "size": 289939
+   "sha": "695deb2ec10b3f631162f0ce9482e881d654022ef0657728e97fd0b4c58f224c",
+   "size": 201091
   },
   "photos/carrestlouis.jpg": {
-   "sha": "dda1d4c5cdf40d04238010d60a48d22e5a5aa5ce78fc4964410c0d84deba90f1",
-   "size": 200645
+   "sha": "23f2ff9641c806122ac4cfb39179d4191501d86832d3f860c91e3f37133e1b8e",
+   "size": 177761
   },
   "photos/montroyal-band.jpg": {
-   "sha": "8d77d688bd8362625f594bb5d9b9544be061957c973b9819fd0253f47f6f6b02",
-   "size": 187415
+   "sha": "5d9337c900baa49adce26b36ebed3bc4518180fa65a083c81ab29f9e08b66806",
+   "size": 216224
   },
   "photos/montroyal.jpg": {
-   "sha": "d881f6dae197ef66c52e47b8d33502b0f537884b08b3756262865b4eee4e57b5",
-   "size": 148147
+   "sha": "93e4198d10265a01e1a3e8c893fc6821f58bbd9bd9c561f24aa4b18903a48120",
+   "size": 197748
   },
   "photos/stdenis-band.jpg": {
-   "sha": "1fc91e233f3255c1212969af496d96640c8e85f8fc20881b131743e5ef223be3",
-   "size": 222340
+   "sha": "f12d00852d594ff1c0efe1381db666c68b60753d504b735325df1bd80f2ea882",
+   "size": 211207
   },
   "photos/stdenis.jpg": {
-   "sha": "26eadc69710272a03fb4638f45edc2291d278c497bea82860cdd8ac2edb93acd",
-   "size": 149636
+   "sha": "a5f05a1a906a395cff67e158ea71adf7f50cf7ed87b27dc17f0b5a53a9740adc",
+   "size": 176593
   }
  }
 }

@@ -140,7 +140,8 @@ button:focus-visible{ outline:3px solid var(--cone); outline-offset:2px; }
 .postcard h2{ margin:10px 0 6px; font-size:24px; }
 .postcard p{ margin:0 0 8px; font-size:14px; }
 .postcard p.sign{ color:var(--cone); font-weight:900; font-size:13px; margin:0; }
-.pcart{ height:120px; border-radius:12px; overflow:hidden; line-height:0; }
+.pcart{ height:150px; border-radius:12px; overflow:hidden; line-height:0; }
+.pcart .pcimg{ width:100%; height:100%; object-fit:cover; object-position:50% 38%; display:block; }   /* the painted postcard */
 .pcsvg{ width:100%; height:120px; display:block; }
 .adbar{ height:10px; background:var(--panel-2); border-radius:99px; overflow:hidden; margin:4px 0 6px; }
 .adbar i{ display:block; height:100%; width:0; background:var(--cone); transition:width 2.6s linear; }
@@ -3168,12 +3169,12 @@ window.Core = (function(){
       dailyGift:'Daily gift', dailyGiftSub:'Come back every day: each day in a row pays more, and day 7 is a chest.',
       dayN:'Day {n}', collect:'Collect', dailyBack:'Come back tomorrow for {x}.', aChest:'a chest', coinsWord:'coins', tomorrow:'Tomorrow',
       garage:'Garage', slot_helmet:'Helmet', slot_shirt:'Shirt', slot_frame:'Bike', wearing:'Selected', wear:'Use',
-      chestOnly:'From chests', weekTitle:'3-Star Week', signStart:'Start', weekBody:'Win {n} levels with 3 stars this week to get your reward!', weekReady:'You did it! Collect your reward.', weekGot:'Reward collected. A new week starts on Monday.', weekTick:'{a}/{b} three-star wins this week', tDH:'{d}d {h}h left', tHM:'{h}h {m}m left', continueBtn:'Continue', zoneGift:'Zone gift', zoneGiftNote:'You finished {z}!', z1:'City streets', z2:'By the river', z3:'Green lanes', z4:'Islands and bridges', z5:'Festival nights', zoneN:'Zone {n}', zStops:'Stops {a} to {b}', chestGot:'Gift opened: +{x} coins!', chestLocked:'Finish stop {n} to open this gift.', chestDone:'You already opened this gift.', seasonTour:'By place', newLook:'New look:', albumBtn:'Postcards and photos',
+      chestOnly:'From chests', weekTitle:'3-Star Week', signStart:'Start', weekBody:'Win {n} levels with 3 stars this week to get your reward!', weekReady:'You did it! Collect your reward.', weekGot:'Reward collected. A new week starts on Monday.', weekTick:'{a}/{b} three-star wins this week', tDH:'{d}d {h}h left', tHM:'{h}h {m}m left', continueBtn:'Continue', zoneGift:'Zone gift', zoneGiftNote:'You finished {z}!', z1:'City streets', z2:'By the river', z3:'Green lanes', z4:'Islands and bridges', z5:'Festival nights', zoneN:'Zone {n}', zStops:'Stops {a} to {b}', chestGot:'Gift opened: +{x} coins!', chestLocked:'Finish stop {n} to open this gift.', chestDone:'You already opened this gift.', seasonTour:'By place', newLook:'New look:', albumBtn:'Postcards and pictures',
       look_helmet_orange:'Détour orange', look_helmet_red:'Cherry red', look_helmet_blue:'Sky blue', look_helmet_mint:'Mint',
       look_helmet_night:'Midnight', look_helmet_chrome:'Chrome',
       look_shirt_teal:'Teal', look_shirt_maple:'Maple red', look_shirt_lemon:'Lemon', look_shirt_grape:'Grape', look_shirt_snow:'Snow white', look_shirt_navy:'Navy',
       look_frame_red:'Fire red', look_frame_chrome:'Chrome', look_frame_lime:'Neon lime', look_frame_grape:'Grape', look_frame_black:'Matte black', look_frame_gold:'Gold',
-      comboLbl:'Combo', newBest:'New best!', perfect:'Perfect!', hardShort:'Hard', streakLbl:'{n} wins in a row: bonus ×2', copyLog:'Copy my play log', logCopied:'Play log copied. Paste it into a message.', photoAlbum:'Photos from the route', photoLocked:'Clear stop {n} to see it',
+      comboLbl:'Combo', newBest:'New best!', perfect:'Perfect!', hardShort:'Hard', streakLbl:'{n} wins in a row: bonus ×2', copyLog:'Copy my play log', logCopied:'Play log copied. Paste it into a message.', photoAlbum:'Pictures from the route', photoLocked:'Clear stop {n} to see it',
       gameRun:'BMX dash', wonRun:'Made it!', runFinish:'Finish', runToGo:'to go',
       introRun:'Ride your BMX down the street! Swipe left or right to change lanes, up to jump the barriers with a trick, and down to skid under the signs. Grab the coins and reach the finish line. Every bump costs a heart.',
       tutRun:'Swipe to dodge: left and right to change lanes, up to jump, down to skid.',
@@ -3294,12 +3295,12 @@ window.Core = (function(){
       dailyGift:'Cadeau du jour', dailyGiftSub:'Reviens chaque jour : chaque jour de suite rapporte plus, et le jour 7 est un coffre.',
       dayN:'Jour {n}', collect:'Récupérer', dailyBack:'Reviens demain pour {x}.', aChest:'un coffre', coinsWord:'pièces', tomorrow:'Demain',
       garage:'Garage', slot_helmet:'Casque', slot_shirt:'Chandail', slot_frame:'Vélo', wearing:'Choisi', wear:'Choisir',
-      chestOnly:'Dans les coffres', weekTitle:'Semaine 3 étoiles', signStart:'Départ', weekBody:'Gagne {n} niveaux avec 3 étoiles cette semaine pour ta récompense!', weekReady:'Bravo! Récupère ta récompense.', weekGot:'Récompense reçue. Une nouvelle semaine commence lundi.', weekTick:'{a}/{b} victoires à 3 étoiles cette semaine', tDH:'encore {d} j {h} h', tHM:'encore {h} h {m} min', continueBtn:'Continuer', zoneGift:'Cadeau de zone', zoneGiftNote:'Tu as fini : {z}!', z1:'Rues de la ville', z2:'Au bord du fleuve', z3:'Ruelles vertes', z4:'Îles et ponts', z5:'Soirs de festival', zoneN:'Zone {n}', zStops:'Arrêts {a} à {b}', chestGot:'Cadeau ouvert : +{x} pièces!', chestLocked:'Termine l’arrêt {n} pour ouvrir ce cadeau.', chestDone:'Tu as déjà ouvert ce cadeau.', seasonTour:'Par lieu', newLook:'Nouveau style :', albumBtn:'Cartes postales et photos',
+      chestOnly:'Dans les coffres', weekTitle:'Semaine 3 étoiles', signStart:'Départ', weekBody:'Gagne {n} niveaux avec 3 étoiles cette semaine pour ta récompense!', weekReady:'Bravo! Récupère ta récompense.', weekGot:'Récompense reçue. Une nouvelle semaine commence lundi.', weekTick:'{a}/{b} victoires à 3 étoiles cette semaine', tDH:'encore {d} j {h} h', tHM:'encore {h} h {m} min', continueBtn:'Continuer', zoneGift:'Cadeau de zone', zoneGiftNote:'Tu as fini : {z}!', z1:'Rues de la ville', z2:'Au bord du fleuve', z3:'Ruelles vertes', z4:'Îles et ponts', z5:'Soirs de festival', zoneN:'Zone {n}', zStops:'Arrêts {a} à {b}', chestGot:'Cadeau ouvert : +{x} pièces!', chestLocked:'Termine l’arrêt {n} pour ouvrir ce cadeau.', chestDone:'Tu as déjà ouvert ce cadeau.', seasonTour:'Par lieu', newLook:'Nouveau style :', albumBtn:'Cartes postales et images',
       look_helmet_orange:'Orange Détour', look_helmet_red:'Rouge cerise', look_helmet_blue:'Bleu ciel', look_helmet_mint:'Menthe',
       look_helmet_night:'Minuit', look_helmet_chrome:'Chrome',
       look_shirt_teal:'Sarcelle', look_shirt_maple:'Rouge érable', look_shirt_lemon:'Citron', look_shirt_grape:'Raisin', look_shirt_snow:'Blanc neige', look_shirt_navy:'Marine',
       look_frame_red:'Rouge feu', look_frame_chrome:'Chrome', look_frame_lime:'Lime fluo', look_frame_grape:'Raisin', look_frame_black:'Noir mat', look_frame_gold:'Or',
-      comboLbl:'Combo', newBest:'Nouveau record!', perfect:'Parfait!', hardShort:'Dur', streakLbl:'{n} victoires de suite : bonus ×2', copyLog:'Copier mon journal de jeu', logCopied:'Journal copié. Colle-le dans un message.', photoAlbum:'Photos du parcours', photoLocked:'Réussis l’arrêt {n} pour la voir',
+      comboLbl:'Combo', newBest:'Nouveau record!', perfect:'Parfait!', hardShort:'Dur', streakLbl:'{n} victoires de suite : bonus ×2', copyLog:'Copier mon journal de jeu', logCopied:'Journal copié. Colle-le dans un message.', photoAlbum:'Images du parcours', photoLocked:'Réussis l’arrêt {n} pour la voir',
       gameRun:'Course en BMX', wonRun:'Arrivé!', runFinish:'Arrivée', runToGo:'à parcourir',
       introRun:'Fonce en BMX dans la rue! Glisse à gauche ou à droite pour changer de voie, vers le haut pour sauter les barrières avec une figure et vers le bas pour déraper sous les panneaux. Ramasse les pièces et rends-toi à l’arrivée. Chaque choc coûte un cœur.',
       tutRun:'Glisse pour esquiver : à gauche ou à droite pour changer de voie, vers le haut pour sauter, vers le bas pour déraper.',
@@ -4387,11 +4388,11 @@ window.Core = (function(){
   var P = [
     null,
     {id:'berri', name:'Berri-UQAM', station:'Berri-UQAM', area:{en:'Latin Quarter', fr:'Quartier latin'},
-     season:'fall', mood:'morning', style:'brick', lm:'belltower', lmAt:0.76, photo:{fy:0.42},
+     season:'fall', mood:'morning', style:'brick', lm:'belltower', lmAt:0.76, photo:{fy:0.5},
      fact:{en:'Three métro lines meet at Berri-UQAM: green, orange and yellow.',
            fr:'Trois lignes de métro se croisent à Berri-UQAM : la verte, l’orange et la jaune.'}},
     {id:'montroyal', name:'Mont-Royal', station:'Mont-Royal', area:{en:'Plateau-Mont-Royal', fr:'Plateau-Mont-Royal'},
-     season:'fall', mood:'dusk', style:'triplex', lm:'cross', lmAt:0.5, lmH:0.9, photo:{fy:0.45},
+     season:'fall', mood:'dusk', style:'triplex', lm:'cross', lmAt:0.5, lmH:0.9, photo:{fy:0.5},
      fact:{en:'The cross on Mount Royal lights up every night and can be seen across the city.',
            fr:'La croix du mont Royal s’illumine chaque soir et se voit de partout en ville.'}},
     {id:'stdenis', name:'Rue Saint-Denis', area:{en:'Plateau-Mont-Royal', fr:'Plateau-Mont-Royal'},
@@ -4479,7 +4480,7 @@ window.Core = (function(){
      fact:{en:'In winter, the pond in Parc La Fontaine becomes a skating rink.',
            fr:'L’hiver, l’étang du parc La Fontaine devient une patinoire.'}},
     {id:'carrestlouis', name:'Carré Saint-Louis', area:{en:'Plateau-Mont-Royal', fr:'Plateau-Mont-Royal'},
-     season:'fall', mood:'morning', style:'victorian', lm:'fountain', lmAt:0.5, lmH:0.5, photo:{fy:0.55},
+     season:'fall', mood:'morning', style:'victorian', lm:'fountain', lmAt:0.5, lmH:0.5, photo:{fy:0.5},
      fact:{en:'Colourful Victorian houses ring the fountain of Carré Saint-Louis.',
            fr:'De jolies maisons victoriennes entourent la fontaine du carré Saint-Louis.'}},
     {id:'olympic', name:'Pie-IX', station:'Pie-IX', area:{en:'The Big O', fr:'Le Stade'},
@@ -4797,7 +4798,7 @@ window.Core = (function(){
      photos/<id>-band.jpg (wide) and photos/<id>.jpg (3:2). fy is where the
      band's crop is centred, from the top (0) to the bottom (1). Until a photo
      has loaded, or if it is missing, the drawn skyline stands in. */
-  var PHOTO_BY = {en:'Photo: Don', fr:'Photo : Don'};
+  var PHOTO_BY = {en:'Art: Don', fr:'Illustration : Don'};          // the player's paintings of the places
   var photos = {}, onPhoto = null;
   function photo(p, kind){
     if(!p || !p.photo || typeof Image === 'undefined') return null;
@@ -11416,6 +11417,7 @@ window.SignLogic = (function(){
        stone fronts like Old Montréal's (old:1) and the colourful city blocks of the Plateau (old:0) */
     // the player's painted Ti-Cône, for the home street: waving, cheering when poked, now and then a wink
     tc_wave:{file:'assets/ui/tc_wave.webp', W:308, H:383}, tc_cheer:{file:'assets/ui/tc_cheer.webp', W:320, H:383},
+    busside:{file:'assets/ui/busside.webp', W:1024, H:543},                 // the player's painted minibus, from the side, facing right
     tc_wave1:{file:'assets/ui/tc_wave1.webp', W:339, H:383}, tc_wave2:{file:'assets/ui/tc_wave2.webp', W:339, H:383},
     tc_wave3:{file:'assets/ui/tc_wave3.webp', W:339, H:383},                 // his wave, three frames lined up on his base
     tc_wink:{file:'assets/ui/tc_wink.webp', W:305, H:383},
@@ -11829,7 +11831,16 @@ window.SignLogic = (function(){
     }
     var parked = put(homeCar('suv', C.COLORS[6], 4.3, 1.9, 'suv', 5), -10, 9.7, 0);   // moved fully into view in resize()
     // Montréal drives on the right: the near lane heads right (east), the far lane heads left (west)
-    var bus = put(vehicle('bus', C.COLORS[1], 11.5, 2.6, true), 0, 4.1, Math.PI);
+    // the bus: the player's painted minibus once it has loaded (its card turned with the bus, so it
+    // faces the way it drives), else ours
+    var BSD = PAINTED.busside, bus;
+    if(BSD && BSD.tex){
+      var bh0 = 3.1, bw0 = bh0*BSD.W/BSD.H, bgeo = new THREE.PlaneGeometry(bw0, bh0); bgeo.translate(0, bh0/2 + 0.02, 0);
+      bus = new THREE.Group();
+      bus.add(new THREE.Mesh(bgeo, new THREE.MeshBasicMaterial({map:BSD.tex, transparent:true, alphaTest:0.3, side:THREE.DoubleSide, color:new THREE.Color(0.92, 0.9, 0.96)})));
+      var bsh = new THREE.Mesh(CUT_BLOB_G || (cutBlob(), CUT_BLOB_G), cutBlob()); bsh.rotation.x = -Math.PI/2; bsh.position.y = 0.04; bsh.scale.set(bw0*0.9, 1.6, 1); bsh.renderOrder = 1; bus.add(bsh);
+      bus = put(bus, 0, 4.1, Math.PI);
+    } else bus = put(vehicle('bus', C.COLORS[1], 11.5, 2.6, true), 0, 4.1, Math.PI);
     var car = put(homeCar('car', C.COLORS[0], 4.3, 1.9, 'sedan', 0), 0, 7.9, 0);
     var van = put(homeCar('food', C.COLORS[2], 6.2, 2.1, 'delivery', 2), 0, 4.1, Math.PI);
     var car2 = put(homeCar('taxiB', C.COLORS[5], 4.3, 1.9, 'taxi', 0), 0, 7.9, 0);
@@ -16113,7 +16124,7 @@ window.SignLogic = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 54;
+  var APP_VERSION = 55;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -18326,10 +18337,15 @@ window.SignLogic = (function(){
   }
   /* The postcard the district is working toward: in colour once earned.
      (Only shows it; earning it is showPostcard, at the end of the district.) */
+  // the district's postcard picture: the player's painting, the drawn landmark if it cannot load
+  function pcArt(d){
+    window.__pcSVG = C.landmarkSVG(d.id);
+    return '<img class="pcimg" src="assets/ui/pc_' + d.id + '.webp" alt="" onerror="this.outerHTML=window.__pcSVG||\'\'">';
+  }
   function viewPostcard(){
     var d = DISTRICTS[0], got = C.save.postcards.indexOf(d.id) >= 0;
     openOverlay('<h2>' + C.t('postcardTitle') + '</h2>' +
-      '<div class="postcard' + (got ? '' : ' locked') + '"><div class="pcart">' + C.landmarkSVG(d.id) +
+      '<div class="postcard' + (got ? '' : ' locked') + '"><div class="pcart">' + pcArt(d) +
       (got ? '' : '<span class="pclock">' + lockIcon() + '</span>') + '</div>' +
       '<h2>' + C.t(d.landmarkKey) + '</h2><p>' + (got ? C.t(d.postcardKey) : C.t('pcLocked').replace('{d}', C.t(d.nameKey)).replace('{n}', d.stops)) + '</p></div>' +
       albumHTML() +
@@ -18548,7 +18564,7 @@ window.SignLogic = (function(){
     var d = DISTRICTS[0];
     if(C.save.postcards.indexOf(d.id) < 0){ C.save.postcards.push(d.id); C.persist(); }
     openOverlay('<p class="small">' + C.t('postcard') + '</p>' +
-      '<div class="postcard"><div class="pcart">' + C.landmarkSVG(d.id) + '</div>' +
+      '<div class="postcard"><div class="pcart">' + pcArt(d) + '</div>' +
       '<h2>' + C.t(d.landmarkKey) + '</h2><p>' + C.t(d.postcardKey) + '</p>' +
       '<p class="sign">' + C.conePose('wave', 'pcwave') + C.t('love') + '</p></div>' +
       '<div class="stack"><button class="btn" id="pcOk">' + C.t('done') + '</button></div>', true);
@@ -19337,6 +19353,10 @@ window.SignLogic = (function(){
       if(screen === 'home' && homeEl && !homeEl.hidden){ stopHomeArt(); startHomeArt(); }
     });
   }
+  // the player's painted minibus for the home street: the street is built again once it has loaded
+  if(window.Kit3D && window.Kit3D.whenPainted && window.Kit3D.available()) window.Kit3D.whenPainted('busside', function(){
+    if(screen === 'home' && homeEl && !homeEl.hidden){ stopHomeArt(); startHomeArt(); }
+  });
   (function(){                      // pick the graphics tier before anything is built
     var K = window.Kit3D, g = C.save.gfx || 'auto';
     if(K && K.setFX) K.setFX(g === 'best' ? 'console' : g === 'good' ? 'high' : g === 'fast' ? 'off' : autoTier());
