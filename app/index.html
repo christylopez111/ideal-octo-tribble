@@ -184,37 +184,36 @@ button:focus-visible{ outline:3px solid var(--cone); outline-offset:2px; }
 @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
 
 /* ---------- splash ---------- */
-#splash{ position:fixed; inset:0; z-index:50; overflow:hidden; display:grid; place-items:center;
-         background:#1d4fa6; transition:opacity .45s ease, visibility .45s; }
+#splash{ position:fixed; inset:0; z-index:50; overflow:hidden;
+         background:linear-gradient(#d4c8e2 0%, #e9cdbd 62%, #e7cebe 100%); transition:opacity .45s ease, visibility .45s; }
 #splash.gone{ opacity:0; visibility:hidden; pointer-events:none; }
-.sp-sky{ position:absolute; inset:0; background:linear-gradient(170deg,#0f2d63 0%,#1d4fa6 42%,#4f8fd4 78%,#bcdcf2 100%); }
-.sp-ground{ position:absolute; left:-10%; right:-10%; bottom:-6%; height:26%; background:#f7fbff;
-            border-radius:50% 50% 0 0 / 70% 70% 0 0; box-shadow:0 -6px 0 rgba(255,255,255,.5); }
-.sp-inner{ position:relative; text-align:center; padding-bottom:6vh; }
-.sp-cone{ width:124px; height:150px; margin:0 auto 10px;
-  background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 140' aria-hidden='true'%3E%3Cdefs%3E%3ClinearGradient id='spb' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23ff9a52'/%3E%3Cstop offset='.45' stop-color='%23ff6b1a'/%3E%3Cstop offset='1' stop-color='%23cf4d0a'/%3E%3C/linearGradient%3E%3ClinearGradient id='spw' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.6' stop-color='%23f7efe6'/%3E%3Cstop offset='1' stop-color='%23dcccbd'/%3E%3C/linearGradient%3E%3ClinearGradient id='sph' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%235b92f0'/%3E%3Cstop offset='.5' stop-color='%232f6fe0'/%3E%3Cstop offset='1' stop-color='%231f50b0'/%3E%3C/linearGradient%3E%3CradialGradient id='spe' cx='.38' cy='.35' r='.75'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.7' stop-color='%23f4f1ea'/%3E%3Cstop offset='1' stop-color='%23cfc8bc'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cellipse cx='60' cy='131' rx='46' ry='7' fill='rgba(40,20,0,.2)'/%3E%3Crect x='15' y='111' width='90' height='18' rx='9' fill='%23c84b0c'/%3E%3Crect x='15' y='109' width='90' height='16' rx='8' fill='%23e8661a'/%3E%3Cpath d='M49 19 Q60 9 71 19 L96 112 Q60 119 24 112 Z' fill='url(%23spb)'/%3E%3Cpath d='M40.2 47 L79.8 47 L84 64 L36 64 Z' fill='url(%23spw)'/%3E%3Cpath d='M30.9 87 L89.1 87 L92.8 101 L27.2 101 Z' fill='url(%23spw)'/%3E%3Cellipse cx='41' cy='72' rx='4' ry='22' transform='rotate(14 41 72)' fill='rgba(255,255,255,.22)'/%3E%3Cellipse cx='52' cy='67' rx='8.7' ry='9.6' fill='url(%23spe)'/%3E%3Cellipse cx='68' cy='67' rx='8.7' ry='9.6' fill='url(%23spe)'/%3E%3Ccircle cx='54.5' cy='70' r='3.6' fill='%231b2331'/%3E%3Ccircle cx='65.5' cy='70' r='3.6' fill='%231b2331'/%3E%3Ccircle cx='53.4' cy='68.8' r='1.1' fill='%23fff'/%3E%3Ccircle cx='64.4' cy='68.8' r='1.1' fill='%23fff'/%3E%3Cpath d='M43.3 66 A8.7 9.6 0 0 1 60.7 66 Z' fill='%23f2671b'/%3E%3Cpath d='M59.3 66 A8.7 9.6 0 0 1 76.7 66 Z' fill='%23f2671b'/%3E%3Cpath d='M46 80 Q60 94 74 80' fill='none' stroke='%233a1a08' stroke-width='3.8' stroke-linecap='round'/%3E%3Cpath d='M41 25 Q60 -9 79 25 Z' fill='url(%23sph)'/%3E%3Crect x='39' y='19' width='42' height='10' rx='5' fill='%231c469c'/%3E%3Ccircle cx='60' cy='8.5' r='7' fill='%23f4f1ea'/%3E%3Ccircle cx='57.8' cy='6.4' r='2.4' fill='%23fff'/%3E%3C/svg%3E");
-  animation:spHop 1.1s cubic-bezier(.3,.7,.4,1) infinite; transform-origin:50% 92%; }
-@keyframes spHop{ 0%,100%{ transform:translateY(0) scaleY(1); } 28%{ transform:translateY(-16px) scaleY(1.05); }
-                  56%{ transform:translateY(0) scaleY(.94); } 70%{ transform:translateY(0) scaleY(1.02); } }
-.sp-title{ font-family:"Fredoka","Poppins Text",sans-serif; font-size:58px; color:#ff8a2b; letter-spacing:1px;
-           text-shadow:0 4px 0 #b84a06, 0 8px 18px rgba(0,0,0,.4); animation:spIn .6s .1s both cubic-bezier(.2,1.5,.4,1); }
-.sp-sub{ font:900 14px "Poppins Text",sans-serif; color:#eaf3ff; letter-spacing:1.6px; text-transform:uppercase; margin-top:2px;
-         animation:spIn .6s .25s both cubic-bezier(.2,1.5,.4,1); }
+/* the player's painted street (the home page's first frame), Ti-Cône waving on it, the painted logo in the sky */
+.sp-bg{ position:absolute; inset:0; background:url("assets/ui/home_street.webp") center 62%/cover no-repeat; }
+.sp-bg::after{ content:""; position:absolute; left:0; right:0; top:0; height:42%;
+               background:linear-gradient(rgba(46,61,120,.5), rgba(46,61,120,0)); }
+.sp-inner{ position:absolute; left:0; right:0; top:11vh; text-align:center; }
+.sp-logo{ display:block; margin:0 auto; width:min(330px, 80vw); height:auto; filter:drop-shadow(0 6px 10px rgba(30,20,60,.35));
+          animation:spIn .6s .05s both cubic-bezier(.2,1.5,.4,1); }
+.sp-sub{ font:900 13px "Poppins Text",sans-serif; color:#fff; letter-spacing:2.2px; text-transform:uppercase; margin-top:8px;
+         text-shadow:0 2px 6px rgba(30,20,60,.55); animation:spIn .6s .25s both cubic-bezier(.2,1.5,.4,1); }
 @keyframes spIn{ from{ opacity:0; transform:translateY(16px) scale(.86); } to{ opacity:1; transform:none; } }
-.sp-bar{ width:150px; height:7px; margin:20px auto 0; border-radius:99px; background:rgba(255,255,255,.22); overflow:hidden; }
+.sp-tc{ position:absolute; left:50%; bottom:31vh; width:min(130px, 30vw); aspect-ratio:339/383; transform:translateX(-50%);
+        animation:spHop 1.6s cubic-bezier(.3,.7,.4,1) .3s both; }
+.sp-tc::before{ content:""; position:absolute; left:8%; right:8%; bottom:-5%; height:14%; border-radius:50%;
+                background:radial-gradient(closest-side, rgba(60,30,20,.38), rgba(60,30,20,0)); }
+.sp-tc img{ position:absolute; inset:0; width:100%; height:100%; opacity:0; animation:spWave .8s steps(1, end) infinite; }
+.sp-tc img:nth-child(1){ animation-delay:0s; }
+.sp-tc img:nth-child(2){ animation-delay:-.6s; }
+.sp-tc img:nth-child(3){ animation-delay:-.4s; }
+@keyframes spWave{ 0%{ opacity:1; } 25%{ opacity:0; } 100%{ opacity:0; } }
+@keyframes spHop{ 0%{ opacity:0; transform:translate(-50%, 24px) scaleY(.9); } 30%{ opacity:1; transform:translate(-50%, -14px) scaleY(1.05); }
+                  55%{ transform:translate(-50%, 0) scaleY(.95); } 70%,100%{ opacity:1; transform:translate(-50%, 0); } }
+.sp-bar{ position:absolute; left:50%; bottom:15vh; width:160px; height:8px; margin-left:-80px; border-radius:99px;
+         background:rgba(90,55,40,.2); overflow:hidden; box-shadow:inset 0 1px 2px rgba(60,30,20,.2); }
 .sp-bar i{ display:block; height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,#ffb347,#ff6b1a);
            animation:spFill 1.25s .1s both ease-out; }
 @keyframes spFill{ to{ width:100%; } }
-.sp-snow{ position:absolute; inset:-20px; opacity:.85;
-  background-image:radial-gradient(2.4px 2.4px at 18% 12%,#fff,transparent),
-    radial-gradient(1.8px 1.8px at 62% 26%,#fff,transparent),
-    radial-gradient(2.6px 2.6px at 84% 8%,#fff,transparent),
-    radial-gradient(1.6px 1.6px at 34% 56%,#fff,transparent),
-    radial-gradient(2.2px 2.2px at 72% 68%,#fff,transparent),
-    radial-gradient(1.8px 1.8px at 8% 74%,#fff,transparent),
-    radial-gradient(2px 2px at 48% 88%,#fff,transparent);
-  background-size:100% 100%; animation:spSnow 7s linear infinite; }
-@keyframes spSnow{ from{ transform:translateY(-40px); } to{ transform:translateY(40px); } }
+@media (prefers-reduced-motion: reduce){ .sp-tc img{ animation:none; } .sp-tc img:nth-child(1){ opacity:1; } .sp-tc{ animation:none; } }
 .btn:active, .boost:active:not(:disabled), .iconbtn:active{ transform:translateY(2px) scale(.98); }
 
 /* ---------- win confetti ---------- */
@@ -363,6 +362,16 @@ body{
 .hm-art{ position:absolute; inset:0; line-height:0; }
 .hm-art canvas{ width:100%; height:100%; display:block; }
 .hm-art svg{ position:absolute; left:0; width:100%; display:block; }
+/* the home street as the player's looping film, Ti-Cône standing on it */
+.hm-art.isvid{ background:linear-gradient(#d4c8e2 0%, #e7cebe 55%, #e7cebe 100%); overflow:hidden; }
+.hm-vid{ position:absolute; left:0; top:0; display:block; object-fit:cover; pointer-events:none; }
+.hm-vtop{ position:absolute; left:0; right:0; top:0; height:30%; pointer-events:none;
+          background:linear-gradient(rgba(46,61,120,.58), rgba(46,61,120,.2) 60%, rgba(46,61,120,0)); }
+.hm-tc{ position:absolute; pointer-events:none; }
+.hm-tc img{ position:absolute; bottom:0; display:none; }
+.hm-tc img.on{ display:block; }
+.hm-tc i{ position:absolute; left:-6%; right:-6%; bottom:-6%; height:14%; border-radius:50%;
+          background:radial-gradient(closest-side, rgba(60,30,20,.4), rgba(60,30,20,0)); }
 .hm-top{ position:absolute; z-index:5; left:0; right:0; top:0; max-width:480px; margin:0 auto;
   display:flex; justify-content:space-between; align-items:center;
   padding:max(12px,env(safe-area-inset-top,0px)) 14px 0; pointer-events:none; }
@@ -1197,15 +1206,13 @@ button:focus-visible{ outline-color:var(--pp-lav-ink); }
 </head>
 <body>
 <div id="splash" aria-hidden="true">
-  <div class="sp-sky"></div>
-  <div class="sp-snow"></div>
+  <div class="sp-bg"></div>
   <div class="sp-inner">
-    <div class="sp-cone"></div>
-    <div class="sp-title">Détour!</div>
+    <img class="sp-logo" src="assets/ui/logo.webp" width="960" height="364" alt="">
     <div class="sp-sub">Avec amour, de Montréal</div>
-    <div class="sp-bar"><i></i></div>
   </div>
-  <div class="sp-ground"></div>
+  <div class="sp-tc"><img src="assets/ui/tc_wave1.webp" alt=""><img src="assets/ui/tc_wave2.webp" alt=""><img src="assets/ui/tc_wave3.webp" alt=""></div>
+  <div class="sp-bar"><i></i></div>
 </div>
 <div id="home" hidden>
   <div class="hm-art" id="hmArt"></div>
@@ -11430,6 +11437,13 @@ window.SignLogic = (function(){
     obst:{file:'assets/ui/obst.webp', W:1024, H:1024, info:[
       {r:[10, 82, 492, 348], ar:0.7064}, {r:[522, 86, 492, 340], ar:0.692},
       {r:[10, 666, 492, 204], ar:0.4154}, {r:[522, 662, 492, 212], ar:0.4306}]}};
+  /* Every painting the games use, fetched ahead of time (the home page calls this, so the ride,
+     the bus puzzle and Spot the Change start with their pictures ready). */
+  function preloadPainted(){
+    ['veh', 'obst', 'rows', 'backrow', 'backrow2', 'rowfx', 'rows2', 'rowfx2', 'props', 'folk', 'cars', 'rider', 'busback', 'signs',
+     'houses', 'shops', 'tc_wave1', 'tc_cheer'].forEach(function(n){ if(PAINTED[n]) withPainted(n, function(){}, function(){}); });
+    roadMap();
+  }
   function withPainted(name, ok, fail){
     var S = PAINTED[name];
     if(S.tex){ ok(S.tex); return; }
@@ -13762,7 +13776,7 @@ window.SignLogic = (function(){
     quality:function(){ return q.level; },
     onQuality:function(fn){ q.onChange = fn; },
     renderInfo:function(){ var r = shared && shared.renderer; return r ? {calls:r.info.render.calls, tris:r.info.render.triangles, geos:r.info.memory.geometries, texs:r.info.memory.textures} : null; },
-    available:available, whenPainted:function(name, ok){ if(PAINTED[name]) withPainted(name, ok, function(){}); }, vehicle:vehicle, cone:cone, house:house, tower:tower, STYLE:STYLE, lotView:lotView, trafficView:trafficView, homeView:homeView, fronts:function(){ var f = PAINTED.houses, sh = PAINTED.shops; return {ready:!!f.tex, bad:!!f.bad, shops:{ready:!!sh.tex, bad:!!sh.bad}, run:{ready:!!PAINTED.fronts.tex, bad:!!PAINTED.fronts.bad}, veh:{ready:!!PAINTED.veh.tex, bad:!!PAINTED.veh.bad}, obst:{ready:!!PAINTED.obst.tex, bad:!!PAINTED.obst.bad}, ride:['rows', 'props', 'cars', 'rider', 'signs'].filter(function(k){ return PAINTED[k] && PAINTED[k].tex; }), skyline:HOME_SKY.ready, folk:!!HOME_SKY.folk, walks:HOME_SKY.walks || 0}; }, findView:findView, runView:runView, bmxRider:bmxRider, riderPreview:riderPreview,
+    available:available, preload:preloadPainted, whenPainted:function(name, ok){ if(PAINTED[name]) withPainted(name, ok, function(){}); }, vehicle:vehicle, cone:cone, house:house, tower:tower, STYLE:STYLE, lotView:lotView, trafficView:trafficView, homeView:homeView, fronts:function(){ var f = PAINTED.houses, sh = PAINTED.shops; return {ready:!!f.tex, bad:!!f.bad, shops:{ready:!!sh.tex, bad:!!sh.bad}, run:{ready:!!PAINTED.fronts.tex, bad:!!PAINTED.fronts.bad}, veh:{ready:!!PAINTED.veh.tex, bad:!!PAINTED.veh.bad}, obst:{ready:!!PAINTED.obst.tex, bad:!!PAINTED.obst.bad}, ride:['rows', 'props', 'cars', 'rider', 'signs'].filter(function(k){ return PAINTED[k] && PAINTED[k].tex; }), skyline:HOME_SKY.ready, folk:!!HOME_SKY.folk, walks:HOME_SKY.walks || 0}; }, findView:findView, runView:runView, bmxRider:bmxRider, riderPreview:riderPreview,
     bake:bake, sprite:sprite, drawSprite:drawSprite, setBudget:setBudget, KX:KX, KY:KY, ROOF:ROOF, ROOFBOX:ROOFBOX,
     landmark:landmark, landmarkSprite:landmarkSprite, addLandmark:addLandmark,
     setFX:setFX, fx:function(){ return FX.tier; }, fxVersion:function(){ return FX.version; }, fxDebug:FXDBG,
@@ -16124,7 +16138,7 @@ window.SignLogic = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 56;
+  var APP_VERSION = 57;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -18376,9 +18390,85 @@ window.SignLogic = (function(){
   /* The home scene: a live 3D Montréal street when the device can draw it,
      the illustrated postcard when it cannot. */
   var homeArt = null, homeRaf = 0, homeLast = 0, homeSeason = '';
+  /* The home street as the player's looping film (made in Gemini, its car fixed): the film
+     fills the space between the logo and the menu card, Ti-Cône stands on the road in front,
+     waving, winking now and then and cheering when tapped. The film is read into memory and
+     played from there (the app's file server does not know video files); until it plays, its
+     first frame is shown. */
+  var HOME_FILM = 'assets/ui/home_street.mp4', HOME_STILL = 'assets/ui/home_street.webp', filmURL = null, filmBad = false;
+  var TC_POSE = {tc_wave1:[1, 0.527], tc_wave2:[1, 0.528], tc_wave3:[1, 0.525], tc_cheer:[263/234, 0.488], tc_wink:[263/238, 0.518]};
+  var TC_SIZE = {tc_wave1:[339, 383], tc_wave2:[339, 383], tc_wave3:[339, 383], tc_cheer:[320, 383], tc_wink:[305, 383]};
+  function filmHome(box){
+    box.classList.remove('is3d'); box.classList.add('isvid');
+    var poses = Object.keys(TC_POSE);
+    box.innerHTML = '<video class="hm-vid" muted loop playsinline preload="auto" poster="' + HOME_STILL + '" aria-hidden="true"></video>' +
+      '<div class="hm-vtop"></div><div class="hm-tc"><i></i>' +
+      poses.map(function(p){ return '<img data-p="' + p + '" src="assets/ui/' + p + '.webp" alt="">'; }).join('') + '</div>';
+    var v = box.querySelector('video'), tc = box.querySelector('.hm-tc'), imgs = {}, gone = false;
+    poses.forEach(function(p){ imgs[p] = tc.querySelector('img[data-p="' + p + '"]'); });
+    v.muted = true; v.defaultMuted = true;
+    function play(){ if(gone || reduceMotion) return; var pr = v.play && v.play(); if(pr && pr.catch) pr.catch(function(){}); }
+    if(filmURL){ v.src = filmURL; play(); }
+    else if(!filmBad && window.fetch && window.Blob && window.URL){
+      fetch(HOME_FILM).then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(function(b){
+        filmURL = URL.createObjectURL(new Blob([b], {type:'video/mp4'}));
+        if(!gone){ v.src = filmURL; play(); }
+      }).catch(function(){ filmBad = true; });
+    }
+    var W = 1, H = 1, tx = 0.5, feet = 0.6, th = 0.12, t = 0, hop = -1, now = '';
+    function show(p){
+      if(p === now) return; now = p;
+      poses.forEach(function(k){ imgs[k].classList.toggle('on', k === p); });
+    }
+    function layout(){
+      var h = th*H, base = h*339/383;                  // his base plate's width in wave1
+      tc.style.width = base + 'px'; tc.style.height = h + 'px';
+      tc.style.left = (tx*W - base/2) + 'px'; tc.style.top = (feet*H - h) + 'px';
+      poses.forEach(function(p){
+        var k = TC_POSE[p], sz = TC_SIZE[p], hh = h*k[0], ww = hh*sz[0]/sz[1];
+        var s = imgs[p].style; s.height = hh + 'px'; s.width = ww + 'px'; s.left = (base*0.527 - k[1]*ww) + 'px';
+      });
+    }
+    show('tc_wave1');
+    // the games' paintings, fetched while the player looks at the street (the 3D street used to do this)
+    setTimeout(function(){ if(!gone && window.Kit3D && window.Kit3D.available() && window.Kit3D.preload) try { window.Kit3D.preload(); } catch(e){} }, 600);
+    return {
+      film:true,
+      setBand:function(top, bottom){
+        var r = box.getBoundingClientRect(); W = r.width || window.innerWidth; H = r.height || window.innerHeight;
+        var bot = bottom*H, wd = W, hd = wd*16/9, y0 = bot + 6 - 0.72*hd;
+        if(y0 > 0){ hd = (bot + 6)/0.72; wd = hd*9/16; y0 = 0; }      // a tall screen: grow it until it reaches the top
+        var x0 = (W - wd)/2;
+        v.style.width = wd + 'px'; v.style.height = hd + 'px'; v.style.left = x0 + 'px'; v.style.top = y0 + 'px';
+        feet = (y0 + 0.685*hd)/H; th = Math.min(0.125*hd, Math.max(56, (bot - top*H)*0.6))/H; tx = 0.5;
+        layout();
+      },
+      draw:function(dt){
+        t += dt;
+        if(hop >= 0){ hop += dt; if(hop > 0.6) hop = -1; }
+        var cyc = t % 7, wf = Math.floor(cyc/0.2) % 4;
+        show(hop >= 0 ? 'tc_cheer' : cyc > 6.1 ? 'tc_wink' : cyc < 1.6 ? ['tc_wave1', 'tc_wave2', 'tc_wave3', 'tc_wave2'][wf] : 'tc_wave1');
+        var y = hop >= 0 ? -Math.sin(Math.PI*hop/0.6)*0.25*th*H : 0, sq = hop >= 0 && hop < 0.08 ? 0.92 : 1;
+        tc.style.transform = 'translateY(' + y.toFixed(1) + 'px) scaleY(' + sq + ')';
+        if(v.paused && !reduceMotion && v.src && t > 0.5 && (t % 2) < dt) play();       // started again if the phone paused it
+        return true;
+      },
+      mascot:function(){ var h = th, top = feet - h; return {x:tx, top:top, bottom:feet}; },
+      poke:function(){ hop = 0; },
+      pause:function(){ try { v.pause(); } catch(e){} },
+      resume:function(){ play(); },
+      dispose:function(){ gone = true; try { v.pause(); v.removeAttribute('src'); v.load(); } catch(e){} box.innerHTML = ''; box.classList.remove('isvid'); }
+    };
+  }
   var COARSE = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);   // a phone or tablet
   function startHomeArt(){
     var box = document.getElementById('hmArt');
+    if(!filmBad){                                       // the player's film of the street
+      if(homeArt && homeArt.film){ homeArt.resume(); if(!homeRaf) loopHome(); return; }
+      stopHomeArt();
+      homeArt = filmHome(box); placeHomeArt(); homeArt.draw(0); loopHome();
+      return;
+    }
     var want3d = window.Kit3D && window.Kit3D.available();
     if(want3d && homeArt && homeSeason === C.seasonId()){ if(!homeRaf) loopHome(); return; }
     stopHomeArt();
@@ -18401,7 +18491,7 @@ window.SignLogic = (function(){
   function loopHome(){
     homeLast = performance.now();
     function tick(now){
-      if(!homeArt || homeEl.hidden){ homeRaf = 0; return; }
+      if(!homeArt || homeEl.hidden){ if(homeArt && homeArt.pause) homeArt.pause(); homeRaf = 0; return; }   // the film stops with the home page
       var capped = C.save.battery || COARSE;
       if(window.Kit3D && window.Kit3D.frameCap) window.Kit3D.frameCap(capped ? 1000/30 : 0);
       if(capped && now - homeLast < 1000/30 - 4){ homeRaf = requestAnimationFrame(tick); return; }
@@ -18960,6 +19050,7 @@ window.SignLogic = (function(){
   // leaving the app mid-level (a call, another app, a locked phone) comes back to the pause menu
   document.addEventListener('visibilitychange', function(){
     if(document.hidden && screen === 'game' && game && game.status === 'play' && ov.hidden) showPause();
+    if(homeArt && homeArt.film){ if(document.hidden) homeArt.pause(); else if(homeEl && !homeEl.hidden) homeArt.resume(); }   // the film rests in the background
   });
   /* For the Android app: its Back button and the app going to the background.
      back() answers true when the game used the press, false on the home screen
@@ -18983,12 +19074,17 @@ window.SignLogic = (function(){
     hide:function(){
       C.appHidden(true);
       if(screen === 'game' && game && game.status === 'play' && ov.hidden) showPause();
+      if(homeArt && homeArt.film) homeArt.pause();
     },
-    show:function(){ if(Object.keys(C.save.mute).some(function(k){ return !C.save.mute[k]; })) C.appHidden(false); }
+    show:function(){
+      if(Object.keys(C.save.mute).some(function(k){ return !C.save.mute[k]; })) C.appHidden(false);
+      if(homeArt && homeArt.film && homeEl && !homeEl.hidden) homeArt.resume();
+    }
   };
   function applyCalm(){
     reduceMotion = mqReduce || !!C.save.calm;
     document.documentElement.classList.toggle('calm', !!C.save.calm);
+    if(homeArt && homeArt.film){ if(reduceMotion) homeArt.pause(); else if(homeEl && !homeEl.hidden) homeArt.resume(); }   // calm: the street holds still
   }
   applyCalm();
   // sound may only start from a tap: every tap anywhere gives it the chance
@@ -19350,12 +19446,12 @@ window.SignLogic = (function(){
     window.Kenney.ready(function(ok){
       if(!ok) return;
       if(screen === 'game') layout();
-      if(screen === 'home' && homeEl && !homeEl.hidden){ stopHomeArt(); startHomeArt(); }
+      if(screen === 'home' && homeEl && !homeEl.hidden && !(homeArt && homeArt.film)){ stopHomeArt(); startHomeArt(); }
     });
   }
   // the player's painted minibus for the home street: the street is built again once it has loaded
   if(window.Kit3D && window.Kit3D.whenPainted && window.Kit3D.available()) window.Kit3D.whenPainted('busside', function(){
-    if(screen === 'home' && homeEl && !homeEl.hidden){ stopHomeArt(); startHomeArt(); }
+    if(screen === 'home' && homeEl && !homeEl.hidden && !(homeArt && homeArt.film)){ stopHomeArt(); startHomeArt(); }
   });
   (function(){                      // pick the graphics tier before anything is built
     var K = window.Kit3D, g = C.save.gfx || 'auto';
@@ -19377,6 +19473,7 @@ window.SignLogic = (function(){
 
   /* test hook: lets an automated player drive the game without the UI */
   window.__detour = {
+    calm:function(on){ C.save.calm = !!on; applyCalm(); },
     render:render,
     G:function(){ return G; },
     homeArt:function(){ return homeArt; },

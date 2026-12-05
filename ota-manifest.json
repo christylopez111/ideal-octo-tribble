@@ -1,7 +1,7 @@
 {
- "version": 56,
+ "version": 57,
  "api": 1,
- "built": "2026-12-05T15:38:24.611Z",
+ "built": "2026-12-05T16:53:54.748Z",
  "files": {
   "assets/cars/Textures/colormap.png": {
    "sha": "f3622a03a20c6696065cae9cbe391351be873508af190c2ebd1d420c055787a5",
@@ -342,6 +342,14 @@
   "assets/ui/g_water.webp": {
    "sha": "f0e02c1fca16d64a5772a7c22737cbaaec60f08d8de961ef90b40e57ea0a7ec8",
    "size": 3912
+  },
+  "assets/ui/home_street.mp4": {
+   "sha": "7cd952eacc1a53065b6e465933441a61cca0aa02c22e6c18fd6f771eb17e508d",
+   "size": 734766
+  },
+  "assets/ui/home_street.webp": {
+   "sha": "0f5e3a8b4fd8fd27e33ebc3ff916f3dd6e455d155a6020d565a14d03c0f7d866",
+   "size": 53584
   },
   "assets/ui/houses34.webp": {
    "sha": "d1d2945a6f1d50877230fc0c847a8e0ac44142005297109c44ae4b58d208fbc8",
@@ -812,8 +820,8 @@
    "size": 52548
   },
   "index.html": {
-   "sha": "29f3f9cbd1e6a93952a56bdc3f1a4997340bb5b7fb47748c2dfd117c819abe63",
-   "size": 1154064
+   "sha": "b54a8e8abbef4f0052f26aa0eb18bb51978ec0c150d562f9722060f06ce99440",
+   "size": 1159055
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
