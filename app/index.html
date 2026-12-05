@@ -4400,31 +4400,31 @@ window.Core = (function(){
      fact:{en:'Plateau triplexes put their staircases outside, so no room is lost indoors.',
            fr:'Les triplex du Plateau ont leurs escaliers dehors, pour garder toute la place à l’intérieur.'}},
     {id:'placedarmes', name:'Place d’Armes', area:{en:'Old Montréal', fr:'Vieux-Montréal'},
-     season:'spring', mood:'day', style:'greystone', lm:'basilica', ground:'cobble',
+     season:'spring', mood:'day', style:'greystone', lm:'basilica', ground:'cobble', photo:{fy:0.5},
      fact:{en:'Notre-Dame Basilica has looked over Place d’Armes since 1829.',
            fr:'La basilique Notre-Dame veille sur la place d’Armes depuis 1829.'}},
     {id:'lionelgroulx', name:'Lionel-Groulx', station:'Lionel-Groulx', area:{en:'Saint-Henri', fr:'Saint-Henri'},
-     season:'summer', mood:'golden', style:'brick', lm:'atwater', lmAt:0.72, water:true,
+     season:'summer', mood:'golden', style:'brick', lm:'atwater', lmAt:0.72, water:true, photo:{fy:0.5},
      fact:{en:'Atwater Market opened in 1933, right beside the Lachine Canal.',
            fr:'Le marché Atwater a ouvert en 1933, tout près du canal de Lachine.'}},
     {id:'rosemont', name:'Rosemont', area:{en:'Back lanes', fr:'Les ruelles'},
-     season:'winter', mood:'morning', style:'brick', lm:'botanic', lmAt:0.7,
-     fact:{en:'At the edge of Rosemont, the Jardin botanique keeps its greenhouses warm all winter.',
-           fr:'Au bout de Rosemont, le Jardin botanique garde ses serres au chaud tout l’hiver.'}},
+     season:'winter', mood:'morning', style:'brick', lm:'botanic', lmAt:0.7, photo:{fy:0.5},
+     fact:{en:'Rosemont has dozens of green back lanes, planted and cared for by the neighbours.',
+           fr:'Rosemont compte des dizaines de ruelles vertes, plantées et entretenues par les voisins.'}},
     {id:'vieuxport', name:'Vieux-Port', area:{en:'Old Port', fr:'Vieux-Port'},
-     season:'summer', mood:'golden', style:'greystone', lm:'clocktower', lmAt:0.78, water:true,
+     season:'summer', mood:'golden', style:'greystone', lm:'clocktower', lmAt:0.78, water:true, photo:{fy:0.5},
      fact:{en:'The Clock Tower at the Old Port is a memorial to sailors.',
            fr:'La tour de l’Horloge du Vieux-Port rend hommage aux marins.'}},
     {id:'jeantalon', name:'Jean-Talon', station:'Jean-Talon', area:{en:'Petite-Patrie', fr:'Petite-Patrie'},
-     season:'fall', mood:'morning', style:'brick', lm:'market', lmAt:0.5, lmH:0.5,
+     season:'fall', mood:'morning', style:'brick', lm:'market', lmAt:0.5, lmH:0.5, photo:{fy:0.5},
      fact:{en:'Jean-Talon Market is one of the biggest open-air markets in North America.',
            fr:'Le marché Jean-Talon est l’un des plus grands marchés publics à ciel ouvert d’Amérique du Nord.'}},
     {id:'placedesarts', name:'Place-des-Arts', station:'Place-des-Arts', area:{en:'Quartier des spectacles', fr:'Quartier des spectacles'},
-     season:'summer', mood:'night', style:'glass', lm:'festival', lmAt:0.5, lmH:0.62,
+     season:'summer', mood:'night', style:'glass', lm:'festival', lmAt:0.5, lmH:0.62, photo:{fy:0.5},
      fact:{en:'The Quartier des spectacles hosts dozens of festivals every year.',
            fr:'Le Quartier des spectacles accueille des dizaines de festivals chaque année.'}},
     {id:'mileend', name:'Rue Saint-Viateur', area:{en:'Mile End', fr:'Mile End'},
-     season:'spring', mood:'day', style:'brick', lm:'dome', lmAt:0.78,
+     season:'spring', mood:'day', style:'brick', lm:'dome', lmAt:0.78, photo:{fy:0.5},
      fact:{en:'Mile End bagels are rolled by hand and baked in wood-fired ovens.',
            fr:'Les bagels du Mile End sont roulés à la main et cuits au four à bois.'}},
     {id:'stecatherine', name:'Rue Sainte-Catherine', area:{en:'Downtown', fr:'Centre-ville'},
@@ -4468,7 +4468,7 @@ window.Core = (function(){
      fact:{en:'Habitat 67 is built from 354 concrete boxes stacked like building blocks.',
            fr:'Habitat 67 est fait de 354 boîtes de béton empilées comme des blocs.'}},
     {id:'village', name:'Le Village', area:{en:'Sainte-Catherine East', fr:'Sainte-Catherine Est'},
-     season:'summer', mood:'dusk', style:'triplex', lm:'garland', lmAt:0.5, lmH:0.5,
+     season:'summer', mood:'dusk', style:'triplex', lm:'garland', lmAt:0.5, lmH:0.5, photo:{fy:0.5},
      fact:{en:'Every summer, rue Sainte-Catherine in the Village closes to cars.',
            fr:'Chaque été, la rue Sainte-Catherine devient piétonne dans le Village.'}},
     {id:'jacquescartier', name:'Pont Jacques-Cartier', area:{en:'Centre-Sud', fr:'Centre-Sud'},
@@ -16124,7 +16124,7 @@ window.SignLogic = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 55;
+  var APP_VERSION = 56;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;

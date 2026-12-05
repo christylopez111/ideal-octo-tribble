@@ -1,7 +1,7 @@
 {
- "version": 55,
+ "version": 56,
  "api": 1,
- "built": "2026-12-05T15:07:15.974Z",
+ "built": "2026-12-05T15:38:24.611Z",
  "files": {
   "assets/cars/Textures/colormap.png": {
    "sha": "f3622a03a20c6696065cae9cbe391351be873508af190c2ebd1d420c055787a5",
@@ -812,8 +812,8 @@
    "size": 52548
   },
   "index.html": {
-   "sha": "87f55249cd8d513945663fc58c3eec6c349107de40edc3bb14efc0bc9c7db3c4",
-   "size": 1153932
+   "sha": "29f3f9cbd1e6a93952a56bdc3f1a4997340bb5b7fb47748c2dfd117c819abe63",
+   "size": 1154064
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
@@ -839,6 +839,30 @@
    "sha": "23f2ff9641c806122ac4cfb39179d4191501d86832d3f860c91e3f37133e1b8e",
    "size": 177761
   },
+  "photos/jeantalon-band.jpg": {
+   "sha": "8bc86d06bab2734160bd1c964f0050e387883d4cd1ea6e8c36fc9520f25ee65b",
+   "size": 251227
+  },
+  "photos/jeantalon.jpg": {
+   "sha": "e857644f73dda5591cefeb2111d1019735b8d4f75a23c06730a1a1f2adaea259",
+   "size": 234622
+  },
+  "photos/lionelgroulx-band.jpg": {
+   "sha": "ca944023e46bfc88f9b0dc8d89108044a4c22015ba7e86ba8179b082694f6de3",
+   "size": 179247
+  },
+  "photos/lionelgroulx.jpg": {
+   "sha": "0bea90d6a40a5fb6fa316023040c4fe1c06791e271eaa95a9f274902808d98a6",
+   "size": 158199
+  },
+  "photos/mileend-band.jpg": {
+   "sha": "1ead4fccec6e5b67c247992924c53856bbb0d2616b9d76f936f1917e2a401f78",
+   "size": 196641
+  },
+  "photos/mileend.jpg": {
+   "sha": "cce777eee7750bd0dc57c5e9db794b713bfe14d2fbbfd0fbe3759b242f8bf758",
+   "size": 183398
+  },
   "photos/montroyal-band.jpg": {
    "sha": "5d9337c900baa49adce26b36ebed3bc4518180fa65a083c81ab29f9e08b66806",
    "size": 216224
@@ -847,6 +871,30 @@
    "sha": "93e4198d10265a01e1a3e8c893fc6821f58bbd9bd9c561f24aa4b18903a48120",
    "size": 197748
   },
+  "photos/placedarmes-band.jpg": {
+   "sha": "dd51a8f7eb62dc886046cb79e90fb7b5f27a7635bf6b785f660c2fcac99ebcf2",
+   "size": 214359
+  },
+  "photos/placedarmes.jpg": {
+   "sha": "9e095758bdcc9b331dba466c2a2307f8fd89535008a12f4e622cbc5033e9e4a8",
+   "size": 218886
+  },
+  "photos/placedesarts-band.jpg": {
+   "sha": "6da3bf8b6f1cf31ed68d9d3449715ae2a471807901a69a18cd6678cb93c5c692",
+   "size": 194097
+  },
+  "photos/placedesarts.jpg": {
+   "sha": "7a009590f9c4d31f00abe5b12c8cbf2e289101532e9da5212089a2f66d7964d7",
+   "size": 177195
+  },
+  "photos/rosemont-band.jpg": {
+   "sha": "652848d2b2923cd26285deee59d190f910eaed27213875686df508c82aded586",
+   "size": 220289
+  },
+  "photos/rosemont.jpg": {
+   "sha": "aa93dce799396345b3f1353c4cf0a76cf6f7b37be35820406bad53ca19fc6ff2",
+   "size": 218219
+  },
   "photos/stdenis-band.jpg": {
    "sha": "f12d00852d594ff1c0efe1381db666c68b60753d504b735325df1bd80f2ea882",
    "size": 211207
@@ -854,6 +902,22 @@
   "photos/stdenis.jpg": {
    "sha": "a5f05a1a906a395cff67e158ea71adf7f50cf7ed87b27dc17f0b5a53a9740adc",
    "size": 176593
+  },
+  "photos/vieuxport-band.jpg": {
+   "sha": "2ceebaf29356a82144bb990b43230ee83a772082345fae88f1aa14167d47fece",
+   "size": 186082
+  },
+  "photos/vieuxport.jpg": {
+   "sha": "ef3923c6b8f019f5410f9235e3b697c955be7d5ee487e48d7940c99b25cabd78",
+   "size": 171712
+  },
+  "photos/village-band.jpg": {
+   "sha": "6255878bab2ef4813460a7fe9a0e34121b4b4074a480060c2db827818ad0812d",
+   "size": 241438
+  },
+  "photos/village.jpg": {
+   "sha": "43d0518b13ad6a372c8ba3cc22430ca6af505272a684c53a7f7d93026ff0c555",
+   "size": 226820
   }
  }
 }
