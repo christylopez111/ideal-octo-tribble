@@ -1,7 +1,7 @@
 {
- "version": 57,
+ "version": 58,
  "api": 1,
- "built": "2026-12-05T16:53:54.748Z",
+ "built": "2026-12-05T17:11:16.799Z",
  "files": {
   "assets/cars/Textures/colormap.png": {
    "sha": "f3622a03a20c6696065cae9cbe391351be873508af190c2ebd1d420c055787a5",
@@ -820,8 +820,8 @@
    "size": 52548
   },
   "index.html": {
-   "sha": "b54a8e8abbef4f0052f26aa0eb18bb51978ec0c150d562f9722060f06ce99440",
-   "size": 1159055
+   "sha": "e85b016516d6aa709debd111bc1689d06ac1f74e9a3e3f986f85e1ee654cc631",
+   "size": 1159183
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
@@ -847,6 +847,22 @@
    "sha": "23f2ff9641c806122ac4cfb39179d4191501d86832d3f860c91e3f37133e1b8e",
    "size": 177761
   },
+  "photos/champdemars-band.jpg": {
+   "sha": "d18faa984b48df0acc577977b1f59c04e366520bb64b183cd5137fb84ad5a1a1",
+   "size": 143522
+  },
+  "photos/champdemars.jpg": {
+   "sha": "23ba38de0e3ea0c5590884bb7d55c7f021afe809e9df1892ac38bf26f9ddf8b4",
+   "size": 134926
+  },
+  "photos/chinatown-band.jpg": {
+   "sha": "f0ae8cfde602866b804f1942ad1b44db53c1a2dbbd07671671741265290507a9",
+   "size": 142663
+  },
+  "photos/chinatown.jpg": {
+   "sha": "b1fbdcab3acf8e42043eebb0d1b561722913d7871fb7817b8e07f772ad3a2ea7",
+   "size": 150055
+  },
   "photos/jeantalon-band.jpg": {
    "sha": "8bc86d06bab2734160bd1c964f0050e387883d4cd1ea6e8c36fc9520f25ee65b",
    "size": 251227
@@ -863,6 +879,14 @@
    "sha": "0bea90d6a40a5fb6fa316023040c4fe1c06791e271eaa95a9f274902808d98a6",
    "size": 158199
   },
+  "photos/mcgill-band.jpg": {
+   "sha": "60c4b6fa01a3576c269ed7dd9cb66e12f6dfa9b45a6ffd8fa21ff64ed88fd7c6",
+   "size": 160352
+  },
+  "photos/mcgill.jpg": {
+   "sha": "6953eb7693a3def21fc45296fa4d22321811884285c7b6517fffbac53906809b",
+   "size": 151058
+  },
   "photos/mileend-band.jpg": {
    "sha": "1ead4fccec6e5b67c247992924c53856bbb0d2616b9d76f936f1917e2a401f78",
    "size": 196641
@@ -878,6 +902,22 @@
   "photos/montroyal.jpg": {
    "sha": "93e4198d10265a01e1a3e8c893fc6821f58bbd9bd9c561f24aa4b18903a48120",
    "size": 197748
+  },
+  "photos/oratory-band.jpg": {
+   "sha": "e65748bb837d6a5d675c2f8ddbfad477106cbddd88d3ef36f35caa188c8d4760",
+   "size": 119437
+  },
+  "photos/oratory.jpg": {
+   "sha": "55525deb54eb7e4b2409da0ced0b526a3ace3a2f0e675473225a6fe79ebf6ad5",
+   "size": 142283
+  },
+  "photos/petiteitalie-band.jpg": {
+   "sha": "4de098c885c8b130c0161ecbc8c0bde189fb72ade20e645f1a57d0a14aa8bc07",
+   "size": 131057
+  },
+  "photos/petiteitalie.jpg": {
+   "sha": "dc9a066acf631a385b9311342e3fda84029cfeb59baaf0a2af930e8734b9ea87",
+   "size": 109910
   },
   "photos/placedarmes-band.jpg": {
    "sha": "dd51a8f7eb62dc886046cb79e90fb7b5f27a7635bf6b785f660c2fcac99ebcf2",
@@ -903,6 +943,14 @@
    "sha": "aa93dce799396345b3f1353c4cf0a76cf6f7b37be35820406bad53ca19fc6ff2",
    "size": 218219
   },
+  "photos/squarevictoria-band.jpg": {
+   "sha": "3c93ceb52a676abe594425dec9236e60b2e85af05d62ee51e223423fb704045f",
+   "size": 162169
+  },
+  "photos/squarevictoria.jpg": {
+   "sha": "2f67a5e45ef8947cda5e52576f8f98fdd6597711cfff72c556479f82689aec16",
+   "size": 154641
+  },
   "photos/stdenis-band.jpg": {
    "sha": "f12d00852d594ff1c0efe1381db666c68b60753d504b735325df1bd80f2ea882",
    "size": 211207
@@ -910,6 +958,22 @@
   "photos/stdenis.jpg": {
    "sha": "a5f05a1a906a395cff67e158ea71adf7f50cf7ed87b27dc17f0b5a53a9740adc",
    "size": 176593
+  },
+  "photos/stecatherine-band.jpg": {
+   "sha": "69ac67954e7c0db8d5f63fe0c8c758156dbe804816b9deddbc75f42c14f76102",
+   "size": 146370
+  },
+  "photos/stecatherine.jpg": {
+   "sha": "19c86616d1f666d56b1b158f7301251cc1cab78128f21d77393f395f8601661d",
+   "size": 138169
+  },
+  "photos/verdun-band.jpg": {
+   "sha": "580d893966fc623d7c9c1d2e42ac61f5de2aa5d746f14b928a72ec2757db7d9e",
+   "size": 126118
+  },
+  "photos/verdun.jpg": {
+   "sha": "8c605432498aabeb5a3dabebd29131033b66ba4da89de89409495c4b736eff6f",
+   "size": 127199
   },
   "photos/vieuxport-band.jpg": {
    "sha": "2ceebaf29356a82144bb990b43230ee83a772082345fae88f1aa14167d47fece",

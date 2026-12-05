@@ -4435,35 +4435,35 @@ window.Core = (function(){
      fact:{en:'Mile End bagels are rolled by hand and baked in wood-fired ovens.',
            fr:'Les bagels du Mile End sont roulés à la main et cuits au four à bois.'}},
     {id:'stecatherine', name:'Rue Sainte-Catherine', area:{en:'Downtown', fr:'Centre-ville'},
-     season:'winter', mood:'dusk', style:'glass', lm:'pvm', lmAt:0.7,
+     season:'winter', mood:'dusk', style:'glass', lm:'pvm', lmAt:0.7, photo:{fy:0.5},
      fact:{en:'The beacon on top of Place Ville Marie sweeps the sky at night.',
            fr:'Le phare au sommet de la Place Ville Marie balaie le ciel la nuit.'}},
     {id:'verdun', name:'Rue Wellington', area:{en:'Verdun', fr:'Verdun'},
-     season:'winter', mood:'dusk', style:'brick', lm:'champlain', lmAt:0.5, lmH:0.8, water:true,
+     season:'winter', mood:'dusk', style:'brick', lm:'champlain', lmAt:0.5, lmH:0.8, water:true, photo:{fy:0.5},
      fact:{en:'Verdun has its own beach on the St. Lawrence River.',
            fr:'Verdun a sa propre plage sur le fleuve Saint-Laurent.'}},
     {id:'squarevictoria', name:'Square-Victoria–OACI', station:'Square-Victoria–OACI', area:{en:'Quartier international', fr:'Quartier international'},
-     season:'spring', mood:'morning', style:'greystone', lm:'artnouveau', lmAt:0.5, lmH:0.62,
+     season:'spring', mood:'morning', style:'greystone', lm:'artnouveau', lmAt:0.5, lmH:0.62, photo:{fy:0.5},
      fact:{en:'Square-Victoria station has a real Paris métro entrance, a gift from Paris.',
            fr:'La station Square-Victoria a une vraie entrée du métro de Paris, offerte par la Ville de Paris.'}},
     {id:'mcgill', name:'McGill', station:'McGill', area:{en:'McGill campus', fr:'Campus McGill'},
-     season:'fall', mood:'day', style:'greystone', lm:'campus', lmAt:0.5, lmH:0.7,
+     season:'fall', mood:'day', style:'greystone', lm:'campus', lmAt:0.5, lmH:0.7, photo:{fy:0.5},
      fact:{en:'McGill’s Roddick Gates have stood on Sherbrooke Street since 1925.',
            fr:'Le portail Roddick de McGill se dresse rue Sherbrooke depuis 1925.'}},
     {id:'petiteitalie', name:'Petite-Italie', area:{en:'Little Italy', fr:'Petite-Italie'},
-     season:'summer', mood:'golden', style:'brick', lm:'campanile', lmAt:0.72,
+     season:'summer', mood:'golden', style:'brick', lm:'campanile', lmAt:0.72, photo:{fy:0.5},
      fact:{en:'Little Italy’s cafés and grocers line boulevard Saint-Laurent.',
            fr:'Cafés et épiceries fines bordent le boulevard Saint-Laurent dans la Petite-Italie.'}},
     {id:'chinatown', name:'Quartier chinois', area:{en:'Chinatown', fr:'Quartier chinois'},
-     season:'winter', mood:'dusk', style:'chinatown', lm:'gate', lmAt:0.5, lmH:0.66,
+     season:'winter', mood:'dusk', style:'chinatown', lm:'gate', lmAt:0.5, lmH:0.66, photo:{fy:0.5},
      fact:{en:'Paifang gates welcome visitors at the entrances to Chinatown.',
            fr:'Des portes paifang accueillent les visiteurs aux entrées du Quartier chinois.'}},
     {id:'oratory', name:'Côte-des-Neiges', area:{en:'Saint Joseph’s Oratory', fr:'Oratoire Saint-Joseph'},
-     season:'fall', mood:'golden', style:'greystone', lm:'oratory', lmAt:0.5,
+     season:'fall', mood:'golden', style:'greystone', lm:'oratory', lmAt:0.5, photo:{fy:0.5},
      fact:{en:'Saint Joseph’s Oratory has one of the biggest church domes in the world.',
            fr:'L’oratoire Saint-Joseph a l’un des plus grands dômes d’église au monde.'}},
     {id:'champdemars', name:'Champ-de-Mars', station:'Champ-de-Mars', area:{en:'Old Montréal', fr:'Vieux-Montréal'},
-     season:'winter', mood:'night', style:'greystone', lm:'cityhall', lmAt:0.5, lmH:0.72,
+     season:'winter', mood:'night', style:'greystone', lm:'cityhall', lmAt:0.5, lmH:0.72, photo:{fy:0.5},
      fact:{en:'Champ-de-Mars station is known for its big stained glass windows.',
            fr:'La station Champ-de-Mars est connue pour ses grands vitraux colorés.'}},
     {id:'jeandrapeau', name:'Jean-Drapeau', station:'Jean-Drapeau', area:{en:'Île Sainte-Hélène', fr:'Île Sainte-Hélène'},
@@ -16138,7 +16138,7 @@ window.SignLogic = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 57;
+  var APP_VERSION = 58;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
