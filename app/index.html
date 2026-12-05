@@ -4467,11 +4467,11 @@ window.Core = (function(){
      fact:{en:'Champ-de-Mars station is known for its big stained glass windows.',
            fr:'La station Champ-de-Mars est connue pour ses grands vitraux colorés.'}},
     {id:'jeandrapeau', name:'Jean-Drapeau', station:'Jean-Drapeau', area:{en:'Île Sainte-Hélène', fr:'Île Sainte-Hélène'},
-     season:'summer', mood:'day', style:'park', lm:'biosphere', lmAt:0.66, lmH:0.84, water:true,
+     season:'summer', mood:'day', style:'park', lm:'biosphere', lmAt:0.66, lmH:0.84, water:true, photo:{fy:0.5},
      fact:{en:'The Biosphère dome was the American pavilion at Expo 67.',
            fr:'Le dôme de la Biosphère était le pavillon des États-Unis à l’Expo 67.'}},
     {id:'habitat', name:'Cité du Havre', area:{en:'Habitat 67', fr:'Habitat 67'},
-     season:'winter', mood:'golden', style:'greystone', lm:'habitat', lmAt:0.5, lmH:0.6, water:true,
+     season:'winter', mood:'golden', style:'greystone', lm:'habitat', lmAt:0.5, lmH:0.6, water:true, photo:{fy:0.5},
      fact:{en:'Habitat 67 is built from 354 concrete boxes stacked like building blocks.',
            fr:'Habitat 67 est fait de 354 boîtes de béton empilées comme des blocs.'}},
     {id:'village', name:'Le Village', area:{en:'Sainte-Catherine East', fr:'Sainte-Catherine Est'},
@@ -4479,11 +4479,11 @@ window.Core = (function(){
      fact:{en:'Every summer, rue Sainte-Catherine in the Village closes to cars.',
            fr:'Chaque été, la rue Sainte-Catherine devient piétonne dans le Village.'}},
     {id:'jacquescartier', name:'Pont Jacques-Cartier', area:{en:'Centre-Sud', fr:'Centre-Sud'},
-     season:'fall', mood:'night', style:'brick', lm:'bridge', lmAt:0.5, lmH:0.7, water:true,
+     season:'fall', mood:'night', style:'brick', lm:'bridge', lmAt:0.5, lmH:0.7, water:true, photo:{fy:0.5},
      fact:{en:'The Jacques Cartier Bridge opened in 1930 and crosses the river by way of Île Sainte-Hélène.',
            fr:'Ouvert en 1930, le pont Jacques-Cartier traverse le fleuve en passant par l’île Sainte-Hélène.'}},
     {id:'lafontaine', name:'Sherbrooke', station:'Sherbrooke', area:{en:'Parc La Fontaine', fr:'Parc La Fontaine'},
-     season:'winter', mood:'dusk', style:'victorian', lm:'rink', lmAt:0.5, lmH:0.5,
+     season:'winter', mood:'dusk', style:'victorian', lm:'rink', lmAt:0.5, lmH:0.5, photo:{fy:0.5},
      fact:{en:'In winter, the pond in Parc La Fontaine becomes a skating rink.',
            fr:'L’hiver, l’étang du parc La Fontaine devient une patinoire.'}},
     {id:'carrestlouis', name:'Carré Saint-Louis', area:{en:'Plateau-Mont-Royal', fr:'Plateau-Mont-Royal'},
@@ -4491,18 +4491,18 @@ window.Core = (function(){
      fact:{en:'Colourful Victorian houses ring the fountain of Carré Saint-Louis.',
            fr:'De jolies maisons victoriennes entourent la fontaine du carré Saint-Louis.'}},
     {id:'olympic', name:'Pie-IX', station:'Pie-IX', area:{en:'The Big O', fr:'Le Stade'},
-     season:'summer', mood:'dusk', style:'glass', lm:'olympic', lmAt:0.5, lmH:0.9,
+     season:'summer', mood:'dusk', style:'glass', lm:'olympic', lmAt:0.5, lmH:0.9, photo:{fy:0.5},
      fact:{en:'The Big O’s tower is the tallest leaning tower in the world.',
            fr:'La tour du Stade est la plus haute tour inclinée du monde.'}},
     /* The tour goes on (stops 26 to 125): twenty more neighbourhoods, five places each,
        each place matched to its game. Built from content/tour2.py. */
-    {id:'callieres', name:'Pointe-à-Callière', area:{en:'Old Montréal', fr:'Vieux-Montréal'}, season:'summer', mood:'dusk', style:'greystone', lm:'basilica', ground:'cobble',
+    {id:'callieres', name:'Pointe-à-Callière', area:{en:'Old Montréal', fr:'Vieux-Montréal'}, season:'summer', mood:'dusk', style:'greystone', lm:'basilica', ground:'cobble', photo:{fy:0.5},
      fact:{en:'The Pointe-à-Callière museum stands where Montréal was founded in 1642.',
            fr:'Le musée Pointe-à-Callière se trouve là où Montréal a été fondée en 1642.'}},
-    {id:'ramezay', name:'Château Ramezay', area:{en:'Old Montréal', fr:'Vieux-Montréal'}, season:'winter', mood:'dusk', style:'greystone', lm:'cityhall', ground:'cobble',
+    {id:'ramezay', name:'Château Ramezay', area:{en:'Old Montréal', fr:'Vieux-Montréal'}, season:'winter', mood:'dusk', style:'greystone', lm:'cityhall', ground:'cobble', photo:{fy:0.5},
      fact:{en:'Château Ramezay was built in 1705 as the home of Montréal’s governor.',
            fr:'Le château Ramezay a été bâti en 1705 pour le gouverneur de Montréal.'}},
-    {id:'jacquescartierpl', name:'Place Jacques-Cartier', area:{en:'Old Montréal', fr:'Vieux-Montréal'}, season:'summer', mood:'day', style:'greystone', lm:'cityhall', ground:'cobble',
+    {id:'jacquescartierpl', name:'Place Jacques-Cartier', area:{en:'Old Montréal', fr:'Vieux-Montréal'}, season:'summer', mood:'day', style:'greystone', lm:'cityhall', ground:'cobble', photo:{fy:0.5},
      fact:{en:'Nelson’s Column has stood at the top of Place Jacques-Cartier since 1809.',
            fr:'La colonne Nelson se dresse en haut de la place Jacques-Cartier depuis 1809.'}},
     {id:'bonsecours', name:'Marché Bonsecours', area:{en:'Old Montréal', fr:'Vieux-Montréal'}, season:'spring', mood:'golden', style:'greystone', lm:'dome', water:true, ground:'cobble',
@@ -16138,7 +16138,7 @@ window.SignLogic = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 58;
+  var APP_VERSION = 59;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;

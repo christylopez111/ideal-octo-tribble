@@ -1,7 +1,7 @@
 {
- "version": 58,
+ "version": 59,
  "api": 1,
- "built": "2026-12-05T17:11:16.799Z",
+ "built": "2026-12-05T17:34:58.415Z",
  "files": {
   "assets/cars/Textures/colormap.png": {
    "sha": "f3622a03a20c6696065cae9cbe391351be873508af190c2ebd1d420c055787a5",
@@ -820,8 +820,8 @@
    "size": 52548
   },
   "index.html": {
-   "sha": "e85b016516d6aa709debd111bc1689d06ac1f74e9a3e3f986f85e1ee654cc631",
-   "size": 1159183
+   "sha": "b2e9d12fde4425e35b87fd5688a811b35b5fdd912fd03a96e7a1d83849546b6b",
+   "size": 1159311
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
@@ -838,6 +838,14 @@
   "photos/berri.jpg": {
    "sha": "9825c111c0daf48a6592092d736997e7db15e4cca9ef93e35db33a70e4e8964c",
    "size": 162570
+  },
+  "photos/callieres-band.jpg": {
+   "sha": "b90bbd343fcaf0d0d4fc2446427842b2bdfc7090462596ceb9181423c5c02d3c",
+   "size": 130789
+  },
+  "photos/callieres.jpg": {
+   "sha": "1fb093103c4b910732e3f29cdc8e0f859dec2c9c000bd43c02c9fd3be3ffab79",
+   "size": 125303
   },
   "photos/carrestlouis-band.jpg": {
    "sha": "695deb2ec10b3f631162f0ce9482e881d654022ef0657728e97fd0b4c58f224c",
@@ -863,6 +871,38 @@
    "sha": "b1fbdcab3acf8e42043eebb0d1b561722913d7871fb7817b8e07f772ad3a2ea7",
    "size": 150055
   },
+  "photos/habitat-band.jpg": {
+   "sha": "b06abc377784cf839bf7f5292a73697d2cc5e6dccdf52fd44060ad7703df2bd9",
+   "size": 131338
+  },
+  "photos/habitat.jpg": {
+   "sha": "a91ad167aed72b21c1af0f47301f62fb7c53d531427d71985b7c41487b3d45ad",
+   "size": 132125
+  },
+  "photos/jacquescartier-band.jpg": {
+   "sha": "ba289db2b367fcc8b9a2466b330d6805ac0e630d4d768f6e1556967b479ee02c",
+   "size": 111542
+  },
+  "photos/jacquescartier.jpg": {
+   "sha": "ef95ce74c9e4f0355531ba66586ba3ff6fea2f78319d98929a8852abd8456c01",
+   "size": 109577
+  },
+  "photos/jacquescartierpl-band.jpg": {
+   "sha": "5e690a7f9789ffc68776b2dc3da8324d4d20672a7e856b6ac9c9261adcc0ce0d",
+   "size": 201103
+  },
+  "photos/jacquescartierpl.jpg": {
+   "sha": "64c3c03b02670fe53469e114429c9ac312e7734852ce40189e72f4e83050014b",
+   "size": 198936
+  },
+  "photos/jeandrapeau-band.jpg": {
+   "sha": "576fae632ab066b0f8d52a54d2548f1d5f515cef32d0944d2abd4084c9ff14d5",
+   "size": 138942
+  },
+  "photos/jeandrapeau.jpg": {
+   "sha": "6ff2e6f600e98fb1a87404db6454afd8508c7740ebc25c01de0b9394d21bccef",
+   "size": 132783
+  },
   "photos/jeantalon-band.jpg": {
    "sha": "8bc86d06bab2734160bd1c964f0050e387883d4cd1ea6e8c36fc9520f25ee65b",
    "size": 251227
@@ -870,6 +910,14 @@
   "photos/jeantalon.jpg": {
    "sha": "e857644f73dda5591cefeb2111d1019735b8d4f75a23c06730a1a1f2adaea259",
    "size": 234622
+  },
+  "photos/lafontaine-band.jpg": {
+   "sha": "ab65032275d357d6d4920b832ef22bad380e2b88414d9fd2e1ffef05465113cf",
+   "size": 136971
+  },
+  "photos/lafontaine.jpg": {
+   "sha": "d7c7b747ac9a11ca1ac3fd09ca8acc745991e08477ba732ec23e745a5534ee92",
+   "size": 123898
   },
   "photos/lionelgroulx-band.jpg": {
    "sha": "ca944023e46bfc88f9b0dc8d89108044a4c22015ba7e86ba8179b082694f6de3",
@@ -903,6 +951,14 @@
    "sha": "93e4198d10265a01e1a3e8c893fc6821f58bbd9bd9c561f24aa4b18903a48120",
    "size": 197748
   },
+  "photos/olympic-band.jpg": {
+   "sha": "21eba450b69c4ca43bcad461a13523a83b02671dc07ef4286660b9e2c6f1a19d",
+   "size": 99294
+  },
+  "photos/olympic.jpg": {
+   "sha": "10caf84acabdf57a6755595fb352cc93b49fea2b435a6c422f9f5e8d30d361d6",
+   "size": 104172
+  },
   "photos/oratory-band.jpg": {
    "sha": "e65748bb837d6a5d675c2f8ddbfad477106cbddd88d3ef36f35caa188c8d4760",
    "size": 119437
@@ -934,6 +990,14 @@
   "photos/placedesarts.jpg": {
    "sha": "7a009590f9c4d31f00abe5b12c8cbf2e289101532e9da5212089a2f66d7964d7",
    "size": 177195
+  },
+  "photos/ramezay-band.jpg": {
+   "sha": "3a319e1899ea32d88a940389d3aa3d238d639862604639f0f0bc90483d09f5da",
+   "size": 122828
+  },
+  "photos/ramezay.jpg": {
+   "sha": "d3aa9678a5c8b03d9c009e1688f4c0fa78ae0d487b5cacec700993d47941ba57",
+   "size": 125067
   },
   "photos/rosemont-band.jpg": {
    "sha": "652848d2b2923cd26285deee59d190f910eaed27213875686df508c82aded586",
