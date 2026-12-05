@@ -93,6 +93,11 @@ button:focus-visible{ outline:3px solid var(--cone); outline-offset:2px; }
 .card p.tag{ color:var(--ink); font-weight:900; font-size:16px; margin-bottom:4px; }
 .card p.love{ color:var(--cone); font-weight:900; font-size:13.5px; letter-spacing:.4px; margin-bottom:16px; }
 .ticone{ width:92px; height:108px; display:block; margin:0 auto; }
+.ticone.pose{ width:auto; height:124px; margin:0 auto 4px; -webkit-user-drag:none; user-select:none; pointer-events:none; }
+#tip{ display:flex; align-items:center; gap:10px; text-align:left; padding:10px 16px 10px 10px; }
+#tip .tippose{ height:64px; width:auto; margin:0; flex:none; }
+#tip span{ flex:1; }
+.sign .pcwave{ display:inline-block; height:46px; vertical-align:middle; margin:0 6px 0 0; }
 .wob{ animation:wob 2.6s ease-in-out infinite; transform-origin:50% 92%; }
 @keyframes wob{ 0%,100%{ transform:rotate(-4deg); } 50%{ transform:rotate(4deg); } }
 .stack{ display:grid; gap:12px; }
@@ -4097,6 +4102,13 @@ window.Core = (function(){
       '<path d="M41 25 Q60 -9 79 25 Z" fill="url(#' + id + 'h)"/><rect x="39" y="19" width="42" height="10" rx="5" fill="#1c469c"/>' +
       '<circle cx="60" cy="8.5" r="7" fill="#f4f1ea"/><circle cx="57.8" cy="6.4" r="2.4" fill="#fff"/></svg>';
   }
+  /* The player's painted Ti-Cône in six poses (assets/ui/tc_*.webp): wave, cheer, point,
+     think, sad and wink. All six share one height and stand on the same line, so Ti-Cône
+     stays the same size whichever pose is shown. */
+  function conePose(pose, cls){
+    return '<img class="ticone pose' + (cls ? ' ' + cls : '') + '" src="assets/ui/tc_' + pose + '.webp" alt="" draggable="false"' +
+           ' onerror="this.style.visibility=\'hidden\'">';
+  }
   /* Our own stylised drawing of the district landmark, used on the postcard. */
   function landmarkSVG(id){
     if(id !== 'downtown') return '';
@@ -4333,7 +4345,7 @@ window.Core = (function(){
     rrect:rrect, poly:poly, fitText:fitText, popText:popText, fontsReady:fontsReady, pastelRGB:pastelRGB, softHex:softHex, isSoft:isSoft,
     funName:funName, cleanName:cleanName, AVATARS:AVATARS, exportCode:exportCode, readCode:readCode, importCode:importCode, fromBackup:function(){ return fromBackup; }, clayShade:clayShade, clayBall:clayBall, claySnake:claySnake, grainCanvas:grainCanvas, shapePath:shapePath, symbolMark:symbolMark,
     drawCone:drawCone, drawCommuter:drawCommuter, drawArrow:drawArrow, drawSign:drawSign, drawSignEdge:drawSignEdge,
-    coneSVG:coneSVG, starSVG:starSVG, landmarkSVG:landmarkSVG, homeSVG:homeSVG,
+    coneSVG:coneSVG, conePose:conePose, starSVG:starSVG, landmarkSVG:landmarkSVG, homeSVG:homeSVG,
     makeSnow:makeSnow, stepSnow:stepSnow, drawSnow:drawSnow,
     season:season, seasonId:seasonId, SEASONS:SEASONS, setPlaceSeason:setPlaceSeason
   };
@@ -6912,8 +6924,16 @@ window.SignLogic = (function(){
         var KN = window.Kenney && window.Kenney.isReady() ? window.Kenney : null;
         // Bus Rush keeps our own buses and cars: their bold, simple shapes read
         // best for colour matching. The cones are Kenney's.
+        // the player's painted cars, vans and buses, tinted to their passengers' colour, once
+        // their picture is in; until then (or if it cannot load) the models
+        var pv = window.Kit3D.fronts().veh;
+        if(!pv.ready && !pv.bad && !S.vehWait){
+          S.vehWait = true;
+          window.Kit3D.whenPainted('veh', function(){ if(lot3d && S.vehicles.length) build3d(); });
+        }
         S.vehicles.forEach(function(v){
-          lot3d.vehicle('v' + v.id, v.type, C.COLORS[v.color], v.L*G.cell - 6, G.cell - 8);
+          if(pv.ready) lot3d.painted('v' + v.id, v.type, C.COLORS[v.color], v.L*G.cell - 6, G.cell - 8);
+          else lot3d.vehicle('v' + v.id, v.type, C.COLORS[v.color], v.L*G.cell - 6, G.cell - 8);
         });
         S.cones.forEach(function(cn, i){
           if(KN) lot3d.add('c' + i, KN.cone(G.cell*0.82));
@@ -6959,7 +6979,9 @@ window.SignLogic = (function(){
         m.visible = true;
         // the body dips as it sets off
         var moving = v.path ? 1 : 0;
-        m.position.set(v.x + ox, v.state === 'lift' ? 9*s : 0, v.y);
+        // a painted vehicle lies a little above the ground (for its shadow): drawn back over its own cells
+        var fl = (m.userData.flat || 0)*s, K = window.Kit3D;
+        m.position.set(v.x + ox - K.KX*fl, v.state === 'lift' ? 9*s : 0, v.y + K.KY*fl);
         m.rotation.set(0, -v.ang, moving ? Math.sin(Math.min(1, v.pt/0.18)*Math.PI)*0.06 : 0);
         m.scale.setScalar(s);
       });
@@ -11139,6 +11161,8 @@ window.SignLogic = (function(){
       add:function(id, obj){ items[id] = noCull(obj); scene.add(obj); return obj; },
       get:function(id){ return items[id]; },
       vehicle:function(id, kind, col, len, wid){ return this.add(id, vehicle(kind, col, len, wid, false)); },
+      // the player's painted vehicle when its picture is in, else the model
+      painted:function(id, kind, col, len, wid){ var p = paintedVehicle(kind, col, len, wid); return this.add(id, p || vehicle(kind, col, len, wid, false)); },
       cone:function(id, size){ var c = cone(false); c.scale.setScalar(size); return this.add(id, c); },
       drawTo:function(c){ c.drawImage(render(scene, cam, px.w, px.h, true), 0, 0, W, H); },
       dispose:function(){ disposeScene(scene); }
@@ -11301,7 +11325,70 @@ window.SignLogic = (function(){
     // re-angled so they are seen from the houses' eye height, front turned a little more to us
     shops:{file:'assets/ui/shops34.webp', w:8.95, info:[
       {r:[10, 51, 492, 409], ar:0.8314}, {r:[522, 49, 492, 413], ar:0.8393},
-      {r:[10, 558, 492, 420], ar:0.8536}, {r:[522, 555, 492, 425], ar:0.8641}]}};
+      {r:[10, 558, 492, 420], ar:0.8536}, {r:[522, 555, 492, 425], ar:0.8641}]},
+    /* the flat fronts (assets/ui/fronts.webp, 2048 by 1024: four houses, then four shops),
+       for the BMX street. b: the main wall's left and right edge and the line under its
+       cornice, as fractions of the painting; the game stands a plain box there, so each
+       front has sides and a roof. wall: the colour for the box's sides. */
+    fronts:{file:'assets/ui/fronts.webp', W:2048, H:1024, info:[
+      {r:[10, 120, 492, 382], ar:0.7761, b:[0.189, 0.854, 0.078], wall:'#bcd0da'},
+      {r:[522, 131, 492, 371], ar:0.7534, b:[0.185, 0.853, 0.094], wall:'#f8deba'},
+      {r:[1034, 116, 492, 386], ar:0.7852, b:[0.188, 0.848, 0.102], wall:'#f4baad'},
+      {r:[1546, 140, 492, 362], ar:0.7364, b:[0.191, 0.842, 0.074], wall:'#b55038'},
+      {r:[10, 572, 492, 442], ar:0.8991, b:[0.04, 0.97, 0.021], wall:'#ac5355', shop:1},
+      {r:[522, 567, 492, 447], ar:0.9092, b:[0.042, 0.969, 0.019], wall:'#826e95', shop:1},
+      {r:[1034, 572, 492, 442], ar:0.8988, b:[0.04, 0.968, 0.02], wall:'#6a8d80', shop:1},
+      {r:[1546, 572, 492, 442], ar:0.8993, b:[0.039, 0.969, 0.023], wall:'#b99667', shop:1}]},
+    /* the painted car, van and bus for the bus puzzle (assets/ui/veh.webp), seen from above,
+       front at the top, already lengthened to 2, 3 and 4 cells. Each in two layers: its body
+       as grey shading on the left (tinted to the passengers' colour) and everything else on
+       the right half (dx), drawn over it untinted. bw: the body's share of the width (the
+       mirrors stick out past it); roof: the plain roof, from the top, where the arrow goes. */
+    veh:{file:'assets/ui/veh.webp', W:1024, H:1024, dx:512, info:{
+      car:{r:[4, 4, 158, 297], bw:0.8451, roof:[94, 95]},
+      van:{r:[174, 4, 158, 446], bw:0.8287, roof:[127, 292]},
+      bus:{r:[344, 4, 158, 611], bw:0.8432, roof:[0, 611]}}},
+    /* the player's painted rows for the BMX street, split in layers so the street has depth:
+       rows.webp holds the walls (four attached houses, then four attached shops, each as long as
+       a block); rowfx.webp holds what stands out in front of them (fx: the cornice and the iron
+       staircases and balconies; the roof and the awnings), each with how far out it stands and
+       where it starts down the row (y0, a share of its height). cb: the band along the top the
+       wall leaves to its cornice or roof; balc: the balcony floors along the row, floor: their
+       height; soff: the colour under each house's cornice; endL, endR: the end walls' colours. */
+    rows:{file:'assets/ui/rows.webp', W:2048, H:1536, info:[
+      {key:'houses', tex:'rows', mass:'brick', r:[8, 8, 2032, 735], ar:0.3617, cb:0.1224, H:735, endL:'#c25d48', endR:'#f1a8ac', slots:4, soff:["#451916", "#40251c", "#304d65", "#4a2220"], balc:[[0.1358, 0.2357], [0.3814, 0.4783], [0.6324, 0.7219], [0.8706, 0.9705]], floor:[0.732, 0.7673], fx:[{tex:'rowfx', name:'cornice', y0:0, out:0.35, r:[8, 8, 2032, 95]}, {tex:'rowfx', name:'iron', y0:0.615, out:1.25, r:[8, 115, 2032, 283]}]},
+      {key:'grey', tex:'rows2', mass:'stone', r:[8, 8, 2032, 695], ar:0.342, cb:0.1612, H:695, endL:'#a39d9b', endR:'#b4afad', slots:4, soff:["#383637", "#1c1d1c", "#4d4d46", "#363636"], balc:[[0.108, 0.226], [0.34, 0.46], [0.579, 0.694], [0.824, 0.939]], floor:[0.8, 1.0], slab:'#b8b3b2', fx:[{tex:'rowfx2', name:'cornice', y0:0, out:0.3, r:[8, 8, 2032, 118]}, {tex:'rowfx2', name:'iron', y0:0.7007, out:1.0, r:[8, 138, 2032, 178]}]},
+      {key:'down', tex:'rows2', mass:'brick', r:[8, 719, 2032, 923], ar:0.4542, cb:0.0813, H:923, endL:'#4d3a34', endR:'#2f5552', slots:4, soff:["#422e2e", "#331b19", "#6d4538", "#171d24"], balc:[], fx:[{tex:'rowfx2', name:'cornice', y0:0, out:0.3, r:[8, 328, 2032, 81]}, {tex:'rowfx2', name:'iron', y0:0.182, out:0.8, r:[8, 421, 2032, 542]}]},
+      {key:'shops', tex:'rows', mass:'clay', r:[8, 759, 2032, 699], ar:0.344, cb:0.1516, H:699, endL:'#f4dcc7', endR:'#79a597', slots:4, soff:["#4c2f26", "#3e261f", "#45251b", "#361f17"], balc:[], fx:[{tex:'rowfx', name:'roof', y0:0, out:0.45, r:[8, 410, 2032, 112]}, {tex:'rowfx', name:'awning', y0:0.5236, out:0.9, r:[8, 534, 2032, 99]}]}]},
+    rowfx:{file:'assets/ui/rowfx.webp', W:2048, H:1024},
+    // the grey-stone and downtown rows (images 36 and 37): their walls, and what stands out of them
+    rows2:{file:'assets/ui/rows2.webp', W:2048, H:2048}, rowfx2:{file:'assets/ui/rowfx2.webp', W:2048, H:1024},
+    /* the player's painted street furniture (assets/ui/props.webp), each [x, y, w, h] in the
+       atlas, with its height in metres and where its foot is across its picture */
+    props:{file:'assets/ui/props.webp', W:1024, H:1024, info:{
+      lamp:[8, 8, 116, 380, 4.0, 0.5], light:[132, 8, 259, 354, 4.4, 0.137], tree:[399, 8, 335, 357, 5.0, 0.5],
+      pine:[742, 8, 255, 372, 4.9, 0.5], bench:[8, 396, 321, 250, 1.15, 0.5], hydrant:[337, 396, 179, 282, 0.85, 0.5],
+      bin:[524, 396, 210, 277, 1.05, 0.5], mailbox:[742, 396, 205, 299, 1.3, 0.5]}},
+    /* the ride's vehicles, drawn in code (assets/ui/cars.webp, made by genveh3.py): for each, its side
+       outline in metres (rear bottom first, counter-clockwise), the length round it at every point, and
+       where its side and its round-the-outline strip sit in the atlas (colours in the top half, the
+       body-paint mask 512 rows below). pxm: texture pixels per metre. */
+    cars:{file:'assets/ui/cars.webp', W:2048, H:1024, pxm:48, info:{"car":{"L":4.3,"W":1.92,"Hm":1.619,"P":11.3576,"r":0.36,"wheels":[0.86,3.44],"pts":[0.0168,0.3567,0.0209,0.3314,0.0313,0.3081,0.0472,0.2881,0.0677,0.2728,0.0914,0.2633,0.1167,0.26,0.4418,0.26,0.4309,0.3884,0.4587,0.5143,0.5224,0.6264,0.6166,0.7144,0.7325,0.7707,0.86,0.79,0.9875,0.7707,1.1034,0.7144,1.1976,0.6264,1.2613,0.5143,1.2891,0.3884,1.2782,0.26,3.0218,0.26,3.0109,0.3884,3.0387,0.5143,3.1024,0.6264,3.1966,0.7144,3.3125,0.7707,3.44,0.79,3.5675,0.7707,3.6834,0.7144,3.7776,0.6264,3.8413,0.5143,3.8691,0.3884,3.8582,0.26,4.168,0.26,4.1925,0.2631,4.2156,0.272,4.2357,0.2864,4.2517,0.3053,4.2626,0.3275,4.2676,0.3517,4.2841,0.5498,4.2823,0.602,4.2681,0.6524,4.2425,0.6979,4.2068,0.7362,4.1632,0.7649,4.1139,0.7825,3.2902,0.9708,3.2771,0.9743,3.2644,0.9788,3.252,0.9842,3.2401,0.9905,3.2287,0.9977,3.2178,1.0057,2.5589,1.5329,2.5392,1.5469,2.5181,1.5587,2.4958,1.5682,2.4725,1.5751,2.4487,1.5794,2.4245,1.581,1.1326,1.5989,1.1058,1.598,1.0793,1.5945,1.0532,1.5885,1.0278,1.5801,1.0034,1.5693,0.98,1.5562,0.2392,1.092,0.2329,1.0879,0.2268,1.0836,0.2208,1.079,0.215,1.0742,0.2094,1.0692,0.204,1.064,0.0491,0.9091,0.0347,0.8926,0.0228,0.8744,0.0134,0.8547,0.0068,0.8339,0.0031,0.8124,0.0023,0.7906],"s":[0.0,0.0256,0.0511,0.0767,0.1022,0.1278,0.1533,0.4784,0.6073,0.7362,0.8651,0.994,1.1229,1.2518,1.3807,1.5096,1.6386,1.7675,1.8964,2.0253,3.7689,3.8978,4.0267,4.1556,4.2845,4.4134,4.5423,4.6712,4.8001,4.929,5.0579,5.1868,5.3157,5.6255,5.6502,5.675,5.6997,5.7244,5.7492,5.7739,5.9727,6.025,6.0772,6.1295,6.1818,6.2341,6.2864,7.1314,7.1449,7.1584,7.1719,7.1854,7.1989,7.2124,8.0562,8.0804,8.1046,8.1288,8.153,8.1773,8.2015,9.4936,9.5204,9.5471,9.5739,9.6006,9.6274,9.6541,10.5283,10.5358,10.5434,10.5509,10.5584,10.5659,10.5735,10.7925,10.8143,10.8361,10.8579,10.8798,10.9016,10.9234],"side":[558,406,215,86],"wall":[4,406,548,95]},"van":{"L":5.6,"W":2.0,"Hm":2.257,"P":15.3732,"r":0.38,"wheels":[1.02,4.58],"pts":[0.021,0.401,0.0242,0.3749,0.0341,0.3506,0.05,0.3297,0.0707,0.3136,0.095,0.3035,0.121,0.3,0.5772,0.3,0.5729,0.4307,0.6063,0.5571,0.6747,0.6685,0.7722,0.7556,0.8906,0.811,1.02,0.83,1.1494,0.811,1.2678,0.7556,1.3653,0.6685,1.4337,0.5571,1.4671,0.4307,1.4628,0.3,4.1372,0.3,4.1329,0.4307,4.1663,0.5571,4.2347,0.6685,4.3322,0.7556,4.4506,0.811,4.58,0.83,4.7094,0.811,4.8278,0.7556,4.9253,0.6685,4.9937,0.5571,5.0271,0.4307,5.0228,0.3,5.4662,0.3,5.4911,0.3031,5.5144,0.3123,5.5346,0.327,5.5506,0.3463,5.5613,0.369,5.566,0.3936,5.592,0.7961,5.591,0.8331,5.5831,0.8692,5.5688,0.9033,5.5484,0.9342,5.5227,0.9607,5.4925,0.9821,5.1793,1.1631,5.1698,1.169,5.1609,1.1755,5.1524,1.1826,5.1444,1.1903,5.1369,1.1986,5.1301,1.2073,4.4966,2.0751,4.4705,2.1056,4.44,2.1317,4.4059,2.1528,4.369,2.1684,4.3301,2.1781,4.2901,2.1818,0.2808,2.2367,0.2184,2.2293,0.1601,2.2061,0.1098,2.1685,0.071,2.1191,0.0464,2.0614,0.0375,1.9992],"s":[0.0,0.0263,0.0526,0.0788,0.1051,0.1314,0.1577,0.6138,0.7445,0.8753,1.006,1.1368,1.2675,1.3983,1.529,1.6598,1.7905,1.9213,2.052,2.1828,4.8571,4.9879,5.1186,5.2494,5.3801,5.5109,5.6416,5.7724,5.9031,6.0339,6.1646,6.2954,6.4261,6.8695,6.8946,6.9196,6.9447,6.9697,6.9947,7.0198,7.4231,7.4601,7.4971,7.5341,7.5711,7.6081,7.6451,8.0068,8.0179,8.029,8.0401,8.0512,8.0623,8.0734,9.1478,9.1879,9.2281,9.2682,9.3083,9.3484,9.3885,13.3982,13.461,13.5238,13.5866,13.6494,13.7121,13.7749],"side":[1421,166,277,117],"wall":[1004,290,740,98]},"truck":{"L":7.2,"W":2.24,"Hm":3.08,"P":20.651,"r":0.46,"wheels":[1.25,2.3,6.05],"pts":[0.0,0.54,0.002,0.5245,0.008,0.51,0.0176,0.4976,0.03,0.488,0.0445,0.482,0.06,0.48,0.7204,0.48,0.7426,0.6132,0.7978,0.7365,0.8824,0.8418,0.9908,0.9223,1.116,0.9728,1.25,0.99,1.384,0.9728,1.5092,0.9223,1.6176,0.8418,1.7022,0.7365,1.7574,0.6132,1.7796,0.48,1.7704,0.48,1.7926,0.6132,1.8478,0.7365,1.9324,0.8418,2.0408,0.9223,2.166,0.9728,2.3,0.99,2.434,0.9728,2.5592,0.9223,2.6676,0.8418,2.7522,0.7365,2.8074,0.6132,2.8296,0.48,5.5204,0.48,5.5426,0.6132,5.5978,0.7365,5.6824,0.8418,5.7908,0.9223,5.916,0.9728,6.05,0.99,6.184,0.9728,6.3092,0.9223,6.4176,0.8418,6.5022,0.7365,6.5574,0.6132,6.5796,0.48,7.0646,0.48,7.0898,0.4832,7.1133,0.4926,7.1337,0.5076,7.1496,0.5273,7.1601,0.5503,7.1645,0.5752,7.1988,1.2942,7.1989,1.3027,7.1987,1.3112,7.1979,1.3198,7.1967,1.3282,7.1951,1.3366,7.193,1.3449,6.9546,2.1964,6.941,2.2309,6.9206,2.2619,6.8942,2.288,6.8631,2.3082,6.8285,2.3216,6.7918,2.3275,5.2223,2.4199,5.2216,2.4199,5.2208,2.4199,5.22,2.42,5.2192,2.42,5.2184,2.42,5.2176,2.42,5.1176,2.42,5.1076,2.4213,5.0983,2.425,5.0902,2.4308,5.0838,2.4386,5.0795,2.4477,5.0777,2.4575,5.0459,2.9662,5.0412,2.9909,5.0305,3.0136,5.0145,3.0329,4.9942,3.0476,4.9709,3.0569,4.9461,3.06,0.1,3.06,0.0741,3.0566,0.05,3.0466,0.0293,3.0307,0.0134,3.01,0.0034,2.9859,0.0,2.96],"s":[0.0,0.0157,0.0313,0.047,0.0627,0.0783,0.094,0.7544,0.8894,1.0245,1.1595,1.2946,1.4296,1.5647,1.6997,1.8348,1.9698,2.1049,2.2399,2.375,2.3842,2.5193,2.6543,2.7894,2.9244,3.0595,3.1945,3.3296,3.4646,3.5997,3.7347,3.8698,4.0048,6.6956,6.8306,6.9657,7.1007,7.2358,7.3708,7.5059,7.641,7.776,7.9111,8.0461,8.1812,8.3162,8.8012,8.8266,8.8519,8.8772,8.9025,8.9278,8.9531,9.6729,9.6814,9.69,9.6985,9.7071,9.7156,9.7242,10.6084,10.6455,10.6826,10.7197,10.7568,10.7939,10.831,12.4032,12.404,12.4048,12.4056,12.4064,12.4071,12.4079,12.508,12.518,12.5281,12.5381,12.5481,12.5582,12.5682,13.0779,13.103,13.1281,13.1531,13.1782,13.2033,13.2283,18.0744,18.1005,18.1266,18.1527,18.1788,18.2049,18.231],"side":[4,4,354,156],"wall":[4,290,994,110]},"bus":{"L":11.5,"W":2.4,"Hm":3.078,"P":29.339,"r":0.5,"wheels":[2.35,9.2],"pts":[0.0239,0.4837,0.0265,0.4571,0.036,0.4322,0.0518,0.4106,0.0727,0.394,0.0973,0.3836,0.1238,0.38,1.7928,0.38,1.7821,0.5484,1.8211,0.7126,1.9065,0.8581,2.0308,0.9723,2.1831,1.045,2.35,1.07,2.5169,1.045,2.6692,0.9723,2.7935,0.8581,2.8789,0.7126,2.9179,0.5484,2.9072,0.38,8.6428,0.38,8.6321,0.5484,8.6711,0.7126,8.7565,0.8581,8.8808,0.9723,9.0331,1.045,9.2,1.07,9.3669,1.045,9.5192,0.9723,9.6435,0.8581,9.7289,0.7126,9.7679,0.5484,9.7572,0.38,11.3183,0.38,11.3548,0.3848,11.3888,0.399,11.4179,0.4216,11.4401,0.451,11.4539,0.4851,11.4583,0.5217,11.4403,1.9932,11.44,2.0021,11.4393,2.0109,11.4382,2.0197,11.4368,2.0285,11.4349,2.0372,11.4326,2.0457,11.2218,2.7836,11.1977,2.8432,11.1614,2.8962,11.1147,2.9402,11.0596,2.9734,10.9988,2.994,10.935,3.0012,0.43,3.0583,0.3487,3.0483,0.2727,3.018,0.2068,2.9694,0.1555,2.9057,0.1219,2.831,0.1084,2.7503],"s":[0.0,0.0267,0.0534,0.0802,0.1069,0.1336,0.1603,1.8293,1.9981,2.1668,2.3356,2.5043,2.6731,2.8418,3.0106,3.1793,3.3481,3.5168,3.6856,3.8543,9.5899,9.7587,9.9274,10.0962,10.2649,10.4337,10.6024,10.7712,10.9399,11.1087,11.2774,11.4462,11.6149,13.176,13.2128,13.2497,13.2865,13.3233,13.3602,13.397,14.8686,14.8775,14.8864,14.8952,14.9041,14.913,14.9218,15.6893,15.7535,15.8177,15.882,15.9462,16.0104,16.0746,26.5798,26.6617,26.7435,26.8254,26.9072,26.9891,27.0709],"side":[364,4,560,156],"wall":[4,166,1411,118]}}},
+    /* the boy on his BMX from behind (assets/ui/rider.webp, 2048 by 1536), seven poses in boxes
+       384 high; below each, at the same place one, two and three boxes down, his cap, his shirt
+       and the bike's orange parts as grey shading, tinted for the garage's choices. ax: where
+       the back wheel meets the road, across the picture. */
+    rider:{file:'assets/ui/rider.webp', W:2048, H:1536, row:384, pxm:164.3, info:{p0:{r:[55, 2, 182, 378], ax:0.505}, p1:{r:[347, 2, 182, 378], ax:0.497}, lean_l:{r:[630, 37, 200, 343], ax:0.11}, lean_r:{r:[921, 33, 201, 347], ax:0.197}, jump:{r:[1216, 3, 196, 377], ax:0.543}, duck:{r:[1509, 83, 194, 297], ax:0.487}, fall:{r:[1754, 32, 288, 348], ax:0.283}}},
+    /* the ride's painted signs (assets/ui/signs.webp): the hanging sign (its board's lower edge
+       1.5 m up when 2.2 m wide), the street-wide banner, and the finish arch; board: the inner
+       rectangle of each board, which the game letters (DETOUR or DÉTOUR) */
+    signs:{file:'assets/ui/signs.webp', W:2048, H:1024, info:{
+      sign:{r:[8, 8, 476, 609], board:[102, 101, 382, 266]}, banner:{r:[500, 8, 847, 514], board:[89, 46, 747, 249]},
+      arch:{r:[1363, 8, 531, 528]}}},
+    // the BMX ride's painted obstacles (assets/ui/obst.webp): barrier, cones, snowbank, low brick wall
+    obst:{file:'assets/ui/obst.webp', W:1024, H:1024, info:[
+      {r:[10, 82, 492, 348], ar:0.7064}, {r:[522, 86, 492, 340], ar:0.692},
+      {r:[10, 666, 492, 204], ar:0.4154}, {r:[522, 662, 492, 212], ar:0.4306}]}};
   function withPainted(name, ok, fail){
     var S = PAINTED[name];
     if(S.tex){ ok(S.tex); return; }
@@ -11361,6 +11448,39 @@ window.SignLogic = (function(){
     var sh = new THREE.Mesh(CUT_BLOB_G || (cutBlob(), CUT_BLOB_G), cutBlob());       // the sun is front-left, so the shadow falls back and right
     sh.rotation.x = -Math.PI/2; sh.position.set(PW*0.08, 0.05, -1.9); sh.scale.set(PW*0.78, 4.6, 1); sh.renderOrder = 1;
     g.add(sh);
+    return g;
+  }
+  /* One painted vehicle for the bus lot, facing +x, len long and wid wide (its body; the
+     mirrors reach a little past). It lies flat, lifted a little so it casts a soft shadow;
+     userData.flat tells the lot how far, so it can be drawn back over its own cells. */
+  var VEH_MATS = {};
+  function paintedVehicle(kind, colr, len, wid){
+    var S = PAINTED.veh, F = S.info[kind];
+    if(!S.tex || !F) return null;
+    var hex = colr && colr.c ? colr.c : colr, W = wid/F.bw, L = len, r = F.r, hh = Math.max(4, wid*0.22), g = new THREE.Group();
+    function layer(dx, mat, y, order){
+      var geo = new THREE.PlaneGeometry(L, W); geo.rotateX(-Math.PI/2);
+      var pos = geo.attributes.position, uv = geo.attributes.uv;
+      var U0 = (r[0] + dx)/S.W, U1 = (r[0] + dx + r[2])/S.W, Vt = 1 - r[1]/S.H, Vb = 1 - (r[1] + r[3])/S.H;
+      for(var i = 0; i < pos.count; i++){
+        var px = pos.getX(i), pz = pos.getZ(i);                     // the front of the picture (its top) points +x
+        uv.setXY(i, U0 + (pz + W/2)/W*(U1 - U0), Vb + (px + L/2)/L*(Vt - Vb));
+      }
+      uv.needsUpdate = true; geo.userData.fused = true;
+      var m = new THREE.Mesh(geo, mat); m.position.y = y; m.renderOrder = order; m.frustumCulled = false;
+      return m;
+    }
+    if(!VEH_MATS.det || VEH_MATS.tex !== S.tex){
+      VEH_MATS = {tex:S.tex, body:{},
+        det:new THREE.MeshBasicMaterial({map:S.tex, transparent:true, alphaTest:0.02, side:THREE.DoubleSide}),
+        depth:new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking, map:S.tex, alphaTest:0.5})};
+    }
+    var bm = VEH_MATS.body[hex] || (VEH_MATS.body[hex] = new THREE.MeshBasicMaterial({map:S.tex, color:col(hex), transparent:true, alphaTest:0.02, side:THREE.DoubleSide}));
+    var body = layer(0, bm, hh, 3); body.castShadow = true; body.customDepthMaterial = VEH_MATS.depth;
+    g.add(body); g.add(layer(S.dx, VEH_MATS.det, hh + 0.3, 4));
+    var f = (F.roof[0] + F.roof[1]/2)/r[3];
+    g.userData.roof = {h:0, cx:L*(0.5 - f), l:L*F.roof[1]/r[3]*(kind === 'bus' ? 0.55 : 0.9), w:wid*0.8};
+    g.userData.flat = hh;
     return g;
   }
   var HOME_SKY = {ready:false};
@@ -11434,6 +11554,17 @@ window.SignLogic = (function(){
       street.traverse(function(o){ if(o.isMesh && o.geometry && o.geometry.userData && o.geometry.userData.fused) o.geometry.dispose(); });
       street = painted; scene.add(street); faceCuts();
     }
+    // (the single painted fronts are only fetched if the painted rows cannot load: see the ride)
+    withPainted('veh', function(){}, function(){});           // and the painted cars and buses for the bus puzzle
+    withPainted('obst', function(){}, function(){});          // and the ride's obstacles
+    roadMap();                                                // and the ride's road surface
+    if(PAINTED.rows) withPainted('rows', function(){}, function(){});   // and its painted rows of houses and shops
+    if(PAINTED.rowfx) withPainted('rowfx', function(){}, function(){}); // and what stands out in front of them
+    ['rows2', 'rowfx2'].forEach(function(n){ if(PAINTED[n]) withPainted(n, function(){}, function(){}); });   // the grey-stone and downtown rows
+    if(PAINTED.props) withPainted('props', function(){}, function(){}); // and its street furniture
+    if(PAINTED.cars) withPainted('cars', function(){}, function(){});   // and its vehicles
+    if(PAINTED.rider) withPainted('rider', function(){}, function(){}); // and the boy on his BMX
+    if(PAINTED.signs) withPainted('signs', function(){}, function(){}); // and its signs and finish arch
     ['houses', 'shops'].forEach(function(nm){
       withPainted(nm, function(t){ got[nm] = t; settle(); }, function(){ got[nm] = null; settle(); });
     });
@@ -11476,7 +11607,12 @@ window.SignLogic = (function(){
        lined up on one ground line, all facing right. Once a person's strip loads, their still
        picture is swapped for the steps, played by the distance walked so their feet never slide,
        a step every so often like stop-motion clay. A person with no strip keeps the little bounce. */
-    var WALKS = [{k:0, file:'walk_shopper', n:4, cw:137, ch:256, anchor:0.5099, step:0.42, v:1.5}];
+    var WALKS = [{k:0, file:'walk_shopper', n:4, cw:137, ch:256, anchor:0.5099, step:0.42, v:1.5},
+                 {k:1, file:'walk_oldman', n:4, cw:189, ch:256, anchor:0.427, step:0.3, v:0.8},
+                 {k:2, file:'walk_student', n:4, cw:123, ch:256, anchor:0.5028, step:0.4, v:1.45},
+                 {k:3, file:'walk_jogger', n:4, cw:184, ch:256, anchor:0.4745, step:0.72, v:3.2},
+                 {k:4, file:'walk_dad', n:4, cw:180, ch:256, anchor:0.3626, step:0.4, v:1.1},
+                 {k:5, file:'walk_dogwalker', n:4, cw:207, ch:256, anchor:0.2879, step:0.4, v:1.2}];
     function loadWalks(){
       WALKS.forEach(function(W0){
         var wk = walkers[W0.k]; if(!wk) return;
@@ -11487,7 +11623,7 @@ window.SignLogic = (function(){
             try {
               var tx = new THREE.Texture(im2); if(FX.pbr) tx.encoding = THREE.sRGBEncoding; tx.anisotropy = 4; tx.needsUpdate = true;
               var m2 = new THREE.MeshBasicMaterial({map:tx, transparent:true, alphaTest:0.04, depthWrite:true, color:new THREE.Color(0.9, 0.88, 0.95)});
-              var h = 2.05*W0.ch/(W0.ch - 8), w = h*W0.cw/W0.ch, geos = [], f;
+              var h = 2.05*(FOLK[W0.k].r[3]/240)*W0.ch/(W0.ch - 8), w = h*W0.cw/W0.ch, geos = [], f;   // each as tall as their still picture
               for(f = 0; f < W0.n; f++){
                 var gq = new THREE.PlaneGeometry(w, h);
                 gq.translate(-(W0.anchor - 0.5)*w, h/2 - h*4/W0.ch, 0);       // the head over the spot, the feet on the ground
@@ -12207,6 +12343,25 @@ window.SignLogic = (function(){
   }
   /* The rider in the garage: a still picture of the chosen colours. */
   function riderPreview(o, w, h){
+    // the painted boy when his picture is in: seen from behind as he rides, in the garage's colours
+    var RD = PAINTED.rider;
+    if(RD && RD.tex && RD.tex.image) try {
+      var cv2 = document.createElement('canvas'); cv2.width = w*2; cv2.height = h*2;
+      var c = cv2.getContext('2d'), F = RD.info.p0, r = F.r, img = RD.tex.image;
+      var sc = Math.min(cv2.width*0.8/r[2], cv2.height*0.84/r[3]), dw = Math.round(r[2]*sc), dh = Math.round(r[3]*sc);
+      var dx = Math.round((cv2.width - dw)/2), dy = Math.round(cv2.height*0.95 - dh);
+      c.fillStyle = '#ffcf86'; c.fillRect(0, 0, cv2.width, cv2.height);
+      c.fillStyle = 'rgba(120,70,20,.22)'; c.beginPath(); c.ellipse(dx + F.ax*dw, dy + dh - 4, dw*0.32, dh*0.035, 0, 0, Math.PI*2); c.fill();
+      c.drawImage(img, r[0], r[1], r[2], r[3], dx, dy, dw, dh);
+      [o && o.helmet || '#ff6b1a', o && o.shirt || '#1fb5a8', o && o.frame || '#e8413c'].forEach(function(hex, li){
+        var t = document.createElement('canvas'); t.width = dw; t.height = dh; var tc = t.getContext('2d'), sy = r[1] + (li + 1)*RD.row;
+        tc.drawImage(img, r[0], sy, r[2], r[3], 0, 0, dw, dh);
+        tc.globalCompositeOperation = 'multiply'; tc.fillStyle = hex; tc.fillRect(0, 0, dw, dh);
+        tc.globalCompositeOperation = 'destination-in'; tc.drawImage(img, r[0], sy, r[2], r[3], 0, 0, dw, dh);
+        c.drawImage(t, dx, dy);
+      });
+      return cv2.toDataURL('image/png');
+    } catch(e){}
     if(!available()) return null;
     var scene = new THREE.Scene(); scene.background = col('#ffcf86');
     lights(scene, {hemi:0.95, sun:0.8, from:new THREE.Vector3(4, 7, 6), sky:0xffffff, ground:0xd98a3a}); premium(scene);
@@ -12227,6 +12382,21 @@ window.SignLogic = (function(){
      drawn in one call. The place sets the street's style, season, light and
      the landmark waiting at the end of the road. */
   var RUN = {lane:2.0, road:3.2, walk:5.6};
+  /* The road's painted surface (assets/ui/g_road.webp), loaded once and kept. */
+  var ROAD_MAP = null;
+  function roadMap(ok){
+    if(ROAD_MAP && ROAD_MAP.ok){ if(ok) ok(); return; }
+    if(!ROAD_MAP){
+      ROAD_MAP = {ok:false, wait:[]};
+      try {
+        var im = new Image();
+        im.onload = function(){ ROAD_MAP.ok = true; ROAD_MAP.im = im; ROAD_MAP.wait.splice(0).forEach(function(f){ try { f(); } catch(e){} }); };
+        im.onerror = function(){ ROAD_MAP.wait = []; };
+        im.src = 'assets/ui/g_road.webp';
+      } catch(e){}
+    }
+    if(ok) ROAD_MAP.wait.push(ok);
+  }
   function canvasTex(w, h, draw){
     var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
     draw(cv.getContext('2d'), w, h);
@@ -12387,27 +12557,50 @@ window.SignLogic = (function(){
     })();
 
     // ---- the street: it follows the camera in whole road-paint periods, so it seems endless
-    var street = new THREE.Group(), SL = 360, PER = 8;
+    var street = new THREE.Group(), SL = 360, PER = 16;
     var cobble = where && where.ground === 'cobble', asphalt = cobble ? '#77706a' : (sn.id === 'winter' ? '#6b7280' : '#5a6476');
-    var roadTex = canvasTex(256, 256, function(c, w, h){
+    /* The road, 16 m of it, repeated: its colour, the lane paint, and over both a painted
+       surface (assets/ui/g_road.webp, a grey map laid on with soft-light: soft patches, worn
+       wheel tracks, grain, a few sealed cracks, darker gutters), so the paint wears with the
+       road. Old Montréal's streets are cobbled instead. Until the map loads, the plain road. */
+    function paintRoad(c, w, h){
+      var rng = window.DetourLogic.mulberry32(7), i, mx = function(x){ return (x + 3.2)/6.4*w; };
+      c.globalCompositeOperation = 'source-over';
       c.fillStyle = asphalt; c.fillRect(0, 0, w, h);
-      var rng = window.DetourLogic.mulberry32(7), i;
       if(cobble){
-        for(var yy2 = 0; yy2 < h; yy2 += 16) for(var xx = (yy2/16 % 2)*12; xx < w; xx += 24){
+        for(var yy2 = 0; yy2 < h; yy2 += 32) for(var xx = (yy2/32 % 2)*24; xx < w; xx += 48){
           c.fillStyle = 'rgba(' + (rng() < 0.5 ? '0,0,0,' : '255,255,255,') + (0.05 + rng()*0.08) + ')';
-          C.rrect(c, xx + 1, yy2 + 1, 22, 14, 4); c.fill();
+          C.rrect(c, xx + 2, yy2 + 2, 44, 28, 8); c.fill();
         }
-      } else {
-        for(i = 0; i < 900; i++){ c.fillStyle = 'rgba(' + (rng() < 0.5 ? '0,0,0,' : '255,255,255,') + (0.03 + rng()*0.05) + ')'; c.fillRect(rng()*w, rng()*h, 2, 2); }
+      } else if(!(ROAD_MAP && ROAD_MAP.ok)){
+        for(i = 0; i < 3600; i++){ c.fillStyle = 'rgba(' + (rng() < 0.5 ? '0,0,0,' : '255,255,255,') + (0.03 + rng()*0.05) + ')'; c.fillRect(rng()*w, rng()*h, 3, 3); }
       }
-      if(sn.id === 'winter'){                                        // packed snow in the wheel tracks
-        c.fillStyle = 'rgba(244,248,252,.22)';
-        [-2.6, -1.4, -0.6, 0.6, 1.4, 2.6].forEach(function(x){ c.fillRect((x + 3.2)/6.4*w - 6, 0, 12, h); });
+      if(sn.id === 'winter'){                                        // packed snow in the wheel tracks, and along the kerbs
+        [-2.75, -1.25, -0.75, 0.75, 1.25, 2.75].forEach(function(x){
+          var g2 = c.createLinearGradient(mx(x - 0.3), 0, mx(x + 0.3), 0);
+          g2.addColorStop(0, 'rgba(244,248,252,0)'); g2.addColorStop(0.5, 'rgba(244,248,252,.3)'); g2.addColorStop(1, 'rgba(244,248,252,0)');
+          c.fillStyle = g2; c.fillRect(mx(x - 0.3), 0, mx(x + 0.3) - mx(x - 0.3), h);
+        });
+        [-1, 1].forEach(function(sd){
+          var x0 = sd < 0 ? 0 : mx(2.75), g3 = c.createLinearGradient(sd < 0 ? 0 : w, 0, sd < 0 ? mx(-2.75) : mx(2.75), 0);
+          g3.addColorStop(0, 'rgba(246,250,253,.85)'); g3.addColorStop(1, 'rgba(246,250,253,0)');
+          c.fillStyle = g3; c.fillRect(x0, 0, mx(-2.75), h);
+        });
       }
-      c.fillStyle = 'rgba(255,255,255,.88)';
-      [-1, 1].forEach(function(x){ c.fillRect((x + 3.2)/6.4*w - 4, 0, 8, h*0.42); });
-      c.fillStyle = 'rgba(255,214,90,.9)';
-      [-3.05, 3.05].forEach(function(x){ c.fillRect((x + 3.2)/6.4*w - 3, 0, 6, h); });
+      // lane paint: rounded dashes between the lanes, a solid yellow line by each kerb
+      c.fillStyle = 'rgba(250,252,255,.92)';
+      [-1, 1].forEach(function(x){ [0, 0.5].forEach(function(y0){ C.rrect(c, mx(x) - 6, y0*h + 6, 12, h*0.21, 6); c.fill(); }); });
+      c.fillStyle = 'rgba(255,212,84,.95)';
+      [-3.02, 3.02].forEach(function(x){ c.fillRect(mx(x) - 5, 0, 10, h); });
+      if(ROAD_MAP && ROAD_MAP.ok && !cobble){
+        c.globalCompositeOperation = 'soft-light'; c.drawImage(ROAD_MAP.im, 0, 0, w, h);
+        c.globalCompositeOperation = 'source-over';
+      }
+    }
+    var roadTex = canvasTex(512, 1024, paintRoad);
+    if(!cobble && !(ROAD_MAP && ROAD_MAP.ok)) roadMap(function(){
+      if(runGone) return;
+      paintRoad(roadTex.image.getContext('2d'), roadTex.image.width, roadTex.image.height); roadTex.needsUpdate = true;
     });
     roadTex.wrapS = roadTex.wrapT = THREE.RepeatWrapping; roadTex.repeat.set(1, SL/PER); texs.push(roadTex);
     var roadM = texMat(roadTex, {rough:0.9}); extraMats.push(roadM);
@@ -12423,6 +12616,82 @@ window.SignLogic = (function(){
        street, so the crossings line up across the road: crosswalks, traffic
        lights, a parked car and a building closing the view down the side street. */
     var BLOCK = 30, XST = 10, PERIOD = BLOCK + XST;
+    /* The player's painted fronts line the street once their picture is in (the home
+       screen starts loading it): each painting faces the road with a plain box behind it,
+       cut to its main wall, for sides and a roof. Grey-stone, glass and Chinatown streets
+       keep their modelled buildings. The paintings carry their own light, so they are
+       tinted for the time of day instead of lit. */
+    var FR = PAINTED.fronts, frOn = !!FR.tex && style !== 'glass' && style !== 'greystone' && style !== 'chinatown', frMat = null;
+    if(!FR.tex && !FR.bad && PAINTED.rows && PAINTED.rows.bad) withPainted('fronts', function(){}, function(){});   // the fallback for the rows
+    var MT = {morning:[0.97, 0.94, 0.91], golden:[1.0, 0.87, 0.76], dusk:[0.74, 0.67, 0.8], night:[0.42, 0.46, 0.66]}[mood && mood.id] || [0.95, 0.94, 0.97];
+    var SG = PAINTED.signs, sgM = {};                                  // the painted signs and finish arch (used below)
+    /* Better still, the player's painted rows (PAINTED.rows, when that picture is in): each
+       side of a block is one continuous row of attached houses or shops, with a plain mass
+       behind it for its ends at the side streets and its roofs from afar. */
+    // which rows line this street: downtown rows downtown, grey-stone among the grey stone, the houses and shops elsewhere
+    var RW = PAINTED.rows, ROWK = {};
+    RW.info.forEach(function(F, i){ ROWK[F.key] = i; });
+    var rowSet = style === 'glass' ? ['down'] : style === 'greystone' ? ['grey', 'grey', 'shops'] : style === 'chinatown' ? ['shops'] : ['houses', 'shops'];
+    var rwOn = !!RW, rwMats = {}, rfMats = {};
+    rowSet.forEach(function(key){
+      var F = RW.info[ROWK[key]], need = [F.tex].concat(F.fx.map(function(L){ return L.tex; }));
+      need.forEach(function(tn){ var T = PAINTED[tn]; if(!T || !T.tex){ rwOn = false; if(T && !T.bad) withPainted(tn, function(){}, function(){}); } });
+    });
+    if(rwOn){
+      frOn = false;
+      rowSet.forEach(function(key){
+        var F = RW.info[ROWK[key]];
+        if(!rwMats[F.tex]){ rwMats[F.tex] = new THREE.MeshBasicMaterial({map:PAINTED[F.tex].tex, vertexColors:true, transparent:true, alphaTest:0.12, depthWrite:true,
+                                                   side:THREE.DoubleSide, color:new THREE.Color(MT[0], MT[1], MT[2])}); extraMats.push(rwMats[F.tex]); }
+        F.fx.forEach(function(L){
+          if(!rfMats[L.tex]){ rfMats[L.tex] = new THREE.MeshBasicMaterial({map:PAINTED[L.tex].tex, vertexColors:true, alphaTest:0.3, side:THREE.DoubleSide,
+                                                   color:new THREE.Color(MT[0], MT[1], MT[2])}); extraMats.push(rfMats[L.tex]); }
+        });
+      });
+    }
+    /* And the player's painted street furniture (PAINTED.props): lamps, the traffic lights at
+       the corners, trees (a snowy pine in winter; autumn warms the leaves), benches, hydrants,
+       bins and mailboxes, each a cut-out facing the rider with a soft shadow at its foot. */
+    var PR = PAINTED.props, prOn = !!(PR && PR.tex), prMat = null;
+    if(PR && !PR.tex && !PR.bad) withPainted('props', function(){}, function(){});
+    if(prOn){
+      prMat = new THREE.MeshBasicMaterial({map:PR.tex, vertexColors:true, alphaTest:0.42, side:THREE.DoubleSide, color:new THREE.Color(MT[0], MT[1], MT[2])});
+      extraMats.push(prMat);
+    }
+    var TREE_TINT = sn.id === 'fall' ? [1.42, 0.86, 0.56] : sn.id === 'spring' ? [1.06, 1.06, 1.0] : [1, 1, 1];
+    function propCards(){ return {P:[], U:[], C:[], S:[], SU:[]}; }
+    // one painted prop with its foot at (x, z); flip mirrors it; tc tints it
+    function propAt(pc, name, x, z, flip, tc, scale){
+      var r = PR.info[name], h = r[4]*(scale || 1), w = h*r[2]/r[3], ax = flip ? 1 - r[5] : r[5];
+      var x0 = x - ax*w, x1 = x0 + w, U0 = r[0]/PR.W, U1 = (r[0] + r[2])/PR.W, Vt = 1 - r[1]/PR.H, Vb = 1 - (r[1] + r[3])/PR.H;
+      if(flip){ var t = U0; U0 = U1; U1 = t; }
+      var c = tc || [1, 1, 1], sh = x < 0 ? 0.9 : 1;
+      [[x0, h, U0, Vt], [x0, 0, U0, Vb], [x1, 0, U1, Vb], [x0, h, U0, Vt], [x1, 0, U1, Vb], [x1, h, U1, Vt]].forEach(function(v){
+        pc.P.push(v[0], 0.12 + v[1], z); pc.U.push(v[2], v[3]); pc.C.push(c[0]*sh, c[1]*sh, c[2]*sh);
+      });
+      // its shadow: a soft blob on the ground, wide for a tree, small for a pole
+      var bw = name === 'tree' || name === 'pine' ? w*0.55 : name === 'light' || name === 'lamp' ? 0.7 : w*0.85, bd = Math.min(bw, 1.6)*0.7;
+      var bx = name === 'light' ? x : (x0 + x1)/2;
+      [[bx - bw/2, z - bd/2, 0, 1], [bx - bw/2, z + bd/2, 0, 0], [bx + bw/2, z + bd/2, 1, 0], [bx - bw/2, z - bd/2, 0, 1], [bx + bw/2, z + bd/2, 1, 0], [bx + bw/2, z - bd/2, 1, 1]].forEach(function(v){
+        pc.S.push(v[0], 0.135, v[1]); pc.SU.push(v[2], v[3]);
+      });
+    }
+    function propMeshes(pc, into){
+      if(!pc || !pc.P.length) return;
+      var gg = new THREE.BufferGeometry();
+      gg.setAttribute('position', new THREE.Float32BufferAttribute(pc.P, 3)); gg.setAttribute('uv', new THREE.Float32BufferAttribute(pc.U, 2));
+      gg.setAttribute('color', new THREE.Float32BufferAttribute(pc.C, 3)); gg.computeBoundingSphere(); gg.userData.fused = true;
+      var pm = new THREE.Mesh(gg, prMat); pm.castShadow = false; pm.receiveShadow = false; into.add(pm);
+      var sg = new THREE.BufferGeometry();
+      sg.setAttribute('position', new THREE.Float32BufferAttribute(pc.S, 3)); sg.setAttribute('uv', new THREE.Float32BufferAttribute(pc.SU, 2));
+      sg.computeBoundingSphere(); sg.userData.fused = true;
+      var smesh = new THREE.Mesh(sg, cutBlob()); smesh.renderOrder = 1; into.add(smesh);
+    }
+    if(frOn){
+      frMat = new THREE.MeshBasicMaterial({map:FR.tex, vertexColors:true, transparent:true, alphaTest:0.12, depthWrite:true,
+                                           side:THREE.DoubleSide, color:new THREE.Color(MT[0], MT[1], MT[2])});
+      extraMats.push(frMat);
+    }
     var asphM = lamT(asphalt, cobble ? 'cobble' : 'asphalt'), stripeM = lam('#eef2f6'), poleM = lam('#3c4654'), headM = lam('#262c35');
     var redOff = lam('#5a2322'), ambOff = lam('#5a4a1e'), greenOn = lam('#5dffa0'), walkOn = lam('#f4f7fb');
     function trafficLight(side){
@@ -12445,40 +12714,121 @@ window.SignLogic = (function(){
     function stretch2(side, k, lite){
       var bev = FX.bevel; if(lite){ FX.bevel = false; DETAIL = false; }
       var g = new THREE.Group(), z = 0, hue = k*4 + (side > 0 ? 2 : 0), face = -side*Math.PI/2;
-      for(var i = 0; ; i++){
-        var isShop = (k + i) % 3 === 1, w = isShop ? 7 : 6, dep = isShop ? 5 : 5.5, b;
-        if(z + w > BLOCK - 0.6) break;
-        if(style === 'glass') b = isShop ? shop(hue, sn, null, 'glass') : block(6.2, 14 + (hue % 3)*6, 5.4, GLASS[hue % 4], hue);
-        else b = isShop ? shop(hue, sn, null, style) : house(hue, sn, {style:style, pat:hue});
-        b.rotation.y = side < 0 ? Math.PI/2 : -Math.PI/2;
-        // shops stand on the sidewalk; houses with outdoor staircases sit back
-        // far enough that their stairs come down into the front yard, not the street
-        var stairs = !isShop && (style === 'triplex' || style === 'brick' || !style);
-        var front = RUN.walk + (isShop || style === 'glass' ? 0.1 : stairs ? 4.95 : 1.4);
-        b.position.set(side*(front + dep/2), 0.12, -(z + w/2)); g.add(b);
-        if(i % 2 === 0){
-          if(lite && (sn.leaves || !sn.banks)){ g.add(cyl(0.12, 0.15, 2.2, 5, lam('#6b4a32'), side*4.75, 1.2, -(z + w*0.5 + 0.4)));
-            var tb = new THREE.Mesh(new THREE.IcosahedronGeometry(1.5, 0), lamT(sn.leaves ? sn.leaves[0] : '#4f9a4a', 'leaf')); tb.position.set(side*4.75, 3.2, -(z + w*0.5 + 0.4)); g.add(tb); }
-          else { var t = sn.leaves || !sn.banks ? tree(sn, hue) : pine(sn); t.scale.setScalar(0.75); t.position.set(side*4.75, 0.12, -(z + w*0.5 + 0.4)); g.add(t); }
+      var cards = frOn ? {P:[], U:[], C:[]} : null, rcards = rwOn ? {} : null, pcs = prOn ? propCards() : null;
+      var fcards = rwOn ? {} : null;
+      function listFor(store, tn){ return store[tn] || (store[tn] = {P:[], U:[], C:[]}); }
+      var RF = rwOn ? RW.info[ROWK[rowSet[(k + (side > 0 ? 1 : 0)) % rowSet.length]]] : null, nSlot = RF ? (RF.slots || 4) : 0;
+      // the whole side of the block as one painted row, from zz, wd long: its wall, and in front of
+      // it the cornice (or roof) and the iron stairs and balconies (or awnings), each at its depth
+      function card(list, TX, r, out, yb, yt, zz, wd){
+        var x = side*(RUN.walk + 0.7 - out);
+        var zA = side < 0 ? -zz : -(zz + wd), zB = side < 0 ? -(zz + wd) : -zz;
+        var U0 = r[0]/TX.W, U1 = (r[0] + r[2])/TX.W, Vt = 1 - r[1]/TX.H, Vb = 1 - (r[1] + r[3])/TX.H;
+        var shade = side < 0 ? 0.86 : 1;
+        [[zA, yt, U0, Vt], [zA, yb, U0, Vb], [zB, yb, U1, Vb], [zA, yt, U0, Vt], [zB, yb, U1, Vb], [zB, yt, U1, Vt]].forEach(function(v){
+          list.P.push(x, 0.12 + v[1], v[0]); list.U.push(v[2], v[3]); list.C.push(shade, shade, shade);
+        });
+      }
+      function row(F, zz, wd){
+        var PH = wd*F.ar, wx = RUN.walk + 0.7;
+        card(listFor(rcards, F.tex), PAINTED[F.tex], F.r, 0, 0, PH, zz, wd);
+        var along = function(u){ return side < 0 ? zz + u*wd : zz + (1 - u)*wd; };
+        if(fcards) F.fx.forEach(function(L){
+          var top = PH*(1 - L.y0), bot = top - PH*L.r[3]/F.H;
+          card(listFor(fcards, L.tex), PAINTED[L.tex], L.r, L.out, bot, top, zz, wd);
+        });
+        var co = F.fx[0].out, cy = PH*(1 - F.cb);
+        // under the cornice: a block from the wall out to it, in each house's colour, so it never floats
+        for(var q = 0; q < 4; q++){
+          var q0 = along(q/4), q1 = along((q + 1)/4), qz = -(q0 + q1)/2, qw = Math.abs(q1 - q0) - 0.02, ch = PH - cy - 0.12;
+          g.add(box(co + 0.26, ch, qw, lam(tint(F.soff[q], '#ffffff', 0.18)), side*(wx - co/2 + 0.17), 0.12 + cy + ch/2 - 0.06, qz));   // just behind the painted cornice
         }
+        // the balcony floors, from the wall out to the iron
+        if(fcards && F.floor) F.balc.forEach(function(b){
+          var b0 = along(b[0]), b1 = along(b[1]), io = F.fx[1].out, fy0 = PH*(1 - F.floor[1]), fy1 = PH*(1 - F.floor[0]);
+          g.add(box(io - 0.04, fy1 - fy0, Math.abs(b1 - b0), F.slab ? lamT(F.slab, 'stone') : lam('#2f2a2e'), side*(wx - io/2), 0.12 + (fy0 + fy1)/2, -(b0 + b1)/2));
+        });
+        var bh = cy, D = 10, bx = side*(RUN.walk + 0.76 + D/2), bz = -(zz + wd/2);
+        var endC = side < 0 ? F.endL : F.endR;                          // the end wall seen from the side street on our side
+        g.add(box(D, bh - 0.2, wd - 0.2, lamT(tint(endC, '#2e2640', 0.18), F.mass || 'clay'), bx, 0.12 + (bh - 0.2)/2, bz));
+        g.add(box(D, 0.2, wd - 0.1, lamT(sn.snowRoof ? '#f8fcff' : '#3a4350', sn.snowRoof ? 'snow' : 'gravel'), bx, 0.12 + bh - 0.1, bz));
+        // windows on the end walls, facing the side streets
+        var glassM = lam('#3b5070'), frameM = lam('#f2ece2');
+        [zz + 0.07, zz + wd - 0.07].forEach(function(ez2){                // just outside the two end faces
+          for(var fy = 2.2; fy < bh - 1.4; fy += 2.7) for(var fxx = 1.3; fxx < D - 1.0; fxx += 2.3){
+            g.add(box(1.0, 1.3, 0.05, frameM, side*(RUN.walk + 0.76 + fxx), 0.12 + fy, -ez2));
+            g.add(box(0.8, 1.1, 0.07, glassM, side*(RUN.walk + 0.76 + fxx), 0.12 + fy, -ez2));
+          }
+        });
+      }
+      if(RF) row(RF, 0.3, BLOCK - 0.6);
+      // one painted front taking the stretch of block from zz to zz + wd
+      function front(key, zz, wd){
+        var F = FR.info[key], PH = wd*F.ar, fx = side*(RUN.walk + 0.7), r = F.r;
+        // seen from the road, a painting's left edge is the near end on the left-hand side, the far end on the right
+        var zA = side < 0 ? -zz : -(zz + wd), zB = side < 0 ? -(zz + wd) : -zz;
+        var U0 = r[0]/FR.W, U1 = (r[0] + r[2])/FR.W, Vt = 1 - r[1]/FR.H, Vb = 1 - (r[1] + r[3])/FR.H;
+        var shade = side < 0 ? 0.86 : 1;                                // the sun is on the left: the left-hand fronts are in shade
+        [[zA, PH, U0, Vt], [zA, 0, U0, Vb], [zB, 0, U1, Vb], [zA, PH, U0, Vt], [zB, 0, U1, Vb], [zB, PH, U1, Vt]].forEach(function(v){
+          cards.P.push(fx, 0.12 + v[1], v[0]); cards.U.push(v[2], v[3]); cards.C.push(shade, shade, shade);
+        });
+        var b0 = side < 0 ? F.b[0] : 1 - F.b[1], b1 = side < 0 ? F.b[1] : 1 - F.b[0];
+        var bw = (b1 - b0)*wd - 0.1, bz = -(zz + (b0 + b1)/2*wd), bh = PH*(1 - F.b[2]), D = F.shop ? 6 : 8, bx = side*(RUN.walk + 0.76 + D/2);
+        g.add(box(D, bh - 0.2, bw, lam(F.shop ? F.wall : tint(F.wall, '#2e2640', 0.2)), bx, 0.12 + (bh - 0.2)/2, bz));
+        g.add(box(D, 0.2, bw + 0.06, lamT(sn.snowRoof ? '#f8fcff' : '#3a4350', sn.snowRoof ? 'snow' : 'gravel'), bx, 0.12 + bh - 0.1, bz));   // the roof, under the cornice
+      }
+      for(var i = 0; ; i++){
+        var isShop = (k + i) % 3 === 1, w = isShop ? 7 : 6, dep = isShop ? 5 : 5.5, b, fk = -1;
+        if(frOn){ fk = isShop ? 4 + (hue + k) % 4 : hue % 4; w = isShop ? 7.6 : 9.6; }
+        if(RF){ fk = 99; w = (BLOCK - 0.6)/nSlot - 0.35; }               // the row is up already: these are its houses' places along it
+        if(z + w > BLOCK - 0.6 + 0.01) break;
+        if(RF){ /* nothing to build */ }
+        else if(fk >= 0) front(fk, z, w);
+        else {
+          if(style === 'glass') b = isShop ? shop(hue, sn, null, 'glass') : block(6.2, 14 + (hue % 3)*6, 5.4, GLASS[hue % 4], hue);
+          else b = isShop ? shop(hue, sn, null, style) : house(hue, sn, {style:style, pat:hue});
+          b.rotation.y = side < 0 ? Math.PI/2 : -Math.PI/2;
+          // shops stand on the sidewalk; houses with outdoor staircases sit back
+          // far enough that their stairs come down into the front yard, not the street
+          var stairs = !isShop && (style === 'triplex' || style === 'brick' || !style);
+          var front0 = RUN.walk + (isShop || style === 'glass' ? 0.1 : stairs ? 4.95 : 1.4);
+          b.position.set(side*(front0 + dep/2), 0.12, -(z + w/2)); g.add(b);
+        }
+        if(i % 2 === 0){
+          // a painted front's tree stands by its low wall, not across its windows
+          var tz = RF ? -(z + w + 0.47) : fk >= 0 ? -(z + (side < 0 ? w - 0.9 : 0.9)) : -(z + w*0.5 + 0.4);   // by a row's party walls
+          if(pcs) propAt(pcs, sn.leaves || !sn.banks ? 'tree' : 'pine', side*4.75, tz, (k + i) % 2 === 1, TREE_TINT, 0.9 + ((k*3 + i) % 3)*0.08);
+          else if(lite && (sn.leaves || !sn.banks)){ g.add(cyl(0.12, 0.15, 2.2, 5, lam('#6b4a32'), side*4.75, 1.2, tz));
+            var tb = new THREE.Mesh(new THREE.IcosahedronGeometry(1.5, 0), lamT(sn.leaves ? sn.leaves[0] : '#4f9a4a', 'leaf')); tb.position.set(side*4.75, 3.2, tz); g.add(tb); }
+          else { var t = sn.leaves || !sn.banks ? tree(sn, hue) : pine(sn); t.scale.setScalar(0.75); t.position.set(side*4.75, 0.12, tz); g.add(t); }
+        }
+        else if(pcs && !lite) propAt(pcs, 'lamp', side*(RUN.road + 0.45), -(z + 0.6), false);
         else if(!lite){ var lp = lamp(); lp.scale.setScalar(0.85); lp.position.set(side*(RUN.road + 0.45), 0.12, -(z + 0.6)); lp.rotation.y = side < 0 ? 0 : Math.PI; g.add(lp); }
         if(i === 1 || i === 3){                                        // a taller one behind, for depth
           var fh = (style === 'glass' ? 24 : 13) + ((hue*5) % 3)*4, fc = style === 'glass' ? GLASS[(hue + 1) % 4] : tint(HOUSE[(hue + 3) % 6], '#ffffff', .3);
+          if(fk >= 0){ fh = 10 + ((hue*5) % 3)*1.6; fc = tint(fc, fogHex, 0.3); }      // behind the painted fronts: lower, and softened by the haze
           if(lite) g.add(box(7, fh, 8, lam(fc), side*(RUN.walk + 14.5), 0.12 + fh/2, -(z + w/2 - 2)));
           else {
             var fb = block(8, fh, 7, fc, hue);
-            fb.rotation.y = b.rotation.y; fb.position.set(side*(RUN.walk + 14.5), 0.12, -(z + w/2 - 2)); g.add(fb);
+            fb.rotation.y = side < 0 ? Math.PI/2 : -Math.PI/2; fb.position.set(side*(RUN.walk + 14.5), 0.12, -(z + w/2 - 2)); g.add(fb);
           }
         }
         if(lite){ z += w + 0.35; hue++; continue; }
         // street furniture, a different mix along every block
         var fz = -(z + w*0.5), pick = (k*3 + i + (side > 0 ? 2 : 0)) % 5, pr = null;
-        if(pick === 0){ pr = hydrant(1); pr.position.set(side*(RUN.road + 0.55), 0.12, fz - 1.6); }
-        else if(pick === 1){ pr = bench(hue); pr.position.set(side*(RUN.walk - 0.42), 0.12, fz + 0.3); pr.rotation.y = face; }
-        else if(pick === 2){ pr = bin(hue); pr.position.set(side*(RUN.road + 0.62), 0.12, fz + 1.7); }
-        else if(pick === 3 && !sn.banks){ pr = flowers(hue); pr.position.set(side*(RUN.walk - 0.3), 0.12, fz - 0.6); pr.rotation.y = face; }
-        else { pr = mailbox(hue); pr.position.set(side*(RUN.walk - 0.4), 0.12, fz + 1.2); pr.rotation.y = face; }
-        g.add(pr);
+        if(pcs && pick !== 3){
+          if(pick === 0) propAt(pcs, 'hydrant', side*(RUN.road + 0.55), fz - 1.6, false);
+          else if(pick === 1) propAt(pcs, 'bench', side*(RUN.walk - 0.7), fz + 0.3, side > 0);
+          else if(pick === 2) propAt(pcs, 'bin', side*(RUN.road + 0.62), fz + 1.7, false);
+          else propAt(pcs, 'mailbox', side*(RUN.walk - 0.4), fz + 1.2, side > 0);
+        } else {
+          if(pick === 0){ pr = hydrant(1); pr.position.set(side*(RUN.road + 0.55), 0.12, fz - 1.6); }
+          else if(pick === 1){ pr = bench(hue); pr.position.set(side*(RUN.walk - 0.42), 0.12, fz + 0.3); pr.rotation.y = face; }
+          else if(pick === 2){ pr = bin(hue); pr.position.set(side*(RUN.road + 0.62), 0.12, fz + 1.7); }
+          else if(pick === 3 && !sn.banks){ pr = flowers(hue); pr.position.set(side*(RUN.walk - 0.3), 0.12, fz - 0.6); pr.rotation.y = face; }
+          else { pr = mailbox(hue); pr.position.set(side*(RUN.walk - 0.4), 0.12, fz + 1.2); pr.rotation.y = face; }
+          g.add(pr);
+        }
         // people out on the sidewalk, turned to watch the riders coming
         if((k + i*2 + (side > 0 ? 1 : 0)) % 3 === 0){
           var pp = person(hue + i, k + i, k*2 + i); pp.scale.setScalar(0.86);
@@ -12487,8 +12837,9 @@ window.SignLogic = (function(){
         z += w + 0.35; hue++;
       }
       if(BLOCK - z > 2.2 && !lite){                                    // what is left of the block: a corner garden
-        var ct = sn.leaves || !sn.banks ? tree(sn, hue + 1) : pine(sn); ct.scale.setScalar(0.8);
-        ct.position.set(side*(RUN.walk + 2.2), 0.12, -(z + (BLOCK - z)/2)); g.add(ct);
+        if(pcs) propAt(pcs, sn.leaves || !sn.banks ? 'tree' : 'pine', side*(RUN.walk + 2.2), -(z + (BLOCK - z)/2), side > 0, TREE_TINT);
+        else { var ct = sn.leaves || !sn.banks ? tree(sn, hue + 1) : pine(sn); ct.scale.setScalar(0.8);
+          ct.position.set(side*(RUN.walk + 2.2), 0.12, -(z + (BLOCK - z)/2)); g.add(ct); }
         if(!sn.banks){ var cf = flowers(hue + 2); cf.position.set(side*(RUN.walk - 0.3), 0.12, -(z + (BLOCK - z)/2)); cf.rotation.y = face; g.add(cf); }
       }
       // the block's sidewalk and kerb
@@ -12510,7 +12861,9 @@ window.SignLogic = (function(){
       });
       if(!lite){
         // a traffic light at the near corner, hanging over the road
-        var tl = trafficLight(side); tl.position.set(side*(RUN.road + 0.5), 0.12, -(BLOCK - 0.5)); g.add(tl);
+        // on the sidewalk's far edge: its arm reaches out to the kerb, with the lights hanging over the gutter, clear of the lanes
+        if(pcs) propAt(pcs, 'light', side*(RUN.walk - 0.25), -(BLOCK - 0.5), side > 0);
+        else { var tl = trafficLight(side); tl.position.set(side*(RUN.road + 0.5), 0.12, -(BLOCK - 0.5)); g.add(tl); }
         // a car parked down the side street
         var pc = vehicle(carStyle(hue + k), C.COLORS[(hue*3 + k) % C.COLORS.length], 4.3, 1.85, true);
         pc.position.set(side*(RUN.walk + 6.5), 0, cz + 2.2); pc.rotation.y = 0; g.add(pc);   // parked facing the traffic on its side (right-hand)
@@ -12520,6 +12873,26 @@ window.SignLogic = (function(){
       g.add(box(7, ebH, 12, lam(ebC), side*(far - 18), ebH/2, cz));                       // seen from afar: a plain block with bands of windows
       for(var fl = 2.2; fl < ebH - 1; fl += 2.6) g.add(box(0.05, 1.1, 10.5, lam(tint(ebC, '#1e2d42', .55)), side*(far - 21.53), fl, cz));
       var f = colorMerge(fuse(g), vmat); f.traverse(function(m){ if(m.isMesh){ m.castShadow = false; m.receiveShadow = !lite; } });
+      propMeshes(pcs, f);                                             // the painted furniture and its shadows: two meshes
+      // the painted rows and what stands out of them: one mesh per picture
+      [[rcards, rwMats], [fcards, rfMats]].forEach(function(pair){
+        if(!pair[0]) return;
+        Object.keys(pair[0]).forEach(function(tn){
+          var lst = pair[0][tn]; if(!lst.P.length) return;
+          var rg = new THREE.BufferGeometry();
+          rg.setAttribute('position', new THREE.Float32BufferAttribute(lst.P, 3)); rg.setAttribute('uv', new THREE.Float32BufferAttribute(lst.U, 2));
+          rg.setAttribute('color', new THREE.Float32BufferAttribute(lst.C, 3)); rg.computeBoundingSphere(); rg.userData.fused = true;
+          var rm = new THREE.Mesh(rg, pair[1][tn]); rm.castShadow = false; rm.receiveShadow = false; f.add(rm);
+        });
+      });
+      if(cards && cards.P.length){                                   // the paintings: one mesh for the whole stretch
+        var cg = new THREE.BufferGeometry();
+        cg.setAttribute('position', new THREE.Float32BufferAttribute(cards.P, 3));
+        cg.setAttribute('uv', new THREE.Float32BufferAttribute(cards.U, 2));
+        cg.setAttribute('color', new THREE.Float32BufferAttribute(cards.C, 3));
+        cg.computeBoundingSphere(); cg.userData.fused = true;
+        var cm = new THREE.Mesh(cg, frMat); cm.castShadow = false; cm.receiveShadow = false; f.add(cm);
+      }
       f.userData.len = PERIOD;
       FX.bevel = bev; DETAIL = true;
       return f;
@@ -12555,8 +12928,18 @@ window.SignLogic = (function(){
     var finish = null;
     if(opts.finish){
       finish = new THREE.Group();
-      var post1 = lam('#e9eef4');
-      [-1, 1].forEach(function(s){ finish.add(cyl(0.16, 0.2, 4.6, 10, post1, s*(RUN.road + 0.5), 2.3, 0)); });
+      var post1 = lam('#e9eef4'), archOn = SG && SG.tex;
+      if(archOn){
+        // the player's painted inflatable arch over the line, its legs on the sidewalks
+        var AF = SG.info.arch, ar = AF.r, aw = 15, ah = 10.5, ag = new THREE.PlaneGeometry(aw, ah), au = ag.attributes.uv;
+        var U0 = ar[0]/SG.W, U1 = (ar[0] + ar[2])/SG.W, Vt = 1 - ar[1]/SG.H, Vb = 1 - (ar[1] + ar[3])/SG.H;
+        au.setXY(0, U0, Vt); au.setXY(1, U1, Vt); au.setXY(2, U0, Vb); au.setXY(3, U1, Vb); au.needsUpdate = true;
+        ag.translate(0, ah/2, 0); ag.userData.fused = true;
+        var am = new THREE.MeshBasicMaterial({map:SG.tex, transparent:true, alphaTest:0.3, side:THREE.DoubleSide, color:new THREE.Color(MT[0], MT[1], MT[2])});
+        extraMats.push(am);
+        var arch = new THREE.Mesh(ag, am); arch.position.z = -0.3; finish.add(arch);
+      }
+      else [-1, 1].forEach(function(s){ finish.add(cyl(0.16, 0.2, 4.6, 10, post1, s*(RUN.road + 0.5), 2.3, 0)); });
       var ftex = canvasTex(1024, 160, function(c, w, h){
         for(var i = 0; i < 32; i++) for(var j = 0; j < 2; j++){ c.fillStyle = (i + j) % 2 ? '#1b2331' : '#ffffff'; c.fillRect(i*w/32, h - 40 + j*20, w/32, 20); }
         c.fillStyle = '#ff6b1a'; c.fillRect(0, 0, w, h - 40);
@@ -12565,7 +12948,7 @@ window.SignLogic = (function(){
       });
       texs.push(ftex);
       var fm = texMat(ftex, {rough:0.6}); extraMats.push(fm);
-      var fb2 = new THREE.Mesh(new THREE.PlaneGeometry(RUN.road*2 + 1.4, 1.3), fm); fb2.position.set(0, 3.9, 0); finish.add(fb2);
+      var fb2 = new THREE.Mesh(new THREE.PlaneGeometry(RUN.road*2 + 1.4, 1.3), fm); fb2.position.set(0, archOn ? 4.4 : 3.9, 0); finish.add(fb2);
       var stripe = canvasTex(128, 32, function(c, w, h){ for(var i = 0; i < 16; i++) for(var j = 0; j < 4; j++){ c.fillStyle = (i + j) % 2 ? '#1b2331' : '#ffffff'; c.fillRect(i*8, j*8, 8, 8); } });
       stripe.wrapS = THREE.RepeatWrapping; stripe.repeat.set(3, 1); texs.push(stripe);
       var sm = texMat(stripe, {rough:0.8}); extraMats.push(sm);
@@ -12587,16 +12970,18 @@ window.SignLogic = (function(){
         var bm = fuse(bg); bm.position.z = finish.position.z + dz; scene.add(bm);
       });
       // the square past the line: a row of trees and lamps on each side, all the way to the landmark
-      var sq = new THREE.Group();
+      var sq = new THREE.Group(), spc = prOn ? propCards() : null;
       for(var zq = opts.finish + PLAZA - 14; zq < lmDist - 24; zq += 9){
         [-1, 1].forEach(function(sd){
           var odd = Math.round(zq/9) % 2;
+          if(spc){ propAt(spc, odd ? (sn.leaves || !sn.banks ? 'tree' : 'pine') : 'lamp', sd*(RUN.road + RUN.walk*0.55 + (odd ? 1.6 : 0)), -zq, sd > 0, odd ? TREE_TINT : null); return; }
           var o = odd ? tree(sn, zq) : lamp();
           o.position.set(sd*(RUN.road + RUN.walk*0.55 + (odd ? 1.6 : 0)), 0, -zq);
           if(!odd) o.rotation.y = sd > 0 ? Math.PI : 0;
           sq.add(o);
         });
       }
+      propMeshes(spc, sq);
       scene.add(sq);
     }
 
@@ -12609,6 +12994,46 @@ window.SignLogic = (function(){
     var blob = new THREE.Mesh(new THREE.CircleGeometry(0.62, 20), blobM); blob.rotation.x = -Math.PI/2; scene.add(blob);
     scene.add(runner);
     var ride = {wheel:0, crank:0, lastT:null, pitch:0, tuck:0};
+    /* The player's painted boy (PAINTED.rider), once that picture is in: one card facing the
+       camera, its picture swapped for the move (pedalling, leaning into a lane change, in the
+       air, tucked under a sign, falling), with his cap, shirt and bike grips tinted for what
+       he wears from the garage (a gold cap while the helmet protects him). The model stays
+       for when the picture cannot load. */
+    var RD = PAINTED.rider, spr = null, sprG = null;
+    if(RD && !RD.tex && !RD.bad) withPainted('rider', function(){}, function(){});
+    if(RD && RD.tex){
+      var ofit = opts.outfit || {}, rdMat = new THREE.MeshBasicMaterial({map:RD.tex, vertexColors:true, transparent:true, alphaTest:0.03,
+          depthWrite:true, side:THREE.DoubleSide, color:new THREE.Color(Math.min(1, MT[0] + 0.05), Math.min(1, MT[1] + 0.05), Math.min(1, MT[2] + 0.05))});
+      extraMats.push(rdMat);
+      var c3 = function(h){ var c = col(h); return [c.r, c.g, c.b]; };
+      var poseGeo = function(name, capHex){
+        var F = RD.info[name], r = F.r, sc = name === 'duck' ? 0.76 : 1, hm = r[3]/RD.pxm*sc, wm = r[2]/RD.pxm*sc, x0 = -F.ax*wm;
+        var P = [], U = [], Cc = [], tints = [[1, 1, 1], c3(capHex), c3(ofit.shirt || '#1fb5a8'), c3(ofit.frame || '#e8413c')];
+        tints.forEach(function(t, li){
+          var y0p = r[1] + li*RD.row, U0 = r[0]/RD.W, U1 = (r[0] + r[2])/RD.W, Vt = 1 - y0p/RD.H, Vb = 1 - (y0p + r[3])/RD.H;
+          [[x0, 0, U0, Vb], [x0 + wm, 0, U1, Vb], [x0 + wm, hm, U1, Vt], [x0, 0, U0, Vb], [x0 + wm, hm, U1, Vt], [x0, hm, U0, Vt]].forEach(function(v){
+            P.push(v[0], v[1], 0); U.push(v[2], v[3]); Cc.push(t[0], t[1], t[2]);
+          });
+        });
+        var gg = new THREE.BufferGeometry();
+        gg.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); gg.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2));
+        gg.setAttribute('color', new THREE.Float32BufferAttribute(Cc, 3)); gg.computeBoundingSphere(); gg.computeBoundingBox(); gg.userData.fused = true;
+        return gg;
+      };
+      sprG = {n:{}, s:{}};
+      Object.keys(RD.info).forEach(function(nm){ sprG.n[nm] = poseGeo(nm, ofit.helmet || '#ff6b1a'); sprG.s[nm] = poseGeo(nm, '#ffd21f'); });
+      runner.children.forEach(function(ch){ if(ch !== aura) ch.visible = false; });
+      runner.scale.setScalar(1); aura.scale.setScalar(1.25); aura.position.y = 1.12;
+      spr = new THREE.Mesh(sprG.n.p0, rdMat); spr.renderOrder = 2; spr.castShadow = false; runner.add(spr);
+    }
+    var sprTilt = new THREE.Quaternion(), sprAx = {x:new THREE.Vector3(1, 0, 0), y:new THREE.Vector3(0, 1, 0), z:new THREE.Vector3(0, 0, 1)};
+    // turn the card to the camera, then lean (z), spin (y) and flip (x) it
+    function sprFace(rz, ry, rx){
+      spr.quaternion.copy(cam.quaternion);
+      if(rz) spr.quaternion.multiply(sprTilt.setFromAxisAngle(sprAx.z, rz));
+      if(ry) spr.quaternion.multiply(sprTilt.setFromAxisAngle(sprAx.y, ry));
+      if(rx) spr.quaternion.multiply(sprTilt.setFromAxisAngle(sprAx.x, rx));
+    }
     // a crash: the rider goes over the bars, the bike cartwheels the other way, stars circle his head
     var crashSt = null, dizzy = [], starShape = new THREE.Shape();
     for(var si = 0; si < 10; si++){
@@ -12635,7 +13060,148 @@ window.SignLogic = (function(){
       g.add(ball(0.08, 1, lam('#ffb020', '#ff9000'), 0.7, 1.0, 0));
       return fuse(g);
     }
+    /* The player's painted obstacles, once their picture is in: each a cut-out standing across
+       its lane, facing the rider, as tall as the logic says it is (the wall is three lengths of
+       brick across the whole street). They carry their own light, tinted for the time of day. */
+    var OB = PAINTED.obst, obMat = null, obDepth = null, obGeo = {};
+    if(!OB.tex && !OB.bad) withPainted('obst', function(){}, function(){});
+    if(OB.tex){
+      obMat = new THREE.MeshBasicMaterial({map:OB.tex, transparent:true, alphaTest:0.1, side:THREE.DoubleSide, color:new THREE.Color(MT[0], MT[1], MT[2])});
+      obDepth = new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking, map:OB.tex, alphaTest:0.5});
+      extraMats.push(obMat, obDepth);
+    }
+    var OBK = {barrier:[0, 1.08, 1], cones:[1, 0.86, 1], snowbank:[2, 0.92, 1], wall:[3, 0, 3]};   // picture, height, copies across
+    function paintedOb(kind){
+      // the wall's lengths overlap a little at their ends, so it reads as one wall with no gap to ride through
+      var K = OBK[kind], F = OB.info[K[0]], n = K[2], w = n > 1 ? RUN.road*2/n*1.03 : K[1]/F.ar, h = w*F.ar, g = new THREE.Group(), i;
+      var geo = obGeo[kind];
+      if(!geo){
+        geo = obGeo[kind] = new THREE.PlaneGeometry(w, h); geo.translate(0, h/2, 0); geo.userData.fused = true;
+        var uv = geo.attributes.uv, r = F.r, U0 = r[0]/OB.W, U1 = (r[0] + r[2])/OB.W, Vt = 1 - r[1]/OB.H, Vb = 1 - (r[1] + r[3])/OB.H;
+        uv.setXY(0, U0, Vt); uv.setXY(1, U1, Vt); uv.setXY(2, U0, Vb); uv.setXY(3, U1, Vb); uv.needsUpdate = true;
+      }
+      for(i = 0; i < n; i++){
+        var card = new THREE.Mesh(geo, obMat); card.position.set((i - (n - 1)/2)*w*0.955, 0, i % 2 ? -0.02 : 0);
+        card.castShadow = true; card.receiveShadow = false; card.customDepthMaterial = obDepth; g.add(card);
+      }
+      var sh = new THREE.Mesh(CUT_BLOB_G || (cutBlob(), CUT_BLOB_G), cutBlob());     // a soft contact shadow on the road
+      sh.rotation.x = -Math.PI/2; sh.position.set(0, 0.03, 0.1); sh.scale.set(w*n*0.95, 0.9, 1); sh.renderOrder = 1; g.add(sh);
+      return g;
+    }
+    /* The vehicles, drawn in code: each one's side outline is extruded across its width, so its
+       shape holds from every side, and wrapped in two painted textures made to fit it exactly
+       (its side, and the strip round its outline: bumpers, lights, bonnet, windscreen, roof,
+       back). The body paint takes the vehicle's colour through the mask under the colours;
+       glass, lights, bumpers and the brown outline stay as painted. Round wheels in the arches.
+       Facing +x like the models, so the ride turns them the same way. */
+    var CR = PAINTED.cars, crGeo = {}, crMats = {};
+    if(CR && !CR.tex && !CR.bad) withPainted('cars', function(){}, function(){});
+    var crOn = !!(CR && CR.tex);
+    var tyreG = null, hubG = null, tyreM = null, hubM = null;
+    function carGeo(kind){
+      if(crGeo[kind]) return crGeo[kind];
+      var D = CR.info[kind], pts = D.pts, n = pts.length/2, L = D.L, W = D.W, k = CR.pxm, i;
+      var shape = new THREE.Shape(), sAt = {};
+      for(i = 0; i < n; i++){ if(i) shape.lineTo(pts[2*i], pts[2*i + 1]); else shape.moveTo(pts[0], pts[1]); sAt[pts[2*i].toFixed(3) + ',' + pts[2*i + 1].toFixed(3)] = D.s[i]; }
+      var sd = D.side, wl = D.wall, hS = sd[3], hW = wl[3];
+      function sideUV(x, y){ return new THREE.Vector2((sd[0] + x*k)/CR.W, 1 - (sd[1] + (hS - 4) - y*k)/CR.H); }
+      function sOf(x, y){
+        var q = sAt[x.toFixed(3) + ',' + y.toFixed(3)];
+        if(q != null) return q;
+        var best = 0, bd = 1e9;                                   // (should not happen: the nearest point of the outline)
+        for(var j = 0; j < n; j++){ var dd = (pts[2*j] - x)*(pts[2*j] - x) + (pts[2*j + 1] - y)*(pts[2*j + 1] - y); if(dd < bd){ bd = dd; best = D.s[j]; } }
+        return best;
+      }
+      var gen = {
+        generateTopUV:function(g, v, a, b, c){ return [sideUV(v[a*3], v[a*3 + 1]), sideUV(v[b*3], v[b*3 + 1]), sideUV(v[c*3], v[c*3 + 1])]; },
+        generateSideWallUV:function(g, v, a, b, c, d){
+          var sa = sOf(v[a*3], v[a*3 + 1]), sb = sOf(v[b*3], v[b*3 + 1]);
+          if(sa < sb - D.P/2) sa += D.P; else if(sb < sa - D.P/2) sb += D.P;      // the one edge that closes the outline
+          function uv(sv, z){ return new THREE.Vector2((wl[0] + sv*k)/CR.W, 1 - (wl[1] + Math.max(0, Math.min(1, (z + bv)/W))*hW)/CR.H); }
+          return [uv(sa, v[a*3 + 2]), uv(sb, v[b*3 + 2]), uv(sb, v[c*3 + 2]), uv(sa, v[d*3 + 2])];
+        }
+      };
+      var bv = kind === 'car' ? 0.07 : 0.09;                       // softly rounded edges, like clay
+      var geo = new THREE.ExtrudeGeometry(shape, {depth:W - 2*bv, bevelEnabled:true, bevelThickness:bv, bevelSize:bv*0.8, bevelOffset:-bv*0.8, bevelSegments:3, steps:1, UVGenerator:gen});
+      geo.translate(-L/2, 0, -W/2 + bv); geo.computeVertexNormals(); geo.userData.keep = true;
+      crGeo[kind] = geo; texs.push({dispose:function(){ geo.dispose(); }});
+      return geo;
+    }
+    function carMat(hex){
+      if(crMats[hex]) return crMats[hex];
+      var tc = col(hex), m = new THREE.MeshLambertMaterial({map:CR.tex, color:0xffffff});   // lit, so its sides and top read as a solid shape
+      m.onBeforeCompile = function(sh){
+        sh.uniforms.uTint = {value:tc};
+        sh.fragmentShader = 'uniform vec3 uTint;\n' + sh.fragmentShader.replace('#include <map_fragment>',
+          'vec4 texelColor = texture2D( map, vUv ); float paintMask = texture2D( map, vUv - vec2( 0.0, 0.5 ) ).r;\n' +
+          'texelColor = mapTexelToLinear( texelColor ); diffuseColor.rgb *= texelColor.rgb * mix( vec3( 1.0 ), uTint, paintMask );');
+      };
+      extraMats.push(m); crMats[hex] = m;
+      return m;
+    }
+    var CARK = {car:1, van:1, truck:1, bus:1};
+    function drawnVeh(kind, colr){
+      var D = CR.info[kind], g = new THREE.Group(), r = D.r;
+      if(!tyreG){
+        tyreG = new THREE.CylinderGeometry(1, 1, 1, 18); tyreG.rotateX(Math.PI/2); tyreG.userData.keep = true;
+        hubG = new THREE.CylinderGeometry(1, 1, 1, 14); hubG.rotateX(Math.PI/2); hubG.userData.keep = true;
+        texs.push({dispose:function(){ tyreG.dispose(); hubG.dispose(); }});
+        tyreM = lam('#2c3038'); hubM = lam('#cfd6de');
+      }
+      var body = new THREE.Mesh(carGeo(kind), carMat(colr.c)); body.castShadow = true; body.receiveShadow = false; g.add(body);
+      var wg = new THREE.Group();
+      D.wheels.forEach(function(wx){
+        [-1, 1].forEach(function(sd){
+          var t = new THREE.Mesh(tyreG, tyreM); t.scale.set(r, r, 0.34); t.position.set(wx - D.L/2, r, sd*(D.W/2 - 0.2)); wg.add(t);
+          var hb = new THREE.Mesh(hubG, hubM); hb.scale.set(r*0.5, r*0.5, 0.36); hb.position.copy(t.position); hb.position.z += sd*0.01; wg.add(hb);
+        });
+      });
+      var wm = colorMerge(wg, vmat); wm.traverse(function(o){ if(o.isMesh){ o.castShadow = true; o.receiveShadow = false; } }); g.add(wm);
+      return g;
+    }
+    /* The player's painted signs (PAINTED.signs), once in: the hanging sign and the banner, each
+       lettered here with the sign word and its arrow in the outline's brown, so English and
+       French both read. */
+    if(SG && !SG.tex && !SG.bad) withPainted('signs', function(){}, function(){});
+    function letteredSign(name, reps){
+      var F = SG.info[name], r = F.r, bd = F.board, word = opts.signWord || 'DÉTOUR';
+      var tx = canvasTex(r[2], r[3], function(c, w, h){
+        c.drawImage(SG.tex.image, r[0], r[1], r[2], r[3], 0, 0, w, h);
+        var bw = bd[2] - bd[0], bh = bd[3] - bd[1], fs = bh*0.5;
+        c.fillStyle = '#3a2418'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        for(var i = 0; i < reps; i++){
+          var cx = bd[0] + bw*(i + 0.5)/reps, cy = bd[1] + bh/2, room = bw/reps*0.84;
+          c.font = '700 ' + fs + 'px "Fredoka", "Poppins Text", Arial, sans-serif';
+          var tw = c.measureText(word).width, aw = fs*0.5, k = Math.min(1, room/(tw + aw*1.4));
+          c.save(); c.translate(cx, cy + fs*0.04); c.scale(k, k);
+          c.fillText(word, -aw*0.7, 0);
+          var ax = tw/2 - aw*0.7 + aw*0.35;                          // the arrow after the word
+          c.beginPath(); c.moveTo(ax, -fs*0.36); c.lineTo(ax + aw, 0); c.lineTo(ax, fs*0.36); c.lineTo(ax + aw*0.36, 0); c.closePath(); c.fill();
+          c.restore();
+        }
+      });
+      texs.push(tx);
+      var m = new THREE.MeshBasicMaterial({map:tx, transparent:true, alphaTest:0.3, side:THREE.DoubleSide, color:new THREE.Color(MT[0], MT[1], MT[2])});
+      var dm = new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking, map:tx, alphaTest:0.5});
+      extraMats.push(m, dm);
+      return {m:m, d:dm, ar:r[3]/r[2]};
+    }
+    if(SG && SG.tex){ try { sgM.sign = letteredSign('sign', 1); sgM.banner = letteredSign('banner', 2); } catch(e){ sgM = {}; } }
+    function paintedSign(kind){
+      var S2 = sgM[kind], w = kind === 'sign' ? 2.2 : 847/759*RUN.road*2, h = w*S2.ar, g = new THREE.Group();
+      var geo = new THREE.PlaneGeometry(w, h); geo.translate(0, h/2, 0); geo.userData.fused = true;
+      var card = new THREE.Mesh(geo, S2.m); card.castShadow = true; card.customDepthMaterial = S2.d; g.add(card);
+      return g;
+    }
     function build(kind, hue){
+      if(sgM[kind]){ var sgg = paintedSign(kind); sgg.userData.kind = kind; sgg.visible = false; scene.add(sgg); return sgg; }
+      if(crOn && CARK[kind]){
+        if(kind === 'bus' && (hue % C.COLORS.length === 1 || hue % C.COLORS.length === 8)) hue++;   // no blue or white city buses
+        var vg = drawnVeh(kind, C.COLORS[hue % C.COLORS.length]); vg.userData.kind = kind; vg.visible = false; scene.add(vg); return vg;
+      }
+      if(obMat && OBK[kind]){
+        var pg = paintedOb(kind); pg.userData.kind = kind; pg.visible = false; scene.add(pg); return pg;
+      }
       if(kind === 'bus' && (hue % C.COLORS.length === 1 || hue % C.COLORS.length === 8)) hue++;   // no blue or white city buses: those are the STM's colours
       var g, i, colr = C.COLORS[hue % C.COLORS.length];
       if(kind === 'barrier') g = barrier();
@@ -12791,14 +13357,22 @@ window.SignLogic = (function(){
         if(!crashSt){
           crashSt = {x0:S.x, y0:S.y, z0:pz, side:cr.side};
           runner.position.set(S.x, S.y, pz);
-          var bk = rider.dropBike(scene); crashSt.bike = bk; crashSt.bp = bk.position.clone(); crashSt.br = bk.rotation.clone();
+          if(!spr){ var bk = rider.dropBike(scene); crashSt.bike = bk; crashSt.bp = bk.position.clone(); crashSt.br = bk.rotation.clone(); }
         }
         var cu = cr.u, side = crashSt.side, k = Math.min(1, cu/0.75), ke = 1 - (1 - k)*(1 - k), gone = Math.max(0, cu - 0.75);
         var slide = 1 - Math.exp(-gone*4), bounce = gone > 0 && gone < 0.32 ? Math.sin(gone/0.32*Math.PI)*0.2 : 0;
-        rider.pose({wheel:ride.wheel, crank:ride.crank, still:true, crash:{u:cu, side:side}});
+        if(!spr) rider.pose({wheel:ride.wheel, crank:ride.crank, still:true, crash:{u:cu, side:side}});
         runner.position.set(crashSt.x0 + side*(1.45*ke + 0.4*slide),
                             crashSt.y0*(1 - k) + LIE*k + 1.45*Math.sin(Math.PI*k)*(1 - 0.25*k) + bounce,
                             crashSt.z0 - 1.2*ke - 0.3*slide);
+        if(spr){
+          // the painted fall: he tips over sideways with the bike and lands lying on his side
+          runner.rotation.set(0, 0, 0);
+          if(runner.position.y < 0) runner.position.y = 0;
+          var lie = side*(-1.35*ke);
+          spr.geometry = sprG.n.fall; sprFace(lie, 0, 0);
+          headV.set(runner.position.x - Math.sin(lie)*1.5, runner.position.y + Math.max(0.35, Math.cos(lie)*1.5), runner.position.z);
+        } else {
         runner.rotation.set(0, side*Math.PI/2*ke, 0);
         // the bike cartwheels the other way and clatters onto its side, front wheel still spinning
         var b = crashSt.bike, kb = Math.min(1, cu/0.6), be = 1 - (1 - kb)*(1 - kb), bl = Math.max(0, cu - 0.6), bs = 1 - Math.exp(-bl*5);
@@ -12807,9 +13381,10 @@ window.SignLogic = (function(){
         b.position.set(crashSt.bp.x + side*(0.45*be + 0.2*bs), crashSt.bp.y*(1 - kb) + BREST*kb + 0.75*Math.sin(Math.PI*kb) + bb, crashSt.bp.z + 1.1*be + 0.3*bs);
         b.rotation.set(crashSt.br.x + Math.sin(Math.PI*Math.min(1, kb*1.3))*1.1, crashSt.br.y - side*0.7*be, crashSt.br.z - side*1.22*be);
         ride.wheel += dtv*24*Math.exp(-cu*0.9);
+        rider.headPos(headV);
+        }
         // seeing stars
         var dz = cu > 0.85;
-        rider.headPos(headV);
         dizzy.forEach(function(st, j){
           st.visible = dz;
           if(!dz) return;
@@ -12818,10 +13393,32 @@ window.SignLogic = (function(){
           st.scale.setScalar(pop); st.lookAt(cam.position); st.rotateZ(time*5 + j);
         });
       } else {
+        if(spr){
+          // the painted boy: the picture for the move, the card turned to the camera
+          var still = !moving || S.finishT >= 0, tk = tr && S.y > 0 ? tr.kind : null, tu = tr ? tr.u : 0, nm = 'p0', rz = -steer*0.3 + wb*0.12, ry = 0, rx = 0;
+          if(sk > 0.3) nm = 'duck';
+          else if(S.y > 0.05){
+            nm = 'jump';
+            if(tk === '360') ry = Math.PI*2*tu;
+            else if(tk === 'backflip') rx = -Math.PI*2*tu;
+            else if(tk === 'tailwhip') rz += Math.sin(Math.PI*2*tu)*0.4;
+            else if(tk === 'tabletop') rz += Math.sin(Math.PI*tu)*0.65;
+            else if(tk === 'superman' && tu > 0.2 && tu < 0.8) nm = 'fall';
+            else if(tk === 'nohands') rz += Math.sin(Math.PI*4*tu)*0.12;
+          }
+          else if(steer > 0.12) nm = 'lean_r';
+          else if(steer < -0.12) nm = 'lean_l';
+          else if(!still) nm = Math.floor(ride.crank/Math.PI) % 2 ? 'p1' : 'p0';
+          spr.geometry = (S.shield ? sprG.s : sprG.n)[nm];
+          runner.position.set(S.x, S.y - sq*0.05, pz); runner.rotation.set(0, 0, 0);
+          spr.scale.set(1 + sq*0.08, 1 - sq*0.1, 1);
+          sprFace(rz, ry, rx);
+        } else {
         rider.pose({wheel:ride.wheel, crank:ride.crank, still:!moving || S.finishT >= 0, slide:sk, shield:!!S.shield,
                     trick:tr && S.y > 0 ? tr.kind : null, u:tr ? tr.u : 0, pitch:ride.pitch, tuck:ride.tuck, squash:sq, wobble:wb});
         runner.position.set(S.x, S.y - sq*0.05, pz);
         runner.rotation.set(0, -steer*0.25 + sk*0.35, -steer*0.55 - sk*0.42 + wb*0.1);
+        }
       }
       runner.visible = !(S.inv > 0 && Math.floor(time*14) % 2 === 0 && !S.over);
       aura.visible = S.magnetT > 0; if(aura.visible){ aura.rotation.z = time*3; aura.scale.setScalar(1 + Math.sin(time*9)*0.06); }
@@ -12915,7 +13512,7 @@ window.SignLogic = (function(){
     },
     quality:function(){ return q.level; },
     onQuality:function(fn){ q.onChange = fn; },
-    available:available, vehicle:vehicle, cone:cone, house:house, tower:tower, STYLE:STYLE, lotView:lotView, trafficView:trafficView, homeView:homeView, fronts:function(){ var f = PAINTED.houses, sh = PAINTED.shops; return {ready:!!f.tex, bad:!!f.bad, shops:{ready:!!sh.tex, bad:!!sh.bad}, skyline:HOME_SKY.ready, folk:!!HOME_SKY.folk, walks:HOME_SKY.walks || 0}; }, findView:findView, runView:runView, bmxRider:bmxRider, riderPreview:riderPreview,
+    available:available, whenPainted:function(name, ok){ if(PAINTED[name]) withPainted(name, ok, function(){}); }, vehicle:vehicle, cone:cone, house:house, tower:tower, STYLE:STYLE, lotView:lotView, trafficView:trafficView, homeView:homeView, fronts:function(){ var f = PAINTED.houses, sh = PAINTED.shops; return {ready:!!f.tex, bad:!!f.bad, shops:{ready:!!sh.tex, bad:!!sh.bad}, run:{ready:!!PAINTED.fronts.tex, bad:!!PAINTED.fronts.bad}, veh:{ready:!!PAINTED.veh.tex, bad:!!PAINTED.veh.bad}, obst:{ready:!!PAINTED.obst.tex, bad:!!PAINTED.obst.bad}, ride:['rows', 'props', 'cars', 'rider', 'signs'].filter(function(k){ return PAINTED[k] && PAINTED[k].tex; }), skyline:HOME_SKY.ready, folk:!!HOME_SKY.folk, walks:HOME_SKY.walks || 0}; }, findView:findView, runView:runView, bmxRider:bmxRider, riderPreview:riderPreview,
     bake:bake, sprite:sprite, drawSprite:drawSprite, setBudget:setBudget, KX:KX, KY:KY, ROOF:ROOF, ROOFBOX:ROOFBOX,
     landmark:landmark, landmarkSprite:landmarkSprite, addLandmark:addLandmark,
     setFX:setFX, fx:function(){ return FX.tier; }, fxVersion:function(){ return FX.version; }, fxDebug:FXDBG,
@@ -13489,6 +14086,10 @@ window.SignLogic = (function(){
      at the top; until it loads, the drawn plow stands in. */
   var PLOW_ART = null;
   try { var plowIm = new Image(); plowIm.onload = function(){ PLOW_ART = plowIm; }; plowIm.src = 'assets/ui/plow.webp'; } catch(e){}
+  /* The player's painted snowy roofs (assets/ui/roofs.webp, four in a 2 by 2 atlas), one on
+     every building square of the board. Loaded with the game; until then, the drawn roofs. */
+  var ROOF_ART = null, ROOF_R = [[10, 49, 492, 414], [522, 95, 492, 322], [10, 606, 492, 324], [522, 575, 492, 385]];
+  try { var roofIm = new Image(); roofIm.onload = function(){ ROOF_ART = roofIm; }; roofIm.src = 'assets/ui/roofs.webp'; } catch(e){}
 
   function create(level, n, api){
     var W = level.W, H = level.H, road = level.road;
@@ -13622,6 +14223,21 @@ window.SignLogic = (function(){
         // a building, roof seen from above: strong colour, a snow cap, a darker
         // edge where it meets the street, and its lit front wall below
         var col = blockCol[k] || HOUSE[0];
+        if(ROOF_ART){
+          // a painted roof on each square (a different one, or mirrored, beside its neighbours);
+          // where the street is below, the front wall shows under it with two lit windows
+          var south0 = y === H - 1 || road[k + W], hsh = (x*7 + y*13 + n*3) % 8, R = ROOF_R[hsh % 4], rh = south0 ? cs*0.8 : cs;
+          if(south0){
+            c.fillStyle = col; c.fillRect(px + 1, py + cs*0.62, cs - 2, cs*0.38);
+            c.fillStyle = 'rgba(20,16,24,.4)'; c.fillRect(px + 1, py + cs*0.62, cs - 2, cs*0.38);
+            c.fillStyle = '#ffe2a0'; c.fillRect(px + cs*0.24, py + cs*0.84, cs*0.16, cs*0.1); c.fillRect(px + cs*0.6, py + cs*0.84, cs*0.16, cs*0.1);
+          }
+          c.save(); c.translate(px + cs/2, py);
+          if(hsh >= 4) c.scale(-1, 1);                                               // mirrored: four roofs look like eight
+          c.drawImage(ROOF_ART, R[0], R[1], R[2], R[3], -cs/2 - 0.5, -0.5, cs + 1, rh + 1);
+          c.restore();
+          continue;
+        }
         c.fillStyle = col; c.fillRect(px, py, cs, cs);
         c.fillStyle = 'rgba(255,255,255,.22)'; c.fillRect(px + cs*0.12, py + cs*0.12, cs*0.76, cs*0.5);
         c.fillStyle = 'rgba(255,255,255,.78)'; C.rrect(c, px + cs*0.16, py + cs*0.14, cs*0.5, cs*0.26, cs*0.1); c.fill();
@@ -15115,7 +15731,7 @@ window.SignLogic = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 48;
+  var APP_VERSION = 49;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -15254,7 +15870,8 @@ window.SignLogic = (function(){
     // long messages stay up long enough to read
     clearTimeout(toastTimer); toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, Math.max(1300, String(msg).length*60));
   }
-  function tip(msg){ if(msg){ tipEl.textContent = msg; tipEl.classList.add('show'); } else tipEl.classList.remove('show'); }
+  // a game's tip comes from Ti-Cône, pointing at what to do
+  function tip(msg){ if(msg){ tipEl.innerHTML = C.conePose('point', 'tippose') + '<span>' + esc(msg) + '</span>'; tipEl.classList.add('show'); } else tipEl.classList.remove('show'); }
 
   function boosterBtn(id){
     var icons = {
@@ -17420,7 +18037,7 @@ window.SignLogic = (function(){
     }
     C.sfx.win(); C.haptic([20,40,30]);
     openOverlay('<h2>' + C.t('dailyDone') + '</h2>' +
-      '<div class="wob">' + C.coneSVG('happy') + '</div>' + starRow(res.stars) +
+      '<div class="wob">' + C.conePose('cheer') + '</div>' + starRow(res.stars) +
       '<div class="streak"><span class="flame">' + flameIcon() + '</span><b>' + (d.streak || 1) + '</b> ' + C.t('streakDays') + '</div>' +
       (first ? '<div class="earn"><i class="coin"></i>+' + gained + ' <span class="small">' + C.t('earned') + '</span></div>'
              : '<p class="small">' + C.t('dailyAgain') + '</p>') +
@@ -17457,7 +18074,7 @@ window.SignLogic = (function(){
     var here = Places.forStop(gameStop), pic = Places.photoSrc(here);
     openOverlay('<h2>' + winTitle() + '</h2>' +
       (pic ? '<div class="wphoto"><img src="' + pic + '" alt=""><span class="wcap">' + esc(Places.name(here)) + '<i>' + esc(Places.photoBy(here)) + '</i></span></div>'
-           : '<div class="wob">' + C.coneSVG('happy') + '</div>') + starRow(res.stars) +
+           : '<div class="wob">' + C.conePose(res.stars >= 3 ? 'cheer' : 'wink') + '</div>') + starRow(res.stars) +
       (res.stars > prev && prev > 0 ? '<p class="small">' + C.t('newBest') + '</p>' : '') +
       '<div class="earn"><i class="coin"></i>+' + gained + ' <span class="small">' + C.t('earned') + '</span></div>' +
       (streakOn ? '<p class="wstreak">' + C.t('streakLbl').replace('{n}', streak) + '</p>' : '') +
@@ -17551,7 +18168,7 @@ window.SignLogic = (function(){
     openOverlay('<p class="small">' + C.t('postcard') + '</p>' +
       '<div class="postcard"><div class="pcart">' + C.landmarkSVG(d.id) + '</div>' +
       '<h2>' + C.t(d.landmarkKey) + '</h2><p>' + C.t(d.postcardKey) + '</p>' +
-      '<p class="sign">' + C.t('love') + '</p></div>' +
+      '<p class="sign">' + C.conePose('wave', 'pcwave') + C.t('love') + '</p></div>' +
       '<div class="stack"><button class="btn" id="pcOk">' + C.t('done') + '</button></div>', true);
     $('#pcOk').onclick = function(){ closeOverlay(); goMap(C.save.reached); };
   }
@@ -17572,7 +18189,9 @@ window.SignLogic = (function(){
     }
     var lf = game.isEndless || game.isDaily ? 0 : failsAt(gameStop);
     var canSkip = lf >= 3 && !game.isFinale && gameStop < DISTRICTS[0].stops;
-    openOverlay('<h2>' + info.title + '</h2>' + (info.html || (C.coneSVG('sad') + '<p>' + info.sub + '</p>')) +
+    // Ti-Cône thinks when there is a way out (an undo, a revive, one more stop), and is sad when there is none
+    var pose = info.undo || info.revive || info.extraStop ? 'think' : 'sad';
+    openOverlay('<h2>' + info.title + '</h2>' + (info.html || (C.conePose(pose) + '<p>' + info.sub + '</p>')) +
       (lf >= 2 && game.canEase ? '<p class="small easier">' + C.t('easierNext') + '</p>' : '') +
       (window.Rewards ? window.Rewards.nextGoalHTML(rwDone) : '') +
       '<div class="stack">' + primary +
