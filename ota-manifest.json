@@ -1,7 +1,7 @@
 {
- "version": 52,
+ "version": 53,
  "api": 1,
- "built": "2026-12-05T10:03:31.441Z",
+ "built": "2026-12-05T10:56:45.734Z",
  "files": {
   "assets/cars/Textures/colormap.png": {
    "sha": "f3622a03a20c6696065cae9cbe391351be873508af190c2ebd1d420c055787a5",
@@ -44,8 +44,8 @@
    "size": 129844
   },
   "assets/cars/models.js": {
-   "sha": "e2a2ca4feee23e704b1a3f95643784b4d141c09ce7a96c14ab191844824476bc",
-   "size": 3117637
+   "sha": "e89cb84b5cb323a840b93da3d6317cebf1d086b19c76fa201adc1957802f6122",
+   "size": 3589109
   },
   "assets/cars/police.glb": {
    "sha": "a617b880594f56239b7ac4cf6fd4d74ebdae3ba6c5d842e77c76a5906eff352a",
@@ -604,8 +604,8 @@
    "size": 14710
   },
   "assets/ui/props.webp": {
-   "sha": "a120268949636dac9f2c3390ca1965a319e7b44be7f20c53b74aae41d96a4a92",
-   "size": 99962
+   "sha": "e096d840c10585048dc36e49324f84dc27e0651a6d123a4b9138404e74e48f63",
+   "size": 177118
   },
   "assets/ui/r0.webp": {
    "sha": "3973b6091d7851348ef960d4b2582666a0c2a7811c0b944c2e86f00144d0193a",
@@ -788,8 +788,8 @@
    "size": 52548
   },
   "index.html": {
-   "sha": "3553111e0d6982ec98bfa600d88a2fdeaa28d08c747d1b4543956c3d2fe36279",
-   "size": 1138894
+   "sha": "332885e79f456a0197dc0c233b2b4531c27905a9c71ee8e39de7e6c92f5df4f0",
+   "size": 1142449
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",

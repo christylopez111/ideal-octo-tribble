@@ -11365,10 +11365,15 @@ window.SignLogic = (function(){
     rows2:{file:'assets/ui/rows2.webp', W:2048, H:2048}, rowfx2:{file:'assets/ui/rowfx2.webp', W:2048, H:1024},
     /* the player's painted street furniture (assets/ui/props.webp), each [x, y, w, h] in the
        atlas, with its height in metres and where its foot is across its picture */
-    props:{file:'assets/ui/props.webp', W:1024, H:1024, info:{
+    props:{file:'assets/ui/props.webp', W:1024, H:2048, info:{
       lamp:[8, 8, 116, 380, 4.0, 0.5], light:[132, 8, 259, 354, 4.4, 0.137], tree:[399, 8, 335, 357, 5.0, 0.5],
       pine:[742, 8, 255, 372, 4.9, 0.5], bench:[8, 396, 321, 250, 1.15, 0.5], hydrant:[337, 396, 179, 282, 0.85, 0.5],
-      bin:[524, 396, 210, 277, 1.05, 0.5], mailbox:[742, 396, 205, 299, 1.3, 0.5]}},
+      bin:[524, 396, 210, 277, 1.05, 0.5], mailbox:[742, 396, 205, 299, 1.3, 0.5],
+      // and below them, painted from the free street-prop packs: a modern lamp for downtown, a fruit
+      // stand, a hot-dog cart, a bus stop, a parking meter, newspaper boxes, an electric box, a bike at its rack
+      lamp2:[8, 1032, 98, 420, 5.61, 0.845], fruit:[114, 1032, 382, 380, 2.15, 0.5], hotdog:[504, 1032, 319, 360, 2.05, 0.5],
+      busstop:[831, 1032, 79, 380, 2.8, 0.51], meter:[918, 1032, 51, 280, 1.52, 0.496], news:[8, 1460, 288, 230, 1.31, 0.5],
+      ebox:[304, 1460, 188, 260, 1.48, 0.5], bikes:[500, 1460, 383, 210, 1.15, 0.5]}},
     /* the player's painted townsfolk for the ride's sidewalks (assets/ui/folk.webp): five facing
        us, cheering the riders on, and five seen from behind, walking away. Each [x, y, w, h] in the
        atlas, height in metres, and where the feet are across the picture. */
@@ -12645,6 +12650,7 @@ window.SignLogic = (function(){
     var FR = PAINTED.fronts, frOn = !!FR.tex && style !== 'glass' && style !== 'greystone' && style !== 'chinatown', frMat = null;
     if(!FR.tex && !FR.bad && PAINTED.rows && PAINTED.rows.bad) withPainted('fronts', function(){}, function(){});   // the fallback for the rows
     var MT = {morning:[0.97, 0.94, 0.91], golden:[1.0, 0.87, 0.76], dusk:[0.74, 0.67, 0.8], night:[0.42, 0.46, 0.66]}[mood && mood.id] || [0.95, 0.94, 0.97];
+    if(window.Kenney && Kenney.setGlow) Kenney.setGlow({golden:0.3, dusk:0.65, night:0.9}[mood && mood.id] || 0.12);   // the cars' lamps
     var SG = PAINTED.signs, sgM = {};                                  // the painted signs and finish arch (used below)
     /* Better still, the player's painted rows (PAINTED.rows, when that picture is in): each
        side of a block is one continuous row of attached houses or shops, with a plain mass
@@ -12717,8 +12723,9 @@ window.SignLogic = (function(){
         pc.P.push(v[0], 0.12 + v[1], z); pc.U.push(v[2], v[3]); pc.C.push(c[0]*sh, c[1]*sh, c[2]*sh);
       });
       // its shadow: a soft blob on the ground, wide for a tree, small for a pole
-      var bw = name === 'tree' || name === 'pine' ? w*0.55 : name === 'light' || name === 'lamp' ? 0.7 : w*0.85, bd = Math.min(bw, 1.6)*0.7;
-      var bx = name === 'light' ? x : (x0 + x1)/2;
+      var pole = /^(light|lamp|lamp2|busstop|meter)$/.test(name);
+      var bw = name === 'tree' || name === 'pine' ? w*0.55 : pole ? (name === 'meter' ? 0.45 : 0.7) : w*0.85, bd = Math.min(bw, 1.6)*0.7;
+      var bx = pole ? x : (x0 + x1)/2;
       [[bx - bw/2, z - bd/2, 0, 1], [bx - bw/2, z + bd/2, 0, 0], [bx + bw/2, z + bd/2, 1, 0], [bx - bw/2, z - bd/2, 0, 1], [bx + bw/2, z + bd/2, 1, 0], [bx + bw/2, z - bd/2, 1, 1]].forEach(function(v){
         pc.S.push(v[0], 0.135, v[1]); pc.SU.push(v[2], v[3]);
       });
@@ -12765,6 +12772,7 @@ window.SignLogic = (function(){
       var fcards = rwOn ? {} : null, fks = fkOn && !lite ? propCards() : null;
       function listFor(store, tn){ return store[tn] || (store[tn] = {P:[], U:[], C:[]}); }
       var RF = rwOn ? RW.info[ROWK[rowSet[(k + (side > 0 ? 1 : 0)) % rowSet.length]]] : null, nSlot = RF ? (RF.slots || 4) : 0;
+      var rowKind = RF ? RF.key : style === 'glass' ? 'down' : style === 'chinatown' ? 'shops' : 'houses', downLamp = style === 'glass';
       // the whole side of the block as one painted row, from zz, wd long: its wall, and in front of
       // it the cornice (or roof) and the iron stairs and balconies (or awnings), each at its depth
       function card(list, TX, r, out, yb, yt, zz, wd){
@@ -12849,7 +12857,10 @@ window.SignLogic = (function(){
             var tb = new THREE.Mesh(new THREE.IcosahedronGeometry(1.5, 0), lamT(sn.leaves ? sn.leaves[0] : '#4f9a4a', 'leaf')); tb.position.set(side*4.75, 3.2, tz); g.add(tb); }
           else { var t = sn.leaves || !sn.banks ? tree(sn, hue) : pine(sn); t.scale.setScalar(0.75); t.position.set(side*4.75, 0.12, tz); g.add(t); }
         }
-        else if(pcs && !lite) propAt(pcs, 'lamp', side*(RUN.road + 0.45), -(z + 0.6), false);
+        else if(pcs && !lite){                                         // downtown, a modern lamp, its arm out over the road
+          if(downLamp) propAt(pcs, 'lamp2', side*(RUN.road + 0.35), -(z + 0.6), side < 0);
+          else propAt(pcs, 'lamp', side*(RUN.road + 0.45), -(z + 0.6), false);
+        }
         else if(!lite){ var lp = lamp(); lp.scale.setScalar(0.85); lp.position.set(side*(RUN.road + 0.45), 0.12, -(z + 0.6)); lp.rotation.y = side < 0 ? 0 : Math.PI; g.add(lp); }
         if((i === 1 || i === 3) && RF && brMat){                       // behind the row: a painted building from the kit
           var BI = BRW.info, bpick = BI[(k*5 + i*3 + (side > 0 ? 7 : 0) + (style === 'glass' ? 0 : 1)) % BI.length];
@@ -12870,9 +12881,24 @@ window.SignLogic = (function(){
         // street furniture, a different mix along every block
         var fz = -(z + w*0.5), pick = (k*3 + i + (side > 0 ? 2 : 0)) % 5, pr = null;
         if(pcs && pick !== 3){
-          if(pick === 0) propAt(pcs, 'hydrant', side*(RUN.road + 0.55), fz - 1.6, false);
-          else if(pick === 1) propAt(pcs, 'bench', side*(RUN.walk - 0.7), fz + 0.3, side > 0);
+          // each kind of spot has its own mix: shop streets get fruit stands and hot-dog carts,
+          // downtown newspaper boxes and bikes, the houses benches and bikes
+          var vv = (k*5 + i*3 + (side > 0 ? 1 : 0)) % 6;
+          if(pick === 0){
+            var k0 = vv < 3 ? 'hydrant' : vv < 5 ? 'meter' : 'busstop';
+            if(k0 === 'hydrant') propAt(pcs, 'hydrant', side*(RUN.road + 0.55), fz - 1.6, false);
+            else propAt(pcs, k0, side*(RUN.road + 0.4), fz - 1.6, false);
+          }
+          else if(pick === 1){
+            var k1 = (rowKind === 'shops' ? ['fruit', 'news', 'hotdog', 'bench', 'fruit', 'bikes'] : rowKind === 'down' ? ['news', 'bench', 'bikes', 'hotdog', 'news', 'bench']
+                      : ['bench', 'bikes', 'news', 'bench', 'bikes', 'bench'])[vv];
+            if(k1 === 'bench') propAt(pcs, 'bench', side*(RUN.walk - 0.7), fz + 0.3, side > 0);
+            else if(k1 === 'fruit') propAt(pcs, 'fruit', side*(RUN.walk - 1.0), fz + 0.3, side > 0);
+            else if(k1 === 'hotdog') propAt(pcs, 'hotdog', side*(RUN.road + 1.15), fz + 0.3, side > 0);
+            else propAt(pcs, k1, side*(RUN.walk - 0.85), fz + 0.3, side > 0);
+          }
           else if(pick === 2) propAt(pcs, 'bin', side*(RUN.road + 0.62), fz + 1.7, false);
+          else if(vv % 2) propAt(pcs, 'ebox', side*(RUN.walk - 0.55), fz + 1.2, side > 0);
           else propAt(pcs, 'mailbox', side*(RUN.walk - 0.4), fz + 1.2, side > 0);
         } else {
           if(pick === 0){ pr = hydrant(1); pr.position.set(side*(RUN.road + 0.55), 0.12, fz - 1.6); }
@@ -13241,8 +13267,6 @@ window.SignLogic = (function(){
         var bm2 = new THREE.Mesh(bg2, [CR_BUS, CR_BUS2]); bm2.castShadow = false;
         g.add(bm2);
       }
-      var shell = new THREE.Mesh(body.geometry, CR_OUT);
-      shell.scale.set(1 + 0.09/D.L, 1 + 0.07/D.Hm, 1 + 0.09/D.W); shell.position.y = -0.03; shell.castShadow = false; g.add(shell);
       var wg = new THREE.Group();
       D.wheels.forEach(function(wx){
         [-1, 1].forEach(function(sd){
@@ -13289,7 +13313,7 @@ window.SignLogic = (function(){
     }
     /* The cars, vans and trucks from Kenney's Car Kit (window.Kenney), when it is in: a different
        one for each colour draw, scaled to the ride's length for that kind. The city bus stays ours. */
-    var KNV = {car:['sedan', 'taxi', 'suv', 'hatchback', 'sedan', 'police', 'suv', 'hatchback'],
+    var KNV = {car:['sedan', 'taxi', 'suv', 'hatchback', 'sports', 'police', 'luxury', 'sedan', 'suv', 'hatchback'],
                van:['van', 'van', 'ambulance', 'delivery'], truck:['garbage', 'delivery', 'firetruck', 'garbage'],
                plow:['loader']};                                    // in winter, a loader clearing snow, as Montréal does
     var KNW = {car:2.0, van:2.05, truck:2.2, plow:2.3};
@@ -13712,12 +13736,14 @@ window.SignLogic = (function(){
     return g;
   }
 
-  /* The kit's vehicles, made to match the game's painted clay look: each model's parts merged into
-     one mesh, its normals softened across gentle edges (rounded, like clay), its colours lifted a
-     little toward pastel, and a dark brown outline drawn round it, as in the player's paintings.
+  /* The kit's vehicles, made to match the game's soft clay look: each model's parts merged into
+     one mesh, its edges softened (rounded, like clay), its colours lifted a little toward pastel,
+     lit per pixel with a soft glossy sheen like a painted toy, a gentle light round its rim so it
+     stands off the road, a little darker toward the ground, and its lamps glowing as the light
+     goes (brake lights red at the back, headlights at the front, a police car's light bar).
      The plain cars and vans take a different body colour for each draw; the taxi, police car,
      ambulance and fire truck keep theirs. */
-  var PAL = null, OUTL = null, VDATA = {}, VMATS = {};
+  var PAL = null, VDATA = {}, VMATS = {}, GLOW = {value:0.25};
   var PAIRS = [[1, 12], [1, 10], [1, 8], [1, 6], [1, 14], [3, 8], [0, 2], [3, 14], [3, 10], [3, 6]];   // (row, column) of the body colours
   var SAT = {}; PAIRS.concat([[3, 2], [3, 4], [3, 12], [0, 4]]).forEach(function(p){ SAT[p[0] + ',' + p[1]] = 1; });
   var KEEP = {taxi:1, police:1, ambulance:1, firetruck:1, garbage:1, loader:1}, WHITE = {police:1, ambulance:1};
@@ -13783,15 +13809,15 @@ window.SignLogic = (function(){
       var key = Math.floor(vv*4) + ',' + (Math.floor(uu*16) & ~1);
       if(SAT[key]){ area[key] = (area[key] || 0) + FA[t]; if(area[key] > bestA){ bestA = area[key]; best = key; } }
     }
+    for(i = 0; i < n; i++){                                           // every edge a little rounded: a quarter of the smooth normal
+      var bx = N[3*i]*0.72 + S[3*i]*0.28, by = N[3*i + 1]*0.72 + S[3*i + 1]*0.28, bz = N[3*i + 2]*0.72 + S[3*i + 2]*0.28, bl = Math.sqrt(bx*bx + by*by + bz*bz) || 1;
+      N[3*i] = bx/bl; N[3*i + 1] = by/bl; N[3*i + 2] = bz/bl;
+    }
     var geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(N, 3));
     geo.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); geo.computeBoundingBox();
-    var bb = geo.boundingBox, T = 0.045*Math.max(0.6, (bb.max.x - bb.min.x)/1.5);
-    var O = new Float32Array(n*3);                                    // the outline: the shell pushed out along the smooth normals
-    for(i = 0; i < n; i++){ O[3*i] = P[3*i] + S[3*i]*T; O[3*i + 1] = P[3*i + 1] + S[3*i + 1]*T; O[3*i + 2] = P[3*i + 2] + S[3*i + 2]*T; }
-    var og = new THREE.BufferGeometry(); og.setAttribute('position', new THREE.BufferAttribute(O, 3));
     var bp = best ? best.split(',').map(Number) : null;
-    return (VDATA[name] = {geo:geo, out:og, bb:bb, tex:tex, body:bp});
+    return (VDATA[name] = {geo:geo, bb:geo.boundingBox, tex:tex, body:bp});
   }
   function vmat(name, D, hue){
     var pbr = window.Kit3D && window.Kit3D.fx() !== 'off', pal = palette(D.tex);
@@ -13801,20 +13827,33 @@ window.SignLogic = (function(){
     var key = name + ':' + (to ? to.join('-') : '') + ':' + (glass ? 'g' : '') + ':' + (pbr ? 1 : 0);
     if(VMATS[key]) return VMATS[key];
     if(pal){ var want = pbr ? THREE.sRGBEncoding : THREE.LinearEncoding; if(pal.encoding !== want){ pal.encoding = want; pal.needsUpdate = true; } }
-    var m = new THREE.MeshLambertMaterial({map:pal || D.tex});
-    if(to || glass){
-      var from = to ? new THREE.Vector4(D.body[1]/16, D.body[0]/4, (D.body[1] + 2)/16, (D.body[0] + 1)/4) : new THREE.Vector4(2, 2, 2, 2);
-      var off = to ? new THREE.Vector2((to[1] - D.body[1])/16, (to[0] - D.body[0])/4) : new THREE.Vector2(0, 0);
-      var gfrom = glass ? new THREE.Vector4(0, 3/4, 2/16, 1) : new THREE.Vector4(2, 2, 2, 2), goff = new THREE.Vector2(6/16, -3/4);   // the windows' pale blue
-      m.onBeforeCompile = function(sh){
-        sh.uniforms.uFrom = {value:from}; sh.uniforms.uTo = {value:off}; sh.uniforms.uGFrom = {value:gfrom}; sh.uniforms.uGTo = {value:goff};
-        sh.fragmentShader = 'uniform vec4 uFrom; uniform vec2 uTo; uniform vec4 uGFrom; uniform vec2 uGTo;\n' + sh.fragmentShader.replace('#include <map_fragment>',
+    var m = new THREE.MeshPhongMaterial({map:pal || D.tex, shininess:38, specular:0x2c2a28});
+    var from = to ? new THREE.Vector4(D.body[1]/16, D.body[0]/4, (D.body[1] + 2)/16, (D.body[0] + 1)/4) : new THREE.Vector4(2, 2, 2, 2);
+    var off = to ? new THREE.Vector2((to[1] - D.body[1])/16, (to[0] - D.body[0])/4) : new THREE.Vector2(0, 0);
+    var gfrom = glass ? new THREE.Vector4(0, 3/4, 2/16, 1) : new THREE.Vector4(2, 2, 2, 2), goff = new THREE.Vector2(6/16, -3/4);   // the windows' pale blue
+    var yr = new THREE.Vector2(D.bb.min.y, Math.max(D.bb.max.y, D.bb.min.y + 0.01));
+    m.onBeforeCompile = function(sh){
+      sh.uniforms.uFrom = {value:from}; sh.uniforms.uTo = {value:off}; sh.uniforms.uGFrom = {value:gfrom}; sh.uniforms.uGTo = {value:goff};
+      sh.uniforms.uYR = {value:yr}; sh.uniforms.uGlow = GLOW;
+      sh.vertexShader = 'uniform vec2 uYR; varying float vKY;\n' + sh.vertexShader.replace('#include <begin_vertex>',
+        '#include <begin_vertex>\nvKY = clamp((position.y - uYR.x)/(uYR.y - uYR.x), 0.0, 1.0);');
+      sh.fragmentShader = 'uniform vec4 uFrom; uniform vec2 uTo; uniform vec4 uGFrom; uniform vec2 uGTo; uniform float uGlow; varying float vKY;\n' + sh.fragmentShader
+        .replace('#include <map_fragment>',
           'vec2 kuv = vUv; if(kuv.x >= uFrom.x && kuv.x < uFrom.z && kuv.y >= uFrom.y && kuv.y < uFrom.w) kuv += uTo;\n' +
           'else if(kuv.x >= uGFrom.x && kuv.x < uGFrom.z && kuv.y >= uGFrom.y && kuv.y < uGFrom.w) kuv += uGTo;\n' +
-          'vec4 texelColor = texture2D( map, kuv ); texelColor = mapTexelToLinear( texelColor ); diffuseColor *= texelColor;');
-      };
-      m.customProgramCacheKey = function(){ return 'kenney-recolour'; };
-    }
+          'vec4 texelColor = texture2D( map, kuv ); texelColor = mapTexelToLinear( texelColor ); diffuseColor *= texelColor;\n' +
+          // the lamps: the palette's yellow (headlights), red (brake lights) and blue (light bar) cells
+          'float kLamp = (vUv.y >= 0.75 && ((vUv.x >= 0.1875 && vUv.x < 0.25) || (vUv.x >= 0.3125 && vUv.x < 0.375) || (vUv.x >= 0.4375 && vUv.x < 0.5))) ? 1.0 : 0.0;')
+        .replace('#include <specularmap_fragment>',
+          '#include <specularmap_fragment>\nspecularStrength = smoothstep(0.1, 0.42, dot(texelColor.rgb, vec3(0.333)));')   // tyres and trim stay matte
+        .replace('#include <envmap_fragment>',
+          'outgoingLight *= mix(0.74, 1.0, smoothstep(0.0, 0.5, vKY));\n' +                              // a little darker toward the ground
+          'float kF = 1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);\n' +
+          'outgoingLight += diffuseColor.rgb*pow(kF, 2.6)*0.32;\n' +                                      // a soft light round the rim
+          'outgoingLight = mix(outgoingLight, diffuseColor.rgb*1.35 + vec3(0.06), kLamp*uGlow);\n' +   // the lamps lit
+          '#include <envmap_fragment>');
+    };
+    m.customProgramCacheKey = function(){ return 'kenney-clay'; };
     return (VMATS[key] = m);
   }
   /* One of the kit's vehicles, turned to face +x like ours, centred, its wheels on y = 0, and
@@ -13822,11 +13861,10 @@ window.SignLogic = (function(){
      longer than the toy); hue picks its body colour. null if that model is not in. */
   function vehicle(name, len, wid, hue){
     var D = prepVehicle(name); if(!D) return null;
-    if(!OUTL) OUTL = new THREE.MeshBasicMaterial({color:0x3a2418, side:THREE.BackSide});
-    var bb = D.bb, body = new THREE.Mesh(D.geo, vmat(name, D, hue)), line = new THREE.Mesh(D.out, OUTL);
-    body.castShadow = true; body.receiveShadow = false; line.castShadow = false;
+    var bb = D.bb, body = new THREE.Mesh(D.geo, vmat(name, D, hue));
+    body.castShadow = true; body.receiveShadow = false;
     var c = new THREE.Group(), turn = new THREE.Group(), g = new THREE.Group();
-    c.add(body); c.add(line);
+    c.add(body);
     var L0 = bb.max.z - bb.min.z, W0 = bb.max.x - bb.min.x;
     c.position.set(-(bb.min.x + bb.max.x)/2, -bb.min.y, -(bb.min.z + bb.max.z)/2);
     turn.add(c); turn.rotation.y = Math.PI/2;                         // its front (+z) to +x
@@ -13837,7 +13875,8 @@ window.SignLogic = (function(){
   }
   function has(name){ return !!models[name]; }
 
-  window.Kenney = {ready:ready, isReady:isReady, cone:cone, vehicle:vehicle, has:has};
+  function setGlow(v){ GLOW.value = v; }               // how brightly the lamps show: dim by day, bright at night
+  window.Kenney = {ready:ready, isReady:isReady, cone:cone, vehicle:vehicle, has:has, setGlow:setGlow};
 })();
 </script>
 <script>
@@ -15970,7 +16009,7 @@ window.SignLogic = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 52;
+  var APP_VERSION = 53;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
