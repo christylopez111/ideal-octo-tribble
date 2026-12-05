@@ -6449,7 +6449,7 @@ window.SignLogic = (function(){
   var JUMP_V = 9.5, GRAV = 22, DROP_V = -18;     // a 0.86 s hop, 2 m at the top: generous, as a casual game should be
   var SLIDE_T = 0.8, LANE_T = 0.18;              // a skid lasts 0.8 s; a lane change 0.18 s
   var LEN = {barrier:0.5, cones:0.9, snowbank:1.6, wall:0.5, sign:0.4, banner:0.5,
-             car:4.3, van:5.6, truck:7.2, bus:11.5, plow:6.4};
+             car:4.3, van:5.0, truck:6.0, bus:11.5, plow:4.6};   // the lengths of the vehicles drawn for them (Kenney's toys, our bus)
   var TOP = {barrier:1.0, cones:0.75, snowbank:0.9, wall:1.0};   // how tall the low obstacles stand
   var UNDER = 1.05;                              // the bottom edge of a hanging sign
 
@@ -11385,6 +11385,11 @@ window.SignLogic = (function(){
     signs:{file:'assets/ui/signs.webp', W:2048, H:1024, info:{
       sign:{r:[8, 8, 476, 609], board:[102, 101, 382, 266]}, banner:{r:[500, 8, 847, 514], board:[89, 46, 747, 249]},
       arch:{r:[1363, 8, 531, 528]}}},
+    /* the buildings standing behind the rows (assets/ui/backrow.webp): the three finished buildings of
+       Quaternius's Downtown City MegaKit (CC0), rendered straight on and painted over in the game's
+       clay style (pastel colourways, soft raised edges, brown outline). w, h: their width and height
+       in metres, before the game scales them. */
+    backrow:{file:'assets/ui/backrow.webp', W:2048, H:2048, info:[{r:[4, 4, 473, 640], w:20.64, h:28.0}, {r:[483, 4, 473, 640], w:20.64, h:28.0}, {r:[962, 4, 473, 640], w:20.64, h:28.0}, {r:[1441, 4, 387, 640], w:15.06, h:25.0}, {r:[4, 650, 387, 640], w:15.06, h:25.0}, {r:[397, 650, 387, 640], w:15.06, h:25.0}, {r:[790, 650, 470, 640], w:12.46, h:17.0}, {r:[1266, 650, 470, 640], w:12.46, h:17.0}, {r:[4, 1296, 470, 640], w:12.46, h:17.0}, {r:[480, 1296, 382, 640], w:16.64, h:28.0}, {r:[868, 1296, 382, 640], w:16.64, h:28.0}, {r:[1256, 1296, 382, 640], w:16.64, h:28.0}]},
     // the BMX ride's painted obstacles (assets/ui/obst.webp): barrier, cones, snowbank, low brick wall
     obst:{file:'assets/ui/obst.webp', W:1024, H:1024, info:[
       {r:[10, 82, 492, 348], ar:0.7064}, {r:[522, 86, 492, 340], ar:0.692},
@@ -11559,6 +11564,7 @@ window.SignLogic = (function(){
     withPainted('obst', function(){}, function(){});          // and the ride's obstacles
     roadMap();                                                // and the ride's road surface
     if(PAINTED.rows) withPainted('rows', function(){}, function(){});   // and its painted rows of houses and shops
+    if(PAINTED.backrow) withPainted('backrow', function(){}, function(){});   // and the painted buildings behind them
     if(PAINTED.rowfx) withPainted('rowfx', function(){}, function(){}); // and what stands out in front of them
     ['rows2', 'rowfx2'].forEach(function(n){ if(PAINTED[n]) withPainted(n, function(){}, function(){}); });   // the grey-stone and downtown rows
     if(PAINTED.props) withPainted('props', function(){}, function(){}); // and its street furniture
@@ -12637,6 +12643,12 @@ window.SignLogic = (function(){
       var F = RW.info[ROWK[key]], need = [F.tex].concat(F.fx.map(function(L){ return L.tex; }));
       need.forEach(function(tn){ var T = PAINTED[tn]; if(!T || !T.tex){ rwOn = false; if(T && !T.bad) withPainted(tn, function(){}, function(){}); } });
     });
+    var BRW = PAINTED.backrow, brMat = null;
+    if(BRW && !BRW.tex && !BRW.bad) withPainted('backrow', function(){}, function(){});
+    if(rwOn && BRW && BRW.tex){
+      brMat = new THREE.MeshBasicMaterial({map:BRW.tex, vertexColors:true, alphaTest:0.3, side:THREE.DoubleSide, color:new THREE.Color(MT[0]*0.97, MT[1]*0.97, MT[2]*0.99)});
+      extraMats.push(brMat); rwMats.backrow = brMat;
+    }
     if(rwOn){
       frOn = false;
       rowSet.forEach(function(key){
@@ -12804,7 +12816,13 @@ window.SignLogic = (function(){
         }
         else if(pcs && !lite) propAt(pcs, 'lamp', side*(RUN.road + 0.45), -(z + 0.6), false);
         else if(!lite){ var lp = lamp(); lp.scale.setScalar(0.85); lp.position.set(side*(RUN.road + 0.45), 0.12, -(z + 0.6)); lp.rotation.y = side < 0 ? 0 : Math.PI; g.add(lp); }
-        if(i === 1 || i === 3){                                        // a taller one behind, for depth
+        if((i === 1 || i === 3) && RF && brMat){                       // behind the row: a painted building from the kit
+          var BI = BRW.info, bpick = BI[(k*5 + i*3 + (side > 0 ? 7 : 0) + (style === 'glass' ? 0 : 1)) % BI.length];
+          var bsc = style === 'glass' ? 1.0 : 0.82, bw2 = bpick.w*bsc, bh2 = bpick.h*bsc;
+          if(bh2 < 16) { bsc *= 16/bh2; bw2 = bpick.w*bsc; bh2 = 16; }
+          card(listFor(rcards, 'backrow'), BRW, bpick.r, -(10.6 + (i === 3 ? 1.5 : 0)), 0, bh2, z + w/2 - bw2/2 - 1.5, bw2);
+        }
+        else if(i === 1 || i === 3){                                   // a taller one behind, for depth
           var fh = (style === 'glass' ? 24 : 13) + ((hue*5) % 3)*4, fc = style === 'glass' ? GLASS[(hue + 1) % 4] : tint(HOUSE[(hue + 3) % 6], '#ffffff', .3);
           if(fk >= 0){ fh = 10 + ((hue*5) % 3)*1.6; fc = tint(fc, fogHex, 0.3); }      // behind the painted fronts: lower, and softened by the haze
           if(lite) g.add(box(7, fh, 8, lam(fc), side*(RUN.walk + 14.5), 0.12 + fh/2, -(z + w/2 - 2)));
@@ -12870,8 +12888,13 @@ window.SignLogic = (function(){
       }
       // a building closing the view down the side street
       var ebH = 11 + (hue % 3)*3, ebC = style === 'glass' ? GLASS[hue % 4] : tint(HOUSE[(hue + 1) % 6], '#ffffff', .2);
-      g.add(box(7, ebH, 12, lam(ebC), side*(far - 18), ebH/2, cz));                       // seen from afar: a plain block with bands of windows
-      for(var fl = 2.2; fl < ebH - 1; fl += 2.6) g.add(box(0.05, 1.1, 10.5, lam(tint(ebC, '#1e2d42', .55)), side*(far - 21.53), fl, cz));
+      if(brMat){                                                      // one of the painted kit buildings, facing down the side street
+        var EB = BRW.info[(k*7 + (side > 0 ? 3 : 0)) % BRW.info.length], ew = 12, eh = Math.max(12, EB.h*ew/EB.w);
+        card(listFor(rcards, 'backrow'), BRW, EB.r, RUN.walk + 0.7 - (far - 21.5), 0, eh, -cz - ew/2, ew);
+      } else {
+        g.add(box(7, ebH, 12, lam(ebC), side*(far - 18), ebH/2, cz));                     // seen from afar: a plain block with bands of windows
+        for(var fl = 2.2; fl < ebH - 1; fl += 2.6) g.add(box(0.05, 1.1, 10.5, lam(tint(ebC, '#1e2d42', .55)), side*(far - 21.53), fl, cz));
+      }
       var f = colorMerge(fuse(g), vmat); f.traverse(function(m){ if(m.isMesh){ m.castShadow = false; m.receiveShadow = !lite; } });
       propMeshes(pcs, f);                                             // the painted furniture and its shadows: two meshes
       // the painted rows and what stands out of them: one mesh per picture
@@ -13097,7 +13120,7 @@ window.SignLogic = (function(){
     var CR = PAINTED.cars, crGeo = {}, crMats = {};
     if(CR && !CR.tex && !CR.bad) withPainted('cars', function(){}, function(){});
     var crOn = !!(CR && CR.tex);
-    var tyreG = null, hubG = null, tyreM = null, hubM = null;
+    var tyreG = null, hubG = null, tyreM = null, hubM = null; var CR_OUT = null;
     function carGeo(kind){
       if(crGeo[kind]) return crGeo[kind];
       var D = CR.info[kind], pts = D.pts, n = pts.length/2, L = D.L, W = D.W, k = CR.pxm, i;
@@ -13149,6 +13172,11 @@ window.SignLogic = (function(){
         tyreM = lam('#2c3038'); hubM = lam('#cfd6de');
       }
       var body = new THREE.Mesh(carGeo(kind), carMat(colr.c)); body.castShadow = true; body.receiveShadow = false; g.add(body);
+      if(RL_LEN[kind]) g.scale.x = RL_LEN[kind]/D.L;                  // as long as the ride says it is
+      // the dark brown outline, as round the player's paintings: a shell a little larger, seen from inside
+      if(!CR_OUT){ CR_OUT = new THREE.MeshBasicMaterial({color:0x3a2418, side:THREE.BackSide}); extraMats.push(CR_OUT); }
+      var shell = new THREE.Mesh(body.geometry, CR_OUT);
+      shell.scale.set(1 + 0.09/D.L, 1 + 0.07/D.Hm, 1 + 0.09/D.W); shell.position.y = -0.03; shell.castShadow = false; g.add(shell);
       var wg = new THREE.Group();
       D.wheels.forEach(function(wx){
         [-1, 1].forEach(function(sd){
@@ -13193,7 +13221,23 @@ window.SignLogic = (function(){
       var card = new THREE.Mesh(geo, S2.m); card.castShadow = true; card.customDepthMaterial = S2.d; g.add(card);
       return g;
     }
+    /* The cars, vans and trucks from Kenney's Car Kit (window.Kenney), when it is in: a different
+       one for each colour draw, scaled to the ride's length for that kind. The city bus stays ours. */
+    var KNV = {car:['sedan', 'taxi', 'suv', 'hatchback', 'sedan', 'police', 'suv', 'hatchback'],
+               van:['van', 'van', 'ambulance', 'delivery'], truck:['garbage', 'delivery', 'firetruck', 'garbage'],
+               plow:['loader']};                                    // in winter, a loader clearing snow, as Montréal does
+    var KNW = {car:2.0, van:2.05, truck:2.2, plow:2.3};
+    function kenneyVeh(kind, hue){
+      var KN = window.Kenney; if(!KN || !KN.isReady() || !KNV[kind]) return null;
+      var list = KNV[kind], nm = list[hue % list.length];
+      if(!KN.has(nm)) nm = list.filter(function(q){ return KN.has(q); })[0];
+      if(!nm) return null;
+      var v = KN.vehicle(nm, RL_LEN[kind] || 4.3, KNW[kind], hue); if(!v) return null;
+      return v;
+    }
     function build(kind, hue){
+      var kv = kenneyVeh(kind, hue);
+      if(kv){ kv.userData.kind = kind; kv.visible = false; scene.add(kv); return kv; }
       if(sgM[kind]){ var sgg = paintedSign(kind); sgg.userData.kind = kind; sgg.visible = false; scene.add(sgg); return sgg; }
       if(crOn && CARK[kind]){
         if(kind === 'bus' && (hue % C.COLORS.length === 1 || hue % C.COLORS.length === 8)) hue++;   // no blue or white city buses
@@ -13512,6 +13556,7 @@ window.SignLogic = (function(){
     },
     quality:function(){ return q.level; },
     onQuality:function(fn){ q.onChange = fn; },
+    renderInfo:function(){ var r = shared && shared.renderer; return r ? {calls:r.info.render.calls, tris:r.info.render.triangles, geos:r.info.memory.geometries, texs:r.info.memory.textures} : null; },
     available:available, whenPainted:function(name, ok){ if(PAINTED[name]) withPainted(name, ok, function(){}); }, vehicle:vehicle, cone:cone, house:house, tower:tower, STYLE:STYLE, lotView:lotView, trafficView:trafficView, homeView:homeView, fronts:function(){ var f = PAINTED.houses, sh = PAINTED.shops; return {ready:!!f.tex, bad:!!f.bad, shops:{ready:!!sh.tex, bad:!!sh.bad}, run:{ready:!!PAINTED.fronts.tex, bad:!!PAINTED.fronts.bad}, veh:{ready:!!PAINTED.veh.tex, bad:!!PAINTED.veh.bad}, obst:{ready:!!PAINTED.obst.tex, bad:!!PAINTED.obst.bad}, ride:['rows', 'props', 'cars', 'rider', 'signs'].filter(function(k){ return PAINTED[k] && PAINTED[k].tex; }), skyline:HOME_SKY.ready, folk:!!HOME_SKY.folk, walks:HOME_SKY.walks || 0}; }, findView:findView, runView:runView, bmxRider:bmxRider, riderPreview:riderPreview,
     bake:bake, sprite:sprite, drawSprite:drawSprite, setBudget:setBudget, KX:KX, KY:KY, ROOF:ROOF, ROOFBOX:ROOFBOX,
     landmark:landmark, landmarkSprite:landmarkSprite, addLandmark:addLandmark,
@@ -13526,9 +13571,10 @@ window.SignLogic = (function(){
 })();
 </script>
 <script>
-/* Kenney: the traffic cone from Kenney's free (CC0) Car Kit, loaded as a
-   glTF model. Every vehicle in the game is our own (Kit3D), so they all
-   share one look; only the cone comes from here.
+/* Kenney: the traffic cone and the BMX ride's cars, vans and trucks, from
+   Kenney's free (CC0) Car Kit, loaded as glTF models. The bus puzzle keeps the
+   player's painted vehicles, and the ride keeps our own city bus (the kit has
+   none).
 
    Nothing here is required: if the model fails to load, ready() reports
    false and the game keeps its own drawn cone. Credit: cone and sounds by
@@ -13547,14 +13593,16 @@ window.SignLogic = (function(){
     if(!window.THREE || !THREE.GLTFLoader){ finish(false); return; }
     var loader = new THREE.GLTFLoader();
     function parse(){
-      var b64 = (window.__KENNEY_GLB || {}).cone;
-      if(!b64) return finish(false);
-      try {
-        var bin = atob(b64), bytes = new Uint8Array(bin.length);
-        for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        loader.parse(bytes.buffer, BASE + 'cars/', function(g){ models.cone = prepare(g.scene); finish(true); },
-                     function(){ finish(false); });
-      } catch(e){ finish(false); }
+      var pack = window.__KENNEY_GLB || {}, names = Object.keys(pack), left = names.length;
+      if(!pack.cone) return finish(false);
+      names.forEach(function(nm){
+        function done(){ if(--left === 0) finish(!!models.cone); }
+        try {
+          var bin = atob(pack[nm]), bytes = new Uint8Array(bin.length);
+          for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          loader.parse(bytes.buffer, BASE + 'cars/', function(g){ models[nm] = prepare(g.scene); done(); }, done);
+        } catch(e){ done(); }
+      });
     }
     // the model comes packed in a script file, because the host serves .js but not .glb
     if(window.__KENNEY_GLB) parse();
@@ -13598,7 +13646,132 @@ window.SignLogic = (function(){
     return g;
   }
 
-  window.Kenney = {ready:ready, isReady:isReady, cone:cone};
+  /* The kit's vehicles, made to match the game's painted clay look: each model's parts merged into
+     one mesh, its normals softened across gentle edges (rounded, like clay), its colours lifted a
+     little toward pastel, and a dark brown outline drawn round it, as in the player's paintings.
+     The plain cars and vans take a different body colour for each draw; the taxi, police car,
+     ambulance and fire truck keep theirs. */
+  var PAL = null, OUTL = null, VDATA = {}, VMATS = {};
+  var PAIRS = [[1, 12], [1, 10], [1, 8], [1, 6], [1, 14], [3, 8], [0, 2], [3, 14], [3, 10], [3, 6]];   // (row, column) of the body colours
+  var SAT = {}; PAIRS.concat([[3, 2], [3, 4], [3, 12], [0, 4]]).forEach(function(p){ SAT[p[0] + ',' + p[1]] = 1; });
+  var KEEP = {taxi:1, police:1, ambulance:1, firetruck:1, garbage:1, loader:1}, WHITE = {police:1, ambulance:1};
+  function palette(src){
+    if(PAL) return PAL;
+    var img = src && src.image; if(!img) return null;
+    var cv = document.createElement('canvas'); cv.width = img.width; cv.height = img.height;
+    var c = cv.getContext('2d'); c.drawImage(img, 0, 0);
+    var d = c.getImageData(0, 0, cv.width, cv.height), px = d.data;
+    for(var i = 0; i < px.length; i += 4){                           // lift the darks, soften, warm a touch
+      var r = px[i], g = px[i + 1], b = px[i + 2], l = (r + g + b)/3;
+      r = l + (r - l)*0.9; g = l + (g - l)*0.9; b = l + (b - l)*0.9;
+      px[i] = Math.min(255, r*0.86 + 34); px[i + 1] = Math.min(255, g*0.86 + 30); px[i + 2] = Math.min(255, b*0.86 + 27);
+    }
+    c.putImageData(d, 0, 0);
+    // the windows: the game's painted glass, a deep soft blue, lighter at the top, instead of near white
+    // (painted into the palette's unused corner; the windows' white is pointed there in the shader)
+    var C16 = cv.width/16, H4 = cv.height/4, gg = c.createLinearGradient(0, 0, 0, H4);
+    gg.addColorStop(0, '#a3c0e6'); gg.addColorStop(0.45, '#6f90c2'); gg.addColorStop(1, '#46659a');
+    c.fillStyle = gg; c.fillRect(6*C16, 0, 2*C16, H4);
+    PAL = new THREE.CanvasTexture(cv); PAL.flipY = false; PAL.anisotropy = 4;
+    return PAL;
+  }
+  function vkey(x, y, z){ return Math.round(x*2000) + ',' + Math.round(y*2000) + ',' + Math.round(z*2000); }
+  function prepVehicle(name){
+    if(VDATA[name]) return VDATA[name];
+    var root = models[name]; if(!root) return null;
+    root.updateMatrixWorld(true);
+    var P = [], U = [], bodyTri = [], tex = null;
+    root.traverse(function(o){
+      if(!o.isMesh) return;
+      if(!tex && o.material && o.material.map) tex = o.material.map;
+      var g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+      g.applyMatrix4(o.matrixWorld);
+      var pa = g.attributes.position.array, ua = g.attributes.uv ? g.attributes.uv.array : null, isBody = /body/.test(o.name + ' ' + (o.parent ? o.parent.name : ''));
+      for(var i = 0; i < pa.length/3; i++){ P.push(pa[3*i], pa[3*i + 1], pa[3*i + 2]); U.push(ua ? ua[2*i] : 0, ua ? ua[2*i + 1] : 0); }
+      for(var t = 0; t < pa.length/9; t++) bodyTri.push(isBody);
+      g.dispose();
+    });
+    var n = P.length/3, nt = n/3, FN = new Float32Array(nt*3), FA = new Float32Array(nt), groups = {}, i, t;
+    for(t = 0; t < nt; t++){                                          // face normals and areas
+      var a = 9*t, ux = P[a + 3] - P[a], uy = P[a + 4] - P[a + 1], uz = P[a + 5] - P[a + 2], vx = P[a + 6] - P[a], vy = P[a + 7] - P[a + 1], vz = P[a + 8] - P[a + 2];
+      var cx = uy*vz - uz*vy, cy = uz*vx - ux*vz, cz = ux*vy - uy*vx, cl = Math.sqrt(cx*cx + cy*cy + cz*cz) || 1;
+      FN[3*t] = cx/cl; FN[3*t + 1] = cy/cl; FN[3*t + 2] = cz/cl; FA[t] = cl/2;
+      for(var k = 0; k < 3; k++){ var id = vkey(P[a + 3*k], P[a + 3*k + 1], P[a + 3*k + 2]); (groups[id] || (groups[id] = [])).push(t); }
+    }
+    var N = new Float32Array(n*3), S = new Float32Array(n*3), COS = Math.cos(48*Math.PI/180);
+    for(i = 0; i < n; i++){
+      var id2 = vkey(P[3*i], P[3*i + 1], P[3*i + 2]), own = Math.floor(i/3), lst = groups[id2], nx = 0, ny = 0, nz = 0, sx = 0, sy = 0, sz = 0;
+      for(var j = 0; j < lst.length; j++){
+        var f = lst[j], w = FA[f], fx = FN[3*f], fy = FN[3*f + 1], fz = FN[3*f + 2];
+        sx += fx*w; sy += fy*w; sz += fz*w;
+        if(fx*FN[3*own] + fy*FN[3*own + 1] + fz*FN[3*own + 2] > COS){ nx += fx*w; ny += fy*w; nz += fz*w; }
+      }
+      var nl = Math.sqrt(nx*nx + ny*ny + nz*nz) || 1, sl = Math.sqrt(sx*sx + sy*sy + sz*sz) || 1;
+      N[3*i] = nx/nl; N[3*i + 1] = ny/nl; N[3*i + 2] = nz/nl; S[3*i] = sx/sl; S[3*i + 1] = sy/sl; S[3*i + 2] = sz/sl;
+    }
+    // the body colour: the palette cell most of the body's surface uses, among the bright colours
+    var area = {}, best = null, bestA = 0;
+    for(t = 0; t < nt; t++){
+      if(!bodyTri[t]) continue;
+      var uu = (U[6*t] + U[6*t + 2] + U[6*t + 4])/3, vv = (U[6*t + 1] + U[6*t + 3] + U[6*t + 5])/3;
+      var key = Math.floor(vv*4) + ',' + (Math.floor(uu*16) & ~1);
+      if(SAT[key]){ area[key] = (area[key] || 0) + FA[t]; if(area[key] > bestA){ bestA = area[key]; best = key; } }
+    }
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(N, 3));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); geo.computeBoundingBox();
+    var bb = geo.boundingBox, T = 0.045*Math.max(0.6, (bb.max.x - bb.min.x)/1.5);
+    var O = new Float32Array(n*3);                                    // the outline: the shell pushed out along the smooth normals
+    for(i = 0; i < n; i++){ O[3*i] = P[3*i] + S[3*i]*T; O[3*i + 1] = P[3*i + 1] + S[3*i + 1]*T; O[3*i + 2] = P[3*i + 2] + S[3*i + 2]*T; }
+    var og = new THREE.BufferGeometry(); og.setAttribute('position', new THREE.BufferAttribute(O, 3));
+    var bp = best ? best.split(',').map(Number) : null;
+    return (VDATA[name] = {geo:geo, out:og, bb:bb, tex:tex, body:bp});
+  }
+  function vmat(name, D, hue){
+    var pbr = window.Kit3D && window.Kit3D.fx() !== 'off', pal = palette(D.tex);
+    var to = D.body && !KEEP[name] && hue != null ? PAIRS[((hue | 0) % PAIRS.length + PAIRS.length) % PAIRS.length] : null;
+    if(to && D.body && to[0] === D.body[0] && to[1] === D.body[1]) to = null;
+    var glass = !WHITE[name];                                        // white-bodied ones keep their white
+    var key = name + ':' + (to ? to.join('-') : '') + ':' + (glass ? 'g' : '') + ':' + (pbr ? 1 : 0);
+    if(VMATS[key]) return VMATS[key];
+    if(pal){ var want = pbr ? THREE.sRGBEncoding : THREE.LinearEncoding; if(pal.encoding !== want){ pal.encoding = want; pal.needsUpdate = true; } }
+    var m = new THREE.MeshLambertMaterial({map:pal || D.tex});
+    if(to || glass){
+      var from = to ? new THREE.Vector4(D.body[1]/16, D.body[0]/4, (D.body[1] + 2)/16, (D.body[0] + 1)/4) : new THREE.Vector4(2, 2, 2, 2);
+      var off = to ? new THREE.Vector2((to[1] - D.body[1])/16, (to[0] - D.body[0])/4) : new THREE.Vector2(0, 0);
+      var gfrom = glass ? new THREE.Vector4(0, 3/4, 2/16, 1) : new THREE.Vector4(2, 2, 2, 2), goff = new THREE.Vector2(6/16, -3/4);   // the windows' pale blue
+      m.onBeforeCompile = function(sh){
+        sh.uniforms.uFrom = {value:from}; sh.uniforms.uTo = {value:off}; sh.uniforms.uGFrom = {value:gfrom}; sh.uniforms.uGTo = {value:goff};
+        sh.fragmentShader = 'uniform vec4 uFrom; uniform vec2 uTo; uniform vec4 uGFrom; uniform vec2 uGTo;\n' + sh.fragmentShader.replace('#include <map_fragment>',
+          'vec2 kuv = vUv; if(kuv.x >= uFrom.x && kuv.x < uFrom.z && kuv.y >= uFrom.y && kuv.y < uFrom.w) kuv += uTo;\n' +
+          'else if(kuv.x >= uGFrom.x && kuv.x < uGFrom.z && kuv.y >= uGFrom.y && kuv.y < uGFrom.w) kuv += uGTo;\n' +
+          'vec4 texelColor = texture2D( map, kuv ); texelColor = mapTexelToLinear( texelColor ); diffuseColor *= texelColor;');
+      };
+      m.customProgramCacheKey = function(){ return 'kenney-recolour'; };
+    }
+    return (VMATS[key] = m);
+  }
+  /* One of the kit's vehicles, turned to face +x like ours, centred, its wheels on y = 0, and
+     scaled to len by wid (a little stretched along its length where the ride's vehicle is
+     longer than the toy); hue picks its body colour. null if that model is not in. */
+  function vehicle(name, len, wid, hue){
+    var D = prepVehicle(name); if(!D) return null;
+    if(!OUTL) OUTL = new THREE.MeshBasicMaterial({color:0x3a2418, side:THREE.BackSide});
+    var bb = D.bb, body = new THREE.Mesh(D.geo, vmat(name, D, hue)), line = new THREE.Mesh(D.out, OUTL);
+    body.castShadow = true; body.receiveShadow = false; line.castShadow = false;
+    var c = new THREE.Group(), turn = new THREE.Group(), g = new THREE.Group();
+    c.add(body); c.add(line);
+    var L0 = bb.max.z - bb.min.z, W0 = bb.max.x - bb.min.x;
+    c.position.set(-(bb.min.x + bb.max.x)/2, -bb.min.y, -(bb.min.z + bb.max.z)/2);
+    turn.add(c); turn.rotation.y = Math.PI/2;                         // its front (+z) to +x
+    var sw = wid/W0, sl = len/L0;
+    turn.scale.set(sw, sw, sl);
+    g.add(turn);
+    return g;
+  }
+  function has(name){ return !!models[name]; }
+
+  window.Kenney = {ready:ready, isReady:isReady, cone:cone, vehicle:vehicle, has:has};
 })();
 </script>
 <script>
@@ -15731,7 +15904,7 @@ window.SignLogic = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 49;
+  var APP_VERSION = 50;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;

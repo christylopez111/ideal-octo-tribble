@@ -1,7 +1,7 @@
 {
- "version": 49,
+ "version": 50,
  "api": 1,
- "built": "2026-12-05T03:30:11.470Z",
+ "built": "2026-12-05T04:03:34.037Z",
  "files": {
   "assets/cars/Textures/colormap.png": {
    "sha": "f3622a03a20c6696065cae9cbe391351be873508af190c2ebd1d420c055787a5",
@@ -44,8 +44,8 @@
    "size": 129844
   },
   "assets/cars/models.js": {
-   "sha": "20d29b41aa15413354fe4afa4d016fda13e055fea62bfacc09a7c2b89605d38e",
-   "size": 22369
+   "sha": "e2a2ca4feee23e704b1a3f95643784b4d141c09ce7a96c14ab191844824476bc",
+   "size": 3117637
   },
   "assets/cars/police.glb": {
    "sha": "a617b880594f56239b7ac4cf6fd4d74ebdae3ba6c5d842e77c76a5906eff352a",
@@ -70,6 +70,10 @@
   "assets/cars/taxi.glb": {
    "sha": "3803539718ffd3b84b515dbce8ed6b489f1ff5be58edb1903d2c5db5c584bdc7",
    "size": 175608
+  },
+  "assets/cars/tractor-shovel.glb": {
+   "sha": "1bc67bcc36dc563baf7b5060e2a790f67a5a0b42fbdf17c18ab933fcc8a4aa53",
+   "size": 222584
   },
   "assets/cars/truck.glb": {
    "sha": "5e1bc66c343501dd7d5734b57e672dd949bf95d7abdce680c6508cef99d374f8",
@@ -230,6 +234,10 @@
   "assets/sfx/toggle.mp3": {
    "sha": "83765b0e03ae1a118ee24b136a3bbd86a41f697205840fc5caeb86e25d5cd627",
    "size": 1166
+  },
+  "assets/ui/backrow.webp": {
+   "sha": "e6e8d6145b8d3e5eba6d900c4e3c53aebe854e81923fed13be185bacfa6692d1",
+   "size": 363668
   },
   "assets/ui/btn_blue.webp": {
    "sha": "70a6c1626f4b8d88b14142b2ace1b42725d3762eb7da24d3a51894ba46b5d853",
@@ -772,8 +780,8 @@
    "size": 52548
   },
   "index.html": {
-   "sha": "a647409a94630cb2c518aa189c6141ce862c59a93ccc44334550ce06abbd3869",
-   "size": 1119688
+   "sha": "487081e2504ce75e5dc1e835a0d8d088e3fd7d8d172d0d4ceea848fae845ee88",
+   "size": 1133273
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
