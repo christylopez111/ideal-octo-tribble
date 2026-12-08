@@ -192,7 +192,7 @@ button:focus-visible{ outline:3px solid var(--cone); outline-offset:2px; }
 .sp-bg::after{ content:""; position:absolute; left:0; right:0; top:0; height:42%;
                background:linear-gradient(rgba(46,61,120,.5), rgba(46,61,120,0)); }
 .sp-inner{ position:absolute; left:0; right:0; top:11vh; text-align:center; }
-.sp-logo{ display:block; margin:0 auto; width:min(330px, 80vw); height:auto; filter:drop-shadow(0 6px 10px rgba(30,20,60,.35));
+.sp-logo{ display:block; margin:0 auto; width:min(310px, 78vw); height:auto; filter:drop-shadow(0 6px 10px rgba(30,20,60,.35));
           animation:spIn .6s .05s both cubic-bezier(.2,1.5,.4,1); }
 .sp-sub{ font:900 13px "Poppins Text",sans-serif; color:#fff; letter-spacing:2.2px; text-transform:uppercase; margin-top:8px;
          text-shadow:0 2px 6px rgba(30,20,60,.55); animation:spIn .6s .25s both cubic-bezier(.2,1.5,.4,1); }
@@ -365,6 +365,7 @@ body{
 /* the home street as the player's looping film, Ti-Cône standing on it */
 .hm-art.isvid{ background:linear-gradient(#d4c8e2 0%, #e7cebe 55%, #e7cebe 100%); overflow:hidden; }
 .hm-vid{ position:absolute; left:0; top:0; display:block; object-fit:cover; pointer-events:none; }
+
 .hm-vtop{ position:absolute; left:0; right:0; top:0; height:30%; pointer-events:none;
           background:linear-gradient(rgba(46,61,120,.58), rgba(46,61,120,.2) 60%, rgba(46,61,120,0)); }
 .hm-tc{ position:absolute; pointer-events:none; }
@@ -1189,9 +1190,9 @@ button:focus-visible{ outline-color:var(--pp-lav-ink); }
 .hm-logoimg{ display:none; }
 .hm-title.logo{ text-shadow:none; font-size:0; line-height:0; letter-spacing:0; }
 .hm-title.logo .hm-tt{ display:none; }
-.hm-title.logo .hm-logoimg{ display:block; margin:0 auto; width:min(330px, 84vw); height:auto; filter:drop-shadow(0 6px 10px rgba(30,20,60,.3)); }
-@media (max-height: 720px){ .hm-title.logo .hm-logoimg{ width:min(280px, 74vw); } }
-@media (max-height: 620px){ .hm-title.logo .hm-logoimg{ width:min(220px, 62vw); } }
+.hm-title.logo .hm-logoimg{ display:block; margin:0 auto; width:min(300px, 78vw); height:auto; filter:drop-shadow(0 5px 8px rgba(30,20,60,.28)); }
+@media (max-height: 720px){ .hm-title.logo .hm-logoimg{ width:min(255px, 68vw); } }
+@media (max-height: 620px){ .hm-title.logo .hm-logoimg{ width:min(200px, 56vw); } }
 @media (orientation: landscape) and (max-height: 560px){ .hm-title.logo .hm-logoimg{ width:auto; height:min(104px, 24vh); } }
 @media (min-width: 700px) and (min-height: 900px){ .hm-title.logo .hm-logoimg{ width:470px; } }
 /* v46 fonts audit: Fredoka for titles and numbers, Poppins for small text, so a few spots get tightened */
@@ -1208,7 +1209,7 @@ button:focus-visible{ outline-color:var(--pp-lav-ink); }
 <div id="splash" aria-hidden="true">
   <div class="sp-bg"></div>
   <div class="sp-inner">
-    <img class="sp-logo" src="assets/ui/logo.webp" width="960" height="364" alt="">
+    <img class="sp-logo" src="assets/ui/logo.webp" width="1056" height="475" alt="">
     <div class="sp-sub">Avec amour, de Montréal</div>
   </div>
   <div class="sp-tc"><img src="assets/ui/tc_wave1.webp" alt=""><img src="assets/ui/tc_wave2.webp" alt=""><img src="assets/ui/tc_wave3.webp" alt=""></div>
@@ -1227,7 +1228,7 @@ button:focus-visible{ outline-color:var(--pp-lav-ink); }
   </div>
   <div class="hm-body">
     <div class="hm-logo" id="hmLogo">
-      <h1 class="hm-title logo" id="hmTitle"><img class="hm-logoimg" id="hmLogoImg" src="assets/ui/logo.webp" width="960" height="364" alt="Détour!"><span class="hm-tt">D<span class="hm-e">é</span>tour!</span></h1>
+      <h1 class="hm-title logo" id="hmTitle"><img class="hm-logoimg" id="hmLogoImg" src="assets/ui/logo.webp" width="1056" height="475" alt="Détour!"><span class="hm-tt">D<span class="hm-e">é</span>tour!</span></h1>
       <p class="hm-tag" id="hmTag"></p>
     </div>
     <div class="hm-stage" id="hmStage"><button class="hm-event" id="hmEvent" hidden></button></div>
@@ -3116,7 +3117,7 @@ window.Core = (function(){
       level:'Level', hard:'Hard level', left:'left', moves:'moves', best:'Best',
       gameBus:'Bus rush', gameSigns:'Sign poles', gameTraffic:'Downtown rush', gameFind:'Spot the change',
       allStop:'All stop', credits:'Cone model and sounds: Kenney (kenney.nl), CC0. Fonts: Fredoka (Milena Brandão) and Poppins (Indian Type Foundry), SIL Open Font License', zoomBtn:'Loupe', seasonLbl:'Season', seasonAuto:'Auto', gfxLbl:'Graphics', gfxAuto:'Auto', gfxBest:'Best', gfxGood:'Good', gfxFast:'Fast', through:'through', crashTitle:'Crash!', crashSub:'Three crashes ends the run. Brake earlier next time.',
-      tooLate:'Too late, it is already in the box', stuckTraffic:'Traffic is waiting. Tap the car with the stop sign to let it go.', tutTraffic:'Tap to brake, tap again to go. Cars behind will not stop on their own!',
+      tooLate:'Too late, it is already in the box', stuckTraffic:'Traffic is waiting. Tap the car with the stop sign to let it go.', tutTraffic:'The lights are out! When a car flashes red, tap it to STOP it before it crashes. When it turns green, tap it again to let it GO.',
       pts:'pts', needPts:'Not enough points', needPtsSub:'You scored {s}. You need {n} to move on: keep them moving and avoid bumps.',
       tutFind:'The two photos are not quite the same. Tap each change, on either photo, before the clock runs out.', found:'found', missTitle:'Out of taps',
       missSub:'Look closer: compare the two scenes piece by piece.', nothingThere:'Nothing there',
@@ -3137,7 +3138,7 @@ window.Core = (function(){
       tutBus2:'Commuters board the vehicle that matches their tuque.',
       tutSign1:'Tap a pole to lift its top sign.', easierNext:'Next try: a little easier.',
       coSign:'Drag a sign onto the same sign', coSignEmpty:'Drag a sign to an empty pole', carsThrough:'cars through', coSignDrop:'Drop it on the same sign', coCarStop:'Tap this car to stop it',
-      coCarGo:'Tap it again to let it go', coMetro:'Join the two stations of this colour', coMetroFill:'Lines must fill every square',
+      coCarGo:'Tap it again to let it go', coWarnStop:'Tap to stop', coWarnGo:'Go!', coMetro:'Join the two stations of this colour', coMetroFill:'Lines must fill every square',
       coPlow:'Swipe to push the plow', coPlowIdle:'Clear every street', coBus:'Tap it. It drives where its arrow points.',
       coBusIdle:'This one can leave now', coFind:'Tap what changed', twChain:'Watch the line',
       twChainTxt:'From here on, cars behind a stopped car do not stop by themselves. Stop them too!', skipLvl:'Skip for now', skippedTxt:'Skipped. Come back any time.',
@@ -3217,7 +3218,7 @@ window.Core = (function(){
       resetYes:'Yes, reset', about:'About', version:'Version', madeIn:'Made with love in Montréal',
       htBus:'Tap a vehicle and it drives the way its arrow points, out to the stop. Commuters climb aboard the one that matches their tuque. Do not let the stop fill up!',
       htSigns:'Tap a pole to lift its top sign, then tap where it goes. You can also drag it. A sign goes on a matching sign or on an empty pole. Finish a pole by stacking one kind of sign.',
-      htTraffic:'Cars drive by themselves. Tap a car to brake, tap it again to let it go. Cars behind will not stop on their own, so watch the whole line.',
+      htTraffic:'Cars drive by themselves and the lights are out. Tap a car to stop it before it hits another one, then tap it again to let it go. Cars behind will not stop on their own, so watch the whole line. On the first levels, a red ring shows which car to stop and a green one which car can go.',
       htFind:'The two photos are not quite the same. Tap each change, on either photo, before the clock runs out.',
       htMetro:'Drag from a station to the other station of the same colour. Lines cannot cross, and together they must fill the whole map.',
       htPlow:'Swipe to drive the snowplow. It slides until something stops it, clearing the snow it passes. Clear every street in as few moves as you can.',
@@ -3242,7 +3243,7 @@ window.Core = (function(){
       level:'Niveau', hard:'Niveau difficile', left:'restants', moves:'coups', best:'Record',
       gameBus:'Rush des bus', gameSigns:'Poteaux de panneaux', gameTraffic:'Rush du centre-ville', gameFind:'Trouve le changement',
       allStop:'Arrêt général', credits:'Modèle de cône et sons : Kenney (kenney.nl), CC0. Polices : Fredoka (Milena Brandão) et Poppins (Indian Type Foundry), licence SIL Open Font License', zoomBtn:'Loupe', seasonLbl:'Saison', seasonAuto:'Auto', gfxLbl:'Graphismes', gfxAuto:'Auto', gfxBest:'Max', gfxGood:'Bon', gfxFast:'Rapide', through:'passés', crashTitle:'Collision!', crashSub:'Trois collisions et c\'est fini. Freine plus tôt.',
-      tooLate:'Trop tard, il est déjà engagé', stuckTraffic:'La circulation attend. Touche l’auto avec le panneau d’arrêt pour la laisser passer.', tutTraffic:'Touche pour freiner, touche encore pour repartir. Les autos derrière ne freinent pas toutes seules!',
+      tooLate:'Trop tard, il est déjà engagé', stuckTraffic:'La circulation attend. Touche l’auto avec le panneau d’arrêt pour la laisser passer.', tutTraffic:'Les feux sont en panne! Quand une auto clignote en rouge, touche-la pour l’ARRÊTER avant l’accident. Quand elle devient verte, touche-la encore pour la laisser PARTIR.',
       pts:'pts', needPts:'Pas assez de points', needPtsSub:'Tu as {s} points. Il en faut {n} pour avancer: garde le trafic en mouvement et évite les accrochages.',
       tutFind:'Les deux photos ne sont pas tout à fait pareilles. Touche chaque changement, sur l’une ou l’autre, avant la fin du temps.', found:'trouvées', missTitle:'Plus d\'essais',
       missSub:'Regarde mieux: compare les deux scènes morceau par morceau.', nothingThere:'Rien ici',
@@ -3263,7 +3264,7 @@ window.Core = (function(){
       tutBus2:'Les passagers montent dans le véhicule de la couleur de leur tuque.',
       easierNext:'Prochain essai : un peu plus facile.',
       coSign:'Glisse un panneau sur un panneau pareil', coSignEmpty:'Glisse un panneau sur un poteau vide', carsThrough:'autos passées', coSignDrop:'Dépose-le sur un panneau pareil', coCarStop:'Touche cette auto pour l’arrêter',
-      coCarGo:'Touche-la encore pour la laisser partir', coMetro:'Relie les deux stations de cette couleur', coMetroFill:'Les lignes doivent remplir chaque case',
+      coCarGo:'Touche-la encore pour la laisser partir', coWarnStop:'Touche pour arrêter', coWarnGo:'Vas-y!', coMetro:'Relie les deux stations de cette couleur', coMetroFill:'Les lignes doivent remplir chaque case',
       coPlow:'Glisse le doigt pour pousser la déneigeuse', coPlowIdle:'Déneige toutes les rues', coBus:'Touche-le. Il roule où pointe sa flèche.',
       coBusIdle:'Celui-ci peut sortir maintenant', coFind:'Touche ce qui a changé', twChain:'Attention à la file',
       twChainTxt:'À partir d’ici, les autos derrière une auto arrêtée ne s’arrêtent plus toutes seules. Arrête-les aussi!', skipLvl:'Passer pour l’instant', skippedTxt:'Niveau passé. Reviens quand tu veux.', tutSign1:'Touchez un poteau pour soulever son panneau du haut.',
@@ -3343,7 +3344,7 @@ window.Core = (function(){
       resetYes:'Oui, effacer', about:'À propos', version:'Version', madeIn:'Fait avec amour à Montréal',
       htBus:'Touche un véhicule : il roule dans le sens de sa flèche jusqu’à l’arrêt. Les passagers montent dans celui de la couleur de leur tuque. Ne laisse pas l’arrêt se remplir!',
       htSigns:'Touche un poteau pour soulever son panneau du haut, puis touche où le poser. Tu peux aussi le glisser. Un panneau va sur un panneau pareil ou sur un poteau vide. Un poteau est fini quand il n’a qu’une sorte de panneau.',
-      htTraffic:'Les autos roulent toutes seules. Touche une auto pour freiner, touche-la encore pour repartir. Celles derrière ne freinent pas toutes seules : surveille toute la file.',
+      htTraffic:'Les autos roulent toutes seules et les feux sont en panne. Touche une auto pour l’arrêter avant qu’elle en heurte une autre, puis touche-la encore pour la laisser partir. Celles derrière ne freinent pas toutes seules : surveille toute la file. Aux premiers niveaux, un anneau rouge montre l’auto à arrêter et un vert celle qui peut partir.',
       htFind:'Les deux photos ne sont pas tout à fait pareilles. Touche chaque changement, sur l’une ou l’autre, avant la fin du temps.',
       htMetro:'Glisse d’une station à l’autre station de la même couleur. Les lignes ne se croisent pas et, ensemble, elles doivent remplir toute la carte.',
       htPlow:'Glisse pour conduire la déneigeuse. Elle avance jusqu’à ce qu’un obstacle l’arrête et déblaie la neige sur son passage. Déneige toutes les rues en le moins de coups possible.',
@@ -3554,10 +3555,27 @@ window.Core = (function(){
      whistled second half, plucked strings going "oom-pah", a soft tuba-ish
      bass and light percussion. Each piece is recorded once, offline, into a
      loop (a few seconds of work, off the main thread), then simply played.
-     "calm" is for the menus and puzzles, "run" for the BMX. */
+     "calm" is for the menus and puzzles, "run" for the BMX, "map" a slower music-box tune for
+     the route map, and "snow" a jingly one for the puzzles in winter places. */
   var TRACKS = {
     calm:{bpm:94, swing:0.04, drums:'soft', bassStyle:'half', pizz:[1, 3], level:0.55},
-    run:{bpm:132, swing:0, drums:'drive', bassStyle:'eighth', pizz:[0.5, 1.5, 2.5, 3.5], level:0.6}
+    run:{bpm:132, swing:0, drums:'drive', bassStyle:'eighth', pizz:[0.5, 1.5, 2.5, 3.5], level:0.6},
+    map:{bpm:80, swing:0.03, drums:'brush', bassStyle:'half', pizz:[2], level:0.5, lead:'bell', second:'whistle',
+         prog:['F','C','Dm','Am','F','C','G','G','F','Am','Dm','G','F','G','C','C'],
+         tune:[[[0,77,1],[1,76,1],[2,72,2]], [[0,72,1],[1,74,1],[2,76,2]], [[0,77,1.5],[1.5,76,.5],[2,74,2]], [[0,72,1],[1,69,1],[2,76,2]],
+               [[0,77,1],[1,79,1],[2,81,2]], [[0,79,1],[1,76,1],[2,72,2]], [[0,74,1],[1,76,1],[2,79,1],[3,74,1]], [[0,74,3],[3,71,1]],
+               [[0,81,1.5],[1.5,79,.5],[2,77,2]], [[0,76,1],[1,72,1],[2,76,2]], [[0,77,1],[1,74,1],[2,81,2]], [[0,79,2],[2,74,2]],
+               [[0,77,1],[1,81,1],[2,84,2]], [[0,83,1],[1,81,1],[2,79,2]], [[0,76,1],[1,79,1],[2,72,2]], [[0,72,3],[3,79,1]]]},
+    snow:{bpm:100, swing:0.05, drums:'sleigh', bassStyle:'half', pizz:[1, 3], level:0.55, lead:'bell', second:'bell',
+          prog:['C','Em','F','C','Am','Dm','G','G','F','C','Dm','Am','F','G','C','C'],
+          tune:[[[0,79,.5],[.5,79,.5],[1,76,1],[2,79,.5],[2.5,81,.5],[3,79,1]], [[0,76,1],[1,71,1],[2,76,1.5],[3.5,79,.5]],
+                [[0,81,.5],[.5,81,.5],[1,77,1],[2,81,.5],[2.5,84,.5],[3,81,1]], [[0,79,2],[2,76,1],[3,72,1]],
+                [[0,72,.5],[.5,76,.5],[1,81,1],[2,84,1],[3,81,1]], [[0,77,1],[1,81,1],[2,86,1.5],[3.5,84,.5]],
+                [[0,83,1],[1,79,1],[2,74,1],[3,79,1]], [[0,79,3],[3,79,.5],[3.5,81,.5]],
+                [[0,84,1],[1,81,1],[2,77,1],[3,81,1]], [[0,79,1.5],[1.5,76,.5],[2,72,2]],
+                [[0,74,.5],[.5,77,.5],[1,81,1],[2,77,1],[3,74,1]], [[0,76,2],[2,72,1],[3,76,1]],
+                [[0,77,.5],[.5,81,.5],[1,84,1],[2,81,.5],[2.5,77,.5],[3,81,1]], [[0,79,1],[1,83,1],[2,86,1],[3,83,1]],
+                [[0,84,1.5],[1.5,79,.5],[2,76,1],[3,79,1]], [[0,72,2.5],[3,79,.5],[3.5,79,.5]]]}
   };
   var CHORDS = {                                         // bass root, then the strummed notes
     C:[48, 60, 64, 67], Am:[45, 57, 60, 64], F:[41, 57, 60, 65], G:[43, 55, 59, 62], Dm:[38, 57, 62, 65], Em:[40, 55, 59, 64]
@@ -3610,7 +3628,7 @@ window.Core = (function(){
     var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
     if(!OAC) return;
     music.busy[name] = 1;
-    var T = TRACKS[name], spb = 60/T.bpm, bars = PROG.length, L = bars*4*spb, tail = 2.5, sr = 22050, ctx;
+    var T = TRACKS[name], P = T.prog || PROG, TU = T.tune || TUNE, spb = 60/T.bpm, bars = P.length, L = bars*4*spb, tail = 2.5, sr = 22050, ctx;
     try{ ctx = new OAC(1, Math.ceil((L + tail)*sr), sr); }
     catch(e){ try{ sr = AC.sampleRate; ctx = new OAC(1, Math.ceil((L + tail)*sr), sr); }catch(e2){ return; } }
     function mtof(m){ return 440*Math.pow(2, (m - 69)/12); }
@@ -3668,10 +3686,25 @@ window.Core = (function(){
         var hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 6500;
         var g = amp(t, 0.003, 0.07*v, 0.045); s.connect(hp); hp.connect(g); g.connect(dry); s.start(t); s.stop(t + 0.08);
       },
-      block:function(t, v){ var g = amp(t, 0.001, 0.11*v, 0.04); g.connect(dry); osc('sine', 1250, t, t + 0.06, g); osc('sine', 1870, t, t + 0.05, g); }
+      block:function(t, v){ var g = amp(t, 0.001, 0.11*v, 0.04); g.connect(dry); osc('sine', 1250, t, t + 0.06, g); osc('sine', 1870, t, t + 0.05, g); },
+      // a little music-box bell: a pure tone with a bright, quickly fading overtone
+      bell:function(t, m, v){
+        var f = mtof(m), g = amp(t, 0.003, 0.26*v, 1.1); g.connect(dry); g.connect(dl);
+        osc('sine', f, t, t + 1.2, g);
+        var g2 = amp(t, 0.002, 0.07*v, 0.35); g2.connect(dry); osc('sine', f*2.76, t, t + 0.4, g2);
+        var g3 = amp(t, 0.002, 0.03*v, 0.18); g3.connect(dry); osc('sine', f*5.4, t, t + 0.2, g3);
+      },
+      // sleigh bells: a short bright jingle
+      jingle:function(t, v){
+        for(var j = 0; j < 3; j++){
+          var s = ctx.createBufferSource(); s.buffer = noise;
+          var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 7800 + j*900; bp.Q.value = 6;
+          var g = amp(t + j*0.012, 0.002, 0.11*v, 0.09); s.connect(bp); bp.connect(g); g.connect(dry); s.start(t + j*0.012); s.stop(t + j*0.012 + 0.12);
+        }
+      }
     };
     function at(bar, beat){ var sw = (beat % 1) === 0.5 ? T.swing*spb : 0; return (bar*4 + beat)*spb + sw; }
-    PROG.forEach(function(ch, bar){
+    P.forEach(function(ch, bar){
       var c = CHORDS[ch], root = c[0];
       // bass
       if(T.bassStyle === 'half'){ I.bass(at(bar, 0), root, spb*1.6, 1); I.bass(at(bar, 2), root + 7, spb*1.6, 0.85); }
@@ -3684,14 +3717,22 @@ window.Core = (function(){
         I.kick(at(bar, 0), 0.55);
         [0.5, 1.5, 2.5, 3.5].forEach(function(b){ I.shaker(at(bar, b), 0.7); });
         if(bar % 2 === 1) I.block(at(bar, 3), 0.6);
+      } else if(T.drums === 'brush'){                 // the map: just a soft brush on two and four
+        [1, 3].forEach(function(b){ I.shaker(at(bar, b), 0.45); });
+        if(bar % 4 === 0) I.kick(at(bar, 0), 0.35);
+      } else if(T.drums === 'sleigh'){                // winter: sleigh bells on every half beat
+        I.kick(at(bar, 0), 0.5); if(bar % 2) I.kick(at(bar, 2), 0.35);
+        for(var sb = 0; sb < 8; sb++) I.jingle(at(bar, sb/2), sb % 2 ? 0.55 : 0.9);
       } else {
         I.kick(at(bar, 0), 0.9); I.kick(at(bar, 2), 0.8); if(bar % 2) I.kick(at(bar, 2.5), 0.55);
         I.block(at(bar, 1), 0.8); I.block(at(bar, 3), 0.8);
         for(var h = 0; h < 8; h++) I.shaker(at(bar, h/2), h % 2 ? 0.55 : 1);
       }
       // the tune: marimba first time round, whistled the second
-      TUNE[bar].forEach(function(n){
-        if(bar < 8 || (bar === 15 && n[0] >= 3)) I.marimba(at(bar, n[0]), n[1], 1);
+      TU[bar].forEach(function(n){
+        var first = bar < 8 || (bar === 15 && n[0] >= 3), how = first ? (T.lead || 'marimba') : (T.second || 'whistle');
+        if(how === 'bell') I.bell(at(bar, n[0]), n[1], first ? 1 : 0.85);
+        else if(how === 'marimba') I.marimba(at(bar, n[0]), n[1], 1);
         else I.whistle(at(bar, n[0]), n[1] - 12, n[2]*spb, 1);
       });
     });
@@ -3706,7 +3747,8 @@ window.Core = (function(){
         for(j = 0; j < n; j++) o[j] *= k;
         music.bufs[name] = out;
         if(music.want === name) startMusic();
-        if(name === 'calm') setTimeout(function(){ renderTrack('run'); }, 4000);   // the BMX tune, ready before it is needed
+        var NEXT = {calm:'run', run:'map', map:'snow'};       // the others, one after another, ready before they are needed
+        if(NEXT[name]) setTimeout(function(){ renderTrack(NEXT[name]); }, 4000);
       }catch(e){}
     }
     try{
@@ -4346,7 +4388,7 @@ window.Core = (function(){
   return {
     COLORS:COLORS, SKINS:SKINS, COST:COST, STR:STR, SIGNS:SIGNS,
     save:save, persist:persist, t:t,
-    ensureAudio:ensureAudio, applyAudio:applyAudio, setMusic:setMusic,
+    ensureAudio:ensureAudio, applyAudio:applyAudio, setMusic:setMusic, __music:function(n){ if(n && !music.bufs[n]) renderTrack(n); return n ? music.bufs[n] : music; },
     appHidden:function(h){ if(!AC) return; try{ if(h) AC.suspend(); else AC.resume(); }catch(e){} }, musicBuf:function(n){ return music.bufs[n] || null; }, renderMusic:function(n){ if(AC) renderTrack(n); }, musicState:function(){ return {want:music.want, playing:music.cur ? music.cur.name : null, ready:Object.keys(music.bufs), ctx:AC ? AC.state : null}; },
     sfx:sfx, haptic:haptic,
     clamp:clamp, easeInOut:easeInOut, easeOutBack:easeOutBack, easeOutCubic:easeOutCubic, trapez:trapez, lerpAngle:lerpAngle,
@@ -8342,7 +8384,14 @@ window.SignLogic = (function(){
     if(ease) S.cars.forEach(function(c){ c.speed *= ease >= 2 ? 0.75 : 0.87; });
     S.lesson = api.firstTime ? 1 : 0;
     var lessonCar = null, frozen = false;
+    /* Guide: on the first few traffic levels (and whenever the game is eased), the car that is
+       about to crash gets a flashing red ring and "Tap to stop", and a stopped car that is safe
+       again gets a green "Go!", so it is always clear which car to tap and when. */
+    var guideOn = learn || n <= 4, guideWords = learn || n <= 3, guide = null, guideT = 0;
     var G = null, flakes = C.makeSnow(22), view3d = null;
+    /* Don's painted junction for this place, when its pictures are in; until then (or on a device
+       that cannot fetch them) the 3D junction, and the flat drawing below that. */
+    var TA = window.TrafficArt, art = null, artId = TA ? TA.sceneFor(window.Places && window.Places.current(), n) : null, artWait = false;
     var inst = {
       status:'play', result:null, lose:null, tip:null,
       boosters:['allstop'], subtitle:null, showHud:true,
@@ -8358,15 +8407,28 @@ window.SignLogic = (function(){
       G.cy = G.top + (g.H - G.top - G.bottomPad)/2;
       G.unit = Math.min(g.W*0.175, (g.H - G.top - G.bottomPad)*0.105);
       G.box = G.unit*BOX;
+      art = null;
+      if(TA && artId){
+        if(TA.ready(artId)){ try { art = TA.view(artId, {worldOf:worldOf, lenOf:lenOf}); art.layout(G); G.unit = art.unit(); } catch(e){ art = null; } }
+        else if(!artWait){
+          artWait = true;
+          // the pictures usually come in before the first car reaches the junction: switch then
+          TA.load(artId, function(ok){
+            if(ok && G && !S.over && S.time < 1.5 && !S.cars.some(function(k){ return k.held; })){ layout(G); if(api.repaint) api.repaint(); }
+          });
+        }
+      }
       if(view3d){ view3d.dispose(); view3d = null; }
+      if(art) return;
       if(window.Kit3D && window.Kit3D.available()){
         try { view3d = window.Kit3D.trafficView(G, S.cars, lenOf, headingOf, BOX + TL.LANE_IN - 0.9); }
         catch(e){ view3d = null; }
       }
     }
-    function use3d(){ return view3d && window.Kit3D.available(); }
+    function use3d(){ return !art && view3d && window.Kit3D.available(); }
     /* Screen position, in game units, for taps and effects. */
     function posOf(car){
+      if(art) return art.posOf(car);
       var w = worldOf(car);
       if(use3d()) return view3d.project(w.x, w.z);
       return {x:G.cx + w.x*G.unit, y:G.cy + w.z*G.unit};
@@ -8439,6 +8501,7 @@ window.SignLogic = (function(){
       }
       if(!S.done && !frozen) TL.step(S, dt, EV);
       watchStall(dt);
+      if(guideOn && !S.done){ guideT -= dt; if(guideT <= 0){ guideT = 0.12; guide = advise(1.1); } } else guide = null;
       S.cars.forEach(function(car){                  // the siren sounds as an ambulance drives in
         if(car.amb && car.state === 'run' && !car.sirenOn){ car.sirenOn = true; C.sfx.siren(); }
       });
@@ -8546,6 +8609,7 @@ window.SignLogic = (function(){
       var sky = c.createLinearGradient(0, 0, 0, H);
       sky.addColorStop(0, sn.sky[1]); sky.addColorStop(1, sn.sky[2]);
       c.fillStyle = sky; c.fillRect(0, 0, W, H);
+      if(art){ art.paintBg(c); return; }
       if(use3d()) return;                      // the 3D view paints everything else
       c.fillStyle = sn.ground; c.fillRect(0, 0, W, H);
       var cols = ['#d9574e','#e2a33b','#3fa3a3','#8f5fa8','#4a7fc1','#c96f3f'];
@@ -8591,7 +8655,7 @@ window.SignLogic = (function(){
     function drawSirens(c){
       S.cars.forEach(function(car){
         if(!car.amb || car.state !== 'run') return;
-        var w = worldOf(car), p = use3d() ? view3d.project(w.x, w.z, 0.85) : {x:G.cx + w.x*G.unit, y:G.cy + w.z*G.unit - G.unit*0.3};
+        var w = worldOf(car), p = art ? art.topOf(car, -0.12) : use3d() ? view3d.project(w.x, w.z, 0.85) : {x:G.cx + w.x*G.unit, y:G.cy + w.z*G.unit - G.unit*0.3};
         var on = Math.floor(S.time*8) % 2, r = Math.max(5, G.unit*0.1);
         [[-1, on ? '#ff3b30' : '#7a1a14'], [1, on ? '#1e5bd8' : '#4aa0ff']].forEach(function(l){
           c.fillStyle = l[1]; c.globalAlpha = 0.35; c.beginPath(); c.arc(p.x + l[0]*r*1.2, p.y, r*2.2, 0, Math.PI*2); c.fill();
@@ -8603,7 +8667,7 @@ window.SignLogic = (function(){
     function drawStopSigns(c){
       S.cars.forEach(function(car){
         if(!car.held || car.state !== 'run') return;
-        var w = worldOf(car), p = use3d() ? view3d.project(w.x, w.z, 1.15) : {x:G.cx + w.x*G.unit, y:G.cy + w.z*G.unit - G.unit*0.7};
+        var w = worldOf(car), p = art ? art.topOf(car, 0.3) : use3d() ? view3d.project(w.x, w.z, 1.15) : {x:G.cx + w.x*G.unit, y:G.cy + w.z*G.unit - G.unit*0.7};
         var r = Math.max(9, G.unit*0.2), bob = Math.sin(S.time*6 + car.i)*1.5;
         c.save(); c.translate(p.x, p.y + bob);
         C.shapePath(c, 'octagon', 0, 2, r); c.fillStyle = 'rgba(15,22,34,.35)'; c.fill();
@@ -8614,6 +8678,26 @@ window.SignLogic = (function(){
       });
     }
 
+    function drawGuide(c){
+      if(!guide || frozen || S.over) return;
+      var car = guide.car, stop = guide.act === 'stop';
+      if(car.state !== 'run' || (stop && (car.held || car.p > TL.limitOf(car))) || (!stop && !car.held)) return;
+      var p = posOf(car), w = worldOf(car), top = art ? art.topOf(car, stop ? 0.2 : 0.75) : use3d() ? view3d.project(w.x, w.z, stop ? 1.0 : 1.55) : {x:p.x, y:p.y - G.unit*(stop ? 0.75 : 1.15)};
+      var pul = 0.5 + 0.5*Math.sin(S.time*9), r = G.unit*(0.66 + 0.08*pul), col = stop ? '#ff3b30' : '#2fbf55';
+      c.save();
+      c.lineWidth = 4; c.strokeStyle = col; c.globalAlpha = 0.55 + 0.45*pul;
+      c.beginPath(); c.arc(p.x, p.y, r, 0, Math.PI*2); c.stroke();
+      c.lineWidth = 2; c.globalAlpha = 0.35*pul; c.beginPath(); c.arc(p.x, p.y, r + 7, 0, Math.PI*2); c.stroke();
+      c.globalAlpha = 1;
+      var txt = guideWords ? C.t(stop ? 'coWarnStop' : 'coWarnGo') : (stop ? '!' : '\u2714');
+      c.font = '15px "Fredoka", "Poppins Text", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      var tw = Math.max(26, c.measureText(txt).width + 18), th = 24, bx = C.clamp(top.x, tw/2 + 6, G.W - tw/2 - 6), by = Math.max(G.top + 16, top.y - 8 - pul*3);
+      c.fillStyle = 'rgba(20,20,30,.28)'; C.rrect(c, bx - tw/2, by - th/2 + 2, tw, th, 12); c.fill();
+      c.fillStyle = col; C.rrect(c, bx - tw/2, by - th/2, tw, th, 12); c.fill();
+      c.lineWidth = 2; c.strokeStyle = '#ffffff'; C.rrect(c, bx - tw/2, by - th/2, tw, th, 12); c.stroke();
+      c.fillStyle = '#ffffff'; c.fillText(txt, bx, by + 1);
+      c.restore();
+    }
     /* Arrows on the edge of the screen for vehicles about to drive in, or
        still off-screen, so a car from the side road never comes as a surprise. */
     function drawIncoming(c){
@@ -8629,7 +8713,7 @@ window.SignLogic = (function(){
         var x = sp.x, y = sp.y, onScreen = x > pad && x < G.W - pad && y > top && y < bot;
         if(onScreen) continue;
         x = C.clamp(x, pad, G.W - pad); y = C.clamp(y, top + 8, bot - 14);
-        var ang = car.dir === 'N' ? Math.PI/2 : car.dir === 'S' ? -Math.PI/2 : car.dir === 'W' ? 0 : Math.PI;
+        var ang = art ? art.angleOf(car.dir) : car.dir === 'N' ? Math.PI/2 : car.dir === 'S' ? -Math.PI/2 : car.dir === 'W' ? 0 : Math.PI;
         var col = C.COLORS[car.col % C.COLORS.length], pul = 1 + 0.12*Math.sin(S.time*10);
         c.save(); c.translate(x, y); c.rotate(ang); c.scale(pul, pul);
         c.globalAlpha = 0.35 + 0.65*soon;
@@ -8683,7 +8767,8 @@ window.SignLogic = (function(){
         var k = S.shakeT*14;
         c.translate(Math.sin(k*3.1)*6*S.shakeT, Math.cos(k*2.7)*6*S.shakeT);
       }
-      if(use3d()){
+      if(art) art.drawCars(c, S.cars, S.time);
+      else if(use3d()){
         view3d.sync(S.cars, worldOf, S.time);
         view3d.drawTo(c);
       } else {
@@ -8692,7 +8777,7 @@ window.SignLogic = (function(){
         }
       }
       drawIncoming(c);
-      drawSirens(c); drawStopSigns(c);
+      drawSirens(c); drawStopSigns(c); drawGuide(c);
       if(S.nearMiss > 0){
         c.fillStyle = 'rgba(255,200,60,' + (S.nearMiss*0.3) + ')'; c.fillRect(0, 0, G.W, G.H);
       }
@@ -8715,7 +8800,7 @@ window.SignLogic = (function(){
       c.globalAlpha = 1;
       c.restore();
       drawScoreBar(c);
-      C.drawSnow(c, flakes);
+      if(!art || art.season === C.seasonId()) C.drawSnow(c, flakes);      // no snow falling on a summer painting
     }
 
     inst.tapSlop = 70;                                // pushing a vehicle with a swipe works like a tap
@@ -8724,6 +8809,7 @@ window.SignLogic = (function(){
     inst.dispose = function(){ if(view3d){ view3d.dispose(); view3d = null; } };
     inst.__S = S; inst.__pos = posOf; inst.__reach = reachable; inst.__goal = goal; inst.__max = maxPts; inst.__level = level;
     inst.__is3d = function(){ return !!use3d(); };
+    inst.__art = function(){ return art ? art.id : null; };
     if(!S.assist && !C.save.seenTwist.chain) inst.twist = 'chain';   // the first level where followers no longer slow by themselves
     inst.canEase = true;
     inst.coachNow = function(){ return frozen || (S.stallT || 0) > 2; };
@@ -8735,6 +8821,7 @@ window.SignLogic = (function(){
       return {kind:'tap', x:p.x, y:p.y, r:G.unit*0.62, text:C.t(w.act === 'stop' ? 'coCarStop' : 'coCarGo')};
     };
     inst.__lesson = function(){ return frozen ? {stage:S.lesson, car:lessonCar} : null; };
+    inst.__guide = function(){ return {on:guideOn, g:guide ? guide.act : null, frozen:frozen, lesson:S.lesson}; };
     return inst;
   }
 
@@ -11978,7 +12065,7 @@ window.SignLogic = (function(){
           // drawn as a flip of the card, and a wink for a moment every few seconds
           // a little wave every seven seconds (his hand back and forth twice), a wink near the end
           var cyc = t0 % 7, wf = Math.floor(cyc/0.2) % 4;
-          showPose(hop >= 0 ? 'tc_cheer' : cyc > 6.1 ? 'tc_wink' : cyc < 1.6 ? ['tc_wave1', 'tc_wave2', 'tc_wave3', 'tc_wave2'][wf] : 'tc_wave1');
+          showPose(hop >= 0 ? 'tc_cheer' : cyc < 1.6 ? ['tc_wave1', 'tc_wave2', 'tc_wave3', 'tc_wave2'][wf] : 'tc_wave1');
           mbody.scale.set(sxz*(spin ? Math.cos(spin) : 1), sy, 1);
           masc.position.y = 0.03 + y*0.35; masc.rotation.y = face + Math.sin(t0*0.9)*0.05;
         }
@@ -16138,7 +16225,7 @@ window.SignLogic = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 59;
+  var APP_VERSION = 60;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -16334,7 +16421,7 @@ window.SignLogic = (function(){
     coinBox.setAttribute('aria-label', C.t('coinsLbl') || 'Coins');
     if(screen === 'map'){
       titleMain.textContent = C.t('mapTitle');
-      titleSub.textContent = totalStars() + ' / ' + (totalStops()*3) + ' ' + C.t('stars');
+      titleSub.textContent = totalStars() + ' ' + C.t('stars');
       btnBack.hidden = false;
       btnBack.setAttribute('aria-label', C.t('home'));
       setArt(btnBack, 'home');
@@ -16382,6 +16469,7 @@ window.SignLogic = (function(){
     fails = fails || 0;
     return {
       coins:addCoins, spend:spend, toast:toast, tip:tip, refresh:refresh, stat:rewardEvent,
+      repaint:function(){ bgDirty = true; },
       t:C.t, firstTime:firstTime, fails:fails,
       ease:fails >= 4 ? 2 : fails >= 2 ? 1 : 0          // after two losses in a row the level quietly gets kinder
     };
@@ -16532,11 +16620,26 @@ window.SignLogic = (function(){
     out.push(''); out.push(JSON.stringify(L.slice(-200)));
     return out.join('\n');
   }
+  /* The next few stops' junction paintings, fetched ahead so a crossing level opens on its picture. */
+  function warmTraffic(from){
+    if(!window.TrafficArt) return;
+    // the crossing stops are counted along the route, so their junction paintings can take turns
+    if(!window.TrafficArt.ordinal) window.TrafficArt.ordinal = function(stop){
+      var k = 0, i; for(i = 1; i < stop; i++) if(gameFor(i) === 'traffic') k++; return k;
+    };
+    setTimeout(function(){
+      try {
+        var d = DISTRICTS[0], i;
+        for(i = from; i < Math.min(d.stops + 1, from + 6); i++) if(gameFor(i) === 'traffic'){ window.TrafficArt.warm(Places.forStop(i), i); break; }
+      } catch(e){}
+    }, 900);
+  }
   function goMap(scrollToStop){
     if(game && game.status === 'play') logPlay('quit');
     if(game && game.dispose) game.dispose();
     screen = 'map'; game = null; paused = false;
-    Places.leave(); hidePlace(); C.setMusic('calm');
+    Places.leave(); hidePlace(); C.setMusic('map');
+    warmTraffic(Math.max(1, C.save.reached));
     tip(null); layoutMap();
     if(scrollToStop){
       var want = map.bottom - stopY0(Math.min(scrollToStop, DISTRICTS[0].stops)) - G.H*0.42;
@@ -16579,7 +16682,7 @@ window.SignLogic = (function(){
     var level = mod.generate(n);
     var firstTime = !C.save.seenTut[id];               // stays true until this game is first won, so a retry still teaches
     screen = 'game'; gameStop = stop; paused = false; coachReset();
-    C.setMusic(id === 'run' ? 'run' : 'calm');
+    C.setMusic(id === 'run' ? 'run' : place && place.season === 'winter' ? 'snow' : 'calm');   // winter places get the jingly tune
     if(game && game.dispose) game.dispose();          // frees the old level's 3D scene
     game = mod.create(level, n, makeApi(firstTime, failsAt(stop)));
     game.isHard = !!(level.P && level.P.hard);
@@ -17837,8 +17940,9 @@ window.SignLogic = (function(){
     var rx = x + w - 16;
     c.textAlign = 'right'; c.fillStyle = '#3a4556';
     c.font = '18px "Fredoka", "Poppins Text", sans-serif';
-    c.fillText(all + '/' + DISTRICTS[0].stops, rx, y + 25);
-    var tw = c.measureText(all + '/' + DISTRICTS[0].stops).width;
+    var lvTxt = C.t('level') + ' ' + Math.max(1, C.save.reached);          // where the player is, not how long the tour is
+    c.fillText(lvTxt, rx, y + 25);
+    var tw = c.measureText(lvTxt).width;
     var fx = rx - tw - 18;
     c.fillStyle = '#8d6a48'; c.fillRect(fx, y + 12, 2.5, 22);
     c.fillStyle = Z.col; C.poly(c, [[fx + 2.5, y + 12], [fx + 15, y + 16.5], [fx + 2.5, y + 21]]); c.fill();
@@ -18220,12 +18324,14 @@ window.SignLogic = (function(){
     $('#hmCoins').innerHTML = '<i class="coin"></i>' + C.save.coins;
     $('#hmDist').textContent = C.t(d.nameKey);
     $('#hmDistSub').textContent = C.t(d.subKey);
-    $('#hmCount').innerHTML = '<b>' + doneStops + '</b><small>/' + d.stops + '</small>';
-    $('#hmCount').setAttribute('aria-label', doneStops + '/' + d.stops + ' ' + C.t('stopsDone'));
+    // the player's level only: how long the tour is stays a surprise
+    $('#hmCount').innerHTML = '<small>' + C.t('level') + ' </small><b>' + next + '</b>';
+    warmTraffic(next);
+    $('#hmCount').setAttribute('aria-label', C.t('level') + ' ' + next);
     // top left, opposite the coins: the player (their colour and initial) and their stars; opens the profile
-    $('#hmStars').innerHTML = avatarHTML() + starIcon() + '<b>' + totalStars() + '</b><small>/' + d.stops*3 + '</small>';
-    $('#hmStars').setAttribute('aria-label', C.t('profile') + ': ' + C.save.name + ' · ' + totalStars() + '/' + d.stops*3 + ' ★');
-    $('#hmBar').style.width = Math.round(doneStops/d.stops*100) + '%';
+    $('#hmStars').innerHTML = avatarHTML() + starIcon() + '<b>' + totalStars() + '</b>';
+    $('#hmStars').setAttribute('aria-label', C.t('profile') + ': ' + C.save.name + ' · ' + totalStars() + ' ★');
+    $('#hmBar').parentNode.hidden = true;
     // the road ahead: the stop just played, the next one, and what comes after
     var from = Math.max(1, Math.min(next - 1, d.stops - 5)), html = '';
     for(i = from; i < from + 6; i++){
@@ -18247,7 +18353,7 @@ window.SignLogic = (function(){
       esc((isFinale(next) ? C.t('finale') : gname) + (isHardStop(next) && !isFinale(next) ? ' · ' + C.t('hard') : '')) +
       ' · <span class="nb">' + esc(Places.name(Places.forStop(next))) + '</span>';     // a place name never breaks at its hyphen
     updateDailyTile(); updateRunTile();
-    $('#hmMapBtn').innerHTML = tileHTML(mapIcon(), '#2f6fe0', C.t('mapBtn'), doneStops + '/' + d.stops);
+    $('#hmMapBtn').innerHTML = tileHTML(mapIcon(), '#2f6fe0', C.t('mapBtn'), C.t('level') + ' ' + next);
     if(window.Rewards){
       var ms = window.Rewards.missions(), mdone = ms.filter(function(m){ return m.done; }).length, news = window.Rewards.hasNews(totalStars());
       $('#hmCard').innerHTML = tileHTML(goalIcon(), '#f2a20c', C.t('goals'), news ? C.t('newsLbl') : C.t('goalsSub').replace('{d}', mdone));
@@ -18396,8 +18502,9 @@ window.SignLogic = (function(){
      played from there (the app's file server does not know video files); until it plays, its
      first frame is shown. */
   var HOME_FILM = 'assets/ui/home_street.mp4', HOME_STILL = 'assets/ui/home_street.webp', filmURL = null, filmBad = false;
-  var TC_POSE = {tc_wave1:[1, 0.527], tc_wave2:[1, 0.528], tc_wave3:[1, 0.525], tc_cheer:[263/234, 0.488], tc_wink:[263/238, 0.518]};
-  var TC_SIZE = {tc_wave1:[339, 383], tc_wave2:[339, 383], tc_wave3:[339, 383], tc_cheer:[320, 383], tc_wink:[305, 383]};
+  var TC_POSE = {tc_wave1:[1, 0.527], tc_wave2:[1, 0.528], tc_wave3:[1, 0.525], tc_cheer:[263/234, 0.488]};
+  var TC_SIZE = {tc_wave1:[339, 383], tc_wave2:[339, 383], tc_wave3:[339, 383], tc_cheer:[320, 383]};
+  /* Don's call: the film keeps its own café people and car; no extra walkers on top. */
   function filmHome(box){
     box.classList.remove('is3d'); box.classList.add('isvid');
     var poses = Object.keys(TC_POSE);
@@ -18447,7 +18554,7 @@ window.SignLogic = (function(){
         t += dt;
         if(hop >= 0){ hop += dt; if(hop > 0.6) hop = -1; }
         var cyc = t % 7, wf = Math.floor(cyc/0.2) % 4;
-        show(hop >= 0 ? 'tc_cheer' : cyc > 6.1 ? 'tc_wink' : cyc < 1.6 ? ['tc_wave1', 'tc_wave2', 'tc_wave3', 'tc_wave2'][wf] : 'tc_wave1');
+        show(hop >= 0 ? 'tc_cheer' : cyc < 1.6 ? ['tc_wave1', 'tc_wave2', 'tc_wave3', 'tc_wave2'][wf] : 'tc_wave1');
         var y = hop >= 0 ? -Math.sin(Math.PI*hop/0.6)*0.25*th*H : 0, sq = hop >= 0 && hop < 0.08 ? 0.92 : 1;
         tc.style.transform = 'translateY(' + y.toFixed(1) + 'px) scaleY(' + sq + ')';
         if(v.paused && !reduceMotion && v.src && t > 0.5 && (t % 2) < dt) play();       // started again if the phone paused it
@@ -18600,7 +18707,7 @@ window.SignLogic = (function(){
       '<div class="pf-head">' + avatarHTML(true) + '<div class="pf-n"><b>' + esc(C.save.name) + '</b><small>' + esc(sinceText()) + '</small></div>' +
       '<button class="xbtn pf-edit" id="pfEdit" aria-label="' + C.t('editName') + '">' + ic('pen') + '</button></div>' +
       '<div class="rboard pf-stats">' +
-        tile(done + '<small>/' + d.stops + '</small>', C.t('stLevels')) + tile(totalStars() + '<small>/' + d.stops*3 + '</small>', C.t('stStars')) +
+        tile(done, C.t('stLevels')) + tile(totalStars(), C.t('stStars')) +
         tile('<i class="coin sm"></i>' + C.save.coins, C.t('stCoins')) + tile((C.save.runBest || 0) + ' m', C.t('stBmx')) +
         tile(playTime(C.save.playS), C.t('stTime')) + tile(streakNow(), C.t('stStreak')) +
       '</div>' +
@@ -19474,6 +19581,7 @@ window.SignLogic = (function(){
   /* test hook: lets an automated player drive the game without the UI */
   window.__detour = {
     calm:function(on){ C.save.calm = !!on; applyCalm(); },
+    stops:function(){ return totalStops(); },          // the tour's length (no longer shown to players)
     render:render,
     G:function(){ return G; },
     homeArt:function(){ return homeArt; },
