@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#2e3d78">
 <title>Détour! Montréal</title>
 <!-- the game's fonts travel with it (SIL Open Font Licence, see assets/fonts), so text looks the same
@@ -1146,12 +1146,12 @@ button:focus-visible{ outline-color:var(--pp-lav-ink); }
 /* ---- the painted kit (assets/ui), switched on once its pictures load ---- */
 .uikit .coin, .uikit .coin.sm{ background:url(assets/ui/icon_coin.webp) center/contain no-repeat; box-shadow:none; border-radius:0; }
 .uikit .rwc .rib{ height:auto; margin:-64px -30px -4px; }
-.uikit .rwc .rib b{ height:98px; line-height:76px; padding:0 46px; border:0; outline:0; border-radius:0; box-shadow:none; overflow:visible;
-  background:url(assets/ui/ribbon_blue.webp) center/100% 100% no-repeat; font-size:27px;
-  -webkit-text-stroke:1.6px #1b4a8a; text-shadow:0 3px 0 #1b4a8a; filter:drop-shadow(0 6px 5px rgba(30,40,80,.22)); }
-.uikit .rwc .rib b.long{ font-size:22px; }
-.uikit .rwc.red .rib b{ background-image:url(assets/ui/ribbon_red.webp); -webkit-text-stroke-color:#7a1424; text-shadow:0 3px 0 #7a1424; }
-.uikit .rwc.green .rib b{ background-image:url(assets/ui/ribbon_green.webp); -webkit-text-stroke-color:#145a24; text-shadow:0 3px 0 #145a24; }
+.uikit .rwc .rib b{ height:98px; line-height:94px; padding:0 52px; border:0; outline:0; border-radius:0; box-shadow:none; overflow:visible;
+  background:url(assets/ui/ribbon_blue.webp) center/100% auto no-repeat; font-size:25px;
+  -webkit-text-stroke:1.4px #3a6a9a; text-shadow:0 2px 0 #3a6a9a; filter:drop-shadow(0 5px 4px rgba(60,40,60,.2)); }
+.uikit .rwc .rib b.long{ font-size:20px; }
+.uikit .rwc.red .rib b{ background-image:url(assets/ui/ribbon_red.webp); -webkit-text-stroke-color:#a2443a; text-shadow:0 3px 0 #a2443a; }
+.uikit .rwc.green .rib b{ background-image:url(assets/ui/ribbon_green.webp); -webkit-text-stroke-color:#4a7a44; text-shadow:0 3px 0 #4a7a44; }
 .uikit .rwc .rib::before, .uikit .rwc .rib::after{ display:none; }
 .uikit .rwc .rib i{ width:88px; height:88px; top:-34px; }
 .uikit .rwc .rib i.l{ left:-30px; }
@@ -1201,11 +1201,58 @@ button:focus-visible{ outline-color:var(--pp-lav-ink); }
 #placeTag b{ white-space:nowrap; display:inline-block; max-width:100%; overflow:hidden; text-overflow:ellipsis; vertical-align:bottom; margin-right:7px; }   /* nor the place's own name */
 #placeTag .ar{ margin-left:0; }                                               /* the gap rides on the name, so a district on its own line starts flush */
 @media (max-height: 700px){ .wphoto{ max-width:220px; margin-bottom:8px; } }   /* the win card keeps both buttons on a short screen */
+
+/* v61: Don's clay tokens. The token has its own cream rim and shadow, so no white ring; the stop
+   you play next gets a soft coral halo instead of the bright orange one. */
+.rt img.pi{ box-shadow:none; border-radius:0; }
+.rt.now img.pi{ width:50px; height:50px; margin-top:-5px; border-radius:50%; box-shadow:0 0 0 2px #fff6ec, 0 0 0 5px #f6a98a; animation:rtPulseT 1.6s ease-in-out infinite; }
+@keyframes rtPulseT{ 50%{ box-shadow:0 0 0 2px #fff6ec, 0 0 0 9px rgba(246,169,138,.3); } }
+.rt.done img.pi{ opacity:.7; filter:saturate(.6); }
+.pl-ic img.pi{ width:54px; height:54px; box-shadow:none; border-radius:0; margin:-3px; }
+.hm-tile .ti.tok{ width:38px; height:38px; background:none !important; box-shadow:none; border-radius:0; }
+.hm-tile .ti.tok img{ width:38px; height:38px; display:block; }
+.card .introic.clayart{ width:auto; height:104px; max-width:150px; object-fit:contain; filter:none; margin:0 auto 10px; }
+.card .introic.clayart.tok{ width:104px; }
+/* v61: line icons in clay (see #clayIc in the page): a touch thicker, so the coil reads */
+.card .ic, .boost svg, .iconbtn svg, .xbtn .ic, .tabs .ic, .lrow .ic, .mbtn .ic, .qbtn .ic{ filter:url(#clayIc); stroke-width:2.7; overflow:visible; }
+/* v61: Don's clay star */
+.star.cs{ width:46px; height:46px; object-fit:contain; fill:none; filter:grayscale(1) brightness(1.15) opacity(.35); }
+.star.cs.on{ filter:drop-shadow(0 3px 2px rgba(80,50,20,.25)); }
+.ic.cstar{ object-fit:contain; }
+/* the play card's level number keeps to one line, even at level 225 */
+.pl-t b{ font-size:25px; letter-spacing:.6px; white-space:nowrap; }
+
+/* ---- v61: the player's clay menu buttons and booster objects (sheets 4 and 12) ----
+   The booster buttons hold little clay objects instead of line drawings; the bottom bar's
+   restart and the settings close button are the same cream clay squares as back and pause. */
+.boost .bimg{ width:32px; height:32px; flex:none; object-fit:contain; display:block;
+  filter:drop-shadow(0 1px 1px rgba(60,40,30,.18)); }
+.boost.on .bimg{ filter:drop-shadow(0 0 3px rgba(255,255,255,.9)); }
+.btn .bimg.in{ width:26px; height:26px; object-fit:contain; display:inline-block; vertical-align:-7px; margin:-4px 7px -4px -2px; }
+#bar .iconbtn.painted img{ width:48px; height:48px; }
+.xbtn.painted{ background:none; border:0; box-shadow:none; width:44px; height:44px; top:10px; right:6px; overflow:visible; }
+.xbtn.painted img{ width:44px; height:44px; display:block; filter:drop-shadow(0 2px 2px rgba(40,30,60,.2)); }
+.xbtn.painted:active{ box-shadow:none; transform:translateY(2px) scale(.96); }
 </style>
 <script src="lib/three.min.js"></script>
 <script src="lib/GLTFLoader.js"></script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <!-- v61: line icons as rolled clay: lit from the top left, darker underneath, a small soft shadow -->
+  <filter id="clayIc" x="-25%" y="-25%" width="150%" height="160%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="0.7" result="b"/>
+    <feDiffuseLighting in="b" surfaceScale="2.4" diffuseConstant="1.15" lighting-color="#ffffff" result="d"><feDistantLight azimuth="225" elevation="48"/></feDiffuseLighting>
+    <feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.12" k2="0" k3="0" k4="0" result="shade"/>
+    <feSpecularLighting in="b" surfaceScale="2.4" specularConstant="0.55" specularExponent="18" lighting-color="#fff6ec" result="s"><feDistantLight azimuth="225" elevation="52"/></feSpecularLighting>
+    <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+    <feComposite in="shade" in2="s2" operator="arithmetic" k1="0" k2="1" k3="0.7" k4="0" result="lit"/>
+    <feComposite in="lit" in2="SourceAlpha" operator="in" result="lit2"/>
+    <feOffset in="SourceAlpha" dy="1.1" result="o"/><feGaussianBlur in="o" stdDeviation="0.7" result="ob"/>
+    <feFlood flood-color="#3a2030" flood-opacity=".28"/><feComposite in2="ob" operator="in" result="sh"/>
+    <feMerge><feMergeNode in="sh"/><feMergeNode in="lit2"/></feMerge>
+  </filter>
+</defs></svg>
 <div id="splash" aria-hidden="true">
   <div class="sp-bg"></div>
   <div class="sp-inner">
@@ -3108,7 +3155,7 @@ window.Core = (function(){
       restoreBad:'That code does not look right. Check that you copied all of it.', restoreQ:'Replace your progress with the one in this code?',
       restoreOk:'Progress restored', profileSub:'Your name, colour and stats',
       updCheck:'Check for updates', updSub:'New versions download by themselves', updBusy:'Downloading the new version…',
-      updReady:'Update downloaded. It starts the next time you open the game.', updNone:'You have the newest version',
+      updReady:'Update ready! Close the game completely (swipe it away from your recent apps), then open it again.', updNone:'You have the newest version',
       updApp:'This update needs the new app. Install it from the download page.', updFail:'Could not check right now. Try again later.',
       updDone:'Updated to version {v}',
       safeMode:'The game closed unexpectedly last time, so it now uses lighter graphics to stay steady. You can change this in Settings, Display.',
@@ -3234,7 +3281,7 @@ window.Core = (function(){
       restoreBad:'Ce code ne semble pas valide. Vérifie que tu l’as copié en entier.', restoreQ:'Remplacer ta partie par celle de ce code?',
       restoreOk:'Partie restaurée', profileSub:'Ton nom, ta couleur et tes stats',
       updCheck:'Chercher une mise à jour', updSub:'Les nouvelles versions arrivent toutes seules', updBusy:'Téléchargement de la nouvelle version…',
-      updReady:'Mise à jour téléchargée. Elle commence à la prochaine ouverture du jeu.', updNone:'Tu as la version la plus récente',
+      updReady:'Mise à jour prête! Ferme complètement le jeu (glisse-le hors des applis récentes), puis rouvre-le.', updNone:'Tu as la version la plus récente',
       updApp:'Cette mise à jour demande la nouvelle appli. Installe-la depuis la page de téléchargement.', updFail:'Impossible de vérifier pour l’instant. Réessaie plus tard.',
       updDone:'Mis à jour : version {v}',
       safeMode:'Le jeu s’est fermé d’un coup la dernière fois : il utilise maintenant des graphismes plus légers pour rester stable. Tu peux changer ça dans Réglages, Affichage.',
@@ -3365,7 +3412,7 @@ window.Core = (function(){
     // the player: a name (a fun one until they pick their own), a colour, since when, and time played (seconds)
     name:'', named:0, avatar:-1, since:'', playS:0,
     // when this save was written (to pick the newest copy), and how much lighter the graphics run after unexpected closes
-    ts:0, safe:0, crashes:[], exitSeen:0, exits:[],
+    ts:0, safe:0, safeFix61:0, crashes:[], exitSeen:0, exits:[],
     // gift chests on the map already opened, by the stop that closes their zone
     chests:{}
   };
@@ -3877,6 +3924,69 @@ window.Core = (function(){
     if(pat){ c.globalAlpha = Math.min(1, 0.6*k); c.fillStyle = pat; c.fill(); }
     c.restore();
   }
+  /* ---- clay surfaces for the game boards (v61) ----
+     A sheet of clay laid flat: its colour, a little light from the top, the grain pressed in. */
+  function clayFlat(c, x, y, w, h, col, k){
+    k = k == null ? 1 : k;
+    c.save();
+    if(col){ c.fillStyle = col; c.fillRect(x, y, w, h); }
+    var g = c.createLinearGradient(0, y, 0, y + h);
+    g.addColorStop(0, 'rgba(255,255,255,' + 0.12*k + ')'); g.addColorStop(0.5, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(60,30,20,' + 0.1*k + ')');
+    c.fillStyle = g; c.fillRect(x, y, w, h);
+    var pat = grainPattern(c);
+    if(pat){ c.globalAlpha = 0.6*k; c.fillStyle = pat; c.fillRect(x, y, w, h); }
+    c.restore();
+  }
+  /* A slab of clay standing up from what it sits on: a soft shadow, its colour, the light on its top
+     edge and the shade along its bottom, the grain. o: lift (px it stands up), k (shading), rim. */
+  function claySlab(c, x, y, w, h, r, col, o){
+    o = o || {};
+    var lift = o.lift == null ? 4 : o.lift;
+    c.save();
+    if(lift > 0){ c.shadowColor = o.shadow || 'rgba(40,24,30,.3)'; c.shadowBlur = lift*3; c.shadowOffsetY = lift; }
+    c.fillStyle = col; rrect(c, x, y, w, h, r); c.fill();
+    c.restore();
+    rrect(c, x, y, w, h, r); clayShade(c, x, y, w, h, o.k == null ? 0.6 : o.k);
+    c.save(); rrect(c, x, y, w, h, r); c.clip();
+    var lw = Math.max(2, Math.min(r, 10)*0.45);
+    c.lineWidth = lw*2; c.strokeStyle = 'rgba(255,255,255,' + (o.rim == null ? 0.32 : o.rim) + ')';
+    rrect(c, x, y + lw*0.9, w, h + lw*4, r); c.stroke();                    // only the top edge shows, inside
+    c.strokeStyle = 'rgba(50,26,20,' + (o.rim == null ? 0.16 : o.rim*0.5) + ')';
+    rrect(c, x, y - lw*4, w, h + lw*3.1, r); c.stroke();                    // and a darker lip at the bottom
+    c.restore();
+  }
+  /* A hollow pressed into the clay: its colour, and the shadow its upper edge casts inside it. */
+  function clayWell(c, x, y, w, h, r, col, o){
+    o = o || {};
+    c.save();
+    rrect(c, x, y, w, h, r); if(col){ c.fillStyle = col; c.fill(); }
+    c.clip();
+    var pat = grainPattern(c);
+    if(pat){ c.globalAlpha = 0.5; c.fillStyle = pat; c.fillRect(x, y, w, h); c.globalAlpha = 1; }
+    c.shadowColor = o.shadow || 'rgba(30,18,24,.5)'; c.shadowBlur = o.blur || 12; c.shadowOffsetY = o.depth == null ? 5 : o.depth;
+    c.lineWidth = 24; c.strokeStyle = '#000';
+    rrect(c, x - 12, y - 12, w + 24, h + 24, r + 12); c.stroke();
+    c.restore();
+  }
+  /* A painted line as a thin rolled strip of clay: its shadow, its colour, a sheen along its top.
+     pts: [[x, y], ...]; dash: [length, gap] (the round ends are allowed for). */
+  function clayLine(c, pts, col, w, dash){
+    c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+    if(dash) c.setLineDash([Math.max(0.1, dash[0] - w), dash[1] + w]);
+    function path(dy){ c.beginPath(); pts.forEach(function(p, i){ if(i) c.lineTo(p[0], p[1] + dy); else c.moveTo(p[0], p[1] + dy); }); }
+    path(w*0.42); c.strokeStyle = 'rgba(30,18,24,.3)'; c.lineWidth = w; c.stroke();
+    path(0); c.strokeStyle = col; c.lineWidth = w; c.stroke();
+    path(-w*0.2); c.strokeStyle = 'rgba(255,255,255,.42)'; c.lineWidth = Math.max(0.8, w*0.32); c.stroke();
+    c.restore();
+  }
+  /* The same, around a rounded box (a kerb or a painted border). */
+  function clayRim(c, x, y, w, h, r, col, lw){
+    c.save(); c.lineJoin = 'round';
+    rrect(c, x, y + lw*0.45, w, h, r); c.strokeStyle = 'rgba(30,18,24,.28)'; c.lineWidth = lw; c.stroke();
+    rrect(c, x, y, w, h, r); c.strokeStyle = col; c.lineWidth = lw; c.stroke();
+    rrect(c, x, y - lw*0.2, w, h, r); c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = Math.max(0.8, lw*0.3); c.stroke();
+    c.restore();
+  }
   /* A ball of clay: a soft shadow, the colour, a round sheen and a darker underside. */
   function clayBall(c, x, y, r, fill, deep){
     c.fillStyle = 'rgba(20,14,10,.22)'; c.beginPath(); c.ellipse(x + r*0.12, y + r*0.2, r*1.02, r*0.96, 0, 0, Math.PI*2); c.fill();
@@ -3947,8 +4057,54 @@ window.Core = (function(){
     c.fillStyle = 'rgba(255,255,255,.25)'; poly(c,[[x-hwTop*.4,top+1],[x-hwBot*.55,bot],[x-hwBot*.25,bot],[x+hwTop*.2,top+1]]); c.fill();
     poly(c,[[x-hwBot,bot],[x-hwTop,top],[x+hwTop,top],[x+hwBot,bot]]); clayShade(c, x-hwBot, top, hwBot*2, bot-top, .8);
   }
-  function drawCommuter(c,x,y,ci,skin,s){
+  /* Small pictures from assets/ui, loaded the first time they are asked for: null until they
+     arrive (and for good if one cannot load), so whoever asks draws its fallback meanwhile. */
+  var UI_IMG = {}, UI_LISTEN = [];
+  function onUiImg(f){ UI_LISTEN.push(f); }               // told when one arrives (a cached background repaints)
+  function uiImg(name){
+    var e = UI_IMG[name];
+    if(!e){
+      e = UI_IMG[name] = {img:null, bad:false};
+      try { var im = new Image(); im.onload = function(){ e.img = im; UI_LISTEN.forEach(function(f){ try { f(name); } catch(err){} }); }; im.onerror = function(){ e.bad = true; }; im.src = 'assets/ui/' + name + '.webp'; }
+      catch(err){ e.bad = true; }
+    }
+    return e.img;
+  }
+  /* The player's clay passengers (assets/ui/folk_clay.webp, sheet 14): eight people in white coats,
+     toques and mittens. The top row of the picture holds those white parts as shading, tinted here
+     in the passenger's colour; the row below holds the rest (faces, hair, boots, a bag, a cane).
+     Each person in each colour is made once and kept. Until the picture arrives, the drawn ones. */
+  // the bus level's pieces (sheets 14 and 15), asked for at once so they are in before the first level
+  ['folk_clay', 'bc_plaque', 'bc_sign', 'bc_lock', 'bc_cone', 'bc_snow'].forEach(function(n){ uiImg(n); });
+  var FOLK_BOX = [[4, 4, 65, 120], [73, 4, 63, 120], [140, 4, 66, 120], [210, 4, 62, 120], [276, 4, 65, 120],
+                  [345, 4, 68, 120], [417, 4, 65, 120], [486, 4, 70, 120]], FOLK_DY = 124, FOLK_TINT = {};
+  function folkSprite(pi, ci){
+    var key = pi + ':' + ci;
+    if(FOLK_TINT[key]) return FOLK_TINT[key];
+    var im = uiImg('folk_clay'); if(!im) return null;
+    var b = FOLK_BOX[pi], cv = document.createElement('canvas'); cv.width = b[2]; cv.height = b[3];
+    var x = cv.getContext('2d');
+    x.drawImage(im, b[0], b[1], b[2], b[3], 0, 0, b[2], b[3]);                       // the white parts' shading
+    x.globalCompositeOperation = 'multiply'; x.fillStyle = COLORS[ci].c; x.fillRect(0, 0, b[2], b[3]);
+    x.globalCompositeOperation = 'destination-in'; x.drawImage(im, b[0], b[1], b[2], b[3], 0, 0, b[2], b[3]);
+    x.globalCompositeOperation = 'source-over'; x.drawImage(im, b[0], b[1] + FOLK_DY, b[2], b[3], 0, 0, b[2], b[3]);
+    return (FOLK_TINT[key] = cv);
+  }
+  /* A passenger standing at x,y (their feet), in colour ci; pid picks which of the eight people
+     (without one, their skin tone does). */
+  function drawCommuter(c,x,y,ci,skin,s,pid){
     var col = COLORS[ci];
+    var pi = pid != null ? ((pid % 8) + 8) % 8 : (Math.max(0, SKINS.indexOf(skin))*3 + ci) % 8;
+    var sp = folkSprite(pi, ci);
+    if(sp){
+      var hh = 31, ww = hh*sp.width/sp.height;
+      c.save(); c.translate(x,y); c.scale(s,s);
+      c.fillStyle = 'rgba(30,20,30,.2)'; c.beginPath(); c.ellipse(0.6,0,ww*0.36,2.2,0,0,Math.PI*2); c.fill();
+      c.drawImage(sp, -ww/2, -hh + 0.8, ww, hh);
+      if(save.symbols) symbolMark(c, col.shape, 0, -10.5, 3.1);
+      c.restore();
+      return;
+    }
     c.save(); c.translate(x,y); c.scale(s,s);
     c.fillStyle = 'rgba(15,22,34,.22)'; c.beginPath(); c.ellipse(0,0,6.2,2.2,0,0,Math.PI*2); c.fill();
     c.fillStyle = '#2b3342'; c.fillRect(-3.8,-6.5,3,6.3); c.fillRect(.8,-6.5,3,6.3);
@@ -3959,6 +4115,16 @@ window.Core = (function(){
     c.beginPath(); c.arc(0,-27.6,2.1,0,Math.PI*2); c.fillStyle = '#fff'; c.fill(); c.lineWidth = .8; c.strokeStyle = col.d; c.stroke();
     if(save.symbols) symbolMark(c, col.shape, 0, -11.3, 3.1);
     c.restore();
+  }
+  /* A picture stretched into a box with its corners kept as they are (a sign board, a plaque):
+     k is the corner's size in the picture, d in the box. */
+  function nineSlice(c, im, sx, sy, sw, sh, x, y, w, h, k, d){
+    var xs = [sx, sx + k, sx + sw - k, sx + sw], ys = [sy, sy + k, sy + sh - k, sy + sh];
+    var xd = [x, x + d, x + w - d, x + w], yd = [y, y + d, y + h - d, y + h];
+    for(var j = 0; j < 3; j++) for(var i = 0; i < 3; i++){
+      if(xd[i + 1] - xd[i] <= 0 || yd[j + 1] - yd[j] <= 0) continue;
+      c.drawImage(im, xs[i], ys[j], xs[i + 1] - xs[i], ys[j + 1] - ys[j], xd[i] - 0.25, yd[j] - 0.25, xd[i + 1] - xd[i] + 0.5, yd[j + 1] - yd[j] + 0.5);
+    }
   }
   function drawArrow(c,cx,cy,L,h,fill,edge){
     var hw = h/2, sh = h*.22; L = Math.max(L, h*1.05);
@@ -4272,9 +4438,8 @@ window.Core = (function(){
       '<path d="M-9 -9 L9 -9 L11 -2 L-11 -2 Z" fill="#fff"/></g>' +
       '</svg>';
   }
-  function starSVG(filled){
-    return '<svg class="star' + (filled ? ' on' : '') + '" viewBox="0 0 24 24" aria-hidden="true">' +
-      '<path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg>';
+  function starSVG(filled){                                     // (v61: Don's clay star; an empty one is the same star, faded)
+    return '<img class="star cs' + (filled ? ' on' : '') + '" alt="" src="assets/ui/icon_star.webp">';
   }
 
   /* ---------- snow ---------- */
@@ -4393,8 +4558,8 @@ window.Core = (function(){
     sfx:sfx, haptic:haptic,
     clamp:clamp, easeInOut:easeInOut, easeOutBack:easeOutBack, easeOutCubic:easeOutCubic, trapez:trapez, lerpAngle:lerpAngle,
     rrect:rrect, poly:poly, fitText:fitText, popText:popText, fontsReady:fontsReady, pastelRGB:pastelRGB, softHex:softHex, isSoft:isSoft,
-    funName:funName, cleanName:cleanName, AVATARS:AVATARS, exportCode:exportCode, readCode:readCode, importCode:importCode, fromBackup:function(){ return fromBackup; }, clayShade:clayShade, clayBall:clayBall, claySnake:claySnake, grainCanvas:grainCanvas, shapePath:shapePath, symbolMark:symbolMark,
-    drawCone:drawCone, drawCommuter:drawCommuter, drawArrow:drawArrow, drawSign:drawSign, drawSignEdge:drawSignEdge,
+    funName:funName, cleanName:cleanName, AVATARS:AVATARS, exportCode:exportCode, readCode:readCode, importCode:importCode, fromBackup:function(){ return fromBackup; }, clayShade:clayShade, grainPattern:grainPattern, clayFlat:clayFlat, claySlab:claySlab, clayWell:clayWell, clayLine:clayLine, clayRim:clayRim, clayBall:clayBall, claySnake:claySnake, grainCanvas:grainCanvas, shapePath:shapePath, symbolMark:symbolMark,
+    drawCone:drawCone, drawCommuter:drawCommuter, uiImg:uiImg, onUiImg:onUiImg, nineSlice:nineSlice, drawArrow:drawArrow, drawSign:drawSign, drawSignEdge:drawSignEdge,
     coneSVG:coneSVG, conePose:conePose, starSVG:starSVG, landmarkSVG:landmarkSVG, homeSVG:homeSVG,
     makeSnow:makeSnow, stepSnow:stepSnow, drawSnow:drawSnow,
     season:season, seasonId:seasonId, SEASONS:SEASONS, setPlaceSeason:setPlaceSeason
@@ -5091,7 +5256,8 @@ window.Core = (function(){
     var tall = p && p.style === 'glass', xx;
     for(i = 0, xx = x - 10; o.far !== false && xx < x + w; i++){
       var bw = 18 + hash(i + 9)*26, bh = h*(tall ? 0.2 + hash(i*2)*0.32 : 0.1 + hash(i*2)*0.16);
-      c.fillStyle = farCol; c.fillRect(xx, horizon - bh, bw, bh + 2);
+      c.fillStyle = farCol; C.rrect(c, xx, horizon - bh, bw, bh + 6, Math.min(5, bw*0.2)); c.fill();     // soft clay blocks
+      c.fillStyle = 'rgba(255,255,255,.1)'; c.fillRect(xx + 1, horizon - bh + 2, bw*0.35, bh);
       if(m.glow >= 0.8){ c.fillStyle = 'rgba(255,217,138,.55)'; for(var wy2 = horizon - bh + 4; wy2 < horizon - 3; wy2 += 6) for(var wx2 = xx + 3; wx2 < xx + bw - 3; wx2 += 6) if(hash(wx2*0.3 + wy2) < 0.25) c.fillRect(wx2, wy2, 2, 3); }
       xx += bw + 2;
     }
@@ -5123,6 +5289,9 @@ window.Core = (function(){
       drawRow(c, x, base, w, nearH, (p && p.style) || 'triplex', m, (p && p.id ? p.id.length : 0) + (o.seed || 0));
       c.fillStyle = o.ground || sn.ground; c.fillRect(x, base - 2, w, 2);
     }
+    // v61: until Don paints this place, the drawn picture is finished like clay: the grain pressed
+    // in, light from the top left, a little shade at the bottom
+    if(C.clayFlat) C.clayFlat(c, x, y, w, h, null, 0.85);
     c.restore();
   }
 
@@ -5130,10 +5299,16 @@ window.Core = (function(){
   function drawPlaque(c, cx, cy, maxW, ph, name, word){
     c.save();
     c.font = Math.round(ph*0.42) + 'px "Fredoka", "Poppins Text", sans-serif';
-    var pw = Math.min(maxW, Math.max(120, c.measureText(name).width + 34)), px = cx - pw/2, py = cy - ph/2;
-    c.fillStyle = 'rgba(0,0,0,.28)'; C.rrect(c, px + 2, py + 3, pw, ph, 10); c.fill();
-    c.fillStyle = '#1b2331'; C.rrect(c, px, py, pw, ph, 10); c.fill();
-    c.strokeStyle = '#e9eef5'; c.lineWidth = 2; C.rrect(c, px + 3, py + 3, pw - 6, ph - 6, 8); c.stroke();
+    var pw = Math.min(maxW, Math.max(120, c.measureText(name).width + 44)), px = cx - pw/2, py = cy - ph/2;
+    var im = C.uiImg && C.uiImg('bc_plaque');                    // the player's clay station board (sheet 15), stretched with its corners kept
+    if(im){
+      c.fillStyle = 'rgba(30,20,40,.24)'; C.rrect(c, px + 2, py + 3, pw, ph, 10); c.fill();
+      C.nineSlice(c, im, 0, 0, im.width, im.height, px, py, pw, ph, 50, Math.min(ph*0.2, pw*0.12));   // a thin border, so both lines fit
+    } else {
+      c.fillStyle = 'rgba(0,0,0,.28)'; C.rrect(c, px + 2, py + 3, pw, ph, 10); c.fill();
+      c.fillStyle = '#1b2331'; C.rrect(c, px, py, pw, ph, 10); c.fill();
+      c.strokeStyle = '#e9eef5'; c.lineWidth = 2; C.rrect(c, px + 3, py + 3, pw - 6, ph - 6, 8); c.stroke();
+    }
     c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.font = '800 ' + Math.max(7, Math.round(ph*0.22)) + 'px "Poppins Text", sans-serif';
     c.fillText(word || 'Métro', cx, py + ph*0.3);
@@ -6907,7 +7082,9 @@ window.SignLogic = (function(){
               delay:.12 + minY*.045 + srng()*.05, path:null, onDone:null};
     });
     var queue = gen.queue.map(function(c){
-      return {c:c, skin:C.SKINS[Math.floor(srng()*C.SKINS.length)], x:0, y:0, ph:srng()*6.28};
+      var q = {c:c, skin:C.SKINS[Math.floor(srng()*C.SKINS.length)], x:0, y:0, ph:srng()*6.28};
+      q.pid = Math.floor(q.ph*1.2732) % 8;              // which of the eight clay people (no extra draw, so levels stay the same)
+      return q;
     });
 
     S = {
@@ -6985,15 +7162,20 @@ window.SignLogic = (function(){
           if(pv.ready) lot3d.painted('v' + v.id, v.type, C.COLORS[v.color], v.L*G.cell - 6, G.cell - 8);
           else lot3d.vehicle('v' + v.id, v.type, C.COLORS[v.color], v.L*G.cell - 6, G.cell - 8);
         });
-        S.cones.forEach(function(cn, i){
-          if(KN) lot3d.add('c' + i, KN.cone(G.cell*0.82));
-          else lot3d.cone('c' + i, G.cell*0.8);
-        });
+        // the cones: the player's clay cone seen from above (sheet 15) once its picture is in
+        var pc = window.Kit3D.fronts().bcone || {};
+        if(!pc.ready && !pc.bad && !S.coneWait){
+          S.coneWait = true;
+          window.Kit3D.whenPainted('bcone', function(){ if(lot3d && S.vehicles.length) build3d(); });
+        }
+        function cone3d(id, size){
+          if(pc.ready && lot3d.paintedCone(id, size*1.06)) return;
+          if(KN) lot3d.add(id, KN.cone(size));
+          else lot3d.cone(id, size*0.98);
+        }
+        S.cones.forEach(function(cn, i){ cone3d('c' + i, G.cell*0.82); });
         S.zones.forEach(function(z, zi){
-          z.cells.forEach(function(cn, j){
-            if(KN) lot3d.add('z' + zi + '_' + j, KN.cone(G.cell*0.72));
-            else lot3d.cone('z' + zi + '_' + j, G.cell*0.7);
-          });
+          z.cells.forEach(function(cn, j){ cone3d('z' + zi + '_' + j, G.cell*0.72); });
         });
       } catch(e){ lot3d = null; }
     }
@@ -7227,7 +7409,7 @@ window.SignLogic = (function(){
       }
       if(!best) return;
       S.queue.shift(); best.reserved++;
-      S.flyers.push({c:front.c, skin:front.skin, x0:front.x, y0:front.y, v:best, t:0, T:.24});
+      S.flyers.push({c:front.c, skin:front.skin, pid:front.pid, x0:front.x, y0:front.y, v:best, t:0, T:.24});
       if(best.reserved === best.cap) S.bays[best.bay] = null;
       S.boardTimer = .07; C.sfx.board(best.reserved);
     }
@@ -7246,6 +7428,8 @@ window.SignLogic = (function(){
 
     /* ---------- drawing ---------- */
     function snowMound(c, x, y, r){
+      var sw = C.uiImg('bc_snow');
+      if(sw){ var w0 = r*2.5, h0 = w0*sw.height/sw.width; c.drawImage(sw, x - w0/2, y - h0*0.72, w0, h0); return; }   // the player's clay snow (sheet 15)
       c.fillStyle = '#d6e2ee'; c.beginPath(); c.arc(x+2, y+2, r, Math.PI, 0); c.fill();
       c.fillStyle = '#f9fcff'; c.beginPath(); c.arc(x, y, r, Math.PI, 0); c.fill();
     }
@@ -7293,41 +7477,43 @@ window.SignLogic = (function(){
     }
     function drawSlot(c, i){
       var cx = G.bayX[i], w = G.slotW - 8, x = cx - w/2, y = G.bayTop + 8, h = G.bayDepth - 10;
-      c.fillStyle = 'rgba(255,255,255,.05)'; C.rrect(c, x, y, w, h, 6); c.fill();
-      c.strokeStyle = 'rgba(255,255,255,.78)'; c.lineWidth = 2;
-      c.beginPath(); c.moveTo(x, y+h); c.lineTo(x, y+5); c.quadraticCurveTo(x, y, x+5, y);
-      c.lineTo(x+w-5, y); c.quadraticCurveTo(x+w, y, x+w, y+5); c.lineTo(x+w, y+h); c.stroke();
-      c.fillStyle = 'rgba(255,255,255,.3)'; c.font = '12px "Fredoka", "Poppins Text", sans-serif';
+      C.clayWell(c, x, y, w, h, 8, 'rgba(255,255,255,.04)', {blur:8, depth:3, shadow:'rgba(20,12,18,.35)'});
+      C.clayLine(c, [[x, y + h], [x, y + 6], [x + 6, y], [x + w - 6, y], [x + w, y + 6], [x + w, y + h]], CREAM, 2.6);
+      c.fillStyle = 'rgba(255,246,232,.34)'; c.font = '12px "Fredoka", "Poppins Text", sans-serif';
       c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillText('BUS', cx, y + h - 6);
     }
+    /* v61: the whole lot is modelled in clay, in the warm greys of Don's paintings: a sheet of
+       asphalt, the parking area pressed into it, and every painted line a thin rolled strip. */
+    var CREAM = '#f6ecdc', ASPH = '#5d5862', LOT = '#6b6570', BAYS = '#57525c', PAVE = '#ddd5cf', BUTTER = '#f2c66a';
     function paintStatic(c){
       var W = G.W, H = G.H;
-      c.fillStyle = '#e7eef6'; c.fillRect(0, 0, W, H);
+      C.clayFlat(c, 0, 0, W, H, '#ece4dc', 0.7);
       drawStation(c);
-      c.fillStyle = '#d4dce6'; c.fillRect(0, G.walkTop, W, G.walkH);
-      c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 1;
-      for(var x = 0; x < W; x += 30) line(c, x+.5, G.walkTop, x+.5, G.walkBottom);
+      C.clayFlat(c, 0, G.walkTop, W, G.walkH, PAVE, 0.9);                    // the platform: pale paving stones
+      c.strokeStyle = 'rgba(120,96,90,.2)'; c.lineWidth = 1.2;
+      for(var x = 0; x < W; x += 30) line(c, x+.5, G.walkTop + 2, x+.5, G.walkBottom - 4);
       line(c, 0, G.walkTop + G.walkH/2, W, G.walkTop + G.walkH/2);
-      c.fillStyle = '#f2c94c'; c.fillRect(0, G.walkBottom - 3, W, 3);
-      c.fillStyle = '#b3bfcc'; c.fillRect(0, G.walkBottom, W, 4);
-      c.fillStyle = '#47505f'; c.fillRect(0, G.bayTop, W, G.bayDepth);
-      c.fillStyle = '#3c4452';
-      c.fillRect(0, G.lotY - G.roadW, W, G.roadW);
-      c.fillRect(G.lotX - G.roadW, G.lotY, G.roadW, G.lotH + G.roadW);
-      c.fillRect(G.lotX + G.lotW, G.lotY, G.roadW, G.lotH + G.roadW);
-      c.fillRect(G.lotX - G.roadW, G.lotY + G.lotH, G.lotW + 2*G.roadW, G.roadW);
-      for(var i = 0; i < 5; i++) drawSlot(c, i);
-      c.save(); c.strokeStyle = 'rgba(245,200,70,.8)'; c.lineWidth = 2; c.setLineDash([10,9]);
-      line(c, 0, G.topRoadY, W, G.topRoadY);
-      line(c, G.leftRoadX, G.lotY+8, G.leftRoadX, G.bottomRoadY);
-      line(c, G.rightRoadX, G.lotY+8, G.rightRoadX, G.bottomRoadY);
-      line(c, G.leftRoadX, G.bottomRoadY, G.rightRoadX, G.bottomRoadY);
+      C.clayLine(c, [[-4, G.walkBottom - 2.5], [W + 4, G.walkBottom - 2.5]], BUTTER, 4);   // the yellow edge strip
+      C.clayFlat(c, 0, G.bayTop, W, G.bayDepth, BAYS, 0.8);
+      c.save();
+      c.shadowColor = 'rgba(30,18,24,.35)'; c.shadowBlur = 6; c.shadowOffsetY = 3;      // the platform's kerb over the bays
+      c.fillStyle = '#c9bfb9'; c.fillRect(0, G.walkBottom - 1, W, 5);
       c.restore();
-      c.fillStyle = '#525b6b'; C.rrect(c, G.lotX, G.lotY, G.lotW, G.lotH, 6); c.fill();
-      c.strokeStyle = 'rgba(255,255,255,.07)'; c.lineWidth = 1;
-      for(var ci = 1; ci < P.cols; ci++) line(c, G.lotX + ci*G.cell + .5, G.lotY+3, G.lotX + ci*G.cell + .5, G.lotY + G.lotH - 3);
-      for(var cj = 1; cj < P.rows; cj++) line(c, G.lotX+3, G.lotY + cj*G.cell + .5, G.lotX + G.lotW - 3, G.lotY + cj*G.cell + .5);
-      c.strokeStyle = '#cfd6df'; c.lineWidth = 2.5; C.rrect(c, G.lotX-1, G.lotY-1, G.lotW+2, G.lotH+2, 7); c.stroke();
+      C.clayFlat(c, 0, G.lotY - G.roadW, W, G.roadW, ASPH, 0.8);
+      C.clayFlat(c, G.lotX - G.roadW, G.lotY, G.roadW, G.lotH + G.roadW, ASPH, 0.8);
+      C.clayFlat(c, G.lotX + G.lotW, G.lotY, G.roadW, G.lotH + G.roadW, ASPH, 0.8);
+      C.clayFlat(c, G.lotX - G.roadW, G.lotY + G.lotH, G.lotW + 2*G.roadW, G.roadW, ASPH, 0.8);
+      for(var i = 0; i < 5; i++) drawSlot(c, i);
+      var dash = [12, 9];
+      C.clayLine(c, [[0, G.topRoadY], [W, G.topRoadY]], BUTTER, 2.6, dash);
+      C.clayLine(c, [[G.leftRoadX, G.lotY + 8], [G.leftRoadX, G.bottomRoadY]], BUTTER, 2.6, dash);
+      C.clayLine(c, [[G.rightRoadX, G.lotY + 8], [G.rightRoadX, G.bottomRoadY]], BUTTER, 2.6, dash);
+      C.clayLine(c, [[G.leftRoadX, G.bottomRoadY], [G.rightRoadX, G.bottomRoadY]], BUTTER, 2.6, dash);
+      C.clayWell(c, G.lotX, G.lotY, G.lotW, G.lotH, 10, LOT, {blur:14, depth:6});
+      c.strokeStyle = 'rgba(255,240,225,.09)'; c.lineWidth = 1.2;
+      for(var ci = 1; ci < P.cols; ci++) line(c, G.lotX + ci*G.cell + .5, G.lotY+5, G.lotX + ci*G.cell + .5, G.lotY + G.lotH - 5);
+      for(var cj = 1; cj < P.rows; cj++) line(c, G.lotX+5, G.lotY + cj*G.cell + .5, G.lotX + G.lotW - 5, G.lotY + cj*G.cell + .5);
+      C.clayRim(c, G.lotX - 2, G.lotY - 2, G.lotW + 4, G.lotH + 4, 11, CREAM, 3.4);
       var side = G.lotX - G.roadW, mound = C.season().banks ? snowMound : bush;
       if(side > 8){
         for(var sy = G.lotY + 20; sy < H; sy += 46){
@@ -7335,8 +7521,12 @@ window.SignLogic = (function(){
           mound(c, W - side/2 + 2, sy + 20, Math.min(side*.7, 18));
         }
         if(side > 16){
-          C.drawCone(c, side/2, G.lotY + G.lotH*.5, Math.min(side*1.2, 30), 0);
-          C.drawCone(c, W - side/2, G.lotY + G.lotH*.3, Math.min(side*1.2, 30), 0);
+          var kc = C.uiImg('bc_cone'), kz = Math.min(side*0.9, 26);
+          if(kc){ c.drawImage(kc, side/2 - kz/2, G.lotY + G.lotH*.5 - kz/2, kz, kz); c.drawImage(kc, W - side/2 - kz/2, G.lotY + G.lotH*.3 - kz/2, kz, kz); }
+          else {
+            C.drawCone(c, side/2, G.lotY + G.lotH*.5, Math.min(side*1.2, 30), 0);
+            C.drawCone(c, W - side/2, G.lotY + G.lotH*.3, Math.min(side*1.2, 30), 0);
+          }
         }
       }
       mound(c, 10, H+2, 26); mound(c, W-10, H+2, 30);
@@ -7472,10 +7662,13 @@ window.SignLogic = (function(){
     }
 
     function drawSignPost(c){
-      var x = G.signX, y = G.walkTop + 6, w = G.signW, h = G.walkH - 14;
+      var x = G.signX, y = G.walkTop + 6, w = G.signW, h = G.walkH - 14, sg = C.uiImg('bc_sign');
       c.fillStyle = 'rgba(15,22,34,.25)'; C.rrect(c, x+2, y+3, w, h, 10); c.fill();
-      c.fillStyle = '#1d4fa6'; C.rrect(c, x, y, w, h, 10); c.fill();
-      c.strokeStyle = '#fff'; c.lineWidth = 2; C.rrect(c, x+3, y+3, w-6, h-6, 7); c.stroke();
+      if(sg) C.nineSlice(c, sg, 0, 18, sg.width, 234, x, y, w, h, 40, Math.min(w, h)*0.2);   // the player's clay sign board (sheet 15)
+      else {
+        c.fillStyle = '#1d4fa6'; C.rrect(c, x, y, w, h, 10); c.fill();
+        c.strokeStyle = '#fff'; c.lineWidth = 2; C.rrect(c, x+3, y+3, w-6, h-6, 7); c.stroke();
+      }
       c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle';
       c.font = '23px "Fredoka", "Poppins Text", sans-serif';
       C.fitText(c, String(S.queue.length), x + w/2, y + h*.42, w - 12);
@@ -7486,15 +7679,20 @@ window.SignLogic = (function(){
       var vis = G.qPerRow*G.qRows, n = Math.min(S.queue.length, vis + 1), i;
       for(i = n - 1; i >= 0; i--){
         var q = S.queue[i];
-        if(i === 0) C.drawCommuter(c, q.x, q.y + Math.sin(S.time*9)*1.2, q.c, q.skin, 1.18);
-        else C.drawCommuter(c, q.x, q.y + Math.sin(S.time*3 + q.ph)*.5, q.c, q.skin, 1);
+        if(i === 0) C.drawCommuter(c, q.x, q.y + Math.sin(S.time*9)*1.2, q.c, q.skin, 1.18, q.pid);
+        else C.drawCommuter(c, q.x, q.y + Math.sin(S.time*3 + q.ph)*.5, q.c, q.skin, 1, q.pid);
       }
     }
     function drawLockedSlot(c){
       var cx = G.bayX[4], w = G.slotW - 8, x = cx - w/2, y = G.bayTop + 8, h = G.bayDepth - 10;
       c.fillStyle = 'rgba(16,22,32,.45)'; C.rrect(c, x, y, w, h, 6); c.fill();
+      var ly = G.bayY - h*.22, cn = C.uiImg('bc_cone'), lk = C.uiImg('bc_lock');
+      if(cn && lk){                                                 // the player's clay cone and padlock (sheet 15)
+        var cz = Math.min(w*.62, 30); c.drawImage(cn, cx - cz/2, G.bayY + 10 - cz*0.6, cz, cz);
+        var lh = Math.min(h*.3, 26), lw = lh*lk.width/lk.height; c.drawImage(lk, cx - lw/2, ly - lh*0.62, lw, lh);
+        return;
+      }
       C.drawCone(c, cx, G.bayY + 10, Math.min(w*.8, 34), 0);
-      var ly = G.bayY - h*.22;
       c.strokeStyle = '#f3c64a'; c.lineWidth = 2.6;
       c.beginPath(); c.arc(cx, ly-3, 5, Math.PI, 0); c.stroke();
       c.fillStyle = '#f3c64a'; C.rrect(c, cx-7.5, ly-3, 15, 11, 2.5); c.fill();
@@ -7526,9 +7724,11 @@ window.SignLogic = (function(){
     function draw(c){
       if(use3d()){ draw3d(c); return; }
       if(S.bayCount < 5) drawLockedSlot(c);
+      var tc = C.uiImg('bc_cone');
       S.cones.forEach(function(cn){
-        C.drawCone(c, G.lotX + (cn.x + .5)*G.cell, G.lotY + (cn.y + .56)*G.cell, G.cell*.95,
-                   S.coneShake[cn.y*P.cols + cn.x] || 0);
+        var sh2 = S.coneShake[cn.y*P.cols + cn.x] || 0, cx2 = G.lotX + (cn.x + .5)*G.cell, cy2 = G.lotY + (cn.y + .5)*G.cell;
+        if(tc){ var z2 = G.cell*0.84; c.save(); c.translate(cx2, cy2); c.rotate(0.5 + (sh2 > 0 ? Math.sin(S.time*60)*sh2*0.5 : 0)); c.drawImage(tc, -z2/2, -z2/2, z2, z2); c.restore(); return; }
+        C.drawCone(c, cx2, G.lotY + (cn.y + .56)*G.cell, G.cell*.95, sh2);
       });
       drawZones(c, true);
       var lot = [], bump = [], park = [], move = [];
@@ -7554,7 +7754,7 @@ window.SignLogic = (function(){
       S.flyers.forEach(function(f){
         var u = f.t/f.T;
         C.drawCommuter(c, f.x0 + (f.v.x - f.x0)*u, f.y0 + (f.v.y - f.y0)*u - 44*Math.sin(Math.PI*u),
-                       f.c, f.skin, 1.15 - .5*u);
+                       f.c, f.skin, 1.15 - .5*u, f.pid);
       });
       S.parts.forEach(function(p){
         c.save(); c.globalAlpha = C.clamp(1 - p.life/p.T, 0, 1);
@@ -7623,7 +7823,7 @@ window.SignLogic = (function(){
       S.flyers.forEach(function(f){
         var u = f.t/f.T, r = roofOf(f.v);
         C.drawCommuter(c, f.x0 + (r.x - f.x0)*u, f.y0 + (r.y - f.y0)*u - 44*Math.sin(Math.PI*u),
-                       f.c, f.skin, 1.15 - .5*u);
+                       f.c, f.skin, 1.15 - .5*u, f.pid);
       });
       S.parts.forEach(function(p2){
         c.save(); c.globalAlpha = C.clamp(1 - p2.life/p2.T, 0, 1);
@@ -8045,20 +8245,22 @@ window.SignLogic = (function(){
       var bh = G.top + 24;
       window.Places.drawBand(c, 0, 0, W, bh + 2, {});
       var x;
-      // sidewalk and snow
-      c.fillStyle = sn.ground; c.fillRect(0, bh, W, H - bh);
+      // sidewalk and snow, as a sheet of clay
+      C.clayFlat(c, 0, bh, W, H - bh, sn.ground, 0.75);
       c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 1;
       for(var gx = 0; gx < W; gx += 46){ c.beginPath(); c.moveTo(gx + .5, bh); c.lineTo(gx + .5, bh + 26); c.stroke(); }
       c.fillStyle = sn.verge;
       c.beginPath(); c.moveTo(0, bh);
       for(var sx = 0; sx <= W; sx += 30) c.quadraticCurveTo(sx + 15, bh + ((sx/30) % 2 ? 18 : 10), sx + 30, bh + 7);
       c.lineTo(W, bh + 22); c.lineTo(0, bh + 22); c.closePath(); c.fill();
+      C.clayShade(c, 0, bh, W, 22, 0.5);
       // a kerb and road at the very bottom, so the poles stand on a real street
       var roadY = H - 34;
-      c.fillStyle = sn.verge; c.fillRect(0, roadY - 8, W, 10);
-      c.fillStyle = '#5c687a'; c.fillRect(0, roadY, W, H - roadY);
-      c.save(); c.setLineDash([14, 12]); c.strokeStyle = '#f6c945'; c.lineWidth = 3;
-      c.beginPath(); c.moveTo(0, roadY + 17); c.lineTo(W, roadY + 17); c.stroke(); c.restore();
+      C.clayFlat(c, 0, roadY, W, H - roadY, '#605b66', 0.8);
+      c.save(); c.shadowColor = 'rgba(30,18,24,.35)'; c.shadowBlur = 6; c.shadowOffsetY = 3;
+      c.fillStyle = sn.verge; C.rrect(c, -6, roadY - 9, W + 12, 11, 5); c.fill(); c.restore();     // the kerb
+      C.rrect(c, -6, roadY - 9, W + 12, 11, 5); C.clayShade(c, 0, roadY - 9, W, 11, 0.7);
+      C.clayLine(c, [[0, roadY + 17], [W, roadY + 17]], '#f2c66a', 3.2, [16, 12]);
       window.Places.shade(c, 0, bh + 2, W, H - bh - 2);
     }
     function drawPole(c, i){
@@ -8069,12 +8271,16 @@ window.SignLogic = (function(){
       var sb = C.season();
       c.fillStyle = sb.vergeShade; c.beginPath(); c.ellipse(x, baseY + 8, G.signW*.62, 8, 0, 0, Math.PI*2); c.fill();
       c.fillStyle = sb.verge; c.beginPath(); c.ellipse(x - 1, baseY + 5, G.signW*.56, 7, 0, 0, Math.PI*2); c.fill();
+      C.clayShade(c, x - G.signW*.56, baseY - 2, G.signW*1.12, 14, 0.8);
       // the post
       var pw = Math.max(5, G.signW*.14);
       c.fillStyle = 'rgba(20,28,40,.18)'; C.rrect(c, x - pw/2 + 2, topY + 3, pw, baseY - topY, pw/2); c.fill();
+      // a rolled rod of grey clay, lit from the left, with a round cap on top
       var grad = c.createLinearGradient(x - pw/2, 0, x + pw/2, 0);
-      grad.addColorStop(0, '#8d99a8'); grad.addColorStop(.45, '#d5dde6'); grad.addColorStop(1, '#79848f');
+      grad.addColorStop(0, '#9e959f'); grad.addColorStop(.32, '#ddd6d9'); grad.addColorStop(.62, '#b4abb3'); grad.addColorStop(1, '#857c88');
       c.fillStyle = grad; C.rrect(c, x - pw/2, topY, pw, baseY - topY, pw/2); c.fill();
+      C.rrect(c, x - pw/2, topY, pw, baseY - topY, pw/2); C.clayShade(c, x - pw/2, topY, pw, baseY - topY, 0.35);
+      C.clayBall(c, x, topY + 1, pw*0.72, '#c7bfc5');
       // finished pole gets a warm glow and a tick
       if(S.done[i]){
         c.save();
@@ -8099,7 +8305,7 @@ window.SignLogic = (function(){
         }
         c.save(); c.translate(ox, 0);
         // bracket
-        c.fillStyle = '#6d7885'; c.fillRect(pos.x - pw*.8, yy - 1.5, pw*1.6, 3);
+        c.fillStyle = '#7f7682'; C.rrect(c, pos.x - pw*.8, yy - 2, pw*1.6, 4, 2); c.fill();
         // thickness: a dark plate behind, offset down, so the sign reads as solid
         var key = i + ':' + j;
         if(S.hidden[key]){
@@ -11267,6 +11473,8 @@ window.SignLogic = (function(){
       // the player's painted vehicle when its picture is in, else the model
       painted:function(id, kind, col, len, wid){ var p = paintedVehicle(kind, col, len, wid); return this.add(id, p || vehicle(kind, col, len, wid, false)); },
       cone:function(id, size){ var c = cone(false); c.scale.setScalar(size); return this.add(id, c); },
+      // the player's clay cone seen from above (assets/ui/bc_cone.webp), lying flat and lifted a little so it casts a shadow
+      paintedCone:function(id, size){ var p = paintedCone(size); return p ? this.add(id, p) : null; },
       drawTo:function(c){ c.drawImage(render(scene, cam, px.w, px.h, true), 0, 0, W, H); },
       dispose:function(){ disposeScene(scene); }
     };
@@ -11448,9 +11656,9 @@ window.SignLogic = (function(){
        the right half (dx), drawn over it untinted. bw: the body's share of the width (the
        mirrors stick out past it); roof: the plain roof, from the top, where the arrow goes. */
     veh:{file:'assets/ui/veh.webp', W:1024, H:1024, dx:512, info:{
-      car:{r:[4, 4, 158, 297], bw:0.8451, roof:[94, 95]},
-      van:{r:[174, 4, 158, 446], bw:0.8287, roof:[127, 292]},
-      bus:{r:[344, 4, 158, 611], bw:0.8432, roof:[0, 611]}}},
+      car:{r:[4, 4, 158, 297], bw:0.8455, roof:[120, 111]},
+      van:{r:[174, 4, 158, 436], bw:0.8105, roof:[236, 105]},
+      bus:{r:[344, 4, 158, 608], bw:0.8385, roof:[265, 204]}}},
     /* the player's painted rows for the BMX street, split in layers so the street has depth:
        rows.webp holds the walls (four attached houses, then four attached shops, each as long as
        a block); rowfx.webp holds what stands out in front of them (fx: the cornice and the iron
@@ -11521,13 +11729,14 @@ window.SignLogic = (function(){
        (dx). body: where the body's sides are across the picture (the mirrors stick out past them). */
     busback:{file:'assets/ui/busback.webp', W:1100, H:672, dx:550, r:[8, 8, 530, 652], body:[0.0868, 0.9132]},
     // the BMX ride's painted obstacles (assets/ui/obst.webp): barrier, cones, snowbank, low brick wall
+    bcone:{file:'assets/ui/bc_cone.webp', W:200, H:200},                  // the bus lot's clay cone, from above (sheet 15)
     obst:{file:'assets/ui/obst.webp', W:1024, H:1024, info:[
-      {r:[10, 82, 492, 348], ar:0.7064}, {r:[522, 86, 492, 340], ar:0.692},
-      {r:[10, 666, 492, 204], ar:0.4154}, {r:[522, 662, 492, 212], ar:0.4306}]}};
+      {r:[10, 10, 492, 336], ar:0.6829}, {r:[522, 10, 492, 309], ar:0.628},
+      {r:[10, 520, 492, 193], ar:0.3923}, {r:[522, 520, 492, 179], ar:0.3638}]}};
   /* Every painting the games use, fetched ahead of time (the home page calls this, so the ride,
      the bus puzzle and Spot the Change start with their pictures ready). */
   function preloadPainted(){
-    ['veh', 'obst', 'rows', 'backrow', 'backrow2', 'rowfx', 'rows2', 'rowfx2', 'props', 'folk', 'cars', 'rider', 'busback', 'signs',
+    ['veh', 'bcone', 'obst', 'rows', 'backrow', 'backrow2', 'rowfx', 'rows2', 'rowfx2', 'props', 'folk', 'cars', 'rider', 'busback', 'signs',
      'houses', 'shops', 'tc_wave1', 'tc_cheer'].forEach(function(n){ if(PAINTED[n]) withPainted(n, function(){}, function(){}); });
     roadMap();
   }
@@ -11649,6 +11858,20 @@ window.SignLogic = (function(){
     var f = (F.roof[0] + F.roof[1]/2)/r[3];
     g.userData.roof = {h:0, cx:L*(0.5 - f), l:L*F.roof[1]/r[3]*(kind === 'bus' ? 0.55 : 0.9), w:wid*0.8};
     g.userData.flat = hh;
+    return g;
+  }
+  var CONE_MATS = {};
+  function paintedCone(size){
+    var S = PAINTED.bcone;
+    if(!S || !S.tex) return null;
+    if(CONE_MATS.tex !== S.tex){
+      CONE_MATS = {tex:S.tex, m:new THREE.MeshBasicMaterial({map:S.tex, transparent:true, alphaTest:0.05, side:THREE.DoubleSide}),
+                   depth:new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking, map:S.tex, alphaTest:0.5})};
+    }
+    var geo = new THREE.PlaneGeometry(size, size); geo.rotateX(-Math.PI/2);
+    var m = new THREE.Mesh(geo, CONE_MATS.m), g = new THREE.Group();
+    m.position.y = Math.max(4, size*0.25); m.renderOrder = 3; m.castShadow = true; m.customDepthMaterial = CONE_MATS.depth; m.frustumCulled = false;
+    g.add(m);
     return g;
   }
   var HOME_SKY = {ready:false};
@@ -13380,7 +13603,7 @@ window.SignLogic = (function(){
     var OBK = {barrier:[0, 1.08, 1], cones:[1, 0.86, 1], snowbank:[2, 0.92, 1], wall:[3, 0, 3]};   // picture, height, copies across
     function paintedOb(kind){
       // the wall's lengths overlap a little at their ends, so it reads as one wall with no gap to ride through
-      var K = OBK[kind], F = OB.info[K[0]], n = K[2], w = n > 1 ? RUN.road*2/n*1.03 : K[1]/F.ar, h = w*F.ar, g = new THREE.Group(), i;
+      var K = OBK[kind], F = OB.info[K[0]], n = K[2], w = n > 1 ? RUN.road*2/n*1.03 : Math.min(K[1]/F.ar, RUN.lane*1.02), h = w*F.ar, g = new THREE.Group(), i;   // one lane wide at most
       var geo = obGeo[kind];
       if(!geo){
         geo = obGeo[kind] = new THREE.PlaneGeometry(w, h); geo.translate(0, h/2, 0); geo.userData.fused = true;
@@ -13863,7 +14086,7 @@ window.SignLogic = (function(){
     quality:function(){ return q.level; },
     onQuality:function(fn){ q.onChange = fn; },
     renderInfo:function(){ var r = shared && shared.renderer; return r ? {calls:r.info.render.calls, tris:r.info.render.triangles, geos:r.info.memory.geometries, texs:r.info.memory.textures} : null; },
-    available:available, preload:preloadPainted, whenPainted:function(name, ok){ if(PAINTED[name]) withPainted(name, ok, function(){}); }, vehicle:vehicle, cone:cone, house:house, tower:tower, STYLE:STYLE, lotView:lotView, trafficView:trafficView, homeView:homeView, fronts:function(){ var f = PAINTED.houses, sh = PAINTED.shops; return {ready:!!f.tex, bad:!!f.bad, shops:{ready:!!sh.tex, bad:!!sh.bad}, run:{ready:!!PAINTED.fronts.tex, bad:!!PAINTED.fronts.bad}, veh:{ready:!!PAINTED.veh.tex, bad:!!PAINTED.veh.bad}, obst:{ready:!!PAINTED.obst.tex, bad:!!PAINTED.obst.bad}, ride:['rows', 'props', 'cars', 'rider', 'signs'].filter(function(k){ return PAINTED[k] && PAINTED[k].tex; }), skyline:HOME_SKY.ready, folk:!!HOME_SKY.folk, walks:HOME_SKY.walks || 0}; }, findView:findView, runView:runView, bmxRider:bmxRider, riderPreview:riderPreview,
+    available:available, preload:preloadPainted, whenPainted:function(name, ok){ if(PAINTED[name]) withPainted(name, ok, function(){}); }, vehicle:vehicle, cone:cone, house:house, tower:tower, STYLE:STYLE, lotView:lotView, trafficView:trafficView, homeView:homeView, fronts:function(){ var f = PAINTED.houses, sh = PAINTED.shops; return {ready:!!f.tex, bad:!!f.bad, shops:{ready:!!sh.tex, bad:!!sh.bad}, run:{ready:!!PAINTED.fronts.tex, bad:!!PAINTED.fronts.bad}, veh:{ready:!!PAINTED.veh.tex, bad:!!PAINTED.veh.bad}, bcone:{ready:!!PAINTED.bcone.tex, bad:!!PAINTED.bcone.bad}, obst:{ready:!!PAINTED.obst.tex, bad:!!PAINTED.obst.bad}, ride:['rows', 'props', 'cars', 'rider', 'signs'].filter(function(k){ return PAINTED[k] && PAINTED[k].tex; }), skyline:HOME_SKY.ready, folk:!!HOME_SKY.folk, walks:HOME_SKY.walks || 0}; }, findView:findView, runView:runView, bmxRider:bmxRider, riderPreview:riderPreview,
     bake:bake, sprite:sprite, drawSprite:drawSprite, setBudget:setBudget, KX:KX, KY:KY, ROOF:ROOF, ROOFBOX:ROOFBOX,
     landmark:landmark, landmarkSprite:landmarkSprite, addLandmark:addLandmark,
     setFX:setFX, fx:function(){ return FX.tier; }, fxVersion:function(){ return FX.version; }, fxDebug:FXDBG,
@@ -14282,14 +14505,15 @@ window.SignLogic = (function(){
       g.addColorStop(0, TILES[ti]); g.addColorStop(1, PL.mix(TILES[ti], '#050a16', .45));
       c.fillStyle = g; c.fillRect(0, 0, G.W, G.H);
       // tile wall, like a station platform
-      c.strokeStyle = 'rgba(255,255,255,.04)'; c.lineWidth = 1;
+      C.clayFlat(c, 0, 0, G.W, G.H, null, 0.9);                                    // the station wall, modelled in clay
+      c.strokeStyle = 'rgba(255,255,255,.06)'; c.lineWidth = 1.5;
       for(var y = 0; y < G.H; y += 22){ c.beginPath(); c.moveTo(0, y); c.lineTo(G.W, y); c.stroke(); }
       // the map card
       c.save();
       c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 18; c.shadowOffsetY = 6;
-      c.fillStyle = '#fbfaf5'; C.rrect(c, G.bx - 10, G.by - 10, G.bw + 20, G.bw + 20, 16); c.fill();
+      c.fillStyle = '#fbf6ee'; C.rrect(c, G.bx - 10, G.by - 10, G.bw + 20, G.bw + 20, 18); c.fill();
       c.restore();
-      C.clayShade(c, G.bx - 10, G.by - 10, G.bw + 20, G.bw + 20, .45);            // a slab of pale clay
+      C.claySlab(c, G.bx - 10, G.by - 10, G.bw + 20, G.bw + 20, 18, '#fbf6ee', {lift:0, k:0.5, rim:0.5});   // a slab of pale clay
       // the grid, as faint dots where streets meet
       c.fillStyle = 'rgba(40,60,90,.16)';
       for(var i = 0; i <= W; i++) for(var j = 0; j <= W; j++){
@@ -14304,7 +14528,7 @@ window.SignLogic = (function(){
         c.save(); C.rrect(c, wx, wy, ww, wh, 14); c.clip();
         PL.drawBand(c, wx, wy, ww, wh, {});
         c.restore();
-        c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 3; C.rrect(c, wx, wy, ww, wh, 14); c.stroke();
+          C.clayRim(c, wx, wy, ww, wh, 14, '#fff6ea', 3.4);
         PL.drawPlaque(c, G.W/2, wy + wh, Math.min(ww - 30, 270), 40, place.station || place.name, 'Métro');
       }
     }
@@ -14584,6 +14808,15 @@ window.SignLogic = (function(){
      every building square of the board. Loaded with the game; until then, the drawn roofs. */
   var ROOF_ART = null, ROOF_R = [[10, 49, 492, 414], [522, 95, 492, 322], [10, 606, 492, 324], [522, 575, 492, 385]];
   try { var roofIm = new Image(); roofIm.onload = function(){ ROOF_ART = roofIm; }; roofIm.src = 'assets/ui/roofs.webp'; } catch(e){}
+  /* The player's clay house fronts (assets/ui/fronts_clay.webp, sheet 13): under every roof with a
+     street below it, a front wall (brick, stone, a shop, a door), so each block reads as a row of
+     Montréal houses. Seen from high up, so a little squat. Until they load, the drawn strip. */
+  var FRONT_ART = null, FRONT_R = [[4, 4, 256, 210], [264, 4, 256, 209], [524, 4, 256, 210], [784, 4, 256, 210],
+                                    [4, 219, 256, 210], [264, 219, 256, 210], [524, 219, 256, 211], [784, 219, 256, 210]];
+  try { var frIm = new Image(); frIm.onload = function(){ FRONT_ART = frIm; }; frIm.src = 'assets/ui/fronts_clay.webp'; } catch(e){}
+  // a little park square: the player's clay snowy pine (sheet 9) on a patch of snow; until it loads, the drawn tree
+  var PINE_ART = null;
+  try { var pineIm = new Image(); pineIm.onload = function(){ PINE_ART = pineIm; }; pineIm.src = 'assets/ui/map_pine_snow.webp'; } catch(e){}
 
   function create(level, n, api){
     var W = level.W, H = level.H, road = level.road;
@@ -14687,24 +14920,34 @@ window.SignLogic = (function(){
     function paintStatic(c){
       var sn = C.season();
       var g = c.createLinearGradient(0, 0, 0, G.H);
-      g.addColorStop(0, '#dfe9f3'); g.addColorStop(1, '#f2f6fa');
+      g.addColorStop(0, '#e8e4ec'); g.addColorStop(1, '#f6f2f0');
       c.fillStyle = g; c.fillRect(0, 0, G.W, G.H);
+      C.clayFlat(c, 0, 0, G.W, G.H, null, 0.7);
       var PL = window.Places;
       if(G.band && PL.current()){
         var wx = 12, wy = G.top, ww = G.W - 24, wh = G.band;
         c.save(); C.rrect(c, wx, wy, ww, wh, 14); c.clip(); PL.drawBand(c, wx, wy, ww, wh, {}); c.restore();
-        c.strokeStyle = '#ffffff'; c.lineWidth = 3; C.rrect(c, wx, wy, ww, wh, 14); c.stroke();
+        C.clayRim(c, wx, wy, ww, wh, 14, '#fff6ea', 3.4);
       }
       c.save();
       c.shadowColor = 'rgba(16,24,38,.25)'; c.shadowBlur = 14; c.shadowOffsetY = 4;
-      c.fillStyle = '#4c5767'; C.rrect(c, G.bx - 6, G.by - 6, G.bw + 12, G.bh + 12, 12); c.fill();
+      c.fillStyle = '#5d5862'; C.rrect(c, G.bx - 6, G.by - 6, G.bw + 12, G.bh + 12, 14); c.fill();
       c.restore();
+      C.claySlab(c, G.bx - 6, G.by - 6, G.bw + 12, G.bh + 12, 14, '#5d5862', {lift:0, k:0.5});
       var cs = G.cell, x, y, k;
       for(y = 0; y < H; y++) for(x = 0; x < W; x++){
         k = y*W + x;
         var px = G.bx + x*cs, py = G.by + y*cs;
-        if(road[k]){ c.fillStyle = '#525d6d'; c.fillRect(px, py, cs, cs); continue; }
+        if(road[k]){ c.fillStyle = '#6a6470'; c.fillRect(px, py, cs, cs); continue; }
         if(park[k]){
+          if(PINE_ART){                                                  // snow over grass, and the clay pine standing on it
+            c.fillStyle = '#eef3f6'; c.fillRect(px, py, cs, cs);
+            c.fillStyle = 'rgba(156,199,166,.35)'; c.beginPath(); c.ellipse(px + cs*0.5, py + cs*0.62, cs*0.42, cs*0.28, 0, 0, Math.PI*2); c.fill();
+            var ph = cs*1.02, pw = ph*PINE_ART.width/PINE_ART.height;
+            c.fillStyle = 'rgba(40,30,40,.16)'; c.beginPath(); c.ellipse(px + cs*0.56, py + cs*0.9, pw*0.42, cs*0.09, 0, 0, Math.PI*2); c.fill();
+            c.drawImage(PINE_ART, px + cs/2 - pw/2, py + cs*0.96 - ph, pw, ph);
+            continue;
+          }
           c.fillStyle = '#9cc7a6'; c.fillRect(px, py, cs, cs);           // a little park: grass under light snow
           c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.ellipse(px + cs*0.3, py + cs*0.75, cs*0.22, cs*0.1, 0, 0, Math.PI*2); c.fill();
           {
@@ -14720,8 +14963,9 @@ window.SignLogic = (function(){
         if(ROOF_ART){
           // a painted roof on each square (a different one, or mirrored, beside its neighbours);
           // where the street is below, the front wall shows under it with two lit windows
-          var south0 = y === H - 1 || road[k + W], hsh = (x*7 + y*13 + n*3) % 8, R = ROOF_R[hsh % 4], rh = south0 ? cs*0.8 : cs;
-          if(south0){
+          var south0 = y === H - 1 || road[k + W], hsh = (x*7 + y*13 + n*3) % 8, R = ROOF_R[hsh % 4];
+          var fh = FRONT_ART && south0 ? cs*0.46 : 0, rh = fh ? cs - fh + cs*0.08 : south0 ? cs*0.8 : cs;
+          if(south0 && !fh){
             c.fillStyle = col; c.fillRect(px + 1, py + cs*0.62, cs - 2, cs*0.38);
             c.fillStyle = 'rgba(20,16,24,.4)'; c.fillRect(px + 1, py + cs*0.62, cs - 2, cs*0.38);
             c.fillStyle = '#ffe2a0'; c.fillRect(px + cs*0.24, py + cs*0.84, cs*0.16, cs*0.1); c.fillRect(px + cs*0.6, py + cs*0.84, cs*0.16, cs*0.1);
@@ -14730,6 +14974,10 @@ window.SignLogic = (function(){
           if(hsh >= 4) c.scale(-1, 1);                                               // mirrored: four roofs look like eight
           c.drawImage(ROOF_ART, R[0], R[1], R[2], R[3], -cs/2 - 0.5, -0.5, cs + 1, rh + 1);
           c.restore();
+          if(fh){                                                                     // its front wall, its snowy ledge over the roof's edge
+            var F = FRONT_R[(x*3 + y*5 + n) % 8];
+            c.drawImage(FRONT_ART, F[0], F[1], F[2], F[3], px - 0.5, py + cs - fh, cs + 1, fh);
+          }
           continue;
         }
         c.fillStyle = col; c.fillRect(px, py, cs, cs);
@@ -14772,6 +15020,13 @@ window.SignLogic = (function(){
         var tw = (Math.sin(S.time*3 + k*1.7) + 1)/2;
         if(tw > 0.85){ c.fillStyle = 'rgba(255,255,255,' + ((tw - 0.85)*6) + ')'; c.beginPath(); c.arc(p.x - cs*0.15, p.y - cs*0.18, 1.6, 0, Math.PI*2); c.fill(); }
       }
+      // the snow is clay too: the grain pressed into every street still to clear
+      var gp = C.grainPattern && C.grainPattern(c);
+      if(gp){
+        c.save(); c.beginPath();
+        for(k = 0; k < W*H; k++){ if(road[k] && !S.cleared[k]){ p = cxy(k); c.rect(p.x - cs/2, p.y - cs/2, cs, cs); } }
+        c.globalAlpha = 0.45; c.fillStyle = gp; c.fill(); c.restore();
+      }
       // the hint
       if(S.hintDir >= 0 && !S.anim){
         var hp = cxy(S.pos), pul = (Math.sin(S.time*7) + 1)/2;
@@ -14801,14 +15056,15 @@ window.SignLogic = (function(){
         var lk = Math.sin(S.settle.t/0.22*Math.PI)*cs*0.07; p = {x:p.x + PL.DX[S.settle.d]*lk, y:p.y + PL.DY[S.settle.d]*lk};
       }
       if(PLOW_ART){
-        var L = cs*1.3, Wd = L*PLOW_ART.width/PLOW_ART.height, fl = Math.floor(S.time*6) % 2;
+        // the clay plow truck, blade first: its cab sits on its cell and its box trails behind
+        var Wd = cs*0.76, L = Wd*PLOW_ART.height/PLOW_ART.width, top = -cs*0.62, fl = Math.floor(S.time*6) % 2;
         c.save(); c.translate(p.x + sh, p.y); c.rotate(S.face*Math.PI/2);
-        c.fillStyle = 'rgba(0,0,0,.26)'; C.rrect(c, -Wd*0.46 + cs*0.05, -L*0.44 + cs*0.06, Wd*0.92, L*0.9, cs*0.14); c.fill();   // shadow
-        if(S.anim){ c.fillStyle = 'rgba(255,255,255,.92)'; C.rrect(c, -Wd*0.55, -L*0.6, Wd*1.1, cs*0.2, cs*0.1); c.fill(); }    // a wave of snow at the blade
-        c.drawImage(PLOW_ART, -Wd/2, -L/2, Wd, L);
+        c.fillStyle = 'rgba(40,26,34,.24)'; C.rrect(c, -Wd*0.42 + cs*0.05, top + L*0.08 + cs*0.05, Wd*0.86, L*0.9, cs*0.14); c.fill();   // shadow
+        if(S.anim){ c.fillStyle = 'rgba(255,255,255,.92)'; C.rrect(c, -Wd*0.55, top - cs*0.08, Wd*1.1, cs*0.2, cs*0.1); c.fill(); }    // a wave of snow at the blade
+        c.drawImage(PLOW_ART, -Wd/2, top, Wd, L);
         if(fl){                                                                       // the roof beacon flashes
-          var gy = -L/2 + L*0.47, gr2 = c.createRadialGradient(0, gy, 0, 0, gy, cs*0.3);
-          gr2.addColorStop(0, 'rgba(255,214,80,.75)'); gr2.addColorStop(1, 'rgba(255,214,80,0)');
+          var gy = top + L*0.27, gr2 = c.createRadialGradient(0, gy, 0, 0, gy, cs*0.3);
+          gr2.addColorStop(0, 'rgba(255,214,80,.7)'); gr2.addColorStop(1, 'rgba(255,214,80,0)');
           c.fillStyle = gr2; c.beginPath(); c.arc(0, gy, cs*0.3, 0, Math.PI*2); c.fill();
         }
         c.restore();
@@ -16225,7 +16481,7 @@ window.SignLogic = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 60;
+  var APP_VERSION = 61;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -16367,8 +16623,9 @@ window.SignLogic = (function(){
   // a game's tip comes from Ti-Cône, pointing at what to do
   function tip(msg){ if(msg){ tipEl.innerHTML = C.conePose('point', 'tippose') + '<span>' + esc(msg) + '</span>'; tipEl.classList.add('show'); } else tipEl.classList.remove('show'); }
 
-  function boosterBtn(id){
-    var icons = {
+  /* The booster buttons show the player's clay objects (assets/ui/bo_<id>.webp); if one fails
+     to load, its drawn line icon takes its place. */
+  var BOOST_SVG = {
       stop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>',
       tow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16V10h7v6"/><path d="M9 12h6l3 4"/><path d="M2 16h20"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M5 10l6-6 5 5"/><path d="M16 9v3"/></svg>',
       undo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 2.4 5.7"/><path d="M4 20v-5h5"/></svg>',
@@ -16378,8 +16635,12 @@ window.SignLogic = (function(){
       hat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M2.5 16.5h19"/><path d="M12 8v4"/><path d="M9 9.2 10 12M15 9.2 14 12"/></svg>',
       magnet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v8a6 6 0 0 0 12 0V4"/><path d="M6 8h3M15 8h3"/></svg>'
     };
+  // a clay object beside a button's words (one more stop, undo, try again); nothing if its picture failed
+  function boIcon(id){ return ICP_BAD['bo_' + id] ? '' : '<img alt="" class="bimg in" data-bo="' + id + '" src="assets/ui/bo_' + id + '.webp">'; }
+  function boosterBtn(id){
     var labels = {stop:'stopBtn', tow:'tow', undo:'undo', hint:'hint', allstop:'allStop', zoom:'zoomBtn', hat:'hatBtn', magnet:'magnetBtn'};
-    return '<button class="boost" data-boost="' + id + '">' + icons[id] +
+    var icon = ICP_BAD['bo_' + id] ? BOOST_SVG[id] : '<img alt="" class="bimg" data-bo="' + id + '" src="assets/ui/bo_' + id + '.webp">';
+    return '<button class="boost" data-boost="' + id + '">' + icon +
       '<span class="txt"><span class="lbl">' + C.t(labels[id]) + '</span>' +
       '<span class="cost"><i class="coin sm"></i>' + C.COST[id] + '</span></span></button>';
   }
@@ -16387,8 +16648,8 @@ window.SignLogic = (function(){
     if(screen !== 'game' || !game){ bar.innerHTML = ''; bar.hidden = true; return; }
     bar.hidden = false;
     var html = game.boosters.map(boosterBtn).join('') +
-      '<button class="iconbtn" id="btnRestart" aria-label="' + C.t('restart') + '">' +
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg></button>';
+      '<button class="iconbtn' + (ICP_BAD.restart ? '' : ' painted') + '" id="btnRestart" aria-label="' + C.t('restart') + '">' +
+      (ICP_BAD.restart ? RESTART_SVG : paintedImg('restart')) + '</button>';
     bar.innerHTML = html;
     bar.querySelectorAll('[data-boost]').forEach(function(b){
       b.onclick = function(){ C.ensureAudio(); if(game) game.booster(b.dataset.boost); refresh(); };
@@ -16400,16 +16661,18 @@ window.SignLogic = (function(){
       PAUSE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4.2" height="14" rx="1.6"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.6"/></svg>',
       HOME_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
         '<path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M5.6 10v9.2h12.8V10"/></svg>',
-      BACK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
-  /* What a corner button shows: home and settings are the painted buttons (the
-     button's own clay is hidden behind them); back and pause stay drawn. Only
+      BACK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+      RESTART_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg>';
+  function cornerSVG(name){ return {home:HOME_SVG, gear:GEAR_SVG, pause:PAUSE_SVG, back:BACK_SVG, restart:RESTART_SVG}[name] || (name === 'close' ? ic('x') : BACK_SVG); }
+  /* What a corner button shows: the player's clay buttons (home, settings, back, pause; the
+     button's own clay is hidden behind them), or the drawn icon if a picture fails. Only
      touched when it changes, so the picture never flickers. */
   function setArt(b, art){
     if(b.dataset.art === art) return;
     b.dataset.art = art;
-    var painted = (art === 'home' || art === 'gear') && !ICP_BAD[art];
+    var painted = !ICP_BAD[art];
     b.classList.toggle('painted', painted);
-    b.innerHTML = painted ? paintedImg(art) : art === 'home' ? HOME_SVG : art === 'gear' ? GEAR_SVG : art === 'pause' ? PAUSE_SVG : BACK_SVG;
+    b.innerHTML = painted ? paintedImg(art) : cornerSVG(art);
   }
   function refresh(){
     document.documentElement.lang = C.save.lang;
@@ -16651,6 +16914,7 @@ window.SignLogic = (function(){
   var placeTag = $('#placeTag'), placeTimer = 0, pendingPlace = null;
   function esc(t){ return String(t).replace(/[&<>"]/g, function(ch){ return {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[ch]; }); }
   Places.onPhoto(function(){ bgDirty = true; });     // a stop's photo arrived: repaint its scenery
+  if(C.onUiImg) C.onUiImg(function(){ bgDirty = true; });   // a clay piece arrived: repaint the background that draws it
   // the banner steps aside as soon as the player starts
   stage.addEventListener('pointerdown', function(){ if(placeTag.classList.contains('show')) hidePlace(); }, true);
   function showPlace(p){
@@ -16806,10 +17070,15 @@ window.SignLogic = (function(){
     c.restore();
     return cv2.toDataURL();
   }
+  /* v61: the card shows clay art (Don's tokens, Ti-Cône, the clay ambulance); the drawn icon
+     stands in if a picture ever fails to load. */
+  var INTRO_ART = {metro:'ic_metro', stations:'ic_metro', snake:'ic_metro', plow:'ic_plow', run:'ic_run',
+    chain:'ic_traffic', mystery:'ic_signs', finale:'ic_goals', work:'tc_point', amb:'tw_amb'};
   function showIntro(kind){
-    var it = INTRO[kind];
+    var it = INTRO[kind], art = INTRO_ART[it.icon];
     openOverlay('<p class="tag new">' + C.t('newTag') + '</p><h2>' + C.t(it.title) + '</h2>' +
-      '<img class="introic" alt="" src="' + introIcon(it.icon) + '">' +
+      (art ? '<img class="introic clayart' + (art.indexOf('ic_') === 0 ? ' tok' : '') + '" alt="" src="assets/ui/' + art + '.webp" data-fb="' + it.icon + '">'
+           : '<img class="introic" alt="" src="' + introIcon(it.icon) + '">') +
       '<p>' + C.t(it.body) + '</p>' +
       '<div class="stack"><button class="btn" id="inGo">' + C.t('letsGo') + '</button></div>', false);
     $('#inGo').onclick = function(){ closeOverlay(); };
@@ -17262,32 +17531,38 @@ window.SignLogic = (function(){
     return true;
   }
   /* Painted map props (assets/ui): houses, a shop, trees, lamps, a sailboat and
-     a footbridge. In winter the leafy trees give way to pines; in the fall they
-     turn orange (a tinted copy made once). Until they load, the baked sprites stay. */
+     a footbridge. The clay trees, bushes and the rest of the little pieces on round bases
+     follow the season: blossom in spring, green in summer, orange with pumpkins in the fall,
+     bare branches, snowy pines and a snowman in winter. Until they load, the baked sprites stay. */
   var PK = {}, PK_OK = false;
   (function(){
     var names = ['map_triplex', 'map_stonehouse', 'map_shop', 'map_tree', 'map_pine', 'map_lamp', 'map_boat', 'map_bridge',
-                 'map_pond', 'map_island', 'map_tent', 'map_stand', 'map_lights', 'map_rink', 'map_snowman', 'map_bush'], left = names.length;
+                 'map_pond', 'map_island', 'map_tent', 'map_stand', 'map_lights', 'map_rink', 'map_snowman', 'map_bush',
+                 'map_tree_spring', 'map_tree_fall', 'map_tree_winter', 'map_pine_snow', 'map_bush_fall', 'map_pumpkins'], left = names.length;
     names.forEach(function(n){
       try {
         var im = new Image();
-        im.onload = function(){
-          PK[n] = im;
-          if(n === 'map_tree'){
-            try {
-              var cv2 = document.createElement('canvas'); cv2.width = im.width; cv2.height = im.height;
-              var x2 = cv2.getContext('2d'); x2.filter = 'hue-rotate(-62deg) saturate(1.3)'; x2.drawImage(im, 0, 0); PK.map_tree_fall = cv2;
-            } catch(e){ PK.map_tree_fall = im; }
-          }
-          if(--left === 0) PK_OK = true;
-        };
+        im.onload = function(){ PK[n] = im; if(--left === 0) PK_OK = true; };
         im.onerror = function(){ left = -1; };
         im.src = 'assets/ui/' + n + '.webp';
       } catch(e){ left = -1; }
     });
   })();
-  var PK_H = {map_triplex:88, map_stonehouse:74, map_shop:70, map_tree:68, map_tree_fall:68, map_pine:72, map_lamp:48, map_boat:44, map_bridge:50,
-              map_tent:70, map_stand:60, map_lights:54, map_snowman:50, map_bush:40};
+  var PK_H = {map_triplex:88, map_stonehouse:74, map_shop:70, map_tree:76, map_tree_spring:76, map_tree_fall:76, map_tree_winter:74,
+              map_pine:78, map_pine_snow:78, map_lamp:48, map_boat:44, map_bridge:50,
+              map_tent:70, map_stand:60, map_lights:54, map_snowman:56, map_bush:40, map_bush_fall:40, map_pumpkins:36};
+  // the clay pieces on a round base: lit from the upper left like the landmarks, so never mirrored
+  var PK_BASE = /^map_(tree|pine|bush|snowman|pumpkins)/;
+  /* Which piece stands for a tree, a pine or a little decoration, in this season; k picks
+     between two for variety (bare trees and snowy pines in winter, bushes and pumpkins in the fall). */
+  function seasonProp(kind, k){
+    var sid = C.season().id;
+    if(kind === 'tree') return sid === 'spring' ? 'map_tree_spring' : sid === 'fall' ? 'map_tree_fall'
+                             : sid === 'winter' ? (k % 2 ? 'map_pine_snow' : 'map_tree_winter') : 'map_tree';
+    if(kind === 'pine') return sid === 'winter' ? 'map_pine_snow' : 'map_pine';
+    if(kind === 'deco') return sid === 'winter' ? 'map_snowman' : sid === 'fall' ? (k % 2 ? 'map_pumpkins' : 'map_bush_fall') : 'map_bush';
+    return 'map_' + kind;
+  }
   function drawPropW(c, name, x, y, w){            // sized by width, for flat things: ponds, islands, rinks
     var im = PK[name]; if(!im) return;
     var h = im.height*w/im.width;
@@ -17318,8 +17593,9 @@ window.SignLogic = (function(){
   }
   function drawProp(c, name, x, y, s, flip){
     var im = PK[name]; if(!im) return;
-    var h = PK_H[name]*s, w = im.width*h/im.height;
-    if(!/^map_(bush|lights)/.test(name)) groundShadow(c, x, y + 4, w*0.92);
+    var h = PK_H[name]*s, w = im.width*h/im.height, based = PK_BASE.test(name);
+    if(based){ baseShadow(c, x, y + 6, w*0.92); flip = false; }
+    else if(!/^map_lights/.test(name)) groundShadow(c, x, y + 4, w*0.92);
     c.save(); c.translate(x, y + 6); if(flip) c.scale(-1, 1);
     c.drawImage(im, -w/2, -h, w, h);
     c.restore();
@@ -17354,16 +17630,13 @@ window.SignLogic = (function(){
       var viaProp = PK_OK && /^(house|shop|tree|pine|lamp|tent|stand|lights|deco)$/.test(it.kind);
       if(!viaProp && it.kind !== 'lights') groundShadow(c, x, y + 4, 2*(HALFW[it.kind] || (it.kind === 'car' ? 22 : 12))*it.s*0.9);
       if(PK_OK && (it.kind === 'tent' || it.kind === 'stand' || it.kind === 'lights' || it.kind === 'deco')){
-        var dk = it.kind === 'deco' ? (C.season().id === 'winter' ? 'map_snowman' : 'map_bush') : 'map_' + it.kind;
-        drawProp(c, dk, x, y, it.s, dir < 0);
+        drawProp(c, seasonProp(it.kind, it.hue || i), x, y, it.s, dir < 0);
         continue;
       }
       if(it.kind === 'tent' || it.kind === 'stand'){ drawShop(c, x, y, it.s*0.74, it.hue, dir); continue; }
       if(it.kind === 'lights' || it.kind === 'deco'){ drawLamp(c, x, y, it.s); continue; }
       if(PK_OK && (it.kind === 'house' || it.kind === 'shop' || it.kind === 'tree' || it.kind === 'pine' || it.kind === 'lamp')){
-        var sid0 = C.season().id;
-        var pn = it.kind === 'house' ? (it.hue % 2 ? 'map_triplex' : 'map_stonehouse') : it.kind === 'shop' ? 'map_shop'
-               : it.kind === 'tree' ? (sid0 === 'winter' ? 'map_pine' : sid0 === 'fall' ? 'map_tree_fall' : 'map_tree') : 'map_' + it.kind;
+        var pn = it.kind === 'house' ? (it.hue % 2 ? 'map_triplex' : 'map_stonehouse') : it.kind === 'shop' ? 'map_shop' : seasonProp(it.kind, it.hue || i);
         drawProp(c, pn, x, y, it.s, dir < 0);
         continue;
       }
@@ -17529,7 +17802,10 @@ window.SignLogic = (function(){
       }
       c.restore();
       if(sn.id !== 'winter') rv.boats.forEach(function(b2){ drawBoat(c, b2, rv.y); });
-      if(PK_OK) drawProp(c, 'map_bridge', pathXAt(rv.y) > G.W/2 ? 66 : G.W - 66, rv.y + 18, 1, false);   // a footbridge for walkers, away from the path
+      if(PK_OK){                                        // a footbridge for walkers, away from the path and clear of any landmark
+        var bx = footbridgeX(rv.y);
+        if(bx != null) drawProp(c, 'map_bridge', bx, rv.y + 18, 1, false);
+      }
     });
     // islands in open water
     var sand = sn.id === 'winter' ? '#f4f8fc' : '#f2deb0', cliff = sn.id === 'winter' ? '#c9d8e6' : '#d2ad74';
@@ -17646,7 +17922,7 @@ window.SignLogic = (function(){
   }
   /* A zone's sign, hung across the path where the zone begins. */
   var RIB_OF = {city:'ribbon_red', river:'ribbon_blue', park:'ribbon_green', islands:'ribbon_blue', festival:'ribbon_red'};
-  var RIB_INK = {ribbon_red:'#7a1424', ribbon_blue:'#1b4a8a', ribbon_green:'#145a24'};
+  var RIB_INK = {ribbon_red:'#a2443a', ribbon_blue:'#3a6a9a', ribbon_green:'#4a7a44'};
   function drawRibbon(c, zi, y){
     var Z = zoneDef(zi), zn = map.zones[zi], locked = zn.first > C.save.reached;
     var txt = C.t('zoneN').replace('{n}', zi + 1) + ' · ' + zoneName(zi);
@@ -17659,8 +17935,8 @@ window.SignLogic = (function(){
       c.font = '17px "Fredoka", "Poppins Text", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
       c.lineJoin = 'round'; c.lineWidth = 4; c.strokeStyle = RIB_INK[rk]; c.fillStyle = '#fff';
       var tx = G.W/2 + (locked ? 10 : 0);
-      C.fitText(c, txt, tx, y - rh*0.42 + rh*0.39, rw*0.66 - (locked ? 22 : 0), true);
-      if(locked) drawPadlock(c, G.W/2 - rw*0.33 + 8, y - rh*0.42 + rh*0.39, 0.75);
+      C.fitText(c, txt, tx, y - rh*0.42 + rh*0.46, rw*0.66 - (locked ? 22 : 0), true);
+      if(locked) drawPadlock(c, G.W/2 - rw*0.33 + 8, y - rh*0.42 + rh*0.46, 0.75);
       c.restore();
       return;
     }
@@ -17802,20 +18078,20 @@ window.SignLogic = (function(){
     });
   })();
   // where the face of each button sits in its picture, as shares of its width and height
-  var MK_FACE = {btn_blue:[0.5, 0.36], btn_gold:[0.5, 0.36], btn_coral:[0.5, 0.412], btn_purple:[0.5, 0.33], btn_stone:[0.5, 0.42], btn_crown:[0.5, 0.6]};
-  var MK_INK = {btn_blue:'#1f4f8a', btn_gold:'#8a5a08', btn_coral:'#a83a24', btn_purple:'#5a3a9a', btn_crown:'#8a5a08'};
+  // (v61: Don's clay pucks; the face is the widest row of the puck's top, measured from the pictures)
+  var MK_FACE = {btn_blue:[0.482, 0.296], btn_gold:[0.481, 0.291], btn_coral:[0.482, 0.285], btn_purple:[0.484, 0.289], btn_stone:[0.477, 0.47], btn_crown:[0.477, 0.418]};
+  var MK_INK = {btn_blue:'#3a6a9a', btn_gold:'#94660f', btn_coral:'#b04a3c', btn_purple:'#6a52aa', btn_crown:'#94660f'};
+  var MK_W = 162;                                             // picture pixels per stop radius
   function drawStopKit(c, i, x, y){
     var N = DISTRICTS[0].stops, reached = C.save.reached, cur = Math.min(reached, N);
     var open = i <= reached, current = i === cur, stars = starsAt(i), R = stopRadius(i);
     var key = !open ? 'btn_stone' : isFinale(i) ? 'btn_crown' : current ? 'btn_coral' : stars ? 'btn_gold' : isHardStop(i) ? 'btn_purple' : 'btn_blue';
-    var im = MK[key], sc = R/181*(current ? 1 + 0.035*Math.sin(map.time*3.2) : 1);
+    var im = MK[key], sc = R/MK_W*(current ? 1 + 0.035*Math.sin(map.time*3.2) : 1);
     if(key === 'btn_coral') sc *= 1.02;
     var w = im.width*sc, h = im.height*sc, f = MK_FACE[key];
-    c.fillStyle = 'rgba(30,36,48,.2)';
-    c.beginPath(); c.ellipse(x, y + R*0.95, R*1.15, R*0.38, 0, 0, TAU); c.fill();
-    c.drawImage(im, x - w*f[0], y - h*f[1], w, h);
+    c.drawImage(im, x - w*f[0], y - h*f[1], w, h);             // its soft shadow is in the picture
     if(!open) return;                                         // the stone has its padlock painted on
-    var ny = key === 'btn_crown' ? y - h*f[1] + h*0.8 : y + 1, nf = key === 'btn_crown' ? R*0.62 : R*0.95;
+    var ny = key === 'btn_crown' ? y + R*0.2 : y + 1, nf = key === 'btn_crown' ? R*0.8 : R*0.95;
     c.font = Math.round(nf) + 'px "Fredoka", "Poppins Text", sans-serif';
     c.textAlign = 'center'; c.textBaseline = 'middle';
     c.lineJoin = 'round'; c.lineWidth = 5; c.strokeStyle = MK_INK[key];
@@ -17831,9 +18107,9 @@ window.SignLogic = (function(){
     if(stars){                                                // the plaque, with the stars not earned greyed out
       var pl = MK.plaque_stars, pw = R*2.15, ph = pl.height*pw/pl.width, px = x - pw/2, py = y + R*0.78;
       c.drawImage(pl, px, py, pw, ph);
-      [[0.261, 0.56], [0.503, 0.405], [0.755, 0.514]].forEach(function(q, k){
+      [[0.302, 0.487], [0.528, 0.404], [0.754, 0.324]].forEach(function(q, k){
         if(k < stars) return;
-        C.shapePath(c, 'star', px + q[0]*pw, py + q[1]*ph, pw*0.105);
+        C.shapePath(c, 'star', px + q[0]*pw, py + q[1]*ph, pw*0.094);
         c.fillStyle = '#e4ddd0'; c.fill(); c.lineWidth = 1.4; c.strokeStyle = '#b8ab96'; c.stroke();
       });
     }
@@ -17894,11 +18170,11 @@ window.SignLogic = (function(){
     var col = C.AVATARS[C.save.avatar] || C.AVATARS[0];
     var nm0 = String(C.save.name || '').trim();
     if(MK_OK){                                                // the painted pin, your colour and initial in its face
-      var pin = MK.pin, pw = 46, ph = pin.height*pw/pin.width, top = tip - ph;
+      var pin = MK.pin, pw = 42, ph = pin.height*pw/pin.width, top = tip - ph*0.94;
       c.fillStyle = 'rgba(30,36,48,.18)'; c.beginPath(); c.ellipse(x, y - R*0.2, 9 - bob*0.4, 3, 0, 0, TAU); c.fill();
-      c.drawImage(pin, x - pw*0.485, top, pw, ph);
-      var fx = x, fy = top + ph*0.367;
-      c.fillStyle = col; c.beginPath(); c.arc(fx, fy, pw*0.215, 0, TAU); c.fill();
+      c.drawImage(pin, x - pw*0.5, top, pw, ph);
+      var fx = x - pw*0.032, fy = top + ph*0.316;
+      c.fillStyle = col; c.beginPath(); c.arc(fx, fy, pw*0.235, 0, TAU); c.fill();
       c.fillStyle = '#3a4556'; c.textAlign = 'center'; c.textBaseline = 'middle';
       c.font = '15px "Fredoka", "Poppins Text", sans-serif';
       c.fillText(nm0 ? nm0.charAt(0).toUpperCase() : '★', fx, fy + 1);
@@ -17981,7 +18257,7 @@ window.SignLogic = (function(){
         c.drawImage(sg, ss.x - sw/2, sy2 - sh, sw, sh);
         c.save(); c.font = '12px "Fredoka", "Poppins Text", sans-serif'; c.fillStyle = '#fff8ea'; c.textAlign = 'center'; c.textBaseline = 'middle';
         c.lineWidth = 3; c.strokeStyle = '#6a3e1c'; c.lineJoin = 'round';
-        C.fitText(c, C.t('signStart'), ss.x - sw*0.06, sy2 - sh + sh*0.335, sw*0.62, true);
+        C.fitText(c, C.t('signStart'), ss.x - sw*0.04, sy2 - sh + sh*0.36, sw*0.6, true);
         c.restore();
       }
     }
@@ -18012,6 +18288,18 @@ window.SignLogic = (function(){
       im.onerror = function(){ LMK_BAD[id] = 1; };
       im.src = 'assets/ui/lm_' + id + '.webp';
     } catch(e){}
+    return null;
+  }
+  /* Where a river's footbridge goes: the side away from the path, unless a landmark stands there
+     (a clock tower on its pier, say); then the other side if the path leaves room, else none. */
+  function footbridgeX(ry){
+    var px = pathXAt(ry), sides = px > G.W/2 ? [66, G.W - 66] : [G.W - 66, 66];
+    for(var k = 0; k < 2; k++){
+      var bx = sides[k];
+      if(Math.abs(bx - px) < 96) continue;
+      var clash = (map.marks || []).some(function(mk){ return Math.abs(mk.y - ry) < 130 && Math.abs((mk.side ? G.W - 58 : 58) - bx) < 80; });
+      if(!clash) return bx;
+    }
     return null;
   }
   function drawMarks(c){
@@ -18245,18 +18533,23 @@ window.SignLogic = (function(){
   function drawBadge(c, kind, x, y, r){
     var im = paintedIcon(kind);
     if(!im) return false;
-    var w = r*2, h = w*im.height/im.width;
-    c.fillStyle = 'rgba(30,36,48,.25)'; c.beginPath(); c.arc(x, y + 2, r*0.92, 0, TAU); c.fill();
-    c.drawImage(im, x - w/2, y - h/2, w, h);
+    var w = r*2.27, h = w*im.height/im.width;            // the clay token (88% of its picture) fills the stop; its shadow is in the picture
+    c.drawImage(im, x - w/2, y - h/2 + r*0.03, w, h);
     return true;
   }
   function paintedImg(name){ return '<img alt="" class="pi" data-pi="' + name + '" src="assets/ui/ic_' + name + '.webp">'; }
   document.addEventListener('error', function(e){
-    var t = e.target, name = t && t.getAttribute && t.getAttribute('data-pi');
+    var fb = e.target && e.target.getAttribute && e.target.getAttribute('data-fb');
+    if(fb){ e.target.removeAttribute('data-fb'); e.target.classList.remove('clayart', 'tok'); e.target.src = introIcon(fb); return; }
+    var t = e.target, bo = t && t.getAttribute && t.getAttribute('data-bo');
+    if(bo){ ICP_BAD['bo_' + bo] = 1; t.outerHTML = t.classList.contains('in') ? '' : (BOOST_SVG[bo] || ''); return; }
+    var name = t && t.getAttribute && t.getAttribute('data-pi');
     if(!name) return;
     ICP_BAD[name] = 1;
+    var ti = t.closest('.ti.tok'), fb = TILE_FB[name];
+    if(ti && fb){ ti.classList.remove('tok'); ti.style.background = C.softHex(fb.bg, 0.9); ti.innerHTML = fb.svg; return; }
     var b = t.closest('.painted');
-    if(b){ b.classList.remove('painted'); b.innerHTML = name === 'home' ? HOME_SVG : GEAR_SVG; b.dataset.art = ''; }
+    if(b){ b.classList.remove('painted'); b.innerHTML = cornerSVG(name); b.dataset.art = ''; }
     else { t.classList.remove('pi'); t.removeAttribute('data-pi'); t.src = drawnIcon(name, name); }
   }, true);
   /* A stop's badge as an image: the painted badge, or the game's colour ring and
@@ -18283,6 +18576,15 @@ window.SignLogic = (function(){
     else gameIcon(c, kind, R, R + 2, R*0.5);
     return (iconCache[key] = cv2.toDataURL());
   }
+  /* A home tile with its painted clay token (assets/ui/ic_<name>.webp); if that picture ever
+     fails, the drawn icon in its coloured square takes its place. */
+  var TILE_FB = {};
+  function tileTok(name, svg, bg, title, sub, extra){
+    TILE_FB[name] = {svg:svg, bg:bg};
+    if(ICP_BAD[name]) return tileHTML(svg, bg, title, sub, extra);
+    return '<span class="ti tok"><img alt="" class="pi" data-pi="' + name + '" src="assets/ui/ic_' + name + '.webp"></span><b>' + title + '</b>' +
+           '<span class="s">' + sub + '</span>' + (extra || '');
+  }
   function tileHTML(icon, bg, title, sub, extra){
     return '<span class="ti" style="background:' + C.softHex(bg, 0.9) + '">' + icon + '</span><b>' + title + '</b>' +
            '<span class="s">' + sub + '</span>' + (extra || '');
@@ -18301,13 +18603,13 @@ window.SignLogic = (function(){
     var el = document.getElementById('hmRun');
     if(!el) return;
     var b = C.save.runBest || 0;
-    el.innerHTML = tileHTML(runIcon(), '#ee5fae', C.t('endlessShort'), b ? C.t('runBestLbl').replace('{d}', b) : C.t('runNoBest'));
+    el.innerHTML = tileTok('run', runIcon(), '#ee5fae', C.t('endlessShort'), b ? C.t('runBestLbl').replace('{d}', b) : C.t('runNoBest'));
   }
   function updateDailyTile(){
     var el = document.getElementById('hmDaily');
     if(!el) return;
     var stk = streakNow(), done = dailyDone();
-    el.innerHTML = tileHTML(calIcon(), '#ff8a1f', C.t('dailyShort'),
+    el.innerHTML = tileTok('daily', calIcon(), '#ff8a1f', C.t('dailyShort'),
       done ? C.t('dailyIn').replace('{t}', untilMidnight()) : C.t('dailyReady'),
       stk ? '<span class="badge">' + flameIcon() + stk + '</span>' : '');
     el.classList.toggle('dot', !done && !stk);           // the streak badge already calls for attention
@@ -18353,10 +18655,10 @@ window.SignLogic = (function(){
       esc((isFinale(next) ? C.t('finale') : gname) + (isHardStop(next) && !isFinale(next) ? ' · ' + C.t('hard') : '')) +
       ' · <span class="nb">' + esc(Places.name(Places.forStop(next))) + '</span>';     // a place name never breaks at its hyphen
     updateDailyTile(); updateRunTile();
-    $('#hmMapBtn').innerHTML = tileHTML(mapIcon(), '#2f6fe0', C.t('mapBtn'), C.t('level') + ' ' + next);
+    $('#hmMapBtn').innerHTML = tileTok('map', mapIcon(), '#2f6fe0', C.t('mapBtn'), C.t('level') + ' ' + next);
     if(window.Rewards){
       var ms = window.Rewards.missions(), mdone = ms.filter(function(m){ return m.done; }).length, news = window.Rewards.hasNews(totalStars());
-      $('#hmCard').innerHTML = tileHTML(goalIcon(), '#f2a20c', C.t('goals'), news ? C.t('newsLbl') : C.t('goalsSub').replace('{d}', mdone));
+      $('#hmCard').innerHTML = tileTok('goals', goalIcon(), '#f2a20c', C.t('goals'), news ? C.t('newsLbl') : C.t('goalsSub').replace('{d}', mdone));
       $('#hmCard').classList.toggle('dot', news);
       // the 3-Star Week, as a badge on the street: progress and time left
       var wk = window.Rewards.weekChip(), ev = $('#hmEvent');
@@ -18420,10 +18722,7 @@ window.SignLogic = (function(){
   function chip(icon, value, label){
     return '<span class="hm-chip">' + icon + '<b>' + value + '</b>' + (label ? '<span>' + label + '</span>' : '') + '</span>';
   }
-  function starIcon(){
-    return '<svg class="ic" viewBox="0 0 24 24" fill="#ffc21a" aria-hidden="true">' +
-      '<path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg>';
-  }
+  function starIcon(){ return '<img class="ic cstar" alt="" src="assets/ui/icon_star.webp">'; }      // Don's clay star
   function flagIcon(){
     return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" ' +
       'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -18505,6 +18804,10 @@ window.SignLogic = (function(){
   var TC_POSE = {tc_wave1:[1, 0.527], tc_wave2:[1, 0.528], tc_wave3:[1, 0.525], tc_cheer:[263/234, 0.488]};
   var TC_SIZE = {tc_wave1:[339, 383], tc_wave2:[339, 383], tc_wave3:[339, 383], tc_cheer:[320, 383]};
   /* Don's call: the film keeps its own café people and car; no extra walkers on top. */
+  /* Where the film sits: the line of the film (a fraction of its height) that meets the top of the
+     menu card, and where Ti-Cône's feet stand. Don's Gemini street (v61): the sky stays clear for the
+     logo, Ti-Cône stands on the sidewalk in front of the houses, the street runs under the card. */
+  var FILM_FIT = {band:0.745, feet:0.69};
   function filmHome(box){
     box.classList.remove('is3d'); box.classList.add('isvid');
     var poses = Object.keys(TC_POSE);
@@ -18543,11 +18846,11 @@ window.SignLogic = (function(){
       film:true,
       setBand:function(top, bottom){
         var r = box.getBoundingClientRect(); W = r.width || window.innerWidth; H = r.height || window.innerHeight;
-        var bot = bottom*H, wd = W, hd = wd*16/9, y0 = bot + 6 - 0.72*hd;
-        if(y0 > 0){ hd = (bot + 6)/0.72; wd = hd*9/16; y0 = 0; }      // a tall screen: grow it until it reaches the top
+        var F = FILM_FIT, bot = bottom*H, wd = W, hd = wd*16/9, y0 = bot + 6 - F.band*hd;
+        if(y0 > 0){ hd = (bot + 6)/F.band; wd = hd*9/16; y0 = 0; }    // a tall screen: grow it until it reaches the top
         var x0 = (W - wd)/2;
         v.style.width = wd + 'px'; v.style.height = hd + 'px'; v.style.left = x0 + 'px'; v.style.top = y0 + 'px';
-        feet = (y0 + 0.685*hd)/H; th = Math.min(0.125*hd, Math.max(56, (bot - top*H)*0.6))/H; tx = 0.5;
+        feet = (y0 + F.feet*hd)/H; th = Math.min(0.125*hd, Math.max(56, (bot - top*H)*0.6))/H; tx = 0.5;
         layout();
       },
       draw:function(dt){
@@ -18773,10 +19076,10 @@ window.SignLogic = (function(){
     var primary = '';
     if(info.extraStop){
       primary = C.save.coins >= C.COST.stop
-        ? '<button class="btn" id="lStop">' + C.t('extraStop') + ' <span class="pcost"><i class="coin sm"></i>' + C.COST.stop + '</span></button>'
+        ? '<button class="btn" id="lStop">' + boIcon('stop') + C.t('extraStop') + ' <span class="pcost"><i class="coin sm"></i>' + C.COST.stop + '</span></button>'
         : '<button class="btn" id="lAd">' + C.t('adStop') + '</button>';
     } else if(info.undo){
-      primary = '<button class="btn" id="lUndo">' + C.t('undo') + ' <span class="pcost"><i class="coin sm"></i>' + C.COST.undo + '</span></button>';
+      primary = '<button class="btn" id="lUndo">' + boIcon('undo') + C.t('undo') + ' <span class="pcost"><i class="coin sm"></i>' + C.COST.undo + '</span></button>';
     } else if(info.revive){
       primary = C.save.coins >= C.COST.revive
         ? '<button class="btn" id="lStop">' + C.t('revive') + ' <span class="pcost"><i class="coin sm"></i>' + C.COST.revive + '</span></button>'
@@ -18790,7 +19093,7 @@ window.SignLogic = (function(){
       (lf >= 2 && game.canEase ? '<p class="small easier">' + C.t('easierNext') + '</p>' : '') +
       (window.Rewards ? window.Rewards.nextGoalHTML(rwDone) : '') +
       '<div class="stack">' + primary +
-      '<button class="btn alt" id="lRetry">' + C.t('retry') + '</button>' +
+      '<button class="btn alt" id="lRetry">' + boIcon('restart') + C.t('retry') + '</button>' +
       (canSkip ? '<button class="btn alt" id="lSkip">' + C.t('skipLvl') + '</button>' : '') +
       '<button class="linkbtn" id="lMap">' + C.t(info.endless ? 'home' : 'backToMap') + '</button></div>');
     var lk = $('#lSkip');
@@ -18918,7 +19221,7 @@ window.SignLogic = (function(){
     if(setUI.testN == null || from !== 'keep') setUI.testN = screen === 'game' && gameStop ? gameStop : Math.max(1, C.save.reached);
     var T = C.t, tabs = [['sound', 'tabSound'], ['game', 'tabGame'], ['display', 'tabDisplay'], ['more', 'tabMore']];
     openOverlay('<h2>' + T('settings') + '</h2>' +
-      '<button class="xbtn" id="sClose" aria-label="' + T('close') + '">' + ic('x') + '</button>' +
+      '<button class="xbtn' + (ICP_BAD.close ? '' : ' painted') + '" id="sClose" aria-label="' + T('close') + '">' + (ICP_BAD.close ? ic('x') : paintedImg('close')) + '</button>' +
       '<div class="tabs" role="tablist">' + tabs.map(function(t){
         return '<button role="tab" data-tab="' + t[0] + '" aria-selected="' + (setUI.tab === t[0]) + '">' + ic(t[0]) + '<span>' + T(t[1]) + '</span></button>';
       }).join('') + '</div>' +
@@ -19179,12 +19482,15 @@ window.SignLogic = (function(){
       showHome(); return true;
     },
     hide:function(){
+      crumb(true);                                   // put away on purpose (home button, recent apps): not a crash
       C.appHidden(true);
       if(screen === 'game' && game && game.status === 'play' && ov.hidden) showPause();
       if(homeArt && homeArt.film) homeArt.pause();
     },
     show:function(){
+      crumb(false);
       if(Object.keys(C.save.mute).some(function(k){ return !C.save.mute[k]; })) C.appHidden(false);
+      try { C.ensureAudio(); } catch(e){}            // back in the app: the sound comes back without a tap
       if(homeArt && homeArt.film && homeEl && !homeEl.hidden) homeArt.resume();
     }
   };
@@ -19196,6 +19502,8 @@ window.SignLogic = (function(){
   applyCalm();
   // sound may only start from a tap: every tap anywhere gives it the chance
   ['pointerdown', 'touchend', 'click'].forEach(function(ev){ document.addEventListener(ev, function(){ C.ensureAudio(); }, true); });
+  // inside the app the phone lets sound play without a tap: the music starts as the game opens
+  if(window.DetourNative) setTimeout(function(){ try { C.ensureAudio(); } catch(e){} }, 350);
   C.setMusic('calm');
   try{ if(sessionStorage.getItem('detour-restored')){ sessionStorage.removeItem('detour-restored'); setTimeout(function(){ toast(C.t('restoreOk')); }, 900); } }catch(err){}
 
@@ -19268,6 +19576,13 @@ window.SignLogic = (function(){
     try{ gone = Nat.gone() || ''; }catch(e){}
     ex = lastExitNew();
     var hard = ex && [3, 4, 5, 6, 9].indexOf(ex.reason) >= 0;
+    // closed by the player (swiped away, force stopped) or replaced by an update: not a crash;
+    // nor is the restart that switches to a new version
+    if(ex && [10, 11, 15].indexOf(ex.reason) >= 0 && !gone) prev = null;
+    if(prev && prev.v && prev.v !== APP_VERSION) prev = null;
+    // v61: swiping the app away used to count as a crash and made the graphics lighter (blurry) each
+    // time, which an update asks for. Those steps are forgiven once; a real crash still steps down.
+    if(!C.save.safeFix61){ C.save.safeFix61 = 1; if(C.save.safe){ C.save.safe = 0; applyGraphics(); } C.persist(); }
     if(gone) safer(prev, 'the game view was ' + (gone.indexOf('crash') === 0 ? 'crashed' : 'closed for memory') + ' and restarted', ex);
     else if(prev && !prev.clean && (prev.up || 0) > 3) safer(prev, 'the app closed while open', ex);
     else if(hard) safer(prev, 'the app closed', ex);
@@ -19330,7 +19645,7 @@ window.SignLogic = (function(){
     if(!Native || !window.crypto || !crypto.subtle || ota.state === 'busy') return Promise.resolve(ota.state);
     var st = otaGet(), now = Date.now(), remote, base, age = now - (st.at || 0);
     // (a clock that was set ahead and then fixed gives a negative age: check anyway)
-    if(!force && st.at && age >= 0 && age < 4*3600e3) return Promise.resolve(ota.state);
+    if(!force && st.at && age >= 0 && age < 3600e3) return Promise.resolve(ota.state);      // at most once an hour
     if(Native.pending && Native.pending()){ ota.state = 'ready'; return Promise.resolve('ready'); }
     st.at = now; otaSet(st); ota.state = 'busy'; paintUpd();
     // the first address that answers is used for everything in this check
@@ -19399,7 +19714,12 @@ window.SignLogic = (function(){
       }
     })();
     setTimeout(function(){ otaCheck(false); }, 8000);
-    document.addEventListener('visibilitychange', function(){ if(!document.hidden) otaCheck(false); });
+    document.addEventListener('visibilitychange', function(){
+      if(document.hidden) return;
+      // an update downloaded earlier is still waiting for the game to be closed: say so again
+      if(ota.state === 'ready' || (Native.pending && Native.pending())){ ota.state = 'ready'; setTimeout(function(){ toast(C.t('updReady')); }, 900); }
+      else otaCheck(false);
+    });
   }
 
   /* ---------- input ---------- */
