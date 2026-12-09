@@ -1236,6 +1236,20 @@ button:focus-visible{ outline-color:var(--pp-lav-ink); }
 /* v66: a popup's title ribbon stays inside the popup (it used to reach past both sides, with folded tails) */
 .card h2, .card h1{ margin-left:-4px !important; margin-right:-4px !important; }
 .card h2::before, .card h2::after, .card h1::before, .card h1::after{ display:none !important; }
+
+/* v68: an update waiting to start: a red clay dot on the settings wheel, the More tab and its row */
+#gear, #hmGear, .tabs button[data-tab="more"], .lrow.updready{ position:relative; }
+#gear.updot::after, #hmGear.updot::after, .tabs button[data-tab="more"].updot::after, .lrow.updready .rdot{
+  content:''; position:absolute; top:-3px; right:-3px; width:14px; height:14px; border-radius:50%; z-index:4; pointer-events:none;
+  background:radial-gradient(circle at 34% 30%, #ff9a8c 0, #ef4b3c 46%, #c02a1f 100%);
+  border:2px solid #fff8ee; box-shadow:0 2px 3px rgba(60,20,10,.35); animation:updPulse 1.8s ease-in-out infinite; }
+.tabs button[data-tab="more"].updot::after{ top:4px; right:calc(50% - 20px); }
+.lrow.updready{ background:var(--grain), linear-gradient(#fff6ec, #ffe3cf) !important; box-shadow:var(--clay-in-soft), 0 3px 0 #e2a98a !important; }
+.lrow.updready .rdot{ position:relative; display:inline-block; top:0; right:0; margin:0 6px 0 auto; flex:none; }
+.updpage .updsteps{ text-align:left; margin:10px 4px 6px 22px; padding:0; line-height:1.45; font-weight:700; }
+.updpage .updsteps li{ margin:6px 0; }
+@keyframes updPulse{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.18); } }
+@media (prefers-reduced-motion: reduce){ #gear.updot::after, #hmGear.updot::after, .tabs button.updot::after, .lrow.updready .rdot{ animation:none; } }
 </style>
 <script src="lib/three.min.js"></script>
 <script src="lib/GLTFLoader.js"></script>
@@ -3160,6 +3174,9 @@ window.Core = (function(){
       updCheck:'Check for updates', updSub:'New versions download by themselves', updBusy:'Downloading the new version…',
       updReady:'Update ready! Close the game completely (swipe it away from your recent apps), then open it again.', updNone:'You have the newest version',
       updApp:'This update needs the new app. Install it from the download page.', updFail:'Could not check right now. Try again later.',
+      updAvail:'Update available', updAvailSub:'A new version is ready. Tap to see how to start it.', updAvailTitle:'A new version of Détour! is ready',
+      updStep1:'Close the game completely: open your recent apps and swipe Détour! away.', updStep2:'Open Détour! again. The new version starts right away.',
+      updKeep:'Your stars, coins and levels stay just as they are.', updNow:'Restart now',
       updDone:'Updated to version {v}',
       safeMode:'The game closed unexpectedly last time, so it now uses lighter graphics to stay steady. You can change this in Settings, Display.',
       appName:'Détour!', tagline:'A Montréal puzzle', love:'With love from Montréal',
@@ -3321,6 +3338,9 @@ window.Core = (function(){
       updCheck:'Chercher une mise à jour', updSub:'Les nouvelles versions arrivent toutes seules', updBusy:'Téléchargement de la nouvelle version…',
       updReady:'Mise à jour prête! Ferme complètement le jeu (glisse-le hors des applis récentes), puis rouvre-le.', updNone:'Tu as la version la plus récente',
       updApp:'Cette mise à jour demande la nouvelle appli. Installe-la depuis la page de téléchargement.', updFail:'Impossible de vérifier pour l’instant. Réessaie plus tard.',
+      updAvail:'Mise à jour disponible', updAvailSub:'Une nouvelle version est prête. Touche pour voir comment la lancer.', updAvailTitle:'Une nouvelle version de Détour! est prête',
+      updStep1:'Ferme complètement le jeu : ouvre tes applis récentes et glisse Détour! hors de l’écran.', updStep2:'Rouvre Détour!, et la nouvelle version démarre tout de suite.',
+      updKeep:'Tes étoiles, tes pièces et tes niveaux restent comme ils sont.', updNow:'Redémarrer maintenant',
       updDone:'Mis à jour : version {v}',
       safeMode:'Le jeu s’est fermé d’un coup la dernière fois : il utilise maintenant des graphismes plus légers pour rester stable. Tu peux changer ça dans Réglages, Affichage.',
       appName:'Détour!', tagline:'Un casse-tête montréalais', love:'Avec amour, de Montréal',
@@ -6290,12 +6310,12 @@ window.SignLogic = (function(){
   /* Each piece: its picture's width over height, and its real height in metres. */
   var PIECE = {
     house:{ar:[0.798, 0.805, 0.795, 0.805], m:11.25}, shop:{ar:[0.836, 0.836], m:11.25},
-    car:{ar:[2.233, 2.424, 2.652, 2.474, 2.172, 2.264], len:[3.9, 4.7, 4.7, 5.2, 5.3, 4.1]},
+    car:{ar:[2.233, 2.424, 2.652, 2.474, 2.172, 2.264], len:[4.6, 5.5, 5.5, 6.1, 6.2, 4.8]},     // a little larger than life, so they read
     person:{ar:[0.679, 0.667, 0.663, 0.733, 0.488, 0.438], m:[1.8, 1.72, 1.55, 1.7, 1.66, 1.5]},
-    tree:{ar:0.9, m:5.0}, lamp:{ar:0.208, m:4.6}, sign:{ar:0.317, m:2.7},
+    tree:{ar:0.9, m:5.0}, pine:{ar:0.69, m:5.3}, bare:{ar:0.924, m:5.5}, lamp:{ar:0.208, m:4.6}, sign:{ar:0.317, m:2.7},
     hydrant:{ar:0.6125, m:1.0}, bin:{ar:0.604, m:1.05}, rbin:{ar:0.775, m:1.1}, mailbox:{ar:0.596, m:1.4},
-    bench:{ar:1.573, m:0.98}, cat:{ar:0.708, m:0.68}, dog:{ar:0.846, m:0.74}, pigeon:{ar:0.982, m:0.46},
-    bike:{ar:1.571, m:1.1}, scooter:{ar:0.8375, m:1.08}, news:{ar:0.667, m:1.18}, meter:{ar:0.204, m:1.4},
+    bench:{ar:1.573, m:1.22}, cat:{ar:0.708, m:0.9}, dog:{ar:0.846, m:0.98}, pigeon:{ar:0.982, m:0.62},
+    bike:{ar:1.571, m:1.38}, scooter:{ar:0.8375, m:1.34}, news:{ar:0.667, m:1.18}, meter:{ar:0.204, m:1.4},
     planter:{ar:1.795, m:0.78}, shrub:{ar:0.8, m:1.05}, snowman:{ar:0.8125, m:1.55}, pumpkins:{ar:1.263, m:0.66},
     ticone:{ar:0.873, m:1.5}
   };
@@ -6346,7 +6366,7 @@ window.SignLogic = (function(){
     } else if(kind === 'person'){
       var v = (it.v || 0) % 6; h = PIECE.person.m[v]*R.ks; w = h*PIECE.person.ar[v];
     } else {
-      P = PIECE[kind] || {ar:1, m:1}; h = P.m*R.ks; w = h*P.ar;
+      P = kind === 'tree' && it.pic && PIECE[it.pic] ? PIECE[it.pic] : PIECE[kind] || {ar:1, m:1}; h = P.m*R.ks; w = h*P.ar;
     }
     return {x0:it.px - w/2, x1:it.px + w/2, y0:base - h, y1:base};
   }
@@ -6390,7 +6410,8 @@ window.SignLogic = (function(){
     /* ---- the far sidewalk: a tree or a lamp in front of each gap between the buildings ---- */
     [-0.22, 0.22].forEach(function(px){
       var r = rng(), x = px/ROW.s.xs;
-      if(r < 0.55) add({kind:'tree', row:'s', x:x, px:px});
+      // in winter one gap gets a snowy pine and the other a bare tree with snow on its branches
+      if(r < 0.55) add({kind:'tree', row:'s', x:x, px:px, pic:sn === 'winter' ? (px < 0 ? 'pine' : 'bare') : 'leaf'});
       else if(r < 0.84) add({kind:'lamp', row:'s', x:x, px:px});
       else add({kind:'sign', row:'s', x:x, px:px, hue:rnd(6)});
     });
@@ -6406,7 +6427,7 @@ window.SignLogic = (function(){
     });
 
     /* ---- parked cars along the near kerb, facing the way traffic drives on that side ---- */
-    var PARK = [-5.6, 0.3, 5.9], empty = rng() < 0.4 ? rnd(3) : -1;
+    var PARK = [-5.9, 0, 5.9], empty = rng() < 0.4 ? rnd(3) : -1;
     PARK.forEach(function(x, i){
       if(i === empty) return;
       var van = i === 1 && rng() < 0.4;                  // a long van only fits the middle space
@@ -9601,7 +9622,7 @@ window.SyrupLogic = (function(){
   var TREE = {summer:'su', spring:'sp', fall:'fa', winter:'wi'};
   var PICS = ['fd_bg_s', 'fd_bg_w', 'fd_house0', 'fd_house1', 'fd_house2', 'fd_house3', 'fd_shop0', 'fd_shop1', 'fd_awn0', 'fd_awn1',
               'fd_awn2', 'fd_awn3', 'fd_door', 'fd_fbox0', 'fd_fbox1', 'fd_dish', 'fd_car0', 'fd_car1', 'fd_car2', 'fd_car3', 'fd_car4',
-              'fd_car5', 'fd_p0', 'fd_p1', 'fd_p2', 'fd_p3', 'fd_p4', 'fd_p5', 'fd_st_tree_su', 'fd_st_tree_sp', 'fd_st_tree_fa', 'fd_st_tree_wi',
+              'fd_car5', 'fd_p0', 'fd_p1', 'fd_p2', 'fd_p3', 'fd_p4', 'fd_p5', 'fd_st_tree_su', 'fd_st_tree_sp', 'fd_st_tree_fa', 'fd_st_tree_wi', 'fd_st_pine', 'fd_st_pine_snow',
               'fd_lamp', 'fd_sign', 'fd_hydrant', 'fd_bin', 'fd_mailbox', 'fd_bench', 'fd_cat', 'fd_dog',
               'fd_pigeon', 'fd_bike', 'fd_scooter', 'fd_rbin', 'fd_news', 'fd_meter', 'fd_planter', 'fd_shrub', 'fd_snowman',
               'fd_pumpkins', 'tc_wave'];
@@ -9673,7 +9694,7 @@ window.SyrupLogic = (function(){
       return tinted('fd_car' + m, R, tc);
     }
     if(kind === 'person') im = tinted('fd_p' + ((it.v || 0) % 6), PERSON_RULE[(it.v || 0) % 6], HUES[hue % 8]);
-    else if(kind === 'tree') im = C.uiImg('fd_st_tree_' + (TREE[sn] || 'su'));
+    else if(kind === 'tree') im = C.uiImg(it.pic === 'pine' ? (sn === 'winter' ? 'fd_st_pine_snow' : 'fd_st_pine') : 'fd_st_tree_' + (TREE[sn] || 'su'));
     else if(KIND_TINT[kind]){ var T = KIND_TINT[kind]; im = tinted(T.pic, T.rule, T.to[(hue || 0) % T.to.length]); }
     else im = C.uiImg(PLAIN[kind]);
     return FLIPS[kind] && it.flip ? flipped(im) : im;
@@ -19564,7 +19585,7 @@ window.SyrupLogic = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 68;
+  var APP_VERSION = 69;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -19763,6 +19784,7 @@ window.SyrupLogic = (function(){
     var gb = document.getElementById('gear'), inLvl = screen === 'game' && !!game;
     if(gb) setArt(gb, inLvl ? 'pause' : 'gear');
     if(gb) gb.setAttribute('aria-label', C.t(inLvl ? 'pauseBtn' : 'settings'));
+    paintUpdDot();
     coinTxt.textContent = C.save.coins;
     coinBox.setAttribute('aria-label', C.t('coinsLbl') || 'Coins');
     if(screen === 'map'){
@@ -20860,6 +20882,32 @@ window.SyrupLogic = (function(){
     if(kind === 'park') return {t:'park', base:zoneGround(kind, sn), keep:0.45, k:0.72};
     return {t:'river', base:zoneGround(kind, sn), keep:0.42, k:0.72};
   }
+  /* The footbridge's deck: the rink's clay plank (rk_plank) cut into boards, laid one above the
+     other with a dark seam between, each a little lighter or darker, as a pattern in map units. */
+  var WOOD = {};
+  function woodDeck(c){
+    var im = C.uiImg('rk_plank'), sc = k*dpr, key = sc.toFixed(3);
+    if(!im) return null;
+    if(WOOD[key] !== undefined) return WOOD[key];
+    WOOD[key] = null;
+    try {
+      var TW = 150, PH = 10, N = 5, cw = Math.max(8, Math.round(TW*sc)), ch = Math.max(8, Math.round(PH*N*sc));
+      var cv2 = document.createElement('canvas'); cv2.width = cw; cv2.height = ch;
+      var x2 = cv2.getContext('2d'); x2.imageSmoothingQuality = 'high';
+      x2.fillStyle = '#5b3a22'; x2.fillRect(0, 0, cw, ch);
+      var iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, OFF = [0.05, 0.42, 0.2, 0.6, 0.3];
+      for(var i = 0; i < N; i++){
+        var y0 = Math.round(i*PH*sc), y1 = Math.round((i + 1)*PH*sc) - Math.max(1, Math.round(sc*0.9));
+        x2.drawImage(im, iw*OFF[i], ih*0.12, iw*0.38, ih*0.76, 0, y0, cw, y1 - y0);
+        x2.fillStyle = i % 2 ? 'rgba(60,30,10,.10)' : 'rgba(255,240,220,.08)'; x2.fillRect(0, y0, cw, y1 - y0);
+        x2.fillStyle = 'rgba(255,245,230,.25)'; x2.fillRect(0, y0, cw, Math.max(1, Math.round(sc*0.8)));   // each board's lit edge
+      }
+      var pat = c.createPattern(cv2, 'repeat');
+      if(pat && pat.setTransform && typeof DOMMatrix === 'function') pat.setTransform(new DOMMatrix().scale(TW/cw, PH*N/ch));
+      WOOD[key] = pat;
+    } catch(e){}
+    return WOOD[key];
+  }
   function groundPattern(c, look){
     var im = groundImg(look.t);
     if(!im) return null;
@@ -21012,22 +21060,39 @@ window.SyrupLogic = (function(){
     // over water the path becomes a wooden bridge
     var clips = [];
     if(f){ f.rivers.forEach(function(rv){ if(rv.D) clips.push([rv.D, 'nonzero']); }); f.waters.forEach(function(wq){ if(wq.D) clips.push([wq.D, 'evenodd']); }); }
+    // (v68) a clay footbridge: its shadow on the water, posts and rails of rolled clay on both
+    // sides, and a deck of the clay planks from the rink (rk_plank) laid across the path
+    var deck = woodDeck(c);
     clips.forEach(function(cl){
       var clipD = cl[0];
       c.save();
       c.clip(clipD, cl[1]);
-      c.strokeStyle = '#7a4f2c'; c.lineWidth = 50; c.stroke(P);
-      c.strokeStyle = '#b07a48'; c.lineWidth = 40; c.stroke(P);
-      c.strokeStyle = '#c99462'; c.lineWidth = 40; c.setLineDash([9, 4]); c.stroke(P); c.setLineDash([]);
+      c.save(); c.translate(4, 9); c.strokeStyle = 'rgba(18,40,64,.30)'; c.lineWidth = 60; c.stroke(P); c.restore();
+      c.lineCap = 'butt';
+      c.strokeStyle = '#5e3b22'; c.lineWidth = 64; c.setLineDash([7, 30]); c.stroke(P);                // the posts
+      c.strokeStyle = '#8a5a34'; c.lineWidth = 62; c.setLineDash([5, 32]); c.lineDashOffset = -1; c.stroke(P);
+      c.setLineDash([]); c.lineDashOffset = 0;
+      c.strokeStyle = '#6b4427'; c.lineWidth = 54; c.stroke(P);                                         // the rails
+      c.strokeStyle = '#a8764a'; c.lineWidth = 51; c.stroke(P);
+      c.strokeStyle = '#c99a6a'; c.lineWidth = 49; c.stroke(P);
+      c.strokeStyle = '#7b4f2d'; c.lineWidth = 45; c.stroke(P);                                         // the deck, in its frame
+      c.strokeStyle = deck || '#c08a56'; c.lineWidth = 42; c.stroke(P);
+      var gp = C.grainPattern && C.grainPattern(c);
+      if(gp){ c.globalAlpha = 0.35; c.strokeStyle = gp; c.lineWidth = 54; c.stroke(P); c.globalAlpha = 1; }
       c.restore();
     });
     // the finish line
-    var fx = map.finish.x, fy = map.finish.y;
-    c.fillStyle = '#8d6a48'; c.fillRect(fx - 40, fy - 58, 6, 60); c.fillRect(fx + 34, fy - 58, 6, 60);
-    for(var k = 0; k < 10; k++){
-      c.fillStyle = k % 2 ? '#2f3644' : '#ffffff'; c.fillRect(fx - 40 + k*8, fy - 62, 8, 8);
-      c.fillStyle = k % 2 ? '#ffffff' : '#2f3644'; c.fillRect(fx - 40 + k*8, fy - 54, 8, 8);
+    var fx = map.finish.x, fy = map.finish.y;                       // (v68) two clay posts and a chequered clay banner
+    C.claySlab(c, fx - 41, fy - 60, 8, 64, 4, '#9a7350', {lift:3, k:0.7});
+    C.claySlab(c, fx + 33, fy - 60, 8, 64, 4, '#9a7350', {lift:3, k:0.7});
+    c.save(); C.rrect(c, fx - 38, fy - 64, 76, 18, 5); c.clip();
+    for(var kk = 0; kk < 10; kk++){
+      c.fillStyle = kk % 2 ? '#3a4150' : '#fbf6ee'; c.fillRect(fx - 38 + kk*7.6, fy - 64, 7.8, 9);
+      c.fillStyle = kk % 2 ? '#fbf6ee' : '#3a4150'; c.fillRect(fx - 38 + kk*7.6, fy - 55, 7.8, 9);
     }
+    C.rrect(c, fx - 38, fy - 64, 76, 18, 5); C.clayShade(c, fx - 38, fy - 64, 76, 18, 0.9);
+    var fgp = C.grainPattern && C.grainPattern(c); if(fgp){ c.globalAlpha = 0.4; c.fillStyle = fgp; c.fillRect(fx - 38, fy - 64, 76, 18); c.globalAlpha = 1; }
+    c.restore();
     c.restore();
   }
   /* Strings of coloured lights over the festival zone. */
@@ -21037,14 +21102,15 @@ window.SyrupLogic = (function(){
     f.garlands.forEach(function(g, gi){
       var y = g.y + map.scroll;
       if(y < -40 || y > G.H + 60) return;
-      c.strokeStyle = 'rgba(60,60,70,.55)'; c.lineWidth = 1.5;
-      c.beginPath(); c.moveTo(-4, y - 16); c.quadraticCurveTo(G.W/2, y + g.sag*2 - 16, G.W + 4, y - 16); c.stroke();
+      var pts = [];                                                  // the string, a thin roll of dark clay
+      for(var q = 0; q <= 24; q++){ var u = q/24; pts.push([-4 + (G.W + 8)*u, (1 - u)*(1 - u)*(y - 16) + 2*(1 - u)*u*(y + g.sag*2 - 16) + u*u*(y - 16)]); }
+      C.clayLine(c, pts, '#5a5560', 2.2);
       for(var k = 1; k < 18; k++){
         var t = k/18, bx = -4 + (G.W + 8)*t, by = (1 - t)*(1 - t)*(y - 16) + 2*(1 - t)*t*(y + g.sag*2 - 16) + t*t*(y - 16) + 4;
         var tw = 0.55 + 0.45*Math.sin(map.time*3 + k*1.7 + gi);
         c.fillStyle = BUL[(k + gi) % BUL.length];
-        c.globalAlpha = 0.25*tw; c.beginPath(); c.arc(bx, by, 7, 0, TAU); c.fill();
-        c.globalAlpha = 1; c.beginPath(); c.arc(bx, by, 3.4, 0, TAU); c.fill();
+        c.globalAlpha = 0.28*tw; c.beginPath(); c.arc(bx, by, 8, 0, TAU); c.fill();
+        c.globalAlpha = 1; C.clayBall(c, bx, by, 4, BUL[(k + gi) % BUL.length]);              // each bulb a bead of clay
       }
     });
     c.globalAlpha = 1;
@@ -22415,6 +22481,7 @@ window.SyrupLogic = (function(){
     });
     function leave(){ if(setUI.from === 'pause') showPause(); else closeOverlay(); }
     $('#sClose').onclick = leave; $('#sDone').onclick = leave;
+    paintUpdDot();
     renderPane();
   }
   function rowText(label, sub){ return '<span class="rl"><b>' + label + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span>'; }
@@ -22474,14 +22541,21 @@ window.SyrupLogic = (function(){
     } else if(sub === 'restore'){
       h = backRow() + '<div class="confirm">' + ic('save') + '<b>' + T('restoreQ') + '</b>' +
         '<div class="pz-row"><button class="btn alt" id="rsNo">' + T('cancel') + '</button><button class="btn" id="rsYes">' + T('restoreBtn') + '</button></div></div>';
+    } else if(sub === 'update'){
+      h = backRow() + '<div class="confirm updpage">' + ic('restart') + '<b>' + T('updAvailTitle') + '</b>' +
+        '<ol class="updsteps"><li>' + T('updStep1') + '</li><li>' + T('updStep2') + '</li></ol>' +
+        '<p>' + T('updKeep') + '</p>' +
+        (Native && Native.restart ? '<button class="btn" id="uNow">' + T('updNow') + '</button>' : '') + '</div>';
     } else if(sub === 'reset'){
       h = backRow() + '<div class="confirm">' + ic('trash') + '<b>' + T('resetQ') + '</b><p>' + T('resetTxt') + '</p>' +
         '<div class="pz-row"><button class="btn alt" id="sNo">' + T('cancel') + '</button><button class="btn danger" id="sYes">' + T('resetYes') + '</button></div></div>';
     } else {
-      h = linkRow('sProf', 'user', T('profile'), T('profileSub')) +
+      var waiting = updWaiting();
+      h = (waiting ? '<button class="lrow updready" id="sUpd">' + ic('restart') + rowText(T('updAvail'), T('updAvailSub')) + '<i class="rdot" aria-hidden="true"></i>' + ic('chev', 'chev') + '</button>' : '') +
+        linkRow('sProf', 'user', T('profile'), T('profileSub')) +
         linkRow('sBak', 'save', T('backup'), T('backupSub')) +
         linkRow('sHow', 'book', T('howTo'), T('howToSub')) +
-        (window.DetourNative ? linkRow('sUpd', 'restart', T('updCheck'), T('updSub')) : '') +
+        (window.DetourNative && !waiting ? linkRow('sUpd', 'restart', T('updCheck'), T('updSub')) : '') +
         linkRow('sLog', 'chat', T('feedback'), T('feedbackSub')) +
         linkRow('sLvl', 'flag', T('levelSel'), T('levelSelSub')) +
         linkRow('sReset', 'trash', T('reset'), T('resetSub'), 'danger') +
@@ -22548,7 +22622,8 @@ window.SyrupLogic = (function(){
     on('sLvl', function(){ setUI.sub = 'level'; renderPane(); });
     on('sReset', function(){ setUI.sub = 'reset'; renderPane(); });
     on('sProf', function(){ showProfile(); });
-    on('sUpd', function(){ otaCheck(true); });
+    on('sUpd', function(){ if(updWaiting()){ setUI.sub = 'update'; renderPane(); } else otaCheck(true); });
+    on('uNow', function(){ try{ Native.restart(); }catch(e){} });
     if(document.getElementById('sUpd')) paintUpd();
     on('sBak', function(){ setUI.sub = 'backup'; renderPane(); });
     var code = document.getElementById('bkCode');
@@ -22903,8 +22978,23 @@ window.SyrupLogic = (function(){
       paintUpd(); return ota.state;
     });
   }
+  /* (v68) An update waiting to start shows as a red clay dot on the settings wheel (home and map,
+     not the pause button in a level), on the More tab, and as its own row at the top of More. */
+  function updWaiting(){ try{ return !!Native && (ota.state === 'ready' || !!(Native.pending && Native.pending())); }catch(e){ return false; } }
+  function paintUpdDot(){
+    var on = updWaiting(), inLvl = screen === 'game' && !!game;
+    var g1 = document.getElementById('gear'), g2 = document.getElementById('hmGear'), tb = document.querySelector('[data-tab="more"]');
+    if(g1) g1.classList.toggle('updot', on && !inLvl);
+    if(g2) g2.classList.toggle('updot', on);
+    if(tb) tb.classList.toggle('updot', on);
+  }
   function paintUpd(){
+    paintUpdDot();
     var b = document.getElementById('sUpd'); if(!b) return;
+    if(updWaiting()){                                         // the "Update available" row speaks for itself
+      if(!b.classList.contains('updready') && setUI.tab === 'more' && !setUI.sub) renderPane();
+      return;
+    }
     b.querySelector('small').textContent = C.t({idle:'updSub', busy:'updBusy', ready:'updReady', none:'updNone', app:'updApp', fail:'updFail'}[ota.state] || 'updSub');
     b.classList.toggle('ok', ota.state === 'ready' || ota.state === 'none');
   }
@@ -22926,11 +23016,12 @@ window.SyrupLogic = (function(){
         otaSet(st);
       }
     })();
+    setTimeout(paintUpdDot, 1500);
     setTimeout(function(){ otaCheck(false); }, 8000);
     document.addEventListener('visibilitychange', function(){
       if(document.hidden) return;
       // an update downloaded earlier is still waiting for the game to be closed: say so again
-      if(ota.state === 'ready' || (Native.pending && Native.pending())){ ota.state = 'ready'; setTimeout(function(){ toast(C.t('updReady')); }, 900); }
+      if(ota.state === 'ready' || (Native.pending && Native.pending())){ ota.state = 'ready'; paintUpdDot(); setTimeout(function(){ toast(C.t('updReady')); }, 900); }
       else otaCheck(false);
     });
   }

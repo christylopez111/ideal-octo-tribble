@@ -1,7 +1,7 @@
 {
- "version": 68,
+ "version": 69,
  "api": 1,
- "built": "2026-12-09T19:05:15.293Z",
+ "built": "2026-12-09T19:38:32.832Z",
  "files": {
   "assets/cars/Textures/colormap.png": {
    "sha": "f3622a03a20c6696065cae9cbe391351be873508af190c2ebd1d420c055787a5",
@@ -1191,6 +1191,14 @@
    "sha": "11655e5e9aab15957319a8c8b3baae793f03da02e2b6359898bc2cdb973c4a92",
    "size": 10250
   },
+  "assets/ui/fd_st_pine.webp": {
+   "sha": "dbecf6bf35f90f8abb84ed0d22eb4151e5e0165b30afca192e4d0badd2521079",
+   "size": 8790
+  },
+  "assets/ui/fd_st_pine_snow.webp": {
+   "sha": "55cf7da191a2e339c57f3f7414ef79bb951b3749e175bbf93c8c881a7cffb0aa",
+   "size": 8614
+  },
   "assets/ui/fd_st_tree_fa.webp": {
    "sha": "06d21fce6f2710d57abfadfa6d853dcb453fd9e04ea7a2ae55230d1a4eeba0b7",
    "size": 15136
@@ -1204,8 +1212,8 @@
    "size": 13946
   },
   "assets/ui/fd_st_tree_wi.webp": {
-   "sha": "d7faecb6c279f6a783bc89710392e9cad3b032a75c2dff33de64a97d81780cc6",
-   "size": 17506
+   "sha": "45f261dca8431fa3fcb45a3be1556441e47a85bce0042fb7355e98942d3b6405",
+   "size": 17024
   },
   "assets/ui/fd_tree_fa.webp": {
    "sha": "dfb990c9da007111b499742610ffea6d62feb621a82b543a5ae8487241d55d3f",
@@ -2300,8 +2308,8 @@
    "size": 52548
   },
   "index.html": {
-   "sha": "2004ba0c60f10562bee971b233a90fc6a7d9dbedb1671777895ca8aa8084c6a7",
-   "size": 1417216
+   "sha": "9b6299b38900ed9372bcaa8a3d351baacf64d54fbe130b23e6c15acf695e13ce",
+   "size": 1424923
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
