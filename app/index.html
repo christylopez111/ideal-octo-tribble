@@ -3221,6 +3221,11 @@ window.Core = (function(){
       mission:'Mission', missionDone:'Mission done!', goals:'Goals', goalsSub:'{d}/3 done', newsLbl:'New!',
       rankLbl:'Rank {r} · +{p}% coins on every level', rank1Lbl:'Rank 1 · every rank up adds 10% more coins', openSetChest:'All 3 done! Open your chest', rankUp:'Rank {r}!',
       setHint:'Finish all 3 missions to open a chest and rank up.', starChest:'Star chest', open:'Open',
+      remindRow:'Daily reminder', remindSub:'A note when your daily gift is ready, only on days you have not played',
+      remindBlocked:'Turned off for Détour! in your phone’s settings', remindAskT:'A reminder tomorrow?',
+      remindAsk:'Want a little note when tomorrow’s gift is ready? Only on days you have not played. You can turn it off in Settings.',
+      remindYes:'Yes, remind me', remindNo:'No thanks', remindOnToast:'Reminder on. See you tomorrow!', remindChan:'Daily reminders',
+      remind1:'Your daily gift is ready. Come and open it!', remind2:'A new daily métro puzzle is waiting for you.', remind3:'Ti-Cône kept a gift for you. Tap to collect it!',
       dailyGift:'Daily gift', dailyGiftSub:'Come back every day: each day in a row pays more, and day 7 is a chest.',
       dayN:'Day {n}', collect:'Collect', dailyBack:'Come back tomorrow for {x}.', aChest:'a chest', coinsWord:'coins', tomorrow:'Tomorrow',
       garage:'Garage', slot_helmet:'Helmet', slot_shirt:'Shirt', slot_frame:'Bike', wearing:'Selected', wear:'Use',
@@ -3347,6 +3352,11 @@ window.Core = (function(){
       mission:'Mission', missionDone:'Mission réussie!', goals:'Objectifs', goalsSub:'{d}/3 faites', newsLbl:'Nouveau!',
       rankLbl:'Rang {r} · +{p} % de pièces à chaque niveau', rank1Lbl:'Rang 1 · chaque rang ajoute 10 % de pièces', openSetChest:'Les 3 réussies! Ouvre ton coffre', rankUp:'Rang {r}!',
       setHint:'Réussis les 3 missions pour ouvrir un coffre et monter de rang.', starChest:'Coffre étoilé', open:'Ouvrir',
+      remindRow:'Rappel du jour', remindSub:'Un petit mot quand ton cadeau du jour est prêt, seulement les jours où tu n’as pas joué',
+      remindBlocked:'Désactivé pour Détour! dans les réglages du téléphone', remindAskT:'Un rappel demain?',
+      remindAsk:'Tu veux un petit mot quand le cadeau de demain sera prêt? Seulement les jours où tu n’as pas joué. Tu peux l’arrêter dans Réglages.',
+      remindYes:'Oui, rappelle-moi', remindNo:'Non merci', remindOnToast:'Rappel activé. À demain!', remindChan:'Rappels du jour',
+      remind1:'Ton cadeau du jour est prêt. Viens l’ouvrir!', remind2:'Un nouveau casse-tête métro du jour t’attend.', remind3:'Ti-Cône t’a gardé un cadeau. Touche pour le récupérer!',
       dailyGift:'Cadeau du jour', dailyGiftSub:'Reviens chaque jour : chaque jour de suite rapporte plus, et le jour 7 est un coffre.',
       dayN:'Jour {n}', collect:'Récupérer', dailyBack:'Reviens demain pour {x}.', aChest:'un coffre', coinsWord:'pièces', tomorrow:'Demain',
       garage:'Garage', slot_helmet:'Casque', slot_shirt:'Chandail', slot_frame:'Vélo', wearing:'Choisi', wear:'Choisir',
@@ -3408,7 +3418,7 @@ window.Core = (function(){
     seenTut:{}, postcards:[], seenTwist:{}, daily:{}, season:'auto', gfx:'auto', runBest:0, streak:0, plog:[], rw:null, v:2,
     // audio: a volume (0 to 1) and a mute for each channel; play options
     vol:{music:0.6, sfx:0.8, amb:0.6}, mute:{music:false, sfx:false, amb:false},
-    hints:true, battery:false, calm:false, av:0,
+    hints:true, battery:false, calm:false, av:0, remind:0,
     // the player: a name (a fun one until they pick their own), a colour, since when, and time played (seconds)
     name:'', named:0, avatar:-1, since:'', playS:0,
     // when this save was written (to pick the newest copy), and how much lighter the graphics run after unexpected closes
@@ -11659,32 +11669,28 @@ window.SignLogic = (function(){
       car:{r:[4, 4, 158, 297], bw:0.8455, roof:[120, 111]},
       van:{r:[174, 4, 158, 436], bw:0.8105, roof:[236, 105]},
       bus:{r:[344, 4, 158, 608], bw:0.8385, roof:[265, 204]}}},
-    /* the player's painted rows for the BMX street, split in layers so the street has depth:
-       rows.webp holds the walls (four attached houses, then four attached shops, each as long as
-       a block); rowfx.webp holds what stands out in front of them (fx: the cornice and the iron
-       staircases and balconies; the roof and the awnings), each with how far out it stands and
-       where it starts down the row (y0, a share of its height). cb: the band along the top the
-       wall leaves to its cornice or roof; balc: the balcony floors along the row, floor: their
-       height; soff: the colour under each house's cornice; endL, endR: the end walls' colours. */
-    rows:{file:'assets/ui/rows.webp', W:2048, H:1536, info:[
-      {key:'houses', tex:'rows', mass:'brick', r:[8, 8, 2032, 735], ar:0.3617, cb:0.1224, H:735, endL:'#c25d48', endR:'#f1a8ac', slots:4, soff:["#451916", "#40251c", "#304d65", "#4a2220"], balc:[[0.1358, 0.2357], [0.3814, 0.4783], [0.6324, 0.7219], [0.8706, 0.9705]], floor:[0.732, 0.7673], fx:[{tex:'rowfx', name:'cornice', y0:0, out:0.35, r:[8, 8, 2032, 95]}, {tex:'rowfx', name:'iron', y0:0.615, out:1.25, r:[8, 115, 2032, 283]}]},
-      {key:'grey', tex:'rows2', mass:'stone', r:[8, 8, 2032, 695], ar:0.342, cb:0.1612, H:695, endL:'#a39d9b', endR:'#b4afad', slots:4, soff:["#383637", "#1c1d1c", "#4d4d46", "#363636"], balc:[[0.108, 0.226], [0.34, 0.46], [0.579, 0.694], [0.824, 0.939]], floor:[0.8, 1.0], slab:'#b8b3b2', fx:[{tex:'rowfx2', name:'cornice', y0:0, out:0.3, r:[8, 8, 2032, 118]}, {tex:'rowfx2', name:'iron', y0:0.7007, out:1.0, r:[8, 138, 2032, 178]}]},
-      {key:'down', tex:'rows2', mass:'brick', r:[8, 719, 2032, 923], ar:0.4542, cb:0.0813, H:923, endL:'#4d3a34', endR:'#2f5552', slots:4, soff:["#422e2e", "#331b19", "#6d4538", "#171d24"], balc:[], fx:[{tex:'rowfx2', name:'cornice', y0:0, out:0.3, r:[8, 328, 2032, 81]}, {tex:'rowfx2', name:'iron', y0:0.182, out:0.8, r:[8, 421, 2032, 542]}]},
-      {key:'shops', tex:'rows', mass:'clay', r:[8, 759, 2032, 699], ar:0.344, cb:0.1516, H:699, endL:'#f4dcc7', endR:'#79a597', slots:4, soff:["#4c2f26", "#3e261f", "#45251b", "#361f17"], balc:[], fx:[{tex:'rowfx', name:'roof', y0:0, out:0.45, r:[8, 410, 2032, 112]}, {tex:'rowfx', name:'awning', y0:0.5236, out:0.9, r:[8, 534, 2032, 99]}]}]},
+    /* the BMX street's rows, from the player's clay street fronts and tall buildings (sheets 17 and 18): rows.webp holds
+       four attached houses, four attached shops and four grey-stone fronts, each row as long as a
+       block; rows2.webp holds downtown's four tall fronts. cb: the band along the top above the
+       lowest roof; endL, endR: the end walls' colours. The older painted rows had layers standing
+       out in front (fx, from rowfx.webp) and balcony floors (balc); the clay fronts need neither. */
+    rows:{file:'assets/ui/rows.webp', W:2048, H:2048, info:[
+      {key:'houses', tex:'rows', mass:'brick', r:[8, 8, 2000, 671], ar:0.3355, cb:0.0886, H:671, endL:'#9b594d', endR:'#cdbba4', slots:4, soff:[], balc:[], fx:[]},
+      {key:'grey', tex:'rows', mass:'stone', r:[8, 1350, 2000, 671], ar:0.3355, cb:0.0796, H:671, endL:'#897d73', endR:'#94afbf', slots:4, soff:[], balc:[], fx:[]},
+      {key:'down', tex:'rows2', mass:'brick', r:[8, 8, 1990, 2032], ar:1.0211, cb:0.1473, H:2032, endL:'#b66657', endR:'#c9c5bc', slots:4, soff:[], balc:[], fx:[]},
+      {key:'shops', tex:'rows', mass:'clay', r:[8, 687, 2000, 655], ar:0.3275, cb:0.1085, H:655, endL:'#c49e89', endR:'#ae7061', slots:4, soff:[], balc:[], fx:[]}]},
     rowfx:{file:'assets/ui/rowfx.webp', W:2048, H:1024},
-    // the grey-stone and downtown rows (images 36 and 37): their walls, and what stands out of them
+    // downtown's tall fronts; rowfx and rowfx2 are the older rows' layers, kept for their code
     rows2:{file:'assets/ui/rows2.webp', W:2048, H:2048}, rowfx2:{file:'assets/ui/rowfx2.webp', W:2048, H:1024},
-    /* the player's painted street furniture (assets/ui/props.webp), each [x, y, w, h] in the
-       atlas, with its height in metres and where its foot is across its picture */
-    props:{file:'assets/ui/props.webp', W:1024, H:2048, info:{
-      lamp:[8, 8, 116, 380, 4.0, 0.5], light:[132, 8, 259, 354, 4.4, 0.137], tree:[399, 8, 335, 357, 5.0, 0.5],
-      pine:[742, 8, 255, 372, 4.9, 0.5], bench:[8, 396, 321, 250, 1.15, 0.5], hydrant:[337, 396, 179, 282, 0.85, 0.5],
-      bin:[524, 396, 210, 277, 1.05, 0.5], mailbox:[742, 396, 205, 299, 1.3, 0.5],
-      // and below them, painted from the free street-prop packs: a modern lamp for downtown, a fruit
-      // stand, a hot-dog cart, a bus stop, a parking meter, newspaper boxes, an electric box, a bike at its rack
-      lamp2:[8, 1032, 98, 420, 5.61, 0.845], fruit:[114, 1032, 382, 380, 2.15, 0.5], hotdog:[504, 1032, 319, 360, 2.05, 0.5],
-      busstop:[831, 1032, 79, 380, 2.8, 0.51], meter:[918, 1032, 51, 280, 1.52, 0.496], news:[8, 1460, 288, 230, 1.31, 0.5],
-      ebox:[304, 1460, 188, 260, 1.48, 0.5], bikes:[500, 1460, 383, 210, 1.15, 0.5]}},
+    /* the player's clay street furniture (sheet 19) and the map's trees (sheet 9) in
+       assets/ui/props.webp, each [x, y, w, h] in the atlas, with its height in metres and where
+       its foot is across its picture */
+    props:{file:'assets/ui/props.webp', W:1024, H:2048, clay:1, info:{
+      lamp:[8, 8, 79, 380, 4.0, 0.5], light:[95, 8, 212, 380, 4.6, 0.139], bench:[315, 8, 330, 210, 1.1, 0.498], hydrant:[653, 8, 202, 330, 0.9, 0.493], bin:[8, 396, 200, 330, 1.05, 0.495], mailbox:[216, 396, 196, 330, 1.35, 0.497], bikes:[420, 396, 330, 234, 1.15, 0.844], sign:[758, 396, 120, 380, 2.6, 0.496],
+      // the trees of the four seasons, as on the map
+      tree:[8, 784, 247, 340, 4.4, 0.5], tree_spring:[263, 784, 260, 340, 4.4, 0.5], tree_fall:[531, 784, 247, 340, 4.4, 0.5], tree_winter:[8, 1132, 249, 340, 4.3, 0.5], pine:[265, 1132, 231, 340, 4.6, 0.5], pine_snow:[504, 1132, 238, 340, 4.6, 0.5],
+      // the older names the street still asks for, on the clay pieces
+      lamp2:[8, 8, 79, 380, 4.4, 0.5], fruit:[315, 8, 330, 210, 1.1, 0.498], hotdog:[420, 396, 330, 234, 1.15, 0.844], busstop:[758, 396, 120, 380, 2.6, 0.496], meter:[758, 396, 120, 380, 1.6, 0.496], news:[8, 396, 200, 330, 1.05, 0.495], ebox:[216, 396, 196, 330, 1.35, 0.497]}},
     /* the player's painted townsfolk for the ride's sidewalks (assets/ui/folk.webp): five facing
        us, cheering the riders on, and five seen from behind, walking away. Each [x, y, w, h] in the
        atlas, height in metres, and where the feet are across the picture. */
@@ -11699,22 +11705,23 @@ window.SignLogic = (function(){
        where its side and its round-the-outline strip sit in the atlas (colours in the top half, the
        body-paint mask 512 rows below). pxm: texture pixels per metre. */
     cars:{file:'assets/ui/cars.webp', W:2048, H:1024, pxm:48, info:{"car":{"L":4.3,"W":1.92,"Hm":1.619,"P":11.3576,"r":0.36,"wheels":[0.86,3.44],"pts":[0.0168,0.3567,0.0209,0.3314,0.0313,0.3081,0.0472,0.2881,0.0677,0.2728,0.0914,0.2633,0.1167,0.26,0.4418,0.26,0.4309,0.3884,0.4587,0.5143,0.5224,0.6264,0.6166,0.7144,0.7325,0.7707,0.86,0.79,0.9875,0.7707,1.1034,0.7144,1.1976,0.6264,1.2613,0.5143,1.2891,0.3884,1.2782,0.26,3.0218,0.26,3.0109,0.3884,3.0387,0.5143,3.1024,0.6264,3.1966,0.7144,3.3125,0.7707,3.44,0.79,3.5675,0.7707,3.6834,0.7144,3.7776,0.6264,3.8413,0.5143,3.8691,0.3884,3.8582,0.26,4.168,0.26,4.1925,0.2631,4.2156,0.272,4.2357,0.2864,4.2517,0.3053,4.2626,0.3275,4.2676,0.3517,4.2841,0.5498,4.2823,0.602,4.2681,0.6524,4.2425,0.6979,4.2068,0.7362,4.1632,0.7649,4.1139,0.7825,3.2902,0.9708,3.2771,0.9743,3.2644,0.9788,3.252,0.9842,3.2401,0.9905,3.2287,0.9977,3.2178,1.0057,2.5589,1.5329,2.5392,1.5469,2.5181,1.5587,2.4958,1.5682,2.4725,1.5751,2.4487,1.5794,2.4245,1.581,1.1326,1.5989,1.1058,1.598,1.0793,1.5945,1.0532,1.5885,1.0278,1.5801,1.0034,1.5693,0.98,1.5562,0.2392,1.092,0.2329,1.0879,0.2268,1.0836,0.2208,1.079,0.215,1.0742,0.2094,1.0692,0.204,1.064,0.0491,0.9091,0.0347,0.8926,0.0228,0.8744,0.0134,0.8547,0.0068,0.8339,0.0031,0.8124,0.0023,0.7906],"s":[0.0,0.0256,0.0511,0.0767,0.1022,0.1278,0.1533,0.4784,0.6073,0.7362,0.8651,0.994,1.1229,1.2518,1.3807,1.5096,1.6386,1.7675,1.8964,2.0253,3.7689,3.8978,4.0267,4.1556,4.2845,4.4134,4.5423,4.6712,4.8001,4.929,5.0579,5.1868,5.3157,5.6255,5.6502,5.675,5.6997,5.7244,5.7492,5.7739,5.9727,6.025,6.0772,6.1295,6.1818,6.2341,6.2864,7.1314,7.1449,7.1584,7.1719,7.1854,7.1989,7.2124,8.0562,8.0804,8.1046,8.1288,8.153,8.1773,8.2015,9.4936,9.5204,9.5471,9.5739,9.6006,9.6274,9.6541,10.5283,10.5358,10.5434,10.5509,10.5584,10.5659,10.5735,10.7925,10.8143,10.8361,10.8579,10.8798,10.9016,10.9234],"side":[558,406,215,86],"wall":[4,406,548,95]},"van":{"L":5.6,"W":2.0,"Hm":2.257,"P":15.3732,"r":0.38,"wheels":[1.02,4.58],"pts":[0.021,0.401,0.0242,0.3749,0.0341,0.3506,0.05,0.3297,0.0707,0.3136,0.095,0.3035,0.121,0.3,0.5772,0.3,0.5729,0.4307,0.6063,0.5571,0.6747,0.6685,0.7722,0.7556,0.8906,0.811,1.02,0.83,1.1494,0.811,1.2678,0.7556,1.3653,0.6685,1.4337,0.5571,1.4671,0.4307,1.4628,0.3,4.1372,0.3,4.1329,0.4307,4.1663,0.5571,4.2347,0.6685,4.3322,0.7556,4.4506,0.811,4.58,0.83,4.7094,0.811,4.8278,0.7556,4.9253,0.6685,4.9937,0.5571,5.0271,0.4307,5.0228,0.3,5.4662,0.3,5.4911,0.3031,5.5144,0.3123,5.5346,0.327,5.5506,0.3463,5.5613,0.369,5.566,0.3936,5.592,0.7961,5.591,0.8331,5.5831,0.8692,5.5688,0.9033,5.5484,0.9342,5.5227,0.9607,5.4925,0.9821,5.1793,1.1631,5.1698,1.169,5.1609,1.1755,5.1524,1.1826,5.1444,1.1903,5.1369,1.1986,5.1301,1.2073,4.4966,2.0751,4.4705,2.1056,4.44,2.1317,4.4059,2.1528,4.369,2.1684,4.3301,2.1781,4.2901,2.1818,0.2808,2.2367,0.2184,2.2293,0.1601,2.2061,0.1098,2.1685,0.071,2.1191,0.0464,2.0614,0.0375,1.9992],"s":[0.0,0.0263,0.0526,0.0788,0.1051,0.1314,0.1577,0.6138,0.7445,0.8753,1.006,1.1368,1.2675,1.3983,1.529,1.6598,1.7905,1.9213,2.052,2.1828,4.8571,4.9879,5.1186,5.2494,5.3801,5.5109,5.6416,5.7724,5.9031,6.0339,6.1646,6.2954,6.4261,6.8695,6.8946,6.9196,6.9447,6.9697,6.9947,7.0198,7.4231,7.4601,7.4971,7.5341,7.5711,7.6081,7.6451,8.0068,8.0179,8.029,8.0401,8.0512,8.0623,8.0734,9.1478,9.1879,9.2281,9.2682,9.3083,9.3484,9.3885,13.3982,13.461,13.5238,13.5866,13.6494,13.7121,13.7749],"side":[1421,166,277,117],"wall":[1004,290,740,98]},"truck":{"L":7.2,"W":2.24,"Hm":3.08,"P":20.651,"r":0.46,"wheels":[1.25,2.3,6.05],"pts":[0.0,0.54,0.002,0.5245,0.008,0.51,0.0176,0.4976,0.03,0.488,0.0445,0.482,0.06,0.48,0.7204,0.48,0.7426,0.6132,0.7978,0.7365,0.8824,0.8418,0.9908,0.9223,1.116,0.9728,1.25,0.99,1.384,0.9728,1.5092,0.9223,1.6176,0.8418,1.7022,0.7365,1.7574,0.6132,1.7796,0.48,1.7704,0.48,1.7926,0.6132,1.8478,0.7365,1.9324,0.8418,2.0408,0.9223,2.166,0.9728,2.3,0.99,2.434,0.9728,2.5592,0.9223,2.6676,0.8418,2.7522,0.7365,2.8074,0.6132,2.8296,0.48,5.5204,0.48,5.5426,0.6132,5.5978,0.7365,5.6824,0.8418,5.7908,0.9223,5.916,0.9728,6.05,0.99,6.184,0.9728,6.3092,0.9223,6.4176,0.8418,6.5022,0.7365,6.5574,0.6132,6.5796,0.48,7.0646,0.48,7.0898,0.4832,7.1133,0.4926,7.1337,0.5076,7.1496,0.5273,7.1601,0.5503,7.1645,0.5752,7.1988,1.2942,7.1989,1.3027,7.1987,1.3112,7.1979,1.3198,7.1967,1.3282,7.1951,1.3366,7.193,1.3449,6.9546,2.1964,6.941,2.2309,6.9206,2.2619,6.8942,2.288,6.8631,2.3082,6.8285,2.3216,6.7918,2.3275,5.2223,2.4199,5.2216,2.4199,5.2208,2.4199,5.22,2.42,5.2192,2.42,5.2184,2.42,5.2176,2.42,5.1176,2.42,5.1076,2.4213,5.0983,2.425,5.0902,2.4308,5.0838,2.4386,5.0795,2.4477,5.0777,2.4575,5.0459,2.9662,5.0412,2.9909,5.0305,3.0136,5.0145,3.0329,4.9942,3.0476,4.9709,3.0569,4.9461,3.06,0.1,3.06,0.0741,3.0566,0.05,3.0466,0.0293,3.0307,0.0134,3.01,0.0034,2.9859,0.0,2.96],"s":[0.0,0.0157,0.0313,0.047,0.0627,0.0783,0.094,0.7544,0.8894,1.0245,1.1595,1.2946,1.4296,1.5647,1.6997,1.8348,1.9698,2.1049,2.2399,2.375,2.3842,2.5193,2.6543,2.7894,2.9244,3.0595,3.1945,3.3296,3.4646,3.5997,3.7347,3.8698,4.0048,6.6956,6.8306,6.9657,7.1007,7.2358,7.3708,7.5059,7.641,7.776,7.9111,8.0461,8.1812,8.3162,8.8012,8.8266,8.8519,8.8772,8.9025,8.9278,8.9531,9.6729,9.6814,9.69,9.6985,9.7071,9.7156,9.7242,10.6084,10.6455,10.6826,10.7197,10.7568,10.7939,10.831,12.4032,12.404,12.4048,12.4056,12.4064,12.4071,12.4079,12.508,12.518,12.5281,12.5381,12.5481,12.5582,12.5682,13.0779,13.103,13.1281,13.1531,13.1782,13.2033,13.2283,18.0744,18.1005,18.1266,18.1527,18.1788,18.2049,18.231],"side":[4,4,354,156],"wall":[4,290,994,110]},"bus":{"L":11.5,"W":2.4,"Hm":3.078,"P":29.339,"r":0.5,"wheels":[2.35,9.2],"pts":[0.0239,0.4837,0.0265,0.4571,0.036,0.4322,0.0518,0.4106,0.0727,0.394,0.0973,0.3836,0.1238,0.38,1.7928,0.38,1.7821,0.5484,1.8211,0.7126,1.9065,0.8581,2.0308,0.9723,2.1831,1.045,2.35,1.07,2.5169,1.045,2.6692,0.9723,2.7935,0.8581,2.8789,0.7126,2.9179,0.5484,2.9072,0.38,8.6428,0.38,8.6321,0.5484,8.6711,0.7126,8.7565,0.8581,8.8808,0.9723,9.0331,1.045,9.2,1.07,9.3669,1.045,9.5192,0.9723,9.6435,0.8581,9.7289,0.7126,9.7679,0.5484,9.7572,0.38,11.3183,0.38,11.3548,0.3848,11.3888,0.399,11.4179,0.4216,11.4401,0.451,11.4539,0.4851,11.4583,0.5217,11.4403,1.9932,11.44,2.0021,11.4393,2.0109,11.4382,2.0197,11.4368,2.0285,11.4349,2.0372,11.4326,2.0457,11.2218,2.7836,11.1977,2.8432,11.1614,2.8962,11.1147,2.9402,11.0596,2.9734,10.9988,2.994,10.935,3.0012,0.43,3.0583,0.3487,3.0483,0.2727,3.018,0.2068,2.9694,0.1555,2.9057,0.1219,2.831,0.1084,2.7503],"s":[0.0,0.0267,0.0534,0.0802,0.1069,0.1336,0.1603,1.8293,1.9981,2.1668,2.3356,2.5043,2.6731,2.8418,3.0106,3.1793,3.3481,3.5168,3.6856,3.8543,9.5899,9.7587,9.9274,10.0962,10.2649,10.4337,10.6024,10.7712,10.9399,11.1087,11.2774,11.4462,11.6149,13.176,13.2128,13.2497,13.2865,13.3233,13.3602,13.397,14.8686,14.8775,14.8864,14.8952,14.9041,14.913,14.9218,15.6893,15.7535,15.8177,15.882,15.9462,16.0104,16.0746,26.5798,26.6617,26.7435,26.8254,26.9072,26.9891,27.0709],"side":[364,4,560,156],"wall":[4,166,1411,118]}}},
-    /* the boy on his BMX from behind (assets/ui/rider.webp, 2048 by 1536), seven poses in boxes
-       384 high; below each, at the same place one, two and three boxes down, his cap, his shirt
-       and the bike's orange parts as grey shading, tinted for the garage's choices. ax: where
-       the back wheel meets the road, across the picture. */
-    rider:{file:'assets/ui/rider.webp', W:2048, H:1536, row:384, pxm:164.3, info:{p0:{r:[55, 2, 182, 378], ax:0.505}, p1:{r:[347, 2, 182, 378], ax:0.497}, lean_l:{r:[630, 37, 200, 343], ax:0.11}, lean_r:{r:[921, 33, 201, 347], ax:0.197}, jump:{r:[1216, 3, 196, 377], ax:0.543}, duck:{r:[1509, 83, 194, 297], ax:0.487}, fall:{r:[1754, 32, 288, 348], ax:0.283}}},
-    /* the ride's painted signs (assets/ui/signs.webp): the hanging sign (its board's lower edge
-       1.5 m up when 2.2 m wide), the street-wide banner, and the finish arch; board: the inner
-       rectangle of each board, which the game letters (DETOUR or DÉTOUR) */
+    /* the clay boy on his BMX from behind (sheet 20, assets/ui/rider.webp, 2048 by 1536), seven poses
+       in boxes 384 high; below each, at the same place one, two and three boxes down, his helmet, his
+       shirt and the bike's frame as grey shading, tinted for the garage's choices. ax: where he is
+       across the picture (riding straight, the middle of him; leaning, where his back wheel meets
+       the road); sc: a smaller card for the tuck under a sign. */
+    rider:{file:'assets/ui/rider.webp', W:2048, H:1536, row:384, pxm:157.0, info:{p0:{r:[8, 19, 152, 361], ax:0.487}, p1:{r:[170, 19, 152, 361], ax:0.506}, lean_l:{r:[332, 25, 210, 355], ax:0.874}, lean_r:{r:[552, 25, 210, 355], ax:0.121}, jump:{r:[772, 32, 229, 348], ax:0.473}, duck:{r:[1011, 61, 215, 319], ax:0.504, sc:0.674}, fall:{r:[1236, 17, 225, 363], ax:0.451}}},
+    /* the ride's clay signs (sheet 22, assets/ui/signs.webp): the hanging sign (its two panels' lower
+       edge 1.75 m up when 2.2 m wide, its legs drawn out to stand that tall), the street-wide banner
+       (its cloth's lower edge 1.7 m up, its poles shortened), the finish arch and the chequered
+       gate. w: the width in metres; board, boards: where the game letters them */
     signs:{file:'assets/ui/signs.webp', W:2048, H:1024, info:{
-      sign:{r:[8, 8, 476, 609], board:[102, 101, 382, 266]}, banner:{r:[500, 8, 847, 514], board:[89, 46, 747, 249]},
-      arch:{r:[1363, 8, 531, 528]}}},
-    /* the buildings standing behind the rows (assets/ui/backrow.webp): the three finished buildings of
-       Quaternius's Downtown City MegaKit (CC0), rendered straight on and painted over in the game's
-       clay style (pastel colourways, soft raised edges, brown outline). w, h: their width and height
-       in metres, before the game scales them. */
-    backrow:{file:'assets/ui/backrow.webp', W:2048, H:2048, info:[{r:[4, 4, 473, 640], w:20.64, h:28.0}, {r:[483, 4, 473, 640], w:20.64, h:28.0}, {r:[962, 4, 473, 640], w:20.64, h:28.0}, {r:[1441, 4, 387, 640], w:15.06, h:25.0}, {r:[4, 650, 387, 640], w:15.06, h:25.0}, {r:[397, 650, 387, 640], w:15.06, h:25.0}, {r:[790, 650, 470, 640], w:12.46, h:17.0}, {r:[1266, 650, 470, 640], w:12.46, h:17.0}, {r:[4, 1296, 470, 640], w:12.46, h:17.0}, {r:[480, 1296, 382, 640], w:16.64, h:28.0}, {r:[868, 1296, 382, 640], w:16.64, h:28.0}, {r:[1256, 1296, 382, 640], w:16.64, h:28.0}]},
+      sign:{r:[8, 8, 466, 580], boards:[[46, 38, 220, 211], [243, 38, 417, 210]], board:[52, 41, 411, 207], w:2.2}, banner:{r:[486, 8, 829, 392], board:[44, 80, 772, 194], w:7.4},
+      arch:{r:[1327, 8, 520, 339]}, finish:{r:[8, 648, 520, 360]}}},
+    /* the buildings standing behind the rows (assets/ui/backrow.webp): the player's eight clay tall
+       buildings (sheet 18). w, h: their width and height in metres, before the game scales them.
+       clay: these replace the older painted set in backrow2.webp. */
+    backrow:{file:'assets/ui/backrow.webp', W:2048, H:2048, clay:1, info:[{r:[4, 4, 281, 1000], w:8.43, h:30.0}, {r:[291, 4, 245, 1000], w:8.33, h:34.0}, {r:[542, 4, 275, 1000], w:8.25, h:30.0}, {r:[823, 4, 263, 1000], w:7.89, h:30.0}, {r:[1092, 4, 246, 1000], w:8.36, h:34.0}, {r:[1344, 4, 273, 1000], w:8.19, h:30.0}, {r:[1623, 4, 292, 1000], w:8.76, h:30.0}, {r:[4, 1010, 266, 1000], w:9.04, h:34.0}]},
     /* more painted buildings for behind the rows, from Quaternius's two free building packs: old
        stone fronts like Old Montréal's (old:1) and the colourful city blocks of the Plateau (old:0) */
     // the player's painted Ti-Cône, for the home street: waving, cheering when poked, now and then a wink
@@ -11951,9 +11958,10 @@ window.SignLogic = (function(){
     roadMap();                                                // and the ride's road surface
     if(PAINTED.rows) withPainted('rows', function(){}, function(){});   // and its painted rows of houses and shops
     if(PAINTED.backrow) withPainted('backrow', function(){}, function(){});   // and the painted buildings behind them
-    if(PAINTED.backrow2) withPainted('backrow2', function(){}, function(){}); // and the second set of them
-    if(PAINTED.rowfx) withPainted('rowfx', function(){}, function(){}); // and what stands out in front of them
-    ['rows2', 'rowfx2'].forEach(function(n){ if(PAINTED[n]) withPainted(n, function(){}, function(){}); });   // the grey-stone and downtown rows
+    if(PAINTED.backrow2 && !(PAINTED.backrow && PAINTED.backrow.clay)) withPainted('backrow2', function(){}, function(){}); // the older second set
+    var fxUsed = {}; ((PAINTED.rows && PAINTED.rows.info) || []).forEach(function(F){ (F.fx || []).forEach(function(L){ fxUsed[L.tex] = 1; }); });
+    ['rowfx', 'rowfx2'].forEach(function(n){ if(PAINTED[n] && fxUsed[n]) withPainted(n, function(){}, function(){}); });   // what stands out of the older rows
+    if(PAINTED.rows2) withPainted('rows2', function(){}, function(){});   // downtown's row
     if(PAINTED.props) withPainted('props', function(){}, function(){}); // and its street furniture
     if(PAINTED.folk) withPainted('folk', function(){}, function(){});   // and the townsfolk on its sidewalks
     if(PAINTED.cars) withPainted('cars', function(){}, function(){});   // and its vehicles
@@ -12110,7 +12118,9 @@ window.SignLogic = (function(){
       var n = Math.max(1, Math.ceil((skyAt.half*2 + shift*2)*1.08/w)), k;
       if(n % 2 === 0) n++;
       for(k = -(n - 1)/2; k <= (n - 1)/2; k++){
-        var m = new THREE.Mesh(k % 2 ? skyGeoM : skyGeo, skyMat), off = k*w - shift;
+        // the clay skyline (sheet 23) has Mount Royal on its left: the middle card is mirrored so
+        // the mountain and its cross stand at the right of the home street, as before
+        var m = new THREE.Mesh(k % 2 ? skyGeo : skyGeoM, skyMat), off = k*w - shift;
         m.position.set(skyAt.x + skyAt.rx*off, 0.03, skyAt.z + skyAt.rz*off); m.rotation.y = skyAt.yaw;
         m.renderOrder = -1; m.castShadow = m.receiveShadow = false;
         scene.add(m); skyCards.push(m);
@@ -13097,6 +13107,7 @@ window.SignLogic = (function(){
     // the second set of buildings behind the rows, mixed in with the first by the kind of street:
     // downtown keeps the tall ones, the grey-stone streets lean on the old stone fronts
     var BRW2 = PAINTED.backrow2, br2Mat = null, BPOOL = [];
+    if(BRW && BRW.clay) BRW2 = null;                                    // the clay tall buildings replace the older painted ones
     if(BRW2 && !BRW2.tex && !BRW2.bad) withPainted('backrow2', function(){}, function(){});
     if(rwOn && BRW2 && BRW2.tex){
       br2Mat = new THREE.MeshBasicMaterial({map:BRW2.tex, vertexColors:true, alphaTest:0.3, side:THREE.DoubleSide, color:new THREE.Color(MT[0]*0.97, MT[1]*0.97, MT[2]*0.99)});
@@ -13149,10 +13160,17 @@ window.SignLogic = (function(){
         fc.S.push(v[0], 0.135, v[1]); fc.SU.push(v[2], v[3]);
       });
     }
-    var TREE_TINT = sn.id === 'fall' ? [1.42, 0.86, 0.56] : sn.id === 'spring' ? [1.06, 1.06, 1.0] : [1, 1, 1];
+    var TREE_TINT = PR && PR.clay ? [1, 1, 1] : sn.id === 'fall' ? [1.42, 0.86, 0.56] : sn.id === 'spring' ? [1.06, 1.06, 1.0] : [1, 1, 1];
+    // the clay trees of the season, as on the map: blossom in spring, red leaves in fall, bare and snowy in winter
+    function treeName(base, k){
+      if(!(PR && PR.clay)) return base;
+      if(base === 'pine') return sn.id === 'winter' ? (k % 3 === 2 ? 'tree_winter' : 'pine_snow') : 'pine';
+      return sn.id === 'spring' ? 'tree_spring' : sn.id === 'fall' ? 'tree_fall' : sn.id === 'winter' ? 'tree_winter' : 'tree';
+    }
     function propCards(){ return {P:[], U:[], C:[], S:[], SU:[]}; }
     // one painted prop with its foot at (x, z); flip mirrors it; tc tints it
     function propAt(pc, name, x, z, flip, tc, scale){
+      if(/^(tree|pine)$/.test(name)) name = treeName(name, Math.round(Math.abs(z)*7 + Math.abs(x)*3));
       var r = PR.info[name], h = r[4]*(scale || 1), w = h*r[2]/r[3], ax = flip ? 1 - r[5] : r[5];
       var x0 = x - ax*w, x1 = x0 + w, U0 = r[0]/PR.W, U1 = (r[0] + r[2])/PR.W, Vt = 1 - r[1]/PR.H, Vb = 1 - (r[1] + r[3])/PR.H;
       if(flip){ var t = U0; U0 = U1; U1 = t; }
@@ -13162,7 +13180,7 @@ window.SignLogic = (function(){
       });
       // its shadow: a soft blob on the ground, wide for a tree, small for a pole
       var pole = /^(light|lamp|lamp2|busstop|meter)$/.test(name);
-      var bw = name === 'tree' || name === 'pine' ? w*0.55 : pole ? (name === 'meter' ? 0.45 : 0.7) : w*0.85, bd = Math.min(bw, 1.6)*0.7;
+      var bw = /^(tree|pine)/.test(name) ? w*0.55 : pole ? (name === 'meter' ? 0.45 : 0.7) : w*0.85, bd = Math.min(bw, 1.6)*0.7;
       var bx = pole ? x : (x0 + x1)/2;
       [[bx - bw/2, z - bd/2, 0, 1], [bx - bw/2, z + bd/2, 0, 0], [bx + bw/2, z + bd/2, 1, 0], [bx - bw/2, z - bd/2, 0, 1], [bx + bw/2, z + bd/2, 1, 0], [bx + bw/2, z - bd/2, 1, 1]].forEach(function(v){
         pc.S.push(v[0], 0.135, v[1]); pc.SU.push(v[2], v[3]);
@@ -13230,14 +13248,14 @@ window.SignLogic = (function(){
           var top = PH*(1 - L.y0), bot = top - PH*L.r[3]/F.H;
           card(listFor(fcards, L.tex), PAINTED[L.tex], L.r, L.out, bot, top, zz, wd);
         });
-        var co = F.fx[0].out, cy = PH*(1 - F.cb);
+        var co = F.fx.length ? F.fx[0].out : 0, cy = PH*(1 - F.cb);
         // under the cornice: a block from the wall out to it, in each house's colour, so it never floats
-        for(var q = 0; q < 4; q++){
+        for(var q = 0; F.fx.length && q < 4; q++){
           var q0 = along(q/4), q1 = along((q + 1)/4), qz = -(q0 + q1)/2, qw = Math.abs(q1 - q0) - 0.02, ch = PH - cy - 0.12;
           g.add(box(co + 0.26, ch, qw, lam(tint(F.soff[q], '#ffffff', 0.18)), side*(wx - co/2 + 0.17), 0.12 + cy + ch/2 - 0.06, qz));   // just behind the painted cornice
         }
         // the balcony floors, from the wall out to the iron
-        if(fcards && F.floor) F.balc.forEach(function(b){
+        if(fcards && F.floor && F.fx.length > 1) F.balc.forEach(function(b){
           var b0 = along(b[0]), b1 = along(b[1]), io = F.fx[1].out, fy0 = PH*(1 - F.floor[1]), fy1 = PH*(1 - F.floor[0]);
           g.add(box(io - 0.04, fy1 - fy0, Math.abs(b1 - b0), F.slab ? lamT(F.slab, 'stone') : lam('#2f2a2e'), side*(wx - io/2), 0.12 + (fy0 + fy1)/2, -(b0 + b1)/2));
         });
@@ -13395,7 +13413,7 @@ window.SignLogic = (function(){
       var ebH = 11 + (hue % 3)*3, ebC = style === 'glass' ? GLASS[hue % 4] : tint(HOUSE[(hue + 1) % 6], '#ffffff', .2);
       if(BPOOL.length){                                               // one of the painted buildings, facing down the side street
         var EBP = BPOOL[(k*7 + (side > 0 ? 3 : 0)) % BPOOL.length], EB = EBP.e;
-        var ew = EBP.tn === 'backrow' ? 12 : Math.min(16, Math.max(10, EB.w)), eh = EBP.tn === 'backrow' ? Math.max(12, EB.h*ew/EB.w) : EB.h*ew/EB.w;
+        var ew = EBP.tn === 'backrow' ? (BRW.clay ? EB.w*1.1 : 12) : Math.min(16, Math.max(10, EB.w)), eh = EBP.tn === 'backrow' ? Math.max(12, EB.h*ew/EB.w) : EB.h*ew/EB.w;
         card(listFor(rcards, EBP.tn), EBP.T, EB.r, RUN.walk + 0.7 - (far - 21.5), 0, eh, -cz - ew/2, ew);
       } else {
         g.add(box(7, ebH, 12, lam(ebC), side*(far - 18), ebH/2, cz));                     // seen from afar: a plain block with bands of windows
@@ -13461,7 +13479,7 @@ window.SignLogic = (function(){
       var post1 = lam('#e9eef4'), archOn = SG && SG.tex;
       if(archOn){
         // the player's painted inflatable arch over the line, its legs on the sidewalks
-        var AF = SG.info.arch, ar = AF.r, aw = 15, ah = 10.5, ag = new THREE.PlaneGeometry(aw, ah), au = ag.attributes.uv;
+        var AF = SG.info.arch, ar = AF.r, aw = 15, ah = AF.r[3]/AF.r[2] > 0.8 ? 10.5 : aw*ar[3]/ar[2], ag = new THREE.PlaneGeometry(aw, ah), au = ag.attributes.uv;
         var U0 = ar[0]/SG.W, U1 = (ar[0] + ar[2])/SG.W, Vt = 1 - ar[1]/SG.H, Vb = 1 - (ar[1] + ar[3])/SG.H;
         au.setXY(0, U0, Vt); au.setXY(1, U1, Vt); au.setXY(2, U0, Vb); au.setXY(3, U1, Vb); au.needsUpdate = true;
         ag.translate(0, ah/2, 0); ag.userData.fused = true;
@@ -13537,7 +13555,7 @@ window.SignLogic = (function(){
       extraMats.push(rdMat);
       var c3 = function(h){ var c = col(h); return [c.r, c.g, c.b]; };
       var poseGeo = function(name, capHex){
-        var F = RD.info[name], r = F.r, sc = name === 'duck' ? 0.76 : 1, hm = r[3]/RD.pxm*sc, wm = r[2]/RD.pxm*sc, x0 = -F.ax*wm;
+        var F = RD.info[name], r = F.r, sc = F.sc || (name === 'duck' ? 0.76 : 1), hm = r[3]/RD.pxm*sc, wm = r[2]/RD.pxm*sc, x0 = -F.ax*wm;
         var P = [], U = [], Cc = [], tints = [[1, 1, 1], c3(capHex), c3(ofit.shirt || '#1fb5a8'), c3(ofit.frame || '#e8413c')];
         tints.forEach(function(t, li){
           var y0p = r[1] + li*RD.row, U0 = r[0]/RD.W, U1 = (r[0] + r[2])/RD.W, Vt = 1 - y0p/RD.H, Vb = 1 - (y0p + r[3])/RD.H;
@@ -13724,6 +13742,18 @@ window.SignLogic = (function(){
       var F = SG.info[name], r = F.r, bd = F.board, word = opts.signWord || 'DÉTOUR';
       var tx = canvasTex(r[2], r[3], function(c, w, h){
         c.drawImage(SG.tex.image, r[0], r[1], r[2], r[3], 0, 0, w, h);
+        if(F.boards){                                                  // the clay sign's two panels: a chevron pointing down on each, duck!
+          c.fillStyle = '#3a2418';
+          F.boards.forEach(function(b){
+            var cx = (b[0] + b[2])/2, cy = (b[1] + b[3])/2, s = Math.min(b[2] - b[0], b[3] - b[1])*0.3;
+            [-0.42, 0.38].forEach(function(dy){
+              var y = cy + dy*s*1.25;
+              c.beginPath(); c.moveTo(cx - s, y - s*0.5); c.lineTo(cx, y + s*0.38); c.lineTo(cx + s, y - s*0.5);
+              c.lineTo(cx + s, y - s*0.08); c.lineTo(cx, y + s*0.8); c.lineTo(cx - s, y - s*0.08); c.closePath(); c.fill();
+            });
+          });
+          return;
+        }
         var bw = bd[2] - bd[0], bh = bd[3] - bd[1], fs = bh*0.5;
         c.fillStyle = '#3a2418'; c.textAlign = 'center'; c.textBaseline = 'middle';
         for(var i = 0; i < reps; i++){
@@ -13745,7 +13775,7 @@ window.SignLogic = (function(){
     }
     if(SG && SG.tex){ try { sgM.sign = letteredSign('sign', 1); sgM.banner = letteredSign('banner', 2); } catch(e){ sgM = {}; } }
     function paintedSign(kind){
-      var S2 = sgM[kind], w = kind === 'sign' ? 2.2 : 847/759*RUN.road*2, h = w*S2.ar, g = new THREE.Group();
+      var S2 = sgM[kind], w = SG.info[kind].w || (kind === 'sign' ? 2.2 : 847/759*RUN.road*2), h = w*S2.ar, g = new THREE.Group();
       var geo = new THREE.PlaneGeometry(w, h); geo.translate(0, h/2, 0); geo.userData.fused = true;
       var card = new THREE.Mesh(geo, S2.m); card.castShadow = true; card.customDepthMaterial = S2.d; g.add(card);
       return g;
@@ -16481,7 +16511,7 @@ window.SignLogic = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 61;
+  var APP_VERSION = 62;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -17108,11 +17138,13 @@ window.SignLogic = (function(){
     return A.x + (B.x - A.x)*f;
   }
   var ZONE_PROPS = {
-    city:     [['house',.30],['shop',.14],['mural',.05],['metro',.04],['tree',.11],['pine',.05],['lamp',.09],['car',.12],['deco',.06],['cone',.04]],
-    river:    [['house',.20],['tree',.28],['pine',.17],['lamp',.14],['car',.09],['deco',.08],['cone',.04]],
-    park:     [['pine',.28],['tree',.32],['lamp',.10],['deco',.16],['bench',.09],['cone',.05]],
+    // v62, Don's call: only the clay pieces stay on the map (the glossy houses, shops, lamps, tents,
+    // stands, cars and cones are gone); each changes with the season
+    city:     [['tree',.46],['pine',.16],['deco',.38]],
+    river:    [['tree',.40],['pine',.32],['deco',.28]],
+    park:     [['pine',.36],['tree',.40],['deco',.24]],
     islands:  [],
-    festival: [['shop',.20],['tent',.14],['stand',.12],['lights',.10],['house',.10],['mural',.06],['lamp',.12],['tree',.08],['deco',.04],['cone',.04]]
+    festival: [['tree',.36],['deco',.64]]
   };
   function pickProp(list, r){
     var acc = 0;
@@ -17185,7 +17217,7 @@ window.SignLogic = (function(){
       if(kindQ === 'festival') for(si = zq.first; si < zq.last; si += 2) feat.garlands.push({y:stopY0(si) - map.spacing*0.5, sag:22 + (si % 2)*8});
       // a pond in each park zone
       // it sits between the path and the column of landmarks, at the gap with the most room
-      if(kindQ === 'park' && zq.last >= zq.first + 2){
+      if(false && kindQ === 'park' && zq.last >= zq.first + 2){      // (v62: no ponds; their pictures were glossy)
         var best = null;
         for(var pk = zq.first; pk < zq.last; pk++){
           var pyy = (stopY0(pk) + stopY0(pk + 1))/2 + 6, ppx = pathXAt(pyy), right = ppx < W/2;
@@ -17221,7 +17253,7 @@ window.SignLogic = (function(){
                       s:0.85 + rng()*0.2, hue:0, col:0});
         }
       }
-      if(row % 6 === 2 && (znKind === 'city' || znKind === 'park')){      // a pocket park every few blocks
+      if(false && row % 6 === 2 && (znKind === 'city' || znKind === 'park')){      // (v62: no pocket parks; their pictures were glossy)
         items.push({kind:'park', side:(row % 12 === 2) ? 0 : 1, y:yy, x:56, s:1, hue:row});
       }
     }
@@ -17259,7 +17291,7 @@ window.SignLogic = (function(){
      something already placed is left out: landmarks, stops, their names, gift chests and the
      start sign first, then buildings, then trees, then the small things. A thing in front may
      only tuck over the very foot of one behind it, the way a street seen from above looks. */
-  var PROP_H = {house:86, shop:70, mural:62, metro:56, pine:70, tree:66, lamp:46, cone:18, bench:16, tent:52, stand:50, lights:46, deco:30, car:22};
+  var PROP_H = {house:86, shop:70, mural:62, metro:56, pine:78, tree:76, lamp:46, cone:18, bench:16, tent:52, stand:50, lights:46, deco:50, car:22};
   var PROP_RANK = {house:0, shop:0, mural:1, metro:1, tent:1, stand:1, tree:2, pine:2, bench:3, lights:3, lamp:4, deco:4, car:5, cone:6};
   function settleScenery(items, keepOut){
     var W = G.W, fixed = [], placed = [], parks = [], d = DISTRICTS[0], si;
@@ -17277,6 +17309,10 @@ window.SignLogic = (function(){
     (map.marks || []).forEach(function(mk){ var x = mk.side ? W - 58 : 58; file(fixed, [x - 46, mk.y - 86, x + 46, mk.y + 32]); });
     (map.chests || []).forEach(function(ch){ file(fixed, [ch.x - 32, ch.y - 42, ch.x + 32, ch.y + 22]); });
     if(map.startSign) file(fixed, [map.startSign.x - 36, map.startSign.y - 62, map.startSign.x + 36, map.startSign.y + 6]);
+    for(si = 0; si < map.zones.length - 1; si++){                 // each zone's ribbon across the path
+      var rw0 = Math.min(W - 40, 300), ry0 = map.zones[si].top;
+      file(fixed, [W/2 - rw0/2 - 4, ry0 - 26, W/2 + rw0/2 + 4, ry0 + 32]);
+    }
     ((map.feat && map.feat.ponds) || []).forEach(function(pd){ file(fixed, [pd.x - pd.rx*1.3, pd.y - pd.ry*1.6, pd.x + pd.rx*1.3, pd.y + pd.ry*1.5]); });
     for(si = 1; si <= d.stops; si++){
       var sx = stopX(si), sy = stopY0(si), r = 31, nm = Places.name(Places.forStop(si)) || '';
@@ -17307,8 +17343,8 @@ window.SignLogic = (function(){
         file(parks, bx); it.dx = x; keep.push(o); return;
       }
       if(it.islet){ it.dx = x; keep.push(o); return; }                  // islets keep to their own little islands
-      var hw = (HALFW[it.kind] || 20)*it.s*0.86, h = (PROP_H[it.kind] || 40)*it.s;
-      bx = [x - hw, it.y - h*0.72, x + hw, it.y + 6];
+      var hw = (HALFW[it.kind] || 20)*it.s*0.92, h = (PROP_H[it.kind] || 40)*it.s;
+      bx = [x - hw, it.y - h*0.8, x + hw, it.y + 8];
       if(near(fixed, bx).some(function(f){ return hit(bx, f); })) return;
       if(near(placed, bx).some(function(f){ return hit(bx, f); })) return;
       var big = PROP_RANK[it.kind] != null && PROP_RANK[it.kind] <= 1;
@@ -17519,7 +17555,7 @@ window.SignLogic = (function(){
     });
     c.restore();
   }
-  var HALFW = {house:34, shop:30, mural:28, metro:26, pine:16, tree:16, lamp:6, cone:7, bench:12, tent:30, stand:28, lights:22, deco:16};
+  var HALFW = {house:34, shop:30, mural:28, metro:26, pine:27, tree:28, lamp:6, cone:7, bench:12, tent:30, stand:28, lights:22, deco:25};   // the clay pieces with their round bases
   /* Draw a prop as a picture of its 3D model when the device can make one.
      ppm is pixels per metre. Returns false so the caller draws the flat one. */
   function spr(c, kind, hue, dir, x, y, ppm){
@@ -17560,7 +17596,8 @@ window.SignLogic = (function(){
     if(kind === 'tree') return sid === 'spring' ? 'map_tree_spring' : sid === 'fall' ? 'map_tree_fall'
                              : sid === 'winter' ? (k % 2 ? 'map_pine_snow' : 'map_tree_winter') : 'map_tree';
     if(kind === 'pine') return sid === 'winter' ? 'map_pine_snow' : 'map_pine';
-    if(kind === 'deco') return sid === 'winter' ? 'map_snowman' : sid === 'fall' ? (k % 2 ? 'map_pumpkins' : 'map_bush_fall') : 'map_bush';
+    if(kind === 'deco') return sid === 'winter' ? ['map_snowman', 'map_tree_winter', 'map_pine_snow'][k % 3]    // a snowman now and then, not a crowd
+                             : sid === 'fall' ? (k % 2 ? 'map_pumpkins' : 'map_bush_fall') : 'map_bush';
     return 'map_' + kind;
   }
   function drawPropW(c, name, x, y, w){            // sized by width, for flat things: ponds, islands, rinks
@@ -17626,7 +17663,7 @@ window.SignLogic = (function(){
         else if(!it.side) x = Math.min(x, px - 34 - hw);   // never under the path where it bends
         else x = Math.max(x, px + 34 + hw);
       }
-      if(it.islet && PK_OK && C.season().id !== 'winter') continue;      // the painted islet brings its own trees
+      // (v62: the islets are drawn, so their own clay trees stand on them in every season)
       var viaProp = PK_OK && /^(house|shop|tree|pine|lamp|tent|stand|lights|deco)$/.test(it.kind);
       if(!viaProp && it.kind !== 'lights') groundShadow(c, x, y + 4, 2*(HALFW[it.kind] || (it.kind === 'car' ? 22 : 12))*it.s*0.9);
       if(PK_OK && (it.kind === 'tent' || it.kind === 'stand' || it.kind === 'lights' || it.kind === 'deco')){
@@ -17801,11 +17838,8 @@ window.SignLogic = (function(){
         c.beginPath(); c.moveTo(rx - 9, ryy); c.quadraticCurveTo(rx, ryy - 3, rx + 9, ryy); c.stroke();
       }
       c.restore();
-      if(sn.id !== 'winter') rv.boats.forEach(function(b2){ drawBoat(c, b2, rv.y); });
-      if(PK_OK){                                        // a footbridge for walkers, away from the path and clear of any landmark
-        var bx = footbridgeX(rv.y);
-        if(bx != null) drawProp(c, 'map_bridge', bx, rv.y + 18, 1, false);
-      }
+      // (v62: no boats; their pictures were glossy)
+      // (v62: no footbridge; its picture was glossy. footbridgeX stays for when a clay one comes)
     });
     // islands in open water
     var sand = sn.id === 'winter' ? '#f4f8fc' : '#f2deb0', cliff = sn.id === 'winter' ? '#c9d8e6' : '#d2ad74';
@@ -17822,7 +17856,7 @@ window.SignLogic = (function(){
       c.restore();
       wq.isles.forEach(function(e){
         if(e.y + e.ry < top - 20 || e.y - e.ry > bot + 30) return;
-        if(e.small && PK_OK && sn.id !== 'winter'){ drawPropW(c, 'map_island', e.x, e.y + e.ry*1.25, e.rx*2.6); return; }
+        if(false && e.small && PK_OK && sn.id !== 'winter'){ drawPropW(c, 'map_island', e.x, e.y + e.ry*1.25, e.rx*2.6); return; }   // (v62: drawn islets only)
         c.fillStyle = 'rgba(40,90,110,.18)'; c.beginPath(); c.ellipse(e.x, e.y + 9, e.rx + 4, e.ry + 3, 0, 0, TAU); c.fill();
         c.fillStyle = cliff; c.beginPath(); c.ellipse(e.x, e.y + 5, e.rx, e.ry, 0, 0, TAU); c.fill();
         c.fillStyle = sand; c.beginPath(); c.ellipse(e.x, e.y, e.rx, e.ry, 0, 0, TAU); c.fill();
@@ -18670,7 +18704,7 @@ window.SignLogic = (function(){
       }
       if(news && window.Rewards.daily().ready && !giftShown && !brandNew){
         giftShown = true;
-        setTimeout(function(){ if(screen === 'home' && ov.hidden) window.Rewards.showDaily(); }, 900);
+        setTimeout(function(){ if(screen === 'home' && ov.hidden) window.Rewards.showDaily(function(){ setTimeout(askRemind, 700); }); }, 900);
       }
     }
     homeEl.hidden = false; homeEl.classList.remove('leaving'); paused = true;
@@ -19264,6 +19298,8 @@ window.SignLogic = (function(){
     } else if(tab === 'game'){
       h = choiceRow(T('lang'), T('langSub'), langSeg()) +
         togRow('hints', T('hints'), T('hintsSub')) +
+        (RM ? '<div class="row tog">' + rowText(T('remindRow'), C.save.remind === 1 && !remindAllowed() ? T('remindBlocked') : T('remindSub')) +
+              '<button class="switch" role="switch" data-key="remind" aria-checked="' + (C.save.remind === 1) + '" aria-label="' + T('remindRow') + '"></button></div>' : '') +
         choiceRow(T('seasonLbl'), T('seasonSub'), seasonSeg()) +
         linkRow('sTut', 'restart', T('tutAgain'), T('tutAgainSub'));
     } else if(tab === 'display'){
@@ -19338,7 +19374,9 @@ window.SignLogic = (function(){
     });
     pane.querySelectorAll('.switch').forEach(function(b){
       b.onclick = function(){
-        var key = b.dataset.key; C.save[key] = !(C.save[key] !== false && !!C.save[key]); C.persist();
+        var key = b.dataset.key;
+        if(key === 'remind'){ remindOn(C.save.remind !== 1); b.setAttribute('aria-checked', String(C.save.remind === 1)); C.sfx.tap(); return; }
+        C.save[key] = !(C.save[key] !== false && !!C.save[key]); C.persist();
         b.setAttribute('aria-checked', String(C.save[key]));
         if(key === 'haptics') C.haptic(20);
         if(key === 'calm') applyCalm();
@@ -19465,6 +19503,35 @@ window.SignLogic = (function(){
   /* For the Android app: its Back button and the app going to the background.
      back() answers true when the game used the press, false on the home screen
      (then the app closes, as Android players expect). */
+  /* ---------- daily reminders (the Android app) ----------
+     One note a day, early evening, when the daily gift is ready, for players who said yes. Opening
+     the game moves it to the next day, so it only comes on days the player has not played yet.
+     Asked once, after the first daily gift; a switch in Settings, Game turns it on or off. */
+  var RM = window.DetourNative && typeof window.DetourNative.remind === 'function' ? window.DetourNative : null;
+  function remindPlan(){
+    if(!RM) return;
+    try {
+      if(C.save.remind !== 1){ RM.unremind(); return; }
+      var d = new Date(); d.setDate(d.getDate() + 1); d.setHours(17, 30, 0, 0);
+      var lines = [C.t('remind1'), C.t('remind2'), C.t('remind3')];
+      RM.remind(String(d.getTime()), 'Détour!', lines[Math.floor(d.getTime()/864e5) % lines.length], C.t('remindChan'));
+    } catch(e){}
+  }
+  function remindOn(on){
+    C.save.remind = on ? 1 : -1; C.persist();
+    if(on && RM){ try { if(!RM.canNotify()) RM.askNotify(); } catch(e){} }    // Android 13 and later ask the player themselves
+    remindPlan();
+  }
+  function remindAllowed(){ try { return !RM || RM.canNotify(); } catch(e){ return true; } }
+  function askRemind(){
+    if(!RM || C.save.remind || !ov.hidden || screen !== 'home') return;
+    openOverlay('<h2>' + C.t('remindAskT') + '</h2>' + C.conePose('wave1') + '<p>' + C.t('remindAsk') + '</p>' +
+      '<div class="stack"><button class="btn" id="rmYes">' + C.t('remindYes') + '</button>' +
+      '<button class="linkbtn" id="rmNo">' + C.t('remindNo') + '</button></div>');
+    $('#rmYes').onclick = function(){ closeOverlay(); remindOn(true); toast(C.t('remindOnToast')); };
+    $('#rmNo').onclick = function(){ closeOverlay(); remindOn(false); };
+  }
+  setTimeout(remindPlan, 2000);                    // the game opened: tomorrow's note, if any, moves on a day
   window.__detourApp = {
     back:function(){
       if(!ov.hidden){
@@ -19482,7 +19549,8 @@ window.SignLogic = (function(){
       showHome(); return true;
     },
     hide:function(){
-      crumb(true);                                   // put away on purpose (home button, recent apps): not a crash
+      crumb(true);
+      remindPlan();                                   // put away on purpose (home button, recent apps): not a crash
       C.appHidden(true);
       if(screen === 'game' && game && game.status === 'play' && ov.hidden) showPause();
       if(homeArt && homeArt.film) homeArt.pause();
@@ -19491,6 +19559,7 @@ window.SignLogic = (function(){
       crumb(false);
       if(Object.keys(C.save.mute).some(function(k){ return !C.save.mute[k]; })) C.appHidden(false);
       try { C.ensureAudio(); } catch(e){}            // back in the app: the sound comes back without a tap
+      if(setUI.tab === 'game' && ov.querySelector('.setcard')) renderPane();   // back from Android's notification question
       if(homeArt && homeArt.film && homeEl && !homeEl.hidden) homeArt.resume();
     }
   };

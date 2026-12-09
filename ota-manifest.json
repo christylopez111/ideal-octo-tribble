@@ -1,7 +1,7 @@
 {
- "version": 61,
+ "version": 62,
  "api": 1,
- "built": "2026-12-08T21:33:54.149Z",
+ "built": "2026-12-09T02:57:10.694Z",
  "files": {
   "assets/cars/Textures/colormap.png": {
    "sha": "f3622a03a20c6696065cae9cbe391351be873508af190c2ebd1d420c055787a5",
@@ -444,8 +444,8 @@
    "size": 1166
   },
   "assets/ui/backrow.webp": {
-   "sha": "e6e8d6145b8d3e5eba6d900c4e3c53aebe854e81923fed13be185bacfa6692d1",
-   "size": 363668
+   "sha": "ccb4b800f4106a14204ace35fd1c3965da84892f73d7f43665451c4e12705b6f",
+   "size": 326988
   },
   "assets/ui/backrow2.webp": {
    "sha": "5fcb1a12e4f0cd55c83f9cdef3e0292986ee5d82ef7e1116b5934ce771c9392e",
@@ -952,8 +952,8 @@
    "size": 11664
   },
   "assets/ui/props.webp": {
-   "sha": "e096d840c10585048dc36e49324f84dc27e0651a6d123a4b9138404e74e48f63",
-   "size": 177118
+   "sha": "2620b0990e2e7ec0ceb2589adf3d25b2aee7792a70fe8789d0e67e9ae6301446",
+   "size": 233886
   },
   "assets/ui/r0.webp": {
    "sha": "3973b6091d7851348ef960d4b2582666a0c2a7811c0b944c2e86f00144d0193a",
@@ -1008,8 +1008,8 @@
    "size": 23896
   },
   "assets/ui/rider.webp": {
-   "sha": "b50574ee8d6113c98182a856d91480b05cc901b9938713fcebf5b8fa7b171f57",
-   "size": 298578
+   "sha": "6bc603429b380eb1fe251769cf5ac00f7d5aceedc3d3fdfe5183ab81a4a86392",
+   "size": 195470
   },
   "assets/ui/roofs.webp": {
    "sha": "6cd60527f65f9eeb4958f93aeceded751d6fe592268edecd7b59c0fe73615a5d",
@@ -1024,12 +1024,12 @@
    "size": 188258
   },
   "assets/ui/rows.webp": {
-   "sha": "efabbad90504b053fb675f8b4f629336af27491870454d9a63fde2737f6f0e13",
-   "size": 292464
+   "sha": "e6e75a292a647d2a0fad81e1ce6ce1b74982a507818e2e9f9bdfdd30e65bf5bb",
+   "size": 565184
   },
   "assets/ui/rows2.webp": {
-   "sha": "ab97e7e6e3280f1b608b44ca5929ab9648c6c8b587458cd402e9c37bd0da9bbf",
-   "size": 369810
+   "sha": "f5d348cfba8a5c45a8153bdf037e6f0afb51600d83ff552719e18e3d52799479",
+   "size": 362380
   },
   "assets/ui/shops34.webp": {
    "sha": "4cd0eff19ea250bdc4415601a589d95a21db72a817db751818d69126e4acba61",
@@ -1072,16 +1072,16 @@
    "size": 8852
   },
   "assets/ui/signs.webp": {
-   "sha": "c6893990f9a3fbf455d72e1823b5040f75920cc710193be34c0a34003fd6a948",
-   "size": 105084
+   "sha": "cd107075fc23eb8bac7d2ce2a6ea3233d3e0f4bda6ff426305ddaa8cc47b04ff",
+   "size": 77274
   },
   "assets/ui/skyday.webp": {
-   "sha": "22381b0cd45fc18742a78c8754c2166a63ef5ed8dcf57fc6b9851b0bdf683e98",
-   "size": 81618
+   "sha": "0d50ad72af7ea11f73240cc5161b14323584a340cc1494e430b3558a2fcfa8d1",
+   "size": 131282
   },
   "assets/ui/skyline.webp": {
-   "sha": "a3f075cd7ea6579f7833b3c922b9eb5c4cb89030498cb0d515086285b85559be",
-   "size": 89726
+   "sha": "e4a9b111dfd792bf6af6f3fb78b9815ddd321ec0825c826fa5024ce906a56cfc",
+   "size": 108160
   },
   "assets/ui/tc_cheer.webp": {
    "sha": "38edf62618a6358381310172b4006d1bb64f2c5f0329e7ed04c5d0c27fa61f9c",
@@ -1156,8 +1156,8 @@
    "size": 52548
   },
   "index.html": {
-   "sha": "cbc04e80a2d1d43296278db46060eaaaa3888d5d2f37b432950a368ef7df116c",
-   "size": 1193021
+   "sha": "4cc0a110efb0fc60603497b97f3e1ec6694bca864adf7b4e2d909e8597b19ae7",
+   "size": 1198252
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
