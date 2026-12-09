@@ -6245,18 +6245,25 @@ window.SignLogic = (function(){
 })();
 </script>
 <script>
-/* Spot the Change level data.
+/* Spot the Change level data (v68: the clay street).
 
-   A level is one Montréal street, described in metres, plus a short list of
-   changes that only the second photo shows. The street is laid out on fixed
-   slots (four buildings along the back, the sidewalk in front of them, a row
-   of parked cars, the near sidewalk), so things never pile on top of each
-   other and every change stays in plain view.
+   A level is one Montréal street put together from clay pieces (Don's sheets
+   55 to 60) on a clay backdrop, plus a short list of changes that only the
+   second photo shows. The street is laid out on fixed slots: three buildings
+   along the back, the sidewalk in front of them, a row of parked cars, the
+   near sidewalk. So things never pile on top of each other and every change
+   stays in plain view.
+
+   Where things go is worked out here, in units of the photo's height (x from
+   its middle, y from its top), so the game draws exactly what the level
+   describes and two changes are never chosen on top of each other. Nearer
+   rows stand lower and are drawn bigger; every piece keeps its real size in
+   metres, so a person is shorter than a door and a car is longer than a bench.
 
    Each item may carry:
      only:'A' or 'B'   it is in one photo only (gone, or new)
      hueB, awB         its colour, or its shop awning, in photo B
-     kindB             it is a different thing in photo B (tree to pine)
+     kindB             it is a different thing in photo B (tree to lamp post)
 
    Changes are whole, nameable things ("the door is a new colour", "a cat
    appeared"), never a slight nudge or resize, so the player can always say
@@ -6266,26 +6273,92 @@ window.SignLogic = (function(){
   'use strict';
   var mulberry32 = window.DetourLogic.mulberry32;
 
-  /* The camera, shared by the 3D view and the flat drawing: it looks at the
-     street from across the road and a little above, and backs off until the
-     whole street is in frame on any photo shape. */
-  var CAM = {fov:30, tx:0, ty:3.0, tz:3.6, el:0.3, halfW:10.2, halfH:7.4};
-  var BX = [-7.2, 0, 7.2], ZB = -5.4, FRONT = ZB + 2.75;
-  var BACK_Z = 1.0, PARK_Z = 8.6, NEAR_Z = 11.6;
-  /* How many colours each kind has (3D palettes in Kit3D, or the flat ones). */
-  var NHUE = {house:6, shop:6, door:6, flowers:4, car:8, van:8, person:8, sign:6, bench:6, hydrant:6, bin:3, mailbox:2, cat:4};
-  /* Rough size in metres (width, height) for the flat drawing's tap boxes. */
-  var SIZE = {house:[6.4, 9.2], shop:[7.2, 4.9], door:[1.2, 2.2], light:[1.3, 1.5], flowers:[1.7, 0.7], dish:[1.1, 1.3],
-              tree:[2.8, 4.6], pine:[2.4, 4.0], lamp:[1.6, 5.1], sign:[1.0, 2.8], person:[0.8, 1.95], hydrant:[0.6, 0.95],
-              bin:[0.7, 1.0], mailbox:[0.6, 1.4], cone:[0.6, 0.75], ticone:[1.2, 1.8], cat:[0.5, 0.6], bench:[1.9, 1.0],
-              car:[4.3, 1.6], van:[6.2, 2.1]};
+  /* The rows: xs spreads slots across (photo heights per slot metre), ks sizes
+     things (photo heights per real metre), base is the line they stand on. */
+  var ROW = {
+    b:{xs:0.0611, ks:0.0444, base:0.705},   // the buildings
+    s:{xs:0.0611, ks:0.047, base:0.738},    // the far sidewalk
+    p:{xs:0.0614, ks:0.054, base:0.886},    // the parked cars, by the near kerb
+    n:{xs:0.0676, ks:0.060, base:0.982}     // the near sidewalk
+  };
+  /* Seen from across the street and a little above, a street is shallow next to the houses:
+     the far sidewalk, the road and the near sidewalk take less than half a house's height, and a
+     parked car fills the near lane. The houses are big enough that the two on the sides run past
+     the photo's edges, as a real street does; nothing out of sight is ever a change. */
+  var VIS = 0.53;
+  var BX = [-7.2, 0, 7.2], ASPECT = 1.08;   // the photo is at least this wide for its height
+  /* Each piece: its picture's width over height, and its real height in metres. */
+  var PIECE = {
+    house:{ar:[0.798, 0.805, 0.795, 0.805], m:11.25}, shop:{ar:[0.836, 0.836], m:11.25},
+    car:{ar:[2.233, 2.424, 2.652, 2.474, 2.172, 2.264], len:[3.9, 4.7, 4.7, 5.2, 5.3, 4.1]},
+    person:{ar:[0.679, 0.667, 0.663, 0.733, 0.488, 0.438], m:[1.8, 1.72, 1.55, 1.7, 1.66, 1.5]},
+    tree:{ar:0.9, m:5.0}, lamp:{ar:0.208, m:4.6}, sign:{ar:0.317, m:2.7},
+    hydrant:{ar:0.6125, m:1.0}, bin:{ar:0.604, m:1.05}, rbin:{ar:0.775, m:1.1}, mailbox:{ar:0.596, m:1.4},
+    bench:{ar:1.573, m:0.98}, cat:{ar:0.708, m:0.68}, dog:{ar:0.846, m:0.74}, pigeon:{ar:0.982, m:0.46},
+    bike:{ar:1.571, m:1.1}, scooter:{ar:0.8375, m:1.08}, news:{ar:0.667, m:1.18}, meter:{ar:0.204, m:1.4},
+    planter:{ar:1.795, m:0.78}, shrub:{ar:0.8, m:1.05}, snowman:{ar:0.8125, m:1.55}, pumpkins:{ar:1.263, m:0.66},
+    ticone:{ar:0.873, m:1.5}
+  };
+  /* The house fronts come in two designs (pat): windows (left and right column, by floor), the front door,
+     in shares of the picture. The right column has no ground-floor window: the outside staircase is there. */
+  var FRONT = [
+    {L:[0.137, 0.245], R:[0.759, 0.883], f:[[0.728, 0.853], [0.468, 0.593], [0.208, 0.338]], door:[0.436, 0.560, 0.732, 0.922], sill:[0.866, 0.612, 0.352]},
+    {L:[0.137, 0.248], R:[0.755, 0.864], f:[[0.726, 0.852], [0.463, 0.589], [0.200, 0.331]], door:[0.443, 0.555, 0.720, 0.921], sill:[0.864, 0.606, 0.346]}
+  ];
+  var AWNING = [0.105, 0.635, 0.692];       // over the shop window: left, right, top
+  /* How many colours each kind has. */
+  var NHUE = {house:4, shop:2, door:6, flowers:4, car:8, van:8, person:8, sign:6, bench:4, hydrant:4, bin:3, mailbox:2, cat:4, dog:3};
+  /* Rough size in metres (width, height), kept for older callers. */
+  var SIZE = {house:[9, 11.25], shop:[9.4, 11.25], door:[1.2, 2.2], light:[1.3, 1.5], flowers:[1.7, 0.7], dish:[1.1, 1.3],
+              tree:[4.5, 5], lamp:[1, 4.6], sign:[0.9, 2.7], person:[1.1, 1.72], hydrant:[0.6, 1],
+              bin:[0.6, 1.05], mailbox:[0.8, 1.4], ticone:[1.3, 1.5], cat:[0.5, 0.68], bench:[1.5, 0.98], car:[4.5, 1.9], van:[5.3, 2.4]};
 
-  function generate(n, rich){
-    if(rich == null) rich = !!(window.Kit3D && window.Kit3D.available());
+  /* Where an item is drawn, in photo heights: {x0, x1, y0, y1}, x from the middle. kind and hue
+     may differ from the item's own (photo B, or a change being tried). */
+  function boxOf(it, kind, items){
+    kind = kind || it.kind;
+    var R = ROW[it.row || 'b'], P, w, h, base = R.base;
+    if(kind === 'house' || kind === 'shop'){
+      // one size per design whatever its colour, so a new colour never moves its windows
+      P = PIECE[kind]; h = P.m*ROW.b.ks; w = h*(kind === 'shop' ? 0.836 : it.pat ? 0.805 : 0.797);
+      return {x0:it.px - w/2, x1:it.px + w/2, y0:ROW.b.base - h, y1:ROW.b.base};
+    }
+    if(kind === 'awning'){                       // a shop's awning, over its window
+      var sb = boxOf(it, 'shop', items), sw = sb.x1 - sb.x0, sh = sb.y1 - sb.y0;
+      var ax0 = sb.x0 + AWNING[0]*sw, ax1 = sb.x0 + AWNING[1]*sw, ay0 = sb.y0 + AWNING[2]*sh;
+      return {x0:ax0, x1:ax1, y0:ay0, y1:ay0 + (ax1 - ax0)/2.94};
+    }
+    if(it.host){
+      var host = typeof it.host === 'object' ? it.host : find(items, it.host), hb = boxOf(host, null, items), hw = hb.x1 - hb.x0, hh = hb.y1 - hb.y0;
+      var F = FRONT[host.pat || 0];
+      function rect(a, b, c, d){ return {x0:hb.x0 + a*hw, x1:hb.x0 + b*hw, y0:hb.y0 + c*hh, y1:hb.y0 + d*hh}; }
+      if(kind === 'door') return rect(F.door[0], F.door[1], F.door[2], F.door[3]);
+      if(kind === 'light'){ var col = it.c ? F.R : F.L, fl = F.f[it.f]; return rect(col[0], col[1], fl[0], fl[1]); }
+      if(kind === 'flowers'){
+        var cx = (F.L[0] + F.L[1])/2, fw = 0.165, sill = F.sill[it.fl], fh = fw*hw/(it.hue % 2 ? 1.74 : 1.8)/hh;
+        return rect(cx - fw/2, cx + fw/2, sill - fh*0.82, sill + fh*0.18);
+      }
+      if(kind === 'dish'){ var dw = 0.135, dh = dw*hw/0.72/hh; return rect(0.70 - dw/2, 0.70 + dw/2, 0.115 - dh, 0.115); }
+    }
+    if(kind === 'car' || kind === 'van'){
+      var mi = kind === 'van' ? 4 : (it.model === 4 ? 0 : it.model || 0);
+      w = PIECE.car.len[mi]*R.ks; h = w/PIECE.car.ar[mi];
+    } else if(kind === 'person'){
+      var v = (it.v || 0) % 6; h = PIECE.person.m[v]*R.ks; w = h*PIECE.person.ar[v];
+    } else {
+      P = PIECE[kind] || {ar:1, m:1}; h = P.m*R.ks; w = h*P.ar;
+    }
+    return {x0:it.px - w/2, x1:it.px + w/2, y0:base - h, y1:base};
+  }
+  function find(items, id){ for(var i = 0; i < items.length; i++) if(items[i].id === id) return items[i]; return null; }
+  function lit(h, f, c){ return (f + c + h.pat) % 2 === 1; }
+
+  function generate(n){
     var rng = mulberry32(7700 + n*523);
     var hard = n % 5 === 0;
     var diffs = Math.min(2 + n, 6);                     // 3, 4, 5, then 6
     var items = [], nid = 0, free = [];
+    var sn = window.Core && window.Core.seasonId ? window.Core.seasonId() : 'summer';
     function rnd(k){ return Math.floor(rng()*k); }
     function add(o){ o.id = 'p' + (nid++); items.push(o); return o; }
     function other(h, k, avoid){                         // a different colour, avoiding some
@@ -6296,60 +6369,66 @@ window.SignLogic = (function(){
       return (h + 1) % k;
     }
 
-    /* ---- the buildings, no two neighbours the same colour ---- */
+    /* ---- the buildings: no two neighbours alike ---- */
     var hues = [], shopAt = rng() < 0.6 ? rnd(3) : -1, houses = [];
     BX.forEach(function(bx, i){
-      var h; do { h = rnd(6); } while(i && h === hues[i - 1]);
+      var px = bx*ROW.b.xs, h;
+      if(i === shopAt){
+        h = rnd(2); hues.push(-1 - h);
+        add({kind:'shop', row:'b', x:bx, px:px, hue:h, aw:rnd(4)});
+        return;
+      }
+      do { h = rnd(4); } while(i && h === hues[i - 1]);
       hues.push(h);
-      if(i === shopAt){ add({kind:'shop', x:bx, z:ZB, hue:h, aw:rnd(4), row:'b'}); return; }
-      var b = add({kind:'house', x:bx, z:ZB, hue:h, pat:rnd(2), row:'b'});
+      var b = add({kind:'house', row:'b', x:bx, px:px, hue:h, pat:rnd(2)});
       houses.push(b);
-      if(!rich) return;
-      add({kind:'door', x:bx - 1.5, z:FRONT + 0.06, hue:rnd(6), host:b.id, row:'b'});
-      if(rng() < 0.45){ b.flowers = 1; add({kind:'flowers', x:bx - 1.4, y:rng() < 0.5 ? 3.79 : 6.59, z:FRONT + 1.2, hue:rnd(4), host:b.id, row:'b'}); }
-      if(rng() < 0.3){ b.dish = 1; add({kind:'dish', x:bx + 1.7, y:8.66, z:ZB - 0.9, host:b.id, row:'b'}); }
+      add({kind:'door', row:'b', x:bx, host:b.id, hue:rnd(6)});
+      if(rng() < 0.45){ b.flowers = 1; add({kind:'flowers', row:'b', x:bx, host:b.id, fl:1 + rnd(2), hue:rnd(4)}); }
+      if(rng() < 0.3){ b.dish = 1; add({kind:'dish', row:'b', x:bx, host:b.id}); }
     });
 
-    /* ---- the back sidewalk: trees and lamps between the buildings ---- */
-    [-3.6, 3.6].forEach(function(x){
-      var r = rng();
-      if(r < 0.42) add({kind:'tree', x:x, z:BACK_Z - 0.3, v:rnd(3), row:'s'});
-      else if(r < 0.64) add({kind:'pine', x:x, z:BACK_Z - 0.3, row:'s'});
-      else if(r < 0.86) add({kind:'lamp', x:x, z:BACK_Z - 0.6, row:'s'});
-      else add({kind:'sign', x:x, z:BACK_Z - 0.6, hue:rnd(6), row:'s'});
+    /* ---- the far sidewalk: a tree or a lamp in front of each gap between the buildings ---- */
+    [-0.22, 0.22].forEach(function(px){
+      var r = rng(), x = px/ROW.s.xs;
+      if(r < 0.55) add({kind:'tree', row:'s', x:x, px:px});
+      else if(r < 0.84) add({kind:'lamp', row:'s', x:x, px:px});
+      else add({kind:'sign', row:'s', x:x, px:px, hue:rnd(6)});
     });
-    /* small things in front of each building: left of the door, and between
-       the door and the outdoor staircase */
-    var SMALL_BACK = rich ? ['person','person','hydrant','bin','mailbox','cone','cat'] : ['person','person','hydrant','cone'];
+    /* small things in front of each building: under the left windows, and at the foot of the stairs */
+    var SMALL_BACK = ['person', 'person', 'hydrant', 'bin', 'rbin', 'mailbox', 'cat', 'news', 'bike', 'shrub'];
     BX.forEach(function(bx){
-      [[bx - 2.55, BACK_Z + 0.1], [bx + 0.25, BACK_Z + 0.4]].forEach(function(sl){
-        if(rng() < 0.5) add(small(pick(SMALL_BACK), sl[0], sl[1], 's'));
-        else free.push({x:sl[0], z:sl[1], row:'s'});
+      [bx*ROW.b.xs - 0.124, bx*ROW.b.xs + 0.11].forEach(function(px){
+        var r = rng();
+        if(Math.abs(px) > 0.5) return;                    // past the photo's edge
+        if(r < 0.5) add(small(pick(SMALL_BACK), px, 's'));
+        else free.push({x:px/ROW.s.xs, px:px, row:'s'});
       });
     });
 
-    /* ---- parked cars along the near kerb ---- */
+    /* ---- parked cars along the near kerb, facing the way traffic drives on that side ---- */
     var PARK = [-5.6, 0.3, 5.9], empty = rng() < 0.4 ? rnd(3) : -1;
     PARK.forEach(function(x, i){
       if(i === empty) return;
-      var van = rich && i === 1 && rng() < 0.4;          // a long van only fits the middle space
-      // parked on the near side, facing the way traffic drives on that side (Montréal drives on the right);
-      // the random draw stays, so every level's layout is unchanged
-      add({kind:van ? 'van' : 'car', x:x, z:PARK_Z, hue:rnd(rich ? 8 : 6), rot:(rng(), 0), row:'p'});
+      var van = i === 1 && rng() < 0.4;                  // a long van only fits the middle space
+      var model = [0, 1, 2, 3, 5][rnd(5)];
+      add({kind:van ? 'van' : 'car', row:'p', x:x, px:x*ROW.p.xs, model:van ? 4 : model, hue:rnd(8)});
     });
 
     /* ---- the near sidewalk ---- */
-    var SMALL_NEAR = rich ? ['person','person','cone','bench','hydrant','bin','cat','mailbox'] : ['person','person','cone','bench','hydrant'];
+    var SMALL_NEAR = ['person', 'person', 'bench', 'hydrant', 'bin', 'rbin', 'cat', 'dog', 'mailbox', 'meter', 'news', 'bike', 'scooter', 'pigeon'];
+    if(sn === 'winter') SMALL_NEAR.push('snowman');
+    else if(sn === 'fall') SMALL_NEAR.push('pumpkins');
+    else SMALL_NEAR.push('planter');
     [-6.3, -4.2, -2.1, 0, 2.1, 4.2, 6.3].forEach(function(x){
-      if(rng() < 0.55) add(small(pick(SMALL_NEAR), x, NEAR_Z, 'n'));
-      else free.push({x:x, z:NEAR_Z, row:'n'});
+      var px = x*ROW.n.xs;
+      if(rng() < 0.55) add(small(pick(SMALL_NEAR), px, 'n'));
+      else free.push({x:x, px:px, row:'n'});
     });
 
     function pick(a){ return a[rnd(a.length)]; }
-    function small(kind, x, z, row){
-      var o = {kind:kind, x:x, z:z, row:row};
-      if(kind === 'person'){ o.hue = rnd(8); o.coat = rnd(6); o.skin = rnd(5); o.rot = (rng() - 0.5)*1.2; }
-      else if(kind === 'cat'){ o.hue = rnd(4); o.rot = (rng() - 0.5)*1.4; }
+    function small(kind, px, row){
+      var o = {kind:kind, row:row, x:px/ROW[row].xs, px:px, flip:rng() < 0.5};
+      if(kind === 'person'){ o.v = rnd(6); o.hue = rnd(8); }
       else if(NHUE[kind]) o.hue = rnd(NHUE[kind]);
       return o;
     }
@@ -6360,58 +6439,57 @@ window.SignLogic = (function(){
     items.forEach(function(it){
       var k = it.kind, m = it.row === 'n' ? 1.15 : 1;
       if(k === 'house') cand(5, 'colour', it);
-      else if(k === 'shop') cand(rich ? 3.2 : 5, 'colour', it);
+      else if(k === 'shop') cand(3.6, 'colour', it);
       else if(k === 'door') cand(2.3, 'colour', it);
       else if(k === 'flowers'){ cand(1.7, 'gone', it); cand(1.5, 'colour', it); }
       else if(k === 'dish') cand(2.1, 'gone', it);
-      else if(k === 'car' || k === 'van'){ cand(4, 'colour', it); cand(4.2, 'gone', it); if(rich && Math.abs(it.x) < 1) cand(3.4, 'swap', it); }
-      else if(k === 'tree' || k === 'pine'){ cand(4, 'gone', it); cand(3.5, 'swap', it); }
-      else if(k === 'lamp') cand(3, 'gone', it);
-      else if(k === 'sign'){ cand(2.5*m, 'colour', it); cand(2.7*m, 'gone', it); }
+      else if(k === 'car' || k === 'van'){ cand(4, 'colour', it); cand(4.2, 'gone', it); if(Math.abs(it.x) < 1) cand(3.4, 'swap', it); }
+      else if(k === 'tree'){ cand(4, 'gone', it); cand(3.5, 'swap', it); }
+      else if(k === 'lamp'){ cand(3, 'gone', it); cand(3, 'swap', it); }
+      else if(k === 'sign'){ cand(2.5, 'colour', it); cand(2.7, 'gone', it); }
       else if(k === 'person'){ cand(3*m, 'gone', it); cand(2.3*m, 'colour', it); }
       else if(k === 'bench'){ cand(2.5*m, 'colour', it); cand(2.7*m, 'gone', it); }
       else if(k === 'hydrant' || k === 'bin' || k === 'mailbox'){ cand(1.8*m, 'colour', it); cand(2*m, 'gone', it); }
-      else if(k === 'cone') cand(2.4*m, 'gone', it);
-      else if(k === 'cat') cand(2.3*m, 'gone', it);
+      else if(k === 'cat' || k === 'dog'){ cand(2.3*m, 'gone', it); cand(2.2*m, 'swap', it); }
+      else if(k === 'bike' || k === 'scooter'){ cand(2.6*m, 'gone', it); cand(2.2*m, 'swap', it); }
+      else if(k === 'snowman' || k === 'pumpkins' || k === 'planter') cand(2.6*m, 'gone', it);
+      else if(k === 'rbin' || k === 'news' || k === 'meter' || k === 'shrub') cand(2*m, 'gone', it);
+      else if(k === 'pigeon') cand(1.6, 'gone', it);
     });
     free.forEach(function(sl){
       var m = sl.row === 'n' ? 1.15 : 1;
       cand(3*m, 'new', null, {slot:sl, kind:'person'});
-      cand(2.4*m, 'new', null, {slot:sl, kind:'cone'});
-      if(rich) cand(2.3*m, 'new', null, {slot:sl, kind:'cat'});
-      if(rich && sl.row === 'n') cand(3.2, 'new', null, {slot:sl, kind:'ticone'});
+      cand(2.3*m, 'new', null, {slot:sl, kind:'cat'});
+      cand(2.2*m, 'new', null, {slot:sl, kind:'dog'});
+      cand(2.2*m, 'new', null, {slot:sl, kind:'bike'});
+      if(sl.row === 'n'){
+        cand(3.2, 'new', null, {slot:sl, kind:'ticone'});
+        cand(1.6, 'new', null, {slot:sl, kind:'pigeon'});
+        cand(2.6, 'new', null, {slot:sl, kind:sn === 'winter' ? 'snowman' : sn === 'fall' ? 'pumpkins' : 'planter'});
+      }
     });
-    if(rich) houses.forEach(function(h){
-      // a light that goes on, or off, behind one of the unlit windows
+    houses.forEach(function(h){
+      // a light that goes on, or off, behind one of the dark windows
       for(var f = 0; f < 3; f++) for(var c = 0; c < 2; c++){
-        if(f === 0 && c === 0) continue;
-        if((f + c + h.pat) % 2) continue;                 // already lit
+        if(f === 0 && c === 1) continue;                  // the staircase is there
+        if(lit(h, f, c)) continue;
         cand(2.1, 'lightOn', h, {f:f, c:c}); cand(2.0, 'lightOff', h, {f:f, c:c});
       }
-      if(!h.dish) cand(2.1, 'new', null, {kind:'dish', host:h, at:{x:h.x + 1.7, y:8.66, z:ZB - 0.9}});
-      if(!h.flowers) cand(1.6, 'new', null, {kind:'flowers', host:h, at:{x:h.x - 1.4, y:rng() < 0.5 ? 3.79 : 6.59, z:FRONT + 1.2}});
+      if(!h.dish) cand(2.1, 'new', null, {kind:'dish', host:h});
+      if(!h.flowers) cand(1.6, 'new', null, {kind:'flowers', host:h, fl:1 + rnd(2)});
     });
 
-    /* Roughly where a thing lands on the photo (shares of width and height),
-       so two changes are never chosen on top of each other. */
-    function screenBox(x, y, z, kind){
-      var asp = 1.08, t = Math.tan(CAM.fov*Math.PI/360), dist = Math.max(CAM.halfW/(t*asp), CAM.halfH/t);
-      var py = CAM.ty + dist*Math.sin(CAM.el), pz = CAM.tz + dist*Math.cos(CAM.el);
-      var fy = CAM.ty - py, fz = CAM.tz - pz, fl = Math.hypot(fy, fz); fy /= fl; fz /= fl;
-      function proj(px, h){ var dy = h - py, dz = z - pz, d = dy*fy + dz*fz, up = -dy*fz + dz*fy;
-        return [(px/(d*t*asp) + 1)/2, (1 - up/(d*t))/2]; }
-      var sz = SIZE[kind] || [1, 1];
-      if(kind === 'house') z += 2.75; else if(kind === 'shop') z += 2.5;
-      var a = proj(x - sz[0]/2, y), b = proj(x + sz[0]/2, y + sz[1]);
-      return {x0:a[0], x1:b[0], y0:b[1], y1:a[1]};
-    }
-    function boxOf(c){
+    /* Where a change lands on the photo, so two are never chosen on top of each other. */
+    var SWAP = {tree:'lamp', lamp:'tree', car:'van', van:'car', cat:'dog', dog:'cat', bike:'scooter', scooter:'bike'};
+    function candBox(c){
       var it = c.it, x = c.x;
-      if(c.type === 'lightOn' || c.type === 'lightOff') return screenBox(it.x - 1.5 + 3*x.c, 0.95 + 2.8*x.f, FRONT + 0.15, 'light');
-      if(x.slot) return screenBox(x.slot.x, 0, x.slot.z, x.kind);
-      if(x.at) return screenBox(x.at.x, x.at.y, x.at.z, x.kind);
-      var k = it.kind === 'car' && c.type === 'swap' ? 'van' : it.kind;
-      return screenBox(it.x, it.y || 0, it.z, k);
+      if(c.type === 'lightOn' || c.type === 'lightOff') return boxOf({kind:'light', host:it, f:x.f, c:x.c}, 'light', items);
+      if(x.slot) return boxOf({kind:x.kind, row:x.slot.row, px:x.slot.px, v:0}, x.kind, items);
+      if(x.host) return boxOf({kind:x.kind, host:x.host, fl:x.fl || 1, hue:0}, x.kind, items);
+      if(c.type === 'colour' && it.kind === 'shop') return boxOf(it, 'awning', items);
+      var b = boxOf(it, null, items);
+      if(c.type === 'swap'){ var b2 = boxOf(it, SWAP[it.kind], items); b = {x0:Math.min(b.x0, b2.x0), x1:Math.max(b.x1, b2.x1), y0:Math.min(b.y0, b2.y0), y1:Math.max(b.y1, b2.y1)}; }
+      return b;
     }
     function clash(a, b){
       function inside(r, px, py){ return px >= r.x0 && px <= r.x1 && py >= r.y0 && py <= r.y1; }
@@ -6428,8 +6506,8 @@ window.SignLogic = (function(){
       if(c.x.host) return c.x.host.id;
       var it = c.it, sl = c.x.slot;
       if(it && (it.host || it.kind === 'house' || it.kind === 'shop')) return it.host || it.id;
-      var x = it ? it.x : sl.x, row = it ? it.row : sl.row;
-      return row + Math.round(x/3);
+      var px = it ? it.px : sl.px, row = it ? it.row : sl.row;
+      return row + Math.round(px/0.16);
     }
     for(var pass = 1; pass <= 3 && chosen.length < diffs; pass++){
       for(var i = 0; i < pool.length && chosen.length < diffs; i++){
@@ -6442,7 +6520,8 @@ window.SignLogic = (function(){
         var isWall = c.type === 'colour' && it && (it.kind === 'house' || it.kind === 'shop');
         if(isWall && wall >= 1) continue;
         if(c.x.slot && c.x.slot.used) continue;
-        var bx = boxOf(c);
+        var bx = candBox(c);
+        if(isWall ? Math.abs((bx.x0 + bx.x1)/2) > 0.5 : (bx.x0 < -VIS || bx.x1 > VIS)) continue;   // it must be in plain view
         if(chosen.some(function(o){ return clash(o.box, bx); })) continue;
         c.box = bx;
         c.done = true; usedZone[z] = 1; perFam[fam] = (perFam[fam] || 0) + 1;
@@ -6457,39 +6536,39 @@ window.SignLogic = (function(){
     var edits = chosen.map(function(c){
       var it = c.it, e;
       if(c.type === 'colour'){
-        if(it.kind === 'shop' && rich){ it.awB = other(it.aw, 4); return {id:it.id, type:'colour', kind:'shop', what:'awning'}; }
+        if(it.kind === 'shop'){ it.awB = other(it.aw, 4); return {id:it.id, type:'colour', kind:'shop', what:'awning'}; }
         var avoid = null;
-        if(it.kind === 'house' || it.kind === 'shop'){
+        if(it.kind === 'house'){
           var bi = BX.indexOf(it.x);
-          avoid = [hues[bi - 1], hues[bi + 1]].filter(function(v){ return v != null; });
+          avoid = [hues[bi - 1], hues[bi + 1]].filter(function(v){ return v != null && v >= 0; });
         }
         it.hueB = other(it.hue, NHUE[it.kind] || 6, avoid);
-        return {id:it.id, type:'colour', kind:it.kind, what:it.kind === 'person' ? 'tuque' : it.kind};
+        return {id:it.id, type:'colour', kind:it.kind, what:it.kind === 'person' ? 'coat' : it.kind};
       }
       if(c.type === 'gone'){ it.only = 'A'; return {id:it.id, type:'gone', kind:it.kind}; }
       if(c.type === 'swap'){
-        it.kindB = {tree:'pine', pine:'tree', car:'van', van:'car'}[it.kind];
+        it.kindB = SWAP[it.kind];
         return {id:it.id, type:'swap', kind:it.kind, kindB:it.kindB};
       }
       if(c.type === 'lightOn' || c.type === 'lightOff'){
-        var L = add({kind:'light', x:it.x - 1.5 + 3*c.x.c, y:1.7 + 2.8*c.x.f, z:FRONT + 0.15, host:it.id, row:'b',
-                     only:c.type === 'lightOn' ? 'B' : 'A'});
+        var L = add({kind:'light', row:'b', x:it.x, host:it.id, f:c.x.f, c:c.x.c, only:c.type === 'lightOn' ? 'B' : 'A'});
         return {id:L.id, type:c.type, kind:'light'};
       }
       // new
       var o;
-      if(c.x.slot) o = add(small(c.x.kind, c.x.slot.x, c.x.slot.z, c.x.slot.row));
-      else o = add({kind:c.x.kind, x:c.x.at.x, y:c.x.at.y, z:c.x.at.z, hue:rnd(4), host:c.x.host.id, row:'b'});
+      if(c.x.slot) o = add(small(c.x.kind, c.x.slot.px, c.x.slot.row));
+      else o = add({kind:c.x.kind, row:'b', x:c.x.host.x, host:c.x.host.id, fl:c.x.fl || 1, hue:rnd(4)});
       o.only = 'B';
       e = {id:o.id, type:'new', kind:o.kind};
       return e;
     });
 
     var time = Math.round((16 + 11*edits.length)*(hard ? 0.85 : 1));
-    return {P:{hard:hard}, items:items, edits:edits, diffs:edits.length, time:time, rich:rich};
+    return {P:{hard:hard}, items:items, edits:edits, diffs:edits.length, time:time, rich:true, season:sn};
   }
 
-  window.FindLogic = {generate:generate, CAM:CAM, SIZE:SIZE, NHUE:NHUE};
+  window.FindLogic = {generate:generate, boxOf:boxOf, lit:lit, ROW:ROW, PIECE:PIECE, FRONT:FRONT, AWNING:AWNING,
+                      ASPECT:ASPECT, SIZE:SIZE, NHUE:NHUE, CAM:{fov:30, tx:0, ty:3.0, tz:3.6, el:0.3, halfW:10.2, halfH:7.4}};
 })();
 </script>
 <script>
@@ -9458,33 +9537,37 @@ window.SyrupLogic = (function(){
    are different in the second one. Find them all before the clock runs out.
 
    What makes it a game and not a chore:
-   - the photos are real 3D renders of a busy street, as large as the screen
-     allows, and nothing moves over them (no falling leaves to mistake for a
+   - the photos are a clay street (Don's sheets 55 to 60): triplexes with
+     their outside stairs, a corner shop, parked cars, neighbours, a cat on
+     the sidewalk. Every piece keeps its real size and stands on its row with
+     a soft shadow on the ground, so the street reads as one little model;
+   - nothing moves over the photos (no falling leaves to mistake for a
      difference);
    - every change is a whole thing you can name, and when you find it a label
      says what it was ("Door colour", "New cat");
    - a clock: quick finds in a row are a combo and give time back, a wrong
      tap costs five seconds, and the stars come from how fast you were;
    - when time runs out, the changes you missed are circled before the
-     result, so a loss always makes sense.
-
-   If the device has no 3D, the same street is drawn flat. */
+     result, so a loss always makes sense. */
 (function(){
   'use strict';
   var C = window.Core, FL = window.FindLogic;
 
-  var HUE = ['#d9574e','#e2a33b','#3fa3a3','#8f5fa8','#4a7fc1','#c96f3f'];
   var PENALTY = 5, COMBO_GAP = 3.5, COMBO_TIME = 2, INTRO = 1.1;
 
   var WORDS = {
     en:{house:'house', shop:'shop', awning:'awning', door:'door', flowers:'flowers', dish:'satellite dish', tree:'tree',
-        pine:'pine', lamp:'lamp post', sign:'sign', person:'person', tuque:'tuque', hydrant:'hydrant', bin:'bin',
-        mailbox:'mailbox', cone:'cone', ticone:'Ti-Cône', cat:'cat', bench:'bench', car:'car', van:'van',
+        lamp:'lamp post', sign:'sign', person:'person', coat:'coat', hydrant:'hydrant', bin:'bin',
+        mailbox:'mailbox', ticone:'Ti-Cône', cat:'cat', dog:'dog', pigeon:'pigeon', bench:'bench', car:'car', van:'van',
+        bike:'bike', scooter:'scooter', rbin:'recycling bin', news:'newspaper box', meter:'parking meter', shrub:'potted plant',
+        planter:'flower planter', snowman:'snowman', pumpkins:'pumpkins',
         lightOn:'Light on', lightOff:'Light off', colour:'{n} colour', gone:'{n} gone', 'new':'New {n}', swap:'{n} to {m}',
         intro:'Find {n} changes', combo:'Combo!', timeUp:'Time’s up!', timeUpSub:'You found {f} of {n}. The ones you missed were circled in red. You’ll get them next time!'},
     fr:{house:'maison', shop:'commerce', awning:'auvent', door:'porte', flowers:'fleurs', dish:'antenne', tree:'arbre',
-        pine:'sapin', lamp:'lampadaire', sign:'panneau', person:'passant', tuque:'tuque', hydrant:'borne-fontaine', bin:'poubelle',
-        mailbox:'boîte aux lettres', cone:'cône', ticone:'Ti-Cône', cat:'chat', bench:'banc', car:'auto', van:'camionnette',
+        lamp:'lampadaire', sign:'panneau', person:'passant', coat:'manteau', hydrant:'borne-fontaine', bin:'poubelle',
+        mailbox:'boîte aux lettres', ticone:'Ti-Cône', cat:'chat', dog:'chien', pigeon:'pigeon', bench:'banc', car:'auto', van:'camionnette',
+        bike:'vélo', scooter:'trottinette', rbin:'bac de recyclage', news:'boîte à journaux', meter:'parcomètre', shrub:'plante en pot',
+        planter:'jardinière', snowman:'bonhomme de neige', pumpkins:'citrouilles',
         lightOn:'Lumière allumée', lightOff:'Lumière éteinte', colour:'Couleur : {n}', gone:'En moins : {n}', 'new':'En plus : {n}', swap:'{n} → {m}',
         intro:'Trouve {n} changements', combo:'Combo!', timeUp:'Temps écoulé!', timeUpSub:'Tu en as trouvé {f} sur {n}. Ceux qui t’ont échappé étaient encerclés en rouge. La prochaine fois, c’est la bonne!'}
   };
@@ -9497,6 +9580,105 @@ window.SyrupLogic = (function(){
     return cap(word(e.type).replace('{n}', n));
   }
 
+  /* ---------- the clay pieces, and their colours ---------- */
+  var HUES = [0, 25, 48, 140, 175, 212, 272, 330];          // red, orange, yellow, green, teal, blue, purple, pink
+  var CAR_RULE = [{h:[190, 235], s:0.25, nat:212}, {h:[36, 64], s:0.3, nat:48}, {h:[135, 180], s:0.15, nat:158, sat:1.7},
+                  {h:[10, 40], s:0.3, nat:25}, {h:[25, 70], s:0.06, v:0.55, sset:0.38, light:0.97, nat:-99}, {h:[340, 18], s:0.3, nat:0}];
+  var PERSON_RULE = [{h:[195, 240], s:0.2}, {h:[295, 352], s:0.2}, {h:[340, 14], s:0.45}, {h:[200, 250], s:0.15},
+                     {h:[345, 10], s:0.5, v:0.6}, {h:[250, 300], s:0.2}];
+  var KIND_TINT = {   // the picture, what in it takes the colour, and each colour (null: as made)
+    door:{pic:'fd_door', rule:{h:[5, 50], s:0.2}, to:[null, 0, 130, 210, 172, 48]},
+    hydrant:{pic:'fd_hydrant', rule:{h:[340, 20], s:0.35}, to:[null, 48, 135, 212]},
+    bin:{pic:'fd_bin', rule:{h:[85, 175], s:0.15}, to:[null, 200, 30]},
+    mailbox:{pic:'fd_mailbox', rule:{h:[340, 20], s:0.35}, to:[null, 212]},
+    bench:{pic:'fd_bench', rule:{h:[12, 48], s:0.25}, to:[null, 0, 212, 135]},
+    sign:{pic:'fd_sign', rule:{h:[190, 235], s:0.25}, to:[null, 135, 0, 48, 25, 272]}
+  };
+  var PLAIN = {lamp:'fd_lamp', cat:'fd_cat', dog:'fd_dog', pigeon:'fd_pigeon', bike:'fd_bike', scooter:'fd_scooter', rbin:'fd_rbin',
+               news:'fd_news', meter:'fd_meter', planter:'fd_planter', shrub:'fd_shrub', snowman:'fd_snowman', pumpkins:'fd_pumpkins',
+               ticone:'tc_wave', dish:'fd_dish'};
+  var FLIPS = {person:1, cat:1, dog:1, pigeon:1, bike:1, scooter:1};
+  var TREE = {summer:'su', spring:'sp', fall:'fa', winter:'wi'};
+  var PICS = ['fd_bg_s', 'fd_bg_w', 'fd_house0', 'fd_house1', 'fd_house2', 'fd_house3', 'fd_shop0', 'fd_shop1', 'fd_awn0', 'fd_awn1',
+              'fd_awn2', 'fd_awn3', 'fd_door', 'fd_fbox0', 'fd_fbox1', 'fd_dish', 'fd_car0', 'fd_car1', 'fd_car2', 'fd_car3', 'fd_car4',
+              'fd_car5', 'fd_p0', 'fd_p1', 'fd_p2', 'fd_p3', 'fd_p4', 'fd_p5', 'fd_st_tree_su', 'fd_st_tree_sp', 'fd_st_tree_fa', 'fd_st_tree_wi',
+              'fd_lamp', 'fd_sign', 'fd_hydrant', 'fd_bin', 'fd_mailbox', 'fd_bench', 'fd_cat', 'fd_dog',
+              'fd_pigeon', 'fd_bike', 'fd_scooter', 'fd_rbin', 'fd_news', 'fd_meter', 'fd_planter', 'fd_shrub', 'fd_snowman',
+              'fd_pumpkins', 'tc_wave'];
+  function preload(){ PICS.forEach(function(n){ C.uiImg(n); }); }
+
+  /* A piece in another colour: the pixels the rule picks out get the new hue; the rest
+     (windows, tyres, faces, iron) stay as made. Made once per colour and kept. */
+  var TINTED = {}, FLIPPED = {};
+  function tinted(name, rule, to){
+    var im = C.uiImg(name);
+    if(!im || !rule || to == null) return im;
+    var key = name + '|' + to + '|' + (rule.sat || 1);
+    if(TINTED[key] !== undefined) return TINTED[key] || im;
+    TINTED[key] = null;
+    try {
+      var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
+      var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      var g = cv.getContext('2d'); g.drawImage(im, 0, 0);
+      var id = g.getImageData(0, 0, w, h), d = id.data, h0 = rule.h[0], h1 = rule.h[1], smin = rule.s, vmin = rule.v || 0;
+      var sm = rule.sat || 1, sset = rule.sset || 0, lm = rule.light || 1, wrap = h0 > h1, H = to/60, k = Math.floor(H) % 6, f = H - Math.floor(H);
+      for(var i = 0; i < d.length; i += 4){
+        if(d[i + 3] < 8) continue;
+        var r = d[i]/255, gg = d[i + 1]/255, b = d[i + 2]/255, mx = Math.max(r, gg, b), mn = Math.min(r, gg, b), dd = mx - mn;
+        if(dd < 0.004 || mx < vmin) continue;
+        var s = dd/mx;
+        if(s < smin) continue;
+        var hh = mx === r ? (gg - b)/dd : mx === gg ? 2 + (b - r)/dd : 4 + (r - gg)/dd;
+        hh = (hh*60 + 360) % 360;
+        if(wrap ? (hh < h0 && hh > h1) : (hh < h0 || hh > h1)) continue;
+        s = Math.min(1, Math.max(s*sm, sset));
+        var v = Math.min(1, mx*lm), p = v*(1 - s), q = v*(1 - f*s), t = v*(1 - (1 - f)*s), R, Gc, B;
+        if(k === 0){ R = v; Gc = t; B = p; } else if(k === 1){ R = q; Gc = v; B = p; } else if(k === 2){ R = p; Gc = v; B = t; }
+        else if(k === 3){ R = p; Gc = q; B = v; } else if(k === 4){ R = t; Gc = p; B = v; } else { R = v; Gc = p; B = q; }
+        d[i] = R*255; d[i + 1] = Gc*255; d[i + 2] = B*255;
+      }
+      g.putImageData(id, 0, 0);
+      cv.__id = 'fdt|' + key;
+      return (TINTED[key] = cv);
+    } catch(e){ return im; }
+  }
+  function flipped(im){
+    if(!im) return im;
+    var key = im.__id || im.src;
+    if(FLIPPED[key]) return FLIPPED[key];
+    try {
+      var cv = document.createElement('canvas'); cv.width = im.naturalWidth || im.width; cv.height = im.naturalHeight || im.height;
+      var g = cv.getContext('2d'); g.translate(cv.width, 0); g.scale(-1, 1); g.drawImage(im, 0, 0);
+      cv.__id = 'fdf|' + key;
+      return (FLIPPED[key] = cv);
+    } catch(e){ return im; }
+  }
+  /* The picture for an item as photo p shows it. */
+  function picture(it, kind, hue, sn){
+    var im;
+    if(kind === 'house'){
+      var pat = it.pat || 0, base = pat ? (hue === 0 ? 'fd_house1' : 'fd_house3') : (hue === 0 ? 'fd_house0' : 'fd_house2');
+      var to = [null, null, pat ? 338 : 268, pat ? 44 : 160][hue % 4];
+      return tinted(base, pat ? {h:[65, 175], s:0.1, sat:hue === 3 ? 1.7 : 1.5} : {h:[190, 245], s:0.1}, to);
+    }
+    if(kind === 'shop') return C.uiImg('fd_shop' + (hue % 2));
+    if(kind === 'flowers'){
+      if(hue % 4 === 1) return C.uiImg('fd_fbox1');
+      return tinted('fd_fbox0', {h:[338, 12], s:0.4}, [null, null, 320, 272][hue % 4]);
+    }
+    if(kind === 'car' || kind === 'van'){
+      var m = kind === 'van' ? 4 : (it.model === 4 ? 0 : it.model || 0), R = CAR_RULE[m], tc = HUES[hue % 8];
+      if(Math.abs(tc - R.nat) < 14) tc = null;
+      if(tc === 140) R = {h:R.h, s:R.s, v:R.v, sset:R.sset, light:R.light, sat:(R.sat || 1)*0.6};
+      return tinted('fd_car' + m, R, tc);
+    }
+    if(kind === 'person') im = tinted('fd_p' + ((it.v || 0) % 6), PERSON_RULE[(it.v || 0) % 6], HUES[hue % 8]);
+    else if(kind === 'tree') im = C.uiImg('fd_st_tree_' + (TREE[sn] || 'su'));
+    else if(KIND_TINT[kind]){ var T = KIND_TINT[kind]; im = tinted(T.pic, T.rule, T.to[(hue || 0) % T.to.length]); }
+    else im = C.uiImg(PLAIN[kind]);
+    return FLIPS[kind] && it.flip ? flipped(im) : im;
+  }
+
   function create(level, n, api){
     var S = {
       found:{}, nFound:0, time:0, left:level.time, T:level.time, over:false,
@@ -9504,31 +9686,27 @@ window.SyrupLogic = (function(){
       lastFind:-99, combo:0, bonus:0, revealT:-1, winT:-1, tick:0, shakeT:0
     };
     if(api.ease){ S.T = S.left = Math.round(level.time*(1 + 0.35*api.ease)); }   // lost twice: more time on the clock
-    var G = null, view = null, imgs = [null, null], boxes = [{}, {}], is3d = false, tapMap = null;
+    var G = null, comp = [null, null], boxes = [{}, {}];
     var inst = {
       status:'play', result:null, lose:null, tip:null,
       boosters:['zoom'], subtitle:null, showHud:true
     };
     var itemById = {};
     level.items.forEach(function(it){ itemById[it.id] = it; });
+    preload();
 
     /* ---------- layout: two photos, stacked on a tall screen ---------- */
     function layout(g){
       G = g;
-      G.top = 62;
+      G.top = 62; G.band = 0;
       var pad = 12, gap = 14, availW = g.W - pad*2, availH = g.H - G.top - 10;
-      // The street fills a photo about 1.35 times as wide as tall; a taller
-      // photo only adds empty margin. On a tall screen that margin becomes a
-      // band above the photos showing the neighbourhood's skyline.
-      G.band = availH > availW*1.3 ? Math.max(0, Math.min(150, availH - gap - 2*availW/1.32 - 8)) : 0;
-      if(G.band < 56) G.band = 0;
-      availH -= G.band ? G.band + 10 : 0;
-      var stackW = availW, stackH = Math.min((availH - gap)/2, stackW/1.08);
-      var sideW = (availW - gap)/2, sideH = Math.min(availH, sideW/1.08);
+      // The street fills a photo about 1.08 times as wide as tall; a taller photo shows more sky above it.
+      var stackW = availW, stackH = Math.min((availH - gap)/2, stackW/0.92);
+      var sideW = (availW - gap)/2, sideH = Math.min(availH, sideW/0.92);
       G.stacked = stackW*stackH >= sideW*sideH;
       if(G.stacked){
         G.paneW = stackW; G.paneH = stackH;
-        var y0 = G.top + (G.band ? G.band + 10 : 0) + (availH - stackH*2 - gap)/2;
+        var y0 = G.top + (availH - stackH*2 - gap)/2;
         G.panes = [{x:pad, y:y0}, {x:pad, y:y0 + stackH + gap}];
       } else {
         G.paneW = sideW; G.paneH = sideH;
@@ -9540,68 +9718,180 @@ window.SyrupLogic = (function(){
       function snap(v){ return Math.round(v*px)/px; }
       G.paneW = snap(G.paneW); G.paneH = snap(G.paneH);
       G.panes.forEach(function(P){ P.x = snap(P.x); P.y = snap(P.y); });
-      renderPhotos();
-    }
-    function renderPhotos(){
+      // the street inside a photo: U is its height, standing on the photo's bottom edge, centred across
+      G.U = Math.min(G.paneH, G.paneW/FL.ASPECT);
       boxes = [{}, {}];
-      imgs = [null, null]; tapMap = null;
-      var K = window.Kit3D;
-      is3d = !!(level.rich && K && K.available());
-      if(!is3d) return;
+      comp = [null, null];
+    }
+    /* A spot on the street (in street heights, x from the middle) to the game's own units on photo p. */
+    function toPane(p, x, y){ var P = G.panes[p]; return {x:P.x + G.paneW/2 + x*G.U, y:P.y + G.paneH - G.U + y*G.U}; }
+    function shownIn(it, p){ return !(p === 0 ? it.only === 'B' : it.only === 'A'); }
+
+    /* ---------- the clay street, put together once per photo ---------- */
+    function compose(p){
+      var cv = document.getElementById('cv'), px = cv && cv.width ? cv.width/G.W : 2;
+      var w = Math.round(G.paneW*px), h = Math.round(G.paneH*px), f = Math.min(1, Math.sqrt(1.8e6/(w*h)));
+      w = Math.max(2, Math.round(w*f)); h = Math.max(2, Math.round(h*f));
+      var out = document.createElement('canvas'); out.width = w; out.height = h;
+      var g = out.getContext('2d'), k = w/G.paneW, U = G.U, ox = G.paneW/2, oy = G.paneH - U, missing = 0;
+      g.scale(k, k); g.imageSmoothingQuality = 'high';
+      var sn = C.seasonId ? C.seasonId() : 'summer';
+      function X(x){ return ox + x*U; } function Y(y){ return oy + y*U; }
+      function R(b){ return {x0:X(b.x0), x1:X(b.x1), y0:Y(b.y0), y1:Y(b.y1)}; }
+      function need(im){ if(!im) missing++; return im; }
+      // the backdrop: 1800 x 1400, the street's 1000 rows at the bottom
+      var bg = need(C.uiImg(sn === 'winter' ? 'fd_bg_w' : 'fd_bg_s'));
+      g.fillStyle = '#a9cfe2'; g.fillRect(0, 0, G.paneW, G.paneH);
+      if(bg){ var bs = U/1000; g.drawImage(bg, ox - 900*bs, oy - 400*bs, 1800*bs, 1400*bs); }
+      var items = level.items.filter(function(it){ return shownIn(it, p); });
+      function kindOf(it){ return p === 1 && it.kindB ? it.kindB : it.kind; }
+      function hueOf(it){ return p === 1 && it.hueB != null ? it.hueB : it.hue || 0; }
+      // on a wide photo the street goes on: more houses past the level's three, the same in both photos
+      var half = G.paneW/2/U, extra = [];
+      for(var xi = 1; 0.44 + xi*0.44 - 0.2 < half; xi++){
+        [-1, 1].forEach(function(sd){
+          var hs = (level.items.length*7 + xi*3 + (sd > 0 ? 5 : 0)) % 4, ps = (xi + (sd > 0 ? 1 : 0) + level.items.length) % 2;
+          extra.push({kind:'house', row:'b', px:sd*(0.44 + xi*0.44), hue:hs, pat:ps, deco:1});
+        });
+      }
+      extra.forEach(function(it){ var dh = {kind:'door', row:'b', host:it, hue:(it.hue + it.pat*3) % 6, deco:1}; extra.push(dh); });
+      items = extra.concat(items);
+      // the buildings, each with a soft dark line where it meets the sidewalk
+      items.filter(function(it){ return it.kind === 'house' || it.kind === 'shop'; }).forEach(function(it){
+        var b = R(FL.boxOf(it, null, level.items)), im = need(picture(it, it.kind, hueOf(it), sn)), bw = b.x1 - b.x0;
+        var sg = g.createLinearGradient(0, b.y1 - U*0.01, 0, b.y1 + U*0.022);
+        sg.addColorStop(0, 'rgba(40,30,22,.32)'); sg.addColorStop(1, 'rgba(40,30,22,0)');
+        g.fillStyle = sg; g.fillRect(b.x0 + bw*0.02, b.y1 - U*0.01, bw*1.0, U*0.032);
+        if(im) g.drawImage(im, b.x0, b.y0, bw, b.y1 - b.y0);
+        if(im && sn === 'winter') snowCap(g, im, b);
+        if(it.kind === 'house'){
+          // windows with the light on, as the house always has them
+          for(var fl = 0; fl < 3; fl++) for(var c2 = 0; c2 < 2; c2++){
+            if(fl === 0 && c2 === 1) continue;
+            if(FL.lit(it, fl, c2)) glow(g, R(FL.boxOf({kind:'light', host:it, f:fl, c:c2}, 'light', level.items)));
+          }
+        } else {
+          var aw = need(C.uiImg('fd_awn' + ((p === 1 && it.awB != null ? it.awB : it.aw) % 4)));
+          var ab = R(FL.boxOf(it, 'awning', level.items));
+          if(aw) C.drawLit(g, aw, (ab.x0 + ab.x1)/2, (ab.y0 + ab.y1)/2, ab.x1 - ab.x0, ab.y1 - ab.y0, {lift:U*0.012, shadow:0.42, shade:0.6});
+        }
+      });
+      // what hangs on the buildings: doors, lights, flower boxes, dishes
+      items.filter(function(it){ return it.host; }).forEach(function(it){
+        var kd = kindOf(it), b = R(FL.boxOf(it, kd, level.items)), bw = b.x1 - b.x0, bh = b.y1 - b.y0, im;
+        if(kd === 'light'){ glow(g, b); return; }
+        im = need(kd === 'door' ? tinted('fd_door', KIND_TINT.door.rule, KIND_TINT.door.to[hueOf(it) % 6]) : picture(it, kd, hueOf(it), sn));
+        if(!im) return;
+        if(kd === 'door'){
+          g.save(); g.shadowColor = 'rgba(30,20,12,.35)'; g.shadowBlur = U*0.006; g.drawImage(im, b.x0, b.y0, bw, bh); g.restore();
+        } else C.drawLit(g, im, b.x0 + bw/2, b.y0 + bh/2, bw, bh, {lift:U*(kd === 'dish' ? 0.006 : 0.008), shadow:0.4, shade:0.7});
+      });
+      // everything standing on the street, back to front
+      var ground = items.filter(function(it){ return !it.host && it.kind !== 'house' && it.kind !== 'shop'; });
+      ground.sort(function(a, b){ return FL.ROW[a.row].base - FL.ROW[b.row].base || a.px - b.px; });
+      ground.forEach(function(it){
+        var kd = kindOf(it), b = R(FL.boxOf(it, kd, level.items)), im = need(picture(it, kd, hueOf(it), sn));
+        if(!im) return;
+        var bw = b.x1 - b.x0, bh = b.y1 - b.y0, cx = (b.x0 + b.x1)/2;
+        if(kd === 'tree') pit(g, cx, b.y1, bw);
+        shadow(g, im, cx, b.y1, bw, bh, it.row, kd);
+        C.drawLit(g, im, cx, b.y1 - bh/2, bw, bh, {lift:0, shadow:0, shade:0.75});
+      });
+      return {cv:out, missing:missing};
+    }
+    /* A lit window: warm light over the dark glass, the white frame left as it is. */
+    function glow(g, b){
+      var iw = (b.x1 - b.x0)*0.07, ih = (b.y1 - b.y0)*0.05;
+      g.save(); g.globalCompositeOperation = 'screen';
+      var gr = g.createLinearGradient(0, b.y0, 0, b.y1);
+      gr.addColorStop(0, 'rgba(255,214,128,.96)'); gr.addColorStop(1, 'rgba(255,172,72,.92)');
+      g.fillStyle = gr; g.fillRect(b.x0 + iw, b.y0 + ih, b.x1 - b.x0 - 2*iw, b.y1 - b.y0 - 2*ih);
+      g.restore();
+    }
+    /* Winter: a soft roll of snow along the roofline, following the building's own top edge. */
+    var CAPS = {};
+    function capLine(im){
+      var key = im.__id || im.src;
+      if(CAPS[key] !== undefined) return CAPS[key];
+      CAPS[key] = null;
       try {
-        if(!view) view = K.findView(level.items, level.edits.map(function(e){ return e.id; }));
-        var cv = document.getElementById('cv'), px = cv && cv.width ? cv.width/G.W : 2;
-        var w = Math.round(G.paneW*px), h = Math.round(G.paneH*px);
-        var f = Math.min(1, Math.sqrt(1.6e6/(w*h)));
-        w = Math.max(2, Math.round(w*f)); h = Math.max(2, Math.round(h*f));
-        imgs = [view.render(0, w, h), view.render(1, w, h)];
-        tapMap = view.pick(Math.max(2, Math.round(w/2)), Math.max(2, Math.round(h/2)));
-      } catch(e){ is3d = false; imgs = [null, null]; }
+        var N = 90, h = Math.round(N*(im.naturalHeight || im.height)/(im.naturalWidth || im.width));
+        var cv = document.createElement('canvas'); cv.width = N; cv.height = h;
+        var x = cv.getContext('2d'); x.drawImage(im, 0, 0, N, h);
+        var d = x.getImageData(0, 0, N, h).data, top = [];
+        for(var i = 0; i < N; i++){
+          var y = 0;
+          while(y < h*0.3 && d[(y*N + i)*4 + 3] < 120) y++;
+          top.push(y < h*0.3 ? y/h : null);
+        }
+        CAPS[key] = top;
+      } catch(e){}
+      return CAPS[key];
+    }
+    function snowCap(g, im, b){
+      var top = capLine(im);
+      if(!top) return;
+      var bw = b.x1 - b.x0, bh = b.y1 - b.y0, N = top.length, t = bh*0.016, i, run = [];
+      function flush(){
+        if(run.length < 2){ run = []; return; }
+        var pass;
+        for(pass = 0; pass < 2; pass++){
+          g.beginPath();
+          run.forEach(function(q, k){ var px = b.x0 + q[0]*bw, py = b.y0 + q[1]*bh - t*(0.9 + 0.35*Math.sin(q[0]*53)) + (pass ? 0 : t*0.45);
+            if(k) g.lineTo(px, py); else g.moveTo(px, py); });
+          for(var k = run.length - 1; k >= 0; k--) g.lineTo(b.x0 + run[k][0]*bw, b.y0 + run[k][1]*bh + t*0.35 + (pass ? 0 : t*0.45));
+          g.closePath();
+          g.fillStyle = pass ? '#f7fbff' : 'rgba(120,140,165,.35)'; g.fill();
+        }
+        run = [];
+      }
+      for(i = 0; i < N; i++){
+        var y = top[i];
+        if(y == null || (run.length && Math.abs(y - run[run.length - 1][1]) > 0.012)){ flush(); if(y == null) continue; }
+        run.push([(i + 0.5)/N, y]);
+      }
+      flush();
+    }
+    /* A street tree's square of earth in the sidewalk, edged with stone. */
+    function pit(g, cx, base, w){
+      var pw = w*0.62, ph = pw*0.2;
+      g.save(); g.translate(cx, base - ph*0.25);
+      g.fillStyle = 'rgba(40,30,22,.25)'; g.beginPath(); g.ellipse(pw*0.04, ph*0.18, pw/2 + 2, ph/2 + 1.5, 0, 0, Math.PI*2); g.fill();
+      g.fillStyle = '#c9c2b8'; g.beginPath(); g.ellipse(0, 0, pw/2 + 1.5, ph/2 + 1, 0, 0, Math.PI*2); g.fill();
+      var sg = g.createRadialGradient(-pw*0.1, -ph*0.15, 1, 0, 0, pw/2);
+      sg.addColorStop(0, '#7b5a40'); sg.addColorStop(1, '#4e3424');
+      g.fillStyle = sg; g.beginPath(); g.ellipse(0, ph*0.05, pw/2 - 1, ph/2 - 0.8, 0, 0, Math.PI*2); g.fill();
+      var gp = C.grainPattern && C.grainPattern(g); if(gp){ g.globalAlpha = 0.4; g.fillStyle = gp; g.fill(); }
+      g.restore();
+    }
+    /* A thing's shadow on the ground: a soft dark patch where it stands, and its shape laid
+       down behind it and to the right, away from the light at the front left. */
+    function shadow(g, im, cx, base, w, h, row, kind){
+      var flat = kind === 'car' || kind === 'van' || kind === 'bench' || kind === 'bike' || kind === 'planter' || kind === 'pumpkins';
+      g.save(); g.translate(cx + w*0.03, base - h*0.01); g.scale(1, 0.16);
+      var r = w*(flat ? 0.52 : 0.62), rg = g.createRadialGradient(0, 0, 0, 0, 0, r);
+      rg.addColorStop(0, 'rgba(34,26,18,.42)'); rg.addColorStop(0.6, 'rgba(34,26,18,.2)'); rg.addColorStop(1, 'rgba(34,26,18,0)');
+      g.fillStyle = rg; g.beginPath(); g.arc(0, 0, r, 0, Math.PI*2); g.fill(); g.restore();
+      var qw = Math.max(4, Math.round(w/3)*3), qh = Math.max(4, Math.round(qw*h/w)), L = C.litSprite ? C.litSprite(im, qw, qh, {shade:0.75}) : null;
+      if(!L) return;
+      var sx = w/L.w, sy = h/L.h, squash = row === 's' ? 0.16 : 0.24, shear = 0.5;
+      g.save(); g.globalAlpha = 0.27; g.translate(cx, base); g.transform(1, 0, -shear, squash, 0, 0); g.scale(sx, sy);
+      g.drawImage(L.sh, -L.w/2 - L.p, -L.h - L.p);
+      g.restore();
     }
 
     /* ---------- where things are on each photo ---------- */
-    var CAM = FL.CAM;
-    /* The flat drawing's camera: the same pinhole as the 3D one. */
-    function flatCam(){
-      var asp = G.paneW/G.paneH, t = Math.tan(CAM.fov*Math.PI/360);
-      var dist = Math.max(CAM.halfW/(t*asp), CAM.halfH/t);
-      var py = CAM.ty + dist*Math.sin(CAM.el), pz = CAM.tz + dist*Math.cos(CAM.el);
-      var fy = CAM.ty - py, fz = CAM.tz - pz, fl = Math.hypot(fy, fz); fy /= fl; fz /= fl;
-      return {asp:asp, t:t, px:CAM.tx, py:py, pz:pz, fy:fy, fz:fz};
-    }
-    /* World point to a spot on photo p, plus pixels per metre there. */
-    function project(p, x, y, z){
-      // the camera has no yaw or roll: right is +x, forward is (0, fy, fz),
-      // and up is right crossed with forward, (0, -fz, fy)
-      var k = flatCam(), dx = x - k.px, dy = y - k.py, dz = z - k.pz;
-      var depth = dy*k.fy + dz*k.fz, up = -dy*k.fz + dz*k.fy;
-      var sx = dx/(depth*k.t*k.asp), sy = up/(depth*k.t);
-      var P = G.panes[p];
-      return {x:P.x + (sx + 1)/2*G.paneW, y:P.y + (1 - sy)/2*G.paneH, ppm:G.paneH/(2*depth*k.t)};
-    }
-    function shownIn(it, p){ return !(p === 0 ? it.only === 'B' : it.only === 'A'); }
     /* The tap circle for a difference on photo p, in game units. */
     function hitBox(p, id){
       if(boxes[p][id]) return boxes[p][id];
-      var it = itemById[id], P = G.panes[p], b;
+      var it = itemById[id];
       if(!it) return null;
-      var ring = null;
-      function toPane(r){ return {x0:P.x + r.x0*G.paneW, x1:P.x + r.x1*G.paneW, y0:P.y + r.y0*G.paneH, y1:P.y + r.y1*G.paneH}; }
-      if(is3d && view){
-        var r = view.box(p, id, G.paneW/G.paneH);
-        if(!r) return null;
-        b = toPane(r);
-        if(r.f) ring = toPane(r.f);
-      } else {
-        var kind = p === 1 && it.kindB ? it.kindB : it.kind, sz = FL.SIZE[kind] || [1, 1];
-        var f = project(p, it.x, it.y || 0, it.z), w = sz[0]*f.ppm, h = sz[1]*f.ppm;
-        b = {x0:f.x - w/2, x1:f.x + w/2, y0:f.y - h, y1:f.y};
-      }
-      ring = ring || b;
-      var hw = (ring.x1 - ring.x0)/2, hh = (ring.y1 - ring.y0)/2;
+      var kind = it.kind === 'shop' && it.awB != null ? 'awning' : p === 1 && it.kindB ? it.kindB : it.kind;
+      var r = FL.boxOf(it, kind, level.items), a = toPane(p, r.x0, r.y0), z = toPane(p, r.x1, r.y1);
+      var b = {x0:a.x, y0:a.y, x1:z.x, y1:z.y}, hw = (b.x1 - b.x0)/2, hh = (b.y1 - b.y0)/2;
       // (x, y, w, h) is what counts as a tap; (rx, ry, r) is the ring drawn around it
       return (boxes[p][id] = {x:(b.x0 + b.x1)/2, y:(b.y0 + b.y1)/2, w:b.x1 - b.x0, h:b.y1 - b.y0,
-                              rx:(ring.x0 + ring.x1)/2, ry:(ring.y0 + ring.y1)/2, r:C.clamp(Math.max(hw, hh) + 7, 17, G.paneH*0.17)});
+                              rx:(b.x0 + b.x1)/2, ry:(b.y0 + b.y1)/2, r:C.clamp(Math.max(hw, hh) + 7, 17, G.paneH*0.17)});
     }
 
     /* ---------- input ---------- */
@@ -9613,28 +9903,11 @@ window.SyrupLogic = (function(){
         if(x >= P.x && x <= P.x + G.paneW && y >= P.y && y <= P.y + G.paneH) pane = i;
       }
       if(pane < 0) return;
-      var best = tapMap ? pickAt(pane, x, y) : boxPick(pane, x, y);
+      var best = boxPick(pane, x, y);
       if(best === 'again') return;                  // a change already found: no harm done
       if(best) found(best, pane);
       else miss(x, y);
       api.refresh();
-    }
-    /* 3D: read the tap map under the finger; a near miss still counts if a
-       change is within a fingertip. */
-    function pickAt(pane, x, y){
-      var P = G.panes[pane], M = tapMap, sx = M.w/G.paneW;
-      var u = Math.round((x - P.x)*sx), v = Math.round((y - P.y)*sx), R = Math.round(12*sx), best = null, bd = 1e9;
-      var k0 = u >= 0 && v >= 0 && u < M.w && v < M.h ? M.id[v*M.w + u] : 0;
-      if(k0){ var e0 = level.edits[k0 - 1]; return S.found[e0.id] ? 'again' : e0; }
-      for(var dv = -R; dv <= R; dv++) for(var du = -R; du <= R; du++){
-        var uu = u + du, vv = v + dv;
-        if(uu < 0 || vv < 0 || uu >= M.w || vv >= M.h) continue;
-        var k = M.id[vv*M.w + uu];
-        if(!k || S.found[level.edits[k - 1].id]) continue;
-        var d = du*du + dv*dv;
-        if(d <= R*R && d < bd){ bd = d; best = level.edits[k - 1]; }
-      }
-      return best;
     }
     /* Flat: the smallest changed thing whose box holds the tap; failing that,
        the nearest one within a fingertip. */
@@ -9650,28 +9923,19 @@ window.SyrupLogic = (function(){
       }
       return best || (again ? 'again' : near);
     }
-    /* A spot that taps change id on photo p (for tests). */
+    /* A spot that taps change id on photo p (for tests and the coach): inside it, where no smaller change is. */
     function tapPoint(p, id){
       var b = hitBox(p, id);
       if(!b) return b;
-      if(!tapMap){                                   // flat: a spot inside it that no smaller change covers
-        var e = level.edits.filter(function(q){ return q.id === id; })[0], saved = S.found;
-        S.found = {};
-        for(var gy = 0; gy <= 6; gy++) for(var gx = 0; gx <= 6; gx++){
-          var tx = b.x - b.w/2 + b.w*(gx + 0.5)/7, ty = b.y - b.h/2 + b.h*(gy + 0.5)/7;
-          if(boxPick(p, tx, ty) === e){ S.found = saved; return {x:tx, y:ty}; }
-        }
-        S.found = saved;
-        return b;
+      var e = level.edits.filter(function(q){ return q.id === id; })[0], saved = S.found;
+      S.found = {};
+      for(var gy = 0; gy <= 6; gy++) for(var gx = 0; gx <= 6; gx++){
+        var tx = b.x - b.w/2 + b.w*(gx + 0.5)/7, ty = b.y - b.h/2 + b.h*(gy + 0.5)/7, P = G.panes[p];
+        if(tx < P.x + 4 || tx > P.x + G.paneW - 4 || ty < P.y + 4 || ty > P.y + G.paneH - 4) continue;   // past the photo's edge
+        if(boxPick(p, tx, ty) === e){ S.found = saved; return {x:tx, y:ty}; }
       }
-      var k = level.edits.findIndex(function(e){ return e.id === id; }) + 1, M = tapMap, sx = M.w/G.paneW, P = G.panes[p];
-      var cu = (b.x - P.x)*sx, cv = (b.y - P.y)*sx, best = null, bd = 1e18;
-      for(var i = 0; i < M.w*M.h; i++){
-        if(M.id[i] !== k) continue;
-        var uu = i % M.w, vv = (i - uu)/M.w, d = (uu - cu)*(uu - cu) + (vv - cv)*(vv - cv);
-        if(d < bd){ bd = d; best = [uu, vv]; }
-      }
-      return best ? {x:P.x + (best[0] + 0.5)/sx, y:P.y + (best[1] + 0.5)/sx} : b;
+      S.found = saved;
+      return b;
     }
     function found(e, pane){
       S.found[e.id] = 1; S.nFound++;
@@ -9684,7 +9948,7 @@ window.SyrupLogic = (function(){
         for(var k = 0; k < 10; k++){
           var a = k/10*Math.PI*2 + Math.random()*0.3;
           S.sparks.push({x:bb.rx, y:bb.ry, vx:Math.cos(a)*(70 + Math.random()*50), vy:Math.sin(a)*(70 + Math.random()*50), t:0,
-                         c:k % 2 ? '#ffd34d' : '#ffffff'});
+                         c:k % 2 ? '#ffd34d' : '#fff8ee'});
         }
       }
       S.chips.push({id:e.id, p:pane, t:0, txt:labelFor(e)});
@@ -9695,7 +9959,7 @@ window.SyrupLogic = (function(){
         C.sfx.coin();
       }
       api.coins(coins);
-      C.sfx.board(S.nFound*2); C.haptic(14);
+      C.sfx.board(S.nFound*2); if(C.snd) C.snd('found', 0.5); C.haptic(14);
       if(S.hintId === e.id){ S.hintId = null; S.hintT = 0; }
       if(S.tut){ S.tut = 0; api.tip(null); }
       if(S.nFound >= level.edits.length) win();
@@ -9734,6 +9998,7 @@ window.SyrupLogic = (function(){
 
     function update(dt){
       S.time += dt;
+      if(stale() && allIn() && api.repaint) api.repaint();
       if(!S.over && S.time > INTRO){
         S.left -= dt;
         if(S.left < 6 && Math.ceil(S.left) !== S.tick){ S.tick = Math.ceil(S.left); if(S.left > 0) C.sfx.tap(); }
@@ -9757,128 +10022,59 @@ window.SyrupLogic = (function(){
     }
     function age(list, life, dt){ for(var i = list.length - 1; i >= 0; i--){ list[i].t += dt; if(list[i].t > life) list.splice(i, 1); } }
 
-    /* ---------- the flat street, when there is no 3D ---------- */
-    var M2U = {house:8.2, shop:7.4, pine:8.6, tree:6.2, lamp:6.4, car:9.2, cone:19, sign:14, bench:17, hydrant:24, person:14.4};
-    function flatScene(c, p){
-      var sn = C.season(), P = G.panes[p];
-      function band(z0, z1, col){
-        var a = project(p, 0, 0, z0).y, b = project(p, 0, 0, z1).y;
-        c.fillStyle = col; c.fillRect(P.x, a, G.paneW, b - a + 1);
-      }
-      var horizon = Math.max(P.y, project(p, 0, 0, -60).y);
-      c.fillStyle = sn.ground; c.fillRect(P.x, horizon, G.paneW, P.y + G.paneH - horizon);
-      band(-2.6, 2.6, sn.verge); band(2.6, 10.2, '#5c687a'); band(10.2, 13.8, sn.verge); band(13.8, 24, sn.grass);
-      var dash = project(p, 0, 0, 6.4);
-      c.save(); c.setLineDash([G.paneW*0.05, G.paneW*0.045]);
-      c.strokeStyle = '#f6c945'; c.lineWidth = Math.max(2, dash.ppm*0.22);
-      c.beginPath(); c.moveTo(P.x, dash.y); c.lineTo(P.x + G.paneW, dash.y); c.stroke(); c.restore();
-      var list = level.items.filter(function(it){ return shownIn(it, p); }).slice();
-      list.sort(function(a, b){ return a.z - b.z; });
-      list.forEach(function(it){
-        var kind = p === 1 && it.kindB ? it.kindB : it.kind;
-        var hue = p === 1 && it.hueB != null ? it.hueB : it.hue;
-        var f = project(p, it.x, it.y || 0, it.z);
-        drawFlat(c, kind, hue, it, f.x, f.y, f.ppm);
-      });
-    }
-    function drawFlat(c, kind, hue, it, x, y, ppm){
-      if(kind === 'person'){ C.drawCommuter(c, x, y, hue, C.SKINS[(it.skin || 0) % C.SKINS.length], ppm/M2U.person); return; }
-      var s = ppm/(M2U[kind] || 10), col = HUE[(hue || 0) % HUE.length];
-      c.save(); c.translate(x, y); c.scale(s*(it.rot ? -1 : 1), s);
-      switch(kind){
-        case 'house':
-          c.fillStyle = col; c.fillRect(-23, -58, 46, 58);
-          c.fillStyle = 'rgba(0,0,0,.16)'; c.fillRect(16, -58, 7, 58);
-          c.fillStyle = '#ffe9b0'; C.rrect(c, -16, -47, 11, 13, 2); c.fill(); C.rrect(c, 2, -26, 11, 13, 2); c.fill();
-          c.fillStyle = '#cfe0ef'; C.rrect(c, 2, -47, 11, 13, 2); c.fill(); C.rrect(c, -16, -26, 11, 13, 2); c.fill();
-          c.fillStyle = C.season().snowRoof ? '#f8fcff' : 'rgba(0,0,0,.2)'; C.rrect(c, -26, -63, 52, 6, 2); c.fill();
-          break;
-        case 'shop':
-          c.fillStyle = col; c.fillRect(-25, -40, 50, 40);
-          c.fillStyle = '#2e3a4a'; C.rrect(c, -20, -22, 18, 22, 2); c.fill();
-          c.fillStyle = '#7a4a2c'; C.rrect(c, 7, -20, 12, 20, 2); c.fill();
-          for(var a = 0; a < 6; a++){ c.fillStyle = a % 2 ? '#e04a4a' : '#f7f3ea'; c.fillRect(-25 + a*50/6, -36, 50/6, 9); }
-          break;
-        case 'pine':
-          c.fillStyle = '#6a4a30'; c.fillRect(-2, -7, 4, 8);
-          for(var q = 0; q < 3; q++){ var pw = 26 - q*6, py = -5 - q*11; c.fillStyle = C.season().pine[q]; C.poly(c, [[-pw/2, py], [pw/2, py], [0, py - 15]]); c.fill(); }
-          break;
-        case 'tree':
-          c.strokeStyle = '#7a5a3c'; c.lineWidth = 3; c.lineCap = 'round';
-          c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -20); c.stroke();
-          c.fillStyle = C.season().leaves || '#cfd8e2';
-          [[0,-24,11],[-9,-19,8],[9,-20,8]].forEach(function(t){ c.beginPath(); c.arc(t[0], t[1], t[2], 0, Math.PI*2); c.fill(); });
-          break;
-        case 'lamp':
-          c.strokeStyle = '#3c4654'; c.lineWidth = 2.6; c.lineCap = 'round';
-          c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -28); c.stroke();
-          c.fillStyle = '#ffd98a'; c.beginPath(); c.arc(0, -31, 4, 0, Math.PI*2); c.fill();
-          break;
-        case 'car':
-          c.fillStyle = col; C.rrect(c, -19, -12, 38, 14, 5); c.fill(); C.rrect(c, -11, -21, 22, 11, 4); c.fill();
-          c.fillStyle = '#26384f'; C.rrect(c, -8, -19, 8, 7, 2); c.fill(); C.rrect(c, 1, -19, 7, 7, 2); c.fill();
-          c.fillStyle = '#2b3342'; c.beginPath(); c.arc(-10, 2, 4.6, 0, Math.PI*2); c.arc(10, 2, 4.6, 0, Math.PI*2); c.fill();
-          break;
-        case 'cone': C.drawCone(c, 0, -6, 22, 0); break;
-        case 'sign':
-          c.strokeStyle = '#8d99a8'; c.lineWidth = 2.4; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -22); c.stroke();
-          C.shapePath(c, 'octagon', 0, -27, 9); c.fillStyle = col; c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 1.6; c.stroke();
-          break;
-        case 'bench':
-          c.fillStyle = col; C.rrect(c, -16, -12, 32, 5, 2); c.fill(); C.rrect(c, -16, -5, 32, 5, 2); c.fill();
-          c.fillStyle = '#4a5260'; c.fillRect(-14, -1, 3, 7); c.fillRect(11, -1, 3, 7);
-          break;
-        default:                                                  // hydrant
-          c.fillStyle = col; C.rrect(c, -6, -16, 12, 16, 3); c.fill(); C.rrect(c, -9, -12, 18, 4, 2); c.fill();
-          c.beginPath(); c.arc(0, -16, 5, Math.PI, 0); c.fill();
-      }
-      c.restore();
-    }
-
     /* ---------- painting ---------- */
+    var lastCompose = 0;
+    function allIn(){ for(var i = 0; i < PICS.length; i++) if(!C.uiImg(PICS[i])) return false; return true; }
     function paintStatic(c){
       var g = c.createLinearGradient(0, 0, 0, G.H);
       g.addColorStop(0, '#e7eef7'); g.addColorStop(1, '#f4f8fc');
       c.fillStyle = g; c.fillRect(0, 0, G.W, G.H);
-      var PL = window.Places;
-      if(G.band && G.stacked && PL && PL.current()){
-        var bx = G.panes[0].x - 5, bw = G.paneW + 10, by = G.top + 2;
-        c.save(); C.rrect(c, bx, by, bw, G.band, 12); c.clip(); PL.drawBand(c, bx, by, bw, G.band, {}); c.restore();
+      var now = Date.now();
+      for(var p = 0; p < 2; p++){
+        // pieces still on their way: put the street together again once they are in (not on every one)
+        if(!comp[p] || (comp[p].missing && (now - lastCompose > 300 || allIn()))){ comp[p] = compose(p); lastCompose = now; }
+        paintPhoto(c, p);
       }
-      for(var p = 0; p < 2; p++) paintPhoto(c, p);
     }
     function paintPhoto(c, p){
-      var P = G.panes[p], W = G.paneW, H = G.paneH, sn = C.season();
-      c.save();                                                  // a white photo card with a soft shadow
-      c.shadowColor = 'rgba(16,24,38,.25)'; c.shadowBlur = 12; c.shadowOffsetY = 4;
-      c.fillStyle = '#ffffff'; C.rrect(c, P.x - 5, P.y - 5, W + 10, H + 10, 14); c.fill();
-      c.restore();
+      var P = G.panes[p], W = G.paneW, H = G.paneH;
+      // a frame of pale clay, the photo pressed into it
+      C.claySlab(c, P.x - 6, P.y - 6, W + 12, H + 12, 15, '#fbf3e6', {lift:4, k:0.5, rim:0.45});
       c.save();
       C.rrect(c, P.x, P.y, W, H, 10); c.clip();
-      var PL = window.Places, ps = PL ? PL.sky() : sn.sky;
-      var sky = c.createLinearGradient(0, P.y, 0, P.y + H*0.6);
-      sky.addColorStop(0, ps[0]); sky.addColorStop(0.6, ps[1]); sky.addColorStop(1, ps[2]);
-      c.fillStyle = sky; c.fillRect(P.x, P.y, W, H);
-      if(imgs[p]) c.drawImage(imgs[p], P.x, P.y, W, H);
-      else flatScene(c, p);
+      if(comp[p]) c.drawImage(comp[p].cv, P.x, P.y, W, H);
+      var ins = c.createLinearGradient(0, P.y, 0, P.y + 10);           // the frame's lip shading the photo's top edge
+      ins.addColorStop(0, 'rgba(60,40,30,.22)'); ins.addColorStop(1, 'rgba(60,40,30,0)');
+      c.fillStyle = ins; c.fillRect(P.x, P.y, W, 10);
       c.restore();
+      C.clayRim(c, P.x, P.y, W, H, 10, '#f3e7d6', 2.6);
     }
+    function stale(){ return (comp[0] && comp[0].missing) || (comp[1] && comp[1].missing); }
 
+    /* A ring rolled from clay, around a change. */
+    function clayRing(c, x, y, r, col, w){ c.beginPath(); c.arc(x, y, r, 0, Math.PI*2); C.claySnake(c, col, w); }
+    /* A clay pill with a word pressed on it. */
+    function clayPill(c, cx, cy, txt, col, font, hgt){
+      c.font = font;
+      var tw = c.measureText(txt).width + hgt*0.95;
+      C.claySlab(c, cx - tw/2, cy - hgt/2, tw, hgt, hgt/2, col, {lift:3, k:0.55, rim:0.4});
+      c.fillStyle = 'rgba(0,0,0,.18)'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText(txt, cx, cy + 2);
+      c.fillStyle = '#ffffff'; c.fillText(txt, cx, cy + 0.5);
+      return tw;
+    }
     function draw(c){
       var i, t;
-      // found: a green ring that pops in, on both photos
+      // found: a green clay ring that pops in, on both photos
       for(i = 0; i < S.rings.length; i++){
         var r = S.rings[i], rb = hitBox(r.p, r.id);
         if(!rb) continue;
         var u = Math.min(1, r.t/0.35), pop = 1 + Math.sin(u*Math.PI)*0.25, rad = rb.r*(0.55 + 0.45*u)*pop;
-        c.lineWidth = 6; c.strokeStyle = 'rgba(255,255,255,.9)';
-        c.beginPath(); c.arc(rb.rx, rb.ry, rad, 0, Math.PI*2); c.stroke();
-        c.lineWidth = 3.4; c.strokeStyle = '#2fae47';
-        c.beginPath(); c.arc(rb.rx, rb.ry, rad, 0, Math.PI*2); c.stroke();
+        clayRing(c, rb.rx, rb.ry, rad, '#3fb556', 5.2);
       }
       for(i = 0; i < S.sparks.length; i++){
         var sp = S.sparks[i]; c.globalAlpha = Math.max(0, 1 - sp.t/0.55);
-        c.fillStyle = sp.c; c.beginPath(); c.arc(sp.x, sp.y, 3, 0, Math.PI*2); c.fill();
+        C.clayBall(c, sp.x, sp.y, 3.2, sp.c);
       }
       c.globalAlpha = 1;
       // the Loupe hint
@@ -9887,8 +10083,9 @@ window.SyrupLogic = (function(){
         for(i = 0; i < 2; i++){
           var hb = hitBox(i, S.hintId);
           if(!hb) continue;
-          c.strokeStyle = 'rgba(154,95,208,' + (0.45 + pul*0.5) + ')'; c.lineWidth = 4;
-          c.beginPath(); c.arc(hb.rx, hb.ry, hb.r + 4 + pul*6, 0, Math.PI*2); c.stroke();
+          c.globalAlpha = 0.55 + pul*0.45;
+          clayRing(c, hb.rx, hb.ry, hb.r + 4 + pul*6, '#a46ad8', 5);
+          c.globalAlpha = 1;
         }
       }
       // time is up: show what was missed
@@ -9899,25 +10096,20 @@ window.SyrupLogic = (function(){
           for(var p = 0; p < 2; p++){
             var bb = hitBox(p, e.id);
             if(!bb) continue;
-            c.globalAlpha = a; c.lineWidth = 6; c.strokeStyle = 'rgba(255,255,255,.9)';
-            c.beginPath(); c.arc(bb.rx, bb.ry, bb.r*pr, 0, Math.PI*2); c.stroke();
-            c.lineWidth = 3.4; c.strokeStyle = '#e03b30';
-            c.beginPath(); c.arc(bb.rx, bb.ry, bb.r*pr, 0, Math.PI*2); c.stroke();
+            c.globalAlpha = a; clayRing(c, bb.rx, bb.ry, bb.r*pr, '#e2493c', 5.2);
           }
         });
         c.globalAlpha = 1;
       }
-      // wrong taps
+      // wrong taps: a red clay cross
       for(i = 0; i < S.misses.length; i++){
-        var m = S.misses[i], d = 10;
+        var m = S.misses[i], d = 9;
         c.globalAlpha = Math.max(0, 1 - m.t/0.7);
-        c.lineCap = 'round';
-        c.lineWidth = 6; c.strokeStyle = 'rgba(255,255,255,.85)';
-        c.beginPath(); c.moveTo(m.x - d, m.y - d); c.lineTo(m.x + d, m.y + d); c.moveTo(m.x + d, m.y - d); c.lineTo(m.x - d, m.y + d); c.stroke();
-        c.lineWidth = 3.4; c.strokeStyle = '#e03b30'; c.stroke();
+        C.clayLine(c, [[m.x - d, m.y - d], [m.x + d, m.y + d]], '#e2493c', 5);
+        C.clayLine(c, [[m.x + d, m.y - d], [m.x - d, m.y + d]], '#e2493c', 5);
       }
       c.globalAlpha = 1;
-      // what you found, said in words
+      // what you found, said in words, on a green clay pill
       for(i = 0; i < S.chips.length; i++){
         var ch = S.chips[i], cb = hitBox(ch.p, ch.id); t = ch.t;
         if(!cb) continue;
@@ -9925,10 +10117,8 @@ window.SyrupLogic = (function(){
         var al = t < 0.15 ? t/0.15 : t > 1.5 ? Math.max(0, 1 - (t - 1.5)/0.4) : 1;
         c.globalAlpha = al;
         c.font = '900 14px "Poppins Text", sans-serif';
-        var tw = c.measureText(ch.txt).width + 20, cx = C.clamp(ch.x, tw/2 + 6, G.W - tw/2 - 6), cy = Math.max(G.top + 12, ch.y - t*10);
-        c.fillStyle = '#2fae47'; C.rrect(c, cx - tw/2, cy - 13, tw, 26, 13); c.fill();
-        c.fillStyle = '#ffffff'; c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillText(ch.txt, cx, cy + 1);
+        var tw = c.measureText(ch.txt).width + 26, cx = C.clamp(ch.x, tw/2 + 6, G.W - tw/2 - 6), cy = Math.max(G.top + 12, ch.y - t*10);
+        clayPill(c, cx, cy, ch.txt, '#3fb556', '900 14px "Poppins Text", sans-serif', 27);
       }
       c.globalAlpha = 1;
       for(i = 0; i < S.floats.length; i++){
@@ -9945,38 +10135,33 @@ window.SyrupLogic = (function(){
         var k2 = S.time < 0.25 ? S.time/0.25 : S.time > INTRO ? Math.max(0, 1 - (S.time - INTRO)/0.4) : 1;
         var msg = word('intro').replace('{n}', level.edits.length);
         c.globalAlpha = k2;
-        c.font = '400 26px "Fredoka", "Poppins Text", sans-serif';
-        var mw = c.measureText(msg).width + 40, my = G.stacked ? G.panes[1].y - 7 : G.panes[0].y + G.paneH/2;
-        c.fillStyle = 'rgba(27,35,49,.88)'; C.rrect(c, G.W/2 - mw/2, my - 22, mw, 44, 22); c.fill();
-        c.fillStyle = '#ffffff'; c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillText(msg, G.W/2, my + 1);
+        var my = G.stacked ? G.panes[1].y - 7 : G.panes[0].y + G.paneH/2;
+        clayPill(c, G.W/2, my, msg, '#4a566b', '400 25px "Fredoka", "Poppins Text", sans-serif', 46);
         c.globalAlpha = 1;
       }
     }
-    /* Progress (one slot per change) and the clock, across the top. */
+    /* Progress (one clay slot per change) and the clock, a clay bar, across the top. */
     function drawHud(c){
       var nD = level.edits.length, i;
-      var slotW = Math.min(34, (G.W - 120)/nD - 6), gapW = 6, totW = nD*slotW + (nD - 1)*gapW, y = 16;
+      var slotW = Math.min(34, (G.W - 120)/nD - 6), gapW = 7, totW = nD*slotW + (nD - 1)*gapW, y = 16;
       for(i = 0; i < nD; i++){
         var sx = G.W/2 - totW/2 + i*(slotW + gapW), got = i < S.nFound;
-        C.rrect(c, sx, y - 7, slotW, 14, 7);
-        c.fillStyle = got ? '#2fae47' : 'rgba(120,134,152,.25)'; c.fill();
         if(got){
-          c.strokeStyle = '#ffffff'; c.lineWidth = 2.4; c.lineCap = 'round'; c.lineJoin = 'round';
-          c.beginPath(); c.moveTo(sx + slotW*0.32, y); c.lineTo(sx + slotW*0.46, y + 3.6); c.lineTo(sx + slotW*0.7, y - 3.6); c.stroke();
-        }
+          C.claySlab(c, sx, y - 8, slotW, 16, 8, '#3fb556', {lift:2, k:0.6, rim:0.4});
+          C.clayLine(c, [[sx + slotW*0.32, y], [sx + slotW*0.46, y + 3.4], [sx + slotW*0.7, y - 3.6]], '#ffffff', 2.8);
+        } else C.clayWell(c, sx, y - 7, slotW, 14, 7, '#ddd6cf', {blur:4, depth:2});
       }
       // the clock bar, shaking after a wrong tap
       var sh = S.shakeT > 0 ? Math.sin(S.shakeT*60)*4*S.shakeT/0.3 : 0;
       var bx = 52 + sh, bw = G.W - 52 - 20, by = 40, frac = C.clamp(S.left/S.T, 0, 1);
-      var col = frac > 0.5 ? '#2fae47' : frac > 0.22 ? '#f0a020' : '#e03b30';
+      var col = frac > 0.5 ? '#3fb556' : frac > 0.22 ? '#f0a43a' : '#e2493c';
       var urgent = S.left < 6 && !S.over;
-      C.rrect(c, bx, by - 6, bw, 12, 6); c.fillStyle = 'rgba(120,134,152,.22)'; c.fill();
-      if(frac > 0){ C.rrect(c, bx, by - 6, Math.max(12, bw*frac), 12, 6); c.fillStyle = col; c.fill(); }
+      C.clayWell(c, bx, by - 7, bw, 14, 7, '#ddd6cf', {blur:5, depth:2});
+      if(frac > 0) C.claySlab(c, bx + 1, by - 6, Math.max(12, (bw - 2)*frac), 12, 6, col, {lift:1.5, k:0.6, rim:0.45});
       // star marks: finish before the bar passes them
       [0.5, 0.2].forEach(function(m){
         var mx = bx + bw*m;
-        c.fillStyle = 'rgba(255,255,255,.9)'; c.fillRect(mx - 1, by - 6, 2, 12);
+        C.clayLine(c, [[mx, by - 4.5], [mx, by + 4.5]], '#fff8ee', 2.4);
       });
       var secs = Math.max(0, Math.ceil(S.left));
       c.font = '400 ' + (urgent ? 20 : 18) + 'px "Fredoka", "Poppins Text", sans-serif';
@@ -9987,9 +10172,9 @@ window.SyrupLogic = (function(){
 
     inst.layout = layout; inst.paintStatic = paintStatic; inst.update = update; inst.draw = draw;
     inst.down = down; inst.booster = booster; inst.boosterState = boosterState; inst.hud = hud;
-    inst.dispose = function(){ if(view){ view.dispose(); view = null; } };
+    inst.dispose = function(){ comp = [null, null]; };
     inst.__S = S; inst.__hitBox = hitBox; inst.__edits = level.edits; inst.__level = level;
-    inst.__is3d = function(){ return is3d; }; inst.__label = labelFor; inst.__tapPoint = tapPoint;
+    inst.__is3d = function(){ return false; }; inst.__label = labelFor; inst.__tapPoint = tapPoint;
     inst.canEase = true;
     /* The coach: the first time (or after a loss), a hand taps one change. */
     var coachId = null;
@@ -10012,8 +10197,9 @@ window.SyrupLogic = (function(){
   window.Games = window.Games || {};
   window.Games.find = {
     id:'find', titleKey:'gameFind', boosters:['zoom'],
+    ambience:'amb_street', sounds:['found', 'ui_whoosh'],
     generate:function(n){ return FL.generate(n); },
-    create:create
+    create:create, preload:preload
   };
 })();
 </script>
@@ -19378,7 +19564,7 @@ window.SyrupLogic = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 67;
+  var APP_VERSION = 68;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -19666,15 +19852,24 @@ window.SyrupLogic = (function(){
   }
   function drawHand(c, x, y, sc, press){
     c.save(); c.translate(x, y); c.rotate(-0.38); c.scale(sc*(press ? 0.92 : 1), sc*(press ? 0.92 : 1));
-    c.shadowColor = 'rgba(0,0,0,.3)'; c.shadowBlur = 8; c.shadowOffsetY = 3;
-    c.fillStyle = '#ffffff'; c.strokeStyle = '#1b2331'; c.lineWidth = 2.4; c.lineJoin = 'round';
+    // a hand of pale clay: soft shadow, lit from the top left, the grain pressed in, a soft brown edge (v68)
+    c.shadowColor = 'rgba(40,24,16,.32)'; c.shadowBlur = 9; c.shadowOffsetX = 2; c.shadowOffsetY = 4;
+    c.fillStyle = '#fff4e6'; c.strokeStyle = 'rgba(122,82,58,.75)'; c.lineWidth = 2.2; c.lineJoin = 'round';
     c.beginPath();                                                       // the pointing finger, then the fist
     c.moveTo(-7, 6); c.arc(0, 6, 7, Math.PI, 0); c.lineTo(7, 30);
     c.quadraticCurveTo(12, 25, 16, 30); c.quadraticCurveTo(21, 27, 24, 33); c.quadraticCurveTo(30, 32, 30, 40);
     c.lineTo(29, 56); c.quadraticCurveTo(28, 70, 14, 72); c.lineTo(0, 72); c.quadraticCurveTo(-12, 70, -15, 60);
     c.lineTo(-21, 44); c.quadraticCurveTo(-23, 36, -15, 37); c.lineTo(-7, 46); c.closePath();
-    c.fill(); c.shadowColor = 'transparent'; c.stroke();
-    c.beginPath(); c.moveTo(7, 30); c.lineTo(7, 40); c.moveTo(16, 30); c.lineTo(16, 40); c.moveTo(24, 33); c.lineTo(24, 42); c.stroke();
+    c.fill(); c.shadowColor = 'transparent'; c.shadowOffsetX = 0;
+    c.save(); c.clip();
+    var hg = c.createLinearGradient(-20, 0, 30, 72);
+    hg.addColorStop(0, 'rgba(255,255,255,.55)'); hg.addColorStop(0.45, 'rgba(255,255,255,0)'); hg.addColorStop(1, 'rgba(150,90,60,.32)');
+    c.fillStyle = hg; c.fillRect(-25, -2, 60, 78);
+    var gp = C.grainPattern && C.grainPattern(c); if(gp){ c.globalAlpha = 0.45; c.fillStyle = gp; c.fillRect(-25, -2, 60, 78); c.globalAlpha = 1; }
+    c.restore();
+    c.stroke();
+    c.strokeStyle = 'rgba(122,82,58,.45)'; c.lineWidth = 1.8; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(7, 31); c.lineTo(7, 39); c.moveTo(16, 31); c.lineTo(16, 39); c.moveTo(24, 34); c.lineTo(24, 41); c.stroke();
     c.restore();
   }
   function coachBubble(c, txt, x, y, below){
@@ -19691,6 +19886,8 @@ window.SyrupLogic = (function(){
     c.fillStyle = '#fffdf7'; C.rrect(c, bx, by, bw, bh, 16); c.fill();
     c.shadowColor = 'transparent'; c.strokeStyle = '#ff8a1f'; c.lineWidth = 3; c.stroke();
     C.clayShade(c, bx, by, bw, bh, .3);
+    var bgp = C.grainPattern && C.grainPattern(c);
+    if(bgp){ c.save(); C.rrect(c, bx, by, bw, bh, 16); c.clip(); c.globalAlpha = 0.4; c.fillStyle = bgp; c.fillRect(bx, by, bw, bh); c.restore(); }
     c.fillStyle = '#1b2331'; c.textAlign = 'center'; c.textBaseline = 'middle';
     lines.forEach(function(l, i){ c.fillText(l, bx + bw/2, by + 20 + i*22); });
     c.restore();
