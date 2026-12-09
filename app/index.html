@@ -4051,13 +4051,16 @@ window.Core = (function(){
      from a fire. Both are baked into small canvases, so drawing costs about the same as before.
      drawLit draws one: the shadow lies offset down and a little right in the scene's own
      directions (so it stays right even when the picture is turned), then the shaded picture. */
-  var LIT = {}, litCount = 0;
+  var LIT = {}, litCount = 0, litPx = 0;
+  function litStats(){ return {n:litCount, mpx:+(litPx/1e6).toFixed(1)}; }
+  function litClear(){ LIT = {}; litCount = 0; litPx = 0; }
   function litSprite(im, w, h, o){
     w = Math.max(2, Math.round(w)); h = Math.max(2, Math.round(h));
     var shade = o && o.shade != null ? o.shade : 1, warm = o && o.warm || 0, soft = o && o.soft || 1;
     var key = (im.src || im.__id || '') + '|' + w + 'x' + h + '|' + shade + '|' + warm + '|' + soft;
     if(LIT[key]) return LIT[key];
-    if(litCount > 400){ LIT = {}; litCount = 0; }                 // sizes change with the screen: keep the store small
+    // (v72) kept small: every entry is two canvases, and a phone's page is stopped when it runs out of memory
+    if(litCount > 160 || litPx > 9e6){ LIT = {}; litCount = 0; litPx = 0; }
     try{
       var blur = Math.max(3, Math.min(w, h)*0.07)*soft, p = Math.ceil(blur*2.2) + 2;
       var sh = document.createElement('canvas'); sh.width = w + 2*p; sh.height = h + 2*p;
@@ -4080,7 +4083,7 @@ window.Core = (function(){
           b.fillStyle = wg; b.fillRect(0, 0, w, h); }
         var gp = grainPattern(b); if(gp){ b.globalAlpha = 0.35; b.fillStyle = gp; b.fillRect(0, 0, w, h); b.globalAlpha = 1; }   // the clay's grain on it too
       }
-      litCount++;
+      litCount++; litPx += sh.width*sh.height + w*h;
       return (LIT[key] = {sh:sh, body:bd, p:p, w:w, h:h});
     }catch(e){ return null; }
   }
@@ -4756,7 +4759,7 @@ window.Core = (function(){
     sfx:sfx, haptic:haptic, snd:snd, preloadSnd:preloadSnd, setAmbience:setAmbience,
     clamp:clamp, easeInOut:easeInOut, easeOutBack:easeOutBack, easeOutCubic:easeOutCubic, trapez:trapez, lerpAngle:lerpAngle,
     rrect:rrect, poly:poly, fitText:fitText, popText:popText, fontsReady:fontsReady, pastelRGB:pastelRGB, softHex:softHex, isSoft:isSoft,
-    funName:funName, cleanName:cleanName, AVATARS:AVATARS, exportCode:exportCode, readCode:readCode, importCode:importCode, fromBackup:function(){ return fromBackup; }, clayShade:clayShade, grainPattern:grainPattern, drawLit:drawLit, litSprite:litSprite, clayFlat:clayFlat, claySlab:claySlab, clayWell:clayWell, clayLine:clayLine, clayRim:clayRim, clayBall:clayBall, claySnake:claySnake, grainCanvas:grainCanvas, shapePath:shapePath, symbolMark:symbolMark,
+    funName:funName, cleanName:cleanName, AVATARS:AVATARS, exportCode:exportCode, readCode:readCode, importCode:importCode, fromBackup:function(){ return fromBackup; }, clayShade:clayShade, grainPattern:grainPattern, drawLit:drawLit, litSprite:litSprite, litStats:litStats, litClear:litClear, clayFlat:clayFlat, claySlab:claySlab, clayWell:clayWell, clayLine:clayLine, clayRim:clayRim, clayBall:clayBall, claySnake:claySnake, grainCanvas:grainCanvas, shapePath:shapePath, symbolMark:symbolMark,
     drawCone:drawCone, drawCommuter:drawCommuter, uiImg:uiImg, onUiImg:onUiImg, nineSlice:nineSlice, drawArrow:drawArrow, drawSign:drawSign, drawSignEdge:drawSignEdge,
     coneSVG:coneSVG, conePose:conePose, starSVG:starSVG, landmarkSVG:landmarkSVG, homeSVG:homeSVG,
     makeSnow:makeSnow, stepSnow:stepSnow, drawSnow:drawSnow,
@@ -9062,6 +9065,354 @@ window.SyrupLogic = (function(){
 })();
 </script>
 <script>
+/* Painted junctions for the crossing game.
+
+   Don paints each junction in Kive, all from the same high corner (an isometric view: one road
+   runs from the top left to the bottom right, the other from the top right to the bottom left).
+   The game draws his clay vehicles on top. Each painting has a small calibration:
+   - O, ax, az: where the junction centre is in the painting, and how far one lane unit goes
+     along each road (the rules count in lane units, junction centre at 0,0, x toward the
+     bottom right, z toward the bottom left);
+   - sh: a sideways nudge per arm, because painted roads are rarely perfectly straight;
+   - L: see-through cut-outs of what stands in front of the far lanes (the left, right and
+     bottom corners' buildings and trees), drawn over the vehicles that pass behind them.
+   Vehicles come from one sheet (assets/ui/veh_iso.webp): the front views drive toward the
+   camera, mirrored for the other road; the back views drive away. */
+(function(){
+  'use strict';
+  var DIR = 'assets/jx/';
+  var VEH = {src:'assets/ui/veh_iso.webp', img:null, ok:false, bad:false, wait:[],
+    r:{r_bus:[0,0,450,385], f_bus:[454,0,450,369], f_truck:[908,0,360,366], r_truck:[1272,0,360,356],
+       f_amb:[1636,0,360,347], r_amb:[0,389,360,339], f_car_mint:[364,389,300,268], f_car_mustard:[668,389,300,268],
+       f_car_blue:[972,389,300,268], f_car_coral:[1276,389,300,267], f_car_lilac:[1580,389,300,267], f_car_cream:[0,732,300,267],
+       r_car_lilac:[304,732,300,266], r_car_blue:[608,732,300,265], r_car_cream:[912,732,300,265], r_car_coral:[1216,732,300,264],
+       r_car_mint:[1520,732,300,264], r_car_mustard:[0,1003,300,264]}};
+  var CARS = ['coral', 'mint', 'mustard', 'blue', 'lilac', 'cream'];
+  /* The paintings. base: the size the numbers are measured in (the file may be smaller).
+     tags pick a painting for a place: its landmark, building style, water or cobbles. */
+  var SCENES = {
+    jx01:{base:[1600,1438],O:[802,678],ax:[255,147],az:[-208,130],sh:{N:[0.304,0.696]},L:{left:[1,286,549,440],right:[1397,295,202,243],bottom:[108,1159,1285,221]},season:'summer',tags:['atwater','water','brick']},
+    jx02:{base:[1600,1438],O:[802,678],ax:[255,147],az:[-208,130],sh:{N:[0.203,0.797]},L:{left:[12,352,446,402],right:[1513,504,63,405],bottom:[1374,1230,170,104]},season:'winter',tags:['triplex','brick','park']},
+    jx03:{base:[1600,1438],O:[802,678],ax:[255,147],az:[-208,130],sh:{N:[0.169,0.831]},L:{left:[1,315,467,347],right:[1381,292,218,260],bottom:[136,1157,1279,205]},season:'summer',tags:['market','brick']},
+    jx04:{base:[1600,1438],O:[802,678],ax:[255,147],az:[-208,130],sh:{N:[0.27,0.73]},L:{left:[1,197,441,525],right:[1241,141,358,481],bottom:[1,877,1562,523]},season:'fall',tags:['greystone','campus','oratory']},
+    jx05:{base:[1600,1438],O:[802,678],ax:[255,147],az:[-208,130],sh:{N:[0.203,0.797]},L:{left:[1,338,344,424],right:[1297,488,249,154],bottom:[230,1181,1163,139]},season:'summer',tags:['clocktower','water','greystone']},
+    jx06:{base:[1600,1438],O:[802,678],ax:[255,147],az:[-208,130],sh:{N:[0.27,0.73]},L:{left:[1,273,339,495],right:[1381,454,194,146],bottom:[143,1073,1308,268]},season:'summer',tags:['brick','dome']},
+    jx07:{base:[1600,1438],O:[802,678],ax:[255,147],az:[-208,130],sh:{N:[0.236,0.764]},L:{left:[1,228,336,484],right:[1442,436,157,132],bottom:[362,1210,1031,38]},season:'spring',tags:['brick','triplex','greystone']},
+    jx08:{base:[1600,1438],O:[802,678],ax:[255,147],az:[-208,130],sh:{N:[0.236,0.764]},L:{left:[1,415,473,455],right:[1363,250,236,368],bottom:[1,1166,263,271]},season:'summer',tags:['campanile','brick','festival']},
+    jx09:{base:[1600,1438],O:[802,678],ax:[255,147],az:[-208,130],sh:{N:[0.236,0.764]},L:{left:[162,680,185,144],right:[1504,452,95,76],bottom:[1374,1230,18,18]},season:'winter',tags:['glass','pvm','cityhall','dome']},
+    jx10:{base:[1600,1438],O:[802,678],ax:[255,147],az:[-208,130],sh:{N:[0.236,0.764]},L:{left:[43,328,417,428],right:[1274,289,304,381],bottom:[714,992,36,20]},season:'fall',tags:['triplex','brick','cobble']},
+    jx11:{base:[1438,2576],O:[700,1280],ax:[106.3,73.9],az:[-118.9,77.8],sh:{S:[0.2,1]},vw:960,L:{left:[315,1108,57,310],right:[1178,870,259,206],bottom:[1148,1609,289,333]},season:'winter',tags:['greystone','park']},
+    jx12:{base:[1438,2576],O:[700,1280],ax:[106.3,73.9],az:[-118.9,77.8],sh:{S:[0.2,1]},vw:960,L:{left:[1,725,445,707],right:[1177,841,260,761],bottom:[1102,1694,335,248]},season:'winter',tags:['triplex','brick','victorian']},
+    jx13:{base:[1438,2576],O:[700,1280],ax:[106.3,73.9],az:[-118.9,77.8],sh:{S:[0.2,1]},vw:960,L:{left:[314,1124,132,292],right:[1199,822,238,253],bottom:[1100,1609,337,333]},season:'winter',tags:['greystone','victorian']}
+  };
+  var cache = {};
+
+  /* (v71) A picture that will not open the usual way gets a second try, read as a file first; what
+     went wrong is kept in TrafficArt.why for the feedback report and the note on screen. */
+  var why = [];
+  function note(s){ if(why.length < 12) why.push(s); try{ console.warn('junction painting: ' + s); }catch(e){} }
+  function loadImg(src, done){
+    var im = new Image(), t0 = Date.now();
+    im.onload = function(){ done(im); };
+    im.onerror = function(){
+      note('could not open ' + src + ' after ' + (Date.now() - t0) + ' ms, trying again');
+      if(!window.fetch || !window.URL || !URL.createObjectURL){ done(null); return; }
+      fetch(src, {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('status ' + r.status); return r.blob(); }).then(function(b){
+        var im2 = new Image();
+        im2.onload = function(){ done(im2); };
+        im2.onerror = function(){ note('second try failed for ' + src + ' (' + b.size + ' bytes, ' + b.type + ')'); done(null); };
+        im2.src = URL.createObjectURL(b);
+      }).catch(function(e){ note('second try failed for ' + src + ': ' + (e && e.message)); done(null); });
+    };
+    im.src = src;
+  }
+  function loadVeh(cb){
+    if(VEH.ok || VEH.bad){ if(cb) cb(VEH.ok); return; }
+    if(cb) VEH.wait.push(cb);
+    if(VEH.img) return;
+    VEH.img = true;
+    loadImg(VEH.src, function(im){
+      VEH.img = im; VEH.ok = !!im; VEH.bad = !im;
+      var w = VEH.wait; VEH.wait = []; w.forEach(function(f){ f(VEH.ok); });
+    });
+  }
+  /* Fetch a painting, its cut-outs and the vehicles; cb(ok) once all are in. */
+  function load(id, cb){
+    var D = SCENES[id];
+    if(!D){ if(cb) cb(false); return; }
+    var E = cache[id];
+    if(E && (E.ok || E.bad)){ loadVeh(function(v){ if(cb) cb(E.ok && v); }); return; }
+    if(!E){
+      // (v72) a painting is big once opened: keep only the two most recent, so a long session stays light
+      var keys = Object.keys(cache).filter(function(k){ return k !== id && (cache[k].ok || cache[k].bad); });
+      keys.sort(function(x, y){ return (cache[x].at || 0) - (cache[y].at || 0); });
+      while(keys.length >= 2){ var old = keys.shift(); var O2 = cache[old]; if(O2.img) O2.img.src = ''; delete cache[old]; }
+      E = cache[id] = {img:null, layers:{}, ok:false, bad:false, wait:[], at:Date.now()};
+      var names = Object.keys(D.L || {}), left = names.length + 2;
+      var one = function(){ if(--left > 0) return; E.ok = !!E.img && !E.bad; var w = E.wait; E.wait = []; w.forEach(function(f){ f(); }); };
+      loadImg(DIR + id + '.webp', function(im){ E.img = im; if(!im) E.bad = true; one(); });
+      names.forEach(function(n){ loadImg(DIR + id + '-' + n + '.webp', function(im){ if(im) E.layers[n] = im; one(); }); });
+      loadVeh(function(v){ if(!v) E.bad = true; one(); });
+    }
+    if(cb) E.wait.push(function(){ cb(E.ok && VEH.ok); });
+  }
+  function ready(id){ var E = cache[id]; return !!(E && E.ok && VEH.ok); }
+
+  /* The painting for a crossing stop: one of the paintings of the season the game is showing (the
+     player's season setting: the calendar, one season, or each stop's own). A place whose own
+     landmark is in a painting gets that one; the others take turns, crossing stop after crossing
+     stop, so the same junction does not come back twice in a row. */
+  function sceneFor(place, stop){
+    if(window.TrafficArt && window.TrafficArt.force) return window.TrafficArt.force;     // tests
+    var ids = Object.keys(SCENES);
+    if(!place) return ids[0];
+    var C = window.Core, season = (C && C.seasonId && C.seasonId()) || place.season;
+    var mine = ids.filter(function(id){ return SCENES[id].season === season; });
+    if(!mine.length) mine = ids;
+    // Don's tall paintings fill a phone; the older wide ones need a soft blur above and below. A season
+    // with two or more tall ones uses only those (a landmark's own painting still wins below).
+    // (v62: always, even when a wide one shows the place's landmark: the blur looked zoomed and old)
+    var tall = mine.filter(function(id){ return SCENES[id].vw; });
+    if(tall.length >= 2) mine = tall;
+    var lm = mine.filter(function(id){ return SCENES[id].tags.indexOf(place.lm) >= 0; });
+    var ord = stop && window.TrafficArt.ordinal ? window.TrafficArt.ordinal(stop) : 0;
+    if(lm.length) return lm[ord % lm.length];
+    if(!stop){                                           // no stop given: by the place's street style
+      var st = mine.filter(function(id){ return SCENES[id].tags.indexOf(place.style) >= 0; });
+      return (st.length ? st : mine)[0];
+    }
+    return mine[ord % mine.length];
+  }
+  function warm(place, stop){ load(sceneFor(place, stop)); }
+
+  function smooth(t){ t = t < 0 ? 0 : t > 1 ? 1 : t; return t*t*(3 - 2*t); }
+  var TINT = {night:'rgba(16,24,70,.34)', dusk:'rgba(80,50,130,.2)', morning:'rgba(255,236,214,.07)'};
+
+  /* A view of one painting for one level. opts: worldOf(car), lenOf(car). */
+  function view(id, opts){
+    var D = SCENES[id], E = cache[id], O = D.O, ax = D.ax, az = D.az, sh = D.sh || {};
+    var f = E.img.naturalWidth/D.base[0];                 // file pixels per base pixel
+    var sc = 1, ox = 0, oy = 0, G = null, edgeTop = null, edgeBot = null, shadow = null;
+    var up = Math.hypot(az[0], az[1]);                    // base pixels per lane unit of height
+
+    function arm(k){ var v = sh[k] || 0; return typeof v === 'number' ? [v, 1] : v; }
+    /* An arm can sit off the painted line (c) and be narrower (k): x on the N arm is drawn at c + x*k,
+       blended across the box so a vehicle drifts smoothly from one arm's line to the other's. */
+    function nudge(x, z){
+      var nx = x, nz = z, t, a, b;
+      if(Math.abs(x) < 1.6){ t = smooth((z + 1)/2); a = arm('N'); b = arm('S'); nx = (a[0] + x*a[1])*(1 - t) + (b[0] + x*b[1])*t; }
+      if(Math.abs(z) < 1.6){ t = smooth((x + 1)/2); a = arm('W'); b = arm('E'); nz = (a[0] + z*a[1])*(1 - t) + (b[0] + z*b[1])*t; }
+      return [nx, nz];
+    }
+    /* Ground point (lane units) to the screen; h lifts it by that many lane units. */
+    function project(x, z, h){
+      var n = nudge(x, z);
+      var px = O[0] + n[0]*ax[0] + n[1]*az[0], py = O[1] + n[0]*ax[1] + n[1]*az[1] - (h || 0)*up;
+      return {x:ox + px*sc, y:oy + py*sc};
+    }
+    function layout(g){
+      G = g;
+      var avail = g.H - g.top - g.bottomPad, vw = D.vw || D.base[0];   // vw: how much of a tall painting's width a phone shows
+      sc = Math.min(g.W/vw, avail*1.4/(D.vw ? vw : D.base[1]));
+      ox = g.cx - O[0]*sc; oy = g.cy - O[1]*sc;
+      var ph = D.base[1]*sc;                              // a painting taller than the screen covers it, junction kept centred
+      if(ph >= g.H){ oy = Math.min(0, Math.max(g.H - ph, oy)); }
+      var pw = D.base[0]*sc;
+      if(pw >= g.W){ ox = Math.min(0, Math.max(g.W - pw, ox)); }
+      shadow = null;
+    }
+    function unit(){ return Math.hypot(az[0], az[1])*sc; }
+    /* The painting's edge colours, for the band above and below it on a screen taller than it. */
+    function edges(){
+      if(edgeTop) return;
+      edgeTop = '#d9cfc4'; edgeBot = '#cfc2b6';
+      try {
+        var cv = document.createElement('canvas'); cv.width = 16; cv.height = 16;
+        var x = cv.getContext('2d'); x.drawImage(E.img, 0, 0, 16, 16);
+        var d = x.getImageData(0, 0, 16, 16).data;
+        var row = function(r){ var s = [0, 0, 0], i; for(i = 0; i < 16; i++){ s[0] += d[(r*16 + i)*4]; s[1] += d[(r*16 + i)*4 + 1]; s[2] += d[(r*16 + i)*4 + 2]; }
+          return 'rgb(' + Math.round(s[0]/16) + ',' + Math.round(s[1]/16) + ',' + Math.round(s[2]/16) + ')'; };
+        edgeTop = row(0); edgeBot = row(15);
+      } catch(e){}
+    }
+    /* On a screen taller (or wider) than the painting, a soft out-of-focus copy of the same scene
+       fills the rest, and the painting's edges melt into it. */
+    function paintBg(c){
+      edges();
+      var W = G.W, H = G.H, pw = D.base[0]*sc, ph = D.base[1]*sc, x0 = ox, y0 = oy;
+      var gap = y0 > 0.5 || y0 + ph < H - 0.5 || x0 > 0.5 || x0 + pw < W - 0.5;
+      if(!gap){ c.drawImage(E.img, x0, y0, pw, ph); return; }
+      var g1 = c.createLinearGradient(0, 0, 0, H);
+      g1.addColorStop(0, edgeTop); g1.addColorStop(1, edgeBot);
+      c.fillStyle = g1; c.fillRect(0, 0, W, H);
+      var big = Math.max(W/D.base[0], H/D.base[1])*1.08, bw = D.base[0]*big, bh = D.base[1]*big;
+      c.save();
+      c.globalAlpha = 0.85;
+      if('filter' in c) c.filter = 'blur(' + Math.round(Math.max(8, W*0.035)) + 'px) saturate(.85) brightness(.94)';
+      c.drawImage(E.img, (W - bw)/2, Math.min(0, Math.max(H - bh, G.cy - O[1]*big)), bw, bh);
+      c.restore();
+      // the sharp painting, its top and bottom faded out so no hard line shows
+      var dpr = (c.getTransform ? c.getTransform().a : 1) || 1, fade = Math.min(40, ph*0.09);
+      try {
+        var cv = document.createElement('canvas'); cv.width = Math.ceil(pw*dpr); cv.height = Math.ceil(ph*dpr);
+        var x = cv.getContext('2d'); x.scale(dpr, dpr);
+        x.drawImage(E.img, 0, 0, pw, ph);
+        x.globalCompositeOperation = 'destination-in';
+        var m = x.createLinearGradient(0, 0, 0, ph);
+        m.addColorStop(0, y0 > 0.5 ? 'rgba(0,0,0,0)' : '#000'); m.addColorStop(fade/ph, '#000');
+        m.addColorStop(1 - fade/ph, '#000'); m.addColorStop(1, y0 + ph < H - 0.5 ? 'rgba(0,0,0,0)' : '#000');
+        x.fillStyle = m; x.fillRect(0, 0, pw, ph);
+        c.drawImage(cv, x0, y0, pw, ph);
+      } catch(e){ c.drawImage(E.img, x0, y0, pw, ph); }
+    }
+
+    /* ---------- vehicles ---------- */
+    function axes(dir){ return dir === 'N' || dir === 'S' ? {h:az, s:ax} : {h:ax, s:az}; }
+    function lenFor(car){ return car.amb ? 1.08 : opts.lenOf(car); }
+    function pose(car){
+      var w = opts.worldOf(car), g = project(w.x, w.z, 0), A = axes(car.dir), L = lenFor(car), Wd = 0.58;
+      var fw = (Math.abs(A.h[0])*L + Math.abs(A.s[0])*Wd)*sc, fh = (Math.abs(A.h[1])*L + Math.abs(A.s[1])*Wd)*sc;
+      var key = car.amb ? 'amb' : car.kind === 'bus' ? 'bus' : car.kind === 'truck' ? 'truck' : 'car_' + CARS[(car.col || 0) % CARS.length];
+      var back = car.dir === 'S' || car.dir === 'E';           // driving away: the back view, when the sheet has it
+      var r = (back && VEH.r['r_' + key]) || VEH.r['f_' + key], dw = fw, dh = r[3]*dw/r[2];
+      return {g:g, w:w, A:A, L:L, Wd:Wd, r:r, dw:dw, dh:dh, bot:g.y + fh/2, d:w.x + w.z,
+              mirror:car.dir === 'W' || car.dir === 'E', back:back};
+    }
+    /* Shadows that sit the vehicles on the painted road, lit like Don's paintings (soft light from the
+       upper left): a dark contact shadow right under the body, and a softer shadow cast a little toward
+       the lower right. Each heading and length is drawn once per layout into a small picture, blurred
+       with the canvas shadow (fast and available everywhere), then reused every frame. */
+    var CAST = [0.8, 0.22];                               // where the roof's shadow lands, in lane units (x, z)
+    function shadowPic(c, P){
+      var key = (P.A.h === az ? 'z' : 'x') + P.L;
+      if(!shadow) shadow = {};
+      if(shadow[key]) return shadow[key];
+      var dpr = (c.getTransform ? c.getTransform().a : 1) || 1, k = sc*dpr, u = up*k;
+      var h = P.A.h, sd = P.A.s, L = P.L, Wd = P.Wd;
+      function pt(f, wdt, dx, dz){                        // a ground point: along the heading, across it, then shifted
+        return [(h[0]*f + sd[0]*wdt + ax[0]*dx + az[0]*dz)*k, (h[1]*f + sd[1]*wdt + ax[1]*dx + az[1]*dz)*k];
+      }
+      function quad(fl, fw, dx, dz){ return [pt(-fl, -fw, dx, dz), pt(fl, -fw, dx, dz), pt(fl, fw, dx, dz), pt(-fl, fw, dx, dz)]; }
+      var base = quad(L*0.56, Wd*0.6, 0.05, 0.02), roof = quad(L*0.4, Wd*0.38, CAST[0], CAST[1]);
+      var core = quad(L*0.5, Wd*0.5, 0.05, 0.02);
+      var all = base.concat(roof), pad = Math.ceil(u*0.5), x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      all.forEach(function(q){ x0 = Math.min(x0, q[0]); y0 = Math.min(y0, q[1]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); });
+      var cv = document.createElement('canvas'), W = Math.ceil(x1 - x0) + pad*2, H = Math.ceil(y1 - y0) + pad*2;
+      cv.width = W; cv.height = H;
+      var x = cv.getContext('2d'), FAR = W + 50;
+      function blob(pts, col, blur, hull){
+        if(hull){                                         // the outline around both the base and the roof's shadow
+          var P2 = pts.slice().sort(function(p, q){ return p[0] - q[0] || p[1] - q[1]; }), lo = [], hi = [], cr = function(o, p, q){ return (p[0] - o[0])*(q[1] - o[1]) - (p[1] - o[1])*(q[0] - o[0]); };
+          P2.forEach(function(p){ while(lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); });
+          P2.slice().reverse().forEach(function(p){ while(hi.length > 1 && cr(hi[hi.length - 2], hi[hi.length - 1], p) <= 0) hi.pop(); hi.push(p); });
+          pts = lo.slice(0, -1).concat(hi.slice(0, -1));
+        }
+        x.save();
+        x.shadowColor = col; x.shadowBlur = blur; x.shadowOffsetX = FAR;   // only the blurred shadow lands on the picture
+        x.fillStyle = '#000'; x.beginPath();
+        pts.forEach(function(q, i){ var X = q[0] - x0 + pad - FAR, Y = q[1] - y0 + pad; if(i) x.lineTo(X, Y); else x.moveTo(X, Y); });
+        x.closePath(); x.fill(); x.restore();
+      }
+      blob(all, 'rgba(46,28,36,.36)', u*0.2, true);       // the soft cast shadow, toward the lower right
+      blob(base, 'rgba(38,22,28,.36)', u*0.1);            // ambient shade around the body
+      blob(core, 'rgba(26,14,18,.5)', u*0.04);           // the contact shadow where the wheels meet the road
+      return (shadow[key] = {cv:cv, ox:(x0 - pad)/dpr, oy:(y0 - pad)/dpr, w:W/dpr, h:H/dpr});
+    }
+    /* Where the wheels and bumper meet the road: the vehicle's own outline, its lower part only,
+       nudged down a touch and blurred, so a thin dark line sits right under what touches the ground. */
+    function contactPic(c, P){
+      var dpr = (c.getTransform ? c.getTransform().a : 1) || 1, r = P.r;
+      var key = 'c' + r.join('_') + (P.mirror ? 'm' : '') + Math.round(P.dw*dpr);
+      if(!shadow) shadow = {};
+      if(shadow[key]) return shadow[key];
+      var w = P.dw*dpr, h = P.dh*dpr, b = Math.max(2, up*sc*dpr*0.05), pad = Math.ceil(b*3 + 2);
+      var cv = document.createElement('canvas'); cv.width = Math.ceil(w) + pad*2; cv.height = Math.ceil(h) + pad*2;
+      var x = cv.getContext('2d'), FAR = cv.width + 50;
+      x.save();
+      x.beginPath(); x.rect(0, pad + h*0.6, cv.width, cv.height); x.clip();      // only the lowest 40% of the vehicle
+      x.shadowColor = 'rgba(26,14,18,.75)'; x.shadowBlur = b; x.shadowOffsetX = FAR;
+      x.translate(pad - FAR + w/2, pad);
+      if(P.mirror) x.scale(-1, 1);
+      x.drawImage(VEH.img, r[0], r[1], r[2], r[3], -w/2, 0, w, h);
+      x.restore();
+      return (shadow[key] = {cv:cv, pad:pad/dpr, w:cv.width/dpr, h:cv.height/dpr});
+    }
+    function drawContact(c, P){
+      if(!P.c) return;
+      var S = contactPic(c, P), u = up*sc;
+      c.drawImage(S.cv, P.g.x - P.dw/2 - S.pad + u*0.03, P.c - P.dh/2 - S.pad + u*0.055, S.w, S.h);
+    }
+    function drawShadow(c, P, a){
+      var S = shadowPic(c, P);
+      if(a < 1){ c.save(); c.globalAlpha = a; }
+      c.drawImage(S.cv, P.g.x + S.ox, P.g.y + S.oy, S.w, S.h);
+      if(a < 1) c.restore();
+    }
+    function drawOne(c, car, P, t){
+      var r = P.r, dw = P.dw, dh = P.dh, cy = P.bot - dh*0.5 + dh*0.03;
+      var bob = car.state === 'run' && car.v > 0.05 ? Math.sin(t*22 + car.i*1.7)*0.6 : 0;
+      if(car.state === 'run'){ P.c = cy + bob; drawContact(c, P); }
+      c.save();
+      c.translate(P.g.x, cy + bob);
+      if(car.state === 'wreck'){
+        var k = 0.7 - car.wreckT;
+        c.rotate((car.i % 2 ? 1 : -1)*k*1.6);
+        if(car.wreckT < 0.25) c.globalAlpha = Math.max(0, car.wreckT/0.25);
+      }
+      if(car.bumpT > 0) c.scale(1.04, 0.94);
+      if(P.mirror) c.scale(-1, 1);
+      c.drawImage(VEH.img, r[0], r[1], r[2], r[3], -dw/2, -dh/2, dw, dh);
+      c.restore();
+    }
+    function drawLayer(c, n){
+      var im = E.layers[n], R = D.L[n];
+      if(im) c.drawImage(im, ox + R[0]*sc, oy + R[1]*sc, R[2]*sc, R[3]*sc);
+    }
+    /* Shadows, then the vehicles behind the junction's middle, then the left and right corners'
+       cut-outs over them, then the nearer vehicles, then the near corner over everything. */
+    function drawCars(c, cars, t){
+      var list = [], i;
+      for(i = 0; i < cars.length; i++){
+        var k = cars[i];
+        if(k.state === 'run' || k.state === 'wreck') list.push({car:k, P:pose(k)});
+      }
+      list.sort(function(a, b){ return a.P.d - b.P.d; });
+      for(i = 0; i < list.length; i++){
+        var k2 = list[i].car;
+        if(k2.state === 'run') drawShadow(c, list[i].P, 1);
+        else if(k2.state === 'wreck' && k2.wreckT > 0.25) drawShadow(c, list[i].P, 0.6);
+      }
+      for(i = 0; i < list.length; i++) if(list[i].P.d < 0) drawOne(c, list[i].car, list[i].P, t);
+      drawLayer(c, 'left'); drawLayer(c, 'right');
+      for(i = 0; i < list.length; i++) if(list[i].P.d >= 0) drawOne(c, list[i].car, list[i].P, t);
+      drawLayer(c, 'bottom');
+      var m = window.Places && window.Places.mood && window.Places.mood(), tint = m && TINT[m.id];
+      if(tint){ c.fillStyle = tint; c.fillRect(0, 0, G.W, G.H); }
+    }
+    /* Where a vehicle shows: the middle of its picture (for taps, rings and effects). */
+    function posOf(car){
+      var P = pose(car);
+      return {x:P.g.x, y:P.bot - P.dh*0.5};
+    }
+    /* Just above a vehicle's roof, lifted by extra (in lane units). */
+    function topOf(car, extra){
+      var P = pose(car);
+      return {x:P.g.x, y:P.bot - P.dh - (extra || 0)*up*sc};
+    }
+    /* Which way a vehicle on this approach moves across the screen, as an angle. */
+    function angleOf(dir){
+      var v = dir === 'N' ? az : dir === 'S' ? [-az[0], -az[1]] : dir === 'W' ? ax : [-ax[0], -ax[1]];
+      return Math.atan2(v[1], v[0]);
+    }
+    return {id:id, season:D.season, layout:layout, unit:unit, paintBg:paintBg, drawCars:drawCars, posOf:posOf, topOf:topOf,
+            angleOf:angleOf, project:project};
+  }
+
+  window.TrafficArt = {force:null, ordinal:null, SCENES:SCENES, load:load, ready:ready, sceneFor:sceneFor, warm:warm, view:view, loadVeh:loadVeh,
+                       why:why, note:note, state:function(id){ var E = cache[id]; return E ? (E.ok ? 'ok' : E.bad ? 'bad' : 'loading') : 'not asked'; }};
+})();
+</script>
+<script>
 /* Downtown Rush: a four-way Montréal intersection with no working lights.
 
    Rules:
@@ -9117,13 +9468,24 @@ window.SyrupLogic = (function(){
        old 3D junction used to stand in for the whole level when it was late. Nothing moves and no
        clock runs while it opens; only if it has not come after 8 seconds (or cannot) does the 3D
        junction play instead. */
-    var artFail = false, artHeld = 0, artTold = false;
-    function artPending(){ return !!(TA && artId && !art && !artFail && artHeld < 12); }
+    var artFail = false, artHeld = 0, artTold = false, artTried = [];
+    /* (v72) Only Don's paintings: the old 3D and flat junctions are gone. A painting that will not
+       open is swapped for another one (this season's first, then any), and the level waits for it. */
+    function artPending(){ return !!(TA && artId && !art); }
+    function nextPainting(){
+      artTried.push(artId);
+      var ids = Object.keys(TA.SCENES), sn = C.seasonId ? C.seasonId() : '';
+      var left = ids.filter(function(id){ return artTried.indexOf(id) < 0; });
+      left.sort(function(a, b){ return ((TA.SCENES[b].season === sn) - (TA.SCENES[a].season === sn)) || ((!!TA.SCENES[b].vw) - (!!TA.SCENES[a].vw)); });
+      if(!left.length) return false;
+      artId = left[0]; artWait = false; artFail = false; artHeld = 0;
+      return true;
+    }
     /* (v71) If the 3D junction has to stand in, say why, on screen and in the feedback report. */
     function tellFallback(){
       if(artTold || art || !TA || !artId) return;
       artTold = true;
-      var w = (TA.why || []).slice(-2).join(' / ') || (artHeld >= 12 ? 'still opening after 12 s (' + (TA.state ? TA.state(artId) : '') + ')' : TA.state ? TA.state(artId) : '');
+      var w = (TA.why || []).slice(-2).join(' / ') || (TA.state ? TA.state(artId) : '');
       if(window.__detourLog) try{ window.__detourLog('jx', {id:artId, why:w}); }catch(e){}
       if(api.toast) api.toast('Street painting did not open: ' + w);
     }
@@ -9144,23 +9506,19 @@ window.SyrupLogic = (function(){
       G.box = G.unit*BOX;
       art = null;
       if(TA && artId){
-        if(TA.ready(artId)){ try { art = TA.view(artId, {worldOf:worldOf, lenOf:lenOf}); art.layout(G); G.unit = art.unit(); } catch(e){ art = null; artFail = true; if(TA.note) TA.note('view ' + artId + ': ' + (e && e.message)); } }
+        if(TA.ready(artId)){ try { art = TA.view(artId, {worldOf:worldOf, lenOf:lenOf}); art.layout(G); G.unit = art.unit(); }
+          catch(e){ art = null; if(TA.note) TA.note('view ' + artId + ': ' + (e && e.message)); if(nextPainting()){ layout(G); return; } artFail = true; } }
         else if(!artWait){
           artWait = true;
           // the pictures usually come in before the first car reaches the junction: switch then
           TA.load(artId, function(ok){
-            if(!ok) artFail = true;
-            if(G && !S.over && S.time < 4 && !S.cars.some(function(k){ return k.held; })){ layout(G); if(api.repaint) api.repaint(); }
+            if(!ok && !nextPainting()) artFail = true;
+            if(G && !S.over){ layout(G); if(api.repaint) api.repaint(); }
           });
         }
       }
       if(view3d){ view3d.dispose(); view3d = null; }
-      if(art || artPending()) return;
-      tellFallback();
-      if(window.Kit3D && window.Kit3D.available()){
-        try { view3d = window.Kit3D.trafficView(G, S.cars, lenOf, headingOf, BOX + TL.LANE_IN - 0.9); }
-        catch(e){ view3d = null; }
-      }
+      if(!art && artFail) tellFallback();
     }
     function use3d(){ return !art && view3d && window.Kit3D.available(); }
     /* Screen position, in game units, for taps and effects. */
@@ -9216,7 +9574,7 @@ window.SyrupLogic = (function(){
       C.stepSnow(flakes, dt, G.W, G.H);
       if(artPending()){                          // the painting is still opening: hold everything
         artHeld += dt;
-        if(!artPending()){ layout(G); if(api.repaint) api.repaint(); }
+        if(artHeld > 10 && !artFail && TA && TA.state && TA.state(artId) === 'loading' && artTried.indexOf(artId) < 0 && nextPainting()){ layout(G); if(api.repaint) api.repaint(); }
         return;
       }
       stepFx(dt);
@@ -10225,7 +10583,7 @@ window.SyrupLogic = (function(){
 
     inst.layout = layout; inst.paintStatic = paintStatic; inst.update = update; inst.draw = draw;
     inst.down = down; inst.booster = booster; inst.boosterState = boosterState; inst.hud = hud;
-    inst.dispose = function(){ comp = [null, null]; };
+    inst.dispose = function(){ comp = [null, null]; TINTED = {}; FLIPPED = {}; CAPS = {}; };      // free the street's pictures when the level ends
     inst.__S = S; inst.__hitBox = hitBox; inst.__edits = level.edits; inst.__level = level;
     inst.__is3d = function(){ return false; }; inst.__label = labelFor; inst.__tapPoint = tapPoint;
     inst.canEase = true;
@@ -16787,6 +17145,7 @@ window.SyrupLogic = (function(){
         var T = S.anim.T;
         if(to[0] === 'o'){ C.snd('turn', .3, 1.4, T*0.1); C.snd('turn', .3, 1.25, T*0.9); }
         if(from !== 'p'){ C.snd('pop', .55, 0.7, T*0.2); C.snd('clay_pick', .45, 0.9, T*0.92); }
+        if(to[0] === 'b'){ C.snd('pop', .45, 0.85, T*0.15); C.snd('clay_pick', .4, 1.05, T*0.95); }     // the other bottle's cork too
         if(!C.snd('pour', .75, 1.05/(T*0.46), T*0.32)) C.sfx.liftTone();
       } else C.sfx.liftTone();
       api.refresh();
@@ -16970,7 +17329,10 @@ window.SyrupLogic = (function(){
           while(add >= 1){ layers.push(a.k); add -= 1; }
           if(add > 0.02) prt = {k:a.k, u:add};
         }
-        drawVessel(c, 'bottle', layers, prt, box, 0);
+        // (v72) a bottle being poured into opens too: its cork comes out, stands on the shelf at its foot, and goes back in
+        var tcork = !!(a && a.to === id && u >= 0.12 && u < 0.96);
+        drawVessel(c, 'bottle', layers, prt, box, 0, null, null, tcork);
+        if(tcork) drawShelfCork(c, box, u);
         if(S.sel === id) ring(c, box, '#ffd34d');
         else if(S.sel && SL.amount(S.s, S.sel, id)) ring(c, box, '#3ee07a');
         if(S.hintMove && (S.hintMove[0] === id || S.hintMove[1] === id)) ring(c, box, S.hintMove[0] === id ? '#ffd34d' : '#3ee07a');
@@ -17012,6 +17374,19 @@ window.SyrupLogic = (function(){
       c.save(); c.strokeStyle = col; c.globalAlpha = 0.55 + 0.35*Math.sin(S.time*5); c.lineWidth = 3; c.setLineDash([8, 6]); c.lineDashOffset = -S.time*30;
       C.rrect(c, b.x - 6, b.y - 6, b.w + 12, b.h + 12, 12); c.stroke(); c.restore();
     }
+    function drawShelfCork(c, box, u){
+      var cp = corkPic(); if(!cp) return;
+      var cw = (CORK[2] - CORK[0])*box.w, ch = CORK[3]*box.h;
+      var top = {x:box.x + (CORK[0] + CORK[2])/2*box.w, y:box.y + CORK[3]/2*box.h, a:0, lift:2};
+      var park = {x:box.x + box.w*0.86, y:box.y + box.h - ch*0.5 - 1, a:0, lift:3}, k;
+      var p = park;
+      if(u < 0.26){ k = C.easeInOut((u - 0.12)/0.14);
+        p = {x:top.x + (park.x - top.x)*k, y:top.y + (park.y - top.y)*k - Math.sin(k*Math.PI)*box.h*0.25, a:k*6.283, lift:2 + Math.sin(k*Math.PI)*16 + k}; }
+      else if(u >= 0.84){ k = C.easeInOut((u - 0.84)/0.12);
+        p = {x:park.x + (top.x - park.x)*k, y:park.y + (top.y - park.y)*k - Math.sin(k*Math.PI)*box.h*0.2, a:-k*3.1416*2, lift:3 + Math.sin(k*Math.PI)*14 - k}; }
+      if(C.drawLit) C.drawLit(c, cp, p.x, p.y, cw, ch, {rot:p.a, lift:p.lift, shade:0.6});
+      else { c.save(); c.translate(p.x, p.y); c.rotate(p.a); c.drawImage(cp, -cw/2, -ch/2, cw, ch); c.restore(); }
+    }
     function drawPouring(c, a, u){
       var home = vesselBox(a.from), m = mouthXY(a.to), v = VES.bottle;
       var ang = 1.62, mxl = (v.mouth[0] - 0.5)*home.w, myl = (v.mouth[1] - 0.5)*home.h;     // tipped just past level, as a real pour needs (v66)
@@ -17033,6 +17408,7 @@ window.SyrupLogic = (function(){
       function onBottle(){ return {x:cx + clx*Math.cos(rot) - cly*Math.sin(rot), y:cy + clx*Math.sin(rot) + cly*Math.cos(rot), a:rot, lift:2}; }
       // stood on the counter, just left of the customer's jug (where the jugs stand)
       var park = {x:C.clamp(m.x - G.jw*0.55 - cw*0.6, cw, G.W - cw), y:G.counter + G.jh*0.12 - ch*0.5 - 1, a:0, lift:3};
+      if(a.to[0] === 'b') park = {x:home.x + home.w*0.5, y:home.y + home.h - ch*0.5 - 1, a:0, lift:3};   // bottle to bottle: it waits on the shelf where its bottle stood
       var cork = null, nocork = u >= 0.16 && u < 0.96;
       if(!nocork) cork = null;
       else if(u < 0.3){ var e1 = C.easeInOut((u - 0.16)/0.14), b0 = onBottle();
@@ -17239,7 +17615,7 @@ window.SyrupLogic = (function(){
     inst.layout = layout; inst.paintStatic = paintStatic; inst.update = update; inst.draw = draw;
     inst.down = down; inst.pointer = pointer; inst.booster = booster; inst.boosterState = boosterState; inst.hud = hud;
     inst.continueAfterLoss = function(){ undo(); };
-    inst.state = S;
+    inst.state = S; inst.__pour = function(f, t){ pour(f, t); };
     inst.where = function(id){ var b = G && vesselBox(id); return b ? {x:b.x + b.w/2, y:b.y + b.h/2} : null; };   // for the automated player
     inst.nextMove = function(){ var sol = SL.solve(S.s, SL.mulberry32(7), 30); return sol && sol[0]; };
 
@@ -19617,7 +19993,7 @@ window.SyrupLogic = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 71;
+  var APP_VERSION = 72;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
