@@ -1233,6 +1233,9 @@ button:focus-visible{ outline-color:var(--pp-lav-ink); }
 .xbtn.painted{ background:none; border:0; box-shadow:none; width:44px; height:44px; top:10px; right:6px; overflow:visible; }
 .xbtn.painted img{ width:44px; height:44px; display:block; filter:drop-shadow(0 2px 2px rgba(40,30,60,.2)); }
 .xbtn.painted:active{ box-shadow:none; transform:translateY(2px) scale(.96); }
+/* v66: a popup's title ribbon stays inside the popup (it used to reach past both sides, with folded tails) */
+.card h2, .card h1{ margin-left:-4px !important; margin-right:-4px !important; }
+.card h2::before, .card h2::after, .card h1::before, .card h1::after{ display:none !important; }
 </style>
 <script src="lib/three.min.js"></script>
 <script src="lib/GLTFLoader.js"></script>
@@ -16347,8 +16350,7 @@ window.SyrupLogic = (function(){
   var PEOPLE = ['nb_gran', 'nb_teen', 'nb_dad', 'nb_rain', 'nb_cap', 'nb_kid', 'nb_nurse', 'nb_student', 'nb_rink', 'nb_owner', 'nb_baker',
                 'nb_cyclist', 'nb_grandpa', 'nb_lady', 'nb_boy', 'nb_musician', 'nb_berries', 'nb_chef', 'nb_scarf', 'nb_painter', 'nb_mail', 'nb_dog', 'nb_plaid'];
   var PRE = ['sy_bg', 'sy_bottle', 'sy_jug', 'sy_jug_body', 'sy_jug_handle', 'sy_shelf', 'sy_evap', 'sy_frost', 'sy_snowtray', 'sy_taffy', 'sy_stick', 'sy_logs', 'sy_bucket',
-             'sy_sun', 'sy_leaf', 'sy_tree', 'sy_moon', 'sy_drop'].concat(PEOPLE)
-            .concat([0, 1, 2, 3, 4].reduce(function(o, k){ return o.concat(['sy_ploop' + k, 'sy_pland' + k, 'sy_pround' + k, 'sy_ptear' + k]); }, []));
+             'sy_sun', 'sy_leaf', 'sy_tree', 'sy_moon', 'sy_drop'].concat(PEOPLE);
   function img(n){ return C.uiImg(n); }
   function preload(){ PRE.forEach(img); }
   // v65: the game's own sounds (C.snd plays from Détour's sound pack); the old tone if it has not arrived yet
@@ -16378,14 +16380,15 @@ window.SyrupLogic = (function(){
     if(want){                                    // a customer's jug: what it still wants, faint, each with its symbol
       var G2 = document.createElement('canvas'); G2.width = W; G2.height = H;
       var g2 = G2.getContext('2d');
+      var lx0 = W*0.15, lx1 = W*0.85, lr = Math.min(band*0.32, W*0.06);         // a label inside the jar, clear of its edges (v66)
       for(var wi = layers.length + (part ? 1 : 0); wi < want.length; wi++){
         var wy1 = by1 - wi*band;
-        g2.globalAlpha = 0.5; g2.fillStyle = KIND[want[wi]].f; g2.fillRect(bx0, wy1 - band + 1, bx1 - bx0, band - 2);
+        g2.globalAlpha = 0.55; g2.fillStyle = KIND[want[wi]].f; C.rrect(g2, lx0, wy1 - band + 2, lx1 - lx0, band - 4, lr); g2.fill();
       }
       g2.globalAlpha = 1; g2.globalCompositeOperation = 'destination-in'; g2.drawImage(sp, 0, 0, W, H);
       c.drawImage(G2, 0, 0);
       for(wi = layers.length + (part ? 1 : 0); wi < want.length; wi++){
-        var ws = img(KIND[want[wi]].st), wsz = Math.min(band*0.84, (bx1 - bx0)*0.34);
+        var ws = img(KIND[want[wi]].st), wsz = Math.min(band*0.78, (lx1 - lx0)*0.36);
         if(ws){ c.globalAlpha = 0.95; c.drawImage(ws, (bx0 + bx1)/2 - wsz/2, by1 - wi*band - band/2 - wsz/2, wsz, wsz); c.globalAlpha = 1; }
       }
     }
@@ -16430,7 +16433,10 @@ window.SyrupLogic = (function(){
       });
     }
     if(++CN > 60){ CACHE = {}; CN = 0; }
-    if(!part) CACHE[key] = cv;
+    // kept for reuse only once every little symbol has arrived (before v66 a jug drawn before its
+    // symbols loaded stayed blank until its first pour)
+    var ready = KIND.every(function(k){ return img(k.st); }) && img('sy_frost');
+    if(!part && ready) CACHE[key] = cv;
     return cv;
   }
 
@@ -16702,7 +16708,7 @@ window.SyrupLogic = (function(){
           var jb = VES.jug.body, band = (jb[3] - jb[1])*bx.h/CAP, nf = st.f[i] + (part ? Math.ceil(part.u) : 0);
           if(nf < CAP){
             c.save(); c.strokeStyle = 'rgba(255,255,255,' + (.55 + .4*Math.sin(S.time*5)) + ')'; c.lineWidth = 2;
-            C.rrect(c, bx.x + bx.w*(jb[0] + 0.06), bx.y + jb[3]*bx.h - (nf + 1)*band + 1, bx.w*(jb[2] - jb[0] - 0.12), band - 2, 5); c.stroke(); c.restore();
+            C.rrect(c, bx.x + bx.w*0.13, bx.y + jb[3]*bx.h - (nf + 1)*band + 1, bx.w*0.74, band - 2, Math.min(band*0.34, bx.w*0.07)); c.stroke(); c.restore();
           }
         }
         if(S.sel && SL.amount(S.s, S.sel, 'o' + i)) ring(c, bx, '#3ee07a');
@@ -16769,9 +16775,9 @@ window.SyrupLogic = (function(){
     }
     function drawPouring(c, a, u){
       var home = vesselBox(a.from), m = mouthXY(a.to), v = VES.bottle;
-      var ang = 1.15, mxl = (v.mouth[0] - 0.5)*home.w, myl = (v.mouth[1] - 0.5)*home.h;
+      var ang = 1.62, mxl = (v.mouth[0] - 0.5)*home.w, myl = (v.mouth[1] - 0.5)*home.h;     // tipped just past level, as a real pour needs (v66)
       var rmx = mxl*Math.cos(ang) - myl*Math.sin(ang), rmy = mxl*Math.sin(ang) + myl*Math.cos(ang);
-      var px = m.x - 8 - rmx, py = m.y - 58 - rmy;
+      var px = m.x - 8 - rmx, py = m.y - Math.max(70, G.jh*0.85) - rmy;      // held up high: the syrup has room to fall, and the face stays in view
       var hx = home.x + home.w/2, hy = home.y + home.h/2, cx, cy, rot, go;
       if(u < 0.3){                                             // to the pouring spot: from home, or from where the finger let go
         var k0 = C.easeInOut(u/0.3), sx = a.start ? a.start.x : hx, sy = a.start ? a.start.y : hy;
@@ -16800,48 +16806,83 @@ window.SyrupLogic = (function(){
       if(cp){ if(C.drawLit) C.drawLit(c, cp, cork.x, cork.y, cw, ch, {rot:cork.a, lift:cork.lift, shade:0.6});
         else { c.save(); c.translate(cork.x, cork.y); c.rotate(cork.a); c.drawImage(cp, -cw/2, -ch/2, cw, ch); c.restore(); } }
       if(u > 0.32 && u < 0.9){
-        var sx = cx + rmx*go/1, sy = cy + rmy*go/1;
-        drawStream(c, {x:sx, y:sy}, a, u, m);
+        var sx = cx + rmx*go/1, sy = cy + rmy*go/1, lipW = home.w*0.3;
+        // syrup leaves over the lower edge of the mouth, a little outward, and falls; the last drop falls
+        // from where the lip was, even while the bottle heads home
+        var lip = {x:sx + Math.cos(rot)*lipW*0.42, y:sy + Math.sin(rot)*lipW*0.42};
+        if(u <= 0.8) a.lip = lip; else lip = a.lip || lip;
+        drawStream(c, lip, a, u, m, {x:Math.sin(ang)*0.3, y:-Math.cos(ang)*0.3 + 1}, Math.max(7, home.w*0.16));
       }
     }
     /* The syrup as a thick rope of clay: lumps that roll down it, a darker edge, a shine down one side,
        the plasticine's grain, and a soft blob where it lands (v65). */
     function mixHex(hex, to, f){ var a = parseInt(hex.slice(1), 16), b = parseInt(to.slice(1), 16), o = [16, 8, 0].map(function(sh){ var x = (a >> sh) & 255, y = (b >> sh) & 255; return Math.round(x + (y - x)*f); });
       return 'rgb(' + o.join(',') + ')'; }
-    /* Don's clay syrup (sheet 61), tinted for each syrup: the falling rope repeats and rolls downward,
-       a drop leads it down at the start, it lands in a little pile in the jug's mouth, it thins and
-       lets go at the end, and one last drop follows (v66). */
-    function drawStreamPics(c, from, a, u, to){
-      var k = a.k, loop = img('sy_ploop' + k), land = img('sy_pland' + k), rnd = img('sy_pround' + k), tear = img('sy_ptear' + k);
-      if(!loop || !land || !rnd || !tear) return false;
-      var w = Math.max(9, G.bw*0.2), ex = to.x, ey = to.y + 1, dx = ex - from.x, dy = ey - from.y, len = Math.max(8, Math.hypot(dx, dy)), ang = Math.atan2(-dx, dy);
-      var g = C.clamp((u - 0.32)/0.07, 0, 1), f = C.clamp((u - 0.71)/0.07, 0, 1);
-      var landS = C.clamp((u - 0.37)/0.06, 0, 1)*(1 - C.clamp((u - 0.8)/0.06, 0, 1));
-      var jugW = G.jw || w*6, onPan = a.to === 'p';
-      if(landS > 0){                                           // the little pile in the mouth, swelling as it pours
-        var lw = (onPan ? w*3.2 : Math.min(w*3.6, jugW*0.5))*(0.55 + 0.45*landS)*(1 + 0.04*Math.sin(S.time*9)), kl = lw/land.width;
-        c.drawImage(land, ex - 220*kl, ey - 300*kl, land.width*kl, land.height*kl);
-      }
-      if(u < 0.79){
-        var lwid = 85, kc = w/lwid, Hs = loop.height*kc, Wd = loop.width*kc, off = (S.time*110) % Hs, y0 = len*f, y1 = len*g;
-        c.save(); c.translate(from.x, from.y); c.rotate(ang);
-        c.save(); c.beginPath(); c.rect(-Wd, y0, Wd*2, Math.max(0, y1 - y0)); c.clip();
-        for(var yy = y0 - Hs + off - Hs; yy < y1; yy += Hs - 1) c.drawImage(loop, -Wd/2, yy, Wd, Hs);
-        c.restore();
-        var rw = w*1.12; c.drawImage(rnd, -rw/2, y0 - rw*0.5, rw, rw*rnd.height/rnd.width);      // the rounded top, at the mouth or falling away
-        if(g < 1){ var tw = w*1.35, th = tw*tear.height/tear.width; c.drawImage(tear, -tw/2, y1 - th*0.7, tw, th); }   // leading the way down
-        c.restore();
-      } else {                                                 // one last drop after the pour
-        var q = C.clamp((u - 0.79)/0.09, 0, 1), tw2 = w*1.05, th2 = tw2*tear.height/tear.width;
-        c.save(); c.translate(from.x + dx*q*q, from.y + dy*q*q); c.drawImage(tear, -tw2/2, -th2/2, tw2, th2*(1 + q*0.25)); c.restore();
-      }
-      return true;
-    }
-    function drawStream(c, from, a, u, to){
+    /* The pour, drawn here rather than from pictures (v66): one smooth rope of syrup that leaves the lip
+       along the bottle, bends under its own weight and falls straight into the jug, thinning as it
+       speeds up. Round across (light on the left, shade on the right, a soft shine), the clay's grain,
+       a gentle wobble running down it. It reaches down with a rounded head at the start, lets go and
+       thins away at the end, then one last drop gathers on the lip and falls. It disappears into the
+       jug's mouth: no pool on top. */
+    function drawStream(c, from, a, u, to, dir, w0){
       to = to || mouthXY(a.to);
       if(u < 0.32 || u > 0.9) return;
-      if(drawStreamPics(c, from, a, u, to)) return;
-      if(u > 0.78) return;
+      dir = dir || {x:0.5, y:0.4}; w0 = w0 || Math.max(7, G.bw*0.17);
+      var col = KIND[a.k].f, hi = mixHex(col, '#fff7e6', 0.42), lo = mixHex(col, '#2a1406', 0.3), edge = mixHex(col, '#2a1406', 0.5);
+      var ex = to.x, ey = to.y + 2, L = Math.max(10, Math.hypot(ex - from.x, ey - from.y));
+      var dl = Math.hypot(dir.x, dir.y) || 1, d0 = {x:dir.x/dl, y:dir.y/dl};
+      var P0 = from, C1 = {x:from.x + d0.x*L*0.2, y:from.y + d0.y*L*0.2}, C2 = {x:ex, y:ey - L*0.4}, P1 = {x:ex, y:ey};
+      function at(t){ var m = 1 - t; return {x:m*m*m*P0.x + 3*m*m*t*C1.x + 3*m*t*t*C2.x + t*t*t*P1.x, y:m*m*m*P0.y + 3*m*m*t*C1.y + 3*m*t*t*C2.y + t*t*t*P1.y}; }
+      var g = C.clamp((u - 0.32)/0.08, 0, 1), f = C.clamp((u - 0.70)/0.08, 0, 1);    // how far it has reached; how far it has let go
+      var t0 = f, t1 = g;
+      c.save();
+      // no pool: the syrup goes into the jug, so everything is cut off at the jug's mouth (v67)
+      c.beginPath(); c.rect(-1e4, -1e4, 2e4, 1e4 + ey - 1); c.clip();
+      if(t1 > t0 + 0.01 && u < 0.79){
+        var N = 28, L1 = [], R1 = [], mid = [];
+        for(var i = 0; i <= N; i++){
+          var t = t0 + (t1 - t0)*i/N, p = at(t), q = at(Math.min(1, t + 0.01)), pp = at(Math.max(0, t - 0.01));
+          var tx = q.x - pp.x, ty = q.y - pp.y, tl = Math.hypot(tx, ty) || 1, nx = -ty/tl, ny = tx/tl;
+          var w = w0*(1.12 - 0.5*Math.sqrt(t));                                  // thick at the lip, thinner as it falls
+          if(f > 0) w *= C.clamp((t - t0)/0.18, 0.15, 1);                         // letting go: the top end thins away
+          if(t < 0.06) w *= 1 + (0.06 - t)*3;                                     // a little roll over the lip
+          var wob = Math.sin(t*10 - S.time*13)*0.9*t*(1 - t)*2;                   // a wobble running down it
+          p = {x:p.x + nx*wob, y:p.y + ny*wob}; mid.push({x:p.x, y:p.y, w:w, nx:nx, ny:ny});
+          L1.push({x:p.x + nx*w/2, y:p.y + ny*w/2}); R1.push({x:p.x - nx*w/2, y:p.y - ny*w/2});
+        }
+        var outline = function(){
+          c.beginPath(); c.moveTo(L1[0].x, L1[0].y);
+          for(var j = 1; j < L1.length; j++){ var mx = (L1[j - 1].x + L1[j].x)/2, my = (L1[j - 1].y + L1[j].y)/2; c.quadraticCurveTo(L1[j - 1].x, L1[j - 1].y, mx, my); }
+          var e1 = mid[mid.length - 1]; c.arc(e1.x, e1.y, e1.w/2, Math.atan2(e1.ny, e1.nx), Math.atan2(-e1.ny, -e1.nx), true);   // round at the bottom
+          for(j = R1.length - 1; j > 0; j--){ var mx2 = (R1[j].x + R1[j - 1].x)/2, my2 = (R1[j].y + R1[j - 1].y)/2; c.quadraticCurveTo(R1[j].x, R1[j].y, mx2, my2); }
+          var s0 = mid[0]; c.arc(s0.x, s0.y, s0.w/2, Math.atan2(-s0.ny, -s0.nx), Math.atan2(s0.ny, s0.nx), true);                   // and at the top
+          c.closePath();
+        };
+        // the leading head while it reaches down: a drop just a little fatter than the stream
+        var head = g < 1 ? mid[mid.length - 1] : null;
+        c.lineJoin = 'round';
+        outline(); c.strokeStyle = edge; c.lineWidth = 2; c.globalAlpha = 0.55; c.stroke(); c.globalAlpha = 1;
+        var minx = 1e9, maxx = -1e9; mid.forEach(function(m){ minx = Math.min(minx, m.x - m.w/2); maxx = Math.max(maxx, m.x + m.w/2); });
+        var sg = c.createLinearGradient(minx, 0, maxx, 0); sg.addColorStop(0, hi); sg.addColorStop(0.42, col); sg.addColorStop(1, lo);
+        outline(); c.fillStyle = sg; c.fill();
+        var gp = C.grainPattern ? C.grainPattern(c) : null; if(gp){ c.save(); c.globalAlpha = 0.28; c.fillStyle = gp; outline(); c.fill(); c.restore(); }
+        if(head){ var hr = head.w*0.62; c.fillStyle = edge; c.beginPath(); c.arc(head.x, head.y + 0.5, hr + 1, 0, 6.283); c.fill();
+          var hg = c.createRadialGradient(head.x - hr*0.35, head.y - hr*0.35, hr*0.1, head.x, head.y, hr); hg.addColorStop(0, hi); hg.addColorStop(0.55, col); hg.addColorStop(1, lo);
+          c.fillStyle = hg; c.beginPath(); c.arc(head.x, head.y, hr, 0, 6.283); c.fill(); }
+        // a soft shine down the left of the rope
+        c.strokeStyle = 'rgba(255,250,236,.5)'; c.lineCap = 'round'; c.lineWidth = Math.max(1.2, w0*0.16); c.beginPath();
+        var st2 = false; mid.forEach(function(m, j){ if(j < 2 || j > mid.length - 3) return; var x = m.x + m.nx*m.w*0.24, y = m.y + m.ny*m.w*0.24; if(!st2){ c.moveTo(x, y); st2 = true; } else c.lineTo(x, y); });
+        c.stroke();
+      }
+      if(u >= 0.78){                                           // the last drop: it gathers on the lip, then falls
+        var gq = C.clamp((u - 0.78)/0.05, 0, 1), fq = C.clamp((u - 0.83)/0.07, 0, 1), dr = w0*0.45*(0.4 + 0.6*gq);
+        var dx2 = from.x + (ex - from.x)*fq, dy2 = from.y + dr + (ey - from.y)*fq*fq;
+        c.fillStyle = edge; c.beginPath(); c.ellipse(dx2, dy2 + 0.5, dr + 1, dr*(1 + fq*0.35) + 1, 0, 0, 6.283); c.fill();
+        var dg = c.createRadialGradient(dx2 - dr*0.35, dy2 - dr*0.4, dr*0.1, dx2, dy2, dr*1.2); dg.addColorStop(0, hi); dg.addColorStop(0.6, col); dg.addColorStop(1, lo);
+        c.fillStyle = dg; c.beginPath(); c.ellipse(dx2, dy2, dr, dr*(1 + fq*0.35), 0, 0, 6.283); c.fill();
+      }
+      c.restore();
+      return;
       var col = KIND[a.k].f, dark = mixHex(col, '#2a1406', 0.32), light = mixHex(col, '#fff6e2', 0.5);
       var grow = Math.min(1, (u - 0.32)/0.06), fall = Math.min(1, (0.78 - u)/0.06);
       var w0 = Math.max(5, G.bw*0.15)*Math.min(grow, fall), N = 26, pts = [];
@@ -19337,7 +19378,7 @@ window.SyrupLogic = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 66;
+  var APP_VERSION = 67;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
