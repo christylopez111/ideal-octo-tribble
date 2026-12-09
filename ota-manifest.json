@@ -1,7 +1,7 @@
 {
- "version": 65,
+ "version": 66,
  "api": 1,
- "built": "2026-12-09T15:47:40.024Z",
+ "built": "2026-12-09T17:52:23.556Z",
  "files": {
   "assets/cars/Textures/colormap.png": {
    "sha": "f3622a03a20c6696065cae9cbe391351be873508af190c2ebd1d420c055787a5",
@@ -1855,6 +1855,14 @@
    "sha": "104cb2681d15065b41024dcc86c181227741d681a544bad54c99f38cc0630857",
    "size": 14798
   },
+  "assets/ui/sy_jug_body.webp": {
+   "sha": "02e79f2bde25af9df6641fb0040bf3fcc3e3aaa88fcfc101262254484507ed22",
+   "size": 11368
+  },
+  "assets/ui/sy_jug_handle.webp": {
+   "sha": "3afc347f19e355a9f8a2970a5593ba62889f0ab35984064742fbedff89bcc036",
+   "size": 6064
+  },
   "assets/ui/sy_leaf.webp": {
    "sha": "e020558332db9635c3e22147bef546d485dbc13c955a292ed11fb597ad19ac03",
    "size": 5232
@@ -1866,6 +1874,106 @@
   "assets/ui/sy_moon.webp": {
    "sha": "b070391587c9097a817a7a4cb365637e6f78d1ea5ebdbce0cd50a81eb8de890f",
    "size": 4340
+  },
+  "assets/ui/sy_pland0.webp": {
+   "sha": "18b0f494c88e271f96d9e467efd3b4202aeda0ff8406e52a8ee7dd20fbdaf4d8",
+   "size": 10208
+  },
+  "assets/ui/sy_pland1.webp": {
+   "sha": "f933b07ed93e40dc82ee9ce2c1189fc4cc1a18ed1d3cd17024f930e1682996f2",
+   "size": 9892
+  },
+  "assets/ui/sy_pland2.webp": {
+   "sha": "ba75b2bd44bf0f44731db0d55674bc11bfa656f61cfcaf6eaa1ed4ec966907d7",
+   "size": 8404
+  },
+  "assets/ui/sy_pland3.webp": {
+   "sha": "deefe8b9e5e0b3c1f93de54cee034d7fce710eee41e6373d74c3322743226ca8",
+   "size": 7016
+  },
+  "assets/ui/sy_pland4.webp": {
+   "sha": "382d0458da08a6322ad120dce59060b53500f2c7520058b482112df35fca90f6",
+   "size": 8228
+  },
+  "assets/ui/sy_ploop0.webp": {
+   "sha": "d085790b5c4a50ea6ca6d716d094bd6f9978c0df14b115426fecb9abd2b068ae",
+   "size": 4698
+  },
+  "assets/ui/sy_ploop1.webp": {
+   "sha": "37584389fc95f6b887150a687d8a391db685e5592c60f69a080eb0fc804a4cd9",
+   "size": 4214
+  },
+  "assets/ui/sy_ploop2.webp": {
+   "sha": "0066b7b102554e1b9dbb97efcf64b669660470cb9d18476dfddd1529b0b64b7a",
+   "size": 3338
+  },
+  "assets/ui/sy_ploop3.webp": {
+   "sha": "562d7831b86240ee1997c89f58f3d791fbff791f2ef3aeb2a67f3a4f0072e076",
+   "size": 2578
+  },
+  "assets/ui/sy_ploop4.webp": {
+   "sha": "4d7b192fe5411f5895c08a842d7b186cc9b34d160225d089b95c7775704a72c2",
+   "size": 4554
+  },
+  "assets/ui/sy_pround0.webp": {
+   "sha": "c108a525065c13352d728d3e67029cf5c181610b6465cf40d7760f2385b13094",
+   "size": 4210
+  },
+  "assets/ui/sy_pround1.webp": {
+   "sha": "317f76c78ef3f4c88f6fbb6ce7c24c8b643f6ebea98c985e811a200818fb5db7",
+   "size": 4048
+  },
+  "assets/ui/sy_pround2.webp": {
+   "sha": "5cea3217f5576085d1ec3ab3ed28c0f0dbe258fd35987338c4cb398aea37f115",
+   "size": 3518
+  },
+  "assets/ui/sy_pround3.webp": {
+   "sha": "af2108c3f5c91a3f8302b37729c13b1d25d22b19084e1fcd0ceafee4e9c7028f",
+   "size": 2814
+  },
+  "assets/ui/sy_pround4.webp": {
+   "sha": "9f2885e8c79cade77306ffafe72e7ea33048a2e49ef024979d3af3a9c2f5563a",
+   "size": 3604
+  },
+  "assets/ui/sy_ptear0.webp": {
+   "sha": "72fe3cd50f69433ab2a301a8190de810ef724623bfa5bd4f282a0a88623ed6b6",
+   "size": 5120
+  },
+  "assets/ui/sy_ptear1.webp": {
+   "sha": "f28e0157c145b718ba98408a024361e5aabb3eeabea79e8dba6e643d7b8264ce",
+   "size": 5002
+  },
+  "assets/ui/sy_ptear2.webp": {
+   "sha": "1f9166a6163fa9630729976b0204e55ebd1ca4b7d1869a1fb2d2806304cddb3e",
+   "size": 4350
+  },
+  "assets/ui/sy_ptear3.webp": {
+   "sha": "2208c3e7d952a55c6ccdda1a32574a9d6359b287d853c8dabe6f8cecbe9a989c",
+   "size": 3648
+  },
+  "assets/ui/sy_ptear4.webp": {
+   "sha": "c92057b7808b3d95cebc73398719d8e527f42d33dae59b44322e038de206d27b",
+   "size": 4486
+  },
+  "assets/ui/sy_ptop0.webp": {
+   "sha": "d700f7f09c28d0cbe5c6b0a77b1326df94a5ce0dafbbf4718f7d7779e9f36fff",
+   "size": 11464
+  },
+  "assets/ui/sy_ptop1.webp": {
+   "sha": "3c7b7abade7a918ac90795cce775fa1e9d8355c24fb13a5538eba88170d9b2cf",
+   "size": 10416
+  },
+  "assets/ui/sy_ptop2.webp": {
+   "sha": "dbfdbfdefe9e071c4e889baa3b4b0437fff1bf75306853d87db11926ba275732",
+   "size": 8242
+  },
+  "assets/ui/sy_ptop3.webp": {
+   "sha": "a1ace48a936bacab3d188ea5faa0c397feb130023f441bbb80d682ac1c2c997b",
+   "size": 6506
+  },
+  "assets/ui/sy_ptop4.webp": {
+   "sha": "555e4970a975342da8e2d892fcf9d555b964d804610304f83807ed027fdae896",
+   "size": 10000
   },
   "assets/ui/sy_shelf.webp": {
    "sha": "c64f93704536475dd5a75a967da413abe5e87c6b14e61da42df6b3224612f8dc",
@@ -1968,8 +2076,8 @@
    "size": 52548
   },
   "index.html": {
-   "sha": "6d18a0e42805797064386dd580bca519f83fc720eed9c580407499dde800d142",
-   "size": 1389144
+   "sha": "e4eaf14b94a43fc20dc308f795f30a16ad23d9a9d102f9a52909bf6f13182899",
+   "size": 1399159
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
