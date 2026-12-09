@@ -1,232 +1,907 @@
 {
- "v": 1,
- "id": "montreal-225",
- "about": "Détour! levels. Each entry is [game, how hard]: games are bus, metro, signs, traffic, run, plow, find; how hard is 1 to 40. Add entries at the end to add levels; the last one is the finale. Never remove entries.",
- "route": [
-  ["bus", 1],
-  ["metro", 1],
-  ["signs", 1],
-  ["traffic", 1],
-  ["run", 1],
-  ["plow", 1],
-  ["find", 1],
-  ["metro", 2],
-  ["bus", 3],
-  ["signs", 3],
-  ["traffic", 3],
-  ["plow", 5],
-  ["metro", 4],
-  ["run", 2],
-  ["find", 4],
-  ["signs", 5],
-  ["traffic", 4],
-  ["metro", 6],
-  ["bus", 5],
-  ["plow", 6],
-  ["signs", 6],
-  ["run", 3],
-  ["metro", 10],
-  ["find", 6],
-  ["bus", 6],
-  ["signs", 7],
-  ["plow", 7],
-  ["find", 7],
-  ["traffic", 5],
-  ["bus", 7],
-  ["traffic", 6],
-  ["run", 4],
-  ["signs", 8],
-  ["plow", 8],
-  ["bus", 8],
-  ["bus", 9],
-  ["signs", 9],
-  ["metro", 11],
-  ["find", 8],
-  ["traffic", 7],
-  ["signs", 10],
-  ["traffic", 8],
-  ["run", 5],
-  ["plow", 9],
-  ["run", 6],
-  ["traffic", 9],
-  ["bus", 10],
-  ["signs", 11],
-  ["traffic", 10],
-  ["traffic", 11],
-  ["plow", 10],
-  ["bus", 11],
-  ["find", 9],
-  ["run", 7],
-  ["metro", 12],
-  ["metro", 13],
-  ["find", 10],
-  ["signs", 12],
-  ["run", 8],
-  ["traffic", 12],
-  ["run", 9],
-  ["bus", 12],
-  ["metro", 14],
-  ["find", 11],
-  ["plow", 11],
-  ["run", 10],
-  ["metro", 15],
-  ["find", 12],
-  ["bus", 13],
-  ["signs", 13],
-  ["traffic", 13],
-  ["traffic", 14],
-  ["run", 11],
-  ["signs", 14],
-  ["find", 13],
-  ["metro", 16],
-  ["traffic", 15],
-  ["bus", 14],
-  ["find", 14],
-  ["plow", 12],
-  ["find", 15],
-  ["traffic", 16],
-  ["bus", 15],
-  ["run", 12],
-  ["signs", 15],
-  ["traffic", 17],
-  ["plow", 13],
-  ["metro", 17],
-  ["signs", 16],
-  ["bus", 16],
-  ["plow", 14],
-  ["run", 13],
-  ["find", 16],
-  ["metro", 18],
-  ["bus", 17],
-  ["metro", 19],
-  ["bus", 18],
-  ["signs", 17],
-  ["plow", 15],
-  ["find", 17],
-  ["run", 14],
-  ["bus", 19],
-  ["metro", 20],
-  ["find", 18],
-  ["signs", 18],
-  ["run", 15],
-  ["plow", 16],
-  ["signs", 19],
-  ["find", 19],
-  ["metro", 21],
-  ["plow", 17],
-  ["find", 20],
-  ["traffic", 18],
-  ["bus", 20],
-  ["metro", 22],
-  ["metro", 23],
-  ["bus", 21],
-  ["traffic", 19],
-  ["signs", 20],
-  ["find", 21],
-  ["run", 16],
-  ["traffic", 20],
-  ["signs", 21],
-  ["find", 22],
-  ["metro", 24],
-  ["bus", 22],
-  ["metro", 25],
-  ["signs", 22],
-  ["traffic", 21],
-  ["run", 17],
-  ["plow", 18],
-  ["find", 23],
-  ["metro", 26],
-  ["bus", 23],
-  ["signs", 23],
-  ["traffic", 22],
-  ["plow", 19],
-  ["metro", 27],
-  ["run", 18],
-  ["find", 24],
-  ["signs", 24],
-  ["traffic", 23],
-  ["metro", 28],
-  ["bus", 24],
-  ["plow", 20],
-  ["signs", 26],
-  ["run", 19],
-  ["metro", 29],
-  ["find", 25],
-  ["bus", 26],
-  ["signs", 27],
-  ["plow", 21],
-  ["find", 26],
-  ["traffic", 24],
-  ["bus", 27],
-  ["traffic", 25],
-  ["run", 20],
-  ["signs", 28],
-  ["plow", 22],
-  ["bus", 28],
-  ["bus", 29],
-  ["signs", 29],
-  ["metro", 30],
-  ["find", 27],
-  ["traffic", 26],
-  ["signs", 30],
-  ["traffic", 27],
-  ["run", 21],
-  ["plow", 23],
-  ["run", 22],
-  ["traffic", 28],
-  ["bus", 30],
-  ["signs", 31],
-  ["traffic", 29],
-  ["traffic", 30],
-  ["plow", 24],
-  ["bus", 31],
-  ["find", 28],
-  ["run", 23],
-  ["metro", 31],
-  ["metro", 32],
-  ["find", 29],
-  ["signs", 32],
-  ["run", 24],
-  ["traffic", 31],
-  ["run", 25],
-  ["bus", 32],
-  ["metro", 33],
-  ["find", 30],
-  ["plow", 26],
-  ["run", 26],
-  ["metro", 34],
-  ["find", 31],
-  ["bus", 33],
-  ["signs", 33],
-  ["traffic", 32],
-  ["traffic", 33],
-  ["run", 27],
-  ["signs", 34],
-  ["find", 32],
-  ["metro", 35],
-  ["traffic", 34],
-  ["bus", 34],
-  ["find", 33],
-  ["plow", 27],
-  ["find", 34],
-  ["traffic", 35],
-  ["bus", 36],
-  ["run", 28],
-  ["signs", 35],
-  ["traffic", 36],
-  ["plow", 28],
-  ["metro", 36],
-  ["signs", 36],
-  ["bus", 37],
-  ["plow", 29],
-  ["run", 29],
-  ["find", 35],
-  ["metro", 37],
-  ["bus", 38],
-  ["metro", 38],
-  ["bus", 39],
-  ["signs", 37],
-  ["plow", 30],
-  ["find", 36]
- ]
+"v": 1,
+"id": "montreal-225",
+"about": "Détour! levels. Each entry is [game, how hard]: games are bus, metro, signs, traffic, run, plow, find; how hard is 1 to 40. Add entries at the end to add levels; the last one is the finale. Never remove entries.",
+"route": [
+[
+"bus",
+1
+],
+[
+"metro",
+1
+],
+[
+"signs",
+1
+],
+[
+"traffic",
+1
+],
+[
+"syrup",
+1
+],
+[
+"plow",
+1
+],
+[
+"find",
+1
+],
+[
+"metro",
+2
+],
+[
+"dep",
+1
+],
+[
+"signs",
+3
+],
+[
+"traffic",
+3
+],
+[
+"plow",
+5
+],
+[
+"metro",
+4
+],
+[
+"syrup",
+2
+],
+[
+"move",
+1
+],
+[
+"signs",
+5
+],
+[
+"traffic",
+4
+],
+[
+"metro",
+6
+],
+[
+"bus",
+5
+],
+[
+"plow",
+6
+],
+[
+"dep",
+2
+],
+[
+"syrup",
+3
+],
+[
+"rink",
+1
+],
+[
+"find",
+6
+],
+[
+"bus",
+6
+],
+[
+"signs",
+7
+],
+[
+"plow",
+7
+],
+[
+"move",
+2
+],
+[
+"bagel",
+1
+],
+[
+"bus",
+7
+],
+[
+"traffic",
+6
+],
+[
+"syrup",
+4
+],
+[
+"dep",
+3
+],
+[
+"plow",
+8
+],
+[
+"rink",
+2
+],
+[
+"bus",
+9
+],
+[
+"signs",
+9
+],
+[
+"metro",
+11
+],
+[
+"find",
+8
+],
+[
+"move",
+3
+],
+[
+"bagel",
+2
+],
+[
+"traffic",
+8
+],
+[
+"syrup",
+5
+],
+[
+"plow",
+9
+],
+[
+"syrup",
+6
+],
+[
+"dep",
+4
+],
+[
+"rink",
+3
+],
+[
+"signs",
+11
+],
+[
+"traffic",
+10
+],
+[
+"traffic",
+11
+],
+[
+"plow",
+10
+],
+[
+"move",
+4
+],
+[
+"bagel",
+3
+],
+[
+"syrup",
+7
+],
+[
+"metro",
+12
+],
+[
+"metro",
+13
+],
+[
+"find",
+10
+],
+[
+"dep",
+5
+],
+[
+"syrup",
+8
+],
+[
+"rink",
+4
+],
+[
+"syrup",
+9
+],
+[
+"bus",
+12
+],
+[
+"metro",
+14
+],
+[
+"move",
+5
+],
+[
+"plow",
+11
+],
+[
+"syrup",
+10
+],
+[
+"bagel",
+4
+],
+[
+"find",
+12
+],
+[
+"bus",
+13
+],
+[
+"dep",
+6
+],
+[
+"traffic",
+13
+],
+[
+"rink",
+5
+],
+[
+"syrup",
+11
+],
+[
+"signs",
+14
+],
+[
+"find",
+13
+],
+[
+"move",
+6
+],
+[
+"traffic",
+15
+],
+[
+"bus",
+14
+],
+[
+"bagel",
+5
+],
+[
+"plow",
+12
+],
+[
+"find",
+15
+],
+[
+"dep",
+7
+],
+[
+"bus",
+15
+],
+[
+"syrup",
+12
+],
+[
+"rink",
+6
+],
+[
+"traffic",
+17
+],
+[
+"plow",
+13
+],
+[
+"move",
+7
+],
+[
+"signs",
+16
+],
+[
+"bus",
+16
+],
+[
+"plow",
+14
+],
+[
+"syrup",
+13
+],
+[
+"bagel",
+6
+],
+[
+"dep",
+8
+],
+[
+"bus",
+17
+],
+[
+"metro",
+19
+],
+[
+"rink",
+7
+],
+[
+"signs",
+17
+],
+[
+"plow",
+15
+],
+[
+"move",
+8
+],
+[
+"syrup",
+14
+],
+[
+"bus",
+19
+],
+[
+"metro",
+20
+],
+[
+"find",
+18
+],
+[
+"bagel",
+7
+],
+[
+"syrup",
+15
+],
+[
+"plow",
+16
+],
+[
+"dep",
+9
+],
+[
+"rink",
+8
+],
+[
+"metro",
+21
+],
+[
+"plow",
+17
+],
+[
+"move",
+9
+],
+[
+"traffic",
+18
+],
+[
+"bus",
+20
+],
+[
+"metro",
+22
+],
+[
+"metro",
+23
+],
+[
+"bagel",
+8
+],
+[
+"traffic",
+19
+],
+[
+"signs",
+20
+],
+[
+"dep",
+10
+],
+[
+"syrup",
+16
+],
+[
+"rink",
+9
+],
+[
+"signs",
+21
+],
+[
+"move",
+10
+],
+[
+"metro",
+24
+],
+[
+"bus",
+22
+],
+[
+"metro",
+25
+],
+[
+"signs",
+22
+],
+[
+"bagel",
+9
+],
+[
+"syrup",
+17
+],
+[
+"plow",
+18
+],
+[
+"dep",
+11
+],
+[
+"metro",
+26
+],
+[
+"rink",
+10
+],
+[
+"signs",
+23
+],
+[
+"move",
+11
+],
+[
+"plow",
+19
+],
+[
+"metro",
+27
+],
+[
+"syrup",
+18
+],
+[
+"find",
+24
+],
+[
+"bagel",
+10
+],
+[
+"traffic",
+23
+],
+[
+"metro",
+28
+],
+[
+"dep",
+12
+],
+[
+"plow",
+20
+],
+[
+"rink",
+11
+],
+[
+"syrup",
+19
+],
+[
+"move",
+12
+],
+[
+"find",
+25
+],
+[
+"bus",
+26
+],
+[
+"signs",
+27
+],
+[
+"plow",
+21
+],
+[
+"bagel",
+11
+],
+[
+"traffic",
+24
+],
+[
+"bus",
+27
+],
+[
+"dep",
+13
+],
+[
+"syrup",
+20
+],
+[
+"rink",
+12
+],
+[
+"plow",
+22
+],
+[
+"move",
+13
+],
+[
+"bus",
+29
+],
+[
+"signs",
+29
+],
+[
+"metro",
+30
+],
+[
+"find",
+27
+],
+[
+"bagel",
+12
+],
+[
+"signs",
+30
+],
+[
+"traffic",
+27
+],
+[
+"syrup",
+21
+],
+[
+"plow",
+23
+],
+[
+"syrup",
+22
+],
+[
+"dep",
+14
+],
+[
+"move",
+14
+],
+[
+"rink",
+13
+],
+[
+"traffic",
+29
+],
+[
+"traffic",
+30
+],
+[
+"plow",
+24
+],
+[
+"bagel",
+13
+],
+[
+"find",
+28
+],
+[
+"syrup",
+23
+],
+[
+"metro",
+31
+],
+[
+"metro",
+32
+],
+[
+"find",
+29
+],
+[
+"dep",
+15
+],
+[
+"syrup",
+24
+],
+[
+"move",
+15
+],
+[
+"syrup",
+25
+],
+[
+"rink",
+14
+],
+[
+"metro",
+33
+],
+[
+"bagel",
+14
+],
+[
+"plow",
+26
+],
+[
+"syrup",
+26
+],
+[
+"metro",
+34
+],
+[
+"find",
+31
+],
+[
+"bus",
+33
+],
+[
+"dep",
+16
+],
+[
+"traffic",
+32
+],
+[
+"move",
+16
+],
+[
+"syrup",
+27
+],
+[
+"rink",
+15
+],
+[
+"find",
+32
+],
+[
+"bagel",
+15
+],
+[
+"traffic",
+34
+],
+[
+"bus",
+34
+],
+[
+"find",
+33
+],
+[
+"plow",
+27
+],
+[
+"find",
+34
+],
+[
+"dep",
+17
+],
+[
+"bus",
+36
+],
+[
+"syrup",
+28
+],
+[
+"move",
+17
+],
+[
+"rink",
+16
+],
+[
+"plow",
+28
+],
+[
+"bagel",
+16
+],
+[
+"signs",
+36
+],
+[
+"bus",
+37
+],
+[
+"plow",
+29
+],
+[
+"syrup",
+29
+],
+[
+"find",
+35
+],
+[
+"dep",
+18
+],
+[
+"bus",
+38
+],
+[
+"metro",
+38
+],
+[
+"move",
+18
+],
+[
+"rink",
+17
+],
+[
+"plow",
+30
+],
+[
+"find",
+36
+]
+]
 }
