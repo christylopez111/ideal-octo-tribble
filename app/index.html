@@ -9111,7 +9111,14 @@ window.SyrupLogic = (function(){
     var G = null, flakes = C.makeSnow(22), view3d = null;
     /* Don's painted junction for this place, when its pictures are in; until then (or on a device
        that cannot fetch them) the 3D junction, and the flat drawing below that. */
-    var TA = window.TrafficArt, art = null, artId = TA ? TA.sceneFor(window.Places && window.Places.current(), n) : null, artWait = false;
+    // (v70) chosen by the stop, the same way the map fetches it ahead, so the one fetched is the one shown
+    var TA = window.TrafficArt, art = null, artId = TA ? TA.sceneFor(window.Places && window.Places.current(), api.stop || n) : null, artWait = false;
+    /* (v70) The level waits for its painting: on a phone it can take a few seconds to open, and the
+       old 3D junction used to stand in for the whole level when it was late. Nothing moves and no
+       clock runs while it opens; only if it has not come after 8 seconds (or cannot) does the 3D
+       junction play instead. */
+    var artFail = false, artHeld = 0;
+    function artPending(){ return !!(TA && artId && !art && !artFail && artHeld < 8); }
     var inst = {
       status:'play', result:null, lose:null, tip:null,
       boosters:['allstop'], subtitle:null, showHud:true,
@@ -9134,12 +9141,13 @@ window.SyrupLogic = (function(){
           artWait = true;
           // the pictures usually come in before the first car reaches the junction: switch then
           TA.load(artId, function(ok){
-            if(ok && G && !S.over && S.time < 1.5 && !S.cars.some(function(k){ return k.held; })){ layout(G); if(api.repaint) api.repaint(); }
+            if(!ok) artFail = true;
+            if(G && !S.over && S.time < 4 && !S.cars.some(function(k){ return k.held; })){ layout(G); if(api.repaint) api.repaint(); }
           });
         }
       }
       if(view3d){ view3d.dispose(); view3d = null; }
-      if(art) return;
+      if(art || artPending()) return;
       if(window.Kit3D && window.Kit3D.available()){
         try { view3d = window.Kit3D.trafficView(G, S.cars, lenOf, headingOf, BOX + TL.LANE_IN - 0.9); }
         catch(e){ view3d = null; }
@@ -9197,6 +9205,11 @@ window.SyrupLogic = (function(){
 
     function update(dt){
       C.stepSnow(flakes, dt, G.W, G.H);
+      if(artPending()){                          // the painting is still opening: hold everything
+        artHeld += dt;
+        if(!artPending()){ layout(G); if(api.repaint) api.repaint(); }
+        return;
+      }
       stepFx(dt);
       if(S.shakeT > 0) S.shakeT -= dt;
       if(S.pulse > 0) S.pulse -= dt;
@@ -9290,6 +9303,7 @@ window.SyrupLogic = (function(){
 
     /* ---------- input ---------- */
     function down(x, y){
+      if(artPending()) return;                   // nothing to tap until the street is there
       if(S.over) return;
       var best = null, bd = 1e9;
       S.cars.forEach(function(car){
@@ -9307,6 +9321,7 @@ window.SyrupLogic = (function(){
       api.refresh();
     }
     function booster(id){
+      if(artPending()) return false;
       if(id !== 'allstop' || S.over) return false;
       if(!api.spend(C.COST.allstop)) return false;
       // everything on screen brakes; anything still off screen waits behind it
@@ -9330,6 +9345,7 @@ window.SyrupLogic = (function(){
       sky.addColorStop(0, sn.sky[1]); sky.addColorStop(1, sn.sky[2]);
       c.fillStyle = sky; c.fillRect(0, 0, W, H);
       if(art){ art.paintBg(c); return; }
+      if(artPending()) return;                 // just the sky, until the painting is in
       if(use3d()) return;                      // the 3D view paints everything else
       c.fillStyle = sn.ground; c.fillRect(0, 0, W, H);
       var cols = ['#d9574e','#e2a33b','#3fa3a3','#8f5fa8','#4a7fc1','#c96f3f'];
@@ -9482,6 +9498,13 @@ window.SyrupLogic = (function(){
 
     function draw(c){
       var i;
+      if(artPending()){                          // three beads of clay, bobbing, while the street opens
+        for(i = 0; i < 3; i++){
+          var ph = Math.sin(Date.now()/180 - i*0.9);
+          C.clayBall(c, G.W/2 + (i - 1)*26, G.H/2 - Math.max(0, ph)*12, 8, ['#f0a43a', '#3fb556', '#4a90d9'][i]);
+        }
+        return;
+      }
       c.save();
       if(S.shakeT > 0){
         var k = S.shakeT*14;
@@ -9534,7 +9557,7 @@ window.SyrupLogic = (function(){
     inst.canEase = true;
     inst.coachNow = function(){ return frozen || (S.stallT || 0) > 2; };
     inst.coachMove = function(){
-      if(S.over || S.done) return null;
+      if(S.over || S.done || artPending()) return null;
       var w = frozen && lessonCar ? {car:lessonCar, act:S.lesson === 1 ? 'stop' : 'go'} : advise(0.9);
       if(!w) return null;
       var p = posOf(w.car);
@@ -19585,7 +19608,7 @@ window.SyrupLogic = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 69;
+  var APP_VERSION = 70;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -19838,7 +19861,7 @@ window.SyrupLogic = (function(){
     return {
       coins:addCoins, spend:spend, toast:toast, tip:tip, refresh:refresh, stat:rewardEvent,
       repaint:function(){ bgDirty = true; },
-      t:C.t, firstTime:firstTime, fails:fails,
+      t:C.t, firstTime:firstTime, fails:fails, stop:gameStop,
       ease:fails >= 4 ? 2 : fails >= 2 ? 1 : 0          // after two losses in a row the level quietly gets kinder
     };
   }
