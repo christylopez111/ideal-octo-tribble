@@ -3243,7 +3243,7 @@ window.Core = (function(){
       syNotNext:'This jug needs the grade shown next to it',
       twEvap:'The evaporator', twEvapTxt:'Sap! Pour four layers of sap into the evaporator and they boil down to one layer of syrup, the grade shown on the pan. Then pour that syrup where it is needed.',
       twFrost:'Frosty bottles', twFrostTxt:'Some layers are covered in frost. You will see what they are when they reach the top of their bottle.',
-      freeSub:'Free play', freeAgain:'Another one', m_serve:'Serve {n} sugar shack customers', m_taffy:'Finish {n} sugar shack levels', stBestStreak:'Best streak',
+      freeSub:'Free play', freeAgain:'Another one', m_serve:'Serve {n} sugar shack customers', m_taffy:'Finish {n} sugar shack levels', mTaffy1:'Finish a sugar shack level', stBestStreak:'Best streak',
       gameRun:'BMX dash', wonRun:'Made it!', runFinish:'Finish', runToGo:'to go',
       introRun:'Ride your BMX down the street! Swipe left or right to change lanes, up to jump the barriers with a trick, and down to skid under the signs. Grab the coins and reach the finish line. Every bump costs a heart.',
       tutRun:'Swipe to dodge: left and right to change lanes, up to jump, down to skid.',
@@ -3383,7 +3383,7 @@ window.Core = (function(){
       syNotNext:'Cette cruche veut la catégorie indiquée à côté',
       twEvap:'L’évaporateur', twEvapTxt:'De l’eau d’érable! Verse quatre couches d’eau d’érable dans l’évaporateur : elles bouillent et donnent une couche de sirop, de la catégorie indiquée sur la casserole. Verse ensuite ce sirop là où il faut.',
       twFrost:'Bouteilles givrées', twFrostTxt:'Certaines couches sont couvertes de givre. Tu verras ce qu’elles sont quand elles arriveront en haut de leur bouteille.',
-      freeSub:'Partie libre', freeAgain:'Une autre', m_serve:'Sers {n} clients à la cabane à sucre', m_taffy:'Termine {n} niveaux de la cabane à sucre', stBestStreak:'Meilleure série',
+      freeSub:'Partie libre', freeAgain:'Une autre', m_serve:'Sers {n} clients à la cabane à sucre', m_taffy:'Termine {n} niveaux de la cabane à sucre', mTaffy1:'Termine un niveau de la cabane à sucre', stBestStreak:'Meilleure série',
       gameRun:'Course en BMX', wonRun:'Arrivé!', runFinish:'Arrivée', runToGo:'à parcourir',
       introRun:'Fonce en BMX dans la rue! Glisse à gauche ou à droite pour changer de voie, vers le haut pour sauter les barrières avec une figure et vers le bas pour déraper sous les panneaux. Ramasse les pièces et rends-toi à l’arrivée. Chaque choc coûte un cœur.',
       tutRun:'Glisse pour esquiver : à gauche ou à droite pour changer de voie, vers le haut pour sauter, vers le bas pour déraper.',
@@ -16175,6 +16175,23 @@ window.SyrupLogic = (function(){
               {m:'#d8f3fa', f:'#c6dde4', st:'sy_drop'}];
   var VES = {bottle:{img:'sy_bottle', w:173, h:360, body:[0.05, 0.415, 0.86, 0.935], mouth:[0.40, 0.03]},
              jug:{img:'sy_jug', w:225, h:400, body:[0.05, 0.33, 0.95, 0.915], mouth:[0.5, 0.2]}};
+  /* The shop behind the counter, by the kind of place: the sugar shack in the parks (and anywhere
+     until the others are made), a maple shop in old stone streets, a market stall among brick
+     homes, a café counter among triplexes, a food hall downtown, a Christmas market chalet in
+     winter. counter: how far down its picture the counter's top is. Only those listed exist. */
+  var SHOPS = {shack:{img:'sy_bg', counter:0.745}};
+  function shopFor(){
+    var p = window.Places && Places.current && Places.current(), want = 'shack';
+    if(p){
+      if(p.style === 'park') want = 'shack';
+      else if(p.season === 'winter') want = 'xmas';
+      else if(p.style === 'greystone' || p.style === 'victorian') want = 'old';
+      else if(p.style === 'glass') want = 'downtown';
+      else if(p.style === 'triplex') want = 'cafe';
+      else want = 'market';
+    }
+    return SHOPS[want] ? SHOPS[want] : SHOPS.shack;
+  }
   var PEOPLE = ['nb_gran', 'nb_teen', 'nb_dad', 'nb_rain', 'nb_cap', 'nb_kid', 'nb_nurse', 'nb_student', 'nb_rink', 'nb_owner', 'nb_baker'];
   var PRE = ['sy_bg', 'sy_bottle', 'sy_jug', 'sy_shelf', 'sy_evap', 'sy_frost', 'sy_snowtray', 'sy_taffy', 'sy_stick', 'sy_logs', 'sy_bucket',
              'sy_sun', 'sy_leaf', 'sy_tree', 'sy_moon', 'sy_drop'].concat(PEOPLE);
@@ -16185,14 +16202,28 @@ window.SyrupLogic = (function(){
      first; part: a last layer only partly there ({k, u}). The syrup is multiplied onto the clay,
      so it keeps the clay's dents and fingerprints, and a thin light line marks each layer's top. */
   var CACHE = {}, CN = 0;
-  function vessel(v, layers, part, w, h){
+  function vessel(v, layers, part, w, h, want){
     var sp = img(VES[v].img); if(!sp) return null;
     var dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.max(8, Math.round(w*dpr)), H = Math.max(8, Math.round(h*dpr));
-    var key = v + W + 'x' + H + ':' + layers.join(',') + (part ? '+' + part.k + '@' + part.u.toFixed(2) : '');
+    var key = v + W + 'x' + H + ':' + layers.join(',') + (part ? '+' + part.k + '@' + part.u.toFixed(2) : '') + (want ? '/' + want.join('') : '');
     if(CACHE[key]) return CACHE[key];
     var b = VES[v].body, bx0 = b[0]*W, bx1 = b[2]*W, by0 = b[1]*H, by1 = b[3]*H, band = (by1 - by0)/CAP;
     var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     var c = cv.getContext('2d'); c.drawImage(sp, 0, 0, W, H);
+    if(want){                                    // a customer's jug: what it still wants, faint, each with its symbol
+      var G2 = document.createElement('canvas'); G2.width = W; G2.height = H;
+      var g2 = G2.getContext('2d');
+      for(var wi = layers.length + (part ? 1 : 0); wi < want.length; wi++){
+        var wy1 = by1 - wi*band;
+        g2.globalAlpha = 0.5; g2.fillStyle = KIND[want[wi]].f; g2.fillRect(bx0, wy1 - band + 1, bx1 - bx0, band - 2);
+      }
+      g2.globalAlpha = 1; g2.globalCompositeOperation = 'destination-in'; g2.drawImage(sp, 0, 0, W, H);
+      c.drawImage(G2, 0, 0);
+      for(wi = layers.length + (part ? 1 : 0); wi < want.length; wi++){
+        var ws = img(KIND[want[wi]].st), wsz = Math.min(band*0.84, (bx1 - bx0)*0.34);
+        if(ws){ c.globalAlpha = 0.95; c.drawImage(ws, (bx0 + bx1)/2 - wsz/2, by1 - wi*band - band/2 - wsz/2, wsz, wsz); c.globalAlpha = 1; }
+      }
+    }
     var all = layers.map(function(x){ return {k:x & 7, hid:!!(x & HID), u:1}; });
     if(part) all.push({k:part.k, hid:false, u:part.u});
     if(all.length){
@@ -16218,7 +16249,7 @@ window.SyrupLogic = (function(){
       // frost over hidden layers, and each layer's symbol
       y = by1;
       all.forEach(function(a){
-        var hh = band*a.u, cy = y - hh/2, s = Math.min(band*0.78, (bx1 - bx0)*0.5);
+        var hh = band*a.u, cy = y - hh/2, s = Math.min(band*0.64, (bx1 - bx0)*(v === 'jug' ? 0.3 : 0.4));
         if(a.hid){
           var fr = img('sy_frost');
           if(fr){ var fw = (bx1 - bx0)*1.02, fh = Math.min(hh*1.25, fw*fr.height/fr.width); c.drawImage(fr, (bx0 + bx1)/2 - fw/2, cy - fh/2, fw, fh); }
@@ -16237,7 +16268,7 @@ window.SyrupLogic = (function(){
   function create(level, n, api){
     preload();
     var S = {s:SL.clone(level.state), sel:null, anim:null, moves:0, history:[], time:0, over:false, winT:-1,
-             parts:[], floats:[], shake:{}, bounce:{}, leave:[], enter:{}, boil:0, tut:api.firstTime ? 1 : 0, hintMove:null, hintT:0};
+             parts:[], floats:[], shake:{}, bounce:{}, leave:[], enter:{}, boil:0, cust:{}, drag:null, snap:null, tut:api.firstTime ? 1 : 0, hintMove:null, hintT:0};
     var G = null, inst = {status:'play', result:null, lose:null, tip:null, boosters:['undo', 'hint'], subtitle:null, showHud:true,
                           twist:level.state.pan && n <= 12 ? 'evap' : (level.P.hidden && n <= 22) ? 'frost' : null};
     function person(qi){ return PEOPLE[(qi + n*3) % PEOPLE.length]; }
@@ -16248,15 +16279,16 @@ window.SyrupLogic = (function(){
       var W = G.W, H = G.H, nb = S.s.b.length;
       G.top = Math.min(104, H*0.13); G.bot = 100;
       // the backdrop covers the screen; its counter top is 74.5% down the picture
+      S.shop = shopFor(); img(S.shop.img);
       G.bs = Math.max(W/1080, H/1920); G.bx = (W - 1080*G.bs)/2; G.by = Math.min(0, (H - 1920*G.bs)/2);
-      G.counter = Math.min(G.by + 1430*G.bs, H - G.bot - 34);
+      G.counter = Math.min(G.by + S.shop.counter*1920*G.bs, H - G.bot - 34);
       // the counter first: the evaporator at the left (on sap levels), then one place per customer,
       // each standing behind the counter with the big jug in front and the order beside it
       var slots = S.s.at.length, left = 8, avail = W - 16, i, r;
       G.pan = null;                                                // the screen's layout is shared: nothing left from another level
       if(S.s.pan){ G.pw = Math.min(100, W*0.25); G.ph = G.pw*396/420; G.pan = {x:left + G.pw/2, y:G.counter + G.pw*0.08}; left += G.pw + 4; avail -= G.pw + 4; }
       var sw = avail/slots;
-      G.jh = Math.min(112, sw*1.2); G.jw = G.jh*VES.jug.w/VES.jug.h;
+      G.jh = Math.min(124, sw*1.3); G.jw = G.jh*VES.jug.w/VES.jug.h;
       G.ch = Math.min(G.jh*1.7, sw*2.1, 185);
       G.slot = [];
       for(i = 0; i < slots; i++) G.slot.push({x:left + sw*(i + 0.5) - Math.min(14, sw*0.12), y:G.counter + G.jh*0.12, w:sw});
@@ -16286,15 +16318,16 @@ window.SyrupLogic = (function(){
       var v = id[0] === 'o' ? VES.jug : VES.bottle;
       return {x:bx.x + bx.w*v.mouth[0], y:bx.y + bx.h*v.mouth[1]};
     }
-    function hit(px, py){
+    function hit(px, py, skip, pad){
       var ids = [], i;
       for(i = 0; i < S.s.b.length; i++) ids.push('b' + i);
       for(i = 0; i < S.s.at.length; i++) if(S.s.at[i] >= 0) ids.push('o' + i);
       if(S.s.pan) ids.push('p');
       for(i = 0; i < ids.length; i++){
+        if(ids[i] === skip) continue;
         var b = vesselBox(ids[i]); if(!b) continue;
-        var padX = Math.max(0, (48 - b.w)/2) + 4;
-        if(px >= b.x - padX && px <= b.x + b.w + padX && py >= b.y - 14 && py <= b.y + b.h + 12) return ids[i];
+        var padX = Math.max(0, (48 - b.w)/2) + 4 + (pad || 0);
+        if(px >= b.x - padX && px <= b.x + b.w + padX && py >= b.y - 14 - (pad || 0) && py <= b.y + b.h + 12 + (pad || 0)) return ids[i];
       }
       return null;
     }
@@ -16321,13 +16354,13 @@ window.SyrupLogic = (function(){
       if(SL.amount(S.s, S.sel, id)){ pour(S.sel, id); return; }
       if(canSource(id)){ S.sel = id; C.sfx.liftTone(); C.haptic(6); return; }      // another bottle: pick that one up instead
       S.shake[id] = .3; C.sfx.bumpTone(); C.haptic(18);
-      if(id[0] === 'o') api.toast(C.t('syNotNext'));
+      if(id[0] === 'o'){ api.toast(C.t('syNotNext')); if(S.cust[+id.slice(1)]) S.cust[+id.slice(1)].no = 0.5; }
     }
-    function pour(from, to){
+    function pour(from, to, start){
       var nmv = SL.amount(S.s, from, to), src = from === 'p' ? [S.s.pan.syrup, 1] : SL.topRun(S.s.b[+from.slice(1)]);
       S.history.push(SL.clone(S.s));
       var before = SL.clone(S.s);
-      S.anim = {from:from, to:to, n:nmv, k:src[0], t:0, T:1.0, before:before, slotQ:to[0] === 'o' ? S.s.at[+to.slice(1)] : -1};
+      S.anim = {from:from, to:to, n:nmv, k:src[0], t:0, T:start ? 0.85 : 1.0, before:before, start:start || null, slotQ:to[0] === 'o' ? S.s.at[+to.slice(1)] : -1};
       S.sel = null; S.moves++; S.tut = 0;
       C.sfx.liftTone(); C.haptic(8);
       api.refresh();
@@ -16336,6 +16369,7 @@ window.SyrupLogic = (function(){
       var slot = a.to[0] === 'o' ? +a.to.slice(1) : -1, wasQ = slot >= 0 ? S.s.at[slot] : -1;
       SL.apply(S.s, a.from, a.to);
       S.anim = null; S.bounce[a.to] = .28;
+      if(a.to[0] === 'o' && S.cust[+a.to.slice(1)]) S.cust[+a.to.slice(1)].hop = 0.45;      // their syrup: a happy hop
       C.sfx.dropTone();
       if(a.to === 'p' && S.s.pan.syrup >= 0){ S.boil = 1.4; C.sfx.coin(); burst(mouthXY('p'), '#ffffff', 14); }
       if(slot >= 0 && S.s.at[slot] !== wasQ){                 // the customer is served
@@ -16386,7 +16420,7 @@ window.SyrupLogic = (function(){
 
     /* ---------- drawing ---------- */
     function paintStatic(c){
-      var W = G.W, H = G.H, bg = img('sy_bg');
+      var W = G.W, H = G.H, bg = img(S.shop.img) || img('sy_bg');
       if(bg) c.drawImage(bg, G.bx, G.by, 1080*G.bs, 1920*G.bs);
       else { var g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#e9d3ae'); g.addColorStop(1, '#b98a5a'); c.fillStyle = g; c.fillRect(0, 0, W, H); }
       if(G.by + 1920*G.bs < H){ c.fillStyle = '#7d5634'; c.fillRect(0, G.by + 1920*G.bs, W, H); }
@@ -16401,8 +16435,8 @@ window.SyrupLogic = (function(){
         var lg = img('sy_logs'); if(lg){ var lw = G.pw*0.55; c.drawImage(lg, G.pan.x - G.pw*0.62, G.counter - lw*0.55, lw, lw*199/260); }
       }
     }
-    function drawVessel(c, v, layers, part, bx, rot, alpha){
-      var cv = vessel(v, layers, part, bx.w, bx.h);
+    function drawVessel(c, v, layers, part, bx, rot, alpha, want){
+      var cv = vessel(v, layers, part, bx.w, bx.h, want);
       c.save(); c.globalAlpha = alpha == null ? 1 : alpha;
       c.translate(bx.x + bx.w/2, bx.y + bx.h/2); if(rot) c.rotate(rot);
       c.fillStyle = 'rgba(40,20,10,.18)'; c.beginPath(); c.ellipse(rot ? 0 : 2, bx.h/2 - 2, bx.w*0.46, bx.h*0.035, 0, 0, Math.PI*2); c.fill();
@@ -16414,29 +16448,19 @@ window.SyrupLogic = (function(){
       var qi = st.at[slot]; if(qi < 0) return [];
       return st.q[qi].slice(0, st.f[slot]);
     }
-    function drawChips(c, slot, st, x, y){
-      var qi = st.at[slot]; if(qi < 0) return;
-      var ord = st.q[qi], f = st.f[slot], s = Math.min(24, G.jh*0.23, G.slot[slot].w*0.2), i;
-      for(i = 0; i < CAP; i++){
-        var cy = y - s*0.6 - i*(s + 3), st2 = img(KIND[ord[i]].st);
-        c.save();
-        if(i < f) c.globalAlpha = 0.35;
-        c.fillStyle = KIND[ord[i]].f; c.beginPath(); c.arc(x, cy, s*0.62, 0, Math.PI*2); c.fill();
-        if(st2) c.drawImage(st2, x - s*0.48, cy - s*0.48, s*0.96, s*0.96);
-        c.restore();
-        if(i === f && !S.over){
-          c.save(); c.strokeStyle = 'rgba(255,255,255,' + (.6 + .4*Math.sin(S.time*5)) + ')'; c.lineWidth = 2.5;
-          c.beginPath(); c.arc(x, cy, s*0.7, 0, Math.PI*2); c.stroke(); c.restore();
-        }
-        if(i < f){ c.save(); c.strokeStyle = '#2f9e57'; c.lineWidth = 3; c.lineCap = 'round';
-          c.beginPath(); c.moveTo(x - s*0.25, cy); c.lineTo(x - s*0.05, cy + s*0.2); c.lineTo(x + s*0.3, cy - s*0.22); c.stroke(); c.restore(); }
-      }
-    }
-    function drawCustomer(c, who, x, base, alpha){
+    function drawCustomer(c, who, x, base, alpha, mood){
       var p = img(who), h = G.ch;
       if(!p) return;
-      var w = h*p.width/p.height;
-      c.save(); c.globalAlpha = alpha; c.drawImage(p, x - w/2, base - h, w, h); c.restore();
+      var w = h*p.width/p.height, ph = (who.length*1.7 + (mood && mood.slot || 0)*2.3) % 6.28, t = S.time;
+      var breathe = Math.sin(t*1.8 + ph), rot = 0.022*Math.sin(t*0.8 + ph*1.4), lift = 0;
+      var cyc = (t + ph*1.3) % (5.5 + ph*0.4);                        // now and then a small hop
+      if(cyc < 0.34) lift += Math.sin(cyc/0.34*Math.PI)*h*0.035;
+      if(mood && mood.hop > 0) lift += Math.sin((0.45 - mood.hop)/0.45*Math.PI)*h*0.07;
+      if(mood && mood.no > 0) rot += 0.07*Math.sin(t*28)*(mood.no/0.5);
+      if(mood && mood.walk) lift += Math.abs(Math.sin(t*12))*h*0.04;
+      c.save(); c.globalAlpha = alpha;
+      c.translate(x, base - lift); c.rotate(rot); c.scale(1 - 0.008*breathe, 1 + 0.014*breathe);
+      c.drawImage(p, -w/2, -h, w, h); c.restore();
     }
     function draw(c){
       var a = S.anim, st = a ? a.before : S.s, u = a ? a.t/a.T : 0, i;
@@ -16444,10 +16468,11 @@ window.SyrupLogic = (function(){
       for(i = 0; i < st.at.length; i++){
         if(st.at[i] < 0) continue;
         var sl = G.slot[i], e = S.enter[i] || 0;
-        drawCustomer(c, person(st.at[i]), sl.x - G.jw*0.35 - e*G.W*0.4, G.counter + 4, 1 - e/0.6);
+        var cm = S.cust[i] || (S.cust[i] = {hop:0, no:0}); cm.slot = i; cm.walk = e > 0;
+        drawCustomer(c, person(st.at[i]), sl.x - G.jw*0.35 - e*G.W*0.4, G.counter + 4, 1 - e/0.6, cm);
       }
-      S.leave.forEach(function(L){ drawCustomer(c, L.who, L.x - G.jw*0.35 + L.t*G.W*0.6, G.counter + 4, Math.max(0, 1 - L.t*1.6)); });
-      var bg = img('sy_bg');
+      S.leave.forEach(function(L){ drawCustomer(c, L.who, L.x - G.jw*0.35 + L.t*G.W*0.6, G.counter + 4, Math.max(0, 1 - L.t*1.6), {walk:true, hop:0, no:0}); });
+      var bg = img(S.shop.img) || img('sy_bg');
       if(bg){ var sy = (G.counter - G.by)/G.bs; c.drawImage(bg, 0, sy, 1080, 1920 - sy, G.bx, G.counter, 1080*G.bs, (1920 - sy)*G.bs); }
       // the evaporator
       if(G.pan){
@@ -16474,18 +16499,26 @@ window.SyrupLogic = (function(){
         var lay = orderLayers(i, st), part = a && a.to === 'o' + i && u > 0.35 && u < 0.75 ? {k:a.k, u:a.n*(u - 0.35)/0.4} : null;
         if(part && part.u > 1){ lay = lay.concat([a.k]); part.u -= 1; }
         if(part && part.u > 1){ lay = lay.concat([a.k]); part.u -= 1; }
-        drawVessel(c, 'jug', lay, part && part.u > 0.02 ? part : null, bx, 0, 1 - e2/0.6);
-        drawChips(c, i, st, bx.x + bx.w + Math.min(17, G.slot[i].w*0.13), bx.y + bx.h);
+        drawVessel(c, 'jug', lay, part && part.u > 0.02 ? part : null, bx, 0, 1 - e2/0.6, st.q[st.at[i]]);
+        if(!S.over && !e2){                                       // the next layer it wants: a soft pulsing outline
+          var jb = VES.jug.body, band = (jb[3] - jb[1])*bx.h/CAP, nf = st.f[i] + (part ? Math.ceil(part.u) : 0);
+          if(nf < CAP){
+            c.save(); c.strokeStyle = 'rgba(255,255,255,' + (.55 + .4*Math.sin(S.time*5)) + ')'; c.lineWidth = 2;
+            C.rrect(c, bx.x + bx.w*(jb[0] + 0.06), bx.y + jb[3]*bx.h - (nf + 1)*band + 1, bx.w*(jb[2] - jb[0] - 0.12), band - 2, 5); c.stroke(); c.restore();
+          }
+        }
         if(S.sel && SL.amount(S.s, S.sel, 'o' + i)) ring(c, bx, '#3ee07a');
         if(S.hintMove && S.hintMove[1] === 'o' + i) ring(c, bx, '#3ee07a');
       }
       S.leave.forEach(function(L){
         var bx = {x:L.x + G.jw*0.2 + L.t*G.W*0.6 - G.jw/2, y:G.counter + G.jh*0.12 - G.jh, w:G.jw, h:G.jh};
-        drawVessel(c, 'jug', L.q, null, bx, 0, Math.max(0, 1 - L.t*1.6));
+        drawVessel(c, 'jug', L.q, null, bx, 0, Math.max(0, 1 - L.t*1.6), L.q);
       });
       // the bottles
       for(i = 0; i < st.b.length; i++){
         var id = 'b' + i; if(a && a.from === id) continue;
+        if(S.drag && S.drag.moved && S.drag.id === id) continue;
+        if(S.snap && S.snap.id === id) continue;
         var b = vesselBox(id), s2 = S.shake[id] || 0, b2 = S.bounce[id] || 0;
         var box = {x:b.x + (s2 > 0 ? Math.sin(S.time*60)*3*(s2/.3) : 0), y:b.y + b2*5, w:b.w, h:b.h*(1 - b2*0.05)};
         var layers = st.b[i], prt = null;
@@ -16498,6 +16531,16 @@ window.SyrupLogic = (function(){
         if(S.sel === id) ring(c, box, '#ffd34d');
         else if(S.sel && SL.amount(S.s, S.sel, id)) ring(c, box, '#3ee07a');
         if(S.hintMove && (S.hintMove[0] === id || S.hintMove[1] === id)) ring(c, box, S.hintMove[0] === id ? '#ffd34d' : '#3ee07a');
+      }
+      if(S.snap){                                              // let go over nothing: it slides back to its shelf
+        var hb = vesselBox(S.snap.id), ks = C.easeInOut(Math.min(1, S.snap.t/0.2));
+        drawVessel(c, 'bottle', st.b[+S.snap.id.slice(1)], null, {x:S.snap.x - hb.w/2 + (hb.x + hb.w/2 - S.snap.x)*ks, y:S.snap.y - hb.h/2 + (hb.y + hb.h/2 - S.snap.y)*ks, w:hb.w, h:hb.h}, 0);
+      }
+      if(S.drag && S.drag.moved){                              // in the player's hand, leaning toward where it can go
+        var db = vesselBox(S.drag.id), over = S.drag.over, ok = over && SL.amount(S.s, S.drag.id, over);
+        var dcx = S.drag.x + S.drag.ox, dcy = S.drag.y + S.drag.oy;
+        if(ok){ var ob = vesselBox(over); ring(c, ob, '#3ee07a'); ring(c, {x:ob.x - 3, y:ob.y - 3, w:ob.w + 6, h:ob.h + 6}, '#3ee07a'); }
+        drawVessel(c, 'bottle', st.b[+S.drag.id.slice(1)], null, {x:dcx - db.w/2, y:dcy - db.h/2, w:db.w, h:db.h}, ok ? 0.35 : 0.06*Math.sin(S.time*6));
       }
       if(a && a.from !== 'p') drawPouring(c, a, u);
       else if(a && a.from === 'p') drawStream(c, mouthXY('p'), a, u);
@@ -16531,8 +16574,14 @@ window.SyrupLogic = (function(){
       var ang = 1.15, mxl = (v.mouth[0] - 0.5)*home.w, myl = (v.mouth[1] - 0.5)*home.h;
       var rmx = mxl*Math.cos(ang) - myl*Math.sin(ang), rmy = mxl*Math.sin(ang) + myl*Math.cos(ang);
       var px = m.x - 10 - rmx, py = m.y - 40 - rmy;
-      var go = u < 0.3 ? C.easeInOut(u/0.3) : u > 0.8 ? 1 - C.easeInOut((u - 0.8)/0.2) : 1;
-      var cx = home.x + home.w/2 + (px - home.x - home.w/2)*go, cy = home.y + home.h/2 + (py - home.y - home.h/2)*go, rot = ang*go;
+      var hx = home.x + home.w/2, hy = home.y + home.h/2, cx, cy, rot, go;
+      if(u < 0.3){                                             // to the pouring spot: from home, or from where the finger let go
+        var k0 = C.easeInOut(u/0.3), sx = a.start ? a.start.x : hx, sy = a.start ? a.start.y : hy;
+        cx = sx + (px - sx)*k0; cy = sy + (py - sy)*k0; rot = ang*k0; go = k0;
+      } else if(u > 0.8){                                      // and back home
+        var k1 = C.easeInOut((u - 0.8)/0.2);
+        cx = px + (hx - px)*k1; cy = py + (hy - py)*k1; rot = ang*(1 - k1); go = 1 - k1;
+      } else { cx = px; cy = py; rot = ang; go = 1; }
       var layers = a.before.b[+a.from.slice(1)].slice(), take = u <= 0.35 ? 0 : Math.min(1, (u - 0.35)/0.4)*a.n, prt = null;
       while(take >= 1 && layers.length){ layers.pop(); take -= 1; }
       if(take > 0.02 && layers.length){ var top = layers.pop(); prt = {k:top & 7, u:1 - take}; }
@@ -16573,6 +16622,8 @@ window.SyrupLogic = (function(){
       for(var k2 in S.bounce){ S.bounce[k2] -= dt; if(S.bounce[k2] <= 0) delete S.bounce[k2]; }
       for(var k3 in S.enter){ S.enter[k3] -= dt; if(S.enter[k3] <= 0) delete S.enter[k3]; }
       if(S.boil > 0) S.boil -= dt;
+      for(var k4 in S.cust){ var cu = S.cust[k4]; if(cu.hop > 0) cu.hop -= dt; if(cu.no > 0) cu.no -= dt; }
+      if(S.snap){ S.snap.t += dt; if(S.snap.t > 0.2) S.snap = null; }
       if(S.hintT > 0){ S.hintT -= dt; if(S.hintT <= 0) S.hintMove = null; }
       for(var j = S.leave.length - 1; j >= 0; j--){ S.leave[j].t += dt; if(S.leave[j].t > 0.7) S.leave.splice(j, 1); }
       if(S.anim){ S.anim.t += dt; if(S.anim.t >= S.anim.T) settle(S.anim); }
@@ -16594,6 +16645,39 @@ window.SyrupLogic = (function(){
 
     /* ---------- input ---------- */
     function down(px, py){ tap(hit(px, py)); api.refresh(); }
+    function pointer(kind, px, py){
+      if(kind === 'down'){
+        if(S.over || S.anim){ S.drag = null; return; }
+        var id = hit(px, py);
+        S.drag = {id:id, sx:px, sy:py, x:px, y:py, moved:false, over:null, ox:0, oy:0};
+        return;
+      }
+      var d = S.drag; if(!d) return;
+      if(kind === 'move'){
+        d.x = px; d.y = py;
+        if(!d.moved && Math.hypot(px - d.sx, py - d.sy) > 12 && d.id && d.id[0] === 'b' && canSource(d.id) && !S.anim){
+          var hb = vesselBox(d.id);
+          d.moved = true; d.ox = hb.x + hb.w/2 - d.sx; d.oy = hb.y + hb.h/2 - d.sy;
+          S.sel = d.id; S.hintMove = null; C.sfx.liftTone(); C.haptic(6);
+        }
+        if(d.moved){
+          var o = hit(px, py, d.id, 16);
+          if(!o){ var hb2 = vesselBox(d.id); o = hit(px + d.ox, py + d.oy - hb2.h*0.35, d.id, 10); }   // the bottle's mouth over a vessel counts too
+          if(o !== d.over && o && SL.amount(S.s, d.id, o)) C.haptic(4);
+          d.over = o;
+        }
+        return;
+      }
+      if(kind === 'up'){
+        S.drag = null;
+        if(!d.moved){ tap(hit(px, py)); api.refresh(); return; }
+        var from = d.id, cx = d.x + d.ox, cy = d.y + d.oy;
+        if(d.over && SL.amount(S.s, from, d.over)){ pour(from, d.over, {x:cx, y:cy}); api.refresh(); return; }
+        S.sel = null; S.snap = {id:from, x:cx, y:cy, t:0}; C.sfx.dropTone();
+        if(d.over && d.over !== from){ S.shake[d.over] = .3; C.sfx.bumpTone(); if(d.over[0] === 'o'){ api.toast(C.t('syNotNext')); if(S.cust[+d.over.slice(1)]) S.cust[+d.over.slice(1)].no = 0.5; } }
+        api.refresh();
+      }
+    }
     function booster(id){ if(id === 'undo') return undo(); if(id === 'hint') return hint(); return false; }
     function boosterState(id){
       if(id === 'undo') return {disabled:!!S.anim || S.winT >= 0 || (!S.history.length && !S.sel), on:false, cost:C.COST.undo};
@@ -16603,7 +16687,7 @@ window.SyrupLogic = (function(){
     function hud(){ return {main:String(S.moves), sub:C.t('moves') + ' · ★★★ ' + (level.ref || 20)}; }
 
     inst.layout = layout; inst.paintStatic = paintStatic; inst.update = update; inst.draw = draw;
-    inst.down = down; inst.booster = booster; inst.boosterState = boosterState; inst.hud = hud;
+    inst.down = down; inst.pointer = pointer; inst.booster = booster; inst.boosterState = boosterState; inst.hud = hud;
     inst.continueAfterLoss = function(){ undo(); };
     inst.state = S;
     inst.where = function(id){ var b = G && vesselBox(id); return b ? {x:b.x + b.w/2, y:b.y + b.h/2} : null; };   // for the automated player
@@ -16705,7 +16789,7 @@ window.SyrupLogic = (function(){
     return out;
   }
   function missionText(m){
-    var key = m.k === 'hard' && m.n === 1 ? 'mHard1' : 'm_' + m.k;
+    var key = m.k === 'hard' && m.n === 1 ? 'mHard1' : m.k === 'taffy' && m.n === 1 ? 'mTaffy1' : 'm_' + m.k;
     return C.t(key).replace('{n}', m.n);
   }
   /* Something happened in the game. Returns the missions it finished. */
@@ -17248,7 +17332,7 @@ window.SyrupLogic = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 63;
+  var APP_VERSION = 64;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
