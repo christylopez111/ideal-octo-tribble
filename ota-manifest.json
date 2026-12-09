@@ -1,7 +1,7 @@
 {
- "version": 72,
+ "version": 73,
  "api": 1,
- "built": "2026-12-09T21:04:27.066Z",
+ "built": "2026-12-09T22:59:34.219Z",
  "files": {
   "assets/cars/Textures/colormap.png": {
    "sha": "f3622a03a20c6696065cae9cbe391351be873508af190c2ebd1d420c055787a5",
@@ -1659,6 +1659,14 @@
    "sha": "d7a120e0fe5a4b2a05cd7d140375d1396eb3cb3030ef898072704b9f0caeb404",
    "size": 10728
   },
+  "assets/ui/mv_door_l.webp": {
+   "sha": "4539098fc16a0844f14c5fb59413a37456433e711366b8672e3ff5bb47a8673a",
+   "size": 5222
+  },
+  "assets/ui/mv_door_r.webp": {
+   "sha": "078025ba8a70b59ab5fa4e14b779afeed9ae43ee2e47a60011225f017c43404a",
+   "size": 5186
+  },
   "assets/ui/mv_dresser.webp": {
    "sha": "e661f30f84c59fea7afe57b7e2175d0712f537ec656c76cdc9adeaab913e09ca",
    "size": 6194
@@ -1706,6 +1714,10 @@
   "assets/ui/mv_truck.webp": {
    "sha": "1745ff57514a0d0840a91266f4c06d99832d9afa3000899bc2ba817ec912a5fd",
    "size": 41170
+  },
+  "assets/ui/mv_truck_body.webp": {
+   "sha": "502dbf94481fd47bbcd629fe59d118c8820067324ead6cdf6ee4e6b091e6e2d7",
+   "size": 29374
   },
   "assets/ui/mv_washer.webp": {
    "sha": "146601a2dc07aabb5640b614d54f5ba60bb4cbdae7aa46fb4cd4e6dd13ce8dec",
@@ -2308,8 +2320,8 @@
    "size": 52548
   },
   "index.html": {
-   "sha": "4be4b8b10d660eb37da102c71ba26f10b1eab039a381080eab49f9290956f044",
-   "size": 1452776
+   "sha": "319cab0e7a9380b0d4de341afde77cf6587a0bfa0ccbab637025c4391d411649",
+   "size": 1460557
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",

@@ -3274,7 +3274,7 @@ window.Core = (function(){
       introBagel:'Montréal bagels are rolled by hand, boiled in honey water, rolled in seeds and baked in a wood oven. Tap the dough to roll a bagel. Tap it to boil it. Drag it onto the seeds the customer wants. Tap it when it is golden to serve. Don’t let it burn!',
       htBagel:'Tap the dough to roll a bagel, tap the bagel to boil it, then drag it onto a seed tray to put it in the oven. Tap it when it is golden to serve the customer who wants it. Burnt bagels and customers who leave cost stars.',
       coBagelDough:'Tap the dough to roll a bagel', coBagelBoil:'Tap it to boil it in honey water', coBagelSeed:'Drag it onto the seeds', coBagelServe:'Golden! Tap to serve',
-      bkBoardFull:'The board is full. Boil a bagel first.', bkPotFull:'The pot is full', bkOvenFull:'The oven is full. Serve a bagel first.', bkBasketFull:'The basket is full',
+      bkBoardFull:'The board is full. Boil a bagel first.', bkPotFull:'The pot is full', bkOvenFull:'The oven is full. Serve a bagel first.', bkBasketFull:'The basket is full', bkNotThis:'This customer wants another kind',
       bkBurnt:'Burnt!', bkLeft:'Too slow!', bkWaiting:'{n} more in line', bkLeftHud:'customers',
       gameSyrup:'Sugar shack', wonSyrup:'Orders filled!',
       introSyrup:'Tap a bottle, then tap where it goes. Pour maple syrup from bottle to bottle, then fill each customer’s big jug in the order shown beside it, from the bottom up. Each grade has its own symbol.',
@@ -3438,7 +3438,7 @@ window.Core = (function(){
       introBagel:'Les bagels de Montréal sont roulés à la main, bouillis dans l’eau au miel, roulés dans les graines et cuits au four à bois. Touche la pâte pour rouler un bagel. Touche-le pour le faire bouillir. Glisse-le sur les graines que veut le client. Touche-le quand il est doré pour le servir. Ne le laisse pas brûler!',
       htBagel:'Touche la pâte pour rouler un bagel, touche le bagel pour le faire bouillir, puis glisse-le sur un plateau de graines pour l’enfourner. Touche-le quand il est doré pour servir le client qui le veut. Les bagels brûlés et les clients qui partent coûtent des étoiles.',
       coBagelDough:'Touche la pâte pour rouler un bagel', coBagelBoil:'Touche-le pour le faire bouillir', coBagelSeed:'Glisse-le sur les graines', coBagelServe:'Doré! Touche pour servir',
-      bkBoardFull:'La planche est pleine. Fais bouillir un bagel.', bkPotFull:'Le chaudron est plein', bkOvenFull:'Le four est plein. Sers un bagel d’abord.', bkBasketFull:'Le panier est plein',
+      bkBoardFull:'La planche est pleine. Fais bouillir un bagel.', bkPotFull:'Le chaudron est plein', bkOvenFull:'Le four est plein. Sers un bagel d’abord.', bkBasketFull:'Le panier est plein', bkNotThis:'Ce client veut une autre sorte',
       bkBurnt:'Brûlé!', bkLeft:'Trop lent!', bkWaiting:'{n} en file', bkLeftHud:'clients',
       gameSyrup:'Cabane à sucre', wonSyrup:'Commandes remplies!',
       introSyrup:'Touche une bouteille, puis touche où la verser. Verse le sirop d’érable d’une bouteille à l’autre, puis remplis la grande cruche de chaque client dans l’ordre indiqué à côté, de bas en haut. Chaque catégorie a son symbole.',
@@ -6300,9 +6300,9 @@ window.SignLogic = (function(){
      things (photo heights per real metre), base is the line they stand on. */
   var ROW = {
     b:{xs:0.0611, ks:0.0444, base:0.705},   // the buildings
-    s:{xs:0.0611, ks:0.047, base:0.738},    // the far sidewalk
+    s:{xs:0.0611, ks:0.056, base:0.738},    // the far sidewalk
     p:{xs:0.0614, ks:0.054, base:0.886},    // the parked cars, by the near kerb
-    n:{xs:0.0676, ks:0.060, base:0.982}     // the near sidewalk
+    n:{xs:0.0676, ks:0.076, base:0.982}     // the near sidewalk
   };
   /* Seen from across the street and a little above, a street is shallow next to the houses:
      the far sidewalk, the road and the near sidewalk take less than half a house's height, and a
@@ -6315,7 +6315,7 @@ window.SignLogic = (function(){
     house:{ar:[0.798, 0.805, 0.795, 0.805], m:11.25}, shop:{ar:[0.836, 0.836], m:11.25},
     car:{ar:[2.233, 2.424, 2.652, 2.474, 2.172, 2.264], len:[4.6, 5.5, 5.5, 6.1, 6.2, 4.8]},     // a little larger than life, so they read
     person:{ar:[0.679, 0.667, 0.663, 0.733, 0.488, 0.438], m:[1.8, 1.72, 1.55, 1.7, 1.66, 1.5]},
-    tree:{ar:0.9, m:5.0}, pine:{ar:0.69, m:5.3}, bare:{ar:0.924, m:5.5}, lamp:{ar:0.208, m:4.6}, sign:{ar:0.317, m:2.7},
+    tree:{ar:0.9, m:4.2}, pine:{ar:0.69, m:4.45}, bare:{ar:0.924, m:4.6}, lamp:{ar:0.208, m:3.9}, sign:{ar:0.317, m:2.3},
     hydrant:{ar:0.6125, m:1.0}, bin:{ar:0.604, m:1.05}, rbin:{ar:0.775, m:1.1}, mailbox:{ar:0.596, m:1.4},
     bench:{ar:1.573, m:1.22}, cat:{ar:0.708, m:0.9}, dog:{ar:0.846, m:0.98}, pigeon:{ar:0.982, m:0.62},
     bike:{ar:1.571, m:1.38}, scooter:{ar:0.8375, m:1.34}, news:{ar:0.667, m:1.18}, meter:{ar:0.204, m:1.4},
@@ -9348,6 +9348,32 @@ window.SyrupLogic = (function(){
       c.drawImage(S.cv, P.g.x + S.ox, P.g.y + S.oy, S.w, S.h);
       if(a < 1) c.restore();
     }
+    /* (v73) The wheels turn: spokes of lighter clay roll round each wheel that shows (found on the
+       vehicle sheet: centre and radii as shares of the picture), at the car's own speed. */
+    var CARW = [[0.49, 0.878, 0.083, 0.114], [0.887, 0.645, 0.082, 0.096]];
+    var WHEELS = {f_truck:[[0.44, 0.911, 0.068, 0.083], [0.829, 0.702, 0.09, 0.079]], r_truck:[[0.469, 0.913, 0.067, 0.081], [0.86, 0.674, 0.071, 0.09]],
+                  f_amb:[[0.454, 0.912, 0.065, 0.082], [0.864, 0.684, 0.064, 0.082]], r_amb:[[0.45, 0.912, 0.064, 0.083], [0.86, 0.678, 0.062, 0.083]],
+                  f_bus:[[0.417, 0.878, 0.057, 0.076]], r_bus:[[0.431, 0.873, 0.058, 0.078]]};
+    function wheelsOf(P){ for(var k in VEH.r) if(VEH.r[k] === P.r) return WHEELS[k] || (k.indexOf('_car_') > 0 ? CARW : null); return null; }
+    function drawWheels(c, car, P, t){
+      var W = P.wheels || (P.wheels = wheelsOf(P)); if(!W) return;
+      var dt = car._wt == null ? 0 : Math.max(0, Math.min(0.1, t - car._wt)); car._wt = t;
+      car._wa = (car._wa || 0) + dt*(car.state === 'run' ? car.v || 0 : 0)*11;
+      for(var i = 0; i < W.length; i++){
+        var w = W[i], x = (w[0] - 0.5)*P.dw, y = (w[1] - 0.5)*P.dh, rx = w[2]*P.dw*0.78, ry = w[3]*P.dh*0.78;
+        c.save(); c.translate(x, y); c.scale(rx, ry);
+        c.beginPath(); c.arc(0, 0, 1, 0, 6.283); c.clip();
+        c.lineCap = 'round';
+        for(var s = 0; s < 3; s++){
+          var an = car._wa + s*2.094;
+          c.strokeStyle = 'rgba(40,24,40,.35)'; c.lineWidth = 0.2;
+          c.beginPath(); c.moveTo(Math.cos(an)*0.3, Math.sin(an)*0.3); c.lineTo(Math.cos(an)*0.95, Math.sin(an)*0.95); c.stroke();
+          c.strokeStyle = 'rgba(255,248,255,.30)'; c.lineWidth = 0.09;
+          c.beginPath(); c.moveTo(Math.cos(an + 0.12)*0.32, Math.sin(an + 0.12)*0.32); c.lineTo(Math.cos(an + 0.12)*0.9, Math.sin(an + 0.12)*0.9); c.stroke();
+        }
+        c.restore();
+      }
+    }
     function drawOne(c, car, P, t){
       var r = P.r, dw = P.dw, dh = P.dh, cy = P.bot - dh*0.5 + dh*0.03;
       var bob = car.state === 'run' && car.v > 0.05 ? Math.sin(t*22 + car.i*1.7)*0.6 : 0;
@@ -9362,6 +9388,7 @@ window.SyrupLogic = (function(){
       if(car.bumpT > 0) c.scale(1.04, 0.94);
       if(P.mirror) c.scale(-1, 1);
       c.drawImage(VEH.img, r[0], r[1], r[2], r[3], -dw/2, -dh/2, dw, dh);
+      if(car.state === 'run') drawWheels(c, car, P, t);
       c.restore();
     }
     function drawLayer(c, n){
@@ -18088,7 +18115,7 @@ window.SyrupLogic = (function(){
   var FLOOR = [0.27, 0.272, 0.735, 0.725];        // the truck's floor in its picture (753 x 900)
   var TW = 753, TH = 900;
   function img(n){ return C.uiImg(n); }
-  function preload(){ ['mv_bg', 'mv_truck'].concat(Object.keys(PIECES).map(function(k){ return PIECES[k].img; })).forEach(img); }
+  function preload(){ ['mv_bg', 'mv_truck', 'mv_truck_body', 'mv_door_l', 'mv_door_r'].concat(Object.keys(PIECES).map(function(k){ return PIECES[k].img; })).forEach(img); }
   // v65: the game's own sounds (C.snd plays from Détour's sound pack); the old tone if it has not arrived yet
   function sound(n, v, r, fb){ if(!(C.snd && C.snd(n, v, r)) && fb) fb(); }
   function mulberry32(a){
@@ -18271,7 +18298,7 @@ window.SyrupLogic = (function(){
       dust(p, gx, gy);
       if(PIECES[p.name].heavy) S.shakeT = 0.18;                       // the truck gives a little jolt
       if(PIECES[p.name].find && !p.paid){ p.paid = true; sound('found', .5); api.coins(5); S.earned += 5; float(G.gx + (gx + 0.5)*G.c, G.gy + gy*G.c, '+5', '#ffd34d', 18); }
-      if(!mainLeft()){ S.over = true; S.winT = 0; sound('truck', .75, 1, C.sfx.clear); }       // the finds are only a bonus
+      if(!mainLeft()){ S.over = true; S.winT = 0; C.sfx.clear(); }       // the finds are only a bonus
     }
     function lift(p){ setCells(p, -1); p.at = null; }
     function say(key){ S.msg = {text:C.t(key), t:2.2}; }
@@ -18345,10 +18372,29 @@ window.SyrupLogic = (function(){
       var bg = img('mv_bg');
       if(bg) c.drawImage(bg, G.bx, G.by, 1080*G.bs, 1920*G.bs); else { c.fillStyle = '#b9b6ae'; c.fillRect(0, 0, G.W, G.H); }
     }
+    /* The back doors swing shut on their hinges once everything is in (v73). Measured on the 753 x 900
+       picture: the left door turns about (163, 760) from pointing down-left (147 degrees) to lying along
+       the back, stretched a little so the two meet in the middle; the right one is its mirror. */
+    var DOOR = {px:163, py:760, a0:147.4*Math.PI/180, x0:0, y0:698, rx0:575};
+    function doorShut(){ return S.winT < 0 ? (S.over && inst.status === 'won' ? 1 : 0) : C.easeInOut(C.clamp((S.winT - 0.15)/0.45, 0, 1)); }
+    function drawDoors(c, dl, dr){
+      var k = doorShut(), sx = G.tw/753, sy = G.th/900, s = 1 + 0.35*k;
+      c.save(); c.translate(G.tx, G.ty); c.scale(sx, sy);
+      // left
+      c.save(); c.translate(DOOR.px, DOOR.py); c.rotate(-DOOR.a0*k + DOOR.a0); c.scale(s, 1); c.rotate(-DOOR.a0);
+      c.drawImage(dl, DOOR.x0 - DOOR.px, DOOR.y0 - DOOR.py); c.restore();
+      // right, the mirror
+      var rpx = 753 - DOOR.px, ra0 = Math.PI - DOOR.a0;
+      c.save(); c.translate(rpx, DOOR.py); c.rotate(DOOR.a0*k + ra0); c.scale(s, 1); c.rotate(-ra0);
+      c.drawImage(dr, DOOR.rx0 - rpx, DOOR.y0 - DOOR.py); c.restore();
+      c.restore();
+    }
     function draw(c){
-      var tr = img('mv_truck'), dy = -S.drive*G.H, jx = 0, jy = 0;
+      // (v73) the truck without its back doors, and the doors drawn on their own, so they can swing shut
+      var body = img('mv_truck_body'), dl = img('mv_door_l'), dr = img('mv_door_r'), split = body && dl && dr;
+      var tr = split ? body : img('mv_truck'), dy = -S.drive*G.H, jx = 0, jy = 0;
       if(S.shakeT > 0){ jx = (Math.random() - .5)*S.shakeT*20; jy = (Math.random() - .5)*S.shakeT*14; }     // a heavy piece jolts the truck
-      if(S.winT > 0.3 && S.winT < 0.7) jy += Math.sin(S.time*60)*1.5;                                          // the engine starts
+      if(S.winT > 0.65 && S.winT < 1.05) jy += Math.sin(S.time*60)*1.5;                                        // the engine starts
       c.save(); c.translate(jx, dy + jy);
       if(tr) c.drawImage(tr, G.tx, G.ty, G.tw, G.th);
       else { c.fillStyle = '#efe8dc'; c.fillRect(G.gx - 10, G.gy - 10, G.c*P.cols + 20, G.c*P.rows + 20); }
@@ -18380,6 +18426,7 @@ window.SyrupLogic = (function(){
           c.strokeStyle = 'rgba(232,65,60,' + (a + 0.3) + ')'; c.lineWidth = 4; C.rrect(c, G.gx + tk.at.x*G.c + 2, G.gy + tk.at.y*G.c + 2, sz[0]*G.c - 4, sz[1]*G.c - 4, 10); c.stroke(); }
         c.restore();
       }
+      if(split) drawDoors(c, dl, dr);
       S.dust.forEach(function(d){ var u = d.t/d.T; c.fillStyle = 'rgba(232,214,186,' + (0.55*(1 - u)).toFixed(3) + ')';
         c.beginPath(); c.arc(d.x, d.y, d.r*(0.6 + u), 0, 6.283); c.fill(); });
       c.restore();
@@ -18444,8 +18491,10 @@ window.SyrupLogic = (function(){
       if(S.winT >= 0){
         var was = S.winT; S.winT += dt;
         if(was < 0.05 && S.winT >= 0.05) burst(G.gx + P.cols*G.c/2, G.gy + P.rows*G.c/2, '#ffd34d', 26);
-        if(S.winT > 0.6) S.drive = Math.min(1.2, Math.pow(S.winT - 0.6, 2)*1.4);     // the truck drives off
-        if(S.winT > 1.8){ S.winT = -1; inst.status = 'won';
+        if(was < 0.6 && S.winT >= 0.6){ sound('thud', .7, 1.1); C.haptic(18); }           // the doors shut
+        if(was < 0.65 && S.winT >= 0.65) sound('truck', .75, 1);                           // then the engine
+        if(S.winT > 0.95) S.drive = Math.min(1.2, Math.pow(S.winT - 0.95, 2)*1.4);    // the truck drives off
+        if(S.winT > 2.15){ S.winT = -1; inst.status = 'won';
           inst.result = {stars:S.takeBacks === 0 ? 3 : S.takeBacks <= 3 ? 2 : 1, coins:S.earned}; api.refresh(); }
       }
     }
@@ -18953,6 +19002,10 @@ window.SyrupLogic = (function(){
   var PEOPLE = ['nb_owner', 'nb_baker', 'nb_host', 'nb_rink', 'nb_gran', 'nb_teen', 'nb_dad', 'nb_rain', 'nb_cap', 'nb_kid', 'nb_nurse', 'nb_student',
                 'nb_cyclist', 'nb_grandpa', 'nb_lady', 'nb_boy', 'nb_musician', 'nb_berries', 'nb_chef', 'nb_scarf', 'nb_painter', 'nb_mail', 'nb_dog', 'nb_plaid'];
   var BOIL = 1.5, RINGS = 3, POT = 3, BASKET = 4;
+  /* (v73) Each kind has its own colour, the same on its seed tray, on what a customer wants and on a
+     golden bagel waiting in the oven, so matching them is easy at a glance. */
+  var KCOL = ['#e9b949', '#4f5a78', '#d0743c'], KNAME = {en:['Sesame', 'Poppy', 'Everything'], fr:['Sésame', 'Pavot', 'Tout garni']};
+  function kname(k){ var L = KNAME[C.save.lang] || KNAME.en; return L[k]; }
   function img(n){ return C.uiImg(n); }
   function preload(){ ['bk_bg', 'bk_dough', 'bk_ring', 'bk_boiled', 'bk_burnt', 'bk_board', 'bk_pot', 'bk_basket', 'bk_bag'].concat(RAW, BAKED, TRAYS).forEach(img); }
   // v65: the game's own sounds (C.snd plays from Détour's sound pack); the old tone if it has not arrived yet
@@ -19049,6 +19102,24 @@ window.SyrupLogic = (function(){
       S.oven[free] = {k:k, t:-0.5};
       sound('seeds', .7, 1, C.sfx.dropTone); setTimeout(function(){ sound('oven_in', .55); }, 300); C.haptic(6); step(3); return true;
     }
+    // (v73) dragged out of the oven onto one customer, or onto the basket
+    function ovenTo(i, to){
+      var b = S.oven[i]; if(!b || b.t < P.bake || b.t >= P.bake + P.burn) return false;
+      var k = b.k, os = ovenSlot(i);
+      if(to.card != null){
+        var s = to.card, oi = S.counter[s], o = oi >= 0 ? S.orders[oi] : null;
+        var want = o ? o.want.filter(function(x){ return x === k; }).length : 0;
+        var got = o ? o.got.filter(function(x){ return x === k; }).length + S.fly.filter(function(f){ return f.to === 'card' && f.slot === s && f.k === k; }).length : 0;
+        if(!o || o.state !== 'here' || want <= got){ say('bkNotThis'); return false; }
+        var cr = cardRect(s); S.oven[i] = null;
+        S.fly.push({img:BAKED[k], k:k, x0:to.x, y0:to.y, tx:cr.x + cr.w*0.68, ty:cr.y + cr.h*0.45, t:0, T:0.25, to:'card', slot:s, oi:oi});
+        sound('clay_pick', .5, 1.2, C.sfx.liftTone); C.haptic(6); step(4); return true;
+      }
+      if(S.basket.length >= BASKET){ say('bkBasketFull'); return false; }
+      S.oven[i] = null; var bs = basketSlot(S.basket.length); S.basket.push(k);
+      S.fly.push({img:BAKED[k], k:k, x0:to.x, y0:to.y, tx:bs.x, ty:bs.y, t:0, T:0.25, to:'basket'});
+      sound('clay_pick', .5, 1.2, C.sfx.liftTone); step(4); return true;
+    }
     function ovenTap(i){
       var b = S.oven[i]; if(!b || b.t < P.bake) return false;
       var os = ovenSlot(i);
@@ -19110,16 +19181,25 @@ window.SyrupLogic = (function(){
     function pointer(kind, x, y){
       if(S.over) return;
       if(kind === 'down'){
-        var w = what(x, y);
-        S.drag = w && w.a === 'pot' && S.pot[w.i] && S.pot[w.i].t >= BOIL ? {i:w.i, sx:x, sy:y, x:x, y:y, moved:false} : null;
+        var w = what(x, y), ob = w && w.a === 'oven' ? S.oven[w.i] : null;
+        S.drag = null;
+        if(w && w.a === 'pot' && S.pot[w.i] && S.pot[w.i].t >= BOIL) S.drag = {kind:'boiled', i:w.i, sx:x, sy:y, x:x, y:y, moved:false};
+        else if(w && w.a === 'ring' && S.rings > 0) S.drag = {kind:'ring', sx:x, sy:y, x:x, y:y, moved:false};
+        else if(ob && ob.t >= P.bake && ob.t < P.bake + P.burn) S.drag = {kind:'baked', i:w.i, k:ob.k, sx:x, sy:y, x:x, y:y, moved:false};
         S.downAt = w; return;
       }
       if(kind === 'move'){ if(S.drag){ S.drag.x = x; S.drag.y = y; if(Math.hypot(x - S.drag.sx, y - S.drag.sy) > 12) S.drag.moved = true; } return; }
       if(kind !== 'up') return;
       var d = S.drag; S.drag = null;
-      if(d && d.moved){                                                     // a boiled bagel dropped on a tray
+      if(d && d.moved){                                                     // dropped somewhere
         var t = what(x, y);
-        if(t && t.a === 'tray') seed(d.i, t.k);
+        if(d.kind === 'boiled'){ if(t && t.a === 'tray') seed(d.i, t.k); }
+        else if(d.kind === 'ring'){ if(t && (t.a === 'potBody' || t.a === 'pot') || (Math.abs(x - G.potX) < G.potW*0.6 && Math.abs(y - G.potY) < G.potH*0.7)) boil(); }
+        else if(d.kind === 'baked'){
+          var card = -1; S.counter.forEach(function(oi, s2){ if(oi < 0) return; var cr = cardRect(s2); if(x >= cr.x && x <= cr.x + cr.w && y >= cr.y - 10 && y <= cr.y + cr.h + 10) card = s2; });
+          if(card >= 0) ovenTo(d.i, {card:card, x:x, y:y});
+          else if(Math.abs(x - G.bkX) < G.bkW*0.6 && Math.abs(y - G.potY) < G.bkH*0.7) ovenTo(d.i, {basket:true, x:x, y:y});
+        }
         api.refresh(); return;
       }
       var a = S.downAt; S.downAt = null; if(!a) { S.sel = -1; return; }
@@ -19154,6 +19234,7 @@ window.SyrupLogic = (function(){
       c.save(); c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 5; c.beginPath(); c.arc(x, y, r, 0, 6.283); c.stroke();
       c.strokeStyle = col; c.lineWidth = 4; c.beginPath(); c.arc(x, y, r, -Math.PI/2, -Math.PI/2 + 6.283*C.clamp(u, 0, 1)); c.stroke(); c.restore();
     }
+    function kindDot(c, k, x, y, r){ if(P.kinds > 1) C.clayBall(c, x, y, r, KCOL[k]); }
     function glow(c, x, y, r){ c.save(); c.strokeStyle = 'rgba(255,214,64,' + (.55 + .45*Math.sin(S.time*8)) + ')'; c.lineWidth = 4; c.beginPath(); c.arc(x, y, r, 0, 6.283); c.stroke(); c.restore(); }
     function draw(c){
       var hintOn = S.hintT > 0 && S.hint, need = needs();
@@ -19173,6 +19254,8 @@ window.SyrupLogic = (function(){
         var p = ovenSlot(i);
         c.save(); c.fillStyle = 'rgba(60,30,15,.18)'; c.beginPath(); c.ellipse(p.x, p.y + G.B*0.32, G.B*0.46, G.B*0.12, 0, 0, 6.283); c.fill(); c.restore();
         if(!b || b.t < 0) return;
+        if(S.drag && S.drag.kind === 'baked' && S.drag.i === i && S.drag.moved) return;
+        if(b.t >= P.bake && b.t < P.bake + P.burn) kindDot(c, b.k, p.x - G.B*0.42, p.y - G.B*0.42, 7);
         var u = b.t/P.bake;
         if(b.t < P.bake){ obj(c, RAW[b.k], p.x, p.y, G.B, {lift:3, warm:1}); obj(c, BAKED[b.k], p.x, p.y, G.B, {alpha:C.clamp(u*u, 0, 1), shadow:0, warm:1}); ring(c, p.x, p.y, G.B*0.58, u, '#f0a030'); return; }
         var over = b.t - P.bake;
@@ -19192,6 +19275,10 @@ window.SyrupLogic = (function(){
         var tp = trayPos(k), over2 = S.drag && S.drag.moved && Math.abs(S.drag.x - tp.x) < G.trW/2 && Math.abs(S.drag.y - tp.y) < G.trH/2;
         var ek = C.easeOutBack(C.clamp((S.intro - 0.1 - k*0.08)/0.4, 0, 1));          // the trays slide out at the start
         obj(c, TRAYS[k], tp.x, tp.y, G.trW, {scale:(over2 ? 1.08 : 1)*ek, alpha:Math.min(1, ek*2), lift:over2 ? 9 : 5, warm:0.3});
+        if(ek > 0.6 && P.kinds > 1){ c.save(); c.globalAlpha = Math.min(1, (ek - 0.6)*2.5); c.font = '700 12px "Fredoka", sans-serif';
+          var nm = kname(k), nw = c.measureText(nm).width + 18, nx = tp.x - nw/2, ny = tp.y + G.trH*0.42;
+          C.claySlab(c, nx, ny, nw, 19, 9.5, KCOL[k], {lift:2, k:0.5, rim:0.35});
+          c.fillStyle = '#fffaf0'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(nm, tp.x, ny + 10); c.restore(); }
         if(need[k] > 0){ c.save(); c.font = '700 12px "Fredoka", sans-serif'; var lab = '×' + need[k], lw = c.measureText(lab).width + 12;
           c.fillStyle = 'rgba(255,250,240,.92)'; C.rrect(c, tp.x + G.trW*0.5 - lw, tp.y - G.trH*0.62, lw, 18, 9); c.fill();
           c.fillStyle = '#6b4a2b'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(lab, tp.x + G.trW*0.5 - lw/2, tp.y - G.trH*0.62 + 9); c.restore(); }
@@ -19207,7 +19294,7 @@ window.SyrupLogic = (function(){
           c.fillStyle = 'rgba(255,255,255,' + (0.16*Math.sin(u*Math.PI)).toFixed(3) + ')';
           c.beginPath(); c.arc(G.potX + w.dx*G.potW + Math.sin(u*6 + w.ph*9)*8, G.potY - G.potH*0.3 - u*G.potH*0.9, 6 + u*12, 0, 6.283); c.fill(); }); }
       S.pot.forEach(function(b, i){
-        if(!b || b.t < 0) return; if(S.drag && S.drag.i === i && S.drag.moved) return;
+        if(!b || b.t < 0) return; if(S.drag && S.drag.kind === 'boiled' && S.drag.i === i && S.drag.moved) return;
         var p = potSlot(i), bob = Math.sin(S.time*5 + i*2)*2.5, boiled = b.t >= BOIL;
         obj(c, 'bk_ring', p.x, p.y + bob, G.B*0.9, {shadow:0}); obj(c, 'bk_boiled', p.x, p.y + bob, G.B*0.9, {alpha:C.clamp(b.t/BOIL, 0, 1), shadow:0});
         if(!boiled){ ring(c, p.x, p.y, G.B*0.5, b.t/BOIL, '#5cb8e6'); if(Math.random() < 0.3) puff(p.x + (Math.random() - .5)*G.B*0.6, p.y - G.B*0.2, 'rgba(255,255,255,.8)', 1); }
@@ -19220,7 +19307,7 @@ window.SyrupLogic = (function(){
       var dp = doughPos(), dh = S.doughHop > 0 ? Math.sin(S.doughHop/0.25*Math.PI)*0.12 : 0;
       obj(c, 'bk_dough', dp.x, dp.y, G.B*1.25, {scale:(1 + dh)*ed, alpha:Math.min(1, ed*2), lift:6});
       if(hintOn && S.hint.a === 'dough') glow(c, dp.x, dp.y, G.B*0.75);
-      for(var r = 0; r < S.rings; r++){ var rp = ringSlot(r); obj(c, 'bk_ring', rp.x, rp.y, G.B*0.95, {lift:3}); if(hintOn && S.hint.a === 'boil' && r === S.rings - 1) glow(c, rp.x, rp.y, G.B*0.6); }
+      for(var r = 0; r < S.rings; r++){ var rp = ringSlot(r); if(S.drag && S.drag.kind === 'ring' && S.drag.moved && r === S.rings - 1) continue; obj(c, 'bk_ring', rp.x, rp.y, G.B*0.95, {lift:3}); if(hintOn && S.hint.a === 'boil' && r === S.rings - 1) glow(c, rp.x, rp.y, G.B*0.6); }
       // the customers at the counter
       S.counter.forEach(function(oi, s){
         if(oi < 0) return; var o = S.orders[oi], cr = cardRect(s);
@@ -19234,10 +19321,11 @@ window.SyrupLogic = (function(){
           c.translate(cr.x + 6 + fs/2 + impatient, cr.y + 6 + fs); c.scale(1 - br*0.5, 1 + br); c.translate(-(cr.x + 6 + fs/2), -(cr.y + 6 + fs));
           c.drawImage(face, cr.x + 6 + fs/2 - face.width*fk/2, cr.y + 6 - face.height*fk*0.04, face.width*fk, face.height*fk); c.restore(); }
         // what they want, ticked off as it arrives
-        var n2 = o.want.length, is = Math.min((cr.w - fs - 18)/Math.max(2, n2), 38, cr.h - 30), gx = cr.x + fs + 12, gotLeft = o.got.slice();
+        var n2 = o.want.length, is = Math.min((cr.w - fs - 18)/Math.max(1.6, n2), 46, cr.h - 26), gx = cr.x + fs + 12, gotLeft = o.got.slice();
         o.want.forEach(function(k3, j){
           var x = gx + is*(j + 0.5), y = cr.y + (cr.h - 22)/2 + 4, gi = gotLeft.indexOf(k3), has = gi >= 0; if(has) gotLeft.splice(gi, 1);
-          spr(c, BAKED[k3], x, y, is*0.94, has ? 0.35 : 1);
+          if(P.kinds > 1){ c.save(); c.globalAlpha = has ? 0.35 : 1; C.clayBall(c, x, y, is*0.52, KCOL[k3]); c.restore(); }   // the kind's colour round it
+          spr(c, BAKED[k3], x, y, P.kinds > 1 ? is*0.74 : is*0.9, has ? 0.35 : 1);
           if(has){ c.save(); c.fillStyle = '#3aa565'; c.font = '700 ' + Math.round(is*0.6) + 'px "Fredoka", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('✓', x, y + 1); c.restore(); }
         });
         // patience
@@ -19256,7 +19344,7 @@ window.SyrupLogic = (function(){
         var u = C.easeInOut(Math.min(1, f.t/f.T)), sz = f.to === 'card' ? G.B*(1 - u*0.45) : G.B*0.92;
         obj(c, f.img, f.x0 + (f.tx - f.x0)*u, f.y0 + (f.ty - f.y0)*u - Math.sin(u*Math.PI)*36, sz, {rot:u*3, lift:4 + Math.sin(u*Math.PI)*30});
       });
-      if(S.drag && S.drag.moved) obj(c, 'bk_boiled', S.drag.x, S.drag.y - 10, G.B*1.05, {lift:18});
+      if(S.drag && S.drag.moved) obj(c, S.drag.kind === 'ring' ? 'bk_ring' : S.drag.kind === 'baked' ? BAKED[S.drag.k] : 'bk_boiled', S.drag.x, S.drag.y - 10, G.B*1.05, {lift:18});
       if(S.msg && S.msg.t > 0){
         c.save(); c.globalAlpha = Math.min(1, S.msg.t*2); c.font = '600 15px "Fredoka", sans-serif'; var mw = c.measureText(S.msg.text).width + 28;
         c.fillStyle = 'rgba(255,250,240,.96)'; C.rrect(c, (G.W - mw)/2, G.cardY - 46, mw, 32, 16); c.fill();
@@ -19334,7 +19422,7 @@ window.SyrupLogic = (function(){
     inst.booster = function(id){ return id === 'hint' ? hint() : false; };
     inst.boosterState = function(id){ return id === 'hint' ? {disabled:S.over, on:S.hintT > 0, cost:C.COST.hint} : {disabled:true, on:false, cost:0}; };
     inst.hud = function(){ return {main:String(S.orders.length - S.served - S.orders.filter(function(o){ return o.state === 'gone'; }).length), sub:C.t('bkLeftHud')}; };
-    inst.state = S;
+    inst.state = S; inst.__at = function(){ return {ring:S.rings ? ringSlot(S.rings - 1) : null, pot:{x:G.potX, y:G.potY}, tray:[0, 1, 2].map(trayPos), oven:S.oven.map(function(b, i){ return ovenSlot(i); }), card:S.counter.map(function(oi, s){ var r = cardRect(s); return {x:r.x + r.w/2, y:r.y + r.h/2}; })}; };
     inst.busy = function(){ return S.fly.length > 0; };
     /* The baker's next useful move, for the test player, the hint and the first-time coach. */
     inst.nextMove = function(){
@@ -19993,7 +20081,7 @@ window.SyrupLogic = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 72;
+  var APP_VERSION = 73;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
