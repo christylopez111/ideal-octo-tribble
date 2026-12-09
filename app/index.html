@@ -3235,6 +3235,15 @@ window.Core = (function(){
       look_shirt_teal:'Teal', look_shirt_maple:'Maple red', look_shirt_lemon:'Lemon', look_shirt_grape:'Grape', look_shirt_snow:'Snow white', look_shirt_navy:'Navy',
       look_frame_red:'Fire red', look_frame_chrome:'Chrome', look_frame_lime:'Neon lime', look_frame_grape:'Grape', look_frame_black:'Matte black', look_frame_gold:'Gold',
       comboLbl:'Combo', newBest:'New best!', perfect:'Perfect!', hardShort:'Hard', streakLbl:'{n} wins in a row: bonus ×2', copyLog:'Copy my play log', logCopied:'Play log copied. Paste it into a message.', photoAlbum:'Pictures from the route', photoLocked:'Clear stop {n} to see it',
+      gameSyrup:'Sugar shack', wonSyrup:'Orders filled!',
+      introSyrup:'Tap a bottle, then tap where it goes. Pour maple syrup from bottle to bottle, then fill each customer’s big jug in the order shown beside it, from the bottom up. Each grade has its own symbol.',
+      htSyrup:'Tap a bottle, then tap another bottle, a customer’s jug or the evaporator. Syrup pours onto the same grade or into an empty bottle. Each jug takes the grades in the order shown beside it, bottom first. Sap goes in the evaporator: four sap make one syrup.',
+      coSyrup:'Pour it here', coSyrupJug:'Pour into the jug', coSyrupPan:'Sap goes in the evaporator',
+      stuckSyrup:'No pours left', stuckSyrupSub:'Nothing can go anywhere. Undo a pour or restart.',
+      syNotNext:'This jug needs the grade shown next to it',
+      twEvap:'The evaporator', twEvapTxt:'Sap! Pour four layers of sap into the evaporator and they boil down to one layer of syrup, the grade shown on the pan. Then pour that syrup where it is needed.',
+      twFrost:'Frosty bottles', twFrostTxt:'Some layers are covered in frost. You will see what they are when they reach the top of their bottle.',
+      freeSub:'Free play', freeAgain:'Another one', m_serve:'Serve {n} sugar shack customers', m_taffy:'Finish {n} sugar shack levels', stBestStreak:'Best streak',
       gameRun:'BMX dash', wonRun:'Made it!', runFinish:'Finish', runToGo:'to go',
       introRun:'Ride your BMX down the street! Swipe left or right to change lanes, up to jump the barriers with a trick, and down to skid under the signs. Grab the coins and reach the finish line. Every bump costs a heart.',
       tutRun:'Swipe to dodge: left and right to change lanes, up to jump, down to skid.',
@@ -3244,7 +3253,7 @@ window.Core = (function(){
       trick360:'360!', trickTable:'Tabletop!', trickNoHands:'No hands!', trickSuperman:'Superman!', trickFlip:'Backflip!', trickWhip:'Tailwhip!',
       runOuch:'Ouch!', runOuchSub:'Out of hearts! Jump the low barriers, skid under the signs and change lanes for cars.',
       revive:'Keep riding', adRevive:'Watch an ad to keep riding',
-      endless:'Endless ride', endlessShort:'BMX', runBestLbl:'Best {d} m', runNoBest:'Ride!',
+      endless:'Sugar shack', endlessShort:'Maple', runBestLbl:'Best {d} m', runNoBest:'Ride!',
       runOver:'Ride over', runOverSub:'You rode {d} m and grabbed {c} coins. Best: {b} m.', runNewBest:'New best: {d} m! You grabbed {c} coins.',
       runNice:'Nice!', lessonN:'Lesson {n} of 3', rsRidden:'ridden', rsCoins:'coins', rsTricks:'tricks',
       rsClose:'So close! Only {m} m to the finish.', rsToGo:'{m} m to the finish.', rsBest:'Best: {b} m', rsNewBest:'New best!',
@@ -3366,6 +3375,15 @@ window.Core = (function(){
       look_shirt_teal:'Sarcelle', look_shirt_maple:'Rouge érable', look_shirt_lemon:'Citron', look_shirt_grape:'Raisin', look_shirt_snow:'Blanc neige', look_shirt_navy:'Marine',
       look_frame_red:'Rouge feu', look_frame_chrome:'Chrome', look_frame_lime:'Lime fluo', look_frame_grape:'Raisin', look_frame_black:'Noir mat', look_frame_gold:'Or',
       comboLbl:'Combo', newBest:'Nouveau record!', perfect:'Parfait!', hardShort:'Dur', streakLbl:'{n} victoires de suite : bonus ×2', copyLog:'Copier mon journal de jeu', logCopied:'Journal copié. Colle-le dans un message.', photoAlbum:'Images du parcours', photoLocked:'Réussis l’arrêt {n} pour la voir',
+      gameSyrup:'Cabane à sucre', wonSyrup:'Commandes remplies!',
+      introSyrup:'Touche une bouteille, puis touche où la verser. Verse le sirop d’érable d’une bouteille à l’autre, puis remplis la grande cruche de chaque client dans l’ordre indiqué à côté, de bas en haut. Chaque catégorie a son symbole.',
+      htSyrup:'Touche une bouteille, puis une autre bouteille, la cruche d’un client ou l’évaporateur. Le sirop se verse sur la même catégorie ou dans une bouteille vide. Chaque cruche prend les catégories dans l’ordre indiqué à côté, en commençant par le bas. L’eau d’érable va dans l’évaporateur : quatre couches donnent un sirop.',
+      coSyrup:'Verse ici', coSyrupJug:'Verse dans la cruche', coSyrupPan:'L’eau d’érable va dans l’évaporateur',
+      stuckSyrup:'Plus rien à verser', stuckSyrupSub:'Rien ne peut aller nulle part. Annulez un coup ou recommencez.',
+      syNotNext:'Cette cruche veut la catégorie indiquée à côté',
+      twEvap:'L’évaporateur', twEvapTxt:'De l’eau d’érable! Verse quatre couches d’eau d’érable dans l’évaporateur : elles bouillent et donnent une couche de sirop, de la catégorie indiquée sur la casserole. Verse ensuite ce sirop là où il faut.',
+      twFrost:'Bouteilles givrées', twFrostTxt:'Certaines couches sont couvertes de givre. Tu verras ce qu’elles sont quand elles arriveront en haut de leur bouteille.',
+      freeSub:'Partie libre', freeAgain:'Une autre', m_serve:'Sers {n} clients à la cabane à sucre', m_taffy:'Termine {n} niveaux de la cabane à sucre', stBestStreak:'Meilleure série',
       gameRun:'Course en BMX', wonRun:'Arrivé!', runFinish:'Arrivée', runToGo:'à parcourir',
       introRun:'Fonce en BMX dans la rue! Glisse à gauche ou à droite pour changer de voie, vers le haut pour sauter les barrières avec une figure et vers le bas pour déraper sous les panneaux. Ramasse les pièces et rends-toi à l’arrivée. Chaque choc coûte un cœur.',
       tutRun:'Glisse pour esquiver : à gauche ou à droite pour changer de voie, vers le haut pour sauter, vers le bas pour déraper.',
@@ -3375,7 +3393,7 @@ window.Core = (function(){
       trick360:'360!', trickTable:'Tabletop!', trickNoHands:'Sans les mains!', trickSuperman:'Superman!', trickFlip:'Salto arrière!', trickWhip:'Tailwhip!',
       runOuch:'Aïe!', runOuchSub:'Plus de cœurs! Saute les barrières basses, dérape sous les panneaux et change de voie devant les voitures.',
       revive:'Continuer', adRevive:'Regarder une pub pour continuer',
-      endless:'Balade sans fin', endlessShort:'BMX', runBestLbl:'Record {d} m', runNoBest:'Roule!',
+      endless:'Cabane à sucre', endlessShort:'Cabane', runBestLbl:'Record {d} m', runNoBest:'Roule!',
       runOver:'Balade terminée', runOverSub:'Tu as roulé {d} m et ramassé {c} pièces. Record : {b} m.', runNewBest:'Nouveau record : {d} m! Tu as ramassé {c} pièces.',
       runNice:'Bravo!', lessonN:'Leçon {n} sur 3', rsRidden:'parcourus', rsCoins:'pièces', rsTricks:'figures',
       rsClose:'Presque! Plus que {m} m avant l’arrivée.', rsToGo:'Encore {m} m avant l’arrivée.', rsBest:'Record : {b} m', rsNewBest:'Nouveau record!',
@@ -7055,6 +7073,242 @@ window.SignLogic = (function(){
 
   window.RunLogic = {params:params, track:track, newRun:newRun, act:act, step:step, revive:revive, stars:stars,
                      bot:bot, obZ:obZ, speedAt:speedAt, height:height, LANE_W:LANE_W, BODY:BODY, CROUCH:CROUCH, UNDER:UNDER, LEN:LEN};
+})();
+</script>
+<script>
+/* Le temps des sucres (the sugar shack): the rules. Pure, no DOM.
+   A shelf of bottles, each holding up to CAP layers of maple syrup (four grades,
+   from golden to very dark) or of watery sap. Customers wait at the counter, each
+   with a big jug and an order: four layers in a set sequence, bottom to top.
+   A pour takes the top run of one kind from a bottle (or the evaporator) and puts
+   as much of it as fits where it goes:
+     - into a bottle that is empty or has the same kind on top,
+     - into a customer's jug, if it is the grade the order needs next (and as many
+       layers as the order wants of that grade in a row),
+     - into the evaporator, sap only: four sap boil down into one layer of the grade
+       printed on the pan, which can then be poured like any other.
+   Hidden layers (under frost) show when they reach the top, and never pour with
+   the layer above them. The level is won when every order is filled.
+   Levels are dealt at random and kept only when a solver finds a solution, so every
+   level can be won; the solution's length sets the stars. */
+window.SyrupLogic = (function(){
+  'use strict';
+  var CAP = 4, SAP = 4, HID = 8;          // grades 0..3, sap 4; a hidden layer adds 8
+
+  function params(n){
+    var hard = n >= 5 && n % 5 === 0;
+    return {n:n, hard:hard, cap:CAP,
+      grades:n <= 2 ? 2 : n <= 5 ? 3 : 4,
+      orders:n <= 2 ? 2 : n <= 5 ? 3 : n <= 10 ? 4 : n <= 20 ? 5 : 6,
+      visible:n <= 5 ? 1 : n <= 20 ? 2 : 3,
+      boils:n < 11 ? 0 : n < 16 ? 1 : 2,
+      hidden:n < 21 ? 0 : Math.min(2 + Math.floor((n - 21)/2), 6),
+      spare:n <= 2 ? 1 : hard && n >= 10 ? 1 : 2,
+      mixed:n >= 16};
+  }
+
+  function mulberry32(a){
+    return function(){
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0)/4294967296;
+    };
+  }
+
+  /* ---------- the state ----------
+     {b:[[layer,...],...] bottom first, q:[orders, each [g,g,g,g]], at:[queue index per
+      counter slot, -1 when the slot is free], f:[layers filled per slot], next:next
+      order to come, pan:null or {g:grade printed, sap:0..4, syrup:-1 or the grade boiled}} */
+  function clone(s){
+    return {b:s.b.map(function(x){ return x.slice(); }), q:s.q, at:s.at.slice(), f:s.f.slice(), next:s.next,
+            pan:s.pan ? {g:s.pan.g, sap:s.pan.sap, syrup:s.pan.syrup} : null};
+  }
+  function kindOf(v){ return v & 7; }
+  function topRun(arr){                   // [kind, how many in a row from the top], hidden layers excluded
+    if(!arr.length) return null;
+    var t = arr[arr.length - 1];
+    if(t & HID) return null;
+    var k = kindOf(t), r = 0;
+    for(var i = arr.length - 1; i >= 0 && arr[i] === k; i--) r++;
+    return [k, r];
+  }
+  function reveal(arr){ if(arr.length && (arr[arr.length - 1] & HID)) arr[arr.length - 1] &= 7; }
+  function uniformFull(arr){
+    if(arr.length !== CAP) return false;
+    for(var i = 0; i < arr.length; i++) if(arr[i] !== arr[0]) return false;
+    return true;
+  }
+  function done(s){
+    for(var i = 0; i < s.at.length; i++) if(s.at[i] >= 0) return false;
+    return s.next >= s.q.length;
+  }
+  // sources: 'b<i>' bottle, 'p' the pan's boiled syrup; targets: 'b<i>', 'o<slot>', 'p'
+  function source(s, from){
+    if(from === 'p') return s.pan && s.pan.syrup >= 0 ? [s.pan.syrup, 1] : null;
+    return topRun(s.b[+from.slice(1)]);
+  }
+  function amount(s, from, to){
+    if(from === to) return 0;
+    var src = source(s, from); if(!src) return 0;
+    var k = src[0], r = src[1];
+    if(to === 'p'){
+      if(!s.pan || k !== SAP || s.pan.syrup >= 0) return 0;
+      return Math.min(r, CAP - s.pan.sap);
+    }
+    if(to[0] === 'o'){
+      var slot = +to.slice(1), qi = s.at[slot];
+      if(qi < 0 || k === SAP) return 0;
+      var ord = s.q[qi], f = s.f[slot], n = 0;
+      while(f + n < CAP && ord[f + n] === k && n < r) n++;
+      return n;
+    }
+    var dst = s.b[+to.slice(1)];
+    if(dst.length >= CAP) return 0;
+    if(dst.length){ var t = dst[dst.length - 1]; if(t !== k) return 0; }
+    else if(from !== 'p' && s.b[+from.slice(1)].length === r) return 0;      // a whole bottle into an empty one changes nothing
+    return Math.min(r, CAP - dst.length);
+  }
+  function apply(s, from, to){             // returns how many layers moved; s is changed in place
+    var n = amount(s, from, to); if(!n) return 0;
+    var k = source(s, from)[0], i;
+    if(from === 'p') s.pan.syrup = -1;
+    else { var a = s.b[+from.slice(1)]; for(i = 0; i < n; i++) a.pop(); reveal(a); }
+    if(to === 'p'){
+      s.pan.sap += n;
+      if(s.pan.sap >= CAP){ s.pan.sap = 0; s.pan.syrup = s.pan.g; }
+    } else if(to[0] === 'o'){
+      var slot = +to.slice(1);
+      s.f[slot] += n;
+      if(s.f[slot] >= CAP){                   // the order is filled: the next customer steps up
+        if(s.next < s.q.length){ s.at[slot] = s.next++; s.f[slot] = 0; } else s.at[slot] = -1;
+      }
+    } else { var d = s.b[+to.slice(1)]; for(i = 0; i < n; i++) d.push(k); }
+    return n;
+  }
+  function places(s){
+    var out = [], i;
+    for(i = 0; i < s.b.length; i++) out.push('b' + i);
+    if(s.pan) out.push('p');
+    return out;
+  }
+  function moves(s){
+    var src = places(s), dst = src.slice(), i, j, out = [];
+    for(i = 0; i < s.at.length; i++) dst.push('o' + i);
+    for(i = 0; i < src.length; i++) for(j = 0; j < dst.length; j++){
+      var n = amount(s, src[i], dst[j]);
+      if(n) out.push([src[i], dst[j], n]);
+    }
+    return out;
+  }
+  function key(s){
+    return s.b.map(function(x){ return x.join(''); }).sort().join('|') + '#' + s.at.join(',') + ':' + s.f.join(',') + ':' + s.next +
+      (s.pan ? '#' + s.pan.sap + ',' + s.pan.syrup : '');
+  }
+
+  /* ---------- the solver: a randomised greedy with restarts ---------- */
+  function score(s, m){
+    var from = m[0], to = m[1], n = m[2], sc = 0, src = source(s, from);
+    if(to[0] === 'o'){
+      sc = 200 + n*30;
+      var slot = +to.slice(1); if(s.f[slot] + n >= CAP) sc += 120;
+    } else if(to === 'p'){ sc = 150 + n*20; if(s.pan.sap + n >= CAP) sc += 60; }
+    else {
+      var d = s.b[+to.slice(1)];
+      if(d.length){ sc = 60 + n*8; if(d.length + n === CAP) sc += 30; }
+      else sc = 6;
+      if(from !== 'p'){
+        var a = s.b[+from.slice(1)];
+        if(a.length === src[1]) sc -= 50;                       // moving a pure bottle around
+        if(a.length > n && (a[a.length - n - 1] & HID)) sc += 25;  // uncovers a hidden layer
+      }
+    }
+    if(from === 'p') sc += 40;
+    return sc;
+  }
+  function greedyOnce(s0, rng, maxSteps){
+    var s = clone(s0), path = [], seen = {}, step;
+    for(step = 0; step < maxSteps; step++){
+      if(done(s)) return path;
+      var mv = moves(s), cand = [];
+      for(var i = 0; i < mv.length; i++){
+        var t = clone(s); apply(t, mv[i][0], mv[i][1]);
+        var k = key(t); if(seen[k]) continue;
+        cand.push({m:mv[i], sc:score(s, mv[i]) + rng()*14, k:k, t:t});
+      }
+      if(!cand.length) return null;
+      cand.sort(function(x, y){ return y.sc - x.sc; });
+      var best = cand[0].sc, pool = cand.filter(function(c){ return c.sc >= best - 18; });
+      var pick = pool[Math.floor(rng()*pool.length)];
+      seen[pick.k] = 1; s = pick.t; path.push([pick.m[0], pick.m[1]]);
+    }
+    return done(s) ? path : null;
+  }
+  function solve(s, rng, restarts){
+    var best = null, r;
+    for(r = 0; r < (restarts || 40); r++){
+      var p = greedyOnce(s, rng, 300);
+      if(p && (!best || p.length < best.length)) best = p;
+    }
+    return best;
+  }
+
+  /* ---------- dealing a level ---------- */
+  function makeOrders(P, rng){
+    var q = [], i, pats = [[0,0,1,1], [0,0,0,1], [0,1,1,1], [0,0,1,1]];
+    if(P.n <= 2) pats = [[0,0,1,1], [0,0,0,0]];
+    if(P.mixed) pats = pats.concat([[0,1,0,1], [0,1,1,0]]);
+    for(i = 0; i < P.orders; i++){
+      var a = Math.floor(rng()*P.grades), b = (a + 1 + Math.floor(rng()*(P.grades - 1))) % P.grades;
+      var p = pats[Math.floor(rng()*pats.length)];
+      q.push(p.map(function(x){ return x ? b : a; }));
+    }
+    return q;
+  }
+  function deal(P, rng){
+    var q = makeOrders(P, rng), bag = [], counts = [0, 0, 0, 0], i, panG = -1;
+    q.forEach(function(o){ o.forEach(function(g){ counts[g]++; }); });
+    if(P.boils){                                   // the pan's grade: one the orders need at least that often
+      var ok = [0, 1, 2, 3].filter(function(g){ return counts[g] >= P.boils; });
+      panG = ok[Math.floor(rng()*ok.length)];
+      counts[panG] -= P.boils;
+      for(i = 0; i < P.boils*CAP; i++) bag.push(SAP);
+    }
+    counts.forEach(function(c, g){ for(var j = 0; j < c; j++) bag.push(g); });
+    for(i = bag.length - 1; i > 0; i--){ var k = Math.floor(rng()*(i + 1)), t = bag[i]; bag[i] = bag[k]; bag[k] = t; }
+    var b = [];
+    for(i = 0; i < bag.length; i += CAP) b.push(bag.slice(i, i + CAP));
+    for(i = 0; i < P.spare; i++) b.push([]);
+    var at = [], f = [];
+    for(i = 0; i < P.visible; i++){ at.push(i < q.length ? i : -1); f.push(0); }
+    var s = {b:b, q:q, at:at, f:f, next:Math.min(P.visible, q.length), pan:P.boils ? {g:panG, sap:0, syrup:-1} : null};
+    // frost: layers below the top of their bottle, hidden until they surface
+    var spots = [];
+    b.forEach(function(x, bi){ for(var li = 0; li < x.length - 1; li++) spots.push([bi, li]); });
+    for(i = 0; i < P.hidden && spots.length; i++){
+      var sp = spots.splice(Math.floor(rng()*spots.length), 1)[0];
+      b[sp[0]][sp[1]] |= HID;
+    }
+    return s;
+  }
+  function easyStart(s){                           // a bottle that already matches an order is too kind
+    return s.b.some(function(x){ return x.length === CAP && s.at.some(function(qi){ return qi >= 0 && x.join() === s.q[qi].join(); }); });
+  }
+  function generate(n, seed){
+    var P = params(n), rng = mulberry32((seed != null ? seed : n*2654435761) + 131), s = null, ref = null, tries;
+    for(tries = 0; tries < 40; tries++){
+      var d = deal(P, rng);
+      if(easyStart(d)) continue;
+      var sol = solve(d, rng, n <= 5 ? 30 : 60);
+      if(sol && sol.length >= Math.min(4 + n, 12)){ s = d; ref = sol.length; break; }
+      if(sol && !s){ s = d; ref = sol.length; }
+    }
+    if(!s){ P.spare++; s = deal(P, rng); var fb = solve(s, rng, 80); ref = fb ? fb.length : 20; }
+    return {P:P, state:s, cap:CAP, ref:ref};
+  }
+
+  return {CAP:CAP, SAP:SAP, HID:HID, params:params, generate:generate, clone:clone, amount:amount, apply:apply,
+          moves:moves, done:done, solve:solve, topRun:topRun, kindOf:kindOf, uniformFull:uniformFull, mulberry32:mulberry32};
 })();
 </script>
 <script>
@@ -15907,6 +16161,478 @@ window.SignLogic = (function(){
 })();
 </script>
 <script>
+/* Le temps des sucres (the sugar shack), played: Don's clay sugar shack (sheets 24 to 28).
+   Tap a bottle, then tap where its syrup goes: another bottle, a customer's big jug at the
+   counter, or the evaporator (sap only). The syrup layers are painted into the clay bottles,
+   each with its grade's symbol so no one has to tell browns apart by colour. Every filled
+   order sends its customer home happy; the last one ends the level with maple taffy on snow. */
+(function(){
+  'use strict';
+  var C = window.Core, SL = window.SyrupLogic, CAP = SL.CAP, SAP = SL.SAP, HID = SL.HID;
+  // each kind: the colour it is multiplied onto the clay with, how it looks flat (streams), its symbol
+  var KIND = [{m:'#ffe486', f:'#f1c24e', st:'sy_sun'}, {m:'#e8862a', f:'#c8691e', st:'sy_leaf'},
+              {m:'#8f4a1e', f:'#7a3e16', st:'sy_tree'}, {m:'#47230f', f:'#3b1d0c', st:'sy_moon'},
+              {m:'#d8f3fa', f:'#c6dde4', st:'sy_drop'}];
+  var VES = {bottle:{img:'sy_bottle', w:173, h:360, body:[0.05, 0.415, 0.86, 0.935], mouth:[0.40, 0.03]},
+             jug:{img:'sy_jug', w:225, h:400, body:[0.05, 0.33, 0.95, 0.915], mouth:[0.5, 0.2]}};
+  var PEOPLE = ['nb_gran', 'nb_teen', 'nb_dad', 'nb_rain', 'nb_cap', 'nb_kid', 'nb_nurse', 'nb_student', 'nb_rink', 'nb_owner', 'nb_baker'];
+  var PRE = ['sy_bg', 'sy_bottle', 'sy_jug', 'sy_shelf', 'sy_evap', 'sy_frost', 'sy_snowtray', 'sy_taffy', 'sy_stick', 'sy_logs', 'sy_bucket',
+             'sy_sun', 'sy_leaf', 'sy_tree', 'sy_moon', 'sy_drop'].concat(PEOPLE);
+  function img(n){ return C.uiImg(n); }
+  function preload(){ PRE.forEach(img); }
+
+  /* A vessel with its layers, painted once per look and kept. layers: [kind or kind|HID], bottom
+     first; part: a last layer only partly there ({k, u}). The syrup is multiplied onto the clay,
+     so it keeps the clay's dents and fingerprints, and a thin light line marks each layer's top. */
+  var CACHE = {}, CN = 0;
+  function vessel(v, layers, part, w, h){
+    var sp = img(VES[v].img); if(!sp) return null;
+    var dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.max(8, Math.round(w*dpr)), H = Math.max(8, Math.round(h*dpr));
+    var key = v + W + 'x' + H + ':' + layers.join(',') + (part ? '+' + part.k + '@' + part.u.toFixed(2) : '');
+    if(CACHE[key]) return CACHE[key];
+    var b = VES[v].body, bx0 = b[0]*W, bx1 = b[2]*W, by0 = b[1]*H, by1 = b[3]*H, band = (by1 - by0)/CAP;
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var c = cv.getContext('2d'); c.drawImage(sp, 0, 0, W, H);
+    var all = layers.map(function(x){ return {k:x & 7, hid:!!(x & HID), u:1}; });
+    if(part) all.push({k:part.k, hid:false, u:part.u});
+    if(all.length){
+      var L = document.createElement('canvas'); L.width = W; L.height = H;
+      var l = L.getContext('2d'), y = by1, tops = [];
+      all.forEach(function(a){
+        var hh = band*a.u, y0 = y - hh;
+        l.fillStyle = a.hid ? '#e9eef2' : KIND[a.k].m; l.fillRect(bx0, y0, bx1 - bx0, hh + 0.5);
+        var g = l.createLinearGradient(bx0, 0, bx1, 0);                   // rounder: darker at the sides
+        g.addColorStop(0, 'rgba(60,30,10,.22)'); g.addColorStop(.35, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(60,30,10,.28)');
+        l.fillStyle = g; l.fillRect(bx0, y0, bx1 - bx0, hh + 0.5);
+        tops.push(y0); y = y0;
+      });
+      l.globalCompositeOperation = 'destination-in'; l.drawImage(sp, 0, 0, W, H);
+      c.globalCompositeOperation = 'multiply'; c.drawImage(L, 0, 0);
+      c.globalCompositeOperation = 'source-over';
+      // the light line at each layer's top, kept inside the clay
+      var Hl = document.createElement('canvas'); Hl.width = W; Hl.height = H;
+      var hl = Hl.getContext('2d'); hl.fillStyle = 'rgba(255,248,230,.55)';
+      tops.forEach(function(t){ hl.fillRect(bx0, t, bx1 - bx0, Math.max(1.5, band*0.06)); });
+      hl.globalCompositeOperation = 'destination-in'; hl.drawImage(sp, 0, 0, W, H);
+      c.drawImage(Hl, 0, 0);
+      // frost over hidden layers, and each layer's symbol
+      y = by1;
+      all.forEach(function(a){
+        var hh = band*a.u, cy = y - hh/2, s = Math.min(band*0.78, (bx1 - bx0)*0.5);
+        if(a.hid){
+          var fr = img('sy_frost');
+          if(fr){ var fw = (bx1 - bx0)*1.02, fh = Math.min(hh*1.25, fw*fr.height/fr.width); c.drawImage(fr, (bx0 + bx1)/2 - fw/2, cy - fh/2, fw, fh); }
+        } else if(a.u > 0.6){
+          var st = img(KIND[a.k].st);
+          if(st){ c.globalAlpha = a.k === SAP ? 0.9 : 1; c.drawImage(st, (bx0 + bx1)/2 - s/2, cy - s/2, s, s); c.globalAlpha = 1; }
+        }
+        y -= hh;
+      });
+    }
+    if(++CN > 60){ CACHE = {}; CN = 0; }
+    if(!part) CACHE[key] = cv;
+    return cv;
+  }
+
+  function create(level, n, api){
+    preload();
+    var S = {s:SL.clone(level.state), sel:null, anim:null, moves:0, history:[], time:0, over:false, winT:-1,
+             parts:[], floats:[], shake:{}, bounce:{}, leave:[], enter:{}, boil:0, tut:api.firstTime ? 1 : 0, hintMove:null, hintT:0};
+    var G = null, inst = {status:'play', result:null, lose:null, tip:null, boosters:['undo', 'hint'], subtitle:null, showHud:true,
+                          twist:level.state.pan && n <= 12 ? 'evap' : (level.P.hidden && n <= 22) ? 'frost' : null};
+    function person(qi){ return PEOPLE[(qi + n*3) % PEOPLE.length]; }
+
+    /* ---------- where things stand ---------- */
+    function layout(g){
+      G = g;
+      var W = G.W, H = G.H, nb = S.s.b.length;
+      G.top = Math.min(104, H*0.13); G.bot = 100;
+      // the backdrop covers the screen; its counter top is 74.5% down the picture
+      G.bs = Math.max(W/1080, H/1920); G.bx = (W - 1080*G.bs)/2; G.by = Math.min(0, (H - 1920*G.bs)/2);
+      G.counter = Math.min(G.by + 1430*G.bs, H - G.bot - 34);
+      // the counter first: the evaporator at the left (on sap levels), then one place per customer,
+      // each standing behind the counter with the big jug in front and the order beside it
+      var slots = S.s.at.length, left = 8, avail = W - 16, i, r;
+      G.pan = null;                                                // the screen's layout is shared: nothing left from another level
+      if(S.s.pan){ G.pw = Math.min(100, W*0.25); G.ph = G.pw*396/420; G.pan = {x:left + G.pw/2, y:G.counter + G.pw*0.08}; left += G.pw + 4; avail -= G.pw + 4; }
+      var sw = avail/slots;
+      G.jh = Math.min(112, sw*1.2); G.jw = G.jh*VES.jug.w/VES.jug.h;
+      G.ch = Math.min(G.jh*1.7, sw*2.1, 185);
+      G.slot = [];
+      for(i = 0; i < slots; i++) G.slot.push({x:left + sw*(i + 0.5) - Math.min(14, sw*0.12), y:G.counter + G.jh*0.12, w:sw});
+      // the bottles on one or two shelves above
+      G.rows = nb <= 5 ? 1 : 2; G.per = Math.ceil(nb/G.rows);
+      var zone0 = G.top + 6, zone1 = G.counter - G.ch*0.92 - 4, rowH = (zone1 - zone0)/G.rows;
+      G.bh = Math.min(rowH*0.8, 156, ((W - 24)/G.per - 10)/0.48); G.bw = G.bh*VES.bottle.w/VES.bottle.h;
+      G.pos = [];
+      for(i = 0; i < nb; i++){
+        r = Math.floor(i/G.per); var col = i % G.per, inRow = Math.min(G.per, nb - r*G.per);
+        var gap = Math.min(G.bw*0.5, (W - 24 - inRow*G.bw)/Math.max(1, inRow - 1)), rowW = inRow*G.bw + (inRow - 1)*gap;
+        var x = (W - rowW)/2 + col*(G.bw + gap) + G.bw/2, base = zone0 + (r + 1)*rowH - rowH*0.1;
+        G.pos.push({x:x, y:base});
+      }
+      G.shelves = [];
+      for(r = 0; r < G.rows; r++) G.shelves.push(zone0 + (r + 1)*rowH - rowH*0.1);
+    }
+    function vesselBox(id){
+      if(id === 'p') return G.pan ? {x:G.pan.x - G.pw/2, y:G.pan.y - G.ph, w:G.pw, h:G.ph} : null;
+      if(id[0] === 'o'){ var sl = G.slot[+id.slice(1)]; return {x:sl.x + G.jw*0.2 - G.jw/2, y:sl.y - G.jh, w:G.jw, h:G.jh}; }
+      var p = G.pos[+id.slice(1)], lift = S.sel === id ? G.bh*0.1 : 0;
+      return {x:p.x - G.bw/2, y:p.y - G.bh - lift, w:G.bw, h:G.bh};
+    }
+    function mouthXY(id){
+      var bx = vesselBox(id);
+      if(id === 'p') return {x:bx.x + bx.w*0.55, y:bx.y + bx.h*0.4};
+      var v = id[0] === 'o' ? VES.jug : VES.bottle;
+      return {x:bx.x + bx.w*v.mouth[0], y:bx.y + bx.h*v.mouth[1]};
+    }
+    function hit(px, py){
+      var ids = [], i;
+      for(i = 0; i < S.s.b.length; i++) ids.push('b' + i);
+      for(i = 0; i < S.s.at.length; i++) if(S.s.at[i] >= 0) ids.push('o' + i);
+      if(S.s.pan) ids.push('p');
+      for(i = 0; i < ids.length; i++){
+        var b = vesselBox(ids[i]); if(!b) continue;
+        var padX = Math.max(0, (48 - b.w)/2) + 4;
+        if(px >= b.x - padX && px <= b.x + b.w + padX && py >= b.y - 14 && py <= b.y + b.h + 12) return ids[i];
+      }
+      return null;
+    }
+
+    /* ---------- moves ---------- */
+    function canSource(id){ return id === 'p' ? !!(S.s.pan && S.s.pan.syrup >= 0) : id[0] === 'b' && !!SL.topRun(S.s.b[+id.slice(1)]); }
+    function targets(from){
+      var out = [], i;
+      for(i = 0; i < S.s.b.length; i++) if(SL.amount(S.s, from, 'b' + i)) out.push('b' + i);
+      for(i = 0; i < S.s.at.length; i++) if(SL.amount(S.s, from, 'o' + i)) out.push('o' + i);
+      if(S.s.pan && SL.amount(S.s, from, 'p')) out.push('p');
+      return out;
+    }
+    function tap(id){
+      if(S.over || S.anim) return;
+      S.hintMove = null;
+      if(!S.sel){
+        if(!id) return;
+        if(canSource(id)){ S.sel = id; C.sfx.liftTone(); C.haptic(6); return; }
+        S.shake[id] = .3; C.sfx.bumpTone(); C.haptic(15);
+        return;
+      }
+      if(!id || id === S.sel){ S.sel = null; C.sfx.dropTone(); return; }
+      if(SL.amount(S.s, S.sel, id)){ pour(S.sel, id); return; }
+      if(canSource(id)){ S.sel = id; C.sfx.liftTone(); C.haptic(6); return; }      // another bottle: pick that one up instead
+      S.shake[id] = .3; C.sfx.bumpTone(); C.haptic(18);
+      if(id[0] === 'o') api.toast(C.t('syNotNext'));
+    }
+    function pour(from, to){
+      var nmv = SL.amount(S.s, from, to), src = from === 'p' ? [S.s.pan.syrup, 1] : SL.topRun(S.s.b[+from.slice(1)]);
+      S.history.push(SL.clone(S.s));
+      var before = SL.clone(S.s);
+      S.anim = {from:from, to:to, n:nmv, k:src[0], t:0, T:1.0, before:before, slotQ:to[0] === 'o' ? S.s.at[+to.slice(1)] : -1};
+      S.sel = null; S.moves++; S.tut = 0;
+      C.sfx.liftTone(); C.haptic(8);
+      api.refresh();
+    }
+    function settle(a){
+      var slot = a.to[0] === 'o' ? +a.to.slice(1) : -1, wasQ = slot >= 0 ? S.s.at[slot] : -1;
+      SL.apply(S.s, a.from, a.to);
+      S.anim = null; S.bounce[a.to] = .28;
+      C.sfx.dropTone();
+      if(a.to === 'p' && S.s.pan.syrup >= 0){ S.boil = 1.4; C.sfx.coin(); burst(mouthXY('p'), '#ffffff', 14); }
+      if(slot >= 0 && S.s.at[slot] !== wasQ){                 // the customer is served
+        var sl = G.slot[slot];
+        S.leave.push({x:sl.x, y:sl.y, who:person(wasQ), q:a.before.q[wasQ], t:0});
+        if(S.s.at[slot] >= 0) S.enter[slot] = 0.6;
+        C.sfx.clear(); C.haptic([10, 30, 10]);
+        api.coins(6); S.earned = (S.earned || 0) + 6; if(api.stat) api.stat('serve');
+        float(sl.x, sl.y - G.jh*1.2, '+6', '#ffd34d', 20); burst({x:sl.x, y:sl.y - G.jh*0.6}, '#ffd34d', 18);
+      }
+      if(SL.done(S.s)){ S.over = true; S.winT = 0; C.sfx.clear(); if(api.stat) api.stat('taffy'); api.refresh(); return; }
+      if(!SL.moves(S.s).length){
+        S.over = true; inst.status = 'lost';
+        inst.lose = {title:C.t('stuckSyrup'), sub:C.t('stuckSyrupSub'), extraStop:false, undo:true};
+      }
+      api.refresh();
+    }
+    function undo(){
+      if(S.anim || S.winT >= 0) return false;
+      if(S.sel){ S.sel = null; return true; }
+      if(!S.history.length){ api.toast(C.t('noMoves')); return false; }
+      if(!api.spend(C.COST.undo)) return false;
+      S.s = S.history.pop(); S.leave = []; S.enter = {};
+      S.moves = Math.max(0, S.moves - 1);
+      S.over = false; inst.status = 'play'; inst.lose = null;
+      C.sfx.liftTone(); api.refresh();
+      return true;
+    }
+    function hint(){
+      if(S.anim || S.over) return false;
+      if(!api.spend(C.COST.hint)) return false;
+      S.sel = null;
+      var sol = SL.solve(S.s, Math.random, 50);
+      if(!sol || !sol.length){ api.toast(C.t('noMoves')); return false; }
+      S.hintMove = sol[0]; S.hintT = 5; C.sfx.coin();
+      return true;
+    }
+
+    /* ---------- effects ---------- */
+    function burst(pos, colour, k){
+      for(var i = 0; i < k; i++){
+        var a = Math.random()*Math.PI*2, sp = 60 + Math.random()*160;
+        S.parts.push({x:pos.x, y:pos.y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp - 100, rot:Math.random()*6, vr:(Math.random() - .5)*12,
+                      life:0, T:.7 + Math.random()*.4, c:Math.random() < .4 ? '#ffffff' : colour});
+      }
+    }
+    function float(x, y, text, colour, size){ S.floats.push({x:x, y:y, text:text, color:colour, size:size, t:0, T:1}); }
+
+    /* ---------- drawing ---------- */
+    function paintStatic(c){
+      var W = G.W, H = G.H, bg = img('sy_bg');
+      if(bg) c.drawImage(bg, G.bx, G.by, 1080*G.bs, 1920*G.bs);
+      else { var g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#e9d3ae'); g.addColorStop(1, '#b98a5a'); c.fillStyle = g; c.fillRect(0, 0, W, H); }
+      if(G.by + 1920*G.bs < H){ c.fillStyle = '#7d5634'; c.fillRect(0, G.by + 1920*G.bs, W, H); }
+      var sh = img('sy_shelf');
+      G.shelves.forEach(function(y, r){
+        var inRow = Math.min(G.per, S.s.b.length - r*G.per), xs = G.pos.slice(r*G.per, r*G.per + inRow).map(function(p){ return p.x; });
+        var x0 = Math.min.apply(null, xs) - G.bw*0.9, x1 = Math.max.apply(null, xs) + G.bw*0.9, w = x1 - x0;
+        if(sh){ var hh = w*170/640; c.drawImage(sh, x0, y - hh*0.2, w, hh); }
+        else { c.fillStyle = '#a0703f'; C.rrect(c, x0, y - 4, w, 14, 5); c.fill(); }
+      });
+      if(G.pan){                                                  // a few logs by the evaporator
+        var lg = img('sy_logs'); if(lg){ var lw = G.pw*0.55; c.drawImage(lg, G.pan.x - G.pw*0.62, G.counter - lw*0.55, lw, lw*199/260); }
+      }
+    }
+    function drawVessel(c, v, layers, part, bx, rot, alpha){
+      var cv = vessel(v, layers, part, bx.w, bx.h);
+      c.save(); c.globalAlpha = alpha == null ? 1 : alpha;
+      c.translate(bx.x + bx.w/2, bx.y + bx.h/2); if(rot) c.rotate(rot);
+      c.fillStyle = 'rgba(40,20,10,.18)'; c.beginPath(); c.ellipse(rot ? 0 : 2, bx.h/2 - 2, bx.w*0.46, bx.h*0.035, 0, 0, Math.PI*2); c.fill();
+      if(cv) c.drawImage(cv, -bx.w/2, -bx.h/2, bx.w, bx.h);
+      else { c.fillStyle = '#efe6d6'; C.rrect(c, -bx.w/2, -bx.h/2 + bx.h*0.3, bx.w, bx.h*0.7, bx.w*0.25); c.fill(); }
+      c.restore();
+    }
+    function orderLayers(slot, st){
+      var qi = st.at[slot]; if(qi < 0) return [];
+      return st.q[qi].slice(0, st.f[slot]);
+    }
+    function drawChips(c, slot, st, x, y){
+      var qi = st.at[slot]; if(qi < 0) return;
+      var ord = st.q[qi], f = st.f[slot], s = Math.min(24, G.jh*0.23, G.slot[slot].w*0.2), i;
+      for(i = 0; i < CAP; i++){
+        var cy = y - s*0.6 - i*(s + 3), st2 = img(KIND[ord[i]].st);
+        c.save();
+        if(i < f) c.globalAlpha = 0.35;
+        c.fillStyle = KIND[ord[i]].f; c.beginPath(); c.arc(x, cy, s*0.62, 0, Math.PI*2); c.fill();
+        if(st2) c.drawImage(st2, x - s*0.48, cy - s*0.48, s*0.96, s*0.96);
+        c.restore();
+        if(i === f && !S.over){
+          c.save(); c.strokeStyle = 'rgba(255,255,255,' + (.6 + .4*Math.sin(S.time*5)) + ')'; c.lineWidth = 2.5;
+          c.beginPath(); c.arc(x, cy, s*0.7, 0, Math.PI*2); c.stroke(); c.restore();
+        }
+        if(i < f){ c.save(); c.strokeStyle = '#2f9e57'; c.lineWidth = 3; c.lineCap = 'round';
+          c.beginPath(); c.moveTo(x - s*0.25, cy); c.lineTo(x - s*0.05, cy + s*0.2); c.lineTo(x + s*0.3, cy - s*0.22); c.stroke(); c.restore(); }
+      }
+    }
+    function drawCustomer(c, who, x, base, alpha){
+      var p = img(who), h = G.ch;
+      if(!p) return;
+      var w = h*p.width/p.height;
+      c.save(); c.globalAlpha = alpha; c.drawImage(p, x - w/2, base - h, w, h); c.restore();
+    }
+    function draw(c){
+      var a = S.anim, st = a ? a.before : S.s, u = a ? a.t/a.T : 0, i;
+      // the customers behind the counter, then the counter drawn again over them
+      for(i = 0; i < st.at.length; i++){
+        if(st.at[i] < 0) continue;
+        var sl = G.slot[i], e = S.enter[i] || 0;
+        drawCustomer(c, person(st.at[i]), sl.x - G.jw*0.35 - e*G.W*0.4, G.counter + 4, 1 - e/0.6);
+      }
+      S.leave.forEach(function(L){ drawCustomer(c, L.who, L.x - G.jw*0.35 + L.t*G.W*0.6, G.counter + 4, Math.max(0, 1 - L.t*1.6)); });
+      var bg = img('sy_bg');
+      if(bg){ var sy = (G.counter - G.by)/G.bs; c.drawImage(bg, 0, sy, 1080, 1920 - sy, G.bx, G.counter, 1080*G.bs, (1920 - sy)*G.bs); }
+      // the evaporator
+      if(G.pan){
+        var pb = vesselBox('p'), ev = img('sy_evap'), pan = st.pan, sh = S.shake.p || 0, ox = sh > 0 ? Math.sin(S.time*60)*3 : 0;
+        if(ev) c.drawImage(ev, pb.x + ox, pb.y, pb.w, pb.h);
+        for(var d = 0; d < CAP; d++){                              // the sap so far: four drops over the pan
+          var dx = pb.x + pb.w*(0.3 + d*0.14), dy = pb.y - 4, full = d < pan.sap, dr = img('sy_drop');
+          c.save(); c.globalAlpha = full ? 1 : 0.28; if(dr) c.drawImage(dr, dx - 9, dy - 9, 18, 18); c.restore();
+        }
+        if(pan.syrup >= 0 || S.boil > 0){                          // boiled: the syrup it made, ready to pour
+          var gk = pan.syrup >= 0 ? pan.syrup : pan.g, gs = img(KIND[gk].st), pulse = 1 + 0.08*Math.sin(S.time*5), r = 17*pulse;
+          c.fillStyle = KIND[gk].f; c.beginPath(); c.arc(pb.x + pb.w*0.55, pb.y + pb.h*0.2, r, 0, Math.PI*2); c.fill();
+          if(gs) c.drawImage(gs, pb.x + pb.w*0.55 - r*0.8, pb.y + pb.h*0.2 - r*0.8, r*1.6, r*1.6);
+        } else {                                                   // the grade it will make, faint
+          var gp = img(KIND[pan.g].st); if(gp){ c.save(); c.globalAlpha = 0.6; c.drawImage(gp, pb.x + pb.w*0.47, pb.y + pb.h*0.43, 22, 22); c.restore(); }
+        }
+        if(S.sel === 'p' || (S.hintMove && S.hintMove[0] === 'p')) ring(c, pb, '#ffd34d');
+      }
+      // the customers' jugs and their orders
+      for(i = 0; i < st.at.length; i++){
+        if(st.at[i] < 0) continue;
+        var bx = vesselBox('o' + i), e2 = S.enter[i] || 0, sj = S.shake['o' + i] || 0, bn = S.bounce['o' + i] || 0;
+        bx = {x:bx.x - e2*G.W*0.4 + (sj > 0 ? Math.sin(S.time*60)*3 : 0), y:bx.y + bn*4, w:bx.w, h:bx.h};
+        var lay = orderLayers(i, st), part = a && a.to === 'o' + i && u > 0.35 && u < 0.75 ? {k:a.k, u:a.n*(u - 0.35)/0.4} : null;
+        if(part && part.u > 1){ lay = lay.concat([a.k]); part.u -= 1; }
+        if(part && part.u > 1){ lay = lay.concat([a.k]); part.u -= 1; }
+        drawVessel(c, 'jug', lay, part && part.u > 0.02 ? part : null, bx, 0, 1 - e2/0.6);
+        drawChips(c, i, st, bx.x + bx.w + Math.min(17, G.slot[i].w*0.13), bx.y + bx.h);
+        if(S.sel && SL.amount(S.s, S.sel, 'o' + i)) ring(c, bx, '#3ee07a');
+        if(S.hintMove && S.hintMove[1] === 'o' + i) ring(c, bx, '#3ee07a');
+      }
+      S.leave.forEach(function(L){
+        var bx = {x:L.x + G.jw*0.2 + L.t*G.W*0.6 - G.jw/2, y:G.counter + G.jh*0.12 - G.jh, w:G.jw, h:G.jh};
+        drawVessel(c, 'jug', L.q, null, bx, 0, Math.max(0, 1 - L.t*1.6));
+      });
+      // the bottles
+      for(i = 0; i < st.b.length; i++){
+        var id = 'b' + i; if(a && a.from === id) continue;
+        var b = vesselBox(id), s2 = S.shake[id] || 0, b2 = S.bounce[id] || 0;
+        var box = {x:b.x + (s2 > 0 ? Math.sin(S.time*60)*3*(s2/.3) : 0), y:b.y + b2*5, w:b.w, h:b.h*(1 - b2*0.05)};
+        var layers = st.b[i], prt = null;
+        if(a && a.to === id && u > 0.35){
+          var add = Math.min(1, (u - 0.35)/0.4)*a.n; layers = layers.slice();
+          while(add >= 1){ layers.push(a.k); add -= 1; }
+          if(add > 0.02) prt = {k:a.k, u:add};
+        }
+        drawVessel(c, 'bottle', layers, prt, box, 0);
+        if(S.sel === id) ring(c, box, '#ffd34d');
+        else if(S.sel && SL.amount(S.s, S.sel, id)) ring(c, box, '#3ee07a');
+        if(S.hintMove && (S.hintMove[0] === id || S.hintMove[1] === id)) ring(c, box, S.hintMove[0] === id ? '#ffd34d' : '#3ee07a');
+      }
+      if(a && a.from !== 'p') drawPouring(c, a, u);
+      else if(a && a.from === 'p') drawStream(c, mouthXY('p'), a, u);
+      // particles and numbers
+      S.parts.forEach(function(p){
+        c.save(); c.globalAlpha = C.clamp(1 - p.life/p.T, 0, 1);
+        c.translate(p.x, p.y); c.rotate(p.rot); c.fillStyle = p.c; c.fillRect(-3, -2, 6, 4); c.restore();
+      });
+      S.floats.forEach(function(f){
+        c.save(); c.globalAlpha = C.clamp(1 - f.t/f.T, 0, 1);
+        c.font = f.size + 'px "Fredoka", "Poppins Text", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.lineWidth = 4; c.strokeStyle = 'rgba(17,24,36,.75)'; c.strokeText(f.text, f.x, f.y);
+        c.fillStyle = f.color; c.fillText(f.text, f.x, f.y); c.restore();
+      });
+      if(S.boil > 0 && G.pan){                                    // steam while it boils
+        var pb2 = vesselBox('p');
+        for(var k = 0; k < 5; k++){
+          var ph = (S.time*0.9 + k*0.2) % 1;
+          c.save(); c.globalAlpha = (1 - ph)*0.7*Math.min(1, S.boil); c.fillStyle = '#ffffff';
+          c.beginPath(); c.arc(pb2.x + pb2.w*(0.3 + k*0.11) + Math.sin(ph*6 + k)*6, pb2.y - ph*60, 6 + ph*10, 0, Math.PI*2); c.fill(); c.restore();
+        }
+      }
+      if(S.winT >= 0) drawTaffy(c, S.winT);
+    }
+    function ring(c, b, col){
+      c.save(); c.strokeStyle = col; c.globalAlpha = 0.55 + 0.35*Math.sin(S.time*5); c.lineWidth = 3; c.setLineDash([8, 6]); c.lineDashOffset = -S.time*30;
+      C.rrect(c, b.x - 6, b.y - 6, b.w + 12, b.h + 12, 12); c.stroke(); c.restore();
+    }
+    function drawPouring(c, a, u){
+      var home = vesselBox(a.from), m = mouthXY(a.to), v = VES.bottle;
+      var ang = 1.15, mxl = (v.mouth[0] - 0.5)*home.w, myl = (v.mouth[1] - 0.5)*home.h;
+      var rmx = mxl*Math.cos(ang) - myl*Math.sin(ang), rmy = mxl*Math.sin(ang) + myl*Math.cos(ang);
+      var px = m.x - 10 - rmx, py = m.y - 40 - rmy;
+      var go = u < 0.3 ? C.easeInOut(u/0.3) : u > 0.8 ? 1 - C.easeInOut((u - 0.8)/0.2) : 1;
+      var cx = home.x + home.w/2 + (px - home.x - home.w/2)*go, cy = home.y + home.h/2 + (py - home.y - home.h/2)*go, rot = ang*go;
+      var layers = a.before.b[+a.from.slice(1)].slice(), take = u <= 0.35 ? 0 : Math.min(1, (u - 0.35)/0.4)*a.n, prt = null;
+      while(take >= 1 && layers.length){ layers.pop(); take -= 1; }
+      if(take > 0.02 && layers.length){ var top = layers.pop(); prt = {k:top & 7, u:1 - take}; }
+      drawVessel(c, 'bottle', layers, prt, {x:cx - home.w/2, y:cy - home.h/2, w:home.w, h:home.h}, rot);
+      if(u > 0.32 && u < 0.78){
+        var sx = cx + rmx*go/1, sy = cy + rmy*go/1;
+        drawStream(c, {x:sx, y:sy}, a, u, m);
+      }
+    }
+    function drawStream(c, from, a, u, to){
+      to = to || mouthXY(a.to);
+      if(u < 0.32 || u > 0.78) return;
+      var w = Math.max(4, G.bw*0.11)*(1 - Math.abs(u - 0.55)*1.6);
+      c.save(); c.strokeStyle = KIND[a.k].f; c.lineWidth = Math.max(2, w); c.lineCap = 'round';
+      c.beginPath(); c.moveTo(from.x, from.y); c.quadraticCurveTo(from.x + 6, (from.y + to.y)/2, to.x, to.y + 6); c.stroke();
+      c.strokeStyle = 'rgba(255,240,210,.45)'; c.lineWidth = Math.max(1, w*0.3); c.stroke(); c.restore();
+    }
+    function drawTaffy(c, t){
+      var W = G.W, cx = W/2, cy = G.H*0.42, tr = img('sy_snowtray'), tf = img('sy_taffy'), stick = img('sy_stick');
+      var k = Math.min(1, t/0.35), tw = Math.min(W*0.7, 300)*C.easeInOut(k);
+      c.save(); c.fillStyle = 'rgba(40,24,12,' + 0.35*k + ')'; c.fillRect(0, 0, W, G.H); c.restore();
+      if(tr && tw > 4) c.drawImage(tr, cx - tw/2, cy - tw*224/376/2, tw, tw*224/376);
+      if(tf && t > 0.4){ var k2 = Math.min(1, (t - 0.4)/0.35), fw = tw*0.8*k2; c.save(); c.globalAlpha = k2; c.drawImage(tf, cx - fw/2, cy - fw*0.4, fw, fw*260/400); c.restore(); }
+      if(stick && t > 0.9){ var k3 = Math.min(1, (t - 0.9)/0.3), sw = tw*0.55, bounce = 1 + 0.15*Math.sin(Math.min(1, k3)*Math.PI);
+        c.save(); c.translate(cx + tw*0.18, cy - tw*0.32); c.rotate(-0.3*(1 - k3)); c.scale(bounce*k3, bounce*k3); c.drawImage(stick, -sw/2, -sw/2, sw, sw*312/300); c.restore(); }
+    }
+
+    /* ---------- update ---------- */
+    function starsFor(){
+      var ref = level.ref || 20;
+      if(S.moves <= Math.round(ref*1.0)) return 3;
+      if(S.moves <= Math.round(ref*1.3)) return 2;
+      return 1;
+    }
+    function update(dt){
+      S.time += dt;
+      for(var k1 in S.shake){ S.shake[k1] -= dt; if(S.shake[k1] <= 0) delete S.shake[k1]; }
+      for(var k2 in S.bounce){ S.bounce[k2] -= dt; if(S.bounce[k2] <= 0) delete S.bounce[k2]; }
+      for(var k3 in S.enter){ S.enter[k3] -= dt; if(S.enter[k3] <= 0) delete S.enter[k3]; }
+      if(S.boil > 0) S.boil -= dt;
+      if(S.hintT > 0){ S.hintT -= dt; if(S.hintT <= 0) S.hintMove = null; }
+      for(var j = S.leave.length - 1; j >= 0; j--){ S.leave[j].t += dt; if(S.leave[j].t > 0.7) S.leave.splice(j, 1); }
+      if(S.anim){ S.anim.t += dt; if(S.anim.t >= S.anim.T) settle(S.anim); }
+      for(var i = S.parts.length - 1; i >= 0; i--){
+        var p = S.parts[i]; p.life += dt;
+        if(p.life > p.T){ S.parts.splice(i, 1); continue; }
+        p.vy += 560*dt; p.x += p.vx*dt; p.y += p.vy*dt; p.rot += p.vr*dt;
+      }
+      for(var f = S.floats.length - 1; f >= 0; f--){ var fl = S.floats[f]; fl.t += dt; fl.y -= 30*dt; if(fl.t > fl.T) S.floats.splice(f, 1); }
+      if(S.winT >= 0){
+        S.winT += dt;
+        if(S.winT > 1.9){
+          S.winT = -1; inst.status = 'won';
+          inst.result = {stars:starsFor(), coins:S.earned || 0};
+          api.refresh();
+        }
+      }
+    }
+
+    /* ---------- input ---------- */
+    function down(px, py){ tap(hit(px, py)); api.refresh(); }
+    function booster(id){ if(id === 'undo') return undo(); if(id === 'hint') return hint(); return false; }
+    function boosterState(id){
+      if(id === 'undo') return {disabled:!!S.anim || S.winT >= 0 || (!S.history.length && !S.sel), on:false, cost:C.COST.undo};
+      if(id === 'hint') return {disabled:S.over || !!S.anim, on:S.hintT > 0, cost:C.COST.hint};
+      return {disabled:true, on:false, cost:0};
+    }
+    function hud(){ return {main:String(S.moves), sub:C.t('moves') + ' · ★★★ ' + (level.ref || 20)}; }
+
+    inst.layout = layout; inst.paintStatic = paintStatic; inst.update = update; inst.draw = draw;
+    inst.down = down; inst.booster = booster; inst.boosterState = boosterState; inst.hud = hud;
+    inst.continueAfterLoss = function(){ undo(); };
+    inst.state = S;
+    inst.where = function(id){ var b = G && vesselBox(id); return b ? {x:b.x + b.w/2, y:b.y + b.h/2} : null; };   // for the automated player
+    inst.nextMove = function(){ var sol = SL.solve(S.s, SL.mulberry32(7), 30); return sol && sol[0]; };
+
+    /* The coach: the next good pour, shown with a hand from the bottle to where it goes. */
+    var cache = {key:null, mv:null};
+    inst.coachNow = function(){ return S.tut === 1 && !S.over; };
+    inst.coachMove = function(){
+      if(S.over || S.anim || !G) return null;
+      var key = JSON.stringify([S.s.b, S.s.at, S.s.f, S.s.pan]);
+      if(key !== cache.key){ cache.key = key; var sol = SL.solve(S.s, SL.mulberry32(3), 30); cache.mv = sol && sol[0]; }
+      if(!cache.mv) return null;
+      var f = inst.where(cache.mv[0]), t = inst.where(cache.mv[1]);
+      if(S.sel === cache.mv[0]) return {kind:'tap', x:t.x, y:t.y, r:G.bw*0.6, text:C.t(cache.mv[1][0] === 'o' ? 'coSyrupJug' : cache.mv[1] === 'p' ? 'coSyrupPan' : 'coSyrup')};
+      return {kind:'drag', x:f.x, y:f.y, x2:t.x, y2:t.y, r:G.bw*0.6, text:C.t(cache.mv[1][0] === 'o' ? 'coSyrupJug' : cache.mv[1] === 'p' ? 'coSyrupPan' : 'coSyrup')};
+    };
+    return inst;
+  }
+
+  window.Games = window.Games || {};
+  window.Games.syrup = {
+    id:'syrup', titleKey:'gameSyrup', boosters:['undo', 'hint'],
+    generate:function(n, o){ return SL.generate(n, o && o.seed); },
+    create:create, preload:preload
+  };
+})();
+</script>
+<script>
 /* Rewards: the reasons to come back tomorrow.
 
    - A daily gift on a 7-day calendar. Coming back the next day moves you one
@@ -15943,6 +16669,8 @@ window.SignLogic = (function(){
     hard:{n:[1, 1, 2, 2], coins:80, kind:'level'},     streak:{n:[2, 3, 3, 4], coins:70, kind:'level'},
     tricks:{n:[5, 10, 15, 20], coins:50, kind:'bmx'},  runcoins:{n:[25, 50, 80, 120], coins:60, kind:'bmx'},
     ride:{n:[300, 500, 800, 1200], coins:70, kind:'bmx'},
+    // v63: the sugar shack's goals take the BMX ride's place
+    serve:{n:[3, 5, 8, 12], coins:50, kind:'shack'},    taffy:{n:[1, 2, 3, 4], coins:60, kind:'shack'},
     daily:{n:[1, 1, 1, 1], coins:60, kind:'any'},     coins:{n:[100, 150, 250, 400], coins:40, kind:'any'}
   };
   function today(off){
@@ -15956,12 +16684,19 @@ window.SignLogic = (function(){
                        owned:{helmet:['orange'], shirt:['teal'], frame:['red']}, wear:{helmet:'orange', shirt:'teal', frame:'red'}};
     }
     if(!s.missions) s.missions = newSet(s.rank);
+    // a BMX goal left from before the ride went: swapped for a sugar shack one
+    s.missions.forEach(function(m, i){
+      if(POOL[m.k] && POOL[m.k].kind === 'bmx' && !m.done){
+        var r = Math.min(3, Math.max(0, s.rank - 1)), k = Math.random() < 0.5 ? 'serve' : 'taffy';
+        s.missions[i] = {k:k, n:POOL[k].n[r], prog:0, coins:POOL[k].coins + r*10, done:false};
+      }
+    });
     return s;
   }
-  // one level mission, one BMX mission, one of anything: always something you can work on right now
+  // one level mission, one sugar shack mission, one of anything: always something you can work on right now
   function newSet(rank){
     var r = Math.min(3, Math.max(0, rank - 1)), out = [], used = {};
-    ['level', 'bmx', 'any'].forEach(function(kind){
+    ['level', 'shack', 'any'].forEach(function(kind){
       var keys = Object.keys(POOL).filter(function(k){ return POOL[k].kind === kind && !used[k]; });
       if(kind === 'any' && UI && UI.dailyDone && UI.dailyDone()) keys = keys.filter(function(k){ return k !== 'daily'; });
       var k = keys[Math.floor(Math.random()*keys.length)]; used[k] = 1;
@@ -16301,13 +17036,13 @@ window.SignLogic = (function(){
                        '<button class="btn mini alt" id="gWeek">' + C.t('open') + '</button>') + '</div>' +
       '<div class="grow"><span>' + C.t('dailyGift') + '</span>' +
         (dd.ready ? '<button class="btn mini" id="gDaily">' + C.t('collect') + '</button>' : '<b class="soft">' + C.t('tomorrow') + '</b>') + '</div>' +
-      '<div class="stack" style="margin-top:14px"><button class="btn alt" id="gGarage">' + C.t('garage') + '</button>' +
+      '<div class="stack" style="margin-top:14px">' +      // v63: the BMX garage is gone with the ride
       (extra ? '<button class="btn alt" id="gExtra">' + extra.label + '</button>' : '') +
       '<button class="btn" id="gOk">' + C.t('done') + '</button></div>';
     UI.open(html);
     var back = function(){ showGoals(totalStars, extra); };
     document.getElementById('gOk').onclick = function(){ UI.close(); UI.refresh(); };
-    document.getElementById('gGarage').onclick = function(){ showGarage('helmet', back); };
+
     if(extra) document.getElementById('gExtra').onclick = extra.go;
     var b;
     if((b = document.getElementById('gDaily'))) b.onclick = function(){ showDaily(back); };
@@ -16417,30 +17152,32 @@ window.SignLogic = (function(){
      Stops 26 to 125 tour twenty more neighbourhoods, each place matched to its
        game; stops 126 to 225 go round the city again in other seasons, harder.
        Two hard stops never come one after the other (content/tour2.py).
-     Each entry is [game, that game's level number]. Past the end the route
+     Each entry is [game, that game's level number]. v63: the sugar shack (syrup)
+     takes the BMX ride's stops; a route from the update server that still names
+     the ride plays the sugar shack there too. Past the end the route
      repeats, a little harder each lap. */
-  var ROUTE = [['bus',1],['metro',1],['signs',1],['traffic',1],['run',1],['plow',1],['find',1],['metro',2],['bus',3],['signs',3],
-               ['traffic',3],['plow',5],['metro',4],['run',2],['find',4],['signs',5],['traffic',4],['metro',6],['bus',5],['plow',6],
-               ['signs',6],['run',3],['metro',10],['find',6],['bus',6],['signs',7],['plow',7],['find',7],['traffic',5],['bus',7],
-               ['traffic',6],['run',4],['signs',8],['plow',8],['bus',8],['bus',9],['signs',9],['metro',11],['find',8],['traffic',7],
-               ['signs',10],['traffic',8],['run',5],['plow',9],['run',6],['traffic',9],['bus',10],['signs',11],['traffic',10],['traffic',11],
-               ['plow',10],['bus',11],['find',9],['run',7],['metro',12],['metro',13],['find',10],['signs',12],['run',8],['traffic',12],
-               ['run',9],['bus',12],['metro',14],['find',11],['plow',11],['run',10],['metro',15],['find',12],['bus',13],['signs',13],
-               ['traffic',13],['traffic',14],['run',11],['signs',14],['find',13],['metro',16],['traffic',15],['bus',14],['find',14],['plow',12],
-               ['find',15],['traffic',16],['bus',15],['run',12],['signs',15],['traffic',17],['plow',13],['metro',17],['signs',16],['bus',16],
-               ['plow',14],['run',13],['find',16],['metro',18],['bus',17],['metro',19],['bus',18],['signs',17],['plow',15],['find',17],
-               ['run',14],['bus',19],['metro',20],['find',18],['signs',18],['run',15],['plow',16],['signs',19],['find',19],['metro',21],
+  var ROUTE = [['bus',1],['metro',1],['signs',1],['traffic',1],['syrup',1],['plow',1],['find',1],['metro',2],['bus',3],['signs',3],
+               ['traffic',3],['plow',5],['metro',4],['syrup',2],['find',4],['signs',5],['traffic',4],['metro',6],['bus',5],['plow',6],
+               ['signs',6],['syrup',3],['metro',10],['find',6],['bus',6],['signs',7],['plow',7],['find',7],['traffic',5],['bus',7],
+               ['traffic',6],['syrup',4],['signs',8],['plow',8],['bus',8],['bus',9],['signs',9],['metro',11],['find',8],['traffic',7],
+               ['signs',10],['traffic',8],['syrup',5],['plow',9],['syrup',6],['traffic',9],['bus',10],['signs',11],['traffic',10],['traffic',11],
+               ['plow',10],['bus',11],['find',9],['syrup',7],['metro',12],['metro',13],['find',10],['signs',12],['syrup',8],['traffic',12],
+               ['syrup',9],['bus',12],['metro',14],['find',11],['plow',11],['syrup',10],['metro',15],['find',12],['bus',13],['signs',13],
+               ['traffic',13],['traffic',14],['syrup',11],['signs',14],['find',13],['metro',16],['traffic',15],['bus',14],['find',14],['plow',12],
+               ['find',15],['traffic',16],['bus',15],['syrup',12],['signs',15],['traffic',17],['plow',13],['metro',17],['signs',16],['bus',16],
+               ['plow',14],['syrup',13],['find',16],['metro',18],['bus',17],['metro',19],['bus',18],['signs',17],['plow',15],['find',17],
+               ['syrup',14],['bus',19],['metro',20],['find',18],['signs',18],['syrup',15],['plow',16],['signs',19],['find',19],['metro',21],
                ['plow',17],['find',20],['traffic',18],['bus',20],['metro',22],['metro',23],['bus',21],['traffic',19],['signs',20],['find',21],
-               ['run',16],['traffic',20],['signs',21],['find',22],['metro',24],['bus',22],['metro',25],['signs',22],['traffic',21],['run',17],
-               ['plow',18],['find',23],['metro',26],['bus',23],['signs',23],['traffic',22],['plow',19],['metro',27],['run',18],['find',24],
-               ['signs',24],['traffic',23],['metro',28],['bus',24],['plow',20],['signs',26],['run',19],['metro',29],['find',25],['bus',26],
-               ['signs',27],['plow',21],['find',26],['traffic',24],['bus',27],['traffic',25],['run',20],['signs',28],['plow',22],['bus',28],
-               ['bus',29],['signs',29],['metro',30],['find',27],['traffic',26],['signs',30],['traffic',27],['run',21],['plow',23],['run',22],
-               ['traffic',28],['bus',30],['signs',31],['traffic',29],['traffic',30],['plow',24],['bus',31],['find',28],['run',23],['metro',31],
-               ['metro',32],['find',29],['signs',32],['run',24],['traffic',31],['run',25],['bus',32],['metro',33],['find',30],['plow',26],
-               ['run',26],['metro',34],['find',31],['bus',33],['signs',33],['traffic',32],['traffic',33],['run',27],['signs',34],['find',32],
-               ['metro',35],['traffic',34],['bus',34],['find',33],['plow',27],['find',34],['traffic',35],['bus',36],['run',28],['signs',35],
-               ['traffic',36],['plow',28],['metro',36],['signs',36],['bus',37],['plow',29],['run',29],['find',35],['metro',37],['bus',38],
+               ['syrup',16],['traffic',20],['signs',21],['find',22],['metro',24],['bus',22],['metro',25],['signs',22],['traffic',21],['syrup',17],
+               ['plow',18],['find',23],['metro',26],['bus',23],['signs',23],['traffic',22],['plow',19],['metro',27],['syrup',18],['find',24],
+               ['signs',24],['traffic',23],['metro',28],['bus',24],['plow',20],['signs',26],['syrup',19],['metro',29],['find',25],['bus',26],
+               ['signs',27],['plow',21],['find',26],['traffic',24],['bus',27],['traffic',25],['syrup',20],['signs',28],['plow',22],['bus',28],
+               ['bus',29],['signs',29],['metro',30],['find',27],['traffic',26],['signs',30],['traffic',27],['syrup',21],['plow',23],['syrup',22],
+               ['traffic',28],['bus',30],['signs',31],['traffic',29],['traffic',30],['plow',24],['bus',31],['find',28],['syrup',23],['metro',31],
+               ['metro',32],['find',29],['signs',32],['syrup',24],['traffic',31],['syrup',25],['bus',32],['metro',33],['find',30],['plow',26],
+               ['syrup',26],['metro',34],['find',31],['bus',33],['signs',33],['traffic',32],['traffic',33],['syrup',27],['signs',34],['find',32],
+               ['metro',35],['traffic',34],['bus',34],['find',33],['plow',27],['find',34],['traffic',35],['bus',36],['syrup',28],['signs',35],
+               ['traffic',36],['plow',28],['metro',36],['signs',36],['bus',37],['plow',29],['syrup',29],['find',35],['metro',37],['bus',38],
                ['metro',38],['bus',39],['signs',37],['plow',30],['find',36]];
   /* Levels from the update server. The route above is built in; a newer one
      can come from levels.json in the update repo. The game fetches it quietly,
@@ -16451,7 +17188,7 @@ window.SignLogic = (function(){
      hard it is (1 to 40). The last stop is the finale. The route never gets
      shorter than the built-in one, so nobody loses a level they reached. */
   var BUILT_IN_STOPS = DISTRICTS[0].stops, LEVELS_KEY = 'detour-levels';
-  var LEVEL_GAMES = ['bus', 'metro', 'signs', 'traffic', 'run', 'plow', 'find'];
+  var LEVEL_GAMES = ['bus', 'metro', 'signs', 'traffic', 'run', 'plow', 'find', 'syrup'];
   function levelsCheck(o){
     if(!o || o.v !== 1 || !Array.isArray(o.route) || o.route.length < BUILT_IN_STOPS || o.route.length > 400) return null;
     var route = [];
@@ -16491,11 +17228,11 @@ window.SignLogic = (function(){
     var id = gameFor(stop), n = levelNumFor(stop);
     return isFinale(stop) || (id !== 'run' && n >= 5 && n % 5 === 0);
   }
-  function gameFor(stop){ return ROUTE[(stop - 1) % ROUTE.length][0]; }
+  function gameFor(stop){ var g = ROUTE[(stop - 1) % ROUTE.length][0]; return g === 'run' ? 'syrup' : g; }
   function isFinale(stop){ return stop === DISTRICTS[0].stops; }
   function levelNumFor(stop){
-    var i = (stop - 1) % ROUTE.length, lap = Math.floor((stop - 1)/ROUTE.length), id = ROUTE[i][0], most = 0;
-    ROUTE.forEach(function(r){ if(r[0] === id) most = Math.max(most, r[1]); });
+    var i = (stop - 1) % ROUTE.length, lap = Math.floor((stop - 1)/ROUTE.length), id = gameFor(stop), most = 0;
+    ROUTE.forEach(function(r){ if((r[0] === 'run' ? 'syrup' : r[0]) === id) most = Math.max(most, r[1]); });
     return ROUTE[i][1] + lap*most;
   }
   function totalStops(){ return DISTRICTS.reduce(function(a,d){ return a + d.stops; }, 0); }
@@ -16511,7 +17248,7 @@ window.SignLogic = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 62;
+  var APP_VERSION = 63;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -16727,7 +17464,7 @@ window.SignLogic = (function(){
       // When a game reports a live counter, that counter IS the subtitle. Adding
       // the game name as well just pushed it off the end with an ellipsis.
       titleSub.textContent = h ? (h.main + ' ' + h.sub)
-        : (C.t(Games[game.isDaily ? 'metro' : game.isEndless ? 'run' : gameFor(gameStop)].titleKey) + (game.subtitle ? ' · ' + game.subtitle : ''));
+        : (C.t(Games[game.isDaily ? 'metro' : game.isEndless ? 'syrup' : gameFor(gameStop)].titleKey) + (game.subtitle ? ' · ' + game.subtitle : ''));
       btnBack.hidden = false;
       btnBack.setAttribute('aria-label', C.t('backToMap'));
       setArt(btnBack, 'back');
@@ -17008,20 +17745,37 @@ window.SignLogic = (function(){
     showPlace(place);
   }
   /* The endless dash: as far as you can go down today's street. */
+  /* Free play at the sugar shack (v63, in place of the endless BMX ride): a fresh sugar shack
+     puzzle each time, about as hard as the tour where the player is. */
   function startEndless(){
-    var di = dayIndex(), place = Places.forDay(di + 3);
-    Places.enter(place); hidePlace(); C.setMusic('run');
-    screen = 'game'; gameStop = 0; paused = false;
+    var di = dayIndex(), place = Places.forDay(di + 3), reached = C.save.reached || 1;
+    var n = Math.max(3, Math.min(30, 3 + Math.round(reached/9)));
+    Places.enter(place); hidePlace(); C.setMusic('calm');
+    screen = 'game'; gameStop = 0; paused = false; coachReset();
     if(game && game.dispose) game.dispose();
-    var firstTime = !C.save.seenTut.run;
-    game = Games.run.create({n:0, endless:true, seed:(Date.now() % 100000) + 7, winter:C.season().id === 'winter'}, 0, makeApi(firstTime));
+    var firstTime = !C.save.seenTut.syrup;
+    game = Games.syrup.create(Games.syrup.generate(n, {seed:(Date.now() % 100000) + 7}), n, makeApi(firstTime));
     game.isEndless = true;
-    if(firstTime){ C.save.seenTut.run = 1; C.persist(); }
     playT0 = Date.now(); rwDone = [];
     game.layout(G);
     tip(game.tip || null);
     buildBar(); bgDirty = true; refresh();
-    if(firstTime){ showIntro('run'); pendingPlace = place; } else showPlace(place);
+    if(firstTime && !C.save.seenTwist.i_syrup){ C.save.seenTwist.i_syrup = 1; C.persist(); showIntro('syrup'); pendingPlace = place; } else showPlace(place);
+  }
+  function showFreeWin(){
+    var res = game.result || {stars:1, coins:0}, gained = 15 + (res.coins || 0);
+    C.save.seenTut.syrup = 1;
+    addCoins(gained); C.persist();
+    logPlay('win', {stars:res.stars}); rewardEvent('win');
+    C.sfx.win(); C.haptic([20,40,30]);
+    openOverlay('<h2>' + C.t('wonSyrup') + '</h2>' +
+      '<div class="wob">' + C.conePose(res.stars >= 3 ? 'cheer' : 'wink') + '</div>' + starRow(res.stars) +
+      '<div class="earn"><i class="coin"></i>+' + gained + ' <span class="small">' + C.t('earned') + '</span></div>' +
+      (window.Rewards ? window.Rewards.nextGoalHTML(rwDone) : '') +
+      '<div class="stack"><button class="btn" id="fAgain">' + C.t('freeAgain') + '</button>' +
+      '<button class="btn alt" id="fHome">' + C.t('home') + '</button></div>', true);
+    $('#fAgain').onclick = function(){ closeOverlay(); startEndless(); };
+    $('#fHome').onclick = function(){ closeOverlay(); goMap(C.save.reached); showHome(); };
   }
   function restartCurrent(){
     if(game && game.status === 'play') logPlay('retry');
@@ -17040,6 +17794,9 @@ window.SignLogic = (function(){
     metro:{title:'gameMetro', body:'introMetro', icon:'metro'},
     plow:{title:'gamePlow', body:'introPlow', icon:'plow'},
     run:{title:'gameRun', body:'introRun', icon:'run'},
+    syrup:{title:'gameSyrup', body:'introSyrup', icon:'syrup'},
+    evap:{title:'twEvap', body:'twEvapTxt', icon:'evap'},
+    frost:{title:'twFrost', body:'twFrostTxt', icon:'frost'},
     work:{title:'twWork', body:'twWorkTxt', icon:'work'},
     mystery:{title:'twMystery', body:'twMysteryTxt', icon:'mystery'},
     amb:{title:'twAmb', body:'twAmbTxt', icon:'amb'},
@@ -17103,7 +17860,8 @@ window.SignLogic = (function(){
   /* v61: the card shows clay art (Don's tokens, Ti-Cône, the clay ambulance); the drawn icon
      stands in if a picture ever fails to load. */
   var INTRO_ART = {metro:'ic_metro', stations:'ic_metro', snake:'ic_metro', plow:'ic_plow', run:'ic_run',
-    chain:'ic_traffic', mystery:'ic_signs', finale:'ic_goals', work:'tc_point', amb:'tw_amb'};
+    chain:'ic_traffic', mystery:'ic_signs', finale:'ic_goals', work:'tc_point', amb:'tw_amb',
+    syrup:'ic_syrup', evap:'sy_evap', frost:'sy_frost'};
   function showIntro(kind){
     var it = INTRO[kind], art = INTRO_ART[it.icon];
     openOverlay('<p class="tag new">' + C.t('newTag') + '</p><h2>' + C.t(it.title) + '</h2>' +
@@ -17112,7 +17870,7 @@ window.SignLogic = (function(){
       '<p>' + C.t(it.body) + '</p>' +
       '<div class="stack"><button class="btn" id="inGo">' + C.t('letsGo') + '</button></div>', false);
     $('#inGo').onclick = function(){ closeOverlay(); };
-    if(INTRO[kind] && kind !== 'metro' && kind !== 'plow' && kind !== 'run' && kind !== 'finale'){ C.save.seenTwist[kind] = 1; C.persist(); }
+    if(INTRO[kind] && kind !== 'metro' && kind !== 'plow' && kind !== 'run' && kind !== 'syrup' && kind !== 'finale'){ C.save.seenTwist[kind] = 1; C.persist(); }
   }
 
   /* ---------- map drawing ---------- */
@@ -18406,6 +19164,9 @@ window.SignLogic = (function(){
       c.beginPath(); c.arc(0, 0, r*.2, 0, Math.PI*2); c.fill(); c.stroke();
     } else if(kind === 'run'){                           // a kid on a BMX
       drawBMX(c, 0, r*0.08, r*0.78);
+    } else if(kind === 'syrup'){                         // a jug of maple syrup
+      c.fillStyle = '#efe4cf'; C.rrect(c, -r*.42, -r*.3, r*.84, r*.95, r*.2); c.fill(); c.fillRect(-r*.16, -r*.62, r*.32, r*.36);
+      c.fillStyle = '#c97f33'; C.rrect(c, -r*.42, r*.12, r*.84, r*.53, r*.18); c.fill();
     } else if(kind === 'plow'){
       c.fillStyle = '#e8792a'; C.rrect(c, -r*.45, -r*.42, r*1.0, r*.8, r*.18); c.fill();
       c.fillStyle = '#2a3b52'; C.rrect(c, -r*.05, -r*.28, r*.42, r*.3, r*.08); c.fill();
@@ -18534,10 +19295,10 @@ window.SignLogic = (function(){
   var homeEl = document.getElementById('home'), homeTimer = 0;
   /* Where something new first shows up: a new game's first stop, or the stop
      where a twist starts. Shown as a "New" badge until the player has met it. */
-  var TWIST_AT = {bus:{n:3, id:'work'}, traffic:{n:2, id:'amb'}, metro:{n:3, id:'stations'}, signs:{n:3, id:'mystery'}};
+  var TWIST_AT = {bus:{n:3, id:'work'}, traffic:{n:2, id:'amb'}, metro:{n:3, id:'stations'}, signs:{n:3, id:'mystery'}, syrup:{n:11, id:'evap'}};
   function newAt(stop){
     var id = gameFor(stop), n = levelNumFor(stop), tw = TWIST_AT[id];
-    if((id === 'metro' || id === 'plow' || id === 'run') && n === 1 && !C.save.seenTut[id]) return true;
+    if((id === 'metro' || id === 'plow' || id === 'run' || id === 'syrup') && n === 1 && !C.save.seenTut[id]) return true;
     if(!tw || n < tw.n || C.save.seenTwist[tw.id]) return false;
     for(var s = 1; s < stop; s++) if(gameFor(s) === id && levelNumFor(s) >= tw.n) return false;    // only its first stop
     return true;
@@ -18636,8 +19397,11 @@ window.SignLogic = (function(){
   function updateRunTile(){
     var el = document.getElementById('hmRun');
     if(!el) return;
-    var b = C.save.runBest || 0;
-    el.innerHTML = tileTok('run', runIcon(), '#ee5fae', C.t('endlessShort'), b ? C.t('runBestLbl').replace('{d}', b) : C.t('runNoBest'));
+    el.innerHTML = tileTok('syrup', syrupIcon(), '#f0902a', C.t('endlessShort'), C.t('freeSub'));
+  }
+  function syrupIcon(){                                    // drawn stand-in for the clay token: a jug of syrup
+    return '<svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" stroke="none"><path d="M9 3h5v3l2 3v11a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V9l2-3z"/>' +
+      '<path d="M8 13h8v7H8z" fill="#c97f33"/><circle cx="18" cy="9" r="2" fill="none" stroke="#fff" stroke-width="1.5"/></svg>';
   }
   function updateDailyTile(){
     var el = document.getElementById('hmDaily');
@@ -18956,7 +19720,7 @@ window.SignLogic = (function(){
     for(var i = 0; i < 3; i++) out += C.starSVG(i < nStars);
     return out + '</div>';
   }
-  var WON_KEY = {bus:'wonBus', signs:'wonSigns', traffic:'wonTraffic', find:'wonFind', metro:'wonMetro', plow:'wonPlow', run:'wonRun'};
+  var WON_KEY = {bus:'wonBus', signs:'wonSigns', traffic:'wonTraffic', find:'wonFind', metro:'wonMetro', plow:'wonPlow', run:'wonRun', syrup:'wonSyrup'};
   function winTitle(){ return C.t(WON_KEY[game.isDaily ? 'metro' : gameFor(gameStop)] || 'cleared'); }
   function showDailyWin(){
     var res = game.result || {stars:1, coins:0}, d = C.save.daily || {}, first = !dailyDone(), gained = 0;
@@ -18979,6 +19743,7 @@ window.SignLogic = (function(){
   }
   function showWin(){
     if(game.isDaily) return showDailyWin();
+    if(game.isEndless) return showFreeWin();
     if(!game.isEndless){                                   // learned: the first-time help can rest, the loss count starts over
       C.save.seenTut[gameFor(gameStop)] = 1;
       if(C.save.fails) delete C.save.fails[gameStop];
@@ -19045,7 +19810,7 @@ window.SignLogic = (function(){
       '<button class="xbtn pf-edit" id="pfEdit" aria-label="' + C.t('editName') + '">' + ic('pen') + '</button></div>' +
       '<div class="rboard pf-stats">' +
         tile(done, C.t('stLevels')) + tile(totalStars(), C.t('stStars')) +
-        tile('<i class="coin sm"></i>' + C.save.coins, C.t('stCoins')) + tile((C.save.runBest || 0) + ' m', C.t('stBmx')) +
+        tile('<i class="coin sm"></i>' + C.save.coins, C.t('stCoins')) + tile(((C.save.daily || {}).best || 0), C.t('stBestStreak')) +
         tile(playTime(C.save.playS), C.t('stTime')) + tile(streakNow(), C.t('stStreak')) +
       '</div>' +
       '<button class="lrow" id="pfBackup">' + ic('save') + rowText(C.t('backup'), C.t('backupSub')) + ic('chev', 'chev') + '</button>' +
@@ -19309,7 +20074,7 @@ window.SignLogic = (function(){
         togRow('symbols', T('symbols'), T('symbolsSub'));
     } else if(sub === 'howto'){
       h = backRow() + '<div class="howto">' + [['bus', 'gameBus', 'htBus'], ['signs', 'gameSigns', 'htSigns'], ['traffic', 'gameTraffic', 'htTraffic'],
-        ['find', 'gameFind', 'htFind'], ['metro', 'gameMetro', 'htMetro'], ['plow', 'gamePlow', 'htPlow'], ['run', 'gameRun', 'htRun']].map(function(g){
+        ['find', 'gameFind', 'htFind'], ['metro', 'gameMetro', 'htMetro'], ['plow', 'gamePlow', 'htPlow'], ['syrup', 'gameSyrup', 'htSyrup']].map(function(g){
         return '<div class="ht"><b>' + T(g[1]) + '</b><p>' + T(g[2]) + '</p></div>';
       }).join('') + '</div>';
     } else if(sub === 'level'){
@@ -19928,7 +20693,7 @@ window.SignLogic = (function(){
   var hmCoinsEl = document.getElementById('hmCoins');
   hmCoinsEl.setAttribute('role', 'button'); hmCoinsEl.tabIndex = 0;
   (function(){ var ev = document.getElementById('hmEvent'); if(ev) ev.onclick = function(){ C.ensureAudio(); C.sfx.tap(); if(window.Rewards) window.Rewards.showWeek(); }; })();
-  hmCoinsEl.onclick = function(){ C.ensureAudio(); C.sfx.tap(); if(window.Rewards) window.Rewards.showGarage('helmet'); };
+  hmCoinsEl.onclick = function(){ C.ensureAudio(); C.sfx.tap(); if(window.Rewards) window.Rewards.showGoals(totalStars()); };   // v63: goals (the BMX garage is gone)
   if(window.Rewards) window.Rewards.init({open:openOverlay, close:closeOverlay, addCoins:addCoins, spend:spend, toast:toast,
     dailyDone:function(){ return dailyDone(); }, refresh:function(){ if(screen === 'home') showHome(); }});
 
