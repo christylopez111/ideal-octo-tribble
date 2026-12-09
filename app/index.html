@@ -9117,8 +9117,16 @@ window.SyrupLogic = (function(){
        old 3D junction used to stand in for the whole level when it was late. Nothing moves and no
        clock runs while it opens; only if it has not come after 8 seconds (or cannot) does the 3D
        junction play instead. */
-    var artFail = false, artHeld = 0;
-    function artPending(){ return !!(TA && artId && !art && !artFail && artHeld < 8); }
+    var artFail = false, artHeld = 0, artTold = false;
+    function artPending(){ return !!(TA && artId && !art && !artFail && artHeld < 12); }
+    /* (v71) If the 3D junction has to stand in, say why, on screen and in the feedback report. */
+    function tellFallback(){
+      if(artTold || art || !TA || !artId) return;
+      artTold = true;
+      var w = (TA.why || []).slice(-2).join(' / ') || (artHeld >= 12 ? 'still opening after 12 s (' + (TA.state ? TA.state(artId) : '') + ')' : TA.state ? TA.state(artId) : '');
+      if(window.__detourLog) try{ window.__detourLog('jx', {id:artId, why:w}); }catch(e){}
+      if(api.toast) api.toast('Street painting did not open: ' + w);
+    }
     var inst = {
       status:'play', result:null, lose:null, tip:null,
       boosters:['allstop'], subtitle:null, showHud:true,
@@ -9136,7 +9144,7 @@ window.SyrupLogic = (function(){
       G.box = G.unit*BOX;
       art = null;
       if(TA && artId){
-        if(TA.ready(artId)){ try { art = TA.view(artId, {worldOf:worldOf, lenOf:lenOf}); art.layout(G); G.unit = art.unit(); } catch(e){ art = null; } }
+        if(TA.ready(artId)){ try { art = TA.view(artId, {worldOf:worldOf, lenOf:lenOf}); art.layout(G); G.unit = art.unit(); } catch(e){ art = null; artFail = true; if(TA.note) TA.note('view ' + artId + ': ' + (e && e.message)); } }
         else if(!artWait){
           artWait = true;
           // the pictures usually come in before the first car reaches the junction: switch then
@@ -9148,6 +9156,7 @@ window.SyrupLogic = (function(){
       }
       if(view3d){ view3d.dispose(); view3d = null; }
       if(art || artPending()) return;
+      tellFallback();
       if(window.Kit3D && window.Kit3D.available()){
         try { view3d = window.Kit3D.trafficView(G, S.cars, lenOf, headingOf, BOX + TL.LANE_IN - 0.9); }
         catch(e){ view3d = null; }
@@ -19608,7 +19617,7 @@ window.SyrupLogic = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 70;
+  var APP_VERSION = 71;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -19986,6 +19995,7 @@ window.SyrupLogic = (function(){
      this device (no names, nothing sent anywhere); Settings copies it so a
      tester can paste it into a message. */
   var playT0 = Date.now();
+  window.__detourLog = function(e, extra){ logPlay(e, extra); };
   function logPlay(e, extra){
     try {
       if(!game && e !== 'start') return;
