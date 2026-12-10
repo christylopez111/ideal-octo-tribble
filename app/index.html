@@ -3184,7 +3184,7 @@ window.Core = (function(){
       level:'Level', hard:'Hard level', left:'left', moves:'moves', best:'Best',
       gameBus:'Bus rush', gameSigns:'Sign poles', gameTraffic:'Downtown rush', gameFind:'Spot the change',
       allStop:'All stop', credits:'Cone model and sounds: Kenney (kenney.nl), CC0. Fonts: Fredoka (Milena Brandão) and Poppins (Indian Type Foundry), SIL Open Font License', zoomBtn:'Loupe', seasonLbl:'Season', seasonAuto:'Auto', gfxLbl:'Graphics', gfxAuto:'Auto', gfxBest:'Best', gfxGood:'Good', gfxFast:'Fast', through:'through', crashTitle:'Crash!', crashSub:'Three crashes ends the run. Brake earlier next time.',
-      tooLate:'Too late, it is already in the box', stuckTraffic:'Traffic is waiting. Tap the car with the stop sign to let it go.', tutTraffic:'The lights are out! When a car flashes red, tap it to STOP it before it crashes. When it turns green, tap it again to let it GO.',
+      tooLate:'Too late, it is already in the box', jxHonk:'Beep! It goes', stuckTraffic:'Traffic is waiting. Tap the car with the stop sign to let it go.', tutTraffic:'The lights are out! When a car flashes red, tap it to STOP it before it crashes. When it turns green, tap it again to let it GO.',
       pts:'pts', needPts:'Not enough points', needPtsSub:'You scored {s}. You need {n} to move on: keep them moving and avoid bumps.',
       tutFind:'The two photos are not quite the same. Tap each change, on either photo, before the clock runs out.', found:'found', missTitle:'Out of taps',
       missSub:'Look closer: compare the two scenes piece by piece.', nothingThere:'Nothing there',
@@ -3348,7 +3348,7 @@ window.Core = (function(){
       level:'Niveau', hard:'Niveau difficile', left:'restants', moves:'coups', best:'Record',
       gameBus:'Rush des bus', gameSigns:'Poteaux de panneaux', gameTraffic:'Rush du centre-ville', gameFind:'Trouve le changement',
       allStop:'Arrêt général', credits:'Modèle de cône et sons : Kenney (kenney.nl), CC0. Polices : Fredoka (Milena Brandão) et Poppins (Indian Type Foundry), licence SIL Open Font License', zoomBtn:'Loupe', seasonLbl:'Saison', seasonAuto:'Auto', gfxLbl:'Graphismes', gfxAuto:'Auto', gfxBest:'Max', gfxGood:'Bon', gfxFast:'Rapide', through:'passés', crashTitle:'Collision!', crashSub:'Trois collisions et c\'est fini. Freine plus tôt.',
-      tooLate:'Trop tard, il est déjà engagé', stuckTraffic:'La circulation attend. Touche l’auto avec le panneau d’arrêt pour la laisser passer.', tutTraffic:'Les feux sont en panne! Quand une auto clignote en rouge, touche-la pour l’ARRÊTER avant l’accident. Quand elle devient verte, touche-la encore pour la laisser PARTIR.',
+      tooLate:'Trop tard, il est déjà engagé', jxHonk:'Tut! Elle repart', stuckTraffic:'La circulation attend. Touche l’auto avec le panneau d’arrêt pour la laisser passer.', tutTraffic:'Les feux sont en panne! Quand une auto clignote en rouge, touche-la pour l’ARRÊTER avant l’accident. Quand elle devient verte, touche-la encore pour la laisser PARTIR.',
       pts:'pts', needPts:'Pas assez de points', needPtsSub:'Tu as {s} points. Il en faut {n} pour avancer: garde le trafic en mouvement et évite les accrochages.',
       tutFind:'Les deux photos ne sont pas tout à fait pareilles. Touche chaque changement, sur l’une ou l’autre, avant la fin du temps.', found:'trouvées', missTitle:'Plus d\'essais',
       missSub:'Regarde mieux: compare les deux scènes morceau par morceau.', nothingThere:'Rien ici',
@@ -5970,7 +5970,7 @@ window.SignLogic = (function(){
   var BOX = 0.95, OFF = 0.48, HALF_W = 0.29;
   var LANE_IN = 4.2, LANE_OUT = 3.4;       // lanes before and after the stop line
   var PTS = {car:50, fast:100, bump:40, crash:300, siren:150};
-  var BRAKE_D = 0.09, DECEL = 7, ACCEL = 3.4;   // braking distance (lanes) and how hard vehicles brake and pull away (lanes/s²)
+  var BRAKE_D = 0.09, DECEL = 7, ACCEL = 2.8;   // braking distance (lanes) and how hard vehicles brake and pull away (lanes/s², v74: a softer pull-away)
   var PATIENCE = 6;                        // seconds of waiting that drain the whole speed bonus
 
   function lenOf(kind){ return kind === 'bus' ? 1.5 : kind === 'truck' ? 1.25 : 1.0; }
@@ -6314,10 +6314,11 @@ window.SignLogic = (function(){
   var PIECE = {
     house:{ar:[0.798, 0.805, 0.795, 0.805], m:11.25}, shop:{ar:[0.836, 0.836], m:11.25},
     car:{ar:[2.233, 2.424, 2.652, 2.474, 2.172, 2.264], len:[4.6, 5.5, 5.5, 6.1, 6.2, 4.8]},     // a little larger than life, so they read
-    person:{ar:[0.679, 0.667, 0.663, 0.733, 0.488, 0.438], m:[1.8, 1.72, 1.55, 1.7, 1.66, 1.5]},
+    // (v74) Don's clay neighbours (sheet 63): tuque, groceries, cane, backpack, father and child, dog walker, jogger, snowsuit
+    person:{ar:[0.493, 0.433, 0.487, 0.467, 0.713, 0.837, 0.533, 0.533], m:[1.68, 1.78, 1.72, 1.65, 1.82, 1.68, 1.66, 1.1]},
     tree:{ar:0.9, m:4.2}, pine:{ar:0.69, m:4.45}, bare:{ar:0.924, m:4.6}, lamp:{ar:0.208, m:3.9}, sign:{ar:0.317, m:2.3},
     hydrant:{ar:0.6125, m:1.0}, bin:{ar:0.604, m:1.05}, rbin:{ar:0.775, m:1.1}, mailbox:{ar:0.596, m:1.4},
-    bench:{ar:1.573, m:1.22}, cat:{ar:0.708, m:0.9}, dog:{ar:0.846, m:0.98}, pigeon:{ar:0.982, m:0.62},
+    bench:{ar:1.573, m:1.22}, cat:{ar:0.78, m:0.9}, dog:{ar:1.099, m:0.9}, pigeon:{ar:1.016, m:0.6},
     bike:{ar:1.571, m:1.38}, scooter:{ar:0.8375, m:1.34}, news:{ar:0.667, m:1.18}, meter:{ar:0.204, m:1.4},
     planter:{ar:1.795, m:0.78}, shrub:{ar:0.8, m:1.05}, snowman:{ar:0.8125, m:1.55}, pumpkins:{ar:1.263, m:0.66},
     ticone:{ar:0.873, m:1.5}
@@ -6328,7 +6329,8 @@ window.SignLogic = (function(){
     {L:[0.137, 0.245], R:[0.759, 0.883], f:[[0.728, 0.853], [0.468, 0.593], [0.208, 0.338]], door:[0.436, 0.560, 0.732, 0.922], sill:[0.866, 0.612, 0.352]},
     {L:[0.137, 0.248], R:[0.755, 0.864], f:[[0.726, 0.852], [0.463, 0.589], [0.200, 0.331]], door:[0.443, 0.555, 0.720, 0.921], sill:[0.864, 0.606, 0.346]}
   ];
-  var AWNING = [0.105, 0.635, 0.692];       // over the shop window: left, right, top
+  var AWNING = [0.105, 0.635, 0.692];
+  var COATS = [0, 4, 6];                   // the neighbours whose coat can take another colour (the others are close to skin)       // over the shop window: left, right, top
   /* How many colours each kind has. */
   var NHUE = {house:4, shop:2, door:6, flowers:4, car:8, van:8, person:8, sign:6, bench:4, hydrant:4, bin:3, mailbox:2, cat:4, dog:3};
   /* Rough size in metres (width, height), kept for older callers. */
@@ -6367,7 +6369,7 @@ window.SignLogic = (function(){
       var mi = kind === 'van' ? 4 : (it.model === 4 ? 0 : it.model || 0);
       w = PIECE.car.len[mi]*R.ks; h = w/PIECE.car.ar[mi];
     } else if(kind === 'person'){
-      var v = (it.v || 0) % 6; h = PIECE.person.m[v]*R.ks; w = h*PIECE.person.ar[v];
+      var v = (it.v || 0) % 8; h = PIECE.person.m[v]*R.ks; w = h*PIECE.person.ar[v];
     } else {
       P = kind === 'tree' && it.pic && PIECE[it.pic] ? PIECE[it.pic] : PIECE[kind] || {ar:1, m:1}; h = P.m*R.ks; w = h*P.ar;
     }
@@ -6452,7 +6454,7 @@ window.SignLogic = (function(){
     function pick(a){ return a[rnd(a.length)]; }
     function small(kind, px, row){
       var o = {kind:kind, row:row, x:px/ROW[row].xs, px:px, flip:rng() < 0.5};
-      if(kind === 'person'){ o.v = rnd(6); o.hue = rnd(8); }
+      if(kind === 'person'){ o.v = rnd(8); o.hue = rnd(8); }
       else if(NHUE[kind]) o.hue = rnd(NHUE[kind]);
       return o;
     }
@@ -6471,7 +6473,7 @@ window.SignLogic = (function(){
       else if(k === 'tree'){ cand(4, 'gone', it); cand(3.5, 'swap', it); }
       else if(k === 'lamp'){ cand(3, 'gone', it); cand(3, 'swap', it); }
       else if(k === 'sign'){ cand(2.5, 'colour', it); cand(2.7, 'gone', it); }
-      else if(k === 'person'){ cand(3*m, 'gone', it); cand(2.3*m, 'colour', it); }
+      else if(k === 'person'){ cand(3*m, 'gone', it); if(COATS.indexOf(it.v) >= 0) cand(2.3*m, 'colour', it); }
       else if(k === 'bench'){ cand(2.5*m, 'colour', it); cand(2.7*m, 'gone', it); }
       else if(k === 'hydrant' || k === 'bin' || k === 'mailbox'){ cand(1.8*m, 'colour', it); cand(2*m, 'gone', it); }
       else if(k === 'cat' || k === 'dog'){ cand(2.3*m, 'gone', it); cand(2.2*m, 'swap', it); }
@@ -8752,8 +8754,18 @@ window.SyrupLogic = (function(){
     function float(x, y, text, colour, size){ S.floats.push({x:x, y:y, text:text, color:colour, size:size, t:0, T:1}); }
 
     /* ---------- drawing ---------- */
+    /* (v74) Don's clay street for this game (sheet 62), one per season: it covers the screen, standing
+       on the bottom edge, so the kerb stays in view and the wide empty middle holds the poles. */
+    var BG = {winter:'sg_bg_w', spring:'sg_bg_sp', summer:'sg_bg_su', fall:'sg_bg_fa'};
+    function streetPic(){ var id = C.seasonId ? C.seasonId() : 'winter'; return C.uiImg(BG[id] || 'sg_bg_w'); }
     function paintStatic(c){
       var W = G.W, H = G.H, i;
+      var pic = streetPic();
+      if(pic){
+        var sc = Math.max(W/1080, H/1920), pw = 1080*sc, ph = 1920*sc;
+        c.drawImage(pic, (W - pw)/2, H - ph, pw, ph);
+        return;
+      }
       var sn = C.season();
       var sky = c.createLinearGradient(0, 0, 0, H);
       sky.addColorStop(0, sn.sky[0]); sky.addColorStop(.45, sn.sky[1]); sky.addColorStop(1, sn.sky[2]);
@@ -9376,7 +9388,8 @@ window.SyrupLogic = (function(){
     }
     function drawOne(c, car, P, t){
       var r = P.r, dw = P.dw, dh = P.dh, cy = P.bot - dh*0.5 + dh*0.03;
-      var bob = car.state === 'run' && car.v > 0.05 ? Math.sin(t*22 + car.i*1.7)*0.6 : 0;
+      // (v74) a gentle, slow sway while it drives (the old quick bob read as a jitter)
+      var bob = car.state === 'run' && car.v > 0.05 ? Math.sin(t*8 + car.i*1.7)*0.45*Math.min(1, car.v/(car.speed || 1)) : 0;
       if(car.state === 'run'){ P.c = cy + bob; drawContact(c, P); }
       c.save();
       c.translate(P.g.x, cy + bob);
@@ -9386,6 +9399,7 @@ window.SyrupLogic = (function(){
         if(car.wreckT < 0.25) c.globalAlpha = Math.max(0, car.wreckT/0.25);
       }
       if(car.bumpT > 0) c.scale(1.04, 0.94);
+      else if(car.state === 'run' && car.acc < -1.5) c.scale(1.01, 0.985);         // the nose dips as it brakes
       if(P.mirror) c.scale(-1, 1);
       c.drawImage(VEH.img, r[0], r[1], r[2], r[3], -dw/2, -dh/2, dw, dh);
       if(car.state === 'run') drawWheels(c, car, P, t);
@@ -9496,6 +9510,7 @@ window.SyrupLogic = (function(){
        clock runs while it opens; only if it has not come after 8 seconds (or cannot) does the 3D
        junction play instead. */
     var artFail = false, artHeld = 0, artTold = false, artTried = [];
+    var MAXHOLD = n <= 2 ? 6 : n <= 6 ? 5 : 4.2;      // (v74) how long a stopped vehicle waits before it goes anyway
     /* (v72) Only Don's paintings: the old 3D and flat junctions are gone. A painting that will not
        open is swapped for another one (this season's first, then any), and the level waits for it. */
     function artPending(){ return !!(TA && artId && !art); }
@@ -9626,6 +9641,15 @@ window.SyrupLogic = (function(){
            want && want.act === 'go' && want.car === lessonCar){ frozen = true; }
         if(lessonCar && lessonCar.state !== 'run'){ frozen = false; S.lesson = 0; }
       }
+      // (v74) a stopped vehicle will not wait forever: after a few seconds it honks and goes by itself
+      S.cars.forEach(function(car){
+        if(car.state !== 'run' || !car.held){ car.holdT = 0; return; }
+        car.holdT = (car.holdT || 0) + dt;
+        if(S.lesson || frozen || S.done || car.holdT < MAXHOLD) return;
+        car.held = false; car.queued = false; car.holdT = 0;
+        if(C.sfx.honk) C.sfx.honk(); C.haptic(12);
+        floatAt(car, C.t('jxHonk'), true);
+      });
       if(!S.done && !frozen) TL.step(S, dt, EV);
       watchStall(dt);
       if(guideOn && !S.done){ guideT -= dt; if(guideT <= 0){ guideT = 0.12; guide = advise(1.1); } } else guide = null;
@@ -9799,7 +9823,15 @@ window.SyrupLogic = (function(){
         if(!car.held || car.state !== 'run') return;
         var w = worldOf(car), p = art ? art.topOf(car, 0.3) : use3d() ? view3d.project(w.x, w.z, 1.15) : {x:G.cx + w.x*G.unit, y:G.cy + w.z*G.unit - G.unit*0.7};
         var r = Math.max(9, G.unit*0.2), bob = Math.sin(S.time*6 + car.i)*1.5;
+        var left = Math.max(0, 1 - (car.holdT || 0)/MAXHOLD), hurry = left < 0.3 && !S.lesson && !frozen;
+        if(hurry) bob += Math.sin(S.time*40)*1.6;                          // nearly out of patience: it shakes
         c.save(); c.translate(p.x, p.y + bob);
+        if(!S.lesson && !frozen){                                          // the patience left, round the sign
+          c.lineCap = 'round'; c.lineWidth = Math.max(3, r*0.28);
+          c.strokeStyle = 'rgba(255,255,255,.85)'; c.beginPath(); c.arc(0, 0, r*1.45, 0, Math.PI*2); c.stroke();
+          c.strokeStyle = hurry ? '#e5352b' : left < 0.6 ? '#f0a020' : '#3fb556'; c.lineWidth = Math.max(2, r*0.2);
+          c.beginPath(); c.arc(0, 0, r*1.45, -Math.PI/2, -Math.PI/2 + Math.PI*2*left); c.stroke();
+        }
         C.shapePath(c, 'octagon', 0, 2, r); c.fillStyle = 'rgba(15,22,34,.35)'; c.fill();
         C.shapePath(c, 'octagon', 0, 0, r); c.fillStyle = '#e5352b'; c.fill();
         c.lineWidth = 2; c.strokeStyle = '#ffffff'; c.stroke();
@@ -10022,8 +10054,8 @@ window.SyrupLogic = (function(){
   var HUES = [0, 25, 48, 140, 175, 212, 272, 330];          // red, orange, yellow, green, teal, blue, purple, pink
   var CAR_RULE = [{h:[190, 235], s:0.25, nat:212}, {h:[36, 64], s:0.3, nat:48}, {h:[135, 180], s:0.15, nat:158, sat:1.7},
                   {h:[10, 40], s:0.3, nat:25}, {h:[25, 70], s:0.06, v:0.55, sset:0.38, light:0.97, nat:-99}, {h:[340, 18], s:0.3, nat:0}];
-  var PERSON_RULE = [{h:[195, 240], s:0.2}, {h:[295, 352], s:0.2}, {h:[340, 14], s:0.45}, {h:[200, 250], s:0.15},
-                     {h:[345, 10], s:0.5, v:0.6}, {h:[250, 300], s:0.2}];
+  // (v74) the clay neighbours' coats: teal (0), navy (4), green (6); the others keep their own colours
+  var PERSON_RULE = [{h:[160, 205], s:0.15}, null, null, null, {h:[195, 245], s:0.2}, null, {h:[85, 160], s:0.2}, null];
   var KIND_TINT = {   // the picture, what in it takes the colour, and each colour (null: as made)
     door:{pic:'fd_door', rule:{h:[5, 50], s:0.2}, to:[null, 0, 130, 210, 172, 48]},
     hydrant:{pic:'fd_hydrant', rule:{h:[340, 20], s:0.35}, to:[null, 48, 135, 212]},
@@ -10039,7 +10071,7 @@ window.SyrupLogic = (function(){
   var TREE = {summer:'su', spring:'sp', fall:'fa', winter:'wi'};
   var PICS = ['fd_bg_s', 'fd_bg_w', 'fd_house0', 'fd_house1', 'fd_house2', 'fd_house3', 'fd_shop0', 'fd_shop1', 'fd_awn0', 'fd_awn1',
               'fd_awn2', 'fd_awn3', 'fd_door', 'fd_fbox0', 'fd_fbox1', 'fd_dish', 'fd_car0', 'fd_car1', 'fd_car2', 'fd_car3', 'fd_car4',
-              'fd_car5', 'fd_p0', 'fd_p1', 'fd_p2', 'fd_p3', 'fd_p4', 'fd_p5', 'fd_st_tree_su', 'fd_st_tree_sp', 'fd_st_tree_fa', 'fd_st_tree_wi', 'fd_st_pine', 'fd_st_pine_snow',
+              'fd_car5', 'fd_p0', 'fd_p1', 'fd_p2', 'fd_p3', 'fd_p4', 'fd_p5', 'fd_p6', 'fd_p7', 'fd_st_tree_su', 'fd_st_tree_sp', 'fd_st_tree_fa', 'fd_st_tree_wi', 'fd_st_pine', 'fd_st_pine_snow',
               'fd_lamp', 'fd_sign', 'fd_hydrant', 'fd_bin', 'fd_mailbox', 'fd_bench', 'fd_cat', 'fd_dog',
               'fd_pigeon', 'fd_bike', 'fd_scooter', 'fd_rbin', 'fd_news', 'fd_meter', 'fd_planter', 'fd_shrub', 'fd_snowman',
               'fd_pumpkins', 'tc_wave'];
@@ -10110,7 +10142,7 @@ window.SyrupLogic = (function(){
       if(tc === 140) R = {h:R.h, s:R.s, v:R.v, sset:R.sset, light:R.light, sat:(R.sat || 1)*0.6};
       return tinted('fd_car' + m, R, tc);
     }
-    if(kind === 'person') im = tinted('fd_p' + ((it.v || 0) % 6), PERSON_RULE[(it.v || 0) % 6], HUES[hue % 8]);
+    if(kind === 'person'){ var pv = (it.v || 0) % 8, pr = PERSON_RULE[pv]; im = pr ? tinted('fd_p' + pv, pr, HUES[hue % 8]) : C.uiImg('fd_p' + pv); }
     else if(kind === 'tree') im = C.uiImg(it.pic === 'pine' ? (sn === 'winter' ? 'fd_st_pine_snow' : 'fd_st_pine') : 'fd_st_tree_' + (TREE[sn] || 'su'));
     else if(KIND_TINT[kind]){ var T = KIND_TINT[kind]; im = tinted(T.pic, T.rule, T.to[(hue || 0) % T.to.length]); }
     else im = C.uiImg(PLAIN[kind]);
@@ -20081,7 +20113,7 @@ window.SyrupLogic = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 73;
+  var APP_VERSION = 74;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
