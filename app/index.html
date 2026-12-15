@@ -1341,6 +1341,16 @@ html{ background:var(--grain), var(--clay-band); }
   box-shadow:inset 0 -6px 10px rgba(140,60,50,.18), inset 0 3px 3px rgba(255,255,255,.55), 0 5px 0 var(--pp-coral-deep), 0 10px 16px rgba(50,40,80,.18); }
 .btn.mini.buy{ background:var(--grain), var(--clay-light), var(--pp-butter); }
 .card .seg, .card .stepper, .card .mbtn, .card .qbtn, .card .lrow, .tabs button{ border-color:transparent !important; }
+
+/* (v78) the opening film */
+#film{ position:fixed; inset:0; z-index:80; background:#20130c; opacity:1; transition:opacity .4s; touch-action:none; }
+#film.gone{ opacity:0; pointer-events:none; }
+#film canvas{ display:block; width:100%; height:100%; }
+#film .film-skip{ position:absolute; top:calc(env(safe-area-inset-top,0px) + 14px); right:14px; border:0; border-radius:18px 15px 19px 14px / 15px 19px 14px 18px;
+  padding:9px 18px; font:700 15px "Poppins Text",sans-serif; color:var(--pp-ink,#3b3550);
+  background:var(--grain), radial-gradient(130% 120% at 24% 8%, rgba(255,255,255,.55), rgba(255,255,255,0) 58%), #fbf0e6;
+  box-shadow:inset 0 -4px 8px rgba(90,60,80,.16), inset 0 3px 3px rgba(255,255,255,.65), 0 5px 10px rgba(0,0,0,.3); opacity:.92; }
+#film .film-skip:active{ transform:translateY(2px); }
 </style>
 <script src="lib/three.min.js"></script>
 <script src="lib/GLTFLoader.js"></script>
@@ -3408,6 +3418,7 @@ window.Core = (function(){
       calm:'Reduce motion', calmSub:'No confetti, bouncing or moving home screen',
       symbolsSub:'Adds a shape to every colour, for colour blindness',
       howTo:'How to play', howToSub:'The seven games, in a few words',
+      film:'Watch the opening film', filmSub:'Montréal’s best food, in clay',
       feedback:'Send feedback', feedbackSub:'Copies your play history so you can send it to us',
       levelSel:'Level select', levelSelSub:'Jump to any level to try it',
       progress:'Progress', resetSub:'Start again from the first level',
@@ -3576,6 +3587,7 @@ window.Core = (function(){
       calm:'Moins de mouvement', calmSub:'Sans confettis, rebonds ni écran d’accueil animé',
       symbolsSub:'Ajoute une forme à chaque couleur, pour les daltoniens',
       howTo:'Comment jouer', howToSub:'Les sept jeux, en quelques mots',
+      film:'Revoir le film d’ouverture', filmSub:'Le meilleur de la bouffe de Montréal, en pâte à modeler',
       feedback:'Envoyer un commentaire', feedbackSub:'Copie ton historique de jeu pour nous l’envoyer',
       levelSel:'Choisir un niveau', levelSelSub:'Saute à n’importe quel niveau pour l’essayer',
       progress:'Progression', resetSub:'Recommencer au premier niveau',
@@ -3606,7 +3618,10 @@ window.Core = (function(){
     // when this save was written (to pick the newest copy), and how much lighter the graphics run after unexpected closes
     ts:0, safe:0, safeFix61:0, crashes:[], exitSeen:0, exits:[],
     // gift chests on the map already opened, by the stop that closes their zone
-    chests:{}
+    chests:{},
+    // (v78) kept across restarts too: losses per stop (the level gets kinder), the last stop the map walked to,
+    // and whether the opening film has played
+    fails:{}, mapSeen:0, filmSeen:0
   };
   /* The save lives in this browser's (or the app's) local storage. A second
      copy, the last one that loaded cleanly, is kept beside it: if the main
@@ -18523,6 +18538,7 @@ window.SyrupLogic = (function(){
      doors stand); the box starts at y 560 below the cab; the roof ends at y 1710. The middle of the floor is
      left out to fit each level's grid, as if the truck were shorter, so the grid fills the floor. */
   var TK = {W:970, H:1962, F0:176, F1:796, F2:800, Fo:1868, Fs:1655, top:560, roofEnd:1710};   // Fo, Fs: where the floor ends, open and shut
+  var MV_BGS = [];                                         // (v78) Don keeps the original street for moving day
   function preload(){ ['mv_bg', 'mv_tk_open', 'mv_tk_sdl', 'mv_tk_sdr', 'mv_tk_dl', 'mv_tk_dr', 'mv_truck_cover'].concat(Object.keys(PIECES).map(function(k){ return PIECES[k].img; })).forEach(img); }
   // v65: the game's own sounds (C.snd plays from Détour's sound pack); the old tone if it has not arrived yet
   function sound(n, v, r, fb){ if(!(C.snd && C.snd(n, v, r)) && fb) fb(); }
@@ -18777,7 +18793,7 @@ window.SyrupLogic = (function(){
     }
 
     function paintStatic(c){
-      var bg = img('mv_bg');
+      var bg = C.placeBg ? C.placeBg('mv_bg', MV_BGS) : img('mv_bg');
       if(bg) c.drawImage(bg, G.bx, G.by, 1080*G.bs, 1920*G.bs); else { c.fillStyle = '#b9b6ae'; c.fillRect(0, 0, G.W, G.H); }
     }
     /* The back doors swing shut on their hinges once everything is in (v73). Measured on the 753 x 900
@@ -19551,7 +19567,7 @@ window.SyrupLogic = (function(){
   function kindOf(code){ return code % 3; }
   function topOf(code){ return Math.floor(code/3); }
   function img(n){ return C.uiImg(n); }
-  function preload(){ ['bk_bg', 'bk_dough', 'bk_ring', 'bk_boiled', 'bk_burnt', 'bk_board', 'bk_pot', 'bk_basket_art', 'bk_basket_empty', 'bk_bag', 'bk_tub_cream', 'bk_tub_salmon', 'bk_half_cream', 'bk_half_salmon'].concat(RAW, BAKED, TRAYS).forEach(img); }
+  function preload(){ ['bk_bg', 'bk_bg_summer', 'bk_bg_fall', 'bk_bg_night', 'bk_dough', 'bk_ring', 'bk_boiled', 'bk_burnt', 'bk_board', 'bk_pot', 'bk_basket_art', 'bk_basket_empty', 'bk_bag', 'bk_tub_cream', 'bk_tub_salmon', 'bk_half_cream', 'bk_half_salmon'].concat(RAW, BAKED, TRAYS).forEach(img); }
   // v65: the game's own sounds (C.snd plays from Détour's sound pack); the old tone if it has not arrived yet
   function sound(n, v, r, fb){ if(!(C.snd && C.snd(n, v, r)) && fb) fb(); }
   function mulberry32(a){
@@ -19818,8 +19834,16 @@ window.SyrupLogic = (function(){
     }
 
     /* ---------- drawing ---------- */
+    /* (v78) Don's other kitchens (sheet 79): summer, fall and a winter night, by season and place. Each oven's
+       mouth, measured on the 1080 x 1920 picture (centre x, arch top, mouth bottom, half width, where the logs
+       sit), so the live flames, the glow and the sparks come from that picture's own fire. */
+    var BK_BGS = [['bk_bg_summer', 'spring summer'], ['bk_bg_fall', 'fall'], ['bk_bg_night', 'winter']];
+    var FIRE = {bk_bg:{mx:537, top:335, base:522, hw:112, fb:505}, bk_bg_summer:{mx:677, top:330, base:430, hw:82, fb:418},
+                bk_bg_fall:{mx:545, top:335, base:410, hw:74, fb:400}, bk_bg_night:{mx:663, top:208, base:318, hw:94, fb:305}};
+    function bgName(){ var n = C.placeBgName ? C.placeBgName('bk_bg', BK_BGS) : 'bk_bg'; return img(n) ? n : 'bk_bg'; }
+    function fire(){ return FIRE[bgName()] || FIRE.bk_bg; }
     function paintStatic(c){
-      var bg = img('bk_bg');
+      var bg = img(bgName());
       if(bg) c.drawImage(bg, G.bx, G.by, 1080*G.bs, 1920*G.bs); else { c.fillStyle = '#efe3c8'; c.fillRect(0, 0, G.W, G.H); }
     }
     // a thing in the bakery: shaded, with the shadow it casts (lift: how high above the surface it is)
@@ -19922,15 +19946,15 @@ window.SyrupLogic = (function(){
        painted fire (measured on the 1080 x 1920 picture: the mouth spans x 425 to 649, from y 335 down to
        the logs at y 522), and fresh bagels steam. */
     function flames(c){
-      var s = G.bs, t = S.time, mx = G.bx + 537*s, top = G.by + 335*s, base = G.by + 522*s, hw = 112*s, i;
+      var F = fire(), s = G.bs, t = S.time, mx = G.bx + F.mx*s, top = G.by + F.top*s, base = G.by + F.base*s, hw = F.hw*s, k = F.hw/112, i;
       c.save();
       c.beginPath(); c.moveTo(mx - hw, base); c.lineTo(mx - hw, top + hw*0.85); c.quadraticCurveTo(mx - hw, top, mx, top);
       c.quadraticCurveTo(mx + hw, top, mx + hw, top + hw*0.85); c.lineTo(mx + hw, base); c.closePath(); c.clip();
       c.globalCompositeOperation = 'lighter';
       for(i = 0; i < 7; i++){
-        var fx = mx + (-60 + i*20)*s + Math.sin(t*2.1 + i)*4*s, fb = G.by + 505*s;
-        var hg = (52 + 48*Math.abs(Math.sin(i*1.7 + 0.4)))*s*(0.72 + 0.22*Math.sin(t*(5.5 + i*0.8) + i*2.1) + 0.08*Math.sin(t*17 + i*3));
-        var wd = (13 + 5*((i*7) % 3))*s, sw = Math.sin(t*3.1 + i*1.3)*8*s;
+        var fx = mx + (-60 + i*20)*s*k + Math.sin(t*2.1 + i)*4*s*k, fb = G.by + F.fb*s;
+        var hg = (52 + 48*Math.abs(Math.sin(i*1.7 + 0.4)))*s*k*(0.72 + 0.22*Math.sin(t*(5.5 + i*0.8) + i*2.1) + 0.08*Math.sin(t*17 + i*3));
+        var wd = (13 + 5*((i*7) % 3))*s*k, sw = Math.sin(t*3.1 + i*1.3)*8*s*k;
         c.beginPath(); c.moveTo(fx - wd, fb);
         c.bezierCurveTo(fx - wd, fb - hg*0.45, fx + sw*0.3 - wd*0.5, fb - hg*0.72, fx + sw, fb - hg);
         c.bezierCurveTo(fx + sw*0.3 + wd*0.5, fb - hg*0.72, fx + wd, fb - hg*0.45, fx + wd, fb); c.closePath();
@@ -19955,7 +19979,7 @@ window.SyrupLogic = (function(){
       var hintOn = S.hintT > 0 && S.hint, need = needs();
       flames(c);
       // the wood fire glows and flickers in the oven's mouth, and sparks rise from it
-      var fx = G.bx + 0.495*1080*G.bs, fy = G.by + 0.235*1920*G.bs, fr = 0.2*1080*G.bs;
+      var F0 = fire(), fx = G.bx + F0.mx*G.bs, fy = G.by + (F0.top + F0.base)/2*G.bs, fr = F0.hw*1.9*G.bs;
       var fl = 0.16 + 0.05*Math.sin(S.time*7.3) + 0.04*Math.sin(S.time*13.1 + 1) + 0.03*Math.sin(S.time*3.1);
       c.save(); c.globalCompositeOperation = 'lighter';
       var gl = c.createRadialGradient(fx, fy, 0, fx, fy, fr); gl.addColorStop(0, 'rgba(255,150,60,' + fl.toFixed(3) + ')'); gl.addColorStop(1, 'rgba(255,120,40,0)');
@@ -20094,8 +20118,8 @@ window.SyrupLogic = (function(){
     /* ---------- time ---------- */
     function update(dt){
       S.time += dt; S.intro += dt;
-      if(Math.random() < dt*5){ var ex = G.bx + 0.495*1080*G.bs, ey = G.by + 0.25*1920*G.bs;           // sparks from the fire
-        S.embers.push({x:ex + (Math.random() - .5)*0.14*1080*G.bs, y:ey, vx:(Math.random() - .5)*14, vy:-30 - Math.random()*40, r:1.2 + Math.random()*1.6, t:0, T:1 + Math.random()*0.8}); }
+      if(Math.random() < dt*5){ var F1 = fire(), ex = G.bx + F1.mx*G.bs, ey = G.by + (F1.top + F1.hw*0.4)*G.bs;           // sparks from the fire
+        S.embers.push({x:ex + (Math.random() - .5)*F1.hw*1.3*G.bs, y:ey, vx:(Math.random() - .5)*14, vy:-30 - Math.random()*40, r:1.2 + Math.random()*1.6, t:0, T:1 + Math.random()*0.8}); }
       S.embers.forEach(function(e){ e.t += dt; e.x += (e.vx + Math.sin(S.time*5 + e.y*0.1)*10)*dt; e.y += e.vy*dt; }); S.embers = S.embers.filter(function(e){ return e.t < e.T; });
       S.flour.forEach(function(d){ d.t += dt; d.x += d.vx*dt; d.y += d.vy*dt; d.vx *= 0.92; d.vy = d.vy*0.92 - 6*dt; }); S.flour = S.flour.filter(function(d){ return d.t < d.T; });
       if(S.hintT > 0) S.hintT -= dt;
@@ -20708,6 +20732,171 @@ window.SyrupLogic = (function(){
 window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,117,0,0],[19,349,43,49,84,0],[0,355,32,57,129,0],[851,385,49,57,163,0],[0,456,58,81,214,0],[689,473,28,47,274,0],[165,568,36,27,304,0],[669,821,98,70,342,0],[0,834,51,47,442,0],[737,1029,33,60,495,0],[773,1072,82,145,530,0],[848,1155,26,38,614,0]],"boats":[],"lamps":[[844,230],[823,253],[51,260],[15,261],[112,281],[231,283],[668,301],[77,339],[208,365],[87,447],[686,470],[197,473],[194,538],[80,572],[134,615],[696,617],[157,762],[117,805],[22,807],[893,903],[7,914],[724,920],[747,980],[153,994],[146,1067],[124,1199]],"lights":[],"fountains":[]},"map_ch_plateau":{"atlas":"mapfx_plateau","trees":[[700,150,94,86,0,0],[115,153,93,87,96,0],[174,269,71,43,191,0],[145,309,62,63,264,0],[113,352,34,29,328,0],[172,384,37,25,364,0],[129,392,53,36,403,0],[92,472,107,131,458,0],[847,500,53,51,567,0],[737,540,65,33,622,0],[0,695,37,38,689,0],[703,745,104,89,728,0],[97,762,83,50,834,0],[0,900,60,56,919,0],[137,1037,31,29,981,0],[733,1049,29,31,0,133],[166,1050,26,48,31,133],[852,1159,48,55,59,133],[705,1184,120,110,109,133],[638,1307,38,25,231,133],[734,1392,34,29,271,133],[697,1398,32,33,307,133],[790,1512,36,44,341,133]],"boats":[],"lamps":[],"lights":[],"fountains":[]},"map_ch_royal":{"atlas":"mapfx_royal","trees":[[646,166,29,36,0,0],[623,301,64,43,31,0],[168,319,77,45,97,0],[208,453,45,43,176,0],[47,530,32,34,223,0],[180,597,39,32,257,0],[78,604,107,82,298,0],[0,612,59,72,407,0],[29,661,73,59,468,0],[6,733,48,37,543,0],[668,776,52,54,593,0],[45,825,123,113,647,0],[139,908,76,79,772,0],[0,989,47,42,850,0],[37,1011,80,82,899,0],[168,1035,35,33,981,0],[0,1084,51,44,0,115],[196,1113,32,30,53,115],[0,1123,68,110,87,115],[62,1295,83,82,157,115],[0,1313,59,53,242,115],[841,1314,59,82,303,115],[233,1388,37,24,364,115],[54,1503,33,25,403,115],[7,1507,44,37,438,115],[227,1516,33,40,484,115]],"boats":[],"lamps":[],"lights":[],"fountains":[]},"map_ch_port":{"atlas":"mapfx_port","trees":[[704,362,31,38,0,0],[877,380,23,37,33,0],[695,400,28,36,58,0],[706,419,53,50,88,0],[794,448,31,36,143,0],[860,482,37,26,176,0],[4,671,36,37,215,0],[42,690,35,35,253,0],[0,764,53,42,290,0],[93,797,75,51,345,0],[872,804,28,40,422,0],[832,820,42,37,452,0],[114,843,53,46,496,0],[0,848,40,35,551,0],[849,855,50,25,593,0],[840,1005,60,99,645,0],[744,1174,32,34,707,0],[787,1192,30,34,741,0],[835,1209,28,38,773,0],[880,1228,20,36,803,0]],"boats":[[77,310,71,50,825,0],[785,521,64,75,898,0],[65,1255,85,71,0,101]],"lamps":[[53,950]],"lights":[],"fountains":[]},"map_ch_market":{"atlas":null,"trees":[],"boats":[],"lamps":[],"lights":[],"fountains":[]},"map_ch_islands":{"atlas":"mapfx_islands","trees":[[174,278,48,90,0,0],[796,336,51,63,50,0],[71,346,24,34,103,0],[199,375,28,28,129,0],[186,401,64,76,159,0],[778,401,28,32,225,0],[74,411,54,57,255,0],[783,436,28,38,311,0],[137,454,40,90,341,0],[671,506,28,31,383,0],[785,524,40,30,413,0],[682,542,30,36,455,0],[699,560,37,40,487,0],[714,580,55,74,526,0],[827,585,29,34,583,0],[223,608,34,39,614,0],[833,633,34,27,650,0],[32,664,55,54,686,0],[186,691,59,60,743,0],[797,698,48,56,804,0],[39,706,53,67,854,0],[694,731,32,35,909,0],[681,801,49,52,943,0],[189,882,35,35,0,92],[796,895,44,42,37,92],[203,902,49,71,83,92],[159,914,48,65,134,92],[55,917,29,33,184,92],[96,968,34,35,215,92],[57,982,34,38,251,92],[197,1005,53,85,287,92],[669,1053,34,36,342,92],[731,1163,40,32,378,92],[747,1188,42,59,420,92],[698,1193,38,32,464,92],[830,1257,29,28,504,92],[93,1350,37,33,535,92],[68,1374,42,49,574,92]],"boats":[],"lamps":[],"lights":[],"fountains":[]},"map_ch_fest":{"atlas":"mapfx_fest","trees":[[864,226,36,61,0,0],[0,240,30,44,38,0],[0,525,32,50,70,0],[879,524,21,54,104,0],[855,642,45,62,127,0],[0,655,38,50,174,0],[0,875,43,54,214,0],[136,986,28,31,259,0],[880,988,20,72,289,0],[848,1128,52,72,311,0],[0,1132,49,57,365,0],[740,1229,25,34,416,0]],"boats":[],"lamps":[],"lights":[[769,365],[172,433],[160,449],[160,464],[164,471],[172,471],[136,576],[847,586],[152,713],[749,728],[143,736],[162,737],[825,773],[838,781],[762,842],[848,868],[849,872],[865,880],[803,896],[887,901],[119,904],[853,1123],[850,1129],[839,1137],[766,1164],[723,1169],[722,1179],[722,1188],[62,1262]],"fountains":[[85,472,80,521,30],[815,470,809,520,30],[81,928,82,979,30],[822,922,815,979,30]]},"map_ch_lachine":{"atlas":"mapfx_lachine","trees":[[163,226,62,64,0,0],[0,230,44,51,64,0],[860,238,40,85,110,0],[22,265,38,81,152,0],[700,283,34,38,192,0],[754,283,27,53,228,0],[196,284,48,41,257,0],[156,299,65,61,307,0],[193,349,52,49,374,0],[0,366,43,56,428,0],[727,370,54,93,473,0],[129,386,28,35,529,0],[189,393,33,37,559,0],[856,395,24,41,594,0],[852,570,48,38,620,0],[0,581,43,62,670,0],[874,668,26,37,715,0],[873,829,27,53,743,0],[678,837,38,39,772,0],[749,914,33,107,812,0],[855,936,45,133,847,0],[668,988,63,72,894,0],[735,1030,32,63,959,0],[735,1120,45,47,0,135],[854,1139,46,62,47,135],[745,1194,32,58,95,135],[683,1234,59,82,129,135],[854,1252,46,138,190,135],[0,1331,59,88,238,135],[706,1370,29,38,299,135],[679,227,60,58,330,135],[863,348,37,58,392,135],[868,711,32,60,431,135],[858,1196,42,60,465,135],[680,1309,62,64,509,135]],"boats":[[55,287,55,73,573,135],[56,668,49,76,630,135],[52,1243,53,77,681,135],[796,1267,52,77,736,135],[797,317,56,90,790,135],[799,807,56,90,848,135]],"lamps":[],"lights":[],"fountains":[]},"map_ch_mileend":{"atlas":"mapfx_mileend","trees":[[0,194,96,78,0,0],[826,196,74,90,98,0],[164,222,102,75,174,0],[635,227,72,77,278,0],[0,389,75,107,352,0],[68,484,87,103,429,0],[833,575,67,112,518,0],[0,641,108,94,587,0],[659,651,84,78,697,0],[155,703,84,79,783,0],[703,780,37,34,869,0],[831,783,69,90,908,0],[242,817,28,36,979,0],[766,817,44,31,0,114],[155,828,41,34,46,114],[868,898,32,31,89,114],[164,914,67,73,123,114],[48,1012,62,51,192,114],[108,1016,58,52,256,114],[787,1019,51,34,316,114],[0,1045,84,99,369,114],[836,1058,64,97,455,114],[86,1064,77,45,521,114],[734,1070,43,37,600,114],[63,1099,35,54,645,114],[677,1105,71,81,682,114],[85,1199,44,69,755,114],[772,1200,32,61,801,114],[41,1212,30,55,835,114],[847,1376,53,52,867,114],[730,1529,32,35,922,114]],"boats":[],"lamps":[],"lights":[],"fountains":[]},"map_ch_xmas":{"atlas":"mapfx_xmas","trees":[[837,656,48,59,0,0],[872,716,28,68,50,0],[679,912,37,48,80,0],[854,1023,46,81,119,0],[703,1078,48,42,167,0],[0,1154,35,29,217,0],[0,1170,50,67,254,0],[46,1199,38,40,306,0],[40,1233,49,34,346,0]],"boats":[],"lamps":[],"lights":[[171,520],[124,707],[141,716],[101,735],[111,742],[120,1129],[106,1150]],"fountains":[]}};
 </script>
 <script>
+/* The opening film (v78): six close-ups of Montréal food in clay, painted by Don, played the first time
+   the game opens and again from Settings. Like the title sequence of a certain Malayalam film, it should
+   leave the player hungry: each dish drifts slowly closer, steam rises, the sounds of the kitchen play,
+   and a caption names it. It ends on the Détour logo. A Skip button is always there.
+
+   window.DetourFilm.play(done) plays it once and calls done() when it is over or skipped. */
+(function(){
+  'use strict';
+  var C = window.Core;
+  var SHOT = 2.8, FADE = 0.75, TITLE = 3.0;
+  /* focus: where the slow zoom heads, as shares of the picture; steam: where wisps rise (none where the
+     picture already shows steam); amb: the ambience loop under it; fx: a sound as it appears */
+  var SHOTS = [
+    {img:'film_1', focus:[0.52, 0.6], steam:[], amb:'amb_fire', fx:'oven_in',
+     en:['Bagels from the wood oven', 'Rolled by hand, baked all night'], fr:['Bagels du four à bois', 'Roulés à la main, cuits toute la nuit']},
+    {img:'film_2', focus:[0.5, 0.62], steam:[], amb:'amb_shack', fx:'pour',
+     en:['Maple taffy on snow', 'Roll it on a stick, quick!'], fr:['Tire d’érable sur la neige', 'Enroule-la sur un bâton, vite!']},
+    {img:'film_3', focus:[0.5, 0.55], steam:[], amb:'amb_bakery', fx:'crunch',
+     en:['Poutine', 'Fries, squeaky curds and gravy'], fr:['Poutine', 'Frites, fromage en grains et sauce brune']},
+    {img:'film_4', focus:[0.48, 0.55], steam:[], amb:'amb_shop', fx:'dough',
+     en:['Smoked meat on rye', 'Piled high, with mustard'], fr:['Smoked meat sur pain de seigle', 'Bien garni, avec moutarde']},
+    {img:'film_5', focus:[0.5, 0.58], steam:[[0.5, 0.52]], amb:'amb_shack', fx:'pour',
+     en:['Sugar shack breakfast', 'Pancakes drowned in maple syrup'], fr:['Repas de cabane à sucre', 'Crêpes noyées de sirop d’érable']},
+    {img:'film_6', focus:[0.6, 0.6], steam:[[0.69, 0.47], [0.64, 0.48]], amb:'amb_street', fx:'clink0',
+     en:['Café au lait on the terrace', 'A croissant, and the city wakes up'], fr:['Café au lait en terrasse', 'Un croissant, et la ville se réveille']}
+  ];
+  var END = {en:['Hungry yet?', 'Montréal is waiting.'], fr:['Une petite faim?', 'Montréal t’attend.']};
+  var SKIP = {en:'Skip', fr:'Passer'};
+
+  function pic(n){ return C.uiImg(n); }
+  function preload(){ SHOTS.forEach(function(s){ pic(s.img); }); pic('logo'); }
+
+  var root = null, cv = null, ctx = null, t = 0, last = 0, onDone = null, raf = 0, fired = {}, calm = false;
+  function lang(){ return C.save.lang === 'fr' ? 'fr' : 'en'; }
+  function total(){ return SHOTS.length*SHOT + TITLE; }
+
+  function build(){
+    root = document.createElement('div'); root.id = 'film'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', 'Détour!');
+    cv = document.createElement('canvas'); root.appendChild(cv);
+    var b = document.createElement('button'); b.className = 'film-skip'; b.type = 'button'; b.textContent = SKIP[lang()];
+    b.addEventListener('click', function(e){ e.stopPropagation(); C.sfx.tap && C.sfx.tap(); finish(); });
+    root.appendChild(b);
+    root.addEventListener('pointerdown', function(){ C.ensureAudio && C.ensureAudio(); });     // sound starts on the first touch if the phone held it back
+    document.body.appendChild(root);
+    ctx = cv.getContext('2d'); size();
+    window.addEventListener('resize', size);
+  }
+  function size(){
+    if(!cv) return;
+    var d = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(window.innerWidth*d); cv.height = Math.round(window.innerHeight*d);
+    cv.style.width = window.innerWidth + 'px'; cv.style.height = window.innerHeight + 'px';
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  /* a picture covering the screen, zoomed by z toward its focus point */
+  function cover(im, W, H, z, focus){
+    var s = Math.max(W/im.width, H/im.height)*z, w = im.width*s, h = im.height*s;
+    var x = W/2 - focus[0]*w, y = H/2 - focus[1]*h;
+    x = Math.min(0, Math.max(W - w, x)); y = Math.min(0, Math.max(H - h, y));
+    return {x:x, y:y, w:w, h:h, s:s};
+  }
+  function steam(c, r, pts, tt, a){
+    pts.forEach(function(p, j){
+      var bx = r.x + p[0]*r.w, by = r.y + p[1]*r.h, u = r.s*120;
+      for(var i = 0; i < 3; i++){
+        var ph = (tt*0.45 + i/3 + j*0.17) % 1, sx = bx + (i - 1)*u*0.12, sy = by - ph*u*0.9;
+        c.strokeStyle = 'rgba(255,255,255,' + (0.38*a*Math.sin(Math.PI*ph)).toFixed(3) + ')'; c.lineWidth = Math.max(3, u*0.06*(1 - ph*0.4)); c.lineCap = 'round';
+        c.beginPath(); c.moveTo(sx, sy + u*0.22);
+        c.bezierCurveTo(sx + u*0.12*Math.sin(tt*1.6 + i), sy + u*0.12, sx - u*0.12*Math.sin(tt*1.9 + i), sy, sx + u*0.06*Math.sin(tt*1.3 + i), sy - u*0.14); c.stroke();
+      }
+    });
+  }
+  function caption(c, W, H, lines, k){
+    if(k <= 0) return;
+    var e = C.easeOutBack(Math.min(1, k)), y = H - 132 + (1 - e)*40, pw = Math.min(W - 36, 360), px = (W - pw)/2;
+    c.save(); c.globalAlpha = Math.min(1, k*1.6);
+    C.claySlab(c, px, y, pw, 78, 26, '#fbefe2', {lift:8, k:0.8, rim:0});
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = '#4a3428'; c.font = '25px "Fredoka", "Poppins Text", sans-serif'; C.fitText(c, lines[0], W/2, y + 28, pw - 28);
+    c.fillStyle = '#8a6a56'; c.font = '700 14px "Poppins Text", sans-serif'; C.fitText(c, lines[1], W/2, y + 56, pw - 28);
+    c.restore();
+  }
+  function grade(c, W, H, a){                                          // warm light and a soft vignette: the dishes glow
+    c.save(); c.globalAlpha = a;
+    c.globalCompositeOperation = 'soft-light'; c.fillStyle = 'rgba(255,170,90,.35)'; c.fillRect(0, 0, W, H);
+    c.globalCompositeOperation = 'source-over';
+    var g = c.createRadialGradient(W/2, H*0.52, Math.min(W, H)*0.35, W/2, H*0.52, Math.max(W, H)*0.75);
+    g.addColorStop(0, 'rgba(30,16,8,0)'); g.addColorStop(1, 'rgba(30,16,8,.45)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.restore();
+  }
+  function draw(){
+    var W = window.innerWidth, H = window.innerHeight, c = ctx, i;
+    c.fillStyle = '#20130c'; c.fillRect(0, 0, W, H);
+    var n = SHOTS.length, endAt = n*SHOT;
+    for(i = 0; i < n; i++){
+      var s = SHOTS[i], t0 = i*SHOT, lt = t - t0;
+      if(lt < -FADE || (lt > SHOT + FADE && i < n - 1)) continue;          // the last dish stays on under the title
+      var im = pic(s.img); if(!im) continue;
+      var a = i === 0 ? Math.min(1, (lt + 0.001)/0.6) : C.clamp((lt + FADE)/FADE, 0, 1);
+      if(i === n - 1 && t > endAt) a *= 1 - C.clamp((t - endAt)/0.9, 0, 0.55);          // dimmed behind the title
+      var z = calm ? 1.02 : 1.02 + 0.09*C.clamp((lt + FADE)/(SHOT + FADE*2), 0, 1);
+      var r = cover(im, W, H, z, s.focus);
+      c.save(); c.globalAlpha = a; c.drawImage(im, r.x, r.y, r.w, r.h);
+      if(s.steam.length) steam(c, r, s.steam, t, 1);
+      c.restore();
+    }
+    grade(c, W, H, 1);
+    for(i = 0; i < n; i++){                                              // the captions, in clean light over the grade
+      var lt2 = t - i*SHOT;
+      if(lt2 >= 0 && lt2 < SHOT) caption(c, W, H, SHOTS[i][lang()], C.clamp((lt2 - 0.35)/0.45, 0, 1)*C.clamp((SHOT - lt2)/0.35, 0, 1));
+    }
+    if(t > endAt){                                                       // the title
+      var k = C.clamp((t - endAt - 0.3)/0.6, 0, 1), out = C.clamp((total() - t)/0.5, 0, 1), logo = pic('logo');
+      c.save(); c.globalAlpha = out;
+      c.fillStyle = 'rgba(32,18,10,' + (0.45*k).toFixed(3) + ')'; c.fillRect(0, 0, W, H);
+      if(logo){ var lw = Math.min(W*0.78, 330)*(0.6 + 0.4*C.easeOutBack(k)), lh = logo.height*lw/logo.width; c.globalAlpha = out*k; c.drawImage(logo, W/2 - lw/2, H*0.36 - lh/2, lw, lh); }
+      var k2 = C.clamp((t - endAt - 0.9)/0.5, 0, 1), L = END[lang()];
+      c.globalAlpha = out*k2; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillStyle = '#fff4e6'; c.font = '30px "Fredoka", "Poppins Text", sans-serif'; c.fillText(L[0], W/2, H*0.56 + (1 - k2)*14);
+      c.fillStyle = '#ffd9a8'; c.font = '700 16px "Poppins Text", sans-serif'; c.fillText(L[1], W/2, H*0.56 + 36 + (1 - k2)*14);
+      c.restore();
+    }
+    var fin = C.clamp((t - total() + 0.5)/0.5, 0, 1);
+    if(t < 0.35){ c.fillStyle = 'rgba(32,18,10,' + (1 - t/0.35).toFixed(3) + ')'; c.fillRect(0, 0, W, H); }
+    if(fin > 0){ c.fillStyle = 'rgba(32,18,10,' + fin.toFixed(3) + ')'; c.fillRect(0, 0, W, H); }
+  }
+  function sounds(){
+    SHOTS.forEach(function(s, i){
+      var at = i*SHOT + 0.15;
+      if(t >= at && !fired[i]){ fired[i] = 1; if(C.setAmbience) C.setAmbience(s.amb); if(C.snd) C.snd(s.fx, 0.55, 1); }
+    });
+    if(t >= SHOTS.length*SHOT + 0.4 && !fired.end){ fired.end = 1; if(C.snd) C.snd('happy', 0.6, 1); }
+  }
+  function loop(now){
+    var dt = last ? Math.min(0.05, (now - last)/1000) : 0; last = now;
+    if(!document.hidden) t += dt;
+    sounds(); draw();
+    if(t >= total()) return finish();
+    raf = requestAnimationFrame(loop);
+  }
+  function finish(){
+    if(!root) return;
+    cancelAnimationFrame(raf);
+    window.removeEventListener('resize', size);
+    var r = root; root = null; r.classList.add('gone');
+    setTimeout(function(){ if(r.parentNode) r.parentNode.removeChild(r); }, 420);
+    if(C.setAmbience) C.setAmbience(null);
+    var d = onDone; onDone = null; if(d) d();
+  }
+  window.DetourFilm = {
+    preload:preload,
+    playing:function(){ return !!root; },
+    play:function(done){
+      if(root) return;
+      preload(); onDone = done || null; t = 0; last = 0; fired = {}; calm = !!(C.save.calm || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches));
+      build(); C.ensureAudio && C.ensureAudio();
+      raf = requestAnimationFrame(loop);
+    },
+    skip:finish,
+    // for tests: show the film at a given second
+    seek:function(sec){ t = sec; fired = {}; for(var i = 0; i < SHOTS.length; i++) if(sec > i*SHOT + 0.15) fired[i] = 1; if(ctx) draw(); }
+  };
+})();
+</script>
+<script>
 /* Détour! shell. Owns the canvas, the map, the HUD and the overlays.
    A mini-game only has to implement: layout, paintStatic, update, draw, down,
    booster, boosterState, hud. It never touches the DOM. */
@@ -20907,7 +21096,7 @@ window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,11
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 77;
+  var APP_VERSION = 78;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -22686,7 +22875,7 @@ window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,11
      map draws its own clay buttons instead. */
   var MK = {}, MK_OK = false;
   (function(){
-    var names = ['btn_blue', 'btn_gold', 'btn_coral', 'btn_purple', 'btn_stone', 'btn_crown', 'plaque_stars', 'pin', 'signpost',
+    var names = ['bt_mint', 'bt_yellow', 'bt_coral', 'bt_lilac', 'bt_stone', 'bt_tag', 'icon_star', 'btn_crown', 'pin', 'signpost',
                  'reward_chest_closed', 'reward_chest_open', 'ribbon_blue', 'ribbon_green', 'ribbon_red'], left = names.length;
     names.forEach(function(n){
       try {
@@ -22699,15 +22888,20 @@ window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,11
   })();
   // where the face of each button sits in its picture, as shares of its width and height
   // (v61: Don's clay pucks; the face is the widest row of the puck's top, measured from the pictures)
-  var MK_FACE = {btn_blue:[0.482, 0.296], btn_gold:[0.481, 0.291], btn_coral:[0.482, 0.285], btn_purple:[0.484, 0.289], btn_stone:[0.477, 0.47], btn_crown:[0.477, 0.418]};
-  var MK_INK = {btn_blue:'#3a6a9a', btn_gold:'#94660f', btn_coral:'#b04a3c', btn_purple:'#6a52aa', btn_crown:'#94660f'};
-  var MK_W = 162;                                             // picture pixels per stop radius
+  /* (v78) Don's new level buttons (sheet of six clay discs): mint for a stop to play, butter-yellow once played,
+     coral for where you are, lavender for a hard stop, grey stone with the clay padlock when locked, and a cream
+     clay tag with three star hollows under each played stop. Seen from a gentle angle, so the face is the disc's
+     top, a little above its middle; each picture is 300 wide with its soft shadow, the disc 262 of it. */
+  var MK_FACE = {bt_mint:[0.5, 0.45], bt_yellow:[0.5, 0.45], bt_coral:[0.5, 0.45], bt_lilac:[0.5, 0.45], bt_stone:[0.5, 0.45], btn_crown:[0.477, 0.418]};
+  var MK_INK = {bt_mint:'#3f8a64', bt_yellow:'#9a7414', bt_coral:'#b04a3c', bt_lilac:'#6a52aa', btn_crown:'#94660f'};
+  var MK_W = 162, MK_W2 = 119;                                // picture pixels per stop radius (the crown; the new discs)
+  var TAG_STARS = [[0.217, 0.472], [0.498, 0.472], [0.779, 0.472]];   // the hollows in the star tag, as shares of it
   function drawStopKit(c, i, x, y){
     var N = DISTRICTS[0].stops, reached = C.save.reached, cur = Math.min(reached, N);
     var open = i <= reached, current = i === cur, stars = starsAt(i), R = stopRadius(i);
-    var key = !open ? 'btn_stone' : isFinale(i) ? 'btn_crown' : current ? 'btn_coral' : stars ? 'btn_gold' : isHardStop(i) ? 'btn_purple' : 'btn_blue';
-    var im = MK[key], sc = R/MK_W*(current ? 1 + 0.035*Math.sin(map.time*3.2) : 1);
-    if(key === 'btn_coral') sc *= 1.02;
+    var key = !open ? 'bt_stone' : isFinale(i) ? 'btn_crown' : current ? 'bt_coral' : stars ? 'bt_yellow' : isHardStop(i) ? 'bt_lilac' : 'bt_mint';
+    var im = MK[key], sc = R/(key === 'btn_crown' ? MK_W : MK_W2)*(current ? 1 + 0.035*Math.sin(map.time*3.2) : 1);
+    if(key === 'bt_coral') sc *= 1.04;
     var w = im.width*sc, h = im.height*sc, f = MK_FACE[key];
     c.drawImage(im, x - w*f[0], y - h*f[1], w, h);             // its soft shadow is in the picture
     if(!open) return;                                         // the stone has its padlock painted on
@@ -22724,13 +22918,13 @@ window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,11
         gameIcon(c, gameFor(i), bx, by, 8);
       }
     }
-    if(stars){                                                // the plaque, with the stars not earned greyed out
-      var pl = MK.plaque_stars, pw = R*2.15, ph = pl.height*pw/pl.width, px = x - pw/2, py = y + R*0.78;
+    if(stars){                                                // the clay tag, a gold clay star pressed into each hollow earned
+      var pl = MK.bt_tag, pw = R*2.1, ph = pl.height*pw/pl.width, px = x - pw/2, py = y + R*0.72, st = MK.icon_star;
       c.drawImage(pl, px, py, pw, ph);
-      [[0.302, 0.487], [0.528, 0.404], [0.754, 0.324]].forEach(function(q, k){
-        if(k < stars) return;
-        C.shapePath(c, 'star', px + q[0]*pw, py + q[1]*ph, pw*0.094);
-        c.fillStyle = '#e4ddd0'; c.fill(); c.lineWidth = 1.4; c.strokeStyle = '#b8ab96'; c.stroke();
+      TAG_STARS.forEach(function(q, k){
+        if(k >= stars) return;
+        var sw = pw*0.2, sh = st.height*sw/st.width;
+        c.drawImage(st, px + q[0]*pw - sw/2, py + q[1]*ph - sh/2 - 0.5, sw, sh);
       });
     }
   }
@@ -22853,7 +23047,7 @@ window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,11
   }
   function drawChapterFx(c, top, bot, mode){
     var tiles = map.chTiles || [], t = (window.performance ? performance.now() : Date.now())/1000, nk = nightK(), s = G.W/900;
-    if(C.save.reduceMotion) t = 0;
+    if(reduceMotion) t = 0;
     tiles.forEach(function(T){
       var F = window.MAP_FX && MAP_FX[chPic(T.ci*5).img]; if(!F) return;
       var sheet = F.atlas ? C.uiImg(F.atlas) : null, y0 = T.ty - T.th, pt = (top - y0)/s - 160, pb = (bot - y0)/s + 160;
@@ -24073,6 +24267,7 @@ window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,11
         linkRow('sProf', 'user', T('profile'), T('profileSub')) +
         linkRow('sBak', 'save', T('backup'), T('backupSub')) +
         linkRow('sHow', 'book', T('howTo'), T('howToSub')) +
+        (window.DetourFilm && screen !== 'game' ? linkRow('sFilm', 'play', T('film'), T('filmSub')) : '') +
         (window.DetourNative && !waiting ? linkRow('sUpd', 'restart', T('updCheck'), T('updSub')) : '') +
         linkRow('sLog', 'chat', T('feedback'), T('feedbackSub')) +
         linkRow('sLvl', 'flag', T('levelSel'), T('levelSelSub')) +
@@ -24138,6 +24333,7 @@ window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,11
     on('sBack', function(){ setUI.sub = null; renderPane(); });
     on('sHow', function(){ setUI.sub = 'howto'; renderPane(); });
     on('sLvl', function(){ setUI.sub = 'level'; renderPane(); });
+    on('sFilm', function(){ closeOverlay(); if(window.DetourFilm) DetourFilm.play(); });
     on('sReset', function(){ setUI.sub = 'reset'; renderPane(); });
     on('sProf', function(){ showProfile(); });
     on('sUpd', function(){ if(updWaiting()){ setUI.sub = 'update'; renderPane(); } else otaCheck(true); });
@@ -24638,6 +24834,7 @@ window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,11
   // Escape pauses a level, and closes the pause menu or the settings again
   document.addEventListener('keydown', function(e){
     if(e.key !== 'Escape') return;
+    if(window.DetourFilm && DetourFilm.playing()){ e.preventDefault(); DetourFilm.skip(); return; }
     if(!ov.hidden){
       if(ov.querySelector('.pzcard')){ e.preventDefault(); closeOverlay(); }
       else if(ov.querySelector('.setcard')){ e.preventDefault(); $('#sDone').click(); }
@@ -24756,11 +24953,19 @@ window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,11
   requestAnimationFrame(frame);
 
   var splash = document.getElementById('splash');
+  /* (v78) The opening film plays once, the first time the game opens (and from Settings after that).
+     Automated test browsers skip it. */
+  function maybeFilm(){
+    if(C.save.filmSeen || !window.DetourFilm || navigator.webdriver) return;
+    C.save.filmSeen = 1; C.persist(); DetourFilm.play();
+  }
+  if(window.DetourFilm && !C.save.filmSeen && !navigator.webdriver) DetourFilm.preload();
   function hideSplash(){
     if(!splash || splash.classList.contains('gone')) return;
-    splash.classList.add('gone');
+    splash.classList.add('gone'); maybeFilm();
     setTimeout(function(){ if(splash && splash.parentNode) splash.parentNode.removeChild(splash); }, 600);
   }
+  if(!splash) setTimeout(maybeFilm, 300);
   if(splash){
     setTimeout(hideSplash, reduceMotion ? 350 : 1700);
     splash.addEventListener('pointerdown', hideSplash);   // tapping skips it
@@ -24769,7 +24974,8 @@ window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,11
   /* test hook: lets an automated player drive the game without the UI */
   window.__detour = {
     calm:function(on){ C.save.calm = !!on; applyCalm(); },
-    stops:function(){ return totalStops(); },          // the tour's length (no longer shown to players)
+    stops:function(){ return totalStops(); },
+    film:function(sec){ if(!window.DetourFilm) return; if(!DetourFilm.playing()) DetourFilm.play(); if(sec != null) DetourFilm.seek(sec); },          // the tour's length (no longer shown to players)
     render:render,
     G:function(){ return G; },
     homeArt:function(){ return homeArt; },
