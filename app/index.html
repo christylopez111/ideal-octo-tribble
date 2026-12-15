@@ -1290,6 +1290,57 @@ button:focus-visible{ outline-color:var(--pp-lav-ink); }
 #overlay:not([hidden]) > .card{ animation:cardSpring .32s ease-out both; }
 @media (prefers-reduced-motion: reduce){ #overlay:not([hidden]) > .card{ animation:none; } }
 .calm #overlay:not([hidden]) > .card{ animation:none; }
+
+/* =====================================================================
+   (v76) Clay pass. No white outlines and no hard beige rims: every panel,
+   button and pill is a matte lump of pastel clay, with grain, light from the
+   top left and a soft shade underneath. The page keeps its light pastel
+   look even when the phone is in dark mode, and the top bar is a strip of
+   sky-blue clay the buttons sit on.
+   ===================================================================== */
+:root{ color-scheme:light; --clay-band:#c4dcef; --clay-band-deep:#9fbedb;
+  --clay-vol:inset 0 -6px 10px rgba(90,60,80,.16), inset 0 3px 3px rgba(255,255,255,.65), inset 3px 0 5px rgba(255,255,255,.18);
+  --clay-light:radial-gradient(130% 120% at 24% 8%, rgba(255,255,255,.55), rgba(255,255,255,0) 58%); }
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="dark"]){ --bg:#eef4fa; --panel:#ffffff; --panel-2:#f3f6fa; --ink:#1d2433; --muted:#5b6780; --line:#dfe6ef;
+    --shadow:rgba(16,24,38,.18); color-scheme:light; }
+  :root:not([data-theme="dark"]) body{
+    background:
+      radial-gradient(2.2px 2.2px at 12% 18%, rgba(255,255,255,.8), transparent),
+      radial-gradient(1.7px 1.7px at 78% 32%, rgba(255,255,255,.7), transparent),
+      linear-gradient(170deg, #9fc8e8 0%, #c6e0f3 55%, #e2eff9 100%); }
+}
+html{ background:var(--grain), var(--clay-band); }
+.hud{ position:relative; z-index:3;
+  background:var(--grain), radial-gradient(140% 160% at 20% 0%, rgba(255,255,255,.4), rgba(255,255,255,0) 60%), var(--clay-band);
+  box-shadow:inset 0 -5px 8px rgba(60,90,130,.18), 0 6px 12px rgba(40,60,100,.22);
+  border-radius:0 0 22px 18px / 0 0 16px 13px; }
+.lvl, #coinBox, .iconbtn:not(.painted), .boost{
+  border-color:transparent !important;
+  background:var(--grain), var(--clay-light), #fbf0e6;
+  box-shadow:var(--clay-vol), 0 5px 9px rgba(40,50,90,.24), 0 1px 2px rgba(40,50,90,.18); }
+.iconbtn:not(.painted):active, .boost:active:not(:disabled){ box-shadow:inset 0 -2px 5px rgba(90,60,80,.14), inset 0 2px 2px rgba(255,255,255,.5), 0 2px 4px rgba(40,50,90,.2); }
+.boost.on{ background:var(--grain), var(--clay-light), var(--pp-mint); }
+.iconbtn.painted img, .hm-gear.painted img{ filter:drop-shadow(0 4px 4px rgba(40,40,80,.26)) drop-shadow(0 1px 1px rgba(40,40,80,.2)); }
+.card{ border-color:transparent !important;
+  background:var(--grain), radial-gradient(130% 90% at 25% 0%, rgba(255,255,255,.45), rgba(255,255,255,0) 55%), var(--pp-card-lo);
+  box-shadow:inset 0 -8px 14px rgba(150,90,70,.16), inset 0 4px 4px rgba(255,255,255,.6), 0 10px 0 var(--pp-card-deep), 0 22px 40px rgba(60,40,90,.3); }
+.card::before{ background:var(--grain), radial-gradient(130% 90% at 30% 0%, rgba(255,255,255,.5), rgba(255,255,255,0) 60%), var(--pp-plate-lo);
+  box-shadow:inset 0 5px 8px rgba(160,105,80,.18), inset 0 -2px 3px rgba(255,255,255,.6); }
+.card h2, .card h1{ border-color:transparent !important;
+  background:var(--grain), var(--clay-light), var(--pp-rib);
+  box-shadow:inset 0 -5px 8px rgba(50,30,110,.22), inset 0 3px 3px rgba(255,255,255,.35), 0 4px 0 var(--pp-rib-deep), 0 8px 14px rgba(60,40,110,.22); }
+.btn{ border-color:transparent !important; text-shadow:0 1px 0 rgba(255,255,255,.35);
+  background:var(--grain), var(--clay-light), var(--pp-mint);
+  box-shadow:inset 0 -6px 10px rgba(30,90,70,.2), inset 0 3px 3px rgba(255,255,255,.6), 0 5px 0 var(--pp-mint-deep), 0 10px 16px rgba(50,40,80,.18); }
+.btn:active{ box-shadow:inset 0 -3px 6px rgba(30,90,70,.18), inset 0 2px 2px rgba(255,255,255,.5), 0 2px 0 var(--pp-mint-deep); }
+.btn.alt{ background:var(--grain), var(--clay-light), var(--pp-butter);
+  box-shadow:inset 0 -6px 10px rgba(130,100,40,.18), inset 0 3px 3px rgba(255,255,255,.65), 0 5px 0 var(--pp-butter-deep), 0 10px 16px rgba(50,40,80,.16); }
+.btn.alt:active{ box-shadow:inset 0 -3px 6px rgba(130,100,40,.16), inset 0 2px 2px rgba(255,255,255,.5), 0 2px 0 var(--pp-butter-deep); }
+.btn.danger{ background:var(--grain), var(--clay-light), var(--pp-coral);
+  box-shadow:inset 0 -6px 10px rgba(140,60,50,.18), inset 0 3px 3px rgba(255,255,255,.55), 0 5px 0 var(--pp-coral-deep), 0 10px 16px rgba(50,40,80,.18); }
+.btn.mini.buy{ background:var(--grain), var(--clay-light), var(--pp-butter); }
+.card .seg, .card .stepper, .card .mbtn, .card .qbtn, .card .lrow, .tabs button{ border-color:transparent !important; }
 </style>
 <script src="lib/three.min.js"></script>
 <script src="lib/GLTFLoader.js"></script>
@@ -4736,6 +4787,22 @@ window.Core = (function(){
      screen still follow the calendar. */
   var placeSeason = null;
   function setPlaceSeason(id){ placeSeason = id && SEASONS[id] ? id : null; }
+  /* (v76) A game's room or street for this level: its usual picture or one of Don's other
+     neighbourhoods (sheets 78 to 81), chosen by the level's place among the ones that suit the season,
+     so the same game looks different across town. list: [[picture, 'summer fall' or 'any'], ...].
+     window.__bgForce = {base: picture} pins one (for checking). */
+  function placeBg(base, list){ var n = placeBgName(base, list); return uiImg(n) || uiImg(base); }
+  function placeBgName(base, list){
+    var f = window.__bgForce && window.__bgForce[base];
+    if(f) return f;
+    var sid = seasonId(), pool = [base], i;
+    for(i = 0; i < list.length; i++) if(list[i][1] === 'any' || (' ' + list[i][1] + ' ').indexOf(' ' + sid + ' ') >= 0) pool.push(list[i][0]);
+    var p = window.Places && Places.current && Places.current(), nm = String(p && (p.name || p.id) || ''), h = 7;
+    for(i = 0; i < nm.length; i++) h = (h*31 + nm.charCodeAt(i)) | 0;
+    var pick = pool[Math.abs(h) % pool.length];
+    for(i = 0; i < pool.length; i++) uiImg(pool[i]);                    // start loading the others
+    return pick;
+  }
   function seasonId(){
     var pick = save.season || 'auto';
     if(pick === 'tour' && placeSeason) return placeSeason;   // "By place": each stop at its own time of year
@@ -4762,11 +4829,23 @@ window.Core = (function(){
   function stepSnow(flakes, dt, W, H, sid){
     var sn = sid && SEASONS[sid] || season();
     if(sn.particle === 'none') return;
-    var fast = sn.particle === 'leaf' ? 2.1 : sn.particle === 'petal' ? 1.3 : sn.particle === 'fluff' ? 0.45 : 1;
+    var fast = sn.particle === 'leaf' ? 1.5 : sn.particle === 'petal' ? 0.9 : sn.particle === 'fluff' ? 0.4 : 0.8;
+    /* (v76) A breeze that slowly rises and falls carries everything sideways; a leaf or petal falls
+       slower while it lies flat and quicker on its edge, and the butterflies wander instead of falling. */
+    stepSnow.t = (stepSnow.t || 0) + dt;
+    var T = stepSnow.t, wind = 10 + 14*Math.sin(T*0.21) + 7*Math.sin(T*0.67 + 1.3);
     for(var i = 0; i < flakes.length; i++){
       var f = flakes[i];
-      f.y += f.vy*dt*fast; f.ph += dt; f.rot += f.vr*dt;
-      if(f.y > H + 8){ f.y = -8; f.x = Math.random()*W; }
+      f.ph += dt;
+      if(sn.particle === 'fluff' && (i % 6 === 2 || i % 6 === 5)){
+        f.x += (Math.cos(f.ph*0.55 + i)*26 + wind*0.3)*dt; f.y += (Math.sin(f.ph*0.8 + i*2)*18 - 3)*dt;
+        if(f.x < -20) f.x = W + 10; if(f.x > W + 20) f.x = -10; if(f.y < 40) f.y = 40; if(f.y > H - 40) f.y = H - 40;
+        continue;
+      }
+      var flat = sn.particle === 'snow' ? 1 : 0.6 + 0.4*Math.abs(Math.sin(f.ph*1.3 + i));
+      f.y += f.vy*dt*fast*flat; f.x += wind*dt*(sn.particle === 'snow' ? 0.35 : sn.particle === 'fluff' ? 0.9 : 0.6)*(0.6 + f.sp*0.8);
+      f.rot += f.vr*dt*0.6;
+      if(f.y > H + 8 || f.x > W + 20){ f.y = -8 - Math.random()*40; f.x = Math.random()*W*1.1 - W*0.15; }
     }
   }
   /* (v75) What falls is clay too: little maple leaves and blossom petals pressed from plasticine
@@ -4820,13 +4899,15 @@ window.Core = (function(){
       f = flakes[i];
       var art = FALL_ART[kind], an = art[i % art.length], aim = uiImg(an);
       if(aim){                                                            // the painted piece
-        x = f.x + Math.sin(f.ph*(kind === 'snow' ? 1.3 : 1.1))*(kind === 'snow' ? 6 : kind === 'fluff' ? 22 : 14);
-        var fly = an.indexOf('fx_fly') === 0, az = kind === 'snow' ? (i % 3 ? 9 : 14) + f.r*3 : kind === 'leaf' ? 16 + f.r*4 : kind === 'fluff' ? (fly ? 20 : 15) + f.r*3 : 11 + f.r*3;
+        var fly = an.indexOf('fx_fly') === 0;
+        x = f.x + (fly ? 0 : Math.sin(f.ph*(kind === 'snow' ? 1.1 : 0.9) + i)*(kind === 'snow' ? 5 : kind === 'fluff' ? 14 : 10));
+        // (v76) smaller, as they would be next to the houses: petals and snow a few pixels, leaves a little more
+        var az = kind === 'snow' ? (i % 3 ? 5.5 : 8.5) + f.r*1.6 : kind === 'leaf' ? 10 + f.r*2.6 : kind === 'fluff' ? (fly ? 13 : 9) + f.r*1.8 : 7 + f.r*2.2;
         c.save(); c.translate(x, f.y);
-        if(fly) c.scale(0.35 + 0.65*Math.abs(Math.sin(f.ph*9)), 1);             // wings beating
-        else if(kind !== 'snow' && kind !== 'fluff'){ c.rotate(f.rot); c.scale(1, 0.55 + 0.45*Math.abs(Math.cos(f.ph*1.7))); }
+        if(fly){ c.rotate(Math.sin(f.ph*1.3 + i)*0.25); c.scale(0.3 + 0.7*Math.abs(Math.sin(f.ph*6.5 + i)), 1); }   // wings beating
+        else if(kind !== 'snow' && kind !== 'fluff'){ c.rotate(f.rot + Math.sin(f.ph*1.6 + i)*0.8); c.scale(1, 0.3 + 0.7*Math.abs(Math.cos(f.ph*1.3 + i))); }   // tumbling
         else c.rotate(f.rot*0.3);
-        c.globalAlpha = 0.95; c.drawImage(aim, -az/2, -az/2*aim.height/aim.width, az, az*aim.height/aim.width);
+        c.globalAlpha = kind === 'snow' ? 0.9 : 0.92; c.drawImage(aim, -az/2, -az/2*aim.height/aim.width, az, az*aim.height/aim.width);
         c.restore(); continue;
       }
       if(kind === 'fluff') continue;
@@ -4851,7 +4932,7 @@ window.Core = (function(){
     clamp:clamp, easeInOut:easeInOut, easeOutBack:easeOutBack, easeOutCubic:easeOutCubic, trapez:trapez, lerpAngle:lerpAngle,
     rrect:rrect, poly:poly, fitText:fitText, popText:popText, fontsReady:fontsReady, pastelRGB:pastelRGB, softHex:softHex, isSoft:isSoft,
     funName:funName, cleanName:cleanName, AVATARS:AVATARS, exportCode:exportCode, readCode:readCode, importCode:importCode, fromBackup:function(){ return fromBackup; }, clayShade:clayShade, grainPattern:grainPattern, drawLit:drawLit, litSprite:litSprite, litStats:litStats, litClear:litClear, clayFlat:clayFlat, claySlab:claySlab, clayWell:clayWell, clayLine:clayLine, clayRim:clayRim, clayBall:clayBall, claySnake:claySnake, grainCanvas:grainCanvas, shapePath:shapePath, symbolMark:symbolMark,
-    drawCone:drawCone, drawCommuter:drawCommuter, uiImg:uiImg, onUiImg:onUiImg, nineSlice:nineSlice, drawArrow:drawArrow, drawSign:drawSign, drawSignEdge:drawSignEdge,
+    drawCone:drawCone, drawCommuter:drawCommuter, uiImg:uiImg, placeBg:placeBg, placeBgName:placeBgName, onUiImg:onUiImg, nineSlice:nineSlice, drawArrow:drawArrow, drawSign:drawSign, drawSignEdge:drawSignEdge,
     coneSVG:coneSVG, conePose:conePose, starSVG:starSVG, landmarkSVG:landmarkSVG, homeSVG:homeSVG,
     makeSnow:makeSnow, stepSnow:stepSnow, drawSnow:drawSnow,
     season:season, seasonId:seasonId, SEASONS:SEASONS, setPlaceSeason:setPlaceSeason
@@ -5503,9 +5584,18 @@ window.Core = (function(){
 
   /* The skyline band: sky, far city, water, the landmark and a near street.
      o.near (default true) draws the near row; o.ground is the colour under it. */
+  /* (v76) No more drawn skylines: a place Don has not painted yet borrows one of his paintings,
+     from its own neighbourhood when there is one, so every game shows a clay picture. */
+  function borrow(p){
+    if(!p || p.photo) return p;
+    var all = P.filter(function(q){ return q && q.photo; }), ar = lang(p.area), same = all.filter(function(q){ return lang(q.area) === ar; });
+    var pool = same.length ? same : all, h = 7, i;
+    for(i = 0; i < String(p.id).length; i++) h = (h*31 + String(p.id).charCodeAt(i)) | 0;
+    return pool.length ? pool[Math.abs(h) % pool.length] : p;
+  }
   function drawBand(c, x, y, w, h, o){
     o = o || {};
-    var p = o.place || current, m = p ? (MOODS[p.mood] || MOODS.day) : MOODS.day, sn = C.season();
+    var p0 = o.place || current, p = o.photo === false ? p0 : borrow(p0), m = p ? (MOODS[p.mood] || MOODS.day) : MOODS.day, sn = C.season();
     var sky = skyOf(m), i;
     c.save();
     c.beginPath(); c.rect(x, y, w, h); c.clip();
@@ -6409,9 +6499,10 @@ window.SignLogic = (function(){
     person:{ar:[0.493, 0.433, 0.487, 0.467, 0.713, 0.837, 0.533, 0.533], m:[1.68, 1.78, 1.72, 1.65, 1.82, 1.68, 1.66, 1.1]},
     tree:{ar:0.9, m:4.2}, pine:{ar:0.69, m:4.45}, bare:{ar:0.924, m:4.6}, lamp:{ar:0.208, m:3.9}, sign:{ar:0.317, m:2.3},
     hydrant:{ar:0.6125, m:1.0}, bin:{ar:0.604, m:1.05}, rbin:{ar:0.775, m:1.1}, mailbox:{ar:0.596, m:1.4},
-    bench:{ar:1.573, m:1.22}, cat:{ar:0.78, m:0.9}, dog:{ar:1.099, m:0.9}, pigeon:{ar:1.016, m:0.6},
-    bike:{ar:1.571, m:1.38}, scooter:{ar:0.8375, m:1.34}, news:{ar:0.667, m:1.18}, meter:{ar:0.204, m:1.4},
-    planter:{ar:1.795, m:0.78}, shrub:{ar:0.8, m:1.05}, snowman:{ar:0.8125, m:1.55}, pumpkins:{ar:1.263, m:0.66},
+    // (v76) true to life next to the people: a sitting cat to the knee, a dog a little higher, a small pigeon
+    bench:{ar:1.573, m:0.98}, cat:{ar:0.78, m:0.5}, dog:{ar:1.099, m:0.62}, pigeon:{ar:1.016, m:0.32},
+    bike:{ar:1.571, m:1.08}, scooter:{ar:0.8375, m:1.05}, news:{ar:0.667, m:1.12}, meter:{ar:0.204, m:1.4},
+    planter:{ar:1.795, m:0.7}, shrub:{ar:0.8, m:1.0}, snowman:{ar:0.8125, m:1.55}, pumpkins:{ar:1.263, m:0.52},
     ticone:{ar:0.873, m:1.5}
   };
   /* The house fronts come in two designs (pat): windows (left and right column, by floor), the front door,
@@ -6708,10 +6799,11 @@ window.SignLogic = (function(){
   /* Lines 1, 2, 4 and 5 wear the real Montréal metro colours; the rest are
      the lines the city has been promising for years. */
   var LINE_COLORS = [
-    {c:'#00a651', d:'#00713a', num:1}, {c:'#f58220', d:'#b65a06', num:2},
-    {c:'#ffcd00', d:'#b38f00', num:4}, {c:'#0079c1', d:'#00528a', num:5},
-    {c:'#9a4fd8', d:'#66299a', num:6}, {c:'#ee5fae', d:'#a92d70', num:7},
-    {c:'#26bfd6', d:'#10849a', num:8}, {c:'#e8413c', d:'#a3271f', num:9}
+    // (v76) pastel clay versions of the line colours
+    {c:'#86cf9c', d:'#4e9a68', num:1}, {c:'#f5b07c', d:'#c47c45', num:2},
+    {c:'#f3d677', d:'#b89c3e', num:4}, {c:'#8cbbe6', d:'#5686b6', num:5},
+    {c:'#bb9de4', d:'#8466b2', num:6}, {c:'#f0a6c8', d:'#bb6d93', num:7},
+    {c:'#8ad5dd', d:'#4fa2ac', num:8}, {c:'#ee9c92', d:'#b86a61', num:9}
   ];
 
   function params(n){
@@ -8921,13 +9013,15 @@ window.SyrupLogic = (function(){
     var BG = {winter:'sg_bg_w', spring:'sg_bg_sp', summer:'sg_bg_su', fall:'sg_bg_fa'};
     /* (v75) More streets (Don's four neighbourhoods): outside winter, a level's street is its season's
      picture or one of the four, by the place, so the same game feels new across town. */
-  var STREETS = ['sg_bg_grey', 'sg_bg_plateau', 'sg_bg_brick', 'sg_bg_old'];
+  var STREETS = ['sg_bg_grey', 'sg_bg_plateau', 'sg_bg_brick', 'sg_bg_old', 'sg_bg_ivy', 'sg_bg_fall', 'sg_bg_tree'];
   STREETS.forEach(function(n){ C.uiImg(n); });
   function streetPic(){
     var id = C.seasonId ? C.seasonId() : 'winter', p = window.Places && Places.current && Places.current();
     if(id !== 'winter' && p){
       var nm = String(p.name || p.id || ''), h = 0; for(var i = 0; i < nm.length; i++) h = (h*31 + nm.charCodeAt(i)) | 0; h = Math.abs(h);
-      if(h % 5){ var alt = C.uiImg(STREETS[h % STREETS.length]); if(alt) return alt; }
+      var f = window.__bgForce && window.__bgForce.sg_bg; if(f && C.uiImg(f)) return C.uiImg(f);
+      var fit = STREETS.filter(function(n){ return n !== 'sg_bg_fall' || id === 'fall'; });   // the street with pumpkins only in the fall
+      if(h % 5){ var alt = C.uiImg(fit[h % fit.length]); if(alt) return alt; }
     }
     return C.uiImg(BG[id] || 'sg_bg_w');
   }
@@ -9890,7 +9984,7 @@ window.SyrupLogic = (function(){
       if(S.crashes >= 3){
         inst.status = 'lost';
         inst.lose = {title:C.t('crashTitle'), sub:C.t('crashSub'), undo:false};
-      } else if(S.score >= goal.pass || learn){                 // learning: getting through is enough
+      } else if(S.score >= goal.pass*(ease >= 2 ? 0.7 : ease >= 1 ? 0.85 : 1) || n <= 1){   // (v76) only the very first crossing is free; after losses the bar drops a little
         inst.status = 'won';
         inst.result = {stars:S.score >= goal.three ? 3 : S.score >= goal.two ? 2 : 1, coins:S.through*2};
       } else {
@@ -15607,7 +15701,7 @@ window.SyrupLogic = (function(){
   var RING = [[.480, .457], [.482, .459], [.485, .459], [.485, .457], [.477, .459], [.482, .462], [.485, .459], [.492, .462]];
   // the number's colour on each badge: a deep tone of the badge where that reads better, white on purple and red
   // (picked by contrast against each badge's centre, all above 3:1)
-  var NUM_INK = ['#262c16', '#44240f', '#433413', '#24282d', '#ffffff', '#411c23', '#26302f', '#ffffff'];
+  var NUM_INK = ['#24452f', '#5a3214', '#57461a', '#1e3552', '#3a2864', '#5a2442', '#1c4a50', '#5c2622'];
   (function(){
     for(var k = 0; k < 8; k++) (function(k){
       try { var im = new Image(); im.onload = function(){ BADGE[k] = im; }; im.src = 'assets/ui/metro_' + k + '.webp'; } catch(e){}
@@ -17154,8 +17248,9 @@ window.SyrupLogic = (function(){
   'use strict';
   var C = window.Core, SL = window.SyrupLogic, CAP = SL.CAP, SAP = SL.SAP, HID = SL.HID;
   // each kind: the colour it is multiplied onto the clay with, how it looks flat (streams), its symbol
-  var KIND = [{m:'#ffe486', f:'#f1c24e', st:'sy_sun'}, {m:'#e8862a', f:'#c8691e', st:'sy_leaf'},
-              {m:'#8f4a1e', f:'#7a3e16', st:'sy_tree'}, {m:'#47230f', f:'#3b1d0c', st:'sy_moon'},
+  // (v76) the maples a touch more orange, as real syrup looks in the light
+  var KIND = [{m:'#ffcf72', f:'#f3aa45', st:'sy_sun'}, {m:'#ee8226', f:'#cf6416', st:'sy_leaf'},
+              {m:'#9a4c1a', f:'#823c12', st:'sy_tree'}, {m:'#4f250e', f:'#421d0a', st:'sy_moon'},
               {m:'#d8f3fa', f:'#c6dde4', st:'sy_drop'},
               // (v75) the fruit syrups of the sorting levels: their own colour, and a shape pressed in the clay
               {m:'#7f93ee', f:'#5b6fd0', sym:'circle'}, {m:'#f283b0', f:'#d9508a', sym:'diamond'}, {m:'#a5dc72', f:'#76b84a', sym:'tri'},
@@ -17816,9 +17911,19 @@ window.SyrupLogic = (function(){
     function drawTaffy(c, t){
       var W = G.W, cx = W/2, cy = G.H*0.42, tr = img('sy_snowtray'), tf = img('sy_taffy'), stick = img('sy_stick');
       var k = Math.min(1, t/0.35), tw = Math.min(W*0.7, 300)*C.easeInOut(k);
-      c.save(); c.fillStyle = 'rgba(40,24,12,' + 0.35*k + ')'; c.fillRect(0, 0, W, G.H); c.restore();
+      /* (v76) The taffy is served on its own: the shelf fades well back and a round clay board sits
+         under the snow tray, so no jar peeks out behind it. */
+      c.save(); c.fillStyle = 'rgba(46,28,14,' + 0.62*k + ')'; c.fillRect(0, 0, W, G.H); c.restore();
+      if(tw > 4){
+        var pr = tw*0.62;
+        c.save(); c.globalAlpha = k; c.fillStyle = 'rgba(0,0,0,.22)'; c.beginPath(); c.ellipse(cx + 4, cy + pr*0.18, pr*1.02, pr*0.8, 0, 0, 6.283); c.fill();
+        if(C.clayBall) C.clayBall(c, cx, cy + pr*0.06, pr*0.86, '#f3e3cc'); else { c.fillStyle = '#f3e3cc'; c.beginPath(); c.arc(cx, cy, pr*0.86, 0, 6.283); c.fill(); }
+        c.restore();
+      }
       if(tr && tw > 4) c.drawImage(tr, cx - tw/2, cy - tw*224/376/2, tw, tw*224/376);
-      if(tf && t > 0.4){ var k2 = Math.min(1, (t - 0.4)/0.35), fw = tw*0.8*k2; c.save(); c.globalAlpha = k2; c.drawImage(tf, cx - fw/2, cy - fw*0.4, fw, fw*260/400); c.restore(); }
+      if(tf && t > 0.4){ var k2 = Math.min(1, (t - 0.4)/0.35), fw = tw*0.8*k2; c.save(); c.globalAlpha = k2;
+        if('filter' in c) c.filter = 'hue-rotate(-12deg) saturate(1.2)';                 // a little more orange
+        c.drawImage(tf, cx - fw/2, cy - fw*0.4, fw, fw*260/400); c.restore(); }
       if(stick && t > 0.9){ var k3 = Math.min(1, (t - 0.9)/0.3), sw = tw*0.55, bounce = 1 + 0.15*Math.sin(Math.min(1, k3)*Math.PI);
         c.save(); c.translate(cx + tw*0.18, cy - tw*0.32); c.rotate(-0.3*(1 - k3)); c.scale(bounce*k3, bounce*k3); c.drawImage(stick, -sw/2, -sw/2, sw, sw*312/300); c.restore(); }
     }
@@ -17964,7 +18069,7 @@ window.SyrupLogic = (function(){
   var PEOPLE = ['nb_gran', 'nb_teen', 'nb_dad', 'nb_rain', 'nb_cap', 'nb_kid', 'nb_nurse', 'nb_student', 'nb_rink', 'nb_baker', 'nb_host',
                 'nb_cyclist', 'nb_grandpa', 'nb_lady', 'nb_boy', 'nb_musician', 'nb_berries', 'nb_chef', 'nb_scarf', 'nb_painter', 'nb_mail', 'nb_dog', 'nb_plaid'];
   function img(n){ return C.uiImg(n); }
-  function preload(){ ITEMS.concat(PEOPLE, ['dp_bg', 'dp_tile', 'dp_tray', 'dp_register', 'dp_bell', 'dp_box']).forEach(img); }
+  function preload(){ ITEMS.concat(PEOPLE, ['dp_bg', 'dp_bg_plateau', 'dp_bg_oldmtl', 'dp_bg_mileend', 'dp_tile', 'dp_tray', 'dp_register', 'dp_bell', 'dp_box']).forEach(img); }
   // v65: the game's own sounds (C.snd plays from Détour's sound pack); the old tone if it has not arrived yet
   function sound(n, v, r, fb){ if(!(C.snd && C.snd(n, v, r)) && fb) fb(); }
   function motes(){ var o = []; for(var i = 0; i < 22; i++) o.push({x:Math.random(), y:0.12 + Math.random()*0.5, vx:(Math.random() - .5)*0.006, vy:-0.002 - Math.random()*0.004, r:0.8 + Math.random()*1.6, ph:Math.random()*6}); return o; }
@@ -18201,11 +18306,17 @@ window.SyrupLogic = (function(){
     function float(x, y, text, col, size){ S.floats.push({x:x, y:y, text:text, color:col, size:size, t:0, T:1}); }
 
     /* ---------- drawing ---------- */
+    /* (v76) Don's other dépanneurs (sheet 78). Each picture's counter sits at its own height, so each
+       is lined up so the basket rests on its counter top. */
+    var DP_BGS = [['dp_bg_plateau', 'spring summer'], ['dp_bg_oldmtl', 'fall'], ['dp_bg_mileend', 'winter']],
+        DP_CF = {dp_bg:0.835, dp_bg_plateau:0.705, dp_bg_oldmtl:0.66, dp_bg_mileend:0.67};
     function paintStatic(c){
-      var bg = img('dp_bg');
-      if(bg) c.drawImage(bg, G.bx, G.by, 1080*G.bs, 1920*G.bs);
+      var nm = C.placeBgName ? C.placeBgName('dp_bg', DP_BGS) : 'dp_bg', bg = img(nm), cf = DP_CF[nm] || 0.835;
+      if(!bg){ bg = img('dp_bg'); cf = 0.835; }
+      var bs = Math.max(G.W/1080, G.H/1920, G.counter/(cf*1920)), bx = (G.W - 1080*bs)/2, by = G.counter - cf*1920*bs;
+      if(bg) c.drawImage(bg, bx, by, 1080*bs, 1920*bs);
       else { c.fillStyle = '#efe3c8'; c.fillRect(0, 0, G.W, G.H); }
-      if(G.by + 1920*G.bs < G.H){ c.fillStyle = '#8a5a34'; c.fillRect(0, G.by + 1920*G.bs, G.W, G.H); }
+      if(by + 1920*bs < G.H){ c.fillStyle = '#8a5a34'; c.fillRect(0, by + 1920*bs, G.W, G.H); }
     }
     /* (v75) Each kind of grocery sits on its own soft clay colour, so a glance tells them apart
        (white milk and pale eggs no longer melt into the cream tile), and the picture is bigger. */
@@ -18706,6 +18817,29 @@ window.SyrupLogic = (function(){
       s = 1 + 0.35*C.clamp(kr, 0, 1);
       c.save(); c.translate(rpx, DOOR.py); c.rotate(DOOR.a0*kr + ra0); c.scale(s, 1); c.rotate(-ra0);
       c.drawImage(dr, DOOR.rx0 - rpx, DOOR.y0 - DOOR.py); c.restore();
+      // (v76) shut: the two doors become one flush back, wall to wall, meeting in the middle
+      var shut = C.clamp((Math.min(kl, kr) - 0.86)/0.14, 0, 1);
+      if(shut > 0) closedBack(c, shut);
+      c.restore();
+    }
+    /* The shut back, in the truck picture's own pixels (753 x 900): the side walls end at y 694 and
+       stand from x 137 to 616; the doors cover the back down to the bumper at y 792. */
+    function closedBack(c, a){
+      var x0 = 137, x1 = 616, y0 = 694, y1 = 792, mid = (x0 + x1)/2;
+      c.save(); c.globalAlpha = a;
+      c.fillStyle = 'rgba(60,40,20,.22)'; C.rrect(c, x0 + 4, y0 + 8, x1 - x0, y1 - y0, 14); c.fill();          // its shadow on the step
+      [[x0, mid - 1.5], [mid + 1.5, x1]].forEach(function(h){                                                   // two door leaves
+        if(C.claySlab) C.claySlab(c, h[0], y0, h[1] - h[0], y1 - y0, 12, '#efe8dc', {lift:3, k:0.7, rim:0.6});
+        else { c.fillStyle = '#efe8dc'; C.rrect(c, h[0], y0, h[1] - h[0], y1 - y0, 12); c.fill(); }
+        c.strokeStyle = 'rgba(120,96,70,.28)'; c.lineWidth = 3; C.rrect(c, h[0] + 12, y0 + 12, h[1] - h[0] - 24, y1 - y0 - 24, 8); c.stroke();   // a pressed panel
+      });
+      c.fillStyle = 'rgba(70,50,30,.55)'; c.fillRect(mid - 2, y0 + 4, 4, y1 - y0 - 8);                           // the seam where they meet
+      [mid - 16, mid + 16].forEach(function(hx){                                                                // handles and lock rods
+        c.fillStyle = '#6d6a66'; C.rrect(c, hx - 4, y0 + 10, 8, y1 - y0 - 20, 4); c.fill();
+        c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(hx - 2.5, y0 + 13, 2, y1 - y0 - 26);
+        c.fillStyle = '#4f4c49'; C.rrect(c, hx - 7, (y0 + y1)/2 - 9, 14, 18, 5); c.fill();
+      });
+      [x0 + 3, x1 - 11].forEach(function(hx){ [y0 + 16, y1 - 28].forEach(function(hy){ c.fillStyle = '#5d5a57'; C.rrect(c, hx, hy, 8, 12, 3); c.fill(); }); });   // hinges
       c.restore();
     }
     function seamPuff(){                                                 // dust where the two doors meet
@@ -18887,7 +19021,7 @@ window.SyrupLogic = (function(){
   var LOST = ['rk_mitten', 'rk_puck', 'rk_toque', 'rk_stick'];
   var TRAY = 5, SHOWN = 2;
   function img(n){ return C.uiImg(n); }
-  function preload(){ ['rk_bg', 'rk_crate', 'rk_tray', 'rk_snow'].concat(KINDS, Object.keys(BOARDS), LOST).forEach(img); }
+  function preload(){ ['rk_bg', 'rk_bg_dusk', 'rk_bg_royal', 'rk_bg_oldport', 'rk_crate', 'rk_tray', 'rk_snow'].concat(KINDS, Object.keys(BOARDS), LOST).forEach(img); }
   // v65: the game's own sounds (C.snd plays from Détour's sound pack); the old tone if it has not arrived yet
   function sound(n, v, r, fb){ if(!(C.snd && C.snd(n, v, r)) && fb) fb(); }
   function mulberry32(a){
@@ -19164,7 +19298,7 @@ window.SyrupLogic = (function(){
 
     /* ---------- drawing ---------- */
     function paintStatic(c){
-      var bg = img('rk_bg');
+      var bg = C.placeBg ? C.placeBg('rk_bg', [['rk_bg_dusk', 'any'], ['rk_bg_royal', 'any'], ['rk_bg_oldport', 'any']]) : img('rk_bg');
       if(bg) c.drawImage(bg, G.bx, G.by, 1080*G.bs, 1920*G.bs); else { c.fillStyle = '#e8f0f4'; c.fillRect(0, 0, G.W, G.H); }
     }
     function drawBolt(c, k, x, y, r, a, alpha){
@@ -19589,6 +19723,11 @@ window.SyrupLogic = (function(){
         if(w && w.a === 'pot' && S.pot[w.i] && S.pot[w.i].t >= BOIL) S.drag = {kind:'boiled', i:w.i, sx:x, sy:y, x:x, y:y, moved:false};
         else if(w && w.a === 'ring' && S.rings > 0) S.drag = {kind:'ring', sx:x, sy:y, x:x, y:y, moved:false};
         else if(ob && ob.t >= P.bake && ob.t < P.bake + P.burn) S.drag = {kind:'baked', i:w.i, k:ob.k, sx:x, sy:y, x:x, y:y, moved:false};
+        // (v76) everything else can be dragged too: the dough (rolled by dragging it out), a spread tub onto a golden bagel,
+        // a seed tray onto a boiled bagel
+        else if(w && (w.a === 'dough' || (w.a === 'board' && !S.rings))) S.drag = {kind:'dough', sx:x, sy:y, x:x, y:y, moved:false};
+        else if(w && w.a === 'tub') S.drag = {kind:'tub', t:w.t, sx:x, sy:y, x:x, y:y, moved:false};
+        else if(w && w.a === 'tray') S.drag = {kind:'tray', k:w.k, sx:x, sy:y, x:x, y:y, moved:false};
         S.downAt = w; return;
       }
       if(kind === 'move'){ if(S.drag){ S.drag.x = x; S.drag.y = y; if(Math.hypot(x - S.drag.sx, y - S.drag.sy) > 12) S.drag.moved = true; } return; }
@@ -19597,6 +19736,16 @@ window.SyrupLogic = (function(){
       if(d && d.moved){                                                     // dropped somewhere
         var t = what(x, y);
         if(d.kind === 'boiled'){ if(t && t.a === 'tray') seed(d.i, t.k); }
+        else if(d.kind === 'dough'){ dough(); }                                                          // pulled off the dough: a ring rolled
+        else if(d.kind === 'tub'){
+          var oi2 = -1; S.oven.forEach(function(b2, j){ if(b2 && b2.t >= P.bake && b2.t < P.bake + P.burn && hit(ovenSlot(j), x, y, G.B*0.8)) oi2 = j; });
+          if(oi2 >= 0) ovenTo(oi2, {tub:d.t}); else say('bkNothingGolden');
+        }
+        else if(d.kind === 'tray'){
+          var pi = -1; for(var j2 = 0; j2 < POT; j2++) if(S.pot[j2] && S.pot[j2].t >= BOIL && hit(potSlot(j2), x, y, G.B*0.8)) pi = j2;
+          if(pi < 0 && Math.abs(x - G.potX) < G.potW*0.6 && Math.abs(y - G.potY) < G.potH*0.7) pi = S.pot.findIndex(function(b){ return b && b.t >= BOIL; });
+          if(pi >= 0) seed(pi, d.k);
+        }
         else if(d.kind === 'ring'){ if(t && (t.a === 'potBody' || t.a === 'pot') || (Math.abs(x - G.potX) < G.potW*0.6 && Math.abs(y - G.potY) < G.potH*0.7)) boil(); }
         else if(d.kind === 'baked'){
           var tu = 0; for(var ti = 1; ti <= P.tops; ti++) if(hit(tubPos(ti), x, y, G.tubR*1.35)) tu = ti;
@@ -19633,7 +19782,14 @@ window.SyrupLogic = (function(){
       if(sc <= 0.01) return;
       c.save(); if(o.alpha != null) c.globalAlpha = o.alpha;
       if(sc !== 1){ c.translate(x, y); c.scale(sc, sc); c.translate(-x, -y); }
-      if(C.drawLit) C.drawLit(c, im, x, y, w, h, {lift:o.lift, rot:o.rot, warm:o.warm, shade:o.shade, shadow:o.shadow});
+      var lf = o.lift == null ? 6 : o.lift;
+      if(o.shadow !== 0){                                                  // (v76) a soft contact shadow where it rests
+        var sy0 = y + h*0.36 + lf*0.7, rx = w*0.5*(1 + lf*0.01), ry = Math.max(4, h*0.16), sa = 0.34/(1 + lf*0.06);
+        c.save(); c.translate(x + w*0.05 + lf*0.3, sy0); c.scale(1, ry/rx);
+        var sg = c.createRadialGradient(0, 0, rx*0.15, 0, 0, rx); sg.addColorStop(0, 'rgba(60,34,14,' + sa.toFixed(3) + ')'); sg.addColorStop(1, 'rgba(60,34,14,0)');
+        c.fillStyle = sg; c.beginPath(); c.arc(0, 0, rx, 0, 6.283); c.fill(); c.restore();
+      }
+      if(C.drawLit) C.drawLit(c, im, x, y, w, h, {lift:Math.max(4, lf*1.3), rot:o.rot, warm:o.warm, shade:o.shade, shadow:o.shadow == null ? 0.5 : o.shadow});
       else { c.translate(x, y); if(o.rot) c.rotate(o.rot); c.drawImage(im, -w/2, -h/2, w, h); }
       c.restore();
     }
@@ -19716,8 +19872,42 @@ window.SyrupLogic = (function(){
       c.restore();
     }
     function glow(c, x, y, r){ c.save(); c.strokeStyle = 'rgba(255,214,64,' + (.55 + .45*Math.sin(S.time*8)) + ')'; c.lineWidth = 4; c.beginPath(); c.arc(x, y, r, 0, 6.283); c.stroke(); c.restore(); }
+    /* (v76) The wood fire is alive: tongues of flame flicker and sway inside the oven's mouth over the
+       painted fire (measured on the 1080 x 1920 picture: the mouth spans x 425 to 649, from y 335 down to
+       the logs at y 522), and fresh bagels steam. */
+    function flames(c){
+      var s = G.bs, t = S.time, mx = G.bx + 537*s, top = G.by + 335*s, base = G.by + 522*s, hw = 112*s, i;
+      c.save();
+      c.beginPath(); c.moveTo(mx - hw, base); c.lineTo(mx - hw, top + hw*0.85); c.quadraticCurveTo(mx - hw, top, mx, top);
+      c.quadraticCurveTo(mx + hw, top, mx + hw, top + hw*0.85); c.lineTo(mx + hw, base); c.closePath(); c.clip();
+      c.globalCompositeOperation = 'lighter';
+      for(i = 0; i < 7; i++){
+        var fx = mx + (-60 + i*20)*s + Math.sin(t*2.1 + i)*4*s, fb = G.by + 505*s;
+        var hg = (52 + 48*Math.abs(Math.sin(i*1.7 + 0.4)))*s*(0.72 + 0.22*Math.sin(t*(5.5 + i*0.8) + i*2.1) + 0.08*Math.sin(t*17 + i*3));
+        var wd = (13 + 5*((i*7) % 3))*s, sw = Math.sin(t*3.1 + i*1.3)*8*s;
+        c.beginPath(); c.moveTo(fx - wd, fb);
+        c.bezierCurveTo(fx - wd, fb - hg*0.45, fx + sw*0.3 - wd*0.5, fb - hg*0.72, fx + sw, fb - hg);
+        c.bezierCurveTo(fx + sw*0.3 + wd*0.5, fb - hg*0.72, fx + wd, fb - hg*0.45, fx + wd, fb); c.closePath();
+        var g = c.createLinearGradient(0, fb, 0, fb - hg);
+        g.addColorStop(0, 'rgba(255,190,80,.42)'); g.addColorStop(0.45, 'rgba(255,120,30,.30)'); g.addColorStop(1, 'rgba(255,70,20,0)');
+        c.fillStyle = g; c.fill();
+      }
+      c.restore();
+    }
+    function steam(c, x, y, w, seed){
+      var t = S.time;
+      c.save(); c.lineCap = 'round';
+      for(var i = 0; i < 3; i++){
+        var ph = (t*0.55 + seed*0.37 + i/3) % 1, sx = x + (i - 1)*w*0.18, sy = y - w*0.15 - ph*w*0.75;
+        c.strokeStyle = 'rgba(255,255,255,' + (0.42*Math.sin(Math.PI*ph)).toFixed(3) + ')'; c.lineWidth = Math.max(2, w*0.07*(1 - ph*0.4));
+        c.beginPath(); c.moveTo(sx, sy + w*0.18);
+        c.bezierCurveTo(sx + w*0.1*Math.sin(t*2 + i), sy + w*0.1, sx - w*0.1*Math.sin(t*2.3 + i), sy, sx + w*0.05*Math.sin(t*1.7 + i), sy - w*0.12); c.stroke();
+      }
+      c.restore();
+    }
     function draw(c){
       var hintOn = S.hintT > 0 && S.hint, need = needs();
+      flames(c);
       // the wood fire glows and flickers in the oven's mouth, and sparks rise from it
       var fx = G.bx + 0.495*1080*G.bs, fy = G.by + 0.235*1920*G.bs, fr = 0.2*1080*G.bs;
       var fl = 0.16 + 0.05*Math.sin(S.time*7.3) + 0.04*Math.sin(S.time*13.1 + 1) + 0.03*Math.sin(S.time*3.1);
@@ -19743,6 +19933,7 @@ window.SyrupLogic = (function(){
           var warn = over > P.burn*0.55, wob = warn ? Math.sin(S.time*30)*0.06 : 0;
           var hop2 = warn ? 0 : Math.abs(Math.sin(S.time*4))*3;
           obj(c, BAKED[b.k], p.x, p.y - hop2, G.B*1.04, {rot:wob, lift:3 + hop2, warm:1});
+          if(!warn) steam(c, p.x, p.y - hop2, G.B, i);
           obj(c, 'bk_burnt', p.x, p.y, G.B*1.04, {alpha:C.clamp((over - P.burn*0.5)/(P.burn*0.5), 0, 0.85), rot:wob, shadow:0, warm:1});
           if(warn){ ring(c, p.x, p.y, G.B*0.6, 1 - (over - P.burn*0.55)/(P.burn*0.45), '#e8413c'); if(Math.random() < 0.15) puff(p.x + (Math.random() - .5)*G.B*0.5, p.y - G.B*0.3, 'rgba(90,80,70,.6)', 1); }
           else glow(c, p.x, p.y, G.B*0.6);
@@ -19780,7 +19971,8 @@ window.SyrupLogic = (function(){
         if(!boiled){ ring(c, p.x, p.y, G.B*0.5, b.t/BOIL, '#5cb8e6'); if(Math.random() < 0.3) puff(p.x + (Math.random() - .5)*G.B*0.6, p.y - G.B*0.2, 'rgba(255,255,255,.8)', 1); }
         else if(S.sel === i || (hintOn && S.hint.a === 'seed' && S.hint.p === i)) glow(c, p.x, p.y, G.B*0.55);
       });
-      S.basket.forEach(function(k2, j){ var bp = basketSlot(j); if(S.fly.some(function(f){ return f.to === 'basket' && f.t < f.T && j === S.basket.length - 1; })) return; if(k2 >= 3 && img(HALF[topOf(k2)])) obj(c, HALF[topOf(k2)], bp.x, bp.y, G.B*0.84, {lift:2}); else { obj(c, BAKED[k2 % 3], bp.x, bp.y, G.B*0.78, {lift:2}); spread(c, topOf(k2), bp.x, bp.y, G.B*0.78); } });
+      S.basket.forEach(function(k2, j){ var bp = basketSlot(j); if(S.fly.some(function(f){ return f.to === 'basket' && f.t < f.T && j === S.basket.length - 1; })) return; if(k2 >= 3 && img(HALF[topOf(k2)])) obj(c, HALF[topOf(k2)], bp.x, bp.y, G.B*0.84, {lift:2}); else { obj(c, BAKED[k2 % 3], bp.x, bp.y, G.B*0.78, {lift:2}); spread(c, topOf(k2), bp.x, bp.y, G.B*0.78); }
+        if(j >= S.basket.length - 2) steam(c, bp.x, bp.y, G.B*0.8, j + 5); });          // fresh from the oven
       // the board: the dough and the rings rolled from it
       var ed = C.easeOutBack(C.clamp((S.intro - 0.55)/0.4, 0, 1));
       obj(c, 'bk_board', G.bdX, G.boardY, G.bdW, {scale:ed, alpha:Math.min(1, ed*2), lift:5});
@@ -19829,7 +20021,12 @@ window.SyrupLogic = (function(){
         if(f.k != null && f.k >= 3 && img(HALF[topOf(f.k)])) obj(c, HALF[topOf(f.k)], fxp, fyp, sz*1.05, {rot:u*0.6, lift:4 + Math.sin(u*Math.PI)*30});
         else { obj(c, f.img, fxp, fyp, sz, {rot:u*3, lift:4 + Math.sin(u*Math.PI)*30}); if(f.k != null && f.k >= 3) spread(c, topOf(f.k), fxp, fyp, sz); }
       });
-      if(S.drag && S.drag.moved) obj(c, S.drag.kind === 'ring' ? 'bk_ring' : S.drag.kind === 'baked' ? BAKED[S.drag.k] : 'bk_boiled', S.drag.x, S.drag.y - 10, G.B*1.05, {lift:18});
+      if(S.drag && S.drag.moved){
+        var dk = S.drag.kind;
+        if(dk === 'tub') obj(c, S.drag.t === 1 ? 'bk_tub_cream' : 'bk_tub_salmon', S.drag.x, S.drag.y - 14, G.tubR*2.1, {lift:18});
+        else if(dk === 'tray'){ var tpi = trayPos(S.drag.k); c.save(); c.globalAlpha = 0.9; obj(c, TRAYS[S.drag.k], S.drag.x, S.drag.y - 12, G.trW*0.7, {lift:18}); c.restore(); }
+        else obj(c, dk === 'ring' || dk === 'dough' ? 'bk_ring' : dk === 'baked' ? BAKED[S.drag.k] : 'bk_boiled', S.drag.x, S.drag.y - 10, G.B*1.05, {lift:18});
+      }
       if(!S.over) drawSteps(c);
       if(S.msg && S.msg.t > 0){
         c.save(); c.globalAlpha = Math.min(1, S.msg.t*2); c.font = '600 15px "Fredoka", sans-serif'; var mw = c.measureText(S.msg.text).width + 28;
@@ -19937,8 +20134,15 @@ window.SyrupLogic = (function(){
       return null;
     };
     inst.where = function(m){
-      if(m.a === 'oven') return ovenSlot(m.i);
-      if(m.a === 'dough') return doughPos();
+      // (v76) the hints show the moves as drags: a golden bagel to its customer (or the basket), the dough pulled into a ring,
+      // a ring into the pot
+      if(m.a === 'oven'){
+        var o6 = ovenSlot(m.i), b6 = S.oven[m.i], s6 = b6 ? cardFor(b6.k) : -1, to6;
+        if(s6 >= 0){ var cr6 = cardRect(s6); to6 = {x:cr6.x + cr6.w*0.6, y:cr6.y + cr6.h*0.5}; } else to6 = {x:G.bkX, y:G.potY};
+        return {x:o6.x, y:o6.y, drag:true, x2:to6.x, y2:to6.y};
+      }
+      if(m.a === 'dough'){ var d6 = doughPos(); return {x:d6.x, y:d6.y, drag:true, x2:d6.x + G.B*1.3, y2:d6.y - G.B*0.2}; }
+      if(m.a === 'boil'){ var r6 = ringSlot(S.rings - 1); return {x:r6.x, y:r6.y, drag:true, x2:G.potX, y2:G.potY}; }
       if(m.a === 'top'){ var o5 = ovenSlot(m.i), t5 = tubPos(m.t); return {x:o5.x, y:o5.y, drag:true, x2:t5.x, y2:t5.y}; }
       if(m.a === 'boil') return ringSlot(S.rings - 1);
       if(m.a === 'seed'){ var p = potSlot(m.p), t = trayPos(m.k); return {x:p.x, y:p.y, drag:true, x2:t.x, y2:t.y}; }
@@ -20452,6 +20656,12 @@ window.SyrupLogic = (function(){
 })();
 </script>
 <script>
+/* (v76) Generated from Don's chapter pictures (900 x 1600): the trees and boats cut out to sway and rock
+   (x, y, w, h in the picture; ax, ay in its sheet), lamp heads, string lights and fountains
+   (spout x, y, basin x, y, radius). */
+window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,117,0,0],[19,349,43,49,84,0],[0,355,32,57,129,0],[851,385,49,57,163,0],[0,456,58,81,214,0],[689,473,28,47,274,0],[165,568,36,27,304,0],[669,821,98,70,342,0],[0,834,51,47,442,0],[737,1029,33,60,495,0],[773,1072,82,145,530,0],[848,1155,26,38,614,0]],"boats":[],"lamps":[[844,230],[823,253],[51,260],[15,261],[112,281],[231,283],[668,301],[77,339],[208,365],[87,447],[686,470],[197,473],[194,538],[80,572],[134,615],[696,617],[157,762],[117,805],[22,807],[893,903],[7,914],[724,920],[747,980],[153,994],[146,1067],[124,1199]],"lights":[],"fountains":[]},"map_ch_plateau":{"atlas":"mapfx_plateau","trees":[[700,150,94,86,0,0],[115,153,93,87,96,0],[174,269,71,43,191,0],[145,309,62,63,264,0],[113,352,34,29,328,0],[172,384,37,25,364,0],[129,392,53,36,403,0],[92,472,107,131,458,0],[847,500,53,51,567,0],[737,540,65,33,622,0],[0,695,37,38,689,0],[703,745,104,89,728,0],[97,762,83,50,834,0],[0,900,60,56,919,0],[137,1037,31,29,981,0],[733,1049,29,31,0,133],[166,1050,26,48,31,133],[852,1159,48,55,59,133],[705,1184,120,110,109,133],[638,1307,38,25,231,133],[734,1392,34,29,271,133],[697,1398,32,33,307,133],[790,1512,36,44,341,133]],"boats":[],"lamps":[],"lights":[],"fountains":[]},"map_ch_royal":{"atlas":"mapfx_royal","trees":[[646,166,29,36,0,0],[623,301,64,43,31,0],[168,319,77,45,97,0],[208,453,45,43,176,0],[47,530,32,34,223,0],[180,597,39,32,257,0],[78,604,107,82,298,0],[0,612,59,72,407,0],[29,661,73,59,468,0],[6,733,48,37,543,0],[668,776,52,54,593,0],[45,825,123,113,647,0],[139,908,76,79,772,0],[0,989,47,42,850,0],[37,1011,80,82,899,0],[168,1035,35,33,981,0],[0,1084,51,44,0,115],[196,1113,32,30,53,115],[0,1123,68,110,87,115],[62,1295,83,82,157,115],[0,1313,59,53,242,115],[841,1314,59,82,303,115],[233,1388,37,24,364,115],[54,1503,33,25,403,115],[7,1507,44,37,438,115],[227,1516,33,40,484,115]],"boats":[],"lamps":[],"lights":[],"fountains":[]},"map_ch_port":{"atlas":"mapfx_port","trees":[[704,362,31,38,0,0],[877,380,23,37,33,0],[695,400,28,36,58,0],[706,419,53,50,88,0],[794,448,31,36,143,0],[860,482,37,26,176,0],[4,671,36,37,215,0],[42,690,35,35,253,0],[0,764,53,42,290,0],[93,797,75,51,345,0],[872,804,28,40,422,0],[832,820,42,37,452,0],[114,843,53,46,496,0],[0,848,40,35,551,0],[849,855,50,25,593,0],[840,1005,60,99,645,0],[744,1174,32,34,707,0],[787,1192,30,34,741,0],[835,1209,28,38,773,0],[880,1228,20,36,803,0]],"boats":[[77,310,71,50,825,0],[785,521,64,75,898,0],[65,1255,85,71,0,101]],"lamps":[[53,950]],"lights":[],"fountains":[]},"map_ch_market":{"atlas":null,"trees":[],"boats":[],"lamps":[],"lights":[],"fountains":[]},"map_ch_islands":{"atlas":"mapfx_islands","trees":[[174,278,48,90,0,0],[796,336,51,63,50,0],[71,346,24,34,103,0],[199,375,28,28,129,0],[186,401,64,76,159,0],[778,401,28,32,225,0],[74,411,54,57,255,0],[783,436,28,38,311,0],[137,454,40,90,341,0],[671,506,28,31,383,0],[785,524,40,30,413,0],[682,542,30,36,455,0],[699,560,37,40,487,0],[714,580,55,74,526,0],[827,585,29,34,583,0],[223,608,34,39,614,0],[833,633,34,27,650,0],[32,664,55,54,686,0],[186,691,59,60,743,0],[797,698,48,56,804,0],[39,706,53,67,854,0],[694,731,32,35,909,0],[681,801,49,52,943,0],[189,882,35,35,0,92],[796,895,44,42,37,92],[203,902,49,71,83,92],[159,914,48,65,134,92],[55,917,29,33,184,92],[96,968,34,35,215,92],[57,982,34,38,251,92],[197,1005,53,85,287,92],[669,1053,34,36,342,92],[731,1163,40,32,378,92],[747,1188,42,59,420,92],[698,1193,38,32,464,92],[830,1257,29,28,504,92],[93,1350,37,33,535,92],[68,1374,42,49,574,92]],"boats":[],"lamps":[],"lights":[],"fountains":[]},"map_ch_fest":{"atlas":"mapfx_fest","trees":[[864,226,36,61,0,0],[0,240,30,44,38,0],[0,525,32,50,70,0],[879,524,21,54,104,0],[855,642,45,62,127,0],[0,655,38,50,174,0],[0,875,43,54,214,0],[136,986,28,31,259,0],[880,988,20,72,289,0],[848,1128,52,72,311,0],[0,1132,49,57,365,0],[740,1229,25,34,416,0]],"boats":[],"lamps":[],"lights":[[769,365],[172,433],[160,449],[160,464],[164,471],[172,471],[136,576],[847,586],[152,713],[749,728],[143,736],[162,737],[825,773],[838,781],[762,842],[848,868],[849,872],[865,880],[803,896],[887,901],[119,904],[853,1123],[850,1129],[839,1137],[766,1164],[723,1169],[722,1179],[722,1188],[62,1262]],"fountains":[[85,472,80,521,30],[815,470,809,520,30],[81,928,82,979,30],[822,922,815,979,30]]},"map_ch_lachine":{"atlas":"mapfx_lachine","trees":[[163,226,62,64,0,0],[0,230,44,51,64,0],[860,238,40,85,110,0],[22,265,38,81,152,0],[700,283,34,38,192,0],[754,283,27,53,228,0],[196,284,48,41,257,0],[156,299,65,61,307,0],[193,349,52,49,374,0],[0,366,43,56,428,0],[727,370,54,93,473,0],[129,386,28,35,529,0],[189,393,33,37,559,0],[856,395,24,41,594,0],[852,570,48,38,620,0],[0,581,43,62,670,0],[874,668,26,37,715,0],[873,829,27,53,743,0],[678,837,38,39,772,0],[749,914,33,107,812,0],[855,936,45,133,847,0],[668,988,63,72,894,0],[735,1030,32,63,959,0],[735,1120,45,47,0,135],[854,1139,46,62,47,135],[745,1194,32,58,95,135],[683,1234,59,82,129,135],[854,1252,46,138,190,135],[0,1331,59,88,238,135],[706,1370,29,38,299,135],[679,227,60,58,330,135],[863,348,37,58,392,135],[868,711,32,60,431,135],[858,1196,42,60,465,135],[680,1309,62,64,509,135]],"boats":[[55,287,55,73,573,135],[56,668,49,76,630,135],[52,1243,53,77,681,135],[796,1267,52,77,736,135],[797,317,56,90,790,135],[799,807,56,90,848,135]],"lamps":[],"lights":[],"fountains":[]},"map_ch_mileend":{"atlas":"mapfx_mileend","trees":[[0,194,96,78,0,0],[826,196,74,90,98,0],[164,222,102,75,174,0],[635,227,72,77,278,0],[0,389,75,107,352,0],[68,484,87,103,429,0],[833,575,67,112,518,0],[0,641,108,94,587,0],[659,651,84,78,697,0],[155,703,84,79,783,0],[703,780,37,34,869,0],[831,783,69,90,908,0],[242,817,28,36,979,0],[766,817,44,31,0,114],[155,828,41,34,46,114],[868,898,32,31,89,114],[164,914,67,73,123,114],[48,1012,62,51,192,114],[108,1016,58,52,256,114],[787,1019,51,34,316,114],[0,1045,84,99,369,114],[836,1058,64,97,455,114],[86,1064,77,45,521,114],[734,1070,43,37,600,114],[63,1099,35,54,645,114],[677,1105,71,81,682,114],[85,1199,44,69,755,114],[772,1200,32,61,801,114],[41,1212,30,55,835,114],[847,1376,53,52,867,114],[730,1529,32,35,922,114]],"boats":[],"lamps":[],"lights":[],"fountains":[]},"map_ch_xmas":{"atlas":"mapfx_xmas","trees":[[837,656,48,59,0,0],[872,716,28,68,50,0],[679,912,37,48,80,0],[854,1023,46,81,119,0],[703,1078,48,42,167,0],[0,1154,35,29,217,0],[0,1170,50,67,254,0],[46,1199,38,40,306,0],[40,1233,49,34,346,0]],"boats":[],"lamps":[],"lights":[[171,520],[124,707],[141,716],[101,735],[111,742],[120,1129],[106,1150]],"fountains":[]}};
+</script>
+<script>
 /* Détour! shell. Owns the canvas, the map, the HUD and the overlays.
    A mini-game only has to implement: layout, paintStatic, update, draw, down,
    booster, boosterState, hud. It never touches the DOM. */
@@ -20651,7 +20861,7 @@ window.SyrupLogic = (function(){
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 75;
+  var APP_VERSION = 76;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -20693,7 +20903,10 @@ window.SyrupLogic = (function(){
     {img:'map_ch_port', kind:'river', en:'The Old Port', fr:'Le Vieux-Port', season:'summer'},
     {img:'map_ch_market', kind:'festival', en:'Jean-Talon Market', fr:'Marché Jean-Talon', season:'fall'},
     {img:'map_ch_islands', kind:'islands', en:'The islands', fr:'Les îles', season:'summer'},
-    {img:'map_ch_fest', kind:'festival', en:'Festival quarter', fr:'Quartier des spectacles', season:'summer'}];
+    {img:'map_ch_fest', kind:'festival', en:'Festival quarter', fr:'Quartier des spectacles', season:'summer'},
+    {img:'map_ch_lachine', kind:'river', en:'Lachine Canal', fr:'Canal de Lachine', season:'spring'},
+    {img:'map_ch_mileend', kind:'city', en:'Mile End', fr:'Mile End', season:'fall'},
+    {img:'map_ch_xmas', kind:'festival', en:'Christmas in the city', fr:'Noël en ville', season:'winter'}];
   function chapterOf(z){ return Math.floor(Math.max(0, z)/5); }
   function mapSeason(){ return map.zones ? chPic(zoneAtY(G.H*0.5 - map.scroll)).season : null; }   // the chapter in view sets what falls
   function chPic(z){ return CH_PICS[chapterOf(z) % CH_PICS.length]; }
@@ -21266,15 +21479,15 @@ window.SyrupLogic = (function(){
     c.fillStyle = '#ffffff'; c.beginPath(); c.arc(R, R, R - 2, 0, Math.PI*2); c.fill();
     c.save(); c.translate(R, R);
     if(kind === 'metro' || kind === 'stations'){
-      [['#00a651', -14], ['#f58220', 0], ['#0079c1', 14]].forEach(function(l, i){
+      [['#86cf9c', -14], ['#f5b07c', 0], ['#8cbbe6', 14]].forEach(function(l, i){
         c.strokeStyle = l[0]; c.lineWidth = 7; c.lineCap = 'round'; c.lineJoin = 'round';
         c.beginPath(); c.moveTo(-26, l[1]); c.lineTo(i === 1 ? 0 : -6, l[1]); c.lineTo(i === 1 ? 0 : 6, l[1] + (i === 0 ? 10 : -10)); c.lineTo(26, l[1] + (i === 0 ? 10 : i === 2 ? -10 : 0)); c.stroke();
       });
-      if(kind === 'stations'){ c.fillStyle = '#fff'; c.strokeStyle = '#f58220'; c.lineWidth = 3; c.beginPath(); c.arc(0, 0, 6, 0, Math.PI*2); c.fill(); c.stroke(); }
+      if(kind === 'stations'){ c.fillStyle = '#fff'; c.strokeStyle = '#f5b07c'; c.lineWidth = 3; c.beginPath(); c.arc(0, 0, 6, 0, Math.PI*2); c.fill(); c.stroke(); }
     } else if(kind === 'snake'){                          // a line winding back and forth to fill its space
-      c.strokeStyle = '#0079c1'; c.lineWidth = 7; c.lineCap = 'round'; c.lineJoin = 'round';
+      c.strokeStyle = '#8cbbe6'; c.lineWidth = 7; c.lineCap = 'round'; c.lineJoin = 'round';
       c.beginPath(); c.moveTo(-24, -20); c.lineTo(22, -20); c.lineTo(22, -6); c.lineTo(-22, -6); c.lineTo(-22, 8); c.lineTo(22, 8); c.lineTo(22, 22); c.stroke();
-      [[-24, -20], [22, 22]].forEach(function(p){ c.fillStyle = '#0079c1'; c.beginPath(); c.arc(p[0], p[1], 7, 0, Math.PI*2); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(p[0], p[1], 3, 0, Math.PI*2); c.fill(); });
+      [[-24, -20], [22, 22]].forEach(function(p){ c.fillStyle = '#8cbbe6'; c.beginPath(); c.arc(p[0], p[1], 7, 0, Math.PI*2); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(p[0], p[1], 3, 0, Math.PI*2); c.fill(); });
     } else if(kind === 'run'){                            // a kid on a BMX, mid-jump, with a coin
       c.save(); c.rotate(-0.22);
       c.strokeStyle = '#ee5fae'; c.lineWidth = 3.5; c.lineCap = 'round';
@@ -21477,7 +21690,24 @@ window.SyrupLogic = (function(){
       map.marks.push({stop:si, lm:plc.lm, side:stopX(si) > W/2 ? 0 : 1, y:stopY0(si)});
     }
     var s1x = stopX(1), s1side = s1x > W/2 ? 1 : -1;
-    map.startSign = {x:Math.max(40, Math.min(W - 40, s1x + s1side*74)), y:stopY0(1) - 4};
+    /* (v76) The Start sign stands on open ground in the middle of the picture, never on the
+       neighbourhood's roofs at the edges: the first spot that clears the road, the first stops and
+       their names. */
+    (function(){
+      var y1 = stopY0(1), boxes = [], k;
+      for(k = 1; k <= 3; k++){
+        var bx = stopX(k), by = stopY0(k), nm = Places.name(Places.forStop(k)) || '', lw = Math.min(130, nm.length*6.4 + 14), lx = bx > W/2 ? bx - 39 - lw : bx + 39;
+        boxes.push([bx - 36, by - 40, bx + 36, by + 66]); if(nm) boxes.push([lx - 4, by - 15, lx + lw + 4, by + 15]);
+      }
+      var lo = W*0.22 + 34, hi = W*0.78 - 34, best = null, bestBad = 1e9;
+      [[s1x - s1side*92, y1 - 4], [s1x - s1side*150, y1 - 4], [s1x - s1side*70, y1 - 70], [s1x - s1side*120, y1 - 80], [s1x - s1side*60, y1 + 70], [W/2, y1 - 120]].forEach(function(cd){
+        var x = Math.max(lo, Math.min(hi, cd[0])), y = cd[1], b = [x - 36, y - 64, x + 36, y + 6], bad = 0;
+        boxes.forEach(function(q){ var ox = Math.min(b[2], q[2]) - Math.max(b[0], q[0]), oy = Math.min(b[3], q[3]) - Math.max(b[1], q[1]); if(ox > 0 && oy > 0) bad += ox*oy; });
+        for(var yy = b[1]; yy <= b[3]; yy += 8){ var d = Math.abs(pathXAt(yy) - x); if(d < 36 + 30) bad += (66 - d)*8; }
+        if(bad < bestBad){ bestBad = bad; best = {x:x, y:y}; }
+      });
+      map.startSign = best;
+    })();
     var keepOut = map.chests.map(function(ch){ return {x:ch.x, y:ch.y}; });
     keepOut.push({x:map.startSign.x, y:map.startSign.y - 30, r:44});
     feat.ponds.forEach(function(p){ keepOut.push({x:p.x, y:p.y, r:70}); });
@@ -22046,6 +22276,7 @@ window.SyrupLogic = (function(){
         return bandPath(zn.top, zn.bot, zi2 < zs.length - 1 ? zi2 : null, zi2 > 0 ? zi2 - 1 : null);
       });
     }
+    map.chTiles = [];
     for(var ci = 0; ci*5 < zs.length; ci++){
       var zA = zs[ci*5], zB = zs[Math.min(zs.length - 1, ci*5 + 4)], cbot = zA.bot, ctop = zB.top;
       if(ctop > bot + 20 || cbot < top - 20) continue;
@@ -22058,6 +22289,7 @@ window.SyrupLogic = (function(){
         if(ty - th > bot + 10 || ty < top - 10) continue;
         if(tt % 2){ c.save(); c.translate(G.W, 0); c.scale(-1, 1); c.drawImage(pic, 0, ty - th, G.W, th + 1); c.restore(); }
         else c.drawImage(pic, 0, ty - th, G.W, th + 1);
+        map.chTiles.push({ci:ci, ty:ty, th:th, flip:tt % 2, clip:typeof clipD !== 'undefined' ? clipD : null});
       }
       c.restore();
       map.picDrawn = map.picDrawn || {}; map.picDrawn[ci] = 1;
@@ -22542,14 +22774,14 @@ window.SyrupLogic = (function(){
     var x = 10, y = 8, w = G.W - 20, h = 50, done = 0;
     for(i = zn.first; i <= zn.last; i++) done += starsAt(i);
     c.save();
-    C.claySlab(c, x, y, w, h, 20, '#fbf2e2', {lift:3, k:0.45, rim:0.35});
+    C.claySlab(c, x, y, w, h, 20, '#fcf1e4', {lift:5, k:0.9, rim:0});              // (v76) matte clay, no pale rim
     C.clayBall(c, x + 27, y + 25, 15, Z.col, Z.deep);
     c.fillStyle = '#fffaf0'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.font = '16px "Fredoka", "Poppins Text", sans-serif'; c.fillText(String(zi + 1), x + 27, y + 26);
     // the level pill on the right
     c.font = '15px "Fredoka", "Poppins Text", sans-serif';
     var lvTxt = C.t('level') + ' ' + Math.max(1, C.save.reached), tw = c.measureText(lvTxt).width, pw = tw + 22, px = x + w - pw - 8, py = y + 12;
-    C.claySlab(c, px, py, pw, 26, 13, mixHex(Z.col, '#ffffff', 0.25), {lift:2, k:0.5, rim:0.4});
+    C.claySlab(c, px, py, pw, 26, 13, mixHex(Z.col, '#ffffff', 0.25), {lift:3, k:0.85, rim:0});
     c.fillStyle = '#fffaf0'; c.textAlign = 'center'; c.fillText(lvTxt, px + pw/2, py + 14);
     // the zone's name and its stars
     c.textAlign = 'left'; c.fillStyle = '#5a4636';
@@ -22562,12 +22794,94 @@ window.SyrupLogic = (function(){
     c.fillStyle = '#8a7462'; c.fillText(done + '/' + ((zn.last - zn.first + 1)*3), x + 50 + Math.min(sw, px - x - 90) + 15, y + 36);
     c.restore();
   }
+  /* (v76) The chapter pictures come alive: trees sway a hair in the breeze, boats rock on the water,
+     fountains play, and in the evening (by the phone's clock) the streets darken and the lamps and
+     the strings of bulbs light up. Everything is drawn in the picture's own pixels (900 x 1600), on
+     each copy of the picture down the chapter (every other one mirrored), inside the chapter's edges. */
+  function nightK(){
+    var d = new Date(), h = window.__forceHour != null ? window.__forceHour : d.getHours() + d.getMinutes()/60;
+    if(h >= 18.5 || h < 5.5) return 1;
+    if(h >= 16.5) return (h - 16.5)/2;
+    if(h < 7.5) return 1 - (h - 5.5)/2;
+    return 0;
+  }
+  function drawChapterFx(c, top, bot, mode){
+    var tiles = map.chTiles || [], t = (window.performance ? performance.now() : Date.now())/1000, nk = nightK(), s = G.W/900;
+    if(C.save.reduceMotion) t = 0;
+    tiles.forEach(function(T){
+      var F = window.MAP_FX && MAP_FX[chPic(T.ci*5).img]; if(!F) return;
+      var sheet = F.atlas ? C.uiImg(F.atlas) : null, y0 = T.ty - T.th, pt = (top - y0)/s - 160, pb = (bot - y0)/s + 160;
+      c.save(); if(T.clip) c.clip(T.clip);
+      c.translate(T.flip ? G.W : 0, y0); c.scale(T.flip ? -s : s, s);
+      if(sheet && mode !== 'lights'){
+        F.boats.forEach(function(b, i){
+          if(b[1] > pb || b[1] + b[3] < pt) return;
+          var cx = b[0] + b[2]/2, cy = b[1] + b[3]/2, a = Math.sin(t*1.25 + i*1.7)*0.07, bob = Math.sin(t*1.6 + i)*1.6;
+          c.save(); c.globalAlpha = 0.35*(0.5 + 0.5*Math.sin(t*1.6 + i)); c.strokeStyle = '#ffffff'; c.lineWidth = 2;      // the water lapping at its sides
+          c.beginPath(); c.ellipse(cx, cy + b[3]*0.15, b[2]*0.55 + 3*Math.sin(t*1.6 + i), b[3]*0.32, 0, 0, 6.283); c.stroke(); c.restore();
+          c.save(); c.translate(cx, cy + bob); c.rotate(a); c.drawImage(sheet, b[4], b[5], b[2], b[3], -b[2]/2, -b[3]/2, b[2], b[3]); c.restore();
+        });
+        F.trees.forEach(function(q, i){
+          if(q[1] > pb || q[1] + q[3] < pt) return;
+          var gust = 0.6 + 0.4*Math.sin(t*0.31 + q[1]*0.004), a = (Math.sin(t*1.1 + i*1.3) + 0.4*Math.sin(t*2.3 + i*0.7))*0.03*gust;
+          var px = q[0] + q[2]/2, py = q[1] + q[3]*0.94;
+          c.save(); c.translate(px, py); c.rotate(a); c.drawImage(sheet, q[4], q[5], q[2], q[3], -q[2]/2, -q[3]*0.94, q[2], q[3]); c.restore();
+        });
+      }
+      if(mode !== 'lights') F.fountains.forEach(function(f, i){
+        if(f[1] > pb || f[3] < pt) return;
+        var sx = f[0], sy = f[1], bx = f[2], by = f[3], r = f[4], k;
+        c.save();
+        for(k = 0; k < 3; k++){                                                   // rings spreading in the basin
+          var u = (t*0.6 + k/3 + i*0.2) % 1;
+          c.strokeStyle = 'rgba(255,255,255,' + (0.5*(1 - u)).toFixed(3) + ')'; c.lineWidth = 1.6;
+          c.beginPath(); c.ellipse(bx, by, r*(0.25 + 0.6*u), r*(0.12 + 0.3*u), 0, 0, 6.283); c.stroke();
+        }
+        for(k = 0; k < 10; k++){                                                  // drops arcing from the spout to the rim
+          var p = (t*0.9 + k/10 + i*0.13) % 1, dir = k % 2 ? 1 : -1, sp = 0.45 + 0.35*((k*7) % 5)/5;
+          var x = sx + (bx + dir*r*sp - sx)*p, y = sy*(1 - p) + (by - r*0.15)*p - 16*Math.sin(Math.PI*p);
+          c.fillStyle = 'rgba(236,248,255,' + (0.85*Math.sin(Math.PI*Math.min(1, p*1.2))).toFixed(3) + ')';
+          c.beginPath(); c.arc(x, y, 2.4, 0, 6.283); c.fill();
+        }
+        var jh = 9 + 3*Math.sin(t*5 + i);                                         // the little jet
+        c.fillStyle = 'rgba(240,250,255,.8)'; c.beginPath(); c.ellipse(sx, sy - jh/2, 2.2, jh/2, 0, 0, 6.283); c.fill();
+        c.restore();
+      });
+      if(nk > 0 && mode === 'lights'){
+        c.save(); c.globalCompositeOperation = 'lighter';
+        F.lamps.forEach(function(l, i){
+          if(l[1] > pb || l[1] < pt) return;
+          var fl = nk*(0.92 + 0.08*Math.sin(t*11 + i*3)), g = c.createRadialGradient(l[0], l[1], 1, l[0], l[1], 34);
+          g.addColorStop(0, 'rgba(255,214,130,' + (0.75*fl).toFixed(3) + ')'); g.addColorStop(0.35, 'rgba(255,170,80,' + (0.28*fl).toFixed(3) + ')'); g.addColorStop(1, 'rgba(255,150,60,0)');
+          c.fillStyle = g; c.beginPath(); c.arc(l[0], l[1], 34, 0, 6.283); c.fill();
+          var g2 = c.createRadialGradient(l[0], l[1] + 30, 2, l[0], l[1] + 30, 30);                              // a pool of light below
+          g2.addColorStop(0, 'rgba(255,190,110,' + (0.22*fl).toFixed(3) + ')'); g2.addColorStop(1, 'rgba(255,190,110,0)');
+          c.fillStyle = g2; c.beginPath(); c.ellipse(l[0], l[1] + 30, 30, 16, 0, 0, 6.283); c.fill();
+        });
+        F.lights.forEach(function(l, i){
+          if(l[1] > pb || l[1] < pt) return;
+          var fl = nk*(0.85 + 0.15*Math.sin(t*3 + i*1.9)), g = c.createRadialGradient(l[0], l[1], 0, l[0], l[1], 12);
+          g.addColorStop(0, 'rgba(255,230,150,' + (0.8*fl).toFixed(3) + ')'); g.addColorStop(1, 'rgba(255,200,100,0)');
+          c.fillStyle = g; c.beginPath(); c.arc(l[0], l[1], 12, 0, 6.283); c.fill();
+        });
+        c.restore();
+      }
+      c.restore();
+    });
+  }
+  function drawNight(c, top, bot){                                                // the evening light over the ground
+    var nk = nightK(); if(nk <= 0) return;
+    c.save(); c.fillStyle = 'rgba(26,34,86,' + (0.42*nk).toFixed(3) + ')'; c.fillRect(0, top, G.W, bot - top); c.restore();
+  }
   function drawMap(c){
     var d = DISTRICTS[0], i;
     if(!map.feat) buildScenery();
     var top = -map.scroll - 40, bot = G.H - map.scroll + 40;      // what is on screen, before scrolling
     c.save(); c.translate(0, map.scroll);
     drawGrounds(c, top, bot);
+    drawChapterFx(c, top, bot, 'scene');
+    drawNight(c, top, bot);
+    drawChapterFx(c, top, bot, 'lights');
     c.restore();
     drawScenery(c);
     drawMarks(c);
@@ -22707,7 +23021,7 @@ window.SyrupLogic = (function(){
   function gameIcon(c, kind, x, y, r){
     c.save(); c.translate(x, y);
     if(kind === 'metro'){
-      [['#00a651', -r*.42], ['#f58220', 0], ['#0079c1', r*.42]].forEach(function(l){
+      [['#86cf9c', -r*.42], ['#f5b07c', 0], ['#8cbbe6', r*.42]].forEach(function(l){
         c.strokeStyle = l[0]; c.lineWidth = r*.24; c.lineCap = 'round';
         c.beginPath(); c.moveTo(-r*.75, l[1]); c.lineTo(r*.75, l[1]); c.stroke();
       });
@@ -23617,7 +23931,6 @@ window.SyrupLogic = (function(){
     if(setUI.testN == null || from !== 'keep') setUI.testN = screen === 'game' && gameStop ? gameStop : Math.max(1, C.save.reached);
     var T = C.t, tabs = [['sound', 'tabSound'], ['game', 'tabGame'], ['display', 'tabDisplay'], ['more', 'tabMore']];
     openOverlay('<h2>' + T('settings') + '</h2>' +
-      '<button class="xbtn' + (ICP_BAD.close ? '' : ' painted') + '" id="sClose" aria-label="' + T('close') + '">' + (ICP_BAD.close ? ic('x') : paintedImg('close')) + '</button>' +
       '<div class="tabs" role="tablist">' + tabs.map(function(t){
         return '<button role="tab" data-tab="' + t[0] + '" aria-selected="' + (setUI.tab === t[0]) + '">' + ic(t[0]) + '<span>' + T(t[1]) + '</span></button>';
       }).join('') + '</div>' +
@@ -23632,7 +23945,7 @@ window.SyrupLogic = (function(){
       };
     });
     function leave(){ if(setUI.from === 'pause') showPause(); else closeOverlay(); }
-    $('#sClose').onclick = leave; $('#sDone').onclick = leave;
+    $('#sDone').onclick = leave;
     paintUpdDot();
     renderPane();
   }
