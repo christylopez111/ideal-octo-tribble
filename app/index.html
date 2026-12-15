@@ -18517,7 +18517,13 @@ window.SyrupLogic = (function(){
   var FLOOR = [0.27, 0.272, 0.735, 0.725];        // the truck's floor in its picture (753 x 900)
   var TW = 753, TH = 900;
   function img(n){ return C.uiImg(n); }
-  function preload(){ ['mv_bg', 'mv_truck', 'mv_truck_body', 'mv_door_l', 'mv_door_r'].concat(Object.keys(PIECES).map(function(k){ return PIECES[k].img; })).forEach(img); }
+  /* (v77) Don's painted truck (open, shut, covered), cut into: the body with the doors open, the two doors
+     folded along the sides, the two shut doors across the back, and the covered truck. Measured in the shared
+     970 x 1962 frame: the floor runs x 176 to 800 from y 796 (the front wall's foot) to 1665 (where the shut
+     doors stand); the box starts at y 560 below the cab; the roof ends at y 1710. The middle of the floor is
+     left out to fit each level's grid, as if the truck were shorter, so the grid fills the floor. */
+  var TK = {W:970, H:1962, F0:176, F1:796, F2:800, Fo:1868, Fs:1655, top:560, roofEnd:1710};   // Fo, Fs: where the floor ends, open and shut
+  function preload(){ ['mv_bg', 'mv_tk_open', 'mv_tk_sdl', 'mv_tk_sdr', 'mv_tk_dl', 'mv_tk_dr', 'mv_truck_cover'].concat(Object.keys(PIECES).map(function(k){ return PIECES[k].img; })).forEach(img); }
   // v65: the game's own sounds (C.snd plays from Détour's sound pack); the old tone if it has not arrived yet
   function sound(n, v, r, fb){ if(!(C.snd && C.snd(n, v, r)) && fb) fb(); }
   function mulberry32(a){
@@ -18644,14 +18650,13 @@ window.SyrupLogic = (function(){
       G.curb = {x:8, w:W - 16, h:G.curbRows*G.slotH + 14}; G.curb.y = H - G.bot - G.curb.h - 6;
       // the truck: its walls may run off the sides and its cab under the top bar; the floor is what counts
       // (the back lip and the door hinges stay in view above the curb, so "by the doors" makes sense)
-      var bandTop = G.top + 4, bandBot = G.curb.y - 4, fwF = FLOOR[2] - FLOOR[0], fhF = FLOOR[3] - FLOOR[1];
-      var s = Math.min(0.62*(W - 8)/(fwF*TW), (bandBot - bandTop)/((fhF + 0.13)*TH));
-      var fwPx = fwF*TW*s, fhPx = fhF*TH*s;
-      G.c = Math.min(fwPx/P.cols, fhPx/P.rows);
-      G.ts = s; G.tw = TW*s; G.th = TH*s;
-      G.tx = (W - G.tw)/2; G.ty = bandBot - (FLOOR[3] + 0.11)*G.th;
-      var fx = G.tx + FLOOR[0]*G.tw, fy = G.ty + FLOOR[1]*G.th;
-      G.gx = fx + (fwPx - G.c*P.cols)/2; G.gy = fy + fhPx - G.c*P.rows;              // the back row sits against the doors
+      var bandTop = G.top + 4, bandBot = G.curb.y - 4;
+      var fwPic = TK.F2 - TK.F0, cellPic = fwPic/P.cols, fhPic = cellPic*P.rows, below = TK.H - TK.Fo, above = TK.F1 - TK.top;
+      var s = Math.min(0.62*(W - 8)/fwPic, (bandBot - bandTop)/(above + fhPic + below));
+      G.c = cellPic*s; G.ts = s; G.tw = TK.W*s; G.fhPic = fhPic; G.cutO = TK.Fo - fhPic; G.cutS = TK.Fs - fhPic;
+      var yBot = bandBot + 6;                                                          // the bumper just under the curb's edge
+      G.join = yBot - (below + fhPic)*s; G.ty = G.join - TK.F1*s; G.th = yBot - G.ty;
+      G.tx = (W - G.tw)/2; G.gx = G.tx + TK.F0*s; G.gy = G.join;                       // the back row sits against the doors
     }
     function slotBox(i){ var r = Math.floor(i/G.perRow), cI = i % G.perRow, inRow = Math.min(G.perRow, S.pieces.length - r*G.perRow);
       var x0 = G.curb.x + (G.curb.w - inRow*G.slotW)/2;
@@ -18842,18 +18847,57 @@ window.SyrupLogic = (function(){
       [x0 + 3, x1 - 11].forEach(function(hx){ [y0 + 16, y1 - 28].forEach(function(hy){ c.fillStyle = '#5d5a57'; C.rrect(c, hx, hy, 8, 12, 3); c.fill(); }); });   // hinges
       c.restore();
     }
+    /* a picture row on screen: the open truck's floor ends at the grid's back edge; the shut and covered trucks
+       have the doors standing there instead */
+    function sy(py, shut){ return py <= TK.F1 ? G.ty + py*G.ts : G.join + (py - (shut ? G.cutS : G.cutO))*G.ts; }
+    function drawTele(c, im, e, shut){                                   // the truck, its middle left out to fit the grid
+      if(!im) return; e = e || 0; var k = im.width/TK.W, s = G.ts, cut = shut ? G.cutS : G.cutO;
+      c.drawImage(im, 0, 0, im.width, (TK.F1 + e)*k, G.tx, G.ty, G.tw, (TK.F1 + e)*s + 0.5);
+      c.drawImage(im, 0, (cut + e)*k, im.width, (TK.H - cut - e)*k, G.tx, G.join + e*s, G.tw, (TK.H - cut - e)*s);
+      if(!e){                                                            // the front wall's soft shadow on the floor
+        var g = c.createLinearGradient(0, G.join, 0, G.join + 34*s); g.addColorStop(0, 'rgba(90,58,28,.22)'); g.addColorStop(1, 'rgba(90,58,28,0)');
+        c.fillStyle = g; c.fillRect(G.gx, G.join, (TK.F2 - TK.F0)*s, 34*s);
+      }
+    }
+    var ROOF0 = 1.22, ROOFT = 0.45;
+    function roofK(){ return S.winT >= 0 ? C.easeInOut(C.clamp((S.winT - ROOF0)/ROOFT, 0, 1)) : 0; }
+    /* The back: the doors folded along the sides swing round (they shorten toward their hinges as they turn),
+       then the shut doors close across the back from their hinges, and at the end the roof slides on. */
+    function drawBack(c){
+      var s = G.ts, kl = doorK(0), kr = doorK(1), sdl = img('mv_tk_sdl'), sdr = img('mv_tk_sdr'), dl = img('mv_tk_dl'), dr = img('mv_tk_dr');
+      [[sdl, kl, 0], [sdr, kr, 894]].forEach(function(d){
+        if(!d[0]) return; var v = C.clamp(1 - d[1]*2, 0, 1.06); if(v <= 0.01) return;
+        var hy = sy(1893), h = (1962 - 1330)*s, x = G.tx + d[2]*s, w = 76*s;
+        c.save(); c.globalAlpha = Math.min(1, v*2.5);
+        c.drawImage(d[0], x, hy - (1893 - 1330)*s*v, w, h*v); c.restore();
+      });
+      [[dl, kl, 0, 100], [dr, kr, 485, 870]].forEach(function(d){
+        if(!d[0]) return; var w = C.clamp((d[1] - 0.5)*2, 0, 1.06); if(w <= 0.01) return;
+        var piv = d[3], x0 = G.tx + (piv + (d[2] - piv)*w)*s, y0 = sy(1655, true);
+        c.save(); c.globalAlpha = Math.min(1, w*3);
+        c.drawImage(d[0], x0, y0, 485*s*w, (1962 - 1655)*s);
+        if(w < 0.98){ c.globalAlpha = 0.25*(1 - w); c.fillStyle = '#3a2a20'; c.fillRect(x0, y0, 485*s*w, (1962 - 1655)*s); }     // turned away from the light
+        c.restore();
+      });
+      var rk = roofK(), cov = img('mv_truck_cover');
+      if(rk > 0 && cov){
+        var yTop = sy(TK.top), yEnd = sy(TK.roofEnd, true), lead = yTop + rk*(yEnd - yTop);
+        c.save(); c.beginPath(); c.rect(G.tx - 2, yTop - 4, G.tw + 4, lead - yTop + 4); c.clip(); drawTele(c, cov, 34, true); c.restore();
+        if(rk < 1){ var g = c.createLinearGradient(0, lead, 0, lead + 22*s); g.addColorStop(0, 'rgba(50,32,20,.3)'); g.addColorStop(1, 'rgba(50,32,20,0)');
+          c.fillStyle = g; c.fillRect(G.tx + 90*s, lead, 790*s, 22*s); }
+      }
+    }
     function seamPuff(){                                                 // dust where the two doors meet
-      var x = G.tx + G.tw*0.5, y = G.ty + G.th*(DOOR.py/900);
+      var x = G.tx + G.tw*0.5, y = sy(1700, true);
       for(var i = 0; i < 9; i++) S.dust.push({x:x + (Math.random() - .5)*G.tw*0.5, y:y + (Math.random() - .5)*8, vx:(Math.random() - .5)*60, vy:10 + Math.random()*40, r:4 + Math.random()*6, t:0, T:0.5 + Math.random()*0.4});
     }
     function draw(c){
       // (v73) the truck without its back doors, and the doors drawn on their own, so they can swing shut
-      var body = img('mv_truck_body'), dl = img('mv_door_l'), dr = img('mv_door_r'), split = body && dl && dr;
-      var tr = split ? body : img('mv_truck'), dy = -S.drive*G.H, jx = 0, jy = 0;
+      var tr = img('mv_tk_open'), dy = -S.drive*G.H, jx = 0, jy = 0;
       if(S.shakeT > 0){ jx = (Math.random() - .5)*S.shakeT*20; jy = (Math.random() - .5)*S.shakeT*14; }     // a heavy piece jolts the truck
-      if(S.winT > 1.4 && S.winT < 1.75) jy += Math.sin(S.time*60)*1.5;                                         // the engine starts
+      if(S.winT > 1.85 && S.winT < 2.2) jy += Math.sin(S.time*60)*1.5;                                         // the engine starts
       c.save(); c.translate(jx, dy + jy);
-      if(tr) c.drawImage(tr, G.tx, G.ty, G.tw, G.th);
+      if(tr) drawTele(c, tr);
       else { c.fillStyle = '#efe8dc'; c.fillRect(G.gx - 10, G.gy - 10, G.c*P.cols + 20, G.c*P.rows + 20); }
       // the floor's squares, faint
       // the floor's squares: each empty one a soft pressed-in tile, so the space left is easy to read
@@ -18883,7 +18927,7 @@ window.SyrupLogic = (function(){
           c.strokeStyle = 'rgba(232,65,60,' + (a + 0.3) + ')'; c.lineWidth = 4; C.rrect(c, G.gx + tk.at.x*G.c + 2, G.gy + tk.at.y*G.c + 2, sz[0]*G.c - 4, sz[1]*G.c - 4, 10); c.stroke(); }
         c.restore();
       }
-      if(split) drawDoors(c, dl, dr);
+      drawBack(c);
       S.dust.forEach(function(d){ var u = d.t/d.T; c.fillStyle = 'rgba(232,214,186,' + (0.55*(1 - u)).toFixed(3) + ')';
         c.beginPath(); c.arc(d.x, d.y, d.r*(0.6 + u), 0, 6.283); c.fill(); });
       c.restore();
@@ -18941,7 +18985,7 @@ window.SyrupLogic = (function(){
       if(S.openT >= 0){ var wasO = S.openT; S.openT += dt; if(wasO < 0.2 && S.openT >= 0.2) sound('turn', .35, 0.8); }
       if(S.shakeT > 0) S.shakeT -= dt;
       S.dust.forEach(function(d){ d.t += dt; d.x += d.vx*dt; d.y += d.vy*dt; d.vx *= 0.9; d.vy *= 0.9; }); S.dust = S.dust.filter(function(d){ return d.t < d.T; });
-      if(S.drive > 0 && S.drive < 1.1 && Math.random() < 0.7){ var ty = G.ty + G.th*0.8 - S.drive*G.H;
+      if(S.drive > 0 && S.drive < 1.1 && Math.random() < 0.7){ var ty = G.ty + G.th - 6 - S.drive*G.H;
         S.smoke.push({x:G.W/2 + (Math.random() - .5)*G.tw*0.3, y:ty, vx:(Math.random() - .5)*30, vy:40 + Math.random()*40, r:6 + Math.random()*6, t:0, T:0.9}); }
       S.smoke.forEach(function(d){ d.t += dt; d.x += d.vx*dt; d.y += d.vy*dt; }); S.smoke = S.smoke.filter(function(d){ return d.t < d.T; });
       S.pieces.forEach(function(p){ var d = p.r - p.vis; if(Math.abs(d) > 0.001) p.vis += d*Math.min(1, dt*14); else p.vis = p.r; });
@@ -18956,9 +19000,11 @@ window.SyrupLogic = (function(){
         var tl = CLOSE_L + SLAM, tr2 = CLOSE_R + SLAM;
         if(was < tl && S.winT >= tl){ sound('thud', .6, 1.15); C.haptic(14); S.shakeT = Math.max(S.shakeT, 0.12); }        // the left door
         if(was < tr2 && S.winT >= tr2){ sound('thud_heavy', .7, 1.05); sound('ratchet', .45, 1.3); C.haptic([16, 30, 10]); S.shakeT = Math.max(S.shakeT, 0.18); seamPuff(); }   // the right one, latched
-        if(was < 1.4 && S.winT >= 1.4) sound('truck', .75, 1);                             // a beat, then the engine
-        if(S.winT > 1.65) S.drive = Math.min(1.2, Math.pow(S.winT - 1.65, 2)*1.4);    // the truck drives off
-        if(S.winT > 2.85){ S.winT = -1; inst.status = 'won';
+        if(was < ROOF0 && S.winT >= ROOF0) sound('scrape', .4, 0.75);                      // (v77) the roof slides on
+        if(was < ROOF0 + ROOFT && S.winT >= ROOF0 + ROOFT){ sound('thud', .55, 0.9); C.haptic(12); S.shakeT = Math.max(S.shakeT, 0.1); }
+        if(was < 1.85 && S.winT >= 1.85) sound('truck', .75, 1);                           // a beat, then the engine
+        if(S.winT > 2.05) S.drive = Math.min(1.2, Math.pow(S.winT - 2.05, 2)*1.4);    // the truck drives off
+        if(S.winT > 3.25){ S.winT = -1; inst.status = 'won';
           inst.result = {stars:S.takeBacks === 0 ? 3 : S.takeBacks <= 3 ? 2 : 1, coins:S.earned}; api.refresh(); }
       }
     }
@@ -20861,7 +20907,7 @@ window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,11
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 76;
+  var APP_VERSION = 77;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -21697,14 +21743,14 @@ window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,11
       var y1 = stopY0(1), boxes = [], k;
       for(k = 1; k <= 3; k++){
         var bx = stopX(k), by = stopY0(k), nm = Places.name(Places.forStop(k)) || '', lw = Math.min(130, nm.length*6.4 + 14), lx = bx > W/2 ? bx - 39 - lw : bx + 39;
-        boxes.push([bx - 36, by - 40, bx + 36, by + 66]); if(nm) boxes.push([lx - 4, by - 15, lx + lw + 4, by + 15]);
+        boxes.push([bx - 34, by - 36, bx + 34, by + 60]); if(nm) boxes.push([lx - 4, by - 15, lx + lw + 4, by + 15]);
       }
-      var lo = W*0.22 + 34, hi = W*0.78 - 34, best = null, bestBad = 1e9;
-      [[s1x - s1side*92, y1 - 4], [s1x - s1side*150, y1 - 4], [s1x - s1side*70, y1 - 70], [s1x - s1side*120, y1 - 80], [s1x - s1side*60, y1 + 70], [W/2, y1 - 120]].forEach(function(cd){
+      var lo = W*0.22 + 34, hi = W*0.78 - 34, best = null, bestBad = 1e9;   // (v77) as close to stop 1 as it fits
+      [[s1x - s1side*58, y1 - 36], [s1x - s1side*62, y1 - 30], [s1x - s1side*62, y1 + 30], [s1x - s1side*66, y1 + 6], [s1x + s1side*62, y1 + 34], [s1x - s1side*78, y1 - 30], [s1x - s1side*92, y1 - 4], [s1x - s1side*70, y1 - 70], [W/2, y1 - 120]].forEach(function(cd){
         var x = Math.max(lo, Math.min(hi, cd[0])), y = cd[1], b = [x - 36, y - 64, x + 36, y + 6], bad = 0;
         boxes.forEach(function(q){ var ox = Math.min(b[2], q[2]) - Math.max(b[0], q[0]), oy = Math.min(b[3], q[3]) - Math.max(b[1], q[1]); if(ox > 0 && oy > 0) bad += ox*oy; });
-        for(var yy = b[1]; yy <= b[3]; yy += 8){ var d = Math.abs(pathXAt(yy) - x); if(d < 36 + 30) bad += (66 - d)*8; }
-        if(bad < bestBad){ bestBad = bad; best = {x:x, y:y}; }
+        for(var yy = b[1]; yy <= b[3]; yy += 8){ var d = Math.abs(pathXAt(yy) - x); if(d < 34 + 22) bad += (56 - d)*8; }
+        if(bestBad > 160 && bad < bestBad){ bestBad = bad; best = {x:x, y:y}; }          // the first spot near stop 1 that is (nearly) clear
       });
       map.startSign = best;
     })();
@@ -22910,6 +22956,12 @@ window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,11
     if(MK_OK && map.startSign){                     // a wooden sign where the route begins
       var ss = map.startSign, sy2 = ss.y + map.scroll, sg = MK.signpost, sw = 66, sh = sg.height*sw/sg.width;
       if(sy2 > -80 && sy2 < G.H + 80){
+        c.save();                                                       // (v77) it stands in the ground: a soft shadow at its foot,
+        var shg = c.createRadialGradient(ss.x + 6, sy2 - 1, 1, ss.x + 6, sy2 - 1, 26);       // and its shape cast to the lower right
+        shg.addColorStop(0, 'rgba(40,26,20,.42)'); shg.addColorStop(1, 'rgba(40,26,20,0)');
+        c.fillStyle = shg; c.beginPath(); c.ellipse(ss.x + 6, sy2 - 1, 26, 9, 0, 0, 6.283); c.fill();
+        c.globalAlpha = 0.2; c.translate(ss.x, sy2); c.transform(1, 0, -0.55, 0.35, 0, 0); if('filter' in c) c.filter = 'brightness(0)';
+        c.drawImage(sg, -sw/2, -sh, sw, sh); c.restore();
         c.drawImage(sg, ss.x - sw/2, sy2 - sh, sw, sh);
         c.save(); c.font = '12px "Fredoka", "Poppins Text", sans-serif'; c.fillStyle = '#fff8ea'; c.textAlign = 'center'; c.textBaseline = 'middle';
         c.lineWidth = 3; c.strokeStyle = '#6a3e1c'; c.lineJoin = 'round';
@@ -23410,7 +23462,8 @@ window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,11
   var greeted = false, lineIx = 1, bubbleT = 0;
   function mascotSays(ix){
     if(!homeArt || !homeArt.mascot) return;
-    var b = document.getElementById('hmBubble'), r = document.getElementById('hmArt').getBoundingClientRect(), m = homeArt.mascot();
+    var art = document.getElementById('hmArt'), b = document.getElementById('hmBubble'), m = homeArt.mascot();
+    var r = {width:art.offsetWidth, height:art.offsetHeight};            // (v77) layout size, right on tablets too (the screen is scaled there)
     var lines = MASCOT_LINES[C.save.lang] || MASCOT_LINES.en;
     b.textContent = lines[ix % lines.length];
     var x = C.clamp(m.x*r.width, 120, r.width - 120);

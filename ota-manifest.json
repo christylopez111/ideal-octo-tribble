@@ -1,7 +1,7 @@
 {
- "version": 76,
+ "version": 77,
  "api": 1,
- "built": "2026-12-15T18:28:57.749Z",
+ "built": "2026-12-15T18:55:25.082Z",
  "files": {
   "assets/cars/Textures/colormap.png": {
    "sha": "f3622a03a20c6696065cae9cbe391351be873508af190c2ebd1d420c055787a5",
@@ -1935,6 +1935,26 @@
    "sha": "b4c5563a622d2c929a6dd1fd4b5506f147c6d2992663a84dd101dec448ce35e4",
    "size": 5968
   },
+  "assets/ui/mv_tk_dl.webp": {
+   "sha": "d14d7b1af2b58555e13a3fbf2a21229b4dfaa68f1e2b391dd987e95ca27842e2",
+   "size": 16476
+  },
+  "assets/ui/mv_tk_dr.webp": {
+   "sha": "4d3983777120f5f0c7510785f6d75305487cebc2ddd0682512a17d151bf0d689",
+   "size": 16046
+  },
+  "assets/ui/mv_tk_open.webp": {
+   "sha": "334849478479773bf4f9bbb813f1618ac229cff667aab85f8a3d5ab5a4bbc4f6",
+   "size": 145796
+  },
+  "assets/ui/mv_tk_sdl.webp": {
+   "sha": "331a081551d6c50c290b674aa9135c11da7294e884b5097f9a98c4440a4361c5",
+   "size": 9206
+  },
+  "assets/ui/mv_tk_sdr.webp": {
+   "sha": "e5839a6047288383d9c5f20781268965f8a4cf545752c7e5ee1c11842ada2eae",
+   "size": 10490
+  },
   "assets/ui/mv_trailer.webp": {
    "sha": "43381a70f7ce240705898c85cd1643aa516239f6c1149794b56b89af2225b2b2",
    "size": 10208
@@ -1946,6 +1966,18 @@
   "assets/ui/mv_truck_body.webp": {
    "sha": "502dbf94481fd47bbcd629fe59d118c8820067324ead6cdf6ee4e6b091e6e2d7",
    "size": 29374
+  },
+  "assets/ui/mv_truck_cover.webp": {
+   "sha": "dec4fc3aba22ecf580f41d3f1488d99174c2e5d82d148f88b35297df7d5e2647",
+   "size": 144074
+  },
+  "assets/ui/mv_truck_open.webp": {
+   "sha": "b548e4c506f734fdec46b97fef2bbc9b07b4433cb5624c911510d05f414d6e2a",
+   "size": 173620
+  },
+  "assets/ui/mv_truck_shut.webp": {
+   "sha": "c2324a27ca6ece24c9b8a7e628ee944538dfd5775f2334a238a206f28ae149f8",
+   "size": 160308
   },
   "assets/ui/mv_washer.webp": {
    "sha": "146601a2dc07aabb5640b614d54f5ba60bb4cbdae7aa46fb4cd4e6dd13ce8dec",
@@ -2604,8 +2636,8 @@
    "size": 52548
   },
   "index.html": {
-   "sha": "87da2c2b5b2fc3393119acc6a405fb8d518a9484b1ae6969de1a47fe1b3d86a5",
-   "size": 1553475
+   "sha": "9533d632de949f741e13ed1f7598317bfa34f735b08b0fb7d2fa7d31861d7073",
+   "size": 1558419
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
