@@ -1,7 +1,7 @@
 {
- "version": 80,
+ "version": 81,
  "api": 1,
- "built": "2026-12-16T01:39:35.262Z",
+ "built": "2026-12-16T01:54:29.418Z",
  "files": {
   "assets/cars/Textures/colormap.png": {
    "sha": "f3622a03a20c6696065cae9cbe391351be873508af190c2ebd1d420c055787a5",
@@ -2712,8 +2712,8 @@
    "size": 52548
   },
   "index.html": {
-   "sha": "f42912799dbcbd5fe32f2159c3102ab5e312fbe87e7541000e8835ae590393e5",
-   "size": 1581773
+   "sha": "118b80fd7ecda72bf2715de324c1df0ea8695da45eccd2fa68f03de471cde967",
+   "size": 1582120
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",

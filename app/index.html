@@ -16195,7 +16195,7 @@ window.SyrupLogic = (function(){
      true proportion (pl_houses.webp, 4 by 2, 256 each), for every building square that faces a street */
   /* (v80) the front: rows 138 to 228 of each house (the snowy ledge, the windows and the door, without the steps),
      shown 0.22 of a square tall: a steeper look down, so less of the wall shows, at nearly its own proportions */
-  var HOUSE_ART = null, FACE_Y0 = 138, FACE_Y1 = 228, FACE_H = 0.22;
+  var HOUSE_ART = null, FACE_Y0 = 138, FACE_Y1 = 228, FACE_H = 0.2;
   try { var hsIm = new Image(); hsIm.onload = function(){ HOUSE_ART = hsIm; }; hsIm.src = 'assets/ui/pl_houses.webp'; } catch(e){}
   try { var snIm = new Image(); snIm.onload = function(){ SNOW_ART = snIm; }; snIm.src = 'assets/ui/pl_snow.webp'; } catch(e){}
   try { var rdIm = new Image(); rdIm.onload = function(){ ROAD_ART = rdIm; }; rdIm.src = 'assets/ui/pl_road.webp'; } catch(e){}
@@ -16367,12 +16367,14 @@ window.SyrupLogic = (function(){
           if(south0 && HOUSE_ART){
             /* (v80) the square stays a square roof (the roof of the same colour as the house), and only a short
                strip of the house's lit front shows below it, leaning over the street (drawn with the snow) */
-            var hi = (x*5 + y*3 + n) % 16, Rr = ROOF_R[hi % 8];
+            /* (v81) the whole house stays inside its own square, off the street: a nearly square roof on top
+               and the short strip of its lit front along the bottom */
+            var hi = (x*5 + y*3 + n) % 16, Rr = ROOF_R[hi % 8], rh2 = cs*(1 - FACE_H), hx = (hi % 4)*256, hy = (Math.floor(hi/4) % 2)*256;
             c.save(); c.translate(px + cs/2, py);
             if(hi >= 8) c.scale(-1, 1);
-            c.drawImage(ROOF_ART, Rr[0], Rr[1], Rr[2], Rr[3], -cs/2 - 0.5, -0.5, cs + 1, cs + 1);
+            c.drawImage(ROOF_ART, Rr[0], Rr[1], Rr[2], Rr[3], -cs/2 - 0.5, -0.5, cs + 1, rh2 + 1);
+            c.drawImage(HOUSE_ART, hx, hy + FACE_Y0, 256, FACE_Y1 - FACE_Y0, -cs/2 - 0.5, rh2 - cs*0.015, cs + 1, cs - rh2 + cs*0.015 + 0.5);
             c.restore();
-            G.faces.push({x:px, y:py + cs, hi:hi});
             continue;
           }
           var fh = FRONT_ART && south0 ? cs*0.52 : 0, rh = fh ? cs - fh + cs*0.08 : south0 ? cs*0.8 : cs;
@@ -21221,7 +21223,7 @@ window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,11
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 80;
+  var APP_VERSION = 81;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
