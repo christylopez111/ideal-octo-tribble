@@ -1,7 +1,7 @@
 {
- "version": 84,
+ "version": 85,
  "api": 1,
- "built": "2026-12-16T03:00:16.766Z",
+ "built": "2026-12-16T11:08:13.555Z",
  "files": {
   "assets/cars/Textures/colormap.png": {
    "sha": "f3622a03a20c6696065cae9cbe391351be873508af190c2ebd1d420c055787a5",
@@ -2135,6 +2135,30 @@
    "sha": "26df6b71d416e5a8b4bee42d06a0d5d14045927850199cbb938abd575aa2212d",
    "size": 15250
   },
+  "assets/ui/night_lachine.webp": {
+   "sha": "3bd0cc569a96911cf40a986fd6e74dcc289ff772a1e4f99ba6c1a06bef2385f1",
+   "size": 212
+  },
+  "assets/ui/night_mileend.webp": {
+   "sha": "bfcfe91684a05ea8b3f81fc9644a1ca88629085e92e6798c5547ba1245ccbfe9",
+   "size": 3966
+  },
+  "assets/ui/night_oldmtl.webp": {
+   "sha": "1e817d9d9ad0ef91e2f95961fd8721fab343ea5df9fd10c8aa126568badd85eb",
+   "size": 6888
+  },
+  "assets/ui/night_plateau.webp": {
+   "sha": "002c75dd63a99f94b6f5f48359c4c89329fde1f656f6c96e3ca06108748bfc11",
+   "size": 3326
+  },
+  "assets/ui/night_port.webp": {
+   "sha": "0fd0a4480936ad6af7935f0a3cfd6b83d339b04519a1f7c55a56d528c2c7bb45",
+   "size": 2984
+  },
+  "assets/ui/night_xmas.webp": {
+   "sha": "539c01824a6e7c8500d3e142defe58e942740bad04ffc8cc7e30608f42a0e5ce",
+   "size": 3688
+  },
   "assets/ui/obst.webp": {
    "sha": "61f059d2ff5cf6fe14817aa7653136c94f0b41043beafe88f69d800d0edc1288",
    "size": 82586
@@ -2760,8 +2784,8 @@
    "size": 52548
   },
   "index.html": {
-   "sha": "f959a259330efb49100a5da525a0ea385f595c402d6b37072dcb92c3c2d45673",
-   "size": 1606984
+   "sha": "a03d5dee9e3e19bf087ed298e14f0f0595ee2820154304173be93986e6e750e3",
+   "size": 1615352
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
