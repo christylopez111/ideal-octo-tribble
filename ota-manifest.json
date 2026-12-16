@@ -1,7 +1,7 @@
 {
- "version": 78,
+ "version": 79,
  "api": 1,
- "built": "2026-12-15T23:33:41.160Z",
+ "built": "2026-12-16T00:10:42.036Z",
  "files": {
   "assets/cars/Textures/colormap.png": {
    "sha": "f3622a03a20c6696065cae9cbe391351be873508af190c2ebd1d420c055787a5",
@@ -2147,6 +2147,30 @@
    "sha": "8f3a925b59ed24a406c9ebd5c80227b4c0386161c30ac3ea9280e6fd6a0853ad",
    "size": 10880
   },
+  "assets/ui/pl_fronts.webp": {
+   "sha": "eca209f29bba4ed95a811537cf5d6f2685dcf75b6d7f013ea49dc8e5886a7a63",
+   "size": 142998
+  },
+  "assets/ui/pl_houses.webp": {
+   "sha": "bf8b8e2d76b0550d18f50783abcd336ccb454cae08321aeb0bcf670359998ce2",
+   "size": 132308
+  },
+  "assets/ui/pl_road.webp": {
+   "sha": "1edc0d0e2bcdf7bf0214f6815c0fe8de2990b33a9a3bafcc90959ac72a2f11c8",
+   "size": 5988
+  },
+  "assets/ui/pl_road0.webp": {
+   "sha": "e46a024db90ec8a00b4da45e2cc9c7362f4782506e2950cf7cd16d5defb9881b",
+   "size": 4730
+  },
+  "assets/ui/pl_roofs.webp": {
+   "sha": "ed4c0d53b4737cc8652e215b0b628bc0c0bae11cf1d63cbf3cdcd6ee2c682b44",
+   "size": 72530
+  },
+  "assets/ui/pl_snow.webp": {
+   "sha": "d9bbe6b22b88a46b5626eadc46f9d89f0286380c742cbd1ec694d78bf71fc37d",
+   "size": 5556
+  },
   "assets/ui/plaque_stars.webp": {
    "sha": "e6d20d20bde0bfe70e5b3fb9019d31f1bb20f9c235240a1e3d6524e426d97cb6",
    "size": 11990
@@ -2688,8 +2712,8 @@
    "size": 52548
   },
   "index.html": {
-   "sha": "2e663edb4b1b1fdbf754cc49454db78b4a43a4cfcb1a5e3b7fcd80ffd5434874",
-   "size": 1572119
+   "sha": "cec7625f8c0d4ca2fd8782381f38953355a571b892da5814f64a62faaf32711f",
+   "size": 1577912
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
