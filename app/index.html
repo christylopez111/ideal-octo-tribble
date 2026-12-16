@@ -1351,6 +1351,80 @@ html{ background:var(--grain), var(--clay-band); }
   background:var(--grain), radial-gradient(130% 120% at 24% 8%, rgba(255,255,255,.55), rgba(255,255,255,0) 58%), #fbf0e6;
   box-shadow:inset 0 -4px 8px rgba(90,60,80,.16), inset 0 3px 3px rgba(255,255,255,.65), 0 5px 10px rgba(0,0,0,.3); opacity:.92; }
 #film .film-skip:active{ transform:translateY(2px); }
+
+/* (v82) Taste of Montréal: the postcard's button and the album */
+#film .film-go{ position:absolute; left:50%; bottom:calc(env(safe-area-inset-bottom,0px) + 30px); transform:translateX(-50%); border:0;
+  border-radius:22px 18px 23px 17px / 18px 23px 17px 22px; padding:13px 30px; font:700 17px "Poppins Text",sans-serif; color:#3a2a20;
+  background:var(--grain), radial-gradient(130% 120% at 24% 8%, rgba(255,255,255,.55), rgba(255,255,255,0) 58%), var(--pp-butter,#f6d77a);
+  box-shadow:inset 0 -5px 9px rgba(130,100,40,.2), inset 0 3px 3px rgba(255,255,255,.65), 0 5px 0 var(--pp-butter-deep,#d7b452), 0 10px 18px rgba(0,0,0,.35); }
+#film .film-go:active{ transform:translateX(-50%) translateY(3px); }
+#film.album{ background:rgba(32,22,30,.55); display:flex; align-items:center; justify-content:center; padding:18px; overflow:auto; }
+#film .alb-card{ width:min(400px, 100%); border-radius:28px 24px 30px 22px / 24px 30px 22px 28px; padding:18px 16px 18px;
+  background:var(--grain), radial-gradient(130% 90% at 25% 0%, rgba(255,255,255,.45), rgba(255,255,255,0) 55%), var(--pp-card-lo,#fbeee0);
+  box-shadow:inset 0 -8px 14px rgba(150,90,70,.16), inset 0 4px 4px rgba(255,255,255,.6), 0 10px 0 var(--pp-card-deep,#e2c9b0), 0 22px 40px rgba(0,0,0,.35); text-align:center; }
+#film .alb-card h2{ margin:0 0 14px; font:24px "Fredoka","Poppins Text",sans-serif; color:#4a3428; }
+#film .alb-grid{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:16px; }
+#film .alb-dish{ border:0; padding:0 0 8px; border-radius:18px 15px 19px 14px / 15px 19px 14px 18px; overflow:hidden; cursor:pointer;
+  background:var(--grain), #fff6ec; box-shadow:inset 0 -4px 7px rgba(150,90,70,.14), 0 4px 0 #e6cdb5, 0 8px 12px rgba(60,40,30,.18); font:inherit; }
+#film .alb-pic{ display:block; aspect-ratio:3/4; background-size:cover; background-position:center 60%; }
+#film .alb-name{ display:block; padding:6px 6px 0; font:700 11.5px "Poppins Text",sans-serif; color:#5a3e2e; line-height:1.25; min-height:2.5em; }
+#film .alb-dish.locked{ cursor:default; }
+#film .alb-dish{ position:relative; }
+#film .alb-dish.locked .alb-pic{ filter:grayscale(1) brightness(.4) blur(4px); }
+#film .alb-dish.locked::before{ content:''; position:absolute; left:0; right:0; top:0; aspect-ratio:3/4; z-index:1; background:url(assets/ui/bt_stone.webp) center/62% no-repeat; }
+#film .alb-dish.locked .alb-name{ color:#8a7666; font-weight:600; }
+#film .alb-done{ min-width:160px; }
+
+/* =====================================================================
+   (v83) Real clay. Don's modelled clay pieces replace the drawn ones:
+   pills (pill_cream, _orange, _mint, _coral, _yellow; 600 x 184, round
+   ends 92 px wide) stretch to any width as border images, cards and
+   tiles (ui_card, ui_card_mint, ui_tile) stretch by their middles, and
+   the discs (ui_badge, ui_badge_orange) make clay rims round icons.
+   Shadows follow the clay's own outline (drop-shadow), never a box.
+   ===================================================================== */
+.lvl, #coinBox, .boost, .hm-coins, .hm-starsc, .rt small, .btn, .pl-go, #film .film-go, #film .film-skip{
+  --pc:23px; --po:3px;
+  background:none !important; box-shadow:none !important; border-style:solid !important; border-width:0 !important; border-color:transparent !important;
+  border-image:url(assets/ui/pill_cream.webp) 0 92 fill / 0 var(--pc) / var(--po) 2px stretch;
+  filter:drop-shadow(0 4px 4px rgba(60,40,60,.26)) drop-shadow(0 1px 1px rgba(60,40,60,.16)); }
+.lvl{ --pc:27px; } .boost{ --pc:28px; --po:2px; }
+.boost.on{ border-image-source:url(assets/ui/pill_mint.webp); }
+.btn{ --pc:28px; border-image-source:url(assets/ui/pill_mint.webp); }
+.btn.alt, .btn.mini.buy, #film .film-go{ border-image-source:url(assets/ui/pill_yellow.webp); }
+.btn.danger, .card .btn.cont, .pl-go{ border-image-source:url(assets/ui/pill_coral.webp); }
+.btn.mini{ --pc:18px; --po:2px; }
+.pl-go{ --pc:26px; }
+.btn:active, .pl-go:active, .hm-starsc:active, .hm-coins:active{ filter:drop-shadow(0 1px 2px rgba(60,40,60,.3)); }
+.btn:disabled{ filter:grayscale(.5) opacity(.7); }
+.rt small{ --pc:10px; --po:1px; margin-top:4px; padding:0 8px; line-height:18px; border-radius:0; }
+.rt.now small{ border-image-source:url(assets/ui/pill_orange.webp); color:#6b3010; }
+/* the round icons sit in clay rims */
+.rt img{ box-shadow:none !important; padding:3px; box-sizing:border-box; background:url(assets/ui/ui_badge.webp) center/100% 100% no-repeat;
+  filter:drop-shadow(0 3px 3px rgba(60,40,60,.24)); }
+.rt.now img{ background-image:url(assets/ui/ui_badge_orange.webp); padding:4px; animation:rtBob 1.8s ease-in-out infinite; }
+@keyframes rtBob{ 50%{ transform:translateY(-3px) scale(1.04); } }
+.pl-ic img{ box-shadow:none !important; padding:4px; box-sizing:border-box; background:url(assets/ui/ui_badge.webp) center/100% 100% no-repeat;
+  filter:drop-shadow(0 3px 3px rgba(40,70,60,.28)); }
+/* cards, the level card and the tiles */
+.card, .hm-panel, #film .alb-card{
+  background:none !important; box-shadow:none !important; border-style:solid !important; border-width:0 !important; border-color:transparent !important;
+  border-image:url(assets/ui/ui_card.webp) 70 fill / 30px / 2px stretch;
+  filter:drop-shadow(0 10px 14px rgba(60,40,70,.3)) drop-shadow(0 2px 2px rgba(60,40,70,.18)); }
+.card::before{ display:none !important; }
+.hm-panel{ padding:20px 20px 18px !important; }
+.card{ padding-left:max(22px, var(--cpad, 0px)); padding-right:22px; }
+.hm-play{ background:none !important; box-shadow:none !important; border-style:solid !important; border-width:0 !important; border-color:transparent !important;
+  border-image:url(assets/ui/ui_card_mint.webp) 58 fill / 24px / 2px stretch;
+  filter:drop-shadow(0 6px 8px rgba(40,80,60,.28)) drop-shadow(0 1px 1px rgba(40,80,60,.2)); animation:hmBreath 2.6s ease-in-out infinite; }
+@keyframes hmBreath{ 50%{ transform:scale(1.012); } }
+.hm-play:active{ transform:translateY(3px); animation:none; filter:drop-shadow(0 2px 3px rgba(40,80,60,.3)); }
+.hm-tile{ background:none !important; box-shadow:none !important; border-style:solid !important; border-width:0 !important; border-color:transparent !important;
+  border-image:url(assets/ui/ui_tile.webp) 54 fill / 16px / 1px stretch;
+  filter:drop-shadow(0 4px 4px rgba(60,40,60,.24)) drop-shadow(0 1px 1px rgba(60,40,60,.16)); }
+.hm-tile:active{ transform:translateY(2px); filter:drop-shadow(0 1px 2px rgba(60,40,60,.3)); }
+@media (prefers-reduced-motion: reduce){ .hm-play, .rt.now img{ animation:none; } }
+.calm .hm-play, .calm .rt.now img{ animation:none; }
 </style>
 <script src="lib/three.min.js"></script>
 <script src="lib/GLTFLoader.js"></script>
@@ -3374,7 +3448,7 @@ window.Core = (function(){
       gameBagel:'Bagel bakery', wonBagel:'Everyone is fed!',
       introBagel:'Montréal bagels are rolled by hand, boiled in honey water, rolled in seeds and baked in a wood oven. Tap the dough to roll a bagel. Tap it to boil it. Drag it onto the seeds the customer wants. Tap it when it is golden to serve. Don’t let it burn!',
       htBagel:'Tap the dough to roll a bagel, tap the bagel to boil it, then drag it onto a seed tray to put it in the oven. Tap it when it is golden to serve the customer who wants it. Burnt bagels and customers who leave cost stars.',
-      coBagelDough:'Tap the dough to roll a bagel', coBagelBoil:'Tap it to boil it in honey water', coBagelSeed:'Drag it onto the seeds', coBagelServe:'Golden! Tap to serve',
+      coBagelDough:'Press and hold the dough to roll a bagel', bkHold:'Hold the dough to roll a ring', coBagelBoil:'Tap it to boil it in honey water', coBagelSeed:'Drag it onto the seeds', coBagelServe:'Golden! Tap to serve',
       coBagelSpread:'They want a spread: drag it onto the tub', bkSpreadFirst:'This one wants a spread: drag the bagel onto the tub', bkNoSpread:'Nobody is waiting for that one yet', bkNothingGolden:'No golden bagel yet',
       bkCream:'Cream', bkSalmon:'Salmon', bkS1:'Roll', bkS2:'Boil', bkS3:'Seeds', bkS4:'Bake', bkS5:'Spread', bkS6:'Serve',
       bkDidRoll:'Rolled!', bkDidBoil:'Into the pot!', bkDidSeed:'Seeded! Into the oven', bkDidServe:'Served!', bkDidSpread:'Spread!',
@@ -3419,6 +3493,8 @@ window.Core = (function(){
       symbolsSub:'Adds a shape to every colour, for colour blindness',
       howTo:'How to play', howToSub:'The seven games, in a few words',
       film:'Watch the opening film', filmSub:'Montréal’s best food, in clay',
+      album:'Taste of Montréal', albumSub:'The dishes you have earned, one per chapter',
+      dishNew:'A new dish for your album!', dishChapter:'Finish chapter {n} to taste it', dishGo:'Yum, continue', albumDone:'Done',
       feedback:'Send feedback', feedbackSub:'Copies your play history so you can send it to us',
       levelSel:'Level select', levelSelSub:'Jump to any level to try it',
       progress:'Progress', resetSub:'Start again from the first level',
@@ -3543,7 +3619,7 @@ window.Core = (function(){
       gameBagel:'La bagelerie', wonBagel:'Tout le monde a mangé!',
       introBagel:'Les bagels de Montréal sont roulés à la main, bouillis dans l’eau au miel, roulés dans les graines et cuits au four à bois. Touche la pâte pour rouler un bagel. Touche-le pour le faire bouillir. Glisse-le sur les graines que veut le client. Touche-le quand il est doré pour le servir. Ne le laisse pas brûler!',
       htBagel:'Touche la pâte pour rouler un bagel, touche le bagel pour le faire bouillir, puis glisse-le sur un plateau de graines pour l’enfourner. Touche-le quand il est doré pour servir le client qui le veut. Les bagels brûlés et les clients qui partent coûtent des étoiles.',
-      coBagelDough:'Touche la pâte pour rouler un bagel', coBagelBoil:'Touche-le pour le faire bouillir', coBagelSeed:'Glisse-le sur les graines', coBagelServe:'Doré! Touche pour servir',
+      coBagelDough:'Garde le doigt sur la pâte pour rouler un bagel', bkHold:'Garde le doigt sur la pâte pour rouler un anneau', coBagelBoil:'Touche-le pour le faire bouillir', coBagelSeed:'Glisse-le sur les graines', coBagelServe:'Doré! Touche pour servir',
       coBagelSpread:'Il veut une garniture : glisse-le sur le pot', bkSpreadFirst:'Celui-ci veut une garniture : glisse le bagel sur le pot', bkNoSpread:'Personne n’attend celui-là pour l’instant', bkNothingGolden:'Aucun bagel doré pour l’instant',
       bkCream:'Fromage', bkSalmon:'Saumon', bkS1:'Rouler', bkS2:'Bouillir', bkS3:'Graines', bkS4:'Cuire', bkS5:'Garnir', bkS6:'Servir',
       bkDidRoll:'Roulé!', bkDidBoil:'Dans le chaudron!', bkDidSeed:'Graines! Au four', bkDidServe:'Servi!', bkDidSpread:'Garni!',
@@ -3588,6 +3664,8 @@ window.Core = (function(){
       symbolsSub:'Ajoute une forme à chaque couleur, pour les daltoniens',
       howTo:'Comment jouer', howToSub:'Les sept jeux, en quelques mots',
       film:'Revoir le film d’ouverture', filmSub:'Le meilleur de la bouffe de Montréal, en pâte à modeler',
+      album:'Saveurs de Montréal', albumSub:'Les plats que tu as gagnés, un par chapitre',
+      dishNew:'Un nouveau plat pour ton album!', dishChapter:'Termine le chapitre {n} pour y goûter', dishGo:'Miam, on continue', albumDone:'Terminé',
       feedback:'Envoyer un commentaire', feedbackSub:'Copie ton historique de jeu pour nous l’envoyer',
       levelSel:'Choisir un niveau', levelSelSub:'Saute à n’importe quel niveau pour l’essayer',
       progress:'Progression', resetSub:'Recommencer au premier niveau',
@@ -3621,7 +3699,9 @@ window.Core = (function(){
     chests:{},
     // (v78) kept across restarts too: losses per stop (the level gets kinder), the last stop the map walked to,
     // and whether the opening film has played
-    fails:{}, mapSeen:0, filmSeen:0
+    fails:{}, mapSeen:0, filmSeen:0,
+    // (v82) the Taste of Montréal album: how many dishes have been revealed, and whether an older save was set up
+    dishes:0, dishInit:0
   };
   /* The save lives in this browser's (or the app's) local storage. A second
      copy, the last one that loaded cleanly, is kept beside it: if the main
@@ -4255,8 +4335,49 @@ window.Core = (function(){
   }
   /* A slab of clay standing up from what it sits on: a soft shadow, its colour, the light on its top
      edge and the shade along its bottom, the grain. o: lift (px it stands up), k (shading), rim. */
+  /* (v83) Don's clay pills (pill_cream, _orange, _mint, _coral, _yellow, _white; 600 x 184, the pill itself from
+     13 to 587 across and 13 to 171 down): drawn in three parts, the round ends kept and the middle stretched, so one
+     picture makes a pill of any width. A colour close to one of the pills uses it; any other colour tints the white
+     one, keeping its light and shade. */
+  var PILLS = [['pill_cream', [233, 220, 196]], ['pill_orange', [244, 180, 132]], ['pill_mint', [181, 216, 188]], ['pill_coral', [241, 144, 127]], ['pill_yellow', [237, 213, 147]]], PTINT = {};
+  setTimeout(function(){ PILLS.forEach(function(p){ uiImg(p[0]); }); uiImg('pill_white'); }, 0);
+  function pillFor(col){
+    if(PTINT[col]) return PTINT[col];
+    var hx = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(col || ''); if(!hx) return null;
+    var h6 = hx[1].length === 3 ? hx[1].replace(/./g, '$&$&') : hx[1], n = parseInt(h6, 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, best = null, bd = 1e9;
+    PILLS.forEach(function(p){ var d = (p[1][0] - r)*(p[1][0] - r) + (p[1][1] - g)*(p[1][1] - g) + (p[1][2] - b)*(p[1][2] - b); if(d < bd){ bd = d; best = p[0]; } });
+    if(bd < 700){ var ni = uiImg(best); if(ni) PTINT[col] = ni; return ni; }
+    var wi = uiImg('pill_white'); if(!wi) return null;
+    var cv = document.createElement('canvas'); cv.width = wi.naturalWidth; cv.height = wi.naturalHeight; var x = cv.getContext('2d');
+    x.drawImage(wi, 0, 0);
+    try {
+      var d = x.getImageData(0, 0, cv.width, cv.height), a = d.data, i, L;
+      for(i = 0; i < a.length; i += 4){ if(!a[i + 3]) continue; L = (a[i] + a[i + 1] + a[i + 2])/630; a[i] = Math.min(255, r*L); a[i + 1] = Math.min(255, g*L); a[i + 2] = Math.min(255, b*L); }
+      x.putImageData(d, 0, 0);
+    } catch(err){ x.globalCompositeOperation = 'multiply'; x.fillStyle = col; x.fillRect(0, 0, cv.width, cv.height); x.globalCompositeOperation = 'destination-in'; x.drawImage(wi, 0, 0); }
+    return (PTINT[col] = cv);
+  }
+  function clayPill(c, x, y, w, h, col, o){
+    var im = pillFor(col); if(!im) return false;
+    o = o || {};
+    var IW = im.naturalWidth || im.width, IH = im.naturalHeight || im.height, k = h/158, cap = 92, dc = Math.min(cap*k, w/2), lift = o.lift == null ? 3 : o.lift;
+    var dy = y - 13*k, dh = IH*k, x0 = x - 13*k;
+    c.save();
+    if(lift > 0){                                                        // one soft shadow for the whole pill
+      c.shadowColor = o.shadow || 'rgba(40,24,30,.3)'; c.shadowBlur = lift*3; c.shadowOffsetY = lift; c.shadowOffsetX = 10000;
+      c.fillStyle = '#000'; rrect(c, x - 10000 + 1, y + 1, w - 2, h - 2, h/2); c.fill();
+      c.shadowColor = 'transparent';
+    }
+    var mw = Math.max(0, w + 26*k - dc*2);
+    c.drawImage(im, 0, 0, cap, IH, x0, dy, dc + 0.5, dh);
+    if(mw > 0) c.drawImage(im, cap, 0, IW - cap*2, IH, x0 + dc, dy, mw + 0.5, dh);
+    c.drawImage(im, IW - cap, 0, cap, IH, x0 + dc + mw, dy, dc, dh);
+    c.restore();
+    return true;
+  }
   function claySlab(c, x, y, w, h, r, col, o){
     o = o || {};
+    if(o.pill && clayPill(c, x, y, w, h, col, o)) return;
     var lift = o.lift == null ? 4 : o.lift;
     c.save();
     if(lift > 0){ c.shadowColor = o.shadow || 'rgba(40,24,30,.3)'; c.shadowBlur = lift*3; c.shadowOffsetY = lift; }
@@ -4304,6 +4425,28 @@ window.Core = (function(){
     c.restore();
   }
   /* A ball of clay: a soft shadow, the colour, a round sheen and a darker underside. */
+  /* (v82) Real-looking smoke and steam: one soft, billowy puff made once (a cluster of blurred blobs, denser in the
+     middle, ragged at the edge), white for steam and grey for exhaust. smoke(c, x, y, r, alpha, rot, grey). */
+  var PUFF = {};
+  function puffArt(grey){
+    var k = grey ? 'g' : 'w'; if(PUFF[k]) return PUFF[k];
+    var cv = document.createElement('canvas'); cv.width = cv.height = 128; var c = cv.getContext('2d'), i, seed = 7;
+    function rnd(){ seed = (seed*16807) % 2147483647; return seed/2147483647; }
+    var col = grey ? '128,124,120' : '255,255,255';
+    for(i = 0; i < 18; i++){
+      var a = rnd()*6.283, d = Math.pow(rnd(), 0.8)*28, x = 64 + Math.cos(a)*d, y = 64 + Math.sin(a)*d*0.85, r = 14 + rnd()*20;
+      var g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(' + col + ',' + (0.26 + rnd()*0.18).toFixed(2) + ')');
+      g.addColorStop(0.55, 'rgba(' + col + ',' + (0.12 + rnd()*0.08).toFixed(2) + ')'); g.addColorStop(1, 'rgba(' + col + ',0)');
+      c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 6.283); c.fill();
+    }
+    return (PUFF[k] = cv);
+  }
+  function smoke(c, x, y, r, alpha, rot, grey){
+    if(!(alpha > 0.005) || r <= 0.5) return;
+    var im = puffArt(grey);
+    c.save(); c.globalAlpha *= Math.min(1, alpha); c.translate(x, y); if(rot) c.rotate(rot);
+    c.drawImage(im, -r, -r, r*2, r*2); c.restore();
+  }
   function clayBall(c, x, y, r, fill, deep){
     c.fillStyle = 'rgba(20,14,10,.22)'; c.beginPath(); c.ellipse(x + r*0.12, y + r*0.2, r*1.02, r*0.96, 0, 0, Math.PI*2); c.fill();
     if(deep){ c.fillStyle = deep; c.beginPath(); c.arc(x, y + r*0.08, r, 0, Math.PI*2); c.fill(); }
@@ -4946,7 +5089,7 @@ window.Core = (function(){
     sfx:sfx, haptic:haptic, snd:snd, preloadSnd:preloadSnd, setAmbience:setAmbience,
     clamp:clamp, easeInOut:easeInOut, easeOutBack:easeOutBack, easeOutCubic:easeOutCubic, trapez:trapez, lerpAngle:lerpAngle,
     rrect:rrect, poly:poly, fitText:fitText, popText:popText, fontsReady:fontsReady, pastelRGB:pastelRGB, softHex:softHex, isSoft:isSoft,
-    funName:funName, cleanName:cleanName, AVATARS:AVATARS, exportCode:exportCode, readCode:readCode, importCode:importCode, fromBackup:function(){ return fromBackup; }, clayShade:clayShade, grainPattern:grainPattern, drawLit:drawLit, litSprite:litSprite, litStats:litStats, litClear:litClear, clayFlat:clayFlat, claySlab:claySlab, clayWell:clayWell, clayLine:clayLine, clayRim:clayRim, clayBall:clayBall, claySnake:claySnake, grainCanvas:grainCanvas, shapePath:shapePath, symbolMark:symbolMark,
+    funName:funName, cleanName:cleanName, AVATARS:AVATARS, exportCode:exportCode, readCode:readCode, importCode:importCode, fromBackup:function(){ return fromBackup; }, clayShade:clayShade, grainPattern:grainPattern, drawLit:drawLit, litSprite:litSprite, litStats:litStats, litClear:litClear, clayFlat:clayFlat, claySlab:claySlab, clayWell:clayWell, clayLine:clayLine, clayRim:clayRim, clayBall:clayBall, claySnake:claySnake, smoke:smoke, clayPill:clayPill, grainCanvas:grainCanvas, shapePath:shapePath, symbolMark:symbolMark,
     drawCone:drawCone, drawCommuter:drawCommuter, uiImg:uiImg, placeBg:placeBg, placeBgName:placeBgName, onUiImg:onUiImg, nineSlice:nineSlice, drawArrow:drawArrow, drawSign:drawSign, drawSignEdge:drawSignEdge,
     coneSVG:coneSVG, conePose:conePose, starSVG:starSVG, landmarkSVG:landmarkSVG, homeSVG:homeSVG,
     makeSnow:makeSnow, stepSnow:stepSnow, drawSnow:drawSnow,
@@ -10814,7 +10957,7 @@ window.SyrupLogic = (function(){
     function clayPill(c, cx, cy, txt, col, font, hgt){
       c.font = font;
       var tw = c.measureText(txt).width + hgt*0.95;
-      C.claySlab(c, cx - tw/2, cy - hgt/2, tw, hgt, hgt/2, col, {lift:3, k:0.55, rim:0.4});
+      C.claySlab(c, cx - tw/2, cy - hgt/2, tw, hgt, hgt/2, col, {lift:3, k:0.55, rim:0.4, pill:1});
       c.fillStyle = 'rgba(0,0,0,.18)'; c.textAlign = 'center'; c.textBaseline = 'middle';
       c.fillText(txt, cx, cy + 2);
       c.fillStyle = '#ffffff'; c.fillText(txt, cx, cy + 0.5);
@@ -19004,6 +19147,22 @@ window.SyrupLogic = (function(){
     }
     var ROOF0 = 1.22, ROOFT = 0.45;
     function roofK(){ return S.winT >= 0 ? C.easeInOut(C.clamp((S.winT - ROOF0)/ROOFT, 0, 1)) : 0; }
+    /* (v82) Once it is shut, the camera pulls back: the truck shrinks onto the street, the street around it comes into
+       view (the picture repeated, every other copy mirrored, so it runs on without a seam), and then it drives off up
+       the road, small. */
+    var Z0 = 1.75, ZT = 0.75, ZBG = 0.7, ZTRUCK = 0.24, ROADX = 672, DRIVE0 = 2.65;   // ROADX: the middle of the road lane in the street picture
+    function zoomK(){ return S.winT >= 0 ? C.easeInOut(C.clamp((S.winT - Z0)/ZT, 0, 1)) : 0; }
+    function worldBg(c, z, pvx, pvy){
+      var bg = img('mv_bg'); if(!bg) return;
+      var BW = 1080*G.bs, BH = 1920*G.bs, L = pvx - pvx/z, R2 = pvx + (G.W - pvx)/z, T0 = pvy - pvy/z, B0 = pvy + (G.H - pvy)/z;
+      for(var j = Math.floor((T0 - G.by)/BH); j <= Math.floor((B0 - G.by)/BH); j++){
+        for(var i = Math.floor((L - G.bx)/BW); i <= Math.floor((R2 - G.bx)/BW); i++){
+          var x = G.bx + i*BW, y = G.by + j*BH, fx = i % 2 !== 0, fy = j % 2 !== 0;
+          c.save(); c.translate(x + (fx ? BW : 0), y + (fy ? BH : 0)); c.scale(fx ? -1 : 1, fy ? -1 : 1);
+          c.drawImage(bg, 0, 0, BW + 1, BH + 1); c.restore();
+        }
+      }
+    }
     /* The back: the doors folded along the sides swing round (they shorten toward their hinges as they turn),
        then the shut doors close across the back from their hinges, and at the end the roof slides on. */
     function drawBack(c){
@@ -19036,9 +19195,14 @@ window.SyrupLogic = (function(){
     }
     function draw(c){
       // (v73) the truck without its back doors, and the doors drawn on their own, so they can swing shut
-      var tr = img('mv_tk_open'), dy = -S.drive*G.H, jx = 0, jy = 0;
+      var tr = img('mv_tk_open'), dy = -S.drive*G.H, jx = 0, jy = 0, zk = zoomK(), pvx = G.W/2, pvy = G.ty + G.th*0.55;
+      if(zk > 0){
+        var zb = 1 - (1 - ZBG)*zk, zt = 1 - (1 - ZTRUCK)*zk, rx = pvx + (G.bx + ROADX*G.bs - pvx)*zb;
+        c.save(); c.translate(pvx, pvy); c.scale(zb, zb); c.translate(-pvx, -pvy); worldBg(c, zb, pvx, pvy); c.restore();   // the street, a little farther away
+        c.save(); c.translate(pvx + (rx - pvx)*zk, pvy); c.scale(zt, zt); c.translate(-pvx, -pvy);                      // the truck, much smaller, into its lane
+      }
       if(S.shakeT > 0){ jx = (Math.random() - .5)*S.shakeT*20; jy = (Math.random() - .5)*S.shakeT*14; }     // a heavy piece jolts the truck
-      if(S.winT > 1.85 && S.winT < 2.2) jy += Math.sin(S.time*60)*1.5;                                         // the engine starts
+      if(S.winT > 2.45 && S.winT < 2.8) jy += Math.sin(S.time*60)*1.5;                                         // the engine starts
       c.save(); c.translate(jx, dy + jy);
       if(tr) drawTele(c, tr);
       else { c.fillStyle = '#efe8dc'; c.fillRect(G.gx - 10, G.gy - 10, G.c*P.cols + 20, G.c*P.rows + 20); }
@@ -19075,8 +19239,13 @@ window.SyrupLogic = (function(){
         c.beginPath(); c.arc(d.x, d.y, d.r*(0.6 + u), 0, 6.283); c.fill(); });
       c.restore();
       // exhaust as the truck pulls away
-      S.smoke.forEach(function(d){ var u = d.t/d.T; c.fillStyle = 'rgba(150,150,150,' + (0.45*(1 - u)).toFixed(3) + ')';
-        c.beginPath(); c.arc(d.x, d.y, d.r*(0.5 + u*1.6), 0, 6.283); c.fill(); });
+      S.smoke.forEach(function(d){ var u = d.t/d.T; C.smoke(c, d.x, d.y, d.r*(1.1 + u*2.8), 0.8*(1 - u)*Math.min(1, u*6 + 0.3), d.t*0.8 + d.r, true); });
+      if(zk > 0){
+        c.restore();
+        var vg = c.createRadialGradient(G.W/2, G.H*0.5, Math.min(G.W, G.H)*0.35, G.W/2, G.H*0.5, Math.max(G.W, G.H)*0.75);   // a soft frame as the view widens
+        vg.addColorStop(0, 'rgba(30,24,30,0)'); vg.addColorStop(1, 'rgba(30,24,30,' + (0.3*zk).toFixed(3) + ')');
+        c.fillStyle = vg; c.fillRect(0, 0, G.W, G.H);
+      }
       // the curb: everything still waiting, each in its own place. (v75) It slides in once the doors are
       // open, and slides away at the end, so the doors are seen opening and shutting.
       var cOff = curbOff(); c.save(); c.translate(0, cOff);
@@ -19128,8 +19297,8 @@ window.SyrupLogic = (function(){
       if(S.openT >= 0){ var wasO = S.openT; S.openT += dt; if(wasO < 0.2 && S.openT >= 0.2) sound('turn', .35, 0.8); }
       if(S.shakeT > 0) S.shakeT -= dt;
       S.dust.forEach(function(d){ d.t += dt; d.x += d.vx*dt; d.y += d.vy*dt; d.vx *= 0.9; d.vy *= 0.9; }); S.dust = S.dust.filter(function(d){ return d.t < d.T; });
-      if(S.drive > 0 && S.drive < 1.1 && Math.random() < 0.7){ var ty = G.ty + G.th - 6 - S.drive*G.H;
-        S.smoke.push({x:G.W/2 + (Math.random() - .5)*G.tw*0.3, y:ty, vx:(Math.random() - .5)*30, vy:40 + Math.random()*40, r:6 + Math.random()*6, t:0, T:0.9}); }
+      if(S.drive > 0 && S.drive < 7 && Math.random() < 0.7){ var ty = G.ty + G.th - 6 - S.drive*G.H;
+        S.smoke.push({x:G.W/2 + (Math.random() - .5)*G.tw*0.3, y:ty, vx:(Math.random() - .5)*30, vy:40 + Math.random()*40, r:G.tw*(0.05 + Math.random()*0.04), t:0, T:1.1}); }
       S.smoke.forEach(function(d){ d.t += dt; d.x += d.vx*dt; d.y += d.vy*dt; }); S.smoke = S.smoke.filter(function(d){ return d.t < d.T; });
       S.pieces.forEach(function(p){ var d = p.r - p.vis; if(Math.abs(d) > 0.001) p.vis += d*Math.min(1, dt*14); else p.vis = p.r; });
       for(var k in S.bounce){ S.bounce[k] -= dt; if(S.bounce[k] <= 0) delete S.bounce[k]; }
@@ -19145,9 +19314,9 @@ window.SyrupLogic = (function(){
         if(was < tr2 && S.winT >= tr2){ sound('thud_heavy', .7, 1.05); sound('ratchet', .45, 1.3); C.haptic([16, 30, 10]); S.shakeT = Math.max(S.shakeT, 0.18); seamPuff(); }   // the right one, latched
         if(was < ROOF0 && S.winT >= ROOF0) sound('scrape', .4, 0.75);                      // (v77) the roof slides on
         if(was < ROOF0 + ROOFT && S.winT >= ROOF0 + ROOFT){ sound('thud', .55, 0.9); C.haptic(12); S.shakeT = Math.max(S.shakeT, 0.1); }
-        if(was < 1.85 && S.winT >= 1.85) sound('truck', .75, 1);                           // a beat, then the engine
-        if(S.winT > 2.05) S.drive = Math.min(1.2, Math.pow(S.winT - 2.05, 2)*1.4);    // the truck drives off
-        if(S.winT > 3.25){ S.winT = -1; inst.status = 'won';
+        if(was < 2.45 && S.winT >= 2.45) sound('truck', .75, 1);                           // a beat, then the engine
+        if(S.winT > DRIVE0) S.drive = Math.min(8, Math.pow(S.winT - DRIVE0, 2)*2.4);   // the truck drives off up the road, small
+        if(S.winT > 4.35){ S.winT = -1; inst.status = 'won';
           inst.result = {stars:S.takeBacks === 0 ? 3 : S.takeBacks <= 3 ? 2 : 1, coins:S.earned}; api.refresh(); }
       }
     }
@@ -19694,7 +19863,7 @@ window.SyrupLogic = (function(){
   function kindOf(code){ return code % 3; }
   function topOf(code){ return Math.floor(code/3); }
   function img(n){ return C.uiImg(n); }
-  function preload(){ ['bk_bg', 'bk_bg_summer', 'bk_bg_fall', 'bk_bg_night', 'bk_dough', 'bk_ring', 'bk_boiled', 'bk_burnt', 'bk_board', 'bk_pot', 'bk_basket_art', 'bk_basket_empty', 'bk_bag', 'bk_tub_cream', 'bk_tub_salmon', 'bk_half_cream', 'bk_half_salmon'].concat(RAW, BAKED, TRAYS).forEach(img); }
+  function preload(){ ['bk_tray', 'pill_cream', 'pill_orange', 'pill_white', 'bk_bg', 'bk_bg_summer', 'bk_bg_fall', 'bk_bg_night', 'bk_dough', 'bk_ring', 'bk_boiled', 'bk_burnt', 'bk_board', 'bk_pot', 'bk_basket_art', 'bk_basket_empty', 'bk_bag', 'bk_tub_cream', 'bk_tub_salmon', 'bk_half_cream', 'bk_half_salmon'].concat(RAW, BAKED, TRAYS).forEach(img); }
   // v65: the game's own sounds (C.snd plays from Détour's sound pack); the old tone if it has not arrived yet
   function sound(n, v, r, fb){ if(!(C.snd && C.snd(n, v, r)) && fb) fb(); }
   function mulberry32(a){
@@ -19914,13 +20083,16 @@ window.SyrupLogic = (function(){
         else if(ob && ob.t >= P.bake && ob.t < P.bake + P.burn) S.drag = {kind:'baked', i:w.i, k:ob.k, sx:x, sy:y, x:x, y:y, moved:false};
         // (v76) everything else can be dragged too: the dough (rolled by dragging it out), a spread tub onto a golden bagel,
         // a seed tray onto a boiled bagel
-        else if(w && (w.a === 'dough' || (w.a === 'board' && !S.rings))) S.drag = {kind:'dough', sx:x, sy:y, x:x, y:y, moved:false};
+        else if(w && (w.a === 'dough' || (w.a === 'board' && !S.rings))){ S.press = {t:0, x:x, y:y, made:0}; sound('dough', .25, 1.3); }   // (v82) press and hold to roll a ring
         else if(w && w.a === 'tub') S.drag = {kind:'tub', t:w.t, sx:x, sy:y, x:x, y:y, moved:false};
         else if(w && w.a === 'tray') S.drag = {kind:'tray', k:w.k, sx:x, sy:y, x:x, y:y, moved:false};
         S.downAt = w; return;
       }
-      if(kind === 'move'){ if(S.drag){ S.drag.x = x; S.drag.y = y; if(Math.hypot(x - S.drag.sx, y - S.drag.sy) > 12) S.drag.moved = true; } return; }
+      if(kind === 'move'){ if(S.drag){ S.drag.x = x; S.drag.y = y; if(Math.hypot(x - S.drag.sx, y - S.drag.sy) > 12) S.drag.moved = true; }
+        if(S.press && Math.hypot(x - S.press.x, y - S.press.y) > 40) S.press = null; return; }
       if(kind !== 'up') return;
+      var pr = S.press; S.press = null;
+      if(pr){ S.downAt = null; if(!pr.made) say('bkHold'); api.refresh(); return; }       // let go: a quick tap only reminds to hold
       var d = S.drag; S.drag = null;
       if(d && d.moved){                                                     // dropped somewhere
         var t = what(x, y);
@@ -20025,7 +20197,7 @@ window.SyrupLogic = (function(){
         if(tim){                                                          // Don's tub and plate (sheet 64), with the name under it
           obj(c, t === 1 ? 'bk_tub_cream' : 'bk_tub_salmon', p.x, p.y - R2*0.15, R2*2.1, {scale:sc, lift:over ? 10 : 5});
           c.save(); c.font = '700 ' + Math.round(Math.max(10, R2*0.32)) + 'px "Fredoka", sans-serif'; var nm2 = t === 1 ? C.t('bkCream') : C.t('bkSalmon'), nw2 = c.measureText(nm2).width + 14;
-          C.claySlab(c, p.x - nw2/2, p.y + R2*0.62, nw2, 17, 8.5, t === 1 ? '#7fb8d8' : '#e48d72', {lift:2, k:0.5, rim:0.35});
+          C.claySlab(c, p.x - nw2/2, p.y + R2*0.62, nw2, 17, 8.5, t === 1 ? '#7fb8d8' : '#e48d72', {lift:2, k:0.5, rim:0.35, pill:1});
           c.fillStyle = '#fffaf0'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(nm2, p.x, p.y + R2*0.62 + 9); c.restore();
         } else {
         c.save(); c.translate(p.x, p.y); c.scale(sc, sc);
@@ -20061,8 +20233,8 @@ window.SyrupLogic = (function(){
         var x = x0 + i*(w + gap), on = i === act, pu = on ? 1 + 0.05*Math.sin(S.time*6) : 1;
         c.save(); c.translate(x + w/2, y + h/2); c.scale(pu, pu);
         c.globalAlpha = on ? 1 : 0.9;
-        C.claySlab(c, -w/2, -h/2, w, h, 14, on ? '#f0902a' : '#fff6e6', {lift:on ? 3 : 1, k:0.5, rim:0.4});
-        c.fillStyle = on ? '#fffaf0' : '#7a5638'; C.fitText(c, (i + 1) + ' ' + C.t(keys[i]), 0, 1, w - 8);
+        C.claySlab(c, -w/2, -h/2, w, h, 14, on ? '#f4b486' : '#ebdcc4', {lift:on ? 3 : 2, k:0.5, rim:0.4, pill:1});
+        c.fillStyle = on ? '#5a2e0c' : '#7a5638'; C.fitText(c, (i + 1) + ' ' + C.t(keys[i]), 0, 1, w - 8);
         c.restore();
         if(i < n2 - 1){ c.fillStyle = 'rgba(120,80,40,.35)'; c.beginPath(); c.moveTo(x + w + 0.5, y + h/2 - 3); c.lineTo(x + w + gap - 0.5, y + h/2); c.lineTo(x + w + 0.5, y + h/2 + 3); c.fill(); }
       }
@@ -20078,9 +20250,10 @@ window.SyrupLogic = (function(){
       c.beginPath(); c.moveTo(mx - hw, base); c.lineTo(mx - hw, top + hw*0.85); c.quadraticCurveTo(mx - hw, top, mx, top);
       c.quadraticCurveTo(mx + hw, top, mx + hw, top + hw*0.85); c.lineTo(mx + hw, base); c.closePath(); c.clip();
       c.globalCompositeOperation = 'lighter';
+      var fz = 1 + 0.38*(S.flare || 0);                                   // (v82) the fire breathes: now and then a log catches and it flares up
       for(i = 0; i < 7; i++){
         var fx = mx + (-60 + i*20)*s*k + Math.sin(t*2.1 + i)*4*s*k, fb = G.by + F.fb*s;
-        var hg = (52 + 48*Math.abs(Math.sin(i*1.7 + 0.4)))*s*k*(0.72 + 0.22*Math.sin(t*(5.5 + i*0.8) + i*2.1) + 0.08*Math.sin(t*17 + i*3));
+        var hg = fz*(52 + 48*Math.abs(Math.sin(i*1.7 + 0.4)))*s*k*(0.72 + 0.22*Math.sin(t*(5.5 + i*0.8) + i*2.1) + 0.08*Math.sin(t*17 + i*3));
         var wd = (13 + 5*((i*7) % 3))*s*k, sw = Math.sin(t*3.1 + i*1.3)*8*s*k;
         c.beginPath(); c.moveTo(fx - wd, fb);
         c.bezierCurveTo(fx - wd, fb - hg*0.45, fx + sw*0.3 - wd*0.5, fb - hg*0.72, fx + sw, fb - hg);
@@ -20088,18 +20261,44 @@ window.SyrupLogic = (function(){
         var g = c.createLinearGradient(0, fb, 0, fb - hg);
         g.addColorStop(0, 'rgba(255,190,80,.42)'); g.addColorStop(0.45, 'rgba(255,120,30,.30)'); g.addColorStop(1, 'rgba(255,70,20,0)');
         c.fillStyle = g; c.fill();
+        if(i % 2 === 0){                                                   // a hot yellow core in every other tongue
+          var hc = hg*0.55, wc = wd*0.55;
+          c.beginPath(); c.moveTo(fx - wc, fb); c.quadraticCurveTo(fx - wc, fb - hc*0.6, fx + sw*0.5, fb - hc); c.quadraticCurveTo(fx + wc, fb - hc*0.6, fx + wc, fb); c.closePath();
+          var g2 = c.createLinearGradient(0, fb, 0, fb - hc); g2.addColorStop(0, 'rgba(255,236,150,.4)'); g2.addColorStop(1, 'rgba(255,200,90,0)');
+          c.fillStyle = g2; c.fill();
+        }
+      }
+      for(i = 0; i < 3; i++){                                              // little flame licks that break off the top and vanish
+        var lp = (t*1.3 + i*0.37) % 1, lx = mx + Math.sin(i*2.7 + Math.floor(t*1.3 + i*0.37)*1.9)*hw*0.45, ly = G.by + F.fb*s - (70 + lp*60)*s*k*fz, lr = (9 - lp*6)*s*k;
+        c.fillStyle = 'rgba(255,140,50,' + (0.35*(1 - lp)).toFixed(3) + ')';
+        c.beginPath(); c.ellipse(lx + Math.sin(t*6 + i)*3, ly, lr*0.6, lr, 0, 0, 6.283); c.fill();
       }
       c.restore();
     }
-    function steam(c, x, y, w, seed){
+    function steam(c, x, y, w, seed){                                    // (v82) soft puffs of steam that rise, drift, swell and fade
       var t = S.time;
-      c.save(); c.lineCap = 'round';
-      for(var i = 0; i < 3; i++){
-        var ph = (t*0.55 + seed*0.37 + i/3) % 1, sx = x + (i - 1)*w*0.18, sy = y - w*0.15 - ph*w*0.75;
-        c.strokeStyle = 'rgba(255,255,255,' + (0.42*Math.sin(Math.PI*ph)).toFixed(3) + ')'; c.lineWidth = Math.max(2, w*0.07*(1 - ph*0.4));
-        c.beginPath(); c.moveTo(sx, sy + w*0.18);
-        c.bezierCurveTo(sx + w*0.1*Math.sin(t*2 + i), sy + w*0.1, sx - w*0.1*Math.sin(t*2.3 + i), sy, sx + w*0.05*Math.sin(t*1.7 + i), sy - w*0.12); c.stroke();
+      for(var i = 0; i < 4; i++){
+        var ph = (t*0.42 + seed*0.37 + i/4) % 1, sx = x + Math.sin(t*0.9 + i*1.7 + seed)*w*0.14 + (i - 1.5)*w*0.06, sy = y - w*0.1 - ph*w*0.95;
+        C.smoke(c, sx, sy, w*(0.16 + ph*0.38), 0.55*Math.sin(Math.PI*Math.min(1, ph*1.15)), t*0.3 + i + seed);
       }
+    }
+    /* (v83) The bagels bake on Don's clay tray (bk_tray.webp, 1200 x 235, a handle at each end) set in front of
+       the fire: drawn in three parts, so the handles keep their shape and the middle stretches to hold one to four
+       bagels, on a soft shadow, warming a little while something is in the oven. */
+    function bakeTray(c){
+      var im = img('bk_tray'), a = ovenSlot(0), b = ovenSlot(P.oven - 1), x0 = a.x - G.B*1.02, x1 = b.x + G.B*1.02, w = x1 - x0, h = G.B*1.08, y0 = a.y - h*0.5 + G.B*0.12;
+      var baking = S.oven.some(function(q){ return q && q.t >= 0; });
+      c.save();
+      c.shadowColor = 'rgba(40,24,14,.32)'; c.shadowBlur = 14; c.shadowOffsetY = 8; c.shadowOffsetX = 10000;   // its shadow
+      c.fillStyle = '#000'; C.rrect(c, x0 + w*0.03 - 10000, y0 + h*0.25, w*0.94, h*0.68, h*0.3); c.fill();
+      c.shadowColor = 'transparent';
+      if(im){
+        var IW = im.naturalWidth, IH = im.naturalHeight, k = h/IH, cap = 260, dc = Math.min(cap*k, w/2), mw = Math.max(0, w - dc*2);
+        c.drawImage(im, 0, 0, cap, IH, x0, y0, dc + 0.5, h);
+        if(mw > 0) c.drawImage(im, cap, 0, IW - cap*2, IH, x0 + dc, y0, mw + 0.5, h);
+        c.drawImage(im, IW - cap, 0, cap, IH, x0 + dc + mw, y0, dc, h);
+        if(baking){ c.globalAlpha = 0.1 + 0.06*Math.sin(S.time*3); c.fillStyle = '#ff9a4a'; C.rrect(c, x0 + w*0.1, y0 + h*0.22, w*0.8, h*0.5, h*0.2); c.fill(); }
+      } else { C.claySlab(c, x0, y0 + h*0.15, w, h*0.7, h*0.3, '#b9805a', {lift:3, k:0.7, rim:0}); }
       c.restore();
     }
     function draw(c){
@@ -20107,19 +20306,25 @@ window.SyrupLogic = (function(){
       flames(c);
       // the wood fire glows and flickers in the oven's mouth, and sparks rise from it
       var F0 = fire(), fx = G.bx + F0.mx*G.bs, fy = G.by + (F0.top + F0.base)/2*G.bs, fr = F0.hw*1.9*G.bs;
-      var fl = 0.16 + 0.05*Math.sin(S.time*7.3) + 0.04*Math.sin(S.time*13.1 + 1) + 0.03*Math.sin(S.time*3.1);
+      var fl = 0.17 + 0.06*Math.sin(S.time*7.3) + 0.05*Math.sin(S.time*13.1 + 1) + 0.03*Math.sin(S.time*3.1) + 0.03*Math.sin(S.time*23.7) + 0.14*(S.flare || 0);
       c.save(); c.globalCompositeOperation = 'lighter';
       var gl = c.createRadialGradient(fx, fy, 0, fx, fy, fr); gl.addColorStop(0, 'rgba(255,150,60,' + fl.toFixed(3) + ')'); gl.addColorStop(1, 'rgba(255,120,40,0)');
       c.fillStyle = gl; c.fillRect(fx - fr, fy - fr, fr*2, fr*2);
-      S.embers.forEach(function(e){ var u = e.t/e.T; c.fillStyle = 'rgba(255,' + Math.round(200 - u*120) + ',80,' + (0.9*(1 - u)).toFixed(3) + ')';
-        c.beginPath(); c.arc(e.x, e.y, e.r*(1 - u*0.5), 0, 6.283); c.fill(); });
+      var fby = G.by + F0.base*G.bs, frw = F0.hw*2.6*G.bs;                // (v82) the firelight dances on the hearth in front of the mouth
+      c.save(); c.translate(fx, fby); c.scale(1, 0.32);
+      var gf = c.createRadialGradient(0, 0, 0, 0, 0, frw); gf.addColorStop(0, 'rgba(255,140,50,' + (fl*0.8).toFixed(3) + ')'); gf.addColorStop(1, 'rgba(255,110,40,0)');
+      c.fillStyle = gf; c.fillRect(-frw, -frw, frw*2, frw*2); c.restore();
+      S.embers.forEach(function(e){ var u = e.t/e.T, tw = 0.75 + 0.25*Math.sin(S.time*30 + e.r*9); c.fillStyle = 'rgba(255,' + Math.round(210 - u*130) + ',80,' + (0.95*(1 - u)*tw).toFixed(3) + ')';
+        c.beginPath(); c.arc(e.x, e.y, e.r*(1 - u*0.5), 0, 6.283); c.fill();
+        if(e.r > 2.2){ c.strokeStyle = c.fillStyle; c.lineWidth = e.r*0.6; c.beginPath(); c.moveTo(e.x, e.y); c.lineTo(e.x - e.vx*0.05, e.y - e.vy*0.06); c.stroke(); } });
       c.restore();
       S.flour.forEach(function(d){ var u = d.t/d.T; c.fillStyle = 'rgba(255,252,244,' + (0.7*(1 - u)).toFixed(3) + ')';
         c.beginPath(); c.arc(d.x, d.y, d.r*(0.6 + u*1.2), 0, 6.283); c.fill(); });
       // the oven's ledge: bagels baking, golden, or burning
+      bakeTray(c);
       S.oven.forEach(function(b, i){
         var p = ovenSlot(i);
-        c.save(); c.fillStyle = 'rgba(60,30,15,.18)'; c.beginPath(); c.ellipse(p.x, p.y + G.B*0.32, G.B*0.46, G.B*0.12, 0, 0, 6.283); c.fill(); c.restore();
+        c.save(); c.fillStyle = 'rgba(60,30,15,.16)'; c.beginPath(); c.ellipse(p.x, p.y + G.B*0.3, G.B*0.42, G.B*0.1, 0, 0, 6.283); c.fill(); c.restore();
         if(!b || b.t < 0) return;
         if(S.drag && S.drag.kind === 'baked' && S.drag.i === i && S.drag.moved) return;
         if(b.t >= P.bake && b.t < P.bake + P.burn) kindDot(c, b.k, p.x - G.B*0.42, p.y - G.B*0.42, 7);
@@ -20145,7 +20350,7 @@ window.SyrupLogic = (function(){
         obj(c, TRAYS[k], tp.x, tp.y, G.trW, {scale:(over2 ? 1.08 : 1)*ek, alpha:Math.min(1, ek*2), lift:over2 ? 9 : 5, warm:0.3});
         if(ek > 0.6 && P.kinds > 1){ c.save(); c.globalAlpha = Math.min(1, (ek - 0.6)*2.5); c.font = '700 12px "Fredoka", sans-serif';
           var nm = kname(k), nw = c.measureText(nm).width + 18, nx = tp.x - nw/2, ny = tp.y + G.trH*0.42;
-          C.claySlab(c, nx, ny, nw, 19, 9.5, KCOL[k], {lift:2, k:0.5, rim:0.35});
+          C.claySlab(c, nx, ny, nw, 19, 9.5, KCOL[k], {lift:2, k:0.5, rim:0.35, pill:1});
           c.fillStyle = '#fffaf0'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(nm, tp.x, ny + 10); c.restore(); }
         if(needKind(need, k) > 0){ c.save(); c.font = '700 12px "Fredoka", sans-serif'; var lab = '×' + needKind(need, k), lw = c.measureText(lab).width + 12;
           c.fillStyle = 'rgba(255,250,240,.92)'; C.rrect(c, tp.x + G.trW*0.5 - lw, tp.y - G.trH*0.62, lw, 18, 9); c.fill();
@@ -20158,9 +20363,8 @@ window.SyrupLogic = (function(){
       obj(c, 'bk_pot', G.potX, G.potY, G.potW, {scale:ep, alpha:Math.min(1, ep*2), lift:12, warm:0.35});
       obj(c, img('bk_basket_art') ? 'bk_basket_art' : img('bk_basket_empty') ? 'bk_basket_empty' : 'bk_basket', G.bkX, G.potY, G.bkW, {scale:eb, alpha:Math.min(1, eb*2), lift:10});   // (v75) empty at the start (Don's sheet 64)
       if(S.pot.some(Boolean) || Math.sin(S.time*0.7) > 0.3){                       // steam off the honey water
-        S.wisp.forEach(function(w){ var u = (S.time*0.35 + w.ph) % 1;
-          c.fillStyle = 'rgba(255,255,255,' + (0.16*Math.sin(u*Math.PI)).toFixed(3) + ')';
-          c.beginPath(); c.arc(G.potX + w.dx*G.potW + Math.sin(u*6 + w.ph*9)*8, G.potY - G.potH*0.3 - u*G.potH*0.9, 6 + u*12, 0, 6.283); c.fill(); }); }
+        S.wisp.forEach(function(w){ var u = (S.time*0.35 + w.ph) % 1;              // (v82) real steam puffs
+          C.smoke(c, G.potX + w.dx*G.potW + Math.sin(u*5 + w.ph*9)*10, G.potY - G.potH*0.3 - u*G.potH*1.0, G.potW*(0.1 + u*0.2), 0.42*Math.sin(u*Math.PI), u*2 + w.ph*6); }); }
       S.pot.forEach(function(b, i){
         if(!b || b.t < 0) return; if(S.drag && S.drag.kind === 'boiled' && S.drag.i === i && S.drag.moved) return;
         var p = potSlot(i), bob = Math.sin(S.time*5 + i*2)*2.5, boiled = b.t >= BOIL;
@@ -20173,8 +20377,17 @@ window.SyrupLogic = (function(){
       // the board: the dough and the rings rolled from it
       var ed = C.easeOutBack(C.clamp((S.intro - 0.55)/0.4, 0, 1));
       obj(c, 'bk_board', G.bdX, G.boardY, G.bdW, {scale:ed, alpha:Math.min(1, ed*2), lift:5});
-      var dp = doughPos(), dh = S.doughHop > 0 ? Math.sin(S.doughHop/0.25*Math.PI)*0.12 : 0;
-      obj(c, 'bk_dough', dp.x, dp.y, G.B*1.25, {scale:(1 + dh)*ed, alpha:Math.min(1, ed*2), lift:6});
+      var dp = doughPos(), dh = S.doughHop > 0 ? Math.sin(S.doughHop/0.25*Math.PI)*0.12 : 0, pk = S.press ? S.press.t/HOLD : 0;
+      // (v82) pressed: the dough squashes under the finger, and a ring of dough fills round it until a bagel is rolled
+      obj(c, 'bk_dough', dp.x, dp.y, G.B*1.25, {scale:(1 + dh - 0.07*Math.sin(pk*Math.PI))*ed, alpha:Math.min(1, ed*2), lift:6 - pk*3});
+      if(S.press){
+        var rr = G.B*0.78;
+        c.save(); c.lineCap = 'round';
+        c.strokeStyle = 'rgba(90,60,30,.25)'; c.lineWidth = 9; c.beginPath(); c.arc(dp.x, dp.y, rr, 0, 6.283); c.stroke();
+        c.strokeStyle = '#f2d8a8'; c.lineWidth = 7; c.beginPath(); c.arc(dp.x, dp.y, rr, -Math.PI/2, -Math.PI/2 + pk*6.283); c.stroke();
+        c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 2; c.beginPath(); c.arc(dp.x - 1, dp.y - 2, rr, -Math.PI/2, -Math.PI/2 + pk*6.283); c.stroke();
+        c.restore();
+      }
       if(hintOn && S.hint.a === 'dough') glow(c, dp.x, dp.y, G.B*0.75);
       for(var r = 0; r < S.rings; r++){ var rp = ringSlot(r); if(S.drag && S.drag.kind === 'ring' && S.drag.moved && r === S.rings - 1) continue; obj(c, 'bk_ring', rp.x, rp.y, G.B*0.95, {lift:3}); if(hintOn && S.hint.a === 'boil' && r === S.rings - 1) glow(c, rp.x, rp.y, G.B*0.6); }
       if(P.tops) drawTubs(c);
@@ -20243,10 +20456,17 @@ window.SyrupLogic = (function(){
     function float(x, y, text, col, size){ S.floats.push({x:x, y:y, text:text, color:col, size:size, t:0, T:1.1}); }
 
     /* ---------- time ---------- */
+    var HOLD = 0.55;
     function update(dt){
+      if(S.press && !S.over){                                             // (v82) the dough is being pressed: a ring each HOLD seconds
+        S.press.t += dt;
+        if(S.press.t >= HOLD){ S.press.t = 0; S.press.made++; dough(); C.haptic && C.haptic(10); api.refresh(); }
+      }
       S.time += dt; S.intro += dt;
-      if(Math.random() < dt*5){ var F1 = fire(), ex = G.bx + F1.mx*G.bs, ey = G.by + (F1.top + F1.hw*0.4)*G.bs;           // sparks from the fire
-        S.embers.push({x:ex + (Math.random() - .5)*F1.hw*1.3*G.bs, y:ey, vx:(Math.random() - .5)*14, vy:-30 - Math.random()*40, r:1.2 + Math.random()*1.6, t:0, T:1 + Math.random()*0.8}); }
+      S.flare = Math.max(0, (S.flare || 0) - dt*1.6); S.flareAt = (S.flareAt == null ? 1.5 : S.flareAt) - dt;
+      var burst = 0; if(S.flareAt <= 0){ S.flare = 1; S.flareAt = 2.2 + Math.random()*3.5; burst = 5 + Math.floor(Math.random()*5); }
+      for(var eb2 = 0; eb2 < burst + (Math.random() < dt*7 ? 1 : 0); eb2++){ var F1 = fire(), ex = G.bx + F1.mx*G.bs, ey = G.by + (F1.top + F1.hw*0.4)*G.bs;           // sparks from the fire, a shower when it flares
+        S.embers.push({x:ex + (Math.random() - .5)*F1.hw*1.3*G.bs, y:ey, vx:(Math.random() - .5)*(burst ? 40 : 14), vy:-30 - Math.random()*(burst ? 80 : 40), r:1.2 + Math.random()*(burst ? 2.2 : 1.6), t:0, T:1 + Math.random()*0.8}); }
       S.embers.forEach(function(e){ e.t += dt; e.x += (e.vx + Math.sin(S.time*5 + e.y*0.1)*10)*dt; e.y += e.vy*dt; }); S.embers = S.embers.filter(function(e){ return e.t < e.T; });
       S.flour.forEach(function(d){ d.t += dt; d.x += d.vx*dt; d.y += d.vy*dt; d.vx *= 0.92; d.vy = d.vy*0.92 - 6*dt; }); S.flour = S.flour.filter(function(d){ return d.t < d.T; });
       if(S.hintT > 0) S.hintT -= dt;
@@ -20338,7 +20558,7 @@ window.SyrupLogic = (function(){
         if(s6 >= 0){ var cr6 = cardRect(s6); to6 = {x:cr6.x + cr6.w*0.6, y:cr6.y + cr6.h*0.5}; } else to6 = {x:G.bkX, y:G.potY};
         return {x:o6.x, y:o6.y, drag:true, x2:to6.x, y2:to6.y};
       }
-      if(m.a === 'dough'){ var d6 = doughPos(); return {x:d6.x, y:d6.y, drag:true, x2:d6.x + G.B*1.3, y2:d6.y - G.B*0.2}; }
+      if(m.a === 'dough'){ var d6 = doughPos(); return {x:d6.x, y:d6.y, hold:HOLD + 0.1}; }
       if(m.a === 'boil'){ var r6 = ringSlot(S.rings - 1); return {x:r6.x, y:r6.y, drag:true, x2:G.potX, y2:G.potY}; }
       if(m.a === 'top'){ var o5 = ovenSlot(m.i), t5 = tubPos(m.t); return {x:o5.x, y:o5.y, drag:true, x2:t5.x, y2:t5.y}; }
       if(m.a === 'boil') return ringSlot(S.rings - 1);
@@ -20351,7 +20571,7 @@ window.SyrupLogic = (function(){
     inst.coachMove = function(){
       var mv = inst.nextMove(); if(!mv || !G) return null;
       var w = inst.where(mv), txt = C.t(mv.a === 'dough' ? 'coBagelDough' : mv.a === 'boil' ? 'coBagelBoil' : mv.a === 'seed' ? 'coBagelSeed' : mv.a === 'top' ? 'coBagelSpread' : 'coBagelServe');
-      return w.drag ? {kind:'drag', x:w.x, y:w.y, x2:w.x2, y2:w.y2, r:G.B*0.55, text:txt} : {kind:'tap', x:w.x, y:w.y, r:G.B*0.6, text:txt};
+      return w.drag ? {kind:'drag', x:w.x, y:w.y, x2:w.x2, y2:w.y2, r:G.B*0.55, text:txt} : w.hold ? {kind:'hold', x:w.x, y:w.y, r:G.B*0.6, text:txt} : {kind:'tap', x:w.x, y:w.y, r:G.B*0.6, text:txt};
     };
     return inst;
   }
@@ -20920,17 +21140,16 @@ window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,11
     x = Math.min(0, Math.max(W - w, x)); y = Math.min(0, Math.max(H - h, y));
     return {x:x, y:y, w:w, h:h, s:s};
   }
-  function steam(c, r, pts, tt, a){
+  function steam(c, r, pts, tt, a){                                       // (v82) soft rising puffs
     pts.forEach(function(p, j){
       var bx = r.x + p[0]*r.w, by = r.y + p[1]*r.h, u = r.s*120;
-      for(var i = 0; i < 3; i++){
-        var ph = (tt*0.45 + i/3 + j*0.17) % 1, sx = bx + (i - 1)*u*0.12, sy = by - ph*u*0.9;
-        c.strokeStyle = 'rgba(255,255,255,' + (0.38*a*Math.sin(Math.PI*ph)).toFixed(3) + ')'; c.lineWidth = Math.max(3, u*0.06*(1 - ph*0.4)); c.lineCap = 'round';
-        c.beginPath(); c.moveTo(sx, sy + u*0.22);
-        c.bezierCurveTo(sx + u*0.12*Math.sin(tt*1.6 + i), sy + u*0.12, sx - u*0.12*Math.sin(tt*1.9 + i), sy, sx + u*0.06*Math.sin(tt*1.3 + i), sy - u*0.14); c.stroke();
+      for(var i = 0; i < 4; i++){
+        var ph = (tt*0.35 + i/4 + j*0.17) % 1, sx = bx + Math.sin(tt*0.8 + i*1.9 + j)*u*0.12, sy = by - ph*u*1.1;
+        C.smoke(c, sx, sy, u*(0.14 + ph*0.34), 0.5*a*Math.sin(Math.PI*Math.min(1, ph*1.15)), tt*0.25 + i + j);
       }
     });
   }
+
   function caption(c, W, H, lines, k){
     if(k <= 0) return;
     var e = C.easeOutBack(Math.min(1, k)), y = H - 132 + (1 - e)*40, pw = Math.min(W - 36, 360), px = (W - pw)/2;
@@ -21001,16 +21220,85 @@ window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,11
   }
   function finish(){
     if(!root) return;
+    if(root.className === 'album'){ closeAlbum(); return; }
     cancelAnimationFrame(raf);
     window.removeEventListener('resize', size);
     var r = root; root = null; r.classList.add('gone');
     setTimeout(function(){ if(r.parentNode) r.parentNode.removeChild(r); }, 420);
-    if(C.setAmbience) C.setAmbience(null);
+    if(C.setAmbience && !pc) C.setAmbience(null);
     var d = onDone; onDone = null; if(d) d();
   }
+  /* (v82) Taste of Montréal. postcard(i): dish i on its own, the same slow drift, warm light and steam as the
+     film, a clay tag "Taste of Montréal · n/6" on top, its caption below, and a button to carry on.
+     album(n): the six dishes as clay cards, the first n earned (tap one to see its postcard again), the rest
+     waiting behind a padlock with the chapter that earns them. */
+  var ALB = {en:'Taste of Montréal', fr:'Saveurs de Montréal'};
+  var pc = null;
+  function T(k, n){ var v = C.t ? C.t(k) : k; return n != null ? String(v).replace('{n}', n) : v; }
+  function postcard(i, done){
+    if(root || pc) return;
+    var s = SHOTS[i]; if(!s) return;
+    pic(s.img);
+    pc = {i:i, t:0, done:done || null};
+    root = document.createElement('div'); root.id = 'film'; root.className = 'postcard'; root.setAttribute('role', 'dialog');
+    cv = document.createElement('canvas'); root.appendChild(cv);
+    var b = document.createElement('button'); b.className = 'film-go'; b.type = 'button'; b.textContent = T('dishGo');
+    b.addEventListener('click', function(e){ e.stopPropagation(); C.sfx.tap && C.sfx.tap(); finish(); });
+    root.appendChild(b);
+    document.body.appendChild(root); ctx = cv.getContext('2d'); size(); window.addEventListener('resize', size);
+    calm = !!(C.save.calm || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches));
+    if(C.snd){ C.snd('happy', 0.6, 1); setTimeout(function(){ if(pc) C.snd(s.fx, 0.5, 1); }, 500); }
+    C.haptic && C.haptic(14);
+    last = 0; onDone = function(){ var d = pc && pc.done; pc = null; if(d) d(); };
+    raf = requestAnimationFrame(pcLoop);
+  }
+  function pcLoop(now){
+    var dt = last ? Math.min(0.05, (now - last)/1000) : 0; last = now; if(!pc) return;
+    pc.t += dt; drawCard(); raf = requestAnimationFrame(pcLoop);
+  }
+  function drawCard(){
+    var W = window.innerWidth, H = window.innerHeight, c = ctx, s = SHOTS[pc.i], im = pic(s.img), t = pc.t;
+    c.fillStyle = '#20130c'; c.fillRect(0, 0, W, H);
+    if(im){
+      var z = calm ? 1.03 : 1.03 + 0.05*Math.min(1, t/8), r = cover(im, W, H, z, s.focus), a = Math.min(1, t/0.5);
+      c.save(); c.globalAlpha = a; c.drawImage(im, r.x, r.y, r.w, r.h); if(s.steam.length) steam(c, r, s.steam, t, 1); c.restore();
+    }
+    grade(c, W, H, 1);
+    var k = C.clamp((t - 0.25)/0.5, 0, 1), e = C.easeOutBack(k), L = lang();
+    if(k > 0){                                                            // the tag on top
+      var tw = Math.min(W - 40, 300), tx = (W - tw)/2, ty = 34 + (1 - e)*-30 + (window.visualViewport ? 0 : 0);
+      c.save(); c.globalAlpha = k;
+      C.claySlab(c, tx, ty, tw, 64, 22, '#fbefe2', {lift:6, k:0.8, rim:0});
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillStyle = '#b4532f'; c.font = '700 13px "Poppins Text", sans-serif'; C.fitText(c, ALB[L] + ' · ' + (pc.i + 1) + '/' + SHOTS.length, W/2, ty + 20, tw - 24);
+      c.fillStyle = '#4a3428'; c.font = '19px "Fredoka", "Poppins Text", sans-serif'; C.fitText(c, T('dishNew'), W/2, ty + 43, tw - 24);
+      c.restore();
+    }
+    caption(c, W, H - 64, s[L], C.clamp((t - 0.6)/0.45, 0, 1));
+  }
+  function album(n){
+    if(root || pc) return;
+    preload();
+    root = document.createElement('div'); root.id = 'film'; root.className = 'album'; root.setAttribute('role', 'dialog');
+    var L = lang(), h = '<div class="alb-card"><h2>' + ALB[L] + '</h2><div class="alb-grid">';
+    SHOTS.forEach(function(s, i){
+      var got = i < n;
+      h += '<button type="button" class="alb-dish' + (got ? '' : ' locked') + '" data-i="' + i + '"' + (got ? '' : ' disabled') + '>' +
+           '<span class="alb-pic" style="background-image:url(assets/ui/' + s.img + '.webp)"></span>' +
+           '<span class="alb-name">' + (got ? s[L][0] : T('dishChapter', i + 1)) + '</span></button>';
+    });
+    h += '</div><button type="button" class="btn alb-done">' + T('albumDone') + '</button></div>';
+    root.innerHTML = h; document.body.appendChild(root);
+    root.querySelector('.alb-done').addEventListener('click', function(){ C.sfx.tap && C.sfx.tap(); closeAlbum(); });
+    Array.prototype.forEach.call(root.querySelectorAll('.alb-dish:not(.locked)'), function(b){
+      b.addEventListener('click', function(){ var i = +b.getAttribute('data-i'); C.sfx.tap && C.sfx.tap(); closeAlbum(); postcard(i, function(){ album(n); }); });
+    });
+  }
+  function closeAlbum(){ if(!root) return; var r = root; root = null; if(r.parentNode) r.parentNode.removeChild(r); }
   window.DetourFilm = {
+    postcard:postcard, album:album,
     preload:preload,
-    playing:function(){ return !!root; },
+    playing:function(){ return !!root || !!pc; },
     play:function(done){
       if(root) return;
       preload(); onDone = done || null; t = 0; last = 0; fired = {}; calm = !!(C.save.calm || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches));
@@ -21223,7 +21511,7 @@ window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,11
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 81;
+  var APP_VERSION = 83;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -21578,8 +21866,8 @@ window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,11
     var m = coach.mv; if(!m) return;
     var a = Math.min(1, coach.t*3), sc = Math.max(0.8, Math.min(1.05, G.W/400));
     c.save(); c.globalAlpha = a;
-    var pts = m.path || (m.kind === 'tap' ? [{x:m.x, y:m.y}] : [{x:m.x, y:m.y}, {x:m.x2, y:m.y2}]);
-    var p0 = pts[0], pe = pts[pts.length - 1], per = m.kind === 'tap' ? 1.1 : m.kind === 'swipe' ? 1.2 : 1.8;
+    var pts = m.path || (m.kind === 'tap' || m.kind === 'hold' ? [{x:m.x, y:m.y}] : [{x:m.x, y:m.y}, {x:m.x2, y:m.y2}]);
+    var p0 = pts[0], pe = pts[pts.length - 1], per = m.kind === 'tap' ? 1.1 : m.kind === 'hold' ? 1.7 : m.kind === 'swipe' ? 1.2 : 1.8;
     var ph = (coach.t % per)/per, hx, hy, press = false, i;
     // rings on where the move starts and ends
     var pr = 1 + ((coach.t*1.3) % 1)*0.5;
@@ -21587,7 +21875,13 @@ window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,11
     c.beginPath(); c.arc(p0.x, p0.y, (m.r || 26)*pr, 0, Math.PI*2); c.stroke();
     if(m.kind === 'drag'){ c.strokeStyle = 'rgba(62,224,122,.85)'; c.setLineDash([8, 6]); c.lineDashOffset = -coach.t*30;
       c.beginPath(); c.arc(pe.x, pe.y, (m.r2 || m.r || 26), 0, Math.PI*2); c.stroke(); c.setLineDash([]); }
-    if(m.kind === 'tap'){
+    if(m.kind === 'hold'){                                               // (v82) press, keep the finger down while a ring fills, let go
+      press = ph > 0.18 && ph < 0.82;
+      var lift2 = ph < 0.18 ? 1 - ph/0.18 : ph > 0.82 ? (ph - 0.82)/0.18 : 0;
+      hx = p0.x + lift2*18; hy = p0.y + lift2*26;
+      if(press){ var fk = (ph - 0.18)/0.64; c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 5; c.lineCap = 'round';
+        c.beginPath(); c.arc(p0.x, p0.y, (m.r || 26)*0.8, -Math.PI/2, -Math.PI/2 + fk*6.283); c.stroke(); }
+    } else if(m.kind === 'tap'){
       var dn = ph > 0.3 && ph < 0.55; press = dn;
       var lift = ph < 0.3 ? 1 - ph/0.3 : ph > 0.7 ? (ph - 0.7)/0.3 : 0;
       hx = p0.x + lift*18; hy = p0.y + lift*26;
@@ -23141,14 +23435,14 @@ window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,11
     var x = 10, y = 8, w = G.W - 20, h = 50, done = 0;
     for(i = zn.first; i <= zn.last; i++) done += starsAt(i);
     c.save();
-    C.claySlab(c, x, y, w, h, 20, '#fcf1e4', {lift:5, k:0.9, rim:0});              // (v76) matte clay, no pale rim
+    C.claySlab(c, x, y, w, h, 20, '#ebdcc4', {lift:5, k:0.9, rim:0, pill:1});              // (v76) matte clay, no pale rim
     C.clayBall(c, x + 27, y + 25, 15, Z.col, Z.deep);
     c.fillStyle = '#fffaf0'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.font = '16px "Fredoka", "Poppins Text", sans-serif'; c.fillText(String(zi + 1), x + 27, y + 26);
     // the level pill on the right
     c.font = '15px "Fredoka", "Poppins Text", sans-serif';
     var lvTxt = C.t('level') + ' ' + Math.max(1, C.save.reached), tw = c.measureText(lvTxt).width, pw = tw + 22, px = x + w - pw - 8, py = y + 12;
-    C.claySlab(c, px, py, pw, 26, 13, mixHex(Z.col, '#ffffff', 0.25), {lift:3, k:0.85, rim:0});
+    C.claySlab(c, px, py, pw, 26, 13, mixHex(Z.col, '#ffffff', 0.25), {lift:3, k:0.85, rim:0, pill:1});
     c.fillStyle = '#fffaf0'; c.textAlign = 'center'; c.fillText(lvTxt, px + pw/2, py + 14);
     // the zone's name and its stars
     c.textAlign = 'left'; c.fillStyle = '#5a4636';
@@ -23476,6 +23770,9 @@ window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,11
           for(var nb = 0; nb < 16; nb++){ var an = nb/16*TAU; map.burst.push({x:np.x, y:np.y - map.scroll, vx:Math.cos(an)*(90 + Math.random()*80), vy:Math.sin(an)*(90 + Math.random()*80) - 120, t:0, r:4 + Math.random()*3}); }
         }
         if(wk.t > 1.5) map.walk = null;
+      }
+      if(!map.walk && window.DetourFilm && !DetourFilm.playing() && ov.hidden && !pendingPlace && C.save.dishes < dishesEarned()){
+        var di = C.save.dishes; C.save.dishes = di + 1; C.persist(); DetourFilm.postcard(di);
       }
       if(map.target != null && !map.drag){
         map.scroll += (map.target - map.scroll)*(1 - Math.exp(-dt*9));
@@ -24277,6 +24574,7 @@ window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,11
     gear:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>',
     map:'<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/>',
     book:'<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/>',
+    dish:'<path d="M3 13h18a9 9 0 0 1-18 0z"/><path d="M9 9c0-1.5 1-1.5 1-3M13 9c0-1.5 1-1.5 1-3"/>',
     chat:'<path d="M4 5h16v11H9.5L5 20v-4H4z"/>',
     flag:'<path d="M5.5 21V4M5.5 4h11l-2 4 2 4h-11"/>',
     trash:'<path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/>',
@@ -24394,7 +24692,7 @@ window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,11
         linkRow('sProf', 'user', T('profile'), T('profileSub')) +
         linkRow('sBak', 'save', T('backup'), T('backupSub')) +
         linkRow('sHow', 'book', T('howTo'), T('howToSub')) +
-        (window.DetourFilm && screen !== 'game' ? linkRow('sFilm', 'play', T('film'), T('filmSub')) : '') +
+        (window.DetourFilm && screen !== 'game' ? linkRow('sAlbum', 'dish', T('album'), T('albumSub')) : '') +
         (window.DetourNative && !waiting ? linkRow('sUpd', 'restart', T('updCheck'), T('updSub')) : '') +
         linkRow('sLog', 'chat', T('feedback'), T('feedbackSub')) +
         linkRow('sLvl', 'flag', T('levelSel'), T('levelSelSub')) +
@@ -24460,7 +24758,7 @@ window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,11
     on('sBack', function(){ setUI.sub = null; renderPane(); });
     on('sHow', function(){ setUI.sub = 'howto'; renderPane(); });
     on('sLvl', function(){ setUI.sub = 'level'; renderPane(); });
-    on('sFilm', function(){ closeOverlay(); if(window.DetourFilm) DetourFilm.play(); });
+    on('sAlbum', function(){ closeOverlay(); if(window.DetourFilm) DetourFilm.album(C.save.dishes); });
     on('sReset', function(){ setUI.sub = 'reset'; renderPane(); });
     on('sProf', function(){ showProfile(); });
     on('sUpd', function(){ if(updWaiting()){ setUI.sub = 'update'; renderPane(); } else otaCheck(true); });
@@ -25082,11 +25380,11 @@ window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,11
   var splash = document.getElementById('splash');
   /* (v78) The opening film plays once, the first time the game opens (and from Settings after that).
      Automated test browsers skip it. */
-  function maybeFilm(){
-    if(C.save.filmSeen || !window.DetourFilm || navigator.webdriver) return;
-    C.save.filmSeen = 1; C.persist(); DetourFilm.play();
-  }
-  if(window.DetourFilm && !C.save.filmSeen && !navigator.webdriver) DetourFilm.preload();
+  function maybeFilm(){}                                              // (v82) no film on opening: the dishes are earned instead
+  /* (v82) Taste of Montréal: one of Don's six dishes for each chapter of 25 levels finished, shown as a postcard
+     back on the map, and kept in an album (Settings). An older save starts with the dishes it has already earned. */
+  function dishesEarned(){ return Math.min(6, Math.floor((Math.min(C.save.reached, DISTRICTS[0].stops) - 1)/25)); }
+  if(!C.save.dishInit){ C.save.dishes = C.save.reached > 1 ? dishesEarned() : 0; C.save.dishInit = 1; C.persist(); }
   function hideSplash(){
     if(!splash || splash.classList.contains('gone')) return;
     splash.classList.add('gone'); maybeFilm();
@@ -25102,6 +25400,8 @@ window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,11
   window.__detour = {
     calm:function(on){ C.save.calm = !!on; applyCalm(); },
     stops:function(){ return totalStops(); },
+    dish:function(i){ if(window.DetourFilm) DetourFilm.postcard(i); },
+    album:function(){ if(window.DetourFilm) DetourFilm.album(C.save.dishes); },
     film:function(sec){ if(!window.DetourFilm) return; if(!DetourFilm.playing()) DetourFilm.play(); if(sec != null) DetourFilm.seek(sec); },          // the tour's length (no longer shown to players)
     render:render,
     G:function(){ return G; },
