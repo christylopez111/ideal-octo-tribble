@@ -1289,6 +1289,27 @@ button:focus-visible{ outline-color:var(--pp-lav-ink); }
 .starrow .star.on{ animation-fill-mode:both; }
 @keyframes cardSpring{ 0%{ transform:scale(.86); opacity:0; } 60%{ transform:scale(1.03); opacity:1; } 100%{ transform:scale(1); } }
 #overlay:not([hidden]) > .card{ animation:cardSpring .32s ease-out both; }
+#overlay:not([hidden]) > .card.rs-again{ animation:none; }
+/* (v91) three or more power-ups in a level: each button shows its clay object over its price */
+.bar.many{ gap:6px; }
+.bar.many .boost{ flex-direction:column; justify-content:center; gap:1px; padding:5px 4px 6px; }
+.bar.many .boost .txt{ align-items:center; }
+.bar.many .boost .lbl{ display:none; }
+.bar.many .boost .bimg{ height:30px; width:auto; }
+/* (v91) home features that open later: greyed, with a padlock and their level; a pop when one opens */
+.hm-tile.locked{ filter:grayscale(.9) brightness(1.02); opacity:.78; }
+.hm-tile.locked .s{ visibility:hidden; }
+.hm-tile.locked.dot::after{ top:auto; right:auto; width:auto; height:auto; border-radius:999px; }
+.hm-tile.locked::after, .hm-tile.locked.dot::after{ content:attr(data-lock); position:absolute; left:50%; bottom:-9px; transform:translateX(-50%); white-space:nowrap;
+  padding:2px 9px 3px 22px; border-radius:999px; background:#6b4a2b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff6e6' stroke-width='2.6' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2.5' fill='%23fff6e6'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") 7px 50%/12px 12px no-repeat;
+  color:#fff6e6; font:400 11px "Fredoka","Poppins Text",sans-serif; letter-spacing:.3px; box-shadow:0 2px 0 rgba(0,0,0,.18); }
+.hm-tile.unlocking, #hmRestore.unlocking, #hmEvent.unlocking{ animation:unlockPop 1.8s cubic-bezier(.2,1.4,.4,1) both; }
+/* (v91) the clay curtain between screens: it covers at once, then lifts away */
+#wipe{ position:fixed; inset:0; z-index:40; pointer-events:none; opacity:0;
+  background:radial-gradient(circle at 50% 45%, #fff8ec 0%, #f6e6cc 55%, #ecd3ae 100%); }
+#wipe.on{ opacity:1; transition:none; }
+#wipe.off{ opacity:0; transition:opacity .34s cubic-bezier(.3,.6,.4,1); }
+@keyframes unlockPop{ 0%{ transform:scale(.6); filter:brightness(1.6); } 25%{ transform:scale(1.15); } 45%{ transform:scale(.97); } 60%{ transform:scale(1.04); } 100%{ transform:scale(1); filter:none; } }
 @media (prefers-reduced-motion: reduce){ #overlay:not([hidden]) > .card{ animation:none; } }
 .calm #overlay:not([hidden]) > .card{ animation:none; }
 
@@ -1443,6 +1464,28 @@ html{ background:var(--grain), var(--clay-band); }
 @keyframes praisePop{ 0%{ opacity:0; transform:translateX(-50%) scale(.2) rotate(-8deg); } 14%{ opacity:1; transform:translateX(-50%) scale(1.16) rotate(3deg); }
   26%{ transform:translateX(-50%) scale(1) rotate(0); } 78%{ opacity:1; transform:translateX(-50%) scale(1) rotate(0); } 100%{ opacity:0; transform:translateX(-50%) translateY(-24px) scale(.96); } }
 .calm #overlay .praise{ animation:none; display:none; }
+/* (v89) Restore Montréal: the badge on the home street and its card */
+.hm-restore{ left:auto !important; right:12px; padding:6px 10px 6px 22px !important; flex-direction:row-reverse; text-align:right; }
+.hm-restore img{ width:46px; height:40px; object-fit:contain; }
+.hm-restore.ready{ animation:evBob 1.6s ease-in-out infinite; }
+.hm-restore.ready small{ color:#e85d52; }
+.card.rscard{ width:min(94vw, 420px); }
+.rs h2{ margin-bottom:2px; }
+.rs-name{ margin:2px 0 0; text-align:center; font:600 18px "Fredoka","Poppins Text",sans-serif; color:var(--pp-ink, #3a2a4a); }
+.rs-name span{ font:700 12px "Poppins Text",sans-serif; color:#9a8a7a; margin-left:4px; }
+.rs-cv{ display:block; width:100%; height:auto; aspect-ratio:640/560; margin:2px 0 0; }
+.rs-steps{ display:flex; justify-content:center; gap:8px; margin:2px 0 4px; }
+.rs-steps b{ width:34px; height:10px; border-radius:6px; background:#e6dccd; box-shadow:inset 0 2px 2px rgba(90,60,30,.18); }
+.rs-steps b.on{ background:linear-gradient(#9fe39a, #5cbf58); box-shadow:0 1px 0 #3f8f3c; }
+.rs-steps b.now{ background:linear-gradient(#ffe08a, #f5b84a); box-shadow:0 1px 0 #c78a2a; }
+.rs-task{ margin:0; text-align:center; font:600 16px "Fredoka","Poppins Text",sans-serif; color:#6b4a2b; }
+.rs-have{ margin:2px 0 6px; text-align:center; font:700 12.5px "Poppins Text",sans-serif; color:#9a7a5a; }
+.rs-strip{ display:flex; gap:4px; justify-content:center; margin:0 0 10px; }
+.rs-th{ width:30px; height:28px; background:center/contain no-repeat; border-radius:8px; }
+.rs-th.lock{ filter:grayscale(1) brightness(.75) opacity(.45); }
+.rs-th.now{ outline:2px solid #f5b84a; outline-offset:1px; background-color:rgba(255,224,138,.25); }
+.rs-need{ margin:6px 0 0; text-align:center; }
+.rs .btn:disabled{ filter:grayscale(.6) opacity(.75); }
 /* (v88) coins flying into the counter, the frame meter, and a squish on every press */
 .flycoin{ position:fixed; left:0; top:0; width:28px; height:28px; margin:-14px 0 0 -14px; z-index:60; pointer-events:none;
   background:url(assets/ui/icon_coin.webp) center/contain no-repeat; filter:drop-shadow(0 3px 3px rgba(60,40,0,.3)); will-change:transform; }
@@ -1498,7 +1541,7 @@ html{ background:var(--grain), var(--clay-band); }
       <h1 class="hm-title logo" id="hmTitle"><img class="hm-logoimg" id="hmLogoImg" src="assets/ui/logo.webp" width="1056" height="475" alt="Détour!"><span class="hm-tt">D<span class="hm-e">é</span>tour!</span></h1>
       <p class="hm-tag" id="hmTag"></p>
     </div>
-    <div class="hm-stage" id="hmStage"><button class="hm-event" id="hmEvent" hidden></button></div>
+    <div class="hm-stage" id="hmStage"><button class="hm-event" id="hmEvent" hidden></button><button class="hm-event hm-restore" id="hmRestore" hidden></button></div>
     <div class="hm-panel" id="hmPanel">
       <div class="hm-dist">
         <div class="hm-dname"><b id="hmDist"></b><span id="hmDistSub"></span></div>
@@ -3729,7 +3772,7 @@ window.Core = (function(){
     // and whether the opening film has played
     fails:{}, mapSeen:0, filmSeen:0,
     // (v82) the Taste of Montréal album: how many dishes have been revealed, and whether an older save was set up
-    dishes:0, dishInit:0, fps:0
+    dishes:0, dishInit:0, fps:0, restore:{done:0, spent:0}, rs:null
   };
   /* The save lives in this browser's (or the app's) local storage. A second
      copy, the last one that loaded cleanly, is kept beside it: if the main
@@ -5213,6 +5256,164 @@ window.Core = (function(){
 })();
 </script>
 <script>
+/* (v91) Don's 31 new pieces: obstacles and power-ups for the bakery, moving day, the snowplow and the bus.
+   What every game shares: the power-ups' prices, the first one of each free, the "new" tip the first time
+   something turns up, and the words, in English and French. */
+(function(){
+  'use strict';
+  var C = window.Core;
+  /* the power-ups, by booster id: price in coins */
+  var PRICE = {pin:90, mitt:110, coffee:100, bubble:80, tape:120, salt:90, blade:100, plowtow:130, officer:120, shuffle:70, busmagnet:110};
+  Object.keys(PRICE).forEach(function(k){ C.COST[k] = PRICE[k]; });
+  /* A power-up's button state; the first of each kind is free (seenTwist 'pw_<id>' marks it used). */
+  function pwFree(id){ return !(C.save.seenTwist && C.save.seenTwist['pw_' + id]); }
+  C.pw = {
+    state:function(id, disabled, on){ var free = pwFree(id); return {disabled:!!disabled, on:!!on, free:free, cost:free ? 0 : C.COST[id]}; },
+    pay:function(api, id){
+      if(pwFree(id)){ C.save.seenTwist = C.save.seenTwist || {}; C.save.seenTwist['pw_' + id] = 1; C.persist(); return true; }
+      return api.spend(C.COST[id]);
+    },
+    /* which of a game's power-ups are open at its level n: {id:level it opens at} */
+    open:function(n, table){ return Object.keys(table).filter(function(id){ return n >= table[id]; }); }
+  };
+  /* The first time something new turns up (an obstacle or a power-up), Ti-Cone says what it does, once. */
+  C.newTip = function(inst, api, id, key){
+    C.save.seenTwist = C.save.seenTwist || {};
+    if(C.save.seenTwist['new_' + id]) return false;
+    C.save.seenTwist['new_' + id] = 1; C.persist();
+    var text = C.t(key); inst.tip = text;
+    setTimeout(function(){ try { api.tip(text); } catch(e){} }, 400);
+    setTimeout(function(){ if(inst.tip === text){ inst.tip = null; try { api.tip(null); } catch(e){} } }, 7500);
+    return true;
+  };
+  /* a seeded random for choosing which levels carry which pieces */
+  C.pieceRng = function(a){
+    return function(){ a |= 0; a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0)/4294967296; };
+  };
+  var EN = {
+    pinBtn:'Rolling pin', mittBtn:'Oven mitt', coffeeBtn:'Coffee', bubbleBtn:'Bubble wrap', tapeBtn:'Tape', saltBtn:'Salt', bladeBtn:'Wide blade',
+    plowtowBtn:'Tow truck', officerBtn:'Officer', shuffleBtn:'Shuffle', busmagnetBtn:'Magnet',
+    // bakery
+    bkFrozen:'The dough is frozen! Tap it to thaw it', bkThawed:'Thawed!', bkRefrozen:'The dough froze again!',
+    bkFloured:'Flour on that tray! Tap it to blow it off', bkNoSeeds:'Out of seeds! Tap the tray to refill it', bkRefilled:'Refilled!', bkRefill:'Refill',
+    bkCrateWay:'A crate is in the way! Tap it to put it away', bkCleared:'Cleared!', bkPinDone:'Rolled!', bkMittOn:'Nothing burns for a while!', bkCoffeeOn:'Coffee for everyone!',
+    coBagelThaw:'Tap the frozen dough', coBagelFlour:'Tap the flour', coBagelRefill:'Tap to refill', coBagelCrate:'Tap the crate',
+    newBkFrozen:'New: frozen dough! Tap it a few times to thaw it before you roll.',
+    newBkFlour:'New: flour spills! Tap a floury tray to blow it clean.',
+    newBkSeeds:'New: trays run out of seeds! Tap an empty one to refill it.',
+    newBkCrate:'New: delivery crates! Tap a crate twice to clear its oven spot.',
+    newPwPin:'New power-up: the rolling pin rolls three rings at once. The first one is free!',
+    newPwMitt:'New power-up: the oven mitt stops bagels burning for a while. The first one is free!',
+    newPwCoffee:'New power-up: coffee makes every customer patient again. The first one is free!'
+  };
+  var FR = {
+    pinBtn:'Rouleau', mittBtn:'Mitaine', coffeeBtn:'Café', bubbleBtn:'Papier bulle', tapeBtn:'Ruban', saltBtn:'Sel', bladeBtn:'Grande lame',
+    plowtowBtn:'Remorqueuse', officerBtn:'Agent', shuffleBtn:'Mélanger', busmagnetBtn:'Aimant',
+    bkFrozen:'La pâte est gelée! Touche-la pour la dégeler', bkThawed:'Dégelée!', bkRefrozen:'La pâte a gelé encore!',
+    bkFloured:'De la farine sur ce plateau! Touche-le pour souffler', bkNoSeeds:'Plus de graines! Touche le plateau pour le remplir', bkRefilled:'Rempli!', bkRefill:'Remplir',
+    bkCrateWay:'Une caisse bloque le four! Touche-la pour la ranger', bkCleared:'Rangée!', bkPinDone:'Roulés!', bkMittOn:'Rien ne brûle pour un moment!', bkCoffeeOn:'Café pour tout le monde!',
+    coBagelThaw:'Touche la pâte gelée', coBagelFlour:'Touche la farine', coBagelRefill:'Touche pour remplir', coBagelCrate:'Touche la caisse',
+    newBkFrozen:'Nouveau: la pâte gelée! Touche-la quelques fois pour la dégeler avant de rouler.',
+    newBkFlour:'Nouveau: la farine renversée! Touche un plateau enfariné pour le nettoyer.',
+    newBkSeeds:'Nouveau: les plateaux manquent de graines! Touche un plateau vide pour le remplir.',
+    newBkCrate:'Nouveau: les caisses de livraison! Touche une caisse deux fois pour libérer le four.',
+    newPwPin:'Nouveau bonus: le rouleau roule trois anneaux d’un coup. Le premier est gratuit!',
+    newPwMitt:'Nouveau bonus: la mitaine empêche les bagels de brûler un moment. La première est gratuite!',
+    newPwCoffee:'Nouveau bonus: le café rend la patience à tous les clients. Le premier est gratuit!'
+  };
+  C.addStrings = function(en, fr){ Object.keys(en).forEach(function(k){ C.STR.en[k] = en[k]; }); Object.keys(fr).forEach(function(k){ C.STR.fr[k] = fr[k]; }); };
+  C.addStrings(EN, FR);
+})();
+(function(){
+  var C = window.Core;
+  C.addStrings({
+    mvDoorsTag:'By doors', mvFragileTag:'Fragile', mvLockedTag:'Locked',
+    mvPlant:'Plants ride by the doors, for the air', mvFragile:'Fragile! Not next to the fridge or the stove',
+    mvCat:'A cat is napping there! Tap it to shoo it', mvCatGone:'Shoo!', mvCatHop:'It jumped somewhere else!',
+    mvLocked:'Locked! Its key is under something at the curb', mvKeyFound:'Unlocked!', mvWrapped:'Wrapped! Fragile boxes can go anywhere', mvTaped:'Taped in place!',
+    coMoveCat:'Tap the cat', coMoveKey:'Tap the key',
+    newMvPlant:'New: plants! They ride by the doors, like the fridge.',
+    newMvFragile:'New: fragile boxes! Keep them away from the fridge and the stove.',
+    newMvCat:'New: a sleepy cat! Tap it a couple of times to shoo it out of the truck.',
+    newMvTrunk:'New: a locked trunk! Its key is hidden under another piece at the curb.',
+    newPwBubble:'New power-up: bubble wrap lets fragile boxes go anywhere. The first one is free!',
+    newPwTape:'New power-up: tape packs one piece in its right spot. The first one is free!'
+  }, {
+    mvDoorsTag:'Aux portes', mvFragileTag:'Fragile', mvLockedTag:'Verrouillé',
+    mvPlant:'Les plantes voyagent près des portes, pour l’air', mvFragile:'Fragile! Pas à côté du frigo ni de la cuisinière',
+    mvCat:'Un chat fait la sieste là! Touche-le pour le chasser', mvCatGone:'Ouste!', mvCatHop:'Il a sauté ailleurs!',
+    mvLocked:'Verrouillé! Sa clé est sous un objet sur le trottoir', mvKeyFound:'Déverrouillé!', mvWrapped:'Emballé! Les boîtes fragiles vont partout', mvTaped:'Fixé au ruban!',
+    coMoveCat:'Touche le chat', coMoveKey:'Touche la clé',
+    newMvPlant:'Nouveau: les plantes! Elles voyagent près des portes, comme le frigo.',
+    newMvFragile:'Nouveau: les boîtes fragiles! Garde-les loin du frigo et de la cuisinière.',
+    newMvCat:'Nouveau: un chat endormi! Touche-le deux fois pour le sortir du camion.',
+    newMvTrunk:'Nouveau: un coffre verrouillé! Sa clé est cachée sous un autre objet sur le trottoir.',
+    newPwBubble:'Nouveau bonus: le papier bulle laisse les boîtes fragiles aller partout. Le premier est gratuit!',
+    newPwTape:'Nouveau bonus: le ruban place un objet au bon endroit. Le premier est gratuit!'
+  });
+})();
+(function(){
+  window.Core.addStrings({
+    plDeep:'Deep snow!', plIceGone:'Ice gone!', plSalted:'Salted! The ice melts', plWide:'Wide blade ready: swipe!', plTowed:'Towed away!',
+    newPlHydrant:'New: fire hydrants! The plow stops when it reaches one.',
+    newPlIce:'New: icy patches! They need two passes of the plow.',
+    newPlSnowman:'New: a snowman! The plow stops in front of it, so plan around it.',
+    newPlDrift:'New: deep drifts! The plow gets stuck in one until it is cleared.',
+    newPlBuried:'New: snowed-in cars! They block the street. The tow truck can pull one out.',
+    newPwSalt:'New power-up: salt melts every icy patch and deep drift. The first one is free!',
+    newPwBlade:'New power-up: the wide blade clears the squares on both sides of your next run. The first one is free!'
+  }, {
+    plDeep:'Neige profonde!', plIceGone:'Plus de glace!', plSalted:'Salé! La glace fond', plWide:'Grande lame prête: glisse!', plTowed:'Remorqué!',
+    newPlHydrant:'Nouveau: les bornes d’incendie! La déneigeuse s’arrête devant.',
+    newPlIce:'Nouveau: les plaques de glace! Il faut y passer deux fois.',
+    newPlSnowman:'Nouveau: un bonhomme de neige! La déneigeuse s’arrête devant lui.',
+    newPlDrift:'Nouveau: la neige profonde! La déneigeuse s’y enfonce et s’arrête.',
+    newPlBuried:'Nouveau: des autos enneigées! Elles bloquent la rue. La remorqueuse peut en sortir une.',
+    newPwSalt:'Nouveau bonus: le sel fait fondre la glace et la neige profonde. Le premier est gratuit!',
+    newPwBlade:'Nouveau bonus: la grande lame déneige les cases des deux côtés au prochain coup. La première est gratuite!'
+  });
+})();
+(function(){
+  window.Core.addStrings({
+    bsAwake:'Awake!', bsUnlocked:'Unlocked!', bsAsleep:'The driver is asleep! A vehicle beside it leaving will wake it',
+    bsLocked:'Locked! The vehicle with the key has to leave first', bsIceTap:'Ice! Only a bus, on its chains, can drive over it',
+    bsBarTap:'A barrier. The officer can clear it', bsOfficer:'The officer clears the way!', bsShuffled:'The line is sorted!', bsMagnet:'Everyone for that vehicle, come forward!',
+    newBsIce:'New: icy patches! Only a bus, on its chains, can drive over the ice.',
+    newBsSleep:'New: sleepy drivers! One wakes up when a vehicle beside it leaves.',
+    newBsLock:'New: a locked vehicle! The one with the key on its roof has to leave first.',
+    newBsBars:'New: barriers! They stay put, unless the officer clears them.',
+    newPwShuffle:'New power-up: shuffle sorts the line so the people who fit your vehicles step up. The first one is free!',
+    newPwOfficer:'New power-up: the officer clears every barrier and wakes every driver. The first one is free!',
+    newPwMagnet:'New power-up: the magnet brings everyone for one vehicle to the front at once. The first one is free!'
+  }, {
+    bsAwake:'Réveillé!', bsUnlocked:'Déverrouillé!', bsAsleep:'Le chauffeur dort! Il se réveille quand un véhicule à côté part',
+    bsLocked:'Verrouillé! Le véhicule qui a la clé doit partir d’abord', bsIceTap:'De la glace! Seul un autobus, avec ses chaînes, y passe',
+    bsBarTap:'Une barrière. L’agent peut la retirer', bsOfficer:'L’agent dégage la voie!', bsShuffled:'La file est triée!', bsMagnet:'Tout le monde pour ce véhicule, avancez!',
+    newBsIce:'Nouveau: les plaques de glace! Seul un autobus, avec ses chaînes, peut y passer.',
+    newBsSleep:'Nouveau: les chauffeurs endormis! Un chauffeur se réveille quand un véhicule à côté part.',
+    newBsLock:'Nouveau: un véhicule verrouillé! Celui qui porte la clé doit partir d’abord.',
+    newBsBars:'Nouveau: les barrières! Elles restent en place, sauf si l’agent les retire.',
+    newPwShuffle:'Nouveau bonus: mélanger trie la file pour que les bons passagers avancent. Le premier est gratuit!',
+    newPwOfficer:'Nouveau bonus: l’agent retire les barrières et réveille les chauffeurs. Le premier est gratuit!',
+    newPwMagnet:'Nouveau bonus: l’aimant fait avancer tous les passagers d’un véhicule d’un coup. Le premier est gratuit!'
+  });
+})();
+(function(){
+  window.Core.addStrings({
+    unlockAt:'Level {n}', lockedToast:'This opens at level {n}. Keep going!',
+    unl_goals:'New: Goals! Finish them for coins and gifts.', unl_restore:'New: Restore Montréal! Spend your stars to rebuild the city.',
+    unl_daily:'New: the Daily challenge! One new puzzle every day.', unl_event:'New: the 3-Star Week! Win stars for a big prize.',
+    unl_run:'New: the Syrup run! Play as long as you like.'
+  }, {
+    unlockAt:'Niveau {n}', lockedToast:'Ceci s’ouvre au niveau {n}. Continue!',
+    unl_goals:'Nouveau: les Objectifs! Termine-les pour des pièces et des cadeaux.', unl_restore:'Nouveau: Rénover Montréal! Dépense tes étoiles pour reconstruire la ville.',
+    unl_daily:'Nouveau: le Défi du jour! Un nouveau casse-tête chaque jour.', unl_event:'Nouveau: la Semaine 3 étoiles! Gagne des étoiles pour un gros prix.',
+    unl_run:'Nouveau: la Course au sirop! Joue aussi longtemps que tu veux.'
+  });
+})();
+</script>
+<script>
 /* Places: every stop on the route is a real corner of Montréal.
 
    A place says where the level happens (its name, its neighbourhood and one
@@ -6024,25 +6225,36 @@ window.DetourLogic = (function(){
   function cellsOf(v){ const d=DIRS[v.dir]; const out=[]; for(let k=0;k<v.L;k++) out.push([v.hx-d.dx*k, v.hy-d.dy*k]); return out; }
   function firstBlock(v, occ, cols, rows){
     const d=DIRS[v.dir]; let x=v.hx+d.dx, y=v.hy+d.dy, free=0;
-    while(x>=0 && y>=0 && x<cols && y<rows){ const o=occ[y*cols+x]; if(o!==-1) return {x, y, o, free}; free++; x+=d.dx; y+=d.dy; }
+    while(x>=0 && y>=0 && x<cols && y<rows){ const o=occ[y*cols+x];
+      if(o===-4 && v.type==='bus'){ free++; x+=d.dx; y+=d.dy; continue; }     // (v91) an icy patch: only a bus, on its chains, gets over it
+      if(o!==-1) return {x, y, o, free}; free++; x+=d.dx; y+=d.dy; }
     return null;
   }
   // Removing a vehicle never blocks another, and road work only ever opens up,
   // so greedy removal decides whether the lot can be cleared.
   // A work zone {cells, after} blocks its cells until `after` vehicles have left.
-  function solve(vs, cones, cols, rows, rng, zones){
+  /* (v91) ex: {ice:[{x,y}], bars:[{x,y}], sleep:[i], lock:{car, key}}: ice only a bus crosses (-4), a barrier (-5),
+     a sleeping driver who wakes once a vehicle beside it has left, a locked vehicle that waits for the one with its key */
+  function neighbours(vs, i){ const mine=cellsOf(vs[i]), out=[];
+    vs.forEach((w,j)=>{ if(j===i) return; if(cellsOf(w).some(([x,y])=>mine.some(([a,b])=>Math.abs(a-x)+Math.abs(b-y)===1))) out.push(j); }); return out; }
+  function solve(vs, cones, cols, rows, rng, zones, ex){
     const occ=new Int16Array(cols*rows).fill(-1);
     for(const c of cones) occ[c.y*cols+c.x]=-2;
+    ex = ex || {};
+    (ex.ice||[]).forEach(c=>{ occ[c.y*cols+c.x]=-4; }); (ex.bars||[]).forEach(c=>{ occ[c.y*cols+c.x]=-5; });
+    const asleep=new Set(ex.sleep||[]), nb={}; asleep.forEach(i=>{ nb[i]=neighbours(vs, i); });
+    const lock=ex.lock||null;
     const zs=(zones||[]).map(z=>({cells:z.cells, after:z.after, open:false}));
     zs.forEach(z=>z.cells.forEach(c=>{ occ[c.y*cols+c.x]=-3; }));
     vs.forEach((v,i)=>{ for(const [x,y] of cellsOf(v)) occ[y*cols+x]=i; });
     const remaining=new Set(vs.map((_,i)=>i)); const order=[];
     while(remaining.size){
       zs.forEach(z=>{ if(!z.open && order.length>=z.after){ z.open=true; z.cells.forEach(c=>{ occ[c.y*cols+c.x]=-1; }); } });
-      const free=[]; for(const i of remaining) if(!firstBlock(vs[i],occ,cols,rows)) free.push(i);
+      const free=[]; for(const i of remaining) if(!firstBlock(vs[i],occ,cols,rows) && !asleep.has(i) && !(lock && lock.car===i && remaining.has(lock.key))) free.push(i);
       if(!free.length) return null;
       const take = rng ? [free[Math.floor(rng()*free.length)]] : free;
-      for(const i of take){ remaining.delete(i); order.push(i); for(const [x,y] of cellsOf(vs[i])) occ[y*cols+x]=-1; }
+      for(const i of take){ remaining.delete(i); order.push(i); for(const [x,y] of cellsOf(vs[i])) occ[y*cols+x]=-1;
+        asleep.forEach(j=>{ if(nb[j].indexOf(i)>=0) asleep.delete(j); }); }
     }
     return order;
   }
@@ -6129,9 +6341,34 @@ window.DetourLogic = (function(){
       if(!best || g.vehicles.length>best.vehicles.length) best=g;
       if(g.vehicles.length>=Math.ceil(P.target*0.8)) break;
     }
-    best.P=P; return best;
+    best.P=P; return addPieces(best, n);
   }
-  return {TYPES, DIRS, params, generate, cellsOf, firstBlock, solve, mulberry32};
+  /* (v91) Don's lot pieces, brought in level by level and then in about half the levels after. Each is kept only
+     if the lot can still be cleared, and the line of commuters is rebuilt from a real solution with them. */
+  const BS_NEW={ice:6, sleep:9, lock:13, bars:17};
+  function addPieces(g, n){
+    const P=g.P, {cols, rows}=P, vs=g.vehicles, R=mulberry32(n*2654435 + 77), r=[R(),R(),R(),R()], ex={ice:[], bars:[], sleep:[], lock:null};
+    const ok=()=>!!solve(vs, g.cones, cols, rows, null, g.zones, ex);
+    function emptyCells(){ const occ=new Int16Array(cols*rows).fill(-1); g.cones.forEach(c=>{ occ[c.y*cols+c.x]=-2; });
+      (g.zones||[]).forEach(z=>z.cells.forEach(c=>{ occ[c.y*cols+c.x]=-3; })); ex.ice.concat(ex.bars).forEach(c=>{ occ[c.y*cols+c.x]=-4; });
+      vs.forEach((v,i)=>{ for(const [x,y] of cellsOf(v)) occ[y*cols+x]=i; });
+      const out=[]; for(let y=0;y<rows;y++) for(let x=0;x<cols;x++) if(occ[y*cols+x]===-1) out.push({x,y}); return shuffle(out, R); }
+    if(n===BS_NEW.ice || (n>BS_NEW.ice && r[0]<0.5)){                          // icy patches on the way out of a car or van, which a bus could cross
+      let want=n<40?2:3; for(const c of emptyCells()){ if(!want) break; ex.ice.push(c); if(ok()) want--; else ex.ice.pop(); } }
+    if(n===BS_NEW.sleep || (n>BS_NEW.sleep && r[1]<0.5)){
+      let want=n<40?1:2; for(const i of shuffle(vs.map((_,i)=>i), R)){ if(!want) break; if(!neighbours(vs,i).length) continue; ex.sleep.push(i); if(ok()) want--; else ex.sleep.pop(); } }
+    if(n===BS_NEW.lock || (n>BS_NEW.lock && r[2]<0.45)){
+      const ids=shuffle(vs.map((_,i)=>i), R);
+      for(let t=0;t<ids.length && !ex.lock;t++) for(let u=0;u<ids.length && !ex.lock;u++){ const a=ids[t], b=ids[u]; if(a===b || ex.sleep.indexOf(a)>=0) continue;
+        ex.lock={car:a, key:b}; if(!ok()) ex.lock=null; } }
+    if(n===BS_NEW.bars || (n>BS_NEW.bars && r[3]<0.4)){
+      let want=1; for(const c of emptyCells()){ if(!want) break; ex.bars.push(c); if(ok()) want--; else ex.bars.pop(); } }
+    if(!ex.ice.length && !ex.bars.length && !ex.sleep.length && !ex.lock) return g;
+    const order=solve(vs, g.cones, cols, rows, R, g.zones, ex); if(!order) return g;
+    g.order=order; g.queue=buildQueue(vs, order, P.park, R); g.ex=ex;
+    return g;
+  }
+  return {TYPES, DIRS, params, generate, cellsOf, firstBlock, solve, mulberry32, neighbours, BS_NEW};
 })();
 </script>
 <script>
@@ -7302,6 +7539,17 @@ window.SignLogic = (function(){
     }
     return y*W + x;
   }
+  /* (v91) the same slide, but it also stops on entering a square that stop(cell) marks (an uncleared deep drift) */
+  function slide2(road, W, H, p, d, stop){
+    var x = p % W, y = (p - x)/W;
+    while(true){
+      var nx = x + DX[d], ny = y + DY[d];
+      if(nx < 0 || ny < 0 || nx >= W || ny >= H || !road[ny*W + nx]) break;
+      x = nx; y = ny;
+      if(stop && stop(y*W + x)) break;
+    }
+    return y*W + x;
+  }
   function cellsBetween(W, a, b){
     var ax = a % W, ay = (a - ax)/W, bx = b % W, by = (b - bx)/W, out = [];
     var sx = Math.sign(bx - ax), sy = Math.sign(by - ay), x = ax, y = ay;
@@ -7312,20 +7560,35 @@ window.SignLogic = (function(){
   /* Fewest moves to clear everything from (pos, cleared), or null past the budget.
      The cleared streets are kept as three 30-bit masks, so a state is cheap to
      copy and to remember. */
-  function solve(level, pos, cleared, budget){
-    var W = level.W, H = level.H, road = level.road, idx = new Int16Array(W*H).fill(-1), nRoad = 0, i;
+  /* (v91) kind: 4 an icy patch (two passes to clear), 5 a deep drift (the plow stops in it until it is cleared);
+     icePass: passes already made over each icy square in the game */
+  function solve(level, pos, cleared, budget, icePass){
+    var W = level.W, H = level.H, road = level.road, kind = level.kind, idx = new Int16Array(W*H).fill(-1), idx2 = new Int16Array(W*H).fill(-1), nRoad = 0, i;
     for(i = 0; i < W*H; i++) if(road[i]) idx[i] = nRoad++;
-    var full = [0, 0, 0];
+    var hasDrift = false;
+    if(kind) for(i = 0; i < W*H; i++){ if(road[i] && kind[i] === 4) idx2[i] = nRoad++; if(road[i] && kind[i] === 5) hasDrift = true; }
+    if(nRoad > 120) return null;
+    var full = [0, 0, 0, 0];
     for(i = 0; i < nRoad; i++) full[(i/30)|0] |= 1 << (i % 30);
-    function set(m, cell){ var k = idx[cell]; m[(k/30)|0] |= 1 << (k % 30); }
-    var m0 = [0, 0, 0];
-    for(i = 0; i < W*H; i++) if(road[i] && cleared[i]) set(m0, i);
-    set(m0, pos);
-    function done(m){ return m[0] === full[0] && m[1] === full[1] && m[2] === full[2]; }
+    function bit(m, k){ return (m[(k/30)|0] >>> (k % 30)) & 1; }
+    function put(m, k){ m[(k/30)|0] |= 1 << (k % 30); }
+    function set(m, cell){ var k = idx[cell]; if(idx2[cell] >= 0 && bit(m, k)) put(m, idx2[cell]); else put(m, k); }
+    var m0 = [0, 0, 0, 0];
+    for(i = 0; i < W*H; i++){
+      if(!road[i]) continue;
+      if(idx2[i] >= 0){ var ps = icePass ? icePass[i] : (cleared[i] ? 2 : 0); if(cleared[i]) ps = 2; if(ps >= 1) put(m0, idx[i]); if(ps >= 2) put(m0, idx2[i]); }
+      else if(cleared[i]) put(m0, idx[i]);
+    }
+    if(idx2[pos] < 0) set(m0, pos);
+    function done(m){ return m[0] === full[0] && m[1] === full[1] && m[2] === full[2] && m[3] === full[3]; }
     if(done(m0)) return [];
-    // each move's slide is the same from a given square, so work them out once
+    // each move's slide is the same from a given square, so work them out once (while no deep drift is in the way)
     var slides = {};
-    function slideFrom(p, d){
+    function slideFrom(p, d, m){
+      if(hasDrift){
+        var e2 = slide2(road, W, H, p, d, function(c){ return kind[c] === 5 && !bit(m, idx[c]); });
+        return e2 === p ? null : {end:e2, cells:cellsBetween(W, p, e2)};
+      }
       var key = p*4 + d;
       if(slides[key] === undefined){
         var end = slide(road, W, H, p, d);
@@ -7339,11 +7602,11 @@ window.SignLogic = (function(){
     while(head < q.length && q.length < budget){
       var st = q[head++];
       for(var d = 0; d < 4; d++){
-        var sl = slideFrom(st.p, d);
+        var sl = slideFrom(st.p, d, st.m);
         if(!sl) continue;
         var m = st.m.slice();
         for(var k = 0; k < sl.cells.length; k++) set(m, sl.cells[k]);
-        var key2 = sl.end + ',' + m[0] + ',' + m[1] + ',' + m[2];
+        var key2 = sl.end + ',' + m[0] + ',' + m[1] + ',' + m[2] + ',' + m[3];
         if(seen.has(key2)) continue;
         seen.add(key2);
         var node = {p:sl.end, m:m, prev:st, d:d};
@@ -7387,10 +7650,41 @@ window.SignLogic = (function(){
       if(level.opt >= P.minOpt + 2 || attempt > 30) break;
     }
     if(!best) throw new Error('plow: no level');
-    return best;
+    return addPieces(best, n);
+  }
+  /* (v91) Don's street pieces, brought in level by level and then in about half the levels after: a fire hydrant
+     and a snowman stand in the street and stop the plow (1, 2), a car snowed in at the curb does too until the tow
+     truck pulls it out (3), an icy patch takes two passes (4), a deep drift stops the plow in it (5). Each is only
+     kept where the level can still be cleared, and the fewest moves are counted again. */
+  var PL_NEW = {hydrant:6, ice:8, snowman:14, drift:18, buried:26};
+  function addPieces(level, n){
+    var W = level.W, H = level.H, R = mulberry32(n*48271 + 3), r = [R(), R(), R(), R(), R()], road = level.road;
+    level.kind = new Uint8Array(W*H);
+    var want = [];
+    if(n === PL_NEW.hydrant || (n > PL_NEW.hydrant && r[0] < 0.5)) want.push([1, n < 30 ? 1 : 2]);
+    if(n === PL_NEW.ice || (n > PL_NEW.ice && r[1] < 0.5)) want.push([4, n < 30 ? 2 : 3]);
+    if(n === PL_NEW.snowman || (n > PL_NEW.snowman && r[2] < 0.4)) want.push([2, 1]);
+    if(n === PL_NEW.drift || (n > PL_NEW.drift && r[3] < 0.45)) want.push([5, n < 40 ? 1 : 2]);
+    if(n === PL_NEW.buried || (n > PL_NEW.buried && r[4] < 0.4)) want.push([3, 1]);
+    want.forEach(function(w){
+      var kd = w[0], placed = 0, tries = 0;
+      var cand = []; for(var i = 0; i < W*H; i++){ if(!road[i] || i === level.start || level.kind[i]) continue;
+        var x = i % W, y = (i - x)/W, nb = 0; [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function(d){ var nx = x + d[0], ny = y + d[1]; if(nx >= 0 && ny >= 0 && nx < W && ny < H && road[ny*W + nx]) nb++; });
+        if(nb >= 2) cand.push(i); }
+      for(var t = cand.length - 1; t > 0; t--){ var q = Math.floor(R()*(t + 1)), tmp = cand[t]; cand[t] = cand[q]; cand[q] = tmp; }
+      for(var c = 0; c < cand.length && placed < w[1] && tries < 14; c++){
+        var cell = cand[c]; if(level.kind[cell] || !road[cell]) continue; tries++;
+        level.kind[cell] = kd; if(kd <= 3) road[cell] = 0;
+        var sol = solve(level, level.start, new Uint8Array(W*H), 90000);
+        if(sol && sol.length >= 2){ level.sol = sol; level.opt = sol.length; placed++; }
+        else { level.kind[cell] = 0; road[cell] = 1; }
+      }
+      if(placed) level[['', 'hydrant', 'snowman', 'buried', 'ice', 'drift'][kd]] = placed;
+    });
+    return level;
   }
 
-  window.PlowLogic = {generate:generate, solve:solve, slide:slide, cellsBetween:cellsBetween, DX:DX, DY:DY, params:params};
+  window.PlowLogic = {generate:generate, solve:solve, slide:slide, slide2:slide2, PL_NEW:PL_NEW, cellsBetween:cellsBetween, DX:DX, DY:DY, params:params};
 })();
 </script>
 <script>
@@ -8147,12 +8441,31 @@ window.SyrupLogic = (function(){
     S.zones = (gen.zones || []).map(function(z){ return {cells:z.cells, after:z.after, open:false, openT:0}; });
     S.zones.forEach(function(z){ z.cells.forEach(function(c){ S.occ[c.y*P.cols + c.x] = -3; }); });
     vehicles.forEach(function(v){ LG.cellsOf(v).forEach(function(cell){ S.occ[cell[1]*P.cols + cell[0]] = v.id; }); });
+    // (v91) Don's lot pieces: icy patches only a bus crosses, barriers, sleeping drivers, a locked vehicle and its key
+    var EX = gen.ex || {};
+    S.ice = (EX.ice || []).slice(); S.bars = (EX.bars || []).slice();
+    S.ice.forEach(function(c){ S.occ[c.y*P.cols + c.x] = -4; }); S.bars.forEach(function(c){ S.occ[c.y*P.cols + c.x] = -5; });
+    S.asleep = {}; S.nb = {}; (EX.sleep || []).forEach(function(i){ S.asleep[i] = 1; S.nb[i] = LG.neighbours(gen.vehicles, i); });
+    S.lock = EX.lock ? {car:EX.lock.car, key:EX.lock.key, open:false} : null;
+    ['bs_ice', 'bs_barrier', 'bs_zz', 'bs_lock', 'bs_key', 'pw_officer', 'pw_magnet'].forEach(function(nm){ C.uiImg(nm); });
 
     var inst = {
       status:'play', result:null, lose:null, tip:null,
-      boosters:['stop','tow'], subtitle:null, station:S.station,   // the station's name is on the Métro sign above the board
+      boosters:['stop','tow'].concat(C.pw.open(n, {shuffle:7, officer:17, busmagnet:29}).filter(function(id){ return id !== 'officer' || S.bars.length || Object.keys(S.asleep).length; })),
+      subtitle:null, station:S.station,   // the station's name is on the Métro sign above the board
       twist:S.zones.length ? 'work' : null
     };
+
+    (function(){ var said = false;
+      [['ice', S.ice.length, 'newBsIce'], ['sleep', Object.keys(S.asleep).length, 'newBsSleep'], ['lock', !!S.lock, 'newBsLock'], ['bars', S.bars.length, 'newBsBars']].forEach(function(q){ if(!said && q[1]) said = C.newTip(inst, api, 'bs_' + q[0], q[2]); });
+      [['shuffle', 7, 'newPwShuffle'], ['officer', 17, 'newPwOfficer'], ['busmagnet', 29, 'newPwMagnet']].forEach(function(q){ if(!said && inst.boosters.indexOf(q[0]) >= 0) said = C.newTip(inst, api, 'pw_' + q[0], q[2]); });
+    })();
+    /* (v91) a vehicle has left the lot: the drivers beside it wake up, and if it carried the key, the locked one opens */
+    function afterLeave(v){
+      Object.keys(S.asleep).forEach(function(i){ if(S.nb[i].indexOf(v.id) >= 0){ delete S.asleep[i]; var w = S.vehicles[i]; if(w){ w.pop = .25; floater(w.x, w.y - 26, C.t('bsAwake'), '#ffffff', 16); } } });
+      if(S.lock && !S.lock.open && S.lock.key === v.id){ S.lock.open = true; var lv = S.vehicles[S.lock.car]; if(lv){ lv.pop = .25; floater(lv.x, lv.y - 26, C.t('bsUnlocked'), '#ffd34d', 18); burst(lv.x, lv.y, 5, 12); } C.sfx.clear(); }
+    }
+    function held(v){ return S.asleep[v.id] ? 'bsAsleep' : S.lock && !S.lock.open && S.lock.car === v.id ? 'bsLocked' : null; }
 
     /* ---------- geometry ---------- */
     function layout(g){
@@ -8398,7 +8711,7 @@ window.SyrupLogic = (function(){
     }
     function launch(v, bay){
       leftLot();
-      removeFromOcc(v); v.state = 'toBay'; v.bay = bay; S.bays[bay] = v; v.order = ++S.parkCounter;
+      removeFromOcc(v); afterLeave(v); v.state = 'toBay'; v.bay = bay; S.bays[bay] = v; v.order = ++S.parkCounter;
       startMove(v, exitPath(v, bay), {speed:1250, minT:.42, scale:parkScale(v), done:function(){ arrive(v); }});
       C.sfx.go(); C.haptic(8);
       if(S.tut === 1){ S.tut = 2; S.tutT = 0; inst.tip = C.t('tutBus2'); api.tip(inst.tip); }
@@ -8409,7 +8722,7 @@ window.SyrupLogic = (function(){
       if(!api.spend(C.COST.tow)){ S.towMode = false; api.tip(null); api.refresh(); return; }
       S.towMode = false; api.tip(null); api.refresh();
       leftLot();
-      removeFromOcc(v); v.state = 'lift'; v.bay = b; S.bays[b] = v; v.order = ++S.parkCounter;
+      removeFromOcc(v); afterLeave(v); v.state = 'lift'; v.bay = b; S.bays[b] = v; v.order = ++S.parkCounter;
       startMove(v, [{x:v.x,y:v.y},{x:v.x,y:v.y-24},{x:G.bayX[b],y:G.topRoadY},{x:G.bayX[b],y:G.bayY}],
                 {speed:650, minT:.85, scale:parkScale(v), done:function(){ arrive(v); }});
       C.sfx.go(); C.haptic(15);
@@ -8578,6 +8891,23 @@ window.SyrupLogic = (function(){
       }
       mound(c, 10, H+2, 26); mound(c, W-10, H+2, 30);
       if(window.Places) window.Places.shade(c, 0, G.stationH, W, H - G.stationH);
+      var iim = C.uiImg('bs_ice'), bim = C.uiImg('bs_barrier');            // (v91) icy patches and barriers in the lot
+      S.ice.forEach(function(q){ var x = G.lotX + (q.x + .5)*G.cell, y = G.lotY + (q.y + .5)*G.cell, w = G.cell*1.05;
+        if(iim) c.drawImage(iim, x - w/2, y - w*iim.height/iim.width/2, w, w*iim.height/iim.width); else { c.fillStyle = 'rgba(190,225,245,.85)'; C.rrect(c, x - w/2, y - w/2, w, w, w*0.3); c.fill(); } });
+      S.bars.forEach(function(q){ var x = G.lotX + (q.x + .5)*G.cell, y = G.lotY + (q.y + .5)*G.cell, w = G.cell*1.3;
+        c.fillStyle = 'rgba(40,30,30,.22)'; c.beginPath(); c.ellipse(x + 3, y + G.cell*0.2, w*0.48, G.cell*0.12, 0, 0, 6.283); c.fill();
+        if(bim){ var h = w*bim.height/bim.width; c.drawImage(bim, x - w/2, y - h/2, w, h); } else { c.fillStyle = '#f08a3c'; c.fillRect(x - w/2, y - 6, w, 12); } });
+    }
+    /* (v91) a sleeping driver's cloud, the locked vehicle's padlock and the key on the one that carries it */
+    function drawBadges(c){
+      var zz = C.uiImg('bs_zz'), lk = C.uiImg('bs_lock'), ky = C.uiImg('bs_key');
+      S.vehicles.forEach(function(v){
+        if(v.state !== 'lot' && v.state !== 'bump') return;
+        var r = use3d() ? roofOf(v) : {x:v.x, y:v.y}, w = G.cell*0.98, im = S.asleep[v.id] ? zz : S.lock && !S.lock.open && S.lock.car === v.id ? lk : S.lock && !S.lock.open && S.lock.key === v.id ? ky : null;
+        if(!im) return;
+        var bob = Math.sin(S.time*3 + v.id)*2, h = w*im.height/im.width, sc = im === lk ? 0.8 : 1;
+        c.save(); c.globalAlpha = 0.97; c.drawImage(im, r.x - w*sc/2, r.y - h*sc/2 - G.cell*0.15 + bob, w*sc, h*sc); c.restore();
+      });
     }
     /* Outside winter the kerbs grow shrubs instead of snowbanks. */
     function bush(c, x, y, r){
@@ -9002,10 +9332,12 @@ window.SyrupLogic = (function(){
         if(zz) api.toast(C.t('workLeft').replace('{n}', Math.max(0, zz.after - S.out)));
         return;
       }
+      if(o === -4 || o === -5){ S.coneShake[cy*P.cols + cx] = .3; C.sfx.bump(); api.toast(C.t(o === -4 ? 'bsIceTap' : 'bsBarTap')); return; }
       if(o < 0) return;
       var v = S.vehicles[o];
       if(!v || v.state !== 'lot') return;
       if(S.towMode){ towVehicle(v); return; }
+      if(held(v)){ v.shake = .3; C.sfx.bump(); C.haptic(15); api.toast(C.t(held(v))); return; }
       var blk = blockerOf(v);
       if(blk){ startBump(v, blk); return; }
       var b = firstFreeBay();
@@ -9025,6 +9357,15 @@ window.SyrupLogic = (function(){
         if(!api.spend(C.COST.stop)) return false;
         openExtraStop(); return true;
       }
+      if(id === 'shuffle') return lineUp(99, 'shuffle');
+      if(id === 'busmagnet') return lineUp(1, 'busmagnet');
+      if(id === 'officer'){
+        if(!S.bars.length && !Object.keys(S.asleep).length) return false;
+        if(!C.pw.pay(api, 'officer')) return false;
+        S.bars.forEach(function(c){ var k = c.y*P.cols + c.x; if(S.occ[k] === -5) S.occ[k] = -1; burst(G.lotX + (c.x + .5)*G.cell, G.lotY + (c.y + .5)*G.cell, 5, 10); });
+        S.bars = []; S.asleep = {}; S.officerT = 0; api.repaint && api.repaint();
+        api.toast(C.t('bsOfficer')); C.sfx.clear(); C.haptic([10, 20, 10]); api.refresh(); return true;
+      }
       if(id === 'tow'){
         if(S.towMode){ S.towMode = false; api.tip(null); api.refresh(); return true; }
         if(C.save.coins < C.COST.tow){ api.toast(C.t('notEnough')); return false; }
@@ -9032,7 +9373,24 @@ window.SyrupLogic = (function(){
       }
       return false;
     }
+    /* (v91) shuffle: the people in line who fit a vehicle at the stops step to the front;
+       magnet: everyone who fits the vehicle closest to leaving comes forward at once */
+    function spare(){ var sp = {}, best = null; for(var i = 0; i < S.bayCount; i++){ var v = S.bays[i]; if(!v || v.state === 'leaving') continue; var left = v.cap - v.reserved; if(left <= 0) continue;
+      sp[v.color] = (sp[v.color] || 0) + left; if(!best || left < best.left) best = {c:v.color, left:left}; } return {sp:sp, best:best}; }
+    function lineUp(maxCols, id){
+      var info = spare(), want = {};
+      if(id === 'busmagnet'){ if(!info.best) return false; want[info.best.c] = info.best.left; } else want = info.sp;
+      var front = [], back = [];
+      S.queue.forEach(function(q){ if(want[q.c] > 0){ want[q.c]--; front.push(q); } else back.push(q); });
+      if(!front.length || (front.length && S.queue[0] === front[0] && front.every(function(q, i){ return S.queue[i] === q; }))) return false;
+      if(!C.pw.pay(api, id)) return false;
+      S.queue = front.concat(back); S.stuckT = 0; S.boardTimer = Math.min(S.boardTimer, .15);
+      if(S.over && inst.status === 'lost'){ S.over = false; inst.status = 'play'; inst.lose = null; }
+      api.toast(C.t(id === 'busmagnet' ? 'bsMagnet' : 'bsShuffled')); C.sfx.coin(); C.haptic(10); api.refresh(); return true;
+    }
     function boosterState(id){
+      if(id === 'shuffle' || id === 'busmagnet'){ var inf = spare(); return C.pw.state(id, S.over || !inf.best); }
+      if(id === 'officer') return C.pw.state(id, S.over || (!S.bars.length && !Object.keys(S.asleep).length));
       if(id === 'stop') return {disabled:S.extraUsed || S.over, on:false, cost:C.COST.stop};
       if(id === 'tow') return {disabled:S.over, on:!!S.towMode, cost:C.COST.tow};
       return {disabled:true, on:false, cost:0};
@@ -9042,6 +9400,7 @@ window.SyrupLogic = (function(){
     inst.tapSlop = 70;                                // pushing a vehicle with a swipe works like a tap
     inst.layout = layout; inst.paintStatic = paintStatic; inst.update = update; inst.draw = draw;
     inst.down = down; inst.booster = booster; inst.boosterState = boosterState; inst.hud = hud;
+    inst.draw = function(c){ draw(c); drawBadges(c); };
     inst.continueAfterLoss = openExtraStop;
     inst.dispose = function(){ if(lot3d){ lot3d.dispose(); lot3d = null; } };
     inst.__is3d = function(){ return !!use3d(); };
@@ -9058,6 +9417,15 @@ window.SyrupLogic = (function(){
       if(use3d()){ var h = roofTop(v)*0.5; x += window.Kit3D.KX*h; y -= window.Kit3D.KY*h; }
       return {kind:'tap', x:x, y:y, r:G.cell*0.7, text:C.t(S.tut === 1 ? 'coBus' : 'coBusIdle')};
     };
+    inst.nextMove = function(){
+      if(S.over || S.flyers.length || S.vehicles.some(function(v){ return v.state === 'toBay' || v.state === 'lift' || v.state === 'bump'; })) return null;
+      var parked = 0; for(var i = 0; i < S.bayCount; i++) if(S.bays[i] && S.bays[i].state !== 'leaving') parked++;
+      if(parked >= P.park) return null;
+      var nx = null; (gen.order || []).some(function(id){ var v = S.vehicles[id]; if(v && v.state === 'lot'){ nx = v; return true; } return false; });
+      if(!nx || held(nx) || blockerOf(nx) || firstFreeBay() < 0) return null;
+      return [{v:nx.id}];
+    };
+    inst.where = function(m){ var v = S.vehicles[m.v], p = lotCenter(v); if(use3d()){ var h = roofTop(v)*0.5; return {x:p.x + window.Kit3D.KX*h, y:p.y - window.Kit3D.KY*h}; } return p; };
     if(api.firstTime){ S.tut = 1; S.tutT = 0; }
     return inst;
   }
@@ -16473,12 +16841,16 @@ window.SyrupLogic = (function(){
   try { var pineIm = new Image(); pineIm.onload = function(){ PINE_ART = pineIm; }; pineIm.src = 'assets/ui/map_pine_snow.webp'; } catch(e){}
 
   function create(level, n, api){
-    var W = level.W, H = level.H, road = level.road;
+    var W = level.W, H = level.H, road = level.road.slice(), kind = level.kind ? level.kind.slice() : new Uint8Array(W*H);
+    var LV = {W:W, H:H, road:road, kind:kind, start:level.start};      // (v91) this play's own copy: the tow truck changes the streets
+    var TILE = ['', 'pl_hydrant', 'pl_snowman', 'pl_buried', 'pl_ice', 'pl_drift'];
+    TILE.forEach(function(nm){ if(nm) C.uiImg(nm); }); C.uiImg('pw_salt'); C.uiImg('pw_blade'); C.uiImg('pw_tow');
     var S = {
       pos:level.start, cleared:new Uint8Array(W*H), dirOf:new Int8Array(W*H).fill(-1),
       moves:0, hist:[], anim:null, queue:null, time:0, over:false, winT:-1,
       parts:[], floats:[], hintDir:-1, hintT:0, face:1, tut:0, undos:0, shake:0,
-      trail:[level.start]                                            // (v80) every stop the plow made, for its tyre tracks
+      trail:[level.start],                                           // (v80) every stop the plow made, for its tyre tracks
+      icePass:new Uint8Array(W*H), wide:false, cracks:[], towT:-1
     };
     S.cleared[S.pos] = 1;
     var nRoad = 0;
@@ -16489,13 +16861,21 @@ window.SyrupLogic = (function(){
                      greystone:['#a9a397','#8f8b84','#b9b3a7','#7f7a72','#c4beb2','#9a948a'],
                      victorian:['#d98fa3','#7fbfae','#e8c46a','#8fa6dd','#e7a07a','#a98fd0']};
     var place0 = window.Places && window.Places.current(), PAL = (place0 && STYLE_PAL[place0.style]) || HOUSE;
-    var inst = {status:'play', result:null, lose:null, tip:null, boosters:['undo','hint'], subtitle:null, showHud:true};
+    var PW = {salt:11, blade:22, plowtow:26};
+    var inst = {status:'play', result:null, lose:null, tip:null, subtitle:null, showHud:true,
+      boosters:['undo','hint'].concat(C.pw.open(n, PW).filter(function(id){ return id !== 'plowtow' || level.buried; }))};
+    (function(){ var said = false;
+      [['hydrant', 'newPlHydrant'], ['ice', 'newPlIce'], ['snowman', 'newPlSnowman'], ['drift', 'newPlDrift'], ['buried', 'newPlBuried']].forEach(function(q){ if(!said && level[q[0]]) said = C.newTip(inst, api, 'pl_' + q[0], q[1]); });
+      [['salt', 'newPwSalt'], ['blade', 'newPwBlade']].forEach(function(q){ if(!said && n >= PW[q[0]]) said = C.newTip(inst, api, 'pw_' + q[0], q[1]); });
+    })();
+    function stopAt(cell){ return kind[cell] === 5 && !S.cleared[cell]; }
+    function slideNow(d){ return PL.slide2(road, W, H, S.pos, d, stopAt); }
 
     // buildings: neighbouring wall squares form one block with one colour; some blocks are parks
     (function(){
       var seen = new Int16Array(W*H).fill(-1), b = 0, rng = window.DetourLogic.mulberry32(n*31 + 7);
       for(var s = 0; s < W*H; s++){
-        if(road[s] || seen[s] >= 0) continue;
+        if(road[s] || kind[s] || seen[s] >= 0) continue;
         var stack = [s], col = PAL[Math.floor(rng()*PAL.length)], isPark = rng() < 0.22;
         seen[s] = b;
         while(stack.length){
@@ -16503,7 +16883,7 @@ window.SyrupLogic = (function(){
           blockCol[c] = col; if(isPark) park[c] = 1;
           [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){
             var nx = x + d[0], ny = y + d[1], k = ny*W + nx;
-            if(nx < 0 || ny < 0 || nx >= W || ny >= H || road[k] || seen[k] >= 0) return;
+            if(nx < 0 || ny < 0 || nx >= W || ny >= H || road[k] || kind[k] || seen[k] >= 0) return;
             seen[k] = b; stack.push(k);
           });
         }
@@ -16530,14 +16910,16 @@ window.SyrupLogic = (function(){
     function go(d){
       if(S.over) return;
       if(S.anim){ S.queue = d; return; }
-      var end = PL.slide(road, W, H, S.pos, d);
+      var end = slideNow(d);
       S.face = d;
       if(end === S.pos){ S.shake = 0.25; C.sfx.bump(); C.haptic(14); return; }
-      S.hist.push({pos:S.pos, cleared:S.cleared.slice(), dirOf:S.dirOf.slice(), moves:S.moves, trail:S.trail.slice()});
+      S.hist.push({pos:S.pos, cleared:S.cleared.slice(), dirOf:S.dirOf.slice(), moves:S.moves, trail:S.trail.slice(), icePass:S.icePass.slice()});
       S.moves++;
       S.trail.push(end);
       var cells = PL.cellsBetween(W, S.pos, end);
-      S.anim = {cells:cells, d:d, t:0, T:(cells.length - 1)/SPEED + 0.1, from:S.pos, to:end};
+      S.anim = {cells:cells, d:d, t:0, T:(cells.length - 1)/SPEED + 0.1, from:S.pos, to:end, hit:{}, wide:S.wide};
+      if(S.wide){ S.wide = false; api.refresh(); }
+      if(kind[end] === 5 && !S.cleared[end]) S.anim.drift = end;
       S.hintDir = -1; S.hintT = 0;
       C.sfx.go(); C.haptic(8);
       if(S.tut){ S.tut = 0; }
@@ -16549,6 +16931,13 @@ window.SyrupLogic = (function(){
       var u = Math.min(1, a.t/Math.max(a.T, 0.05)), e = C.trapez(a.t, a.T, 0.06, 0.14), reach = Math.floor(e*(a.cells.length - 1) + 0.5);
       for(var k = 0; k <= reach; k++){
         var c = a.cells[k];
+        if(!a.hit[c]){ a.hit[c] = 1;                                       // (v91) each square once a move: ice cracks, then clears; the wide blade takes the sides too
+          if(kind[c] === 4 && !S.cleared[c]){ S.icePass[c]++; crack(c, S.icePass[c] >= 2); if(S.icePass[c] < 2){ S.dirOf[c] = a.d; continue; } }
+          if(a.wide) [1, -1].forEach(function(sd){ var sx = (c % W) + PL.DY[a.d]*sd, sy = Math.floor(c/W) - PL.DX[a.d]*sd, sc = sy*W + sx;
+            if(sx < 0 || sy < 0 || sx >= W || sy >= H || !road[sc] || S.cleared[sc]) return; S.cleared[sc] = 1; S.icePass[sc] = 2; S.dirOf[sc] = a.d; puffAt(sc); });
+          if(kind[c] === 5 && !S.cleared[c]){ S.shake = 0.2; C.haptic(12); puffAt(c); puffAt(c); }
+        }
+        if(kind[c] === 4 && !S.cleared[c] && S.icePass[c] < 2) continue;
         if(!S.cleared[c]){
           S.cleared[c] = 1; S.dirOf[c] = a.d;
           var p = cxy(c);
@@ -16562,9 +16951,36 @@ window.SyrupLogic = (function(){
       }
       if(u >= 1){
         S.pos = a.to; S.anim = null; C.haptic(6); S.settle = {t:0, d:a.d};          // a small lurch as it stops
-        if(clearedCount() >= nRoad){ S.over = true; S.winT = 0; return; }
+        if(a.drift != null){ var dp = cxy(a.drift); float(dp.x, dp.y - G.cell*0.5, C.t('plDeep'), '#ffffff', 16); }
+        if(clearedCount() >= nRoad){ S.over = true; S.winT = 0; winBurst(); return; }
         if(S.queue != null){ var q = S.queue; S.queue = null; go(q); }
       }
+    }
+    /* (v91) the new pieces' little effects, and the three power-ups */
+    function puffAt(cell){ var p = cxy(cell); for(var j = 0; j < 7; j++){ var a2 = Math.random()*6.283, v = 40 + Math.random()*90;
+      S.parts.push({x:p.x, y:p.y, vx:Math.cos(a2)*v, vy:Math.sin(a2)*v - 40, life:0, T:.5 + Math.random()*.3, r:2.5 + Math.random()*3}); } }
+    function crack(cell, gone){ var p = cxy(cell); S.cracks.push({x:p.x, y:p.y, t:0, gone:gone}); C.sfx.bump(); C.haptic(gone ? 10 : 6);
+      for(var j = 0; j < 8; j++){ var a3 = Math.random()*6.283, v3 = 50 + Math.random()*100; S.parts.push({x:p.x, y:p.y, vx:Math.cos(a3)*v3, vy:Math.sin(a3)*v3 - 50, life:0, T:.45, r:2 + Math.random()*2, ice:1}); }
+      if(gone) float(p.x, p.y - G.cell*0.45, C.t('plIceGone'), '#e8f6ff', 15); }
+    function float(x, y, text, col){ S.floats.push({x:x, y:y, txt:text, col:col, t:0}); }
+    function countRoad(){ nRoad = 0; for(var i2 = 0; i2 < W*H; i2++) nRoad += road[i2]; }
+    function salt(){                                                     // salt: every icy patch and deep drift melts away
+      var any = false; for(var i3 = 0; i3 < W*H; i3++) if(road[i3] && (kind[i3] === 4 || kind[i3] === 5) && !S.cleared[i3]) any = true;
+      if(!any || !C.pw.pay(api, 'salt')) return false;
+      for(i3 = 0; i3 < W*H; i3++) if(road[i3] && (kind[i3] === 4 || kind[i3] === 5) && !S.cleared[i3]){ S.cleared[i3] = 1; S.icePass[i3] = 2; puffAt(i3); }
+      var pp = plowXY(); float(pp.x, pp.y - G.cell*0.7, C.t('plSalted'), '#ffffff', 17); C.sfx.lift(); C.haptic([8, 20, 8]);
+      if(clearedCount() >= nRoad){ S.over = true; S.winT = 0; } return true;
+    }
+    function blade(){ if(S.wide || !C.pw.pay(api, 'blade')) return false; S.wide = true; var pp = plowXY(); float(pp.x, pp.y - G.cell*0.7, C.t('plWide'), '#ffffff', 17); C.sfx.lift(); return true; }
+    function tow(){                                                      // the tow truck pulls out the snowed-in car nearest the plow
+      var best = -1, bd = 1e9; for(var i4 = 0; i4 < W*H; i4++) if(kind[i4] === 3){ var dd = Math.abs(i4 % W - S.pos % W) + Math.abs(Math.floor(i4/W) - Math.floor(S.pos/W)); if(dd < bd){ bd = dd; best = i4; } }
+      if(best < 0 || !C.pw.pay(api, 'plowtow')) return false;
+      kind[best] = 0; road[best] = 1; S.cleared[best] = 1; S.dirOf[best] = -1; countRoad(); S.towT = 0; S.towAt = best; puffAt(best); puffAt(best);
+      var tp = cxy(best); float(tp.x, tp.y - G.cell*0.5, C.t('plTowed'), '#ffd34d', 17); C.sfx.go(); C.haptic([10, 30, 10]); api.repaint && api.repaint(); return true;
+    }
+    function winBurst(){                                                  // (v91) the whole city sparkles when the last street is clear
+      var roads = []; for(var i6 = 0; i6 < W*H; i6++) if(road[i6]) roads.push(i6);
+      for(var j6 = 0; j6 < 5 && roads.length; j6++){ var pc = cxy(roads[Math.floor(Math.random()*roads.length)]); (function(pc, d){ setTimeout(function(){ C.fx.burst(pc.x, pc.y, 6, 'stars'); }, d); })(pc, j6*110); }
     }
     function plowXY(){
       if(!S.anim) return cxy(S.pos);
@@ -16598,6 +17014,12 @@ window.SyrupLogic = (function(){
         if(road[k]){
           if(ROAD0_ART) c.drawImage(ROAD0_ART, px - 0.5, py - 0.5, cs + 1, cs + 1);       // the street under the snow
           else { c.fillStyle = '#6a6470'; c.fillRect(px, py, cs, cs); }
+          continue;
+        }
+        if(kind[k] >= 1 && kind[k] <= 3){                                 // (v91) a hydrant, a snowman or a snowed-in car, on its square of street
+          var tim = C.uiImg(TILE[kind[k]]);
+          if(ROAD0_ART) c.drawImage(ROAD0_ART, px - 0.5, py - 0.5, cs + 1, cs + 1);
+          if(tim) c.drawImage(tim, px - cs*0.02, py - cs*0.02, cs*1.04, cs*1.04); else { c.fillStyle = '#e8eef4'; c.fillRect(px, py, cs, cs); }
           continue;
         }
         if(park[k]){
@@ -16793,6 +17215,18 @@ window.SyrupLogic = (function(){
         });
         c.restore();
       }
+      // (v91) icy patches (cracked after one pass) and deep drifts, still waiting for the plow
+      for(k = 0; k < W*H; k++){
+        if(!road[k] || S.cleared[k] || (kind[k] !== 4 && kind[k] !== 5)) continue;
+        var tim2 = C.uiImg(TILE[kind[k]]); if(!tim2) continue; p = cxy(k);
+        var big = kind[k] === 5 ? 1.12 : 1.0;
+        c.drawImage(tim2, p.x - cs*big/2, p.y - cs*big/2, cs*big, cs*big);
+        if(kind[k] === 4 && S.icePass[k] >= 1){ c.save(); c.strokeStyle = 'rgba(255,255,255,.95)'; c.lineWidth = Math.max(1.5, cs*0.05); c.lineCap = 'round';
+          [[-0.3, -0.25, 0.05, 0.02, 0.28, -0.1], [0.05, 0.02, -0.12, 0.3, 0.1, 0.36], [0.05, 0.02, 0.32, 0.22, 0.3, 0.3]].forEach(function(q){
+            c.beginPath(); c.moveTo(p.x + q[0]*cs, p.y + q[1]*cs); c.lineTo(p.x + q[2]*cs, p.y + q[3]*cs); c.lineTo(p.x + q[4]*cs, p.y + q[5]*cs); c.stroke(); }); c.restore(); }
+      }
+      if(S.towT >= 0 && S.towAt != null){ var tw0 = C.uiImg('pw_tow'), tp0 = cxy(S.towAt), tu = S.towT/0.9;
+        if(tw0){ var tww = cs*1.3, twh = tww*tw0.height/tw0.width; c.save(); c.globalAlpha = 1 - Math.max(0, tu - 0.6)/0.4; c.drawImage(tw0, tp0.x - tww/2 + tu*G.W*0.6, tp0.y - twh/2 - Math.sin(tu*Math.PI)*cs*0.3, tww, twh); c.restore(); } }
       // the hint
       if(S.hintDir >= 0 && !S.anim){
         var hp = cxy(S.pos), pul = (Math.sin(S.time*7) + 1)/2;
@@ -16801,10 +17235,13 @@ window.SyrupLogic = (function(){
         C.poly(c, [[0, -cs*1.15 - pul*4], [cs*0.32, -cs*0.7], [-cs*0.32, -cs*0.7]]); c.fill();
         c.restore();
       }
+      if(S.wide){ var wp = plowXY(), bim = C.uiImg('pw_blade'); c.save(); c.strokeStyle = 'rgba(255,200,60,' + (0.5 + 0.4*Math.sin(S.time*7)) + ')'; c.lineWidth = 3;
+        c.beginPath(); c.arc(wp.x, wp.y, cs*0.75, 0, Math.PI*2); c.stroke(); c.restore();
+        if(bim){ var bw2 = cs*0.8; c.drawImage(bim, wp.x - bw2/2, wp.y - cs*1.25, bw2, bw2*bim.height/bim.width); } }
       drawPlow(c);
       S.parts.forEach(function(q){
         c.globalAlpha = C.clamp(1 - q.life/q.T, 0, 1);
-        c.fillStyle = '#ffffff'; c.beginPath(); c.arc(q.x, q.y, q.r, 0, Math.PI*2); c.fill();
+        c.fillStyle = q.ice ? '#cfeaff' : '#ffffff'; c.beginPath(); c.arc(q.x, q.y, q.r, 0, Math.PI*2); c.fill();
       });
       c.globalAlpha = 1;
       S.floats.forEach(function(f){
@@ -16814,6 +17251,12 @@ window.SyrupLogic = (function(){
         c.fillStyle = f.col; c.fillText(f.txt, f.x, f.y - f.t*26);
       });
       c.globalAlpha = 1;
+      if(S.winT >= 0 && S.winT < 0.8){                                      // a band of light sweeping over the cleared streets
+        var su = S.winT/0.8, bx = G.bx - G.bw*0.3 + su*G.bw*1.6;
+        c.save(); c.beginPath(); for(k = 0; k < W*H; k++){ if(road[k]){ p = cxy(k); c.rect(p.x - cs/2, p.y - cs/2, cs, cs); } } c.clip();
+        var sg = c.createLinearGradient(bx - G.cell*1.5, 0, bx + G.cell*1.5, 0); sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(0.5, 'rgba(255,250,225,.55)'); sg.addColorStop(1, 'rgba(255,255,255,0)');
+        c.fillStyle = sg; c.fillRect(G.bx, G.by, G.bw, G.bh); c.restore();
+      }
       drawHud(c);
     }
     function drawPlow(c){
@@ -16865,6 +17308,7 @@ window.SyrupLogic = (function(){
       if(S.anim) stepAnim(dt);
       if(S.settle) S.settle.t += dt;
       if(S.shake > 0) S.shake -= dt;
+      if(S.towT >= 0){ S.towT += dt; if(S.towT > 0.9) S.towT = -1; }
       if(S.hintT > 0){ S.hintT -= dt; if(S.hintT <= 0) S.hintDir = -1; }
       for(var i = S.parts.length - 1; i >= 0; i--){
         var q = S.parts[i]; q.life += dt;
@@ -16899,19 +17343,25 @@ window.SyrupLogic = (function(){
       if(id === 'undo'){
         if(!S.hist.length) return false;
         if(!api.spend(C.COST.undo)) return false;
-        var h = S.hist.pop(); S.pos = h.pos; S.cleared = h.cleared; S.dirOf = h.dirOf; S.moves = h.moves; S.undos++; if(h.trail) S.trail = h.trail;
+        var h = S.hist.pop(); S.pos = h.pos; S.cleared = h.cleared; S.dirOf = h.dirOf; S.moves = h.moves; S.undos++; if(h.trail) S.trail = h.trail; if(h.icePass) S.icePass = h.icePass;
         C.sfx.tap(); api.refresh(); return true;
       }
       if(id === 'hint'){
-        var sol = PL.solve(level, S.pos, S.cleared, 60000);
+        var sol = PL.solve(LV, S.pos, S.cleared, 60000, S.icePass);
         if(!sol || !sol.length) return false;
         if(!api.spend(C.COST.hint)) return false;
         S.hintDir = sol[0]; S.hintT = 4; C.sfx.lift(); api.refresh(); return true;
       }
+      if(id === 'salt') return salt();
+      if(id === 'blade') return blade();
+      if(id === 'plowtow') return tow();
       return false;
     }
     function boosterState(id){
       if(id === 'undo') return {disabled:S.over || !S.hist.length, on:false, cost:C.COST.undo};
+      if(id === 'salt'){ var anyI = false; for(var i5 = 0; i5 < W*H; i5++) if(road[i5] && (kind[i5] === 4 || kind[i5] === 5) && !S.cleared[i5]) anyI = true; return C.pw.state(id, S.over || !anyI); }
+      if(id === 'blade') return C.pw.state(id, S.over, S.wide);
+      if(id === 'plowtow') return C.pw.state(id, S.over || !kind.some(function(v){ return v === 3; }));
       return {disabled:S.over, on:S.hintT > 0, cost:C.COST.hint};
     }
     function hud(){ return {main:String(S.moves), sub:C.t('moves') + ' · ★★★ ' + level.opt}; }
@@ -16929,13 +17379,17 @@ window.SyrupLogic = (function(){
       var key = S.pos + ':' + S.moves + ':' + S.undos;
       if(key !== cache.key){
         cache.key = key; cache.d = -1;
-        var sol = PL.solve(level, S.pos, S.cleared, 60000);
+        var sol = PL.solve(LV, S.pos, S.cleared, 60000, S.icePass);
         if(sol && sol.length) cache.d = sol[0];
       }
       if(cache.d < 0) return null;
-      var end = PL.slide(road, W, H, S.pos, cache.d), a = plowXY(), b = cxy(end);
+      var end = slideNow(cache.d), a = plowXY(), b = cxy(end);
       return {kind:'swipe', x:a.x, y:a.y, x2:b.x, y2:b.y, r:G.cell*0.55, text:C.t(S.tut ? 'coPlow' : 'coPlowIdle')};
     };
+    /* (v91) for the test player: the next swipe of a shortest way to clear the rest */
+    inst.nextMove = function(){ if(S.over || S.anim) return null; var sol = PL.solve(LV, S.pos, S.cleared, 90000, S.icePass); return sol && sol.length ? [{d:sol[0]}] : null; };
+    inst.where = function(m){ var a = cxy(S.pos), b = cxy(slideNow(m.d)), dx = PL.DX[m.d], dy = PL.DY[m.d];
+      return {x:a.x, y:a.y, drag:true, x2:a.x + dx*Math.max(G.cell*1.5, Math.abs(b.x - a.x)), y2:a.y + dy*Math.max(G.cell*1.5, Math.abs(b.y - a.y))}; };
     if(api.firstTime) S.tut = 1;
     return inst;
   }
@@ -18336,8 +18790,9 @@ window.SyrupLogic = (function(){
     /* ---------- update ---------- */
     function starsFor(){
       var ref = level.ref || 20;
-      if(S.moves <= Math.round(ref*1.0)) return 3;
-      if(S.moves <= Math.round(ref*1.3)) return 2;
+      var easy = n <= 12;                                             // (v91) the first sorting puzzles leave a little room
+      if(S.moves <= Math.round(ref*(easy ? 1.15 : 1.0))) return 3;
+      if(S.moves <= Math.round(ref*(easy ? 1.6 : 1.3))) return 2;
       return 1;
     }
     function update(dt){
@@ -18916,6 +19371,7 @@ window.SyrupLogic = (function(){
     dresser:{c:[[0,0],[1,0]], img:'mv_dresser'}, box2:{c:[[0,0],[1,0]], img:'mv_box2'},
     armchair:{c:[[0,0]], img:'mv_armchair'}, chair:{c:[[0,0]], img:'mv_chair'}, lamp:{c:[[0,0]], img:'mv_lamp'},
     box:{c:[[0,0]], img:'mv_box'}, washer:{c:[[0,0]], img:'mv_washer'},
+    plant:{c:[[0,0]], img:'mv_plant', doors:1}, fragile:{c:[[0,0]], img:'mv_fragile', fragile:1}, trunk:{c:[[0,0],[1,0]], img:'mv_trunk'}, floorlamp:{c:[[0,0],[1,0]], img:'mv_floorlamp'},
     rocker:{c:[[0,0]], img:'mv_rocker', find:1}, record:{c:[[0,0]], img:'mv_record', find:1}, fern:{c:[[0,0]], img:'mv_fern', find:1}, books:{c:[[0,0]], img:'mv_books', find:1}
   };
   var BIG = ['mattress', 'fridge', 'stove', 'table', 'desk', 'carpet', 'couch', 'bookcase', 'bike', 'dresser', 'box2'];
@@ -18930,7 +19386,7 @@ window.SyrupLogic = (function(){
      left out to fit each level's grid, as if the truck were shorter, so the grid fills the floor. */
   var TK = {W:970, H:1962, F0:176, F1:796, F2:800, Fo:1868, Fs:1655, top:560, roofEnd:1710};   // Fo, Fs: where the floor ends, open and shut
   var MV_BGS = [];                                         // (v78) Don keeps the original street for moving day
-  function preload(){ ['mv_bg', 'mv_tk_open', 'mv_tk_sdl', 'mv_tk_sdr', 'mv_tk_dl', 'mv_tk_dr', 'mv_truck_cover'].concat(Object.keys(PIECES).map(function(k){ return PIECES[k].img; })).forEach(img); }
+  function preload(){ ['mv_cat', 'mv_key', 'pw_bubble', 'mv_bg', 'mv_tk_open', 'mv_tk_sdl', 'mv_tk_sdr', 'mv_tk_dl', 'mv_tk_dr', 'mv_truck_cover'].concat(Object.keys(PIECES).map(function(k){ return PIECES[k].img; })).forEach(img); }
   // v65: the game's own sounds (C.snd plays from Détour's sound pack); the old tone if it has not arrived yet
   function sound(n, v, r, fb){ if(!(C.snd && C.snd(n, v, r)) && fb) fb(); }
   function mulberry32(a){
@@ -19017,7 +19473,14 @@ window.SyrupLogic = (function(){
     }
     return go() ? out : null;
   }
+  /* (v91) a level that brings in a new piece always has it: other packings are tried until one does */
   function generate(n, o){
+    var lv = generate0(n, o), want = Object.keys(MV_NEW).filter(function(k){ return MV_NEW[k] === n && k !== 'lamp'; })[0];
+    if(!want || (o && o.seed != null)) return lv;
+    for(var k = 1; k < 40 && !lv.P[want]; k++) lv = generate0(n, {seed:n*104729 + k*7907});
+    return lv;
+  }
+  function generate0(n, o){
     var P = params(n), rng = mulberry32((o && o.seed != null ? o.seed : n*104729) + 5), sol = null, t;
     for(t = 0; t < 60 && (!sol || (sol.length > 14 && t < 40)); t++) sol = pack(P, rng) || sol;
     if(!sol){ P.maxSmall += 3; for(t = 0; t < 60 && !sol; t++) sol = pack(P, rng); }
@@ -19027,7 +19490,45 @@ window.SyrupLogic = (function(){
     var pieces = sol.map(function(p, i){ var pc = PIECES[p.name], sym = pc.c.length === 1 || p.name === 'fridge' || p.name === 'stove' || p.name === 'table';
       return {name:p.name, r:sym ? p.r : Math.floor(rng()*4), sol:i, k:pc.c.length + rng()*0.9 - (pc.find ? 10 : 0)}; });
     pieces.sort(function(a, b){ return b.k - a.k; });
-    return {P:P, sol:sol, pieces:pieces.map(function(p){ return {name:p.name, r:p.r, sol:p.sol}; })};
+    var lv = {P:P, sol:sol, pieces:pieces.map(function(p){ return {name:p.name, r:p.r, sol:p.sol}; }), cat:null, keyUnder:-1};
+    return newPieces(lv, n);
+  }
+  /* (v91) Don's new pieces, chosen from the packing itself so the level always still has its answer: a plant (by the
+     doors, like the fridge), a fragile box (never touching the fridge or the stove), a cat napping in the truck (shoo it),
+     a locked trunk whose key is under another piece at the curb, and a floor lamp for variety. */
+  var MV_NEW = {plant:3, fragile:6, cat:15, trunk:20, lamp:25}, MV_PW = {bubble:10, tape:12};
+  function newPieces(lv, n){
+    var P = lv.P, sol = lv.sol, R = C.pieceRng(n*31337 + 11 + (lv.seedK || 0)), W = P.cols, H = P.rows, r1 = R(), r2 = R(), r3 = R(), r4 = R(), r5 = R(), r6 = R();
+    function cellsSol(q){ return rot(PIECES[q.name].c, q.r).map(function(c){ return [q.x + c[0], q.y + c[1]]; }); }
+    var heavyCells = {}; sol.forEach(function(q){ if(PIECES[q.name].heavy) cellsSol(q).forEach(function(c){ heavyCells[c[0] + ',' + c[1]] = 1; }); });
+    function single(q){ var pc = PIECES[q.name]; return pc.c.length === 1 && !pc.find && !pc.heavy && !pc.doors && !pc.fragile; }
+    function pickOne(list){ return list.length ? list[Math.floor(R()*list.length)] : null; }
+    P.plant = P.fragile = P.cat = P.trunk = 0;
+    if(n === MV_NEW.plant || (n > MV_NEW.plant && r1 < 0.5)){
+      var pl = pickOne(sol.filter(function(q){ return single(q) && q.y === H - 1; }));
+      if(pl){ pl.name = 'plant'; pl.r = 0; P.plant = 1; } }
+    if(P.heavy && (n === MV_NEW.fragile || (n > MV_NEW.fragile && r2 < 0.5))){
+      var safe = sol.filter(function(q){ if(!single(q)) return false; var x = q.x, y = q.y;
+        return ![[1, 0], [-1, 0], [0, 1], [0, -1]].some(function(d){ return heavyCells[(x + d[0]) + ',' + (y + d[1])]; }); });
+      for(var f = 0; f < (n >= 30 ? 2 : 1); f++){ var fr = pickOne(safe.filter(function(q){ return q.name !== 'fragile'; })); if(fr){ fr.name = 'fragile'; fr.r = 0; P.fragile++; } } }
+    if(n === MV_NEW.trunk || (n > MV_NEW.trunk && r3 < 0.45)){
+      var tr = pickOne(sol.filter(function(q){ return q.name === 'dresser' || q.name === 'box2'; }));
+      if(tr){ tr.name = 'trunk'; P.trunk = 1; }
+    }
+    if(n >= MV_NEW.lamp && r4 < 0.6){
+      var lp = pickOne(sol.filter(function(q){ return q.name === 'dresser' || q.name === 'box2'; }));
+      if(lp) lp.name = 'floorlamp';
+    }
+    lv.pieces.forEach(function(p){ p.name = sol[p.sol].name; if(PIECES[p.name].c.length === 1 && !PIECES[p.name].find) p.r = sol[p.sol].r; });
+    if(P.trunk){                                                         // the key hides under another piece at the curb
+      var under = lv.pieces.map(function(p, i){ return i; }).filter(function(i){ var nm = lv.pieces[i].name; return nm !== 'trunk' && !PIECES[nm].find; });
+      lv.keyUnder = under.length ? under[Math.floor(r5*under.length)] : -1;
+      if(lv.keyUnder < 0) P.trunk = 0;
+    }
+    if(n === MV_NEW.cat || (n > MV_NEW.cat && r6 < 0.45)){
+      var cc = Math.floor(R()*W*H); lv.cat = {x:cc % W, y:Math.floor(cc/W), taps:n < 40 ? 2 : 3, hop:n >= 45 ? 1 : 0}; P.cat = 1;
+    }
+    return lv;
   }
 
   function create(level, n, api){
@@ -19035,9 +19536,17 @@ window.SyrupLogic = (function(){
     var P = level.P;
     var S = {pieces:level.pieces.map(function(q, i){ return {name:q.name, r:q.r, vis:q.r, sol:q.sol, slot:i, at:null}; }),
       grid:[], drag:null, time:0, over:false, winT:-1, openT:-1, takeBacks:0, parts:[], floats:[], bounce:{}, msg:null,
-      tut:api.firstTime ? 1 : 0, earned:0, drive:0, hintAt:null, history:[], dust:[], smoke:[], shakeT:0, intro:0};
+      tut:api.firstTime ? 1 : 0, earned:0, drive:0, hintAt:null, history:[], dust:[], smoke:[], shakeT:0, intro:0,
+      cat:level.cat ? {x:level.cat.x, y:level.cat.y, taps:level.cat.taps, hop:level.cat.hop, shake:0, out:null} : null,
+      locked:!!P.trunk, keyUnder:level.keyUnder, keyT:-1, wrapped:false};
     for(var i = 0; i < P.cols*P.rows; i++) S.grid.push(-1);
-    var G = null, inst = {status:'play', result:null, lose:null, tip:null, boosters:['hint'], subtitle:null, showHud:true, clayLight:true};
+    var G = null, inst = {status:'play', result:null, lose:null, tip:null, subtitle:null, showHud:true, clayLight:true,
+      boosters:['hint'].concat(C.pw.open(n, MV_PW).filter(function(id){ return id !== 'bubble' || P.fragile; }))};
+    (function(){ var said = false;
+      [['plant', 'newMvPlant'], ['fragile', 'newMvFragile'], ['cat', 'newMvCat'], ['trunk', 'newMvTrunk']].forEach(function(q){ if(!said && P[q[0]]) said = C.newTip(inst, api, 'mv_' + q[0], q[1]); });
+      if(!said && P.fragile && n >= MV_PW.bubble) said = C.newTip(inst, api, 'pw_bubble', 'newPwBubble');
+      if(!said && n >= MV_PW.tape) said = C.newTip(inst, api, 'pw_tape', 'newPwTape');
+    })();
     function dust(p, gx, gy){                                               // a puff of dust where it lands
       var sz = size(cellsOf(p)), cx = G.gx + (gx + sz[0]/2)*G.c, cy = G.gy + (gy + sz[1]/2)*G.c, n = 6 + sz[0]*sz[1]*2;
       for(var i = 0; i < n; i++){ var a = Math.random()*6.283, rr = (0.3 + Math.random()*0.3)*Math.max(sz[0], sz[1])*G.c;
@@ -19080,7 +19589,7 @@ window.SyrupLogic = (function(){
         if(pc.fill){ iw0 = w0 - pad*2; ih0 = h0 - pad*2; }
         else { var k0 = Math.min((w0 - pad*2)/im.width, (h0 - pad*2)/im.height); iw0 = im.width*k0; ih0 = im.height*k0; }
         C.drawLit(c, im, x + W1/2, y + H1/2, iw0, ih0, {rot:ang, lift:lift ? 18 : Math.max(3, cs*0.08), shade:0.7, shadow:lift ? 0.3 : 0.42});
-        c.restore(); return;
+        wrapOver(c, p, x, y, W1, H1); c.restore(); return;
       }
       c.translate(x + W1/2, y + H1/2); c.rotate(ang);
       if(lift){ c.fillStyle = 'rgba(40,25,10,.22)'; C.rrect(c, -w0/2 + 6, -h0/2 + 10, w0 - 4, h0 - 4, cs*0.2); c.fill(); }
@@ -19092,13 +19601,27 @@ window.SyrupLogic = (function(){
       } else { c.fillStyle = '#c9a77a'; C.rrect(c, -w0/2 + 2, -h0/2 + 2, w0 - 4, h0 - 4, 8); c.fill(); }
       c.restore();
     }
+    function wrapOver(c, p, x, y, W1, H1){                                  // (v91) bubble wrap round a fragile box
+      if(!S.wrapped || !PIECES[p.name].fragile) return; var bw = img('pw_bubble'); if(!bw) return;
+      c.save(); c.globalAlpha *= 0.72; var k = Math.min(W1/bw.width, H1/bw.height)*1.05; c.drawImage(bw, x + W1/2 - bw.width*k/2, y + H1/2 - bw.height*k/2, bw.width*k, bw.height*k); c.restore();
+    }
     function canPlace(p, gx, gy, r){
       var cl = cellsOf(p, r), heavy = PIECES[p.name].heavy, ok = true, back = false;
-      cl.forEach(function(c){ var x = gx + c[0], y = gy + c[1];
-        if(x < 0 || y < 0 || x >= P.cols || y >= P.rows || (S.grid[y*P.cols + x] >= 0 && S.grid[y*P.cols + x] !== S.pieces.indexOf(p))) ok = false;
+      var me = S.pieces.indexOf(p), cat = false, own = {};
+      cl.forEach(function(c){ var x = gx + c[0], y = gy + c[1]; own[x + ',' + y] = 1;
+        if(x < 0 || y < 0 || x >= P.cols || y >= P.rows || (S.grid[y*P.cols + x] >= 0 && S.grid[y*P.cols + x] !== me)) ok = false;
+        if(S.cat && !S.cat.out && S.cat.x === x && S.cat.y === y) cat = true;
         if(y === P.rows - 1) back = true; });
       if(!ok) return 'no';
-      if(heavy && !back) return 'heavy';
+      if(cat) return 'cat';
+      if((heavy || PIECES[p.name].doors) && !back) return heavy ? 'heavy' : 'doors';
+      if(!S.wrapped && (PIECES[p.name].fragile || heavy)){                 // (v91) fragile boxes never touch the fridge or the stove
+        var bad = false;
+        cl.forEach(function(c){ [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function(d){ var x = gx + c[0] + d[0], y = gy + c[1] + d[1];
+          if(own[x + ',' + y] || x < 0 || y < 0 || x >= P.cols || y >= P.rows) return; var o = S.grid[y*P.cols + x]; if(o < 0 || o === me) return;
+          var on = PIECES[S.pieces[o].name]; if((PIECES[p.name].fragile && on.heavy) || (heavy && on.fragile)) bad = true; }); });
+        if(bad) return 'fragile';
+      }
       return 'ok';
     }
     function cellAt(px, py){ return {x:Math.floor((px - G.gx)/G.c), y:Math.floor((py - G.gy)/G.c)}; }
@@ -19122,10 +19645,14 @@ window.SyrupLogic = (function(){
       if(kind === 'down' && G && curbOff() > 2) return;                      // the curb is still sliding in
       if(kind === 'down'){
         S.drag = null;
+        var cc0 = cellAt(px, py);
+        if(S.cat && !S.cat.out && cc0.x === S.cat.x && cc0.y === S.cat.y){ shoo(); api.refresh(); return; }
+        if(keyShown() && (function(){ var kb = slotBox(S.pieces[S.keyUnder].slot); return px >= kb.x && px <= kb.x + kb.w && py >= kb.y && py <= kb.y + kb.h; })()){ unlock(); api.refresh(); return; }
         var ws = waiting();
         for(var i = 0; i < ws.length; i++){
           var p = ws[i], b = slotBox(p.slot);
           if(px >= b.x && px <= b.x + b.w && py >= b.y && py <= b.y + b.h){
+            if(p.name === 'trunk' && S.locked){ S.bounce[p.slot] = 0.25; S.lockShake = 0.35; say('mvLocked'); C.sfx.bumpTone(); C.haptic(12); return; }
             var cx = curbXY(p);
             S.drag = {p:p, from:'curb', sx:px, sy:py, x:px, y:py, moved:false, ox:(px - cx.x)*G.c/cx.cs, oy:(py - cx.y)*G.c/cx.cs}; return;
           }
@@ -19157,17 +19684,58 @@ window.SyrupLogic = (function(){
         } else {
           C.sfx.bumpTone(); C.haptic(15);
           var near = dc.x > -2 && dc.y > -2 && dc.x < P.cols + 1 && dc.y < P.rows + 1;
-          if(ok === 'heavy') say('mvHeavy'); else if(near) say('mvNoRoom');
+          if(ok === 'heavy') say('mvHeavy'); else if(ok === 'doors') say('mvPlant'); else if(ok === 'fragile') say('mvFragile'); else if(ok === 'cat') say('mvCat'); else if(near) say('mvNoRoom');
           if(d.from === 'truck'){ S.takeBacks++; }                  // dropped outside: back to the curb
         }
         api.refresh();
       }
     }
     function remember(){ /* take-backs count against the stars; there is no undo button here */ }
+    /* (v91) the cat, the key, and the two power-ups */
+    function keyShown(){ return S.locked && S.keyUnder >= 0 && !!S.pieces[S.keyUnder].at; }
+    function shoo(){
+      var ct = S.cat; ct.taps--; ct.shake = 0.3; C.haptic(8); sound('turn', .5, 1.4, C.sfx.liftTone);
+      var cx = G.gx + (ct.x + 0.5)*G.c, cy = G.gy + (ct.y + 0.5)*G.c;
+      if(ct.taps > 0) return;
+      if(ct.hop > 0){                                                       // it only jumps to another empty spot
+        var free = []; for(var j = 0; j < P.cols*P.rows; j++){ var x = j % P.cols, y = Math.floor(j/P.cols); if(S.grid[j] < 0 && !(x === ct.x && y === ct.y)) free.push(j); }
+        if(free.length){ var to = free[Math.floor(Math.random()*free.length)]; ct.hop--; ct.taps = 2; ct.from = {x:ct.x, y:ct.y, t:0}; ct.x = to % P.cols; ct.y = Math.floor(to/P.cols);
+          float(cx, cy - G.c*0.5, C.t('mvCatHop'), '#fffaf0', 15); return; }
+      }
+      ct.out = {x:cx, y:cy, t:0}; float(cx, cy - G.c*0.5, C.t('mvCatGone'), '#fffaf0', 17); burst(cx, cy, '#f0a050', 8);
+    }
+    function unlock(){
+      var kb = slotBox(S.pieces[S.keyUnder].slot), tk = S.pieces.filter(function(p){ return p.name === 'trunk'; })[0];
+      S.locked = false; S.keyT = 0; S.keyFrom = {x:kb.x + kb.w/2, y:kb.y + kb.h/2}; S.keyTo = tk ? (function(){ var b2 = slotBox(tk.slot); return {x:b2.x + b2.w/2, y:b2.y + b2.h/2}; })() : S.keyFrom;
+      sound('found', .6, 1.1); C.haptic([8, 20, 8]); float(S.keyFrom.x, S.keyFrom.y - 20, C.t('mvKeyFound'), '#ffd34d', 17); C.fx.burst(S.keyFrom.x, S.keyFrom.y, 6, 'stars');
+    }
+    function bubble(){
+      if(S.over || S.wrapped || !P.fragile) return false;
+      if(!C.pw.pay(api, 'bubble')) return false;
+      S.wrapped = true; sound('clay_pick', .6, 1.4, C.sfx.liftTone); C.haptic(8); say('mvWrapped'); return true;
+    }
+    function solPick(){
+      var pick = null;
+      waiting().some(function(q){ if(q.name === 'trunk' && S.locked) return false; var s2 = level.sol[q.sol]; if(canPlace(q, s2.x, s2.y, s2.r) === 'ok' && !PIECES[q.name].find){ pick = q; return true; } return false; });
+      return pick;
+    }
+    function tape(){                                                        // tape: one piece packed where it belongs
+      if(S.over) return false;
+      var pick = solPick();
+      if(!pick){                                                            // something is in its way: take that back out first
+        var bad = S.pieces.filter(function(q){ var s3 = level.sol[q.sol]; return q.at && (q.at.x !== s3.x || q.at.y !== s3.y || ((q.r - s3.r) % 4 + 4) % 4 !== 0); })[0];
+        if(!bad && !(S.cat && !S.cat.out)) return false;
+        if(!C.pw.pay(api, 'tape')) return false;
+        if(bad) lift(bad); if(S.cat && !S.cat.out){ S.cat.hop = 0; S.cat.taps = 1; shoo(); }
+        pick = solPick(); if(!pick){ api.refresh(); return true; }
+      } else if(!C.pw.pay(api, 'tape')) return false;
+      var s4 = level.sol[pick.sol]; pick.r = s4.r; pick.vis = s4.r; place(pick, s4.x, s4.y);
+      float(G.gx + (s4.x + 0.5)*G.c, G.gy + s4.y*G.c, C.t('mvTaped'), '#fffaf0', 16); return true;
+    }
     function hint(){
       if(S.over) return false;
       var pick = null;
-      waiting().some(function(p){ var s = level.sol[p.sol]; if(canPlace(p, s.x, s.y, s.r) === 'ok' && !PIECES[p.name].find){ pick = p; return true; } return false; });
+      waiting().some(function(p){ if(p.name === 'trunk' && S.locked) return false; var s = level.sol[p.sol]; if(canPlace(p, s.x, s.y, s.r) === 'ok' && !PIECES[p.name].find){ pick = p; return true; } return false; });
       if(!pick) waiting().some(function(p){ var s = level.sol[p.sol]; if(canPlace(p, s.x, s.y, s.r) === 'ok'){ pick = p; return true; } return false; });
       if(!pick){
         // something is in the wrong place: point at a piece that is not where the packing has it
@@ -19348,6 +19916,19 @@ window.SyrupLogic = (function(){
         var b = S.bounce[p.slot] || 0;
         drawPiece(c, p, G.gx + p.at.x*G.c, G.gy + p.at.y*G.c - Math.sin(Math.max(0, b)/0.25*Math.PI)*6, G.c);
       });
+      if(S.cat){                                                            // (v91) the cat, napping in its box until shooed
+        var ct = S.cat, cim = img('mv_cat');
+        if(cim){
+          var cx0 = G.gx + (ct.x + 0.5)*G.c, cy0 = G.gy + (ct.y + 0.5)*G.c, cw = G.c*0.92, chh = cw*cim.height/cim.width, k2 = 1, al = 1;
+          if(ct.from && ct.from.t < 0.4){ var u0 = C.easeInOut(ct.from.t/0.4); cx0 = G.gx + (ct.from.x + 0.5 + (ct.x - ct.from.x)*u0)*G.c; cy0 = G.gy + (ct.from.y + 0.5 + (ct.y - ct.from.y)*u0)*G.c - Math.sin(u0*Math.PI)*G.c*0.8; }
+          if(ct.out){ var u1 = ct.out.t/0.7; cx0 = ct.out.x + u1*G.W*0.8; cy0 = ct.out.y - Math.sin(Math.min(1, u1)*Math.PI)*G.c; al = 1 - u1; }
+          var br = 1 + Math.sin(S.time*2.2)*0.025, sh = ct.shake > 0 ? Math.sin(ct.shake*70)*0.1 : 0;
+          if(al > 0){ if(C.drawLit) C.drawLit(c, cim, cx0, cy0, cw*k2, chh*k2*br, {rot:sh, lift:4, shade:0.7, shadow:0.4}); else c.drawImage(cim, cx0 - cw/2, cy0 - chh/2, cw, chh); }
+          if(!ct.out){ for(var tp2 = 0; tp2 < ct.taps; tp2++) C.clayBall(c, cx0 - (ct.taps - 1)*5 + tp2*10, cy0 + G.c*0.4, 3.8, '#f4b486');
+            c.save(); c.font = '700 ' + Math.round(G.c*0.2) + 'px "Fredoka", sans-serif'; c.fillStyle = 'rgba(255,255,255,' + (0.6 + 0.4*Math.sin(S.time*2)) + ')'; c.textAlign = 'center';
+            c.fillText('z', cx0 + G.c*0.32, cy0 - G.c*0.3 - (S.time*8 % 8)); c.restore(); }
+        }
+      }
       if(S.hintAt && S.hintAt.t > 0){
         c.save(); var a = 0.35 + 0.25*Math.sin(S.time*6);
         if(S.hintAt.p) drawPiece(c, S.hintAt.p, G.gx + S.hintAt.x*G.c, G.gy + S.hintAt.y*G.c, G.c, a);
@@ -19379,14 +19960,24 @@ window.SyrupLogic = (function(){
         var cx = curbXY(p), pc = PIECES[p.name];
         var k = S.openT < 0 ? 0 : C.clamp((S.openT - CURB_IN - 0.25 - p.slot*0.06)/0.4, 0, 1);   // carried out to the curb at the start
         if(k < 1){ c.save(); c.globalAlpha = Math.min(1, k*3); drawPiece(c, p, cx.x, cx.y + (1 - C.easeOutBack(k))*40, cx.cs); c.restore(); return; }
-        drawPiece(c, p, cx.x, cx.y, cx.cs);
-        if(pc.heavy || pc.find){
-          c.save(); c.font = '700 10px "Fredoka", sans-serif'; var tx = C.t(pc.heavy ? 'mvHeavyTag' : 'mvFind'), tw = c.measureText(tx).width + 10;
-          c.fillStyle = pc.heavy ? '#e08a2c' : '#3aa565'; C.rrect(c, b.x + b.w - tw - 2, b.y + 2, tw, 15, 7); c.fill();
+        var lsh = p.name === 'trunk' && S.lockShake > 0 ? Math.sin(S.lockShake*70)*3 : 0;
+        drawPiece(c, p, cx.x + lsh, cx.y, cx.cs);
+        if(p.name === 'trunk' && S.locked){ var kim = img('mv_key'); C.clayBall(c, b.x + 12, b.y + 12, 9, '#8a6a4a'); c.save(); c.strokeStyle = '#fff4dc'; c.lineWidth = 2; c.beginPath(); c.arc(b.x + 12, b.y + 9, 3.5, Math.PI, 0); c.stroke(); c.restore(); }
+        var tagK = pc.heavy ? 'mvHeavyTag' : pc.find ? 'mvFind' : pc.doors ? 'mvDoorsTag' : pc.fragile && !S.wrapped ? 'mvFragileTag' : p.name === 'trunk' && S.locked ? 'mvLockedTag' : null;
+        if(tagK){
+          c.save(); c.font = '700 10px "Fredoka", sans-serif'; var tx = C.t(tagK), tw = c.measureText(tx).width + 10;
+          c.fillStyle = pc.heavy || pc.doors ? '#e08a2c' : pc.fragile ? '#d9534f' : p.name === 'trunk' ? '#8a6a4a' : '#3aa565'; C.rrect(c, b.x + b.w - tw - 2, b.y + 2, tw, 15, 7); c.fill();
           c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(tx, b.x + b.w - tw/2 - 2, b.y + 10); c.restore();
         }
         if(S.hintAt && S.hintAt.p === p && S.hintAt.t > 0){ c.save(); c.strokeStyle = 'rgba(255,200,60,' + (0.6 + 0.4*Math.sin(S.time*6)) + ')'; c.lineWidth = 3; C.rrect(c, b.x, b.y, b.w, b.h, 10); c.stroke(); c.restore(); }
       });
+      if(keyShown()){                                                       // (v91) the key, found where that piece stood
+        var kb = slotBox(S.pieces[S.keyUnder].slot), kk = img('mv_key'), bob = Math.sin(S.time*5)*3;
+        c.save(); c.strokeStyle = 'rgba(255,214,64,' + (0.5 + 0.4*Math.sin(S.time*7)) + ')'; c.lineWidth = 3; C.rrect(c, kb.x, kb.y, kb.w, kb.h, 10); c.stroke(); c.restore();
+        if(kk){ var kh = Math.min(kb.h*0.8, kb.w*0.8), kw = kh*kk.width/kk.height; c.drawImage(kk, kb.x + kb.w/2 - kw/2, kb.y + kb.h/2 - kh/2 + bob, kw, kh); }
+      }
+      if(S.keyT >= 0 && S.keyT < 0.6 && S.keyFrom){ var ku = C.easeInOut(S.keyT/0.6), kk2 = img('mv_key');
+        if(kk2){ var kx = S.keyFrom.x + (S.keyTo.x - S.keyFrom.x)*ku, ky = S.keyFrom.y + (S.keyTo.y - S.keyFrom.y)*ku - Math.sin(ku*Math.PI)*50, ks = 34; c.drawImage(kk2, kx - ks*0.45, ky - ks/2, ks*0.9, ks); } }
       c.restore();
       // the piece in the hand, and where it would land
       var d = S.drag;
@@ -19394,7 +19985,7 @@ window.SyrupLogic = (function(){
         var dc = dropCell(d), ok = canPlace(d.p, dc.x, dc.y), cl = cellsOf(d.p);
         var inside = cl.some(function(q){ var cx = dc.x + q[0], cy = dc.y + q[1]; return cx >= 0 && cy >= 0 && cx < P.cols && cy < P.rows; });
         if(inside){
-          c.save(); c.globalAlpha = 0.4; c.fillStyle = ok === 'ok' ? '#3ee07a' : ok === 'heavy' ? '#f0a030' : '#e8413c';
+          c.save(); c.globalAlpha = 0.4; c.fillStyle = ok === 'ok' ? '#3ee07a' : ok === 'heavy' || ok === 'doors' || ok === 'fragile' ? '#f0a030' : '#e8413c';
           cl.forEach(function(q){ var cx = dc.x + q[0], cy = dc.y + q[1]; if(cx >= 0 && cy >= 0 && cx < P.cols && cy < P.rows) c.fillRect(G.gx + cx*G.c + 2, G.gy + cy*G.c + 2, G.c - 4, G.c - 4); });
           c.restore();
         }
@@ -19417,6 +20008,9 @@ window.SyrupLogic = (function(){
       if(S.openT < 0 && !(api.cardUp && api.cardUp()) && S.time > 0.3){ S.openT = 0; }
       if(S.openT >= 0){ var wasO = S.openT; S.openT += dt; if(wasO < 0.2 && S.openT >= 0.2) sound('turn', .35, 0.8); }
       if(S.shakeT > 0) S.shakeT -= dt;
+      if(S.lockShake > 0) S.lockShake -= dt;
+      if(S.keyT >= 0){ S.keyT += dt; if(S.keyT > 0.7) S.keyT = -1; }
+      if(S.cat){ if(S.cat.shake > 0) S.cat.shake -= dt; if(S.cat.from) S.cat.from.t += dt; if(S.cat.out){ S.cat.out.t += dt; if(S.cat.out.t > 0.7) S.cat = null; } }
       S.dust.forEach(function(d){ d.t += dt; d.x += d.vx*dt; d.y += d.vy*dt; d.vx *= 0.9; d.vy *= 0.9; }); S.dust = S.dust.filter(function(d){ return d.t < d.T; });
       if(S.drive > 0 && S.drive < 7 && Math.random() < 0.7){ var ty = G.ty + G.th - 6 - S.drive*G.H;
         S.smoke.push({x:G.W/2 + (Math.random() - .5)*G.tw*0.3, y:ty, vx:(Math.random() - .5)*30, vy:40 + Math.random()*40, r:G.tw*(0.05 + Math.random()*0.04), t:0, T:1.1}); }
@@ -19443,22 +20037,31 @@ window.SyrupLogic = (function(){
     }
     inst.layout = layoutG; inst.paintStatic = paintStatic; inst.update = update; inst.draw = draw; inst.pointer = pointer;
     inst.down = function(px, py){ pointer('down', px, py); pointer('up', px, py); };
-    inst.booster = function(id){ return id === 'hint' ? hint() : false; };
-    inst.boosterState = function(id){ return id === 'hint' ? {disabled:S.over, on:!!(S.hintAt && S.hintAt.t > 0), cost:C.COST.hint} : {disabled:true, on:false, cost:0}; };
+    inst.booster = function(id){ return id === 'hint' ? hint() : id === 'bubble' ? bubble() : id === 'tape' ? tape() : false; };
+    inst.boosterState = function(id){
+      if(id === 'hint') return {disabled:S.over, on:!!(S.hintAt && S.hintAt.t > 0), cost:C.COST.hint};
+      if(id === 'bubble') return C.pw.state(id, S.over || !P.fragile, S.wrapped);
+      if(id === 'tape') return C.pw.state(id, S.over);
+      return {disabled:true, on:false, cost:0};
+    };
     inst.hud = function(){ return {main:String(mainLeft()), sub:C.t('mvLeft')}; };
     inst.state = S;
     /* For the test player and the coach: the biggest piece waiting whose place in the packing is free,
        turned to match first (a tap), then dragged there. */
     inst.nextMove = function(){
       if(S.over) return null;
+      if(S.cat && !S.cat.out && (!S.cat.from || S.cat.from.t > 0.4)) return [{cat:1}];
+      if(keyShown()) return [{key:1}];
       var pick = null;
-      waiting().some(function(p){ var s = level.sol[p.sol]; if(canPlace(p, s.x, s.y, s.r) === 'ok'){ pick = p; return true; } return false; });
+      waiting().some(function(p){ if(p.name === 'trunk' && S.locked) return false; var s = level.sol[p.sol]; if(canPlace(p, s.x, s.y, s.r) === 'ok'){ pick = p; return true; } return false; });
       if(!pick) return null;
       var s = level.sol[pick.sol];
       if(((pick.r - s.r) % 4 + 4) % 4) return [{turn:S.pieces.indexOf(pick)}];
       return [{drag:S.pieces.indexOf(pick), x:s.x, y:s.y}];
     };
     inst.where = function(a){
+      if(a.cat) return {x:G.gx + (S.cat.x + 0.5)*G.c, y:G.gy + (S.cat.y + 0.5)*G.c};
+      if(a.key){ var kb = slotBox(S.pieces[S.keyUnder].slot); return {x:kb.x + kb.w/2, y:kb.y + kb.h/2 + curbOff()}; }
       var p = S.pieces[a.turn != null ? a.turn : a.drag], cx = curbXY(p), sz = size(cellsOf(p));
       // hold it by the middle of its first cell
       var c0 = cellsOf(p)[0], gx = cx.x + (c0[0] + 0.5)*cx.cs, gy = cx.y + (c0[1] + 0.5)*cx.cs;
@@ -19469,7 +20072,7 @@ window.SyrupLogic = (function(){
     inst.coachMove = function(){
       var mv = inst.nextMove(); if(!mv || !G) return null;
       var w = inst.where(mv[0]);
-      return w.drag ? {kind:'drag', x:w.x, y:w.y, x2:w.x2, y2:w.y2, r:G.c*0.6, text:C.t('coMove')} : {kind:'tap', x:w.x, y:w.y, r:G.slotH*0.45, text:C.t('coMoveTurn')};
+      return w.drag ? {kind:'drag', x:w.x, y:w.y, x2:w.x2, y2:w.y2, r:G.c*0.6, text:C.t('coMove')} : {kind:'tap', x:w.x, y:w.y, r:G.slotH*0.45, text:C.t(mv[0].cat ? 'coMoveCat' : mv[0].key ? 'coMoveKey' : 'coMoveTurn')};
     };
     return inst;
   }
@@ -19985,7 +20588,7 @@ window.SyrupLogic = (function(){
   function kindOf(code){ return code % 3; }
   function topOf(code){ return Math.floor(code/3); }
   function img(n){ return C.uiImg(n); }
-  function preload(){ ['bk_tray', 'pill_cream', 'pill_orange', 'pill_white', 'bk_bg', 'bk_bg_summer', 'bk_bg_fall', 'bk_bg_night', 'bk_dough', 'bk_ring', 'bk_boiled', 'bk_burnt', 'bk_board', 'bk_pot', 'bk_basket_art', 'bk_basket_empty', 'bk_bag', 'bk_tub_cream', 'bk_tub_salmon', 'bk_half_cream', 'bk_half_salmon'].concat(RAW, BAKED, TRAYS).forEach(img); }
+  function preload(){ ['bk_tray', 'pill_cream', 'pill_orange', 'pill_white', 'bk_bg', 'bk_bg_summer', 'bk_bg_fall', 'bk_bg_night', 'bk_dough', 'bk_ring', 'bk_boiled', 'bk_burnt', 'bk_board', 'bk_pot', 'bk_basket_art', 'bk_basket_empty', 'bk_bag', 'bk_tub_cream', 'bk_tub_salmon', 'bk_half_cream', 'bk_half_salmon', 'bk_frozen', 'bk_flour', 'bk_flourspill', 'bk_tubempty', 'bk_crate', 'pw_mitt', 'pw_coffee'].concat(RAW, BAKED, TRAYS).forEach(img); }
   // v65: the game's own sounds (C.snd plays from Détour's sound pack); the old tone if it has not arrived yet
   function sound(n, v, r, fb){ if(!(C.snd && C.snd(n, v, r)) && fb) fb(); }
   function mulberry32(a){
@@ -19996,10 +20599,22 @@ window.SyrupLogic = (function(){
     return {n:n, orders:Math.min(11, 3 + Math.floor(n/2)), kinds:n <= 2 ? 1 : n <= 6 ? 2 : 3,
             most:n <= 3 ? 1 : n <= 8 ? 2 : 3, counter:n <= 2 ? 1 : n <= 8 ? 2 : 3,
             patience:Math.max(26, 44 - n), bake:3.5, burn:n <= 5 ? 6 : n <= 11 ? 5 : 4.2, oven:n <= 4 ? 3 : 4,
-            tops:n <= 4 ? 0 : n <= 10 ? 1 : 2};
+            tops:n <= 4 ? 0 : n <= 10 ? 1 : 2, frozen:0, refreeze:0, flour:0, seeds:0, crate:0};
+  }
+  /* (v91) Don's new pieces, each brought in at its own level and then in about half the levels after:
+     frozen dough (taps to thaw), flour spilled on a seed tray (seconds between spills), trays that run out of
+     seeds (bagels a tray seeds), a delivery crate on an oven spot (taps to clear it). */
+  var BK_NEW = {frozen:6, flour:14, seeds:18, crate:26}, BK_PW = {pin:4, mitt:10, coffee:22};
+  function pieces(P, n){
+    var r = C.pieceRng(n*7919 + 5), r1 = r(), r2 = r(), r3 = r(), r4 = r();
+    if(n === BK_NEW.frozen || (n > BK_NEW.frozen && r1 < 0.55)){ P.frozen = n < 20 ? 2 : 3; P.refreeze = n >= 34 ? 1 : 0; }
+    if(n === BK_NEW.flour || (n > BK_NEW.flour && r2 < 0.5)) P.flour = Math.max(11, 22 - Math.floor((n - BK_NEW.flour)/8));
+    if(n === BK_NEW.seeds || (n > BK_NEW.seeds && r3 < 0.5)) P.seeds = n < 40 ? 4 : 3;
+    if((n === BK_NEW.crate || (n > BK_NEW.crate && r4 < 0.45)) && P.oven >= 4) P.crate = n < 50 ? 2 : 3;
+    return P;
   }
   function generate(n, o){
-    var P = params(n), rng = mulberry32((o && o.seed != null ? o.seed : n*6151) + 9), orders = [], used = [];
+    var P = pieces(params(n), n), rng = mulberry32((o && o.seed != null ? o.seed : n*6151) + 9), orders = [], used = [];
     for(var i = 0; i < P.orders; i++){
       var cnt = 1 + Math.floor(rng()*P.most), want = [];
       if(i === 0) cnt = 1;
@@ -20022,11 +20637,19 @@ window.SyrupLogic = (function(){
     var P = level.P;
     var S = {rings:0, pot:[], oven:[], basket:[], counter:[], orders:level.orders.map(function(o){ return {who:o.who, want:o.want.slice(), got:[], t:0, state:'wait', hop:0, mood:0, x:0}; }),
       next:0, arriveT:0.6, fly:[], parts:[], floats:[], time:0, over:false, winT:-1, mistakes:0, served:0, earned:0, sel:-1, drag:null,
-      hint:null, hintT:0, tut:api.firstTime ? 1 : 0, doughHop:0, msg:null, intro:0, embers:[], flour:[], wisp:[{dx:-0.15, ph:0}, {dx:0.05, ph:0.33}, {dx:0.2, ph:0.66}]};
+      hint:null, hintT:0, tut:api.firstTime ? 1 : 0, doughHop:0, msg:null, intro:0, embers:[], flour:[], wisp:[{dx:-0.15, ph:0}, {dx:0.05, ph:0.33}, {dx:0.2, ph:0.66}],
+      ice:P.frozen || 0, iceHop:0, cover:-1, coverT:P.flour ? 7 : 0, coverIn:0, seedsLeft:[P.seeds, P.seeds, P.seeds], refill:[0, 0, 0],
+      crate:P.crate ? {i:(P.oven || 4) - 1, taps:P.crate, shake:0} : null, crateGone:null, mittT:0, refroze:0};
     for(var i = 0; i < POT; i++) S.pot.push(null);
     for(i = 0; i < P.oven; i++) S.oven.push(null);
     for(i = 0; i < P.counter; i++) S.counter.push(-1);
-    var G = null, inst = {status:'play', result:null, lose:null, tip:null, boosters:['hint'], subtitle:null, showHud:true, clayLight:true};
+    var G = null, inst = {status:'play', result:null, lose:null, tip:null, boosters:['hint'].concat(C.pw.open(n, BK_PW)), subtitle:null, showHud:true, clayLight:true};
+    // (v91) what is new in this level, said once
+    (function(){ var said = false;
+      [['frozen', 'newBkFrozen'], ['flour', 'newBkFlour'], ['seeds', 'newBkSeeds'], ['crate', 'newBkCrate']].forEach(function(q){ if(!said && P[q[0]]) said = C.newTip(inst, api, 'bk_' + q[0], q[1]); });
+      [['pin', 'newPwPin'], ['mitt', 'newPwMitt'], ['coffee', 'newPwCoffee']].forEach(function(q){ if(!said && n >= BK_PW[q[0]]) said = C.newTip(inst, api, 'pw_' + q[0], q[1]); });
+    })();
+    function freeOven(){ for(var i = 0; i < S.oven.length; i++) if(S.oven[i] === null && !(S.crate && S.crate.i === i)) return i; return -1; }
     function flour(p){ for(var i = 0; i < 10; i++){ var a = Math.random()*6.283, v = 20 + Math.random()*50;      // a puff of flour off the board
       S.flour.push({x:p.x + Math.cos(a)*G.B*0.3, y:p.y + Math.sin(a)*G.B*0.2, vx:Math.cos(a)*v, vy:Math.sin(a)*v*0.6 - 10, r:3 + Math.random()*4, t:0, T:0.5 + Math.random()*0.4}); } }
     function who(oi){ var im = img(S.orders[oi].who); return im ? S.orders[oi].who : PEOPLE[oi % 12]; }
@@ -20075,6 +20698,7 @@ window.SyrupLogic = (function(){
     function needKind(need, k){ return need[k] + need[k + 3] + need[k + 6]; }   // of this kind, with or without a spread
     function spreadFor(need, k){ for(var t = 1; t < TOPS; t++) if(need[k + 3*t] > 0) return t; return 0; }
     function dough(){
+      if(S.ice > 0){ say('bkFrozen'); return false; }
       if(S.rings >= RINGS){ say('bkBoardFull'); return false; }
       S.rings++; S.doughHop = 0.25; sound('dough', .6, 1, C.sfx.liftTone); C.haptic(5); flour(doughPos()); step(1); return true;
     }
@@ -20088,8 +20712,11 @@ window.SyrupLogic = (function(){
     }
     function seed(p, k){
       var b = S.pot[p]; if(!b || b.t < BOIL) return false;
-      var free = S.oven.indexOf(null);
-      if(free < 0){ say('bkOvenFull'); return false; }
+      if(S.cover === k){ say('bkFloured'); return false; }
+      if(P.seeds && S.seedsLeft[k] <= 0){ say('bkNoSeeds'); return false; }
+      var free = freeOven();
+      if(free < 0){ say(S.crate ? 'bkCrateWay' : 'bkOvenFull'); return false; }
+      if(P.seeds) S.seedsLeft[k]--;
       S.pot[p] = null; S.sel = -1;
       var tp = trayPos(k), os = ovenSlot(free);
       S.fly.push({img:RAW[k], x0:tp.x, y0:tp.y, tx:os.x, ty:os.y, t:-0.15, T:0.35, to:'oven', slot:free, dip:{x:potSlot(p).x, y:potSlot(p).y}});
@@ -20147,6 +20774,51 @@ window.SyrupLogic = (function(){
       S.fly.push({img:BAKED[k], k:k, x0:os.x, y0:os.y, tx:bs.x, ty:bs.y, t:0, T:0.35, to:'basket'});
       sound('clay_pick', .5, 1.2, C.sfx.liftTone); step(4); return true;
     }
+    /* (v91) the new pieces */
+    function iceBits(p, n2){ for(var i = 0; i < n2; i++){ var a = Math.random()*6.283, v = 50 + Math.random()*90;
+      S.parts.push({x:p.x, y:p.y, vx:Math.cos(a)*v, vy:Math.sin(a)*v - 70, g:380, rot:Math.random()*6, vr:(Math.random() - .5)*14, life:0, T:.55 + Math.random()*.3, c:Math.random() < .5 ? '#dff1fb' : '#a9d6ee'}); } }
+    function thaw(){
+      if(S.ice <= 0) return false;
+      S.ice--; S.iceHop = 0.25; var p = doughPos(); iceBits(p, 7); C.haptic(8);
+      sound('clay_pick', .6, 0.7, C.sfx.bumpTone);
+      if(S.ice <= 0){ iceBits(p, 14); float(p.x, p.y - G.B*0.8, C.t('bkThawed'), '#e8f6ff', 17); sound('splash', .4, 1.4); C.fx.burst(p.x, p.y, 5, 'stars'); }
+      S.hint = null; S.hintT = 0; return true;
+    }
+    function clearFlour(){
+      if(S.cover < 0) return false; var tp = trayPos(S.cover); flour(tp); flour({x:tp.x + G.trW*0.2, y:tp.y});
+      S.cover = -1; S.coverT = P.flour; sound('dough', .5, 1.5, C.sfx.liftTone); C.haptic(6); float(tp.x, tp.y - G.trH*0.6, C.t('bkCleared'), '#fffaf0', 14);
+      S.hint = null; S.hintT = 0; return true;
+    }
+    function refillTray(k){
+      if(!P.seeds || S.seedsLeft[k] > 0 || S.refill[k] > 0) return false;
+      S.refill[k] = 1.1; sound('basket', .55, 0.9, C.sfx.liftTone); C.haptic(6); S.hint = null; S.hintT = 0; return true;
+    }
+    function crateTap(){
+      if(!S.crate) return false; S.crate.taps--; S.crate.shake = 0.3; C.haptic(10);
+      var p = ovenSlot(S.crate.i); puff(p.x, p.y + G.B*0.2, 'rgba(160,120,80,.5)', 5); sound('pack', .6, 0.8, C.sfx.bumpTone);
+      if(S.crate.taps <= 0){ S.crateGone = {x:p.x, y:p.y, t:0}; S.crate = null; float(p.x, p.y - G.B*0.7, C.t('bkCleared'), '#fffaf0', 15); sound('basket', .5, 1.1); }
+      S.hint = null; S.hintT = 0; return true;
+    }
+    function pin(){                                                        // the rolling pin: three rings at once (and it breaks the ice)
+      if(S.over || (S.rings >= RINGS && !S.ice)) return false;
+      if(!C.pw.pay(api, 'pin')) return false;
+      var p = doughPos(); if(S.ice){ S.ice = 0; iceBits(p, 16); }
+      S.rings = RINGS; S.doughHop = 0.25; flour(p); flour(ringSlot(1)); sound('dough', .7, 0.9, C.sfx.liftTone); C.haptic([8, 20, 8]);
+      float(p.x, p.y - G.B*0.9, C.t('bkPinDone'), '#fffaf0', 17); C.fx.burst(p.x, p.y, 6, 'mix'); return true;
+    }
+    function mitt(){                                                       // the oven mitt: every golden bagel cools to fresh and nothing burns for a while
+      if(S.over || S.mittT > 0) return false;
+      if(!C.pw.pay(api, 'mitt')) return false;
+      S.mittT = 12; S.oven.forEach(function(b){ if(b && b.t >= P.bake && b.t < P.bake + P.burn) b.t = P.bake + 0.01; });
+      sound('oven_in', .6, 1.2); C.haptic(10); float(G.W/2, G.ledge - G.B*1.1, C.t('bkMittOn'), '#e8f6ff', 17); return true;
+    }
+    function coffee(){                                                     // coffee: every customer at the counter is patient again
+      var here = S.counter.filter(function(oi){ return oi >= 0 && S.orders[oi].state === 'here'; });
+      if(S.over || !here.length) return false;
+      if(!C.pw.pay(api, 'coffee')) return false;
+      here.forEach(function(oi){ var o = S.orders[oi]; o.t = 0; o.hop = 0.35; o.cup = 1.6; });
+      sound('pack', .5, 1.3, C.sfx.dropTone); C.haptic(8); float(G.W/2, G.cardY - 20, C.t('bkCoffeeOn'), '#ffd34d', 17); return true;
+    }
     function cardFor(k){                                                    // the customer who has waited longest for this kind
       var best = -1, bt = -1;
       S.counter.forEach(function(oi, s){ if(oi < 0) return; var o = S.orders[oi];
@@ -20187,6 +20859,7 @@ window.SyrupLogic = (function(){
 
     /* ---------- the player's finger ---------- */
     function what(x, y){
+      if(S.crate && hit(ovenSlot(S.crate.i), x, y, G.B*0.7)) return {a:'crate'};
       for(var i = 0; i < S.oven.length; i++) if(S.oven[i] && hit(ovenSlot(i), x, y, G.B*0.62)) return {a:'oven', i:i};
       for(i = 0; i < POT; i++) if(S.pot[i] && hit(potSlot(i), x, y, G.B*0.6)) return {a:'pot', i:i};
       for(i = 0; i < 3 && i < P.kinds; i++){ var tp = trayPos(i); if(Math.abs(x - tp.x) < G.trW/2 && Math.abs(y - tp.y) < G.trH/2) return {a:'tray', k:i}; }
@@ -20202,6 +20875,11 @@ window.SyrupLogic = (function(){
       if(kind === 'down'){
         var w = what(x, y), ob = w && w.a === 'oven' ? S.oven[w.i] : null;
         S.drag = null;
+        var done = w && (w.a === 'crate' ? crateTap()
+          : (w.a === 'dough' || (w.a === 'board' && !S.rings)) && S.ice > 0 ? thaw()
+          : w.a === 'tray' && S.cover === w.k ? clearFlour()
+          : w.a === 'tray' && P.seeds && S.seedsLeft[w.k] <= 0 ? (refillTray(w.k) || true) : false);
+        if(done){ S.downAt = null; api.refresh(); return; }
         if(w && w.a === 'pot' && S.pot[w.i] && S.pot[w.i].t >= BOIL) S.drag = {kind:'boiled', i:w.i, sx:x, sy:y, x:x, y:y, moved:false};
         else if(w && w.a === 'ring' && S.rings > 0) S.drag = {kind:'ring', sx:x, sy:y, x:x, y:y, moved:false};
         else if(ob && ob.t >= P.bake && ob.t < P.bake + P.burn) S.drag = {kind:'baked', i:w.i, k:ob.k, sx:x, sy:y, x:x, y:y, moved:false};
@@ -20449,7 +21127,16 @@ window.SyrupLogic = (function(){
       S.oven.forEach(function(b, i){
         var p = ovenSlot(i);
         c.save(); c.fillStyle = 'rgba(60,30,15,.16)'; c.beginPath(); c.ellipse(p.x, p.y + G.B*0.3, G.B*0.42, G.B*0.1, 0, 0, 6.283); c.fill(); c.restore();
+        if(S.crate && S.crate.i === i){                                     // (v91) a delivery crate parked on this spot
+          var csh = S.crate.shake > 0 ? Math.sin(S.crate.shake*60)*0.08 : 0;
+          obj(c, 'bk_crate', p.x, p.y - G.B*0.05, G.B*1.3, {rot:csh, lift:4, warm:0.6});
+          for(var ct = 0; ct < S.crate.taps; ct++) C.clayBall(c, p.x - (S.crate.taps - 1)*6 + ct*12, p.y + G.B*0.55, 4.5, '#f4b486');
+          if(hintOn && S.hint.a === 'crate') glow(c, p.x, p.y, G.B*0.75);
+          return;
+        }
         if(!b || b.t < 0) return;
+        if(S.mittT > 0 && b.t >= P.bake && b.t < P.bake + P.burn){ c.save(); c.globalAlpha = 0.35 + 0.15*Math.sin(S.time*5); c.fillStyle = '#bfe6ff';
+          c.beginPath(); c.arc(p.x, p.y, G.B*0.62, 0, 6.283); c.fill(); c.restore(); }
         if(S.drag && S.drag.kind === 'baked' && S.drag.i === i && S.drag.moved) return;
         if(b.t >= P.bake && b.t < P.bake + P.burn) kindDot(c, b.k, p.x - G.B*0.42, p.y - G.B*0.42, 7);
         var u = b.t/P.bake;
@@ -20467,11 +21154,29 @@ window.SyrupLogic = (function(){
         } else obj(c, 'bk_burnt', p.x, p.y, G.B, {lift:3, warm:1});
         if(hintOn && S.hint.a === 'oven' && S.hint.i === i) glow(c, p.x, p.y, G.B*0.7);
       });
+      if(S.crateGone){ var cu = S.crateGone.t/0.7; obj(c, 'bk_crate', S.crateGone.x - cu*G.W*0.7, S.crateGone.y - Math.sin(cu*Math.PI)*G.B, G.B*1.3*(1 - cu*0.3), {rot:-cu*0.8, alpha:1 - cu*0.6, lift:10}); }
+      if(S.mittT > 0){ var mp = ovenSlot(0), mx2 = Math.max(G.B*0.55, mp.x - G.B*1.25), my2 = mp.y - G.B*0.75;
+        ring(c, mx2, my2, G.B*0.5, S.mittT/12, '#5cb8e6'); obj(c, 'pw_mitt', mx2, my2, G.B*0.78, {lift:8, rot:-0.2 + Math.sin(S.time*3)*0.06}); }
       // the seed trays
       for(var k = 0; k < P.kinds; k++){
         var tp = trayPos(k), over2 = S.drag && S.drag.moved && Math.abs(S.drag.x - tp.x) < G.trW/2 && Math.abs(S.drag.y - tp.y) < G.trH/2;
         var ek = C.easeOutBack(C.clamp((S.intro - 0.1 - k*0.08)/0.4, 0, 1));          // the trays slide out at the start
-        obj(c, TRAYS[k], tp.x, tp.y, G.trW, {scale:(over2 ? 1.08 : 1)*ek, alpha:Math.min(1, ek*2), lift:over2 ? 9 : 5, warm:0.3});
+        var empty = P.seeds && S.seedsLeft[k] <= 0 && !(S.refill[k] > 0), refl = S.refill[k] > 0 ? 1 - S.refill[k]/1.1 : 1;
+        if(empty){                                                          // (v91) out of seeds: the empty bucket, waiting to be refilled
+          obj(c, 'bk_tubempty', tp.x, tp.y, G.trW*0.6, {scale:ek*(1 + 0.04*Math.sin(S.time*5)), lift:5, warm:0.3});
+          c.save(); c.font = '700 12px "Fredoka", sans-serif'; var rt = C.t('bkRefill'), rw = c.measureText(rt).width + 18;
+          C.claySlab(c, tp.x - rw/2, tp.y - G.trH*0.62, rw, 19, 9.5, '#f4b486', {lift:2, k:0.5, rim:0.35, pill:1});
+          c.fillStyle = '#5a2e0c'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(rt, tp.x, tp.y - G.trH*0.62 + 10); c.restore();
+        } else obj(c, TRAYS[k], tp.x, tp.y, G.trW, {scale:(over2 ? 1.08 : 1)*ek*(0.6 + 0.4*C.easeOutBack(refl)), alpha:Math.min(1, ek*2), lift:over2 ? 9 : 5, warm:0.3});
+        if(S.refill[k] > 0) ring(c, tp.x, tp.y, G.trH*0.45, refl, '#f0a030');
+        if(P.seeds && !empty && ek > 0.6) for(var sd = 0; sd < P.seeds; sd++) C.clayBall(c, tp.x - G.trW*0.42 + sd*9, tp.y - G.trH*0.52, 3.6, sd < S.seedsLeft[k] ? KCOL[k] : 'rgba(120,90,60,.3)');
+        if(S.cover === k){                                                  // (v91) flour spilled all over it
+          var fe = C.easeOutBack(C.clamp(S.coverIn/0.35, 0, 1));
+          obj(c, img('bk_flourspill') ? 'bk_flourspill' : 'bk_flour', tp.x, tp.y - G.trH*0.02, G.trW*0.84, {scale:fe, lift:3, shadow:0});   // a flat drift of spilled flour
+          if(S.coverIn < 0.7){ var pu = S.coverIn/0.7; C.smoke(c, tp.x, tp.y - G.trH*(0.2 + pu*0.5), G.trW*(0.18 + pu*0.25), 0.6*(1 - pu), S.time*2, true); }   // the puff as it lands
+          if(hintOn && S.hint.a === 'flour') glow(c, tp.x, tp.y, G.trW*0.5);
+        }
+        if(hintOn && S.hint.a === 'refill' && S.hint.k === k) glow(c, tp.x, tp.y, G.trW*0.45);
         if(ek > 0.6 && P.kinds > 1){ c.save(); c.globalAlpha = Math.min(1, (ek - 0.6)*2.5); c.font = '700 12px "Fredoka", sans-serif';
           var nm = kname(k), nw = c.measureText(nm).width + 18, nx = tp.x - nw/2, ny = tp.y + G.trH*0.42;
           C.claySlab(c, nx, ny, nw, 19, 9.5, KCOL[k], {lift:2, k:0.5, rim:0.35, pill:1});
@@ -20503,6 +21208,15 @@ window.SyrupLogic = (function(){
       obj(c, 'bk_board', G.bdX, G.boardY, G.bdW, {scale:ed, alpha:Math.min(1, ed*2), lift:5});
       var dp = doughPos(), dh = S.doughHop > 0 ? Math.sin(S.doughHop/0.25*Math.PI)*0.12 : 0, pk = S.press ? S.press.t/HOLD : 0;
       // (v82) pressed: the dough squashes under the finger, and a ring of dough fills round it until a bagel is rolled
+      if(S.ice > 0){                                                       // (v91) frozen: the icy dough, cracking a little more with each tap
+        var ih = S.iceHop > 0 ? Math.sin(S.iceHop/0.25*Math.PI)*0.1 : 0, ish = S.iceHop > 0 ? Math.sin(S.iceHop*80)*0.06 : 0;
+        obj(c, 'bk_frozen', dp.x, dp.y, G.B*1.32, {scale:(1 + ih)*ed, alpha:Math.min(1, ed*2), lift:6, rot:ish});
+        var cracks = (P.frozen || 3) - S.ice; c.save(); c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 2; c.lineCap = 'round';
+        for(var ck = 0; ck < cracks; ck++){ var ca = -0.6 + ck*2.1; c.beginPath(); c.moveTo(dp.x, dp.y);
+          c.lineTo(dp.x + Math.cos(ca)*G.B*0.25, dp.y + Math.sin(ca)*G.B*0.2); c.lineTo(dp.x + Math.cos(ca + 0.4)*G.B*0.45, dp.y + Math.sin(ca + 0.4)*G.B*0.38); c.stroke(); }
+        c.restore();
+        if(hintOn && S.hint.a === 'thaw') glow(c, dp.x, dp.y, G.B*0.78);
+      } else
       obj(c, 'bk_dough', dp.x, dp.y, G.B*1.25, {scale:(1 + dh - 0.07*Math.sin(pk*Math.PI))*ed, alpha:Math.min(1, ed*2), lift:6 - pk*3});
       if(S.press){
         var rr = G.B*0.78;
@@ -20540,6 +21254,7 @@ window.SyrupLogic = (function(){
         c.fillStyle = 'rgba(120,80,40,.15)'; C.rrect(c, gx, by, bw, 8, 4); c.fill();
         c.fillStyle = u > 0.5 ? '#5bc06e' : u > 0.25 ? '#f0a030' : '#e8413c'; C.rrect(c, gx, by, Math.max(4, bw*C.clamp(u, 0, 1)), 8, 4); c.fill();
         if(o.state === 'leaving' && o.mood > 0) spr(c, 'bk_bag', cr.x + cr.w - 18, cr.y + 18, 26);
+        if(o.cup > 0) spr(c, 'pw_coffee', cr.x + fs*0.85, cr.y + fs*0.82, Math.min(30, fs*0.5), Math.min(1, o.cup*2), Math.sin(S.time*4)*0.08);
         if(o.mood < 0){ C.clayBall(c, cr.x + fs, cr.y + 12, 9, '#e8413c'); c.save(); c.strokeStyle = '#fff'; c.lineWidth = 2.2; c.lineCap = 'round';
           c.beginPath(); c.arc(cr.x + fs, cr.y + 17, 4, Math.PI*1.15, Math.PI*1.85); c.stroke(); c.restore(); }   // (v75) a clay frown, not an emoji
         c.restore();
@@ -20599,10 +21314,25 @@ window.SyrupLogic = (function(){
       if(S.hintT > 0) S.hintT -= dt;
       if(S.msg) S.msg.t -= dt;
       if(S.doughHop > 0) S.doughHop -= dt;
+      // (v91) the new pieces
+      if(S.iceHop > 0) S.iceHop -= dt;
+      if(S.mittT > 0) S.mittT -= dt;
+      if(S.crate && S.crate.shake > 0) S.crate.shake -= dt;
+      if(S.crateGone){ S.crateGone.t += dt; if(S.crateGone.t > 0.7) S.crateGone = null; }
+      if(P.flour && !S.over && S.intro > 1){
+        if(S.cover < 0){ S.coverT -= dt;
+          if(S.coverT <= 0){ var opts = []; for(var fk = 0; fk < P.kinds; fk++) if(!(S.refill[fk] > 0)) opts.push(fk);
+            if(opts.length){ S.cover = opts[Math.floor(Math.random()*opts.length)]; S.coverIn = 0; var ftp = trayPos(S.cover); flour(ftp); sound('dough', .45, 0.75); } else S.coverT = 2; } }
+        else S.coverIn += dt;
+      }
+      for(var rk = 0; rk < 3; rk++) if(S.refill[rk] > 0){ S.refill[rk] -= dt;
+        if(S.refill[rk] <= 0){ S.refill[rk] = 0; S.seedsLeft[rk] = P.seeds; var rtp = trayPos(rk); sound('seeds', .6, 1.1); float(rtp.x, rtp.y - G.trH*0.6, C.t('bkRefilled'), '#fffaf0', 14); } }
+      if(P.refreeze && !S.refroze && S.served >= 3 && S.ice <= 0){ S.refroze = 1; S.ice = 2; var rp0 = doughPos(); iceBits(rp0, 8); float(rp0.x, rp0.y - G.B*0.8, C.t('bkRefrozen'), '#e8f6ff', 16); sound('splash', .35, 0.6); }
+      S.orders.forEach(function(o){ if(o.cup > 0) o.cup -= dt; });
       for(var th2 = 0; th2 < 3; th2++) if(tubHop[th2] > 0) tubHop[th2] -= dt;
       S.pot.forEach(function(b){ if(b) b.t += dt; });
       S.oven.forEach(function(b, i){
-        if(!b) return; var was = b.t; b.t += dt;
+        if(!b) return; var was = b.t; if(!(S.mittT > 0 && b.t >= P.bake)) b.t += dt;
         if(was < P.bake && b.t >= P.bake){ sound('ding', .45, 1 + i*0.04, C.sfx.dropTone); }
         if(was < P.bake + P.burn && b.t >= P.bake + P.burn){ S.mistakes++; var p = ovenSlot(i); float(p.x, p.y - G.B*0.6, C.t('bkBurnt'), '#ff8a65', 18); puff(p.x, p.y, 'rgba(60,50,45,.7)', 10); sound('sizzle', .7, 1, C.sfx.bumpTone); }
       });
@@ -20647,8 +21377,14 @@ window.SyrupLogic = (function(){
     }
     inst.layout = layoutG; inst.paintStatic = paintStatic; inst.update = update; inst.draw = draw; inst.pointer = pointer;
     inst.down = function(x, y){ pointer('down', x, y); pointer('up', x, y); };
-    inst.booster = function(id){ return id === 'hint' ? hint() : false; };
-    inst.boosterState = function(id){ return id === 'hint' ? {disabled:S.over, on:S.hintT > 0, cost:C.COST.hint} : {disabled:true, on:false, cost:0}; };
+    inst.booster = function(id){ return id === 'hint' ? hint() : id === 'pin' ? pin() : id === 'mitt' ? mitt() : id === 'coffee' ? coffee() : false; };
+    inst.boosterState = function(id){
+      if(id === 'hint') return {disabled:S.over, on:S.hintT > 0, cost:C.COST.hint};
+      if(id === 'pin') return C.pw.state(id, S.over || (S.rings >= RINGS && !S.ice));
+      if(id === 'mitt') return C.pw.state(id, S.over, S.mittT > 0);
+      if(id === 'coffee') return C.pw.state(id, S.over || !S.counter.some(function(oi){ return oi >= 0 && S.orders[oi].state === 'here'; }));
+      return {disabled:true, on:false, cost:0};
+    };
     inst.hud = function(){ return {main:String(S.orders.length - S.served - S.orders.filter(function(o){ return o.state === 'gone'; }).length), sub:C.t('bkLeftHud')}; };
     inst.state = S; inst.__at = function(){ return {ring:S.rings ? ringSlot(S.rings - 1) : null, pot:{x:G.potX, y:G.potY}, tray:[0, 1, 2].map(trayPos), oven:S.oven.map(function(b, i){ return ovenSlot(i); }), card:S.counter.map(function(oi, s){ var r = cardRect(s); return {x:r.x + r.w/2, y:r.y + r.h/2}; })}; };
     inst.busy = function(){ return S.fly.length > 0; };
@@ -20661,6 +21397,7 @@ window.SyrupLogic = (function(){
         var tt = spreadFor(need, b.k); if(tt) return {a:'top', i:i, t:tt};
         if(S.basket.length < BASKET) return {a:'oven', i:i}; } }
       for(i = 0; i < S.oven.length; i++){ b = S.oven[i]; if(b && b.t >= P.bake + P.burn) return {a:'oven', i:i}; }
+      if(S.cover >= 0 && S.pot.some(function(b3){ return b3 && b3.t >= BOIL; })) return {a:'flour', k:S.cover};
       // what the counter still needs once the oven and the basket are counted
       var short = [needKind(need, 0), needKind(need, 1), needKind(need, 2)];
       S.oven.forEach(function(b2){ if(b2 && b2.t < P.bake + P.burn) short[b2.k]--; });
@@ -20671,10 +21408,13 @@ window.SyrupLogic = (function(){
         S.basket.forEach(function(k){ var j = left.indexOf(k % 3); if(j >= 0) left.splice(j, 1); });
         if(left.length && S.basket.length + S.oven.filter(Boolean).length < BASKET) want = left[0]; }
       var ready = S.pot.findIndex(function(b2){ return b2 && b2.t >= BOIL; });
-      if(want >= 0 && ready >= 0 && S.oven.indexOf(null) >= 0) return {a:'seed', p:ready, k:want};
+      if(want >= 0 && S.cover === want) return {a:'flour', k:want};
+      if(want >= 0 && P.seeds && S.seedsLeft[want] <= 0) return S.refill[want] > 0 ? null : {a:'refill', k:want};
+      if(want >= 0 && ready >= 0 && freeOven() < 0 && S.crate) return {a:'crate'};
+      if(want >= 0 && ready >= 0 && freeOven() >= 0) return {a:'seed', p:ready, k:want};
       var inPot = S.pot.filter(Boolean).length, total = Math.max(0, short.reduce(function(a, v){ return a + Math.max(0, v); }, 0)) + (S.next < S.orders.length ? 1 : 0);
       if(S.rings && S.pot.indexOf(null) >= 0 && inPot < total) return {a:'boil'};
-      if(S.rings + inPot < total && S.rings < RINGS) return {a:'dough'};
+      if(S.rings + inPot < total && S.rings < RINGS) return S.ice > 0 ? {a:'thaw'} : {a:'dough'};
       return null;
     };
     inst.where = function(m){
@@ -20686,6 +21426,9 @@ window.SyrupLogic = (function(){
         return {x:o6.x, y:o6.y, drag:true, x2:to6.x, y2:to6.y};
       }
       if(m.a === 'dough'){ var d6 = doughPos(); return {x:d6.x, y:d6.y, hold:HOLD + 0.1}; }
+      if(m.a === 'thaw') return doughPos();
+      if(m.a === 'flour' || m.a === 'refill') return trayPos(m.k);
+      if(m.a === 'crate') return S.crate ? ovenSlot(S.crate.i) : {x:G.W/2, y:G.H/2};
       if(m.a === 'boil'){ var r6 = ringSlot(S.rings - 1); return {x:r6.x, y:r6.y, drag:true, x2:G.potX, y2:G.potY}; }
       if(m.a === 'top'){ var o5 = ovenSlot(m.i), t5 = tubPos(m.t); return {x:o5.x, y:o5.y, drag:true, x2:t5.x, y2:t5.y}; }
       if(m.a === 'boil') return ringSlot(S.rings - 1);
@@ -20697,7 +21440,7 @@ window.SyrupLogic = (function(){
       return S.tut > 0 && !S.over && S.counter.some(function(v){ return v >= 0; }); };
     inst.coachMove = function(){
       var mv = inst.nextMove(); if(!mv || !G) return null;
-      var w = inst.where(mv), txt = C.t(mv.a === 'dough' ? 'coBagelDough' : mv.a === 'boil' ? 'coBagelBoil' : mv.a === 'seed' ? 'coBagelSeed' : mv.a === 'top' ? 'coBagelSpread' : 'coBagelServe');
+      var w = inst.where(mv), txt = C.t(mv.a === 'thaw' ? 'coBagelThaw' : mv.a === 'flour' ? 'coBagelFlour' : mv.a === 'refill' ? 'coBagelRefill' : mv.a === 'crate' ? 'coBagelCrate' : mv.a === 'dough' ? 'coBagelDough' : mv.a === 'boil' ? 'coBagelBoil' : mv.a === 'seed' ? 'coBagelSeed' : mv.a === 'top' ? 'coBagelSpread' : 'coBagelServe');
       return w.drag ? {kind:'drag', x:w.x, y:w.y, x2:w.x2, y2:w.y2, r:G.B*0.55, text:txt} : w.hold ? {kind:'hold', x:w.x, y:w.y, r:G.B*0.6, text:txt} : {kind:'tap', x:w.x, y:w.y, r:G.B*0.6, text:txt};
     };
     return inst;
@@ -21466,6 +22209,189 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
 })();
 </script>
 <script>
+/* =========================================================================
+   (v89) Restore Montréal. Stars won in the levels rebuild ten landmarks,
+   each a clay diorama Don made twice: run down (lm_<id>_0) and restored
+   (lm_<id>_1). A landmark comes back in five steps: clear the rubble,
+   repair, paint, decorate, bring it to life. Each step spends stars and
+   the next stage rises over the old one from the ground up, with dust,
+   sparkles and a chime; the last step adds confetti and a cheer. One
+   landmark is worked on at a time, in the order of the city tour.
+   Staged art (lm_<id>_st1 to _st5, each made from the one before) is
+   used when it is there; until then the two pictures reveal in fifths.
+   ========================================================================= */
+(function(){
+  'use strict';
+  var C = window.Core, UI = null, starsFn = function(){ return 0; };
+  var LM = [
+    {id:'clock',     en:'Old Port Clock Tower',   fr:'Tour de l’Horloge'},
+    {id:'notredame', en:'Notre-Dame Basilica',    fr:'Basilique Notre-Dame'},
+    {id:'plateau',   en:'Plateau staircases',     fr:'Escaliers du Plateau'},
+    {id:'bakery',    en:'Mile End bagel bakery',  fr:'Boulangerie du Mile End'},
+    {id:'market',    en:'Jean-Talon Market',      fr:'Marché Jean-Talon'},
+    {id:'cross',     en:'Mount Royal Cross',      fr:'Croix du mont Royal'},
+    {id:'stadium',   en:'Olympic Stadium',        fr:'Stade olympique'},
+    {id:'biosphere', en:'The Biosphere',          fr:'La Biosphère'},
+    {id:'habitat',   en:'Habitat 67',             fr:'Habitat 67'},
+    {id:'lachine',   en:'Lachine Canal',          fr:'Canal de Lachine'}
+  ];
+  var STEPS = 5;
+  var TXT = {
+    en:{title:'Restore Montréal', step:['Clear the rubble', 'Repair', 'Paint', 'Decorate', 'Bring it to life'], go:'Restore', need:'{n} more ★ needed. Win levels to earn stars!',
+        have:'You have {n} ★', done:'Restored!', allDone:'Montréal is fully restored. Thank you!', back:'Done', chip:'Restore', chipReady:'Ready!',
+        newBit:'{x} is back!', lockedL:'Coming up next'},
+    fr:{title:'Rénove Montréal', step:['Dégager les débris', 'Réparer', 'Peindre', 'Décorer', 'Lui redonner vie'], go:'Rénover', need:'Encore {n} ★. Gagne des niveaux pour en obtenir!',
+        have:'Tu as {n} ★', done:'Rénové!', allDone:'Montréal est entièrement rénovée. Merci!', back:'Terminé', chip:'Rénover', chipReady:'Prêt!',
+        newBit:'{x} est de retour!', lockedL:'À venir'}
+  };
+  function tx(k){ var L = TXT[C.save.lang === 'fr' ? 'fr' : 'en']; return L[k]; }
+  function nameOf(l){ return C.save.lang === 'fr' ? l.fr : l.en; }
+  function cost(i, s){ return 3 + i + Math.floor(s/2); }              // 3, 3, 4, 4, 5 stars for the first landmark; one more a step for each one after
+  function st(){
+    var r = C.save.restore;
+    if(!r || typeof r !== 'object'){ r = C.save.restore = {done:0, spent:0}; }
+    if(!(r.done >= 0)) r.done = 0; if(!(r.spent >= 0)) r.spent = 0;
+    return r;
+  }
+  function have(){ return Math.max(0, starsFn() - st().spent); }
+  function cur(){ var d = st().done; return d >= LM.length*STEPS ? null : {i:Math.floor(d/STEPS), s:d % STEPS}; }
+  function img(n){ return 'assets/ui/' + n + '.webp'; }
+  /* the stage pictures of a landmark: staged art when all five are there, else the two-picture pair */
+  var STAGED = {};
+  function stages(l, cb){
+    if(STAGED[l.id] !== undefined){ cb(STAGED[l.id]); return; }
+    var ims = [], left = STEPS, bad = false;
+    for(var k = 1; k <= STEPS; k++) (function(k){
+      var im = new Image(); ims[k] = im;
+      im.onload = im.onerror = function(e){ if(e.type === 'error') bad = true; if(--left === 0){ STAGED[l.id] = bad ? null : ims; cb(STAGED[l.id]); } };
+      im.src = img('lm_' + l.id + '_st' + k);
+    })(k);
+  }
+  function finalImg(l){ return STAGED[l.id] ? img('lm_' + l.id + '_st' + STEPS) : img('lm_' + l.id + '_1'); }
+  function chip(){
+    var c = cur();
+    if(!c) return {img:finalImg(LM[LM.length - 1]), label:tx('done'), ready:false};
+    var need = cost(c.i, c.s);
+    return {img:img('lm_' + LM[c.i].id + '_0'), label:have() >= need ? tx('chipReady') : have() + ' / ' + need + ' ★', ready:have() >= need};
+  }
+
+  /* ---------- the reveal: the restored diorama rises over the old one ---------- */
+  var anim = null;
+  function drawScene(cv, a, b, p, t, sparks){
+    var c = cv.getContext('2d'), W = cv.width, H = cv.height;
+    c.clearRect(0, 0, W, H);
+    if(!a.complete || !b.complete || !a.naturalWidth) return;
+    var k = Math.min(W/a.naturalWidth, H/a.naturalHeight), w = a.naturalWidth*k, h = a.naturalHeight*k, x = (W - w)/2, y = (H - h)/2;
+    // a soft shadow under the base
+    c.save(); c.fillStyle = 'rgba(60,40,40,.18)'; c.beginPath(); c.ellipse(W/2, y + h*0.94, w*0.42, h*0.06, 0, 0, 6.283); c.fill(); c.restore();
+    c.drawImage(a, x, y, w, h);
+    if(p > 0){
+      var edge = y + h*(1 - p);                                       // the line of the restoration, wavy, rising
+      c.save(); c.beginPath(); c.moveTo(x - 2, y + h + 2);
+      for(var i = 0; i <= 24; i++){ var u = i/24, xx = x + w*u, yy = p >= 1 ? y - 20 : edge + Math.sin(u*9 + t*3)*h*0.018 + Math.sin(u*23 - t*2)*h*0.008; c.lineTo(xx, yy); }
+      c.lineTo(x + w + 2, y + h + 2); c.closePath(); c.clip();
+      var bk = Math.min(W/b.naturalWidth, H/b.naturalHeight), bw = b.naturalWidth*bk, bh = b.naturalHeight*bk;
+      c.drawImage(b, (W - bw)/2, (H - bh)/2, bw, bh); c.restore();
+      if(p < 1 && p > 0.01){                                          // a bright seam where the new clay meets the old
+        c.save(); c.globalCompositeOperation = 'lighter'; var g = c.createLinearGradient(0, edge - h*0.04, 0, edge + h*0.03);
+        g.addColorStop(0, 'rgba(255,240,200,0)'); g.addColorStop(0.6, 'rgba(255,236,180,.35)'); g.addColorStop(1, 'rgba(255,240,200,0)');
+        c.fillStyle = g; c.fillRect(x, edge - h*0.04, w, h*0.07); c.restore();
+      }
+    }
+    (sparks || []).forEach(function(s){
+      var u = s.t/s.T; if(u >= 1) return;
+      if(s.dust){ C.smoke(c, s.x, s.y, s.r*(1 + u*1.8), 0.55*(1 - u), s.t, true); return; }
+      c.save(); c.globalAlpha = 1 - u; c.translate(s.x, s.y); c.rotate(s.t*4 + s.r);
+      c.fillStyle = s.col; c.beginPath();
+      for(var j = 0; j < 8; j++){ var rr = j % 2 ? s.r*0.35 : s.r; c.lineTo(Math.cos(j*0.785)*rr, Math.sin(j*0.785)*rr); }
+      c.closePath(); c.fill(); c.restore();
+    });
+  }
+  function startReveal(cv, a, b, p0, p1, done){
+    if(anim) cancelAnimationFrame(anim.raf);
+    var t0 = performance.now(), sparks = [], last = t0, D = p1 >= 1 ? 1700 : 1300, calm = !!C.save.calm;
+    function step(now){
+      var t = (now - t0)/1000, dt = Math.min(0.05, (now - last)/1000); last = now;
+      var u = calm ? 1 : Math.min(1, (now - t0)/D), e = u < 0.5 ? 4*u*u*u : 1 - Math.pow(-2*u + 2, 3)/2, p = p0 + (p1 - p0)*e;
+      var W = cv.width, H = cv.height;
+      if(!calm && u < 1){                                             // dust and sparkles along the rising seam
+        var k2 = Math.min(W/a.naturalWidth, H/a.naturalHeight), h2 = a.naturalHeight*k2, y2 = (H - h2)/2, ey = y2 + h2*(1 - p);
+        if(Math.random() < 0.6) sparks.push({x:W*(0.2 + Math.random()*0.6), y:ey, r:W*0.05, t:0, T:0.9, dust:true});
+        for(var q = 0; q < 2; q++) sparks.push({x:W*(0.15 + Math.random()*0.7), y:ey + (Math.random() - 0.5)*10, r:3 + Math.random()*5, t:0, T:0.5 + Math.random()*0.5,
+          col:['#ffe08a', '#fff4d0', '#ffd0e0', '#c8f0d8'][(Math.random()*4) | 0], vy:-40 - Math.random()*60});
+      }
+      sparks.forEach(function(s){ s.t += dt; if(s.vy) s.y += s.vy*dt; else s.y -= 14*dt; });
+      sparks = sparks.filter(function(s){ return s.t < s.T; });
+      drawScene(cv, a, b, p, t, sparks);
+      if(u < 1 || sparks.length) anim = {raf:requestAnimationFrame(step)};
+      else { anim = null; if(done) done(); }
+    }
+    anim = {raf:requestAnimationFrame(step)};
+  }
+
+  /* ---------- the card ---------- */
+  function show(after, again){
+    var c = cur(), r = st(), i = c ? c.i : LM.length - 1, l = LM[i];
+    var thumbs = LM.map(function(x, j){
+      var state = j < (c ? c.i : LM.length) ? 'done' : j === i && c ? 'now' : 'lock';
+      var pic = state === 'done' ? finalImg(x) : state === 'now' && c.s > 0 && STAGED[x.id] ? img('lm_' + x.id + '_st' + c.s) : img('lm_' + x.id + '_0');
+      return '<i class="rs-th ' + state + '" title="' + nameOf(x) + '" style="background-image:url(' + pic + ')"></i>';
+    }).join('');
+    var stepDots = '';
+    for(var s = 0; s < STEPS; s++) stepDots += '<b class="' + (!c || s < c.s ? 'on' : s === c.s ? 'now' : '') + '"></b>';
+    var need = c ? cost(c.i, c.s) : 0, ok = c && have() >= need;
+    UI.open('<div class="rs">' +
+      '<h2>' + tx('title') + '</h2>' +
+      '<p class="rs-name">' + nameOf(l) + ' <span>' + (i + 1) + '/' + LM.length + '</span></p>' +
+      '<canvas class="rs-cv" width="640" height="560"></canvas>' +
+      '<div class="rs-steps">' + stepDots + '</div>' +
+      (c ? '<p class="rs-task">' + tx('step')[c.s] + '</p>' : '<p class="rs-task">' + tx('allDone') + '</p>') +
+      '<p class="rs-have">' + tx('have').replace('{n}', have()) + '</p>' +
+      '<div class="rs-strip">' + thumbs + '</div>' +
+      '<div class="stack">' +
+      (c ? '<button class="btn' + (ok ? ' cont' : '') + '" id="rsGo"' + (ok ? '' : ' disabled') + '>' + tx('go') + ' · ' + need + ' ★</button>' +
+           (ok ? '' : '<p class="small rs-need">' + tx('need').replace('{n}', need - have()) + '</p>') : '') +
+      '<button class="btn alt" id="rsBack">' + tx('back') + '</button></div></div>');
+    var card = document.querySelector('#overlay .card'); if(card){ card.classList.add('rscard'); if(again) card.classList.add('rs-again'); }   // a step on the same landmark: no re-pop
+    var cv = document.querySelector('#overlay .rs-cv'), a = new Image(), b = new Image(), p = c ? c.s/STEPS : 1, staged = null;
+    stages(l, function(st){                                           // staged art: this stage under the next one; else the pair, revealed in fifths
+      staged = st; var loaded = 0;
+      function ready(){ if(++loaded === 2) drawScene(cv, a, b, staged ? (c ? 0 : 1) : p, 0, []); }
+      a.onload = b.onload = ready;                                    // (cached pictures still call onload)
+      if(staged){ var s0 = c ? c.s : STEPS - 1; a.src = s0 === 0 ? img('lm_' + l.id + '_0') : img('lm_' + l.id + '_st' + s0); b.src = img('lm_' + l.id + '_st' + (s0 + 1)); }
+      else { a.src = img('lm_' + l.id + '_0'); b.src = img('lm_' + l.id + '_1'); }
+    });
+    document.getElementById('rsBack').onclick = function(){ if(anim){ cancelAnimationFrame(anim.raf); anim = null; } UI.close(); if(after) after(); else if(UI.refresh) UI.refresh(); };
+    var go = document.getElementById('rsGo');
+    if(go) go.onclick = function(){
+      if(have() < need || go.disabled) return;
+      go.disabled = true;
+      r.spent += need; r.done += 1; C.persist();
+      var hv = document.querySelector('#overlay .rs-have'); if(hv) hv.textContent = tx('have').replace('{n}', have());
+      if(C.sfx.star) C.sfx.star(c.s); C.haptic([10, 30, 10]);
+      var p1 = staged ? 1 : (c.s + 1)/STEPS, last = c.s + 1 >= STEPS;
+      startReveal(cv, a, b, staged ? 0 : p, p1, function(){
+        if(last){
+          if(C.sfx.win) C.sfx.win(); C.haptic([20, 40, 30]);
+          if(UI.toast) UI.toast(tx('newBit').replace('{x}', nameOf(l)));
+          var ov = document.getElementById('overlay');
+          if(ov && !C.save.calm){ var w = document.createElement('img'); w.className = 'praise'; w.alt = ''; w.src = img('fx_wow'); ov.appendChild(w); }
+          setTimeout(function(){ show(after); }, 1600);
+        } else show(after, true);
+      });
+      if(last && UI.confetti) UI.confetti();
+    };
+  }
+
+  window.Restore = {
+    init:function(ui, stars){ UI = ui; if(stars) starsFn = stars; st(); },
+    show:show, chip:chip, have:have,
+    preload:function(){ var c = cur(); if(!c) return; var im = new Image(); im.src = img('lm_' + LM[c.i].id + '_0'); stages(LM[c.i], function(){}); },
+    __state:function(){ return {st:st(), have:have(), cur:cur()}; }
+  };
+})();
+</script>
+<script>
 /* Détour! shell. Owns the canvas, the map, the HUD and the overlays.
    A mini-game only has to implement: layout, paintStatic, update, draw, down,
    booster, boosterState, hud. It never touches the DOM. */
@@ -21496,15 +22422,17 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
      takes the BMX ride's stops; a route from the update server that still names
      the ride plays the sugar shack there too. Past the end the route
      repeats, a little harder each lap. */
+  /* (v91) hand-tuned for the first 100 stops: no game's second level is a hard one, the first hard level comes at
+     stop 27 (the snowplow, after three easy ones), and hard levels are spread out (27, 43, 51, 57, 66, 77, 83, 99) */
   var ROUTE = [['bus',1],['metro',1],['signs',1],['traffic',1],['syrup',1],['plow',1],['find',1],['metro',2],['dep',1],['signs',3],
-               ['traffic',3],['plow',5],['metro',4],['syrup',2],['move',1],['signs',5],['traffic',4],['metro',6],['bus',5],['plow',6],
-               ['dep',2],['syrup',3],['rink',1],['find',6],['bus',6],['signs',7],['plow',7],['move',2],['bagel',1],['bus',7],
+               ['traffic',3],['plow',4],['metro',4],['syrup',2],['move',1],['signs',4],['traffic',4],['metro',6],['bus',3],['plow',6],
+               ['dep',2],['syrup',3],['rink',1],['find',6],['bus',6],['signs',7],['plow',5],['move',2],['bagel',1],['bus',7],
                ['traffic',6],['syrup',4],['dep',3],['plow',8],['rink',2],['bus',9],['signs',9],['metro',11],['find',8],['move',3],
-               ['bagel',2],['traffic',8],['syrup',5],['plow',9],['syrup',6],['dep',4],['rink',3],['signs',11],['traffic',10],['traffic',11],
+               ['bagel',2],['traffic',8],['syrup',5],['plow',9],['syrup',6],['dep',4],['rink',3],['signs',11],['traffic',9],['traffic',11],
                ['plow',10],['move',4],['bagel',3],['syrup',7],['metro',12],['metro',13],['find',10],['dep',5],['syrup',8],['rink',4],
                ['syrup',9],['bus',12],['metro',14],['move',5],['plow',11],['syrup',10],['bagel',4],['find',12],['bus',13],['dep',6],
                ['traffic',13],['rink',5],['syrup',11],['signs',14],['find',13],['move',6],['traffic',15],['bus',14],['bagel',5],['plow',12],
-               ['find',15],['dep',7],['bus',15],['syrup',12],['rink',6],['traffic',17],['plow',13],['move',7],['signs',16],['bus',16],
+               ['find',14],['dep',7],['bus',15],['syrup',12],['rink',6],['traffic',17],['plow',13],['move',7],['signs',16],['bus',16],
                ['plow',14],['syrup',13],['bagel',6],['dep',8],['bus',17],['metro',19],['rink',7],['signs',17],['plow',15],['move',8],
                ['syrup',14],['bus',19],['metro',20],['find',18],['bagel',7],['syrup',15],['plow',16],['dep',9],['rink',8],['metro',21],
                ['plow',17],['move',9],['traffic',18],['bus',20],['metro',22],['metro',23],['bagel',8],['traffic',19],['signs',20],['dep',10],
@@ -21665,16 +22593,35 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 88;
+  var APP_VERSION = 91;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
   var map = {scroll:0, maxScroll:0, target:null, drag:null, time:0, flakes:C.makeSnow(26), pulse:0, burst:[]};
 
+  /* (v91) On a phone that struggles, the 2D picture is drawn with fewer pixels, a step at a time, and at the last step
+     without the full-screen clay light; a phone that copes gets them back. Only in Auto graphics; remembered between runs.
+     A phone that says it has little memory starts a step down. */
+  var RS_STEPS = [1, 0.8, 0.66, 0.66], gov = {buf:[], since:0, good:0};
+  function rsStep(){
+    var g = C.save.gfx || 'auto';
+    if(g === 'best' || g === 'good') return 0;
+    if(C.save.rs == null){ C.save.rs = (navigator.deviceMemory && navigator.deviceMemory <= 3) ? 1 : 0; }
+    return Math.max(0, Math.min(3, C.save.rs | 0));
+  }
+  function govern(gap, now){
+    if((C.save.gfx || 'auto') !== 'auto' || document.hidden || screen === 'home' || gap > 250) return;
+    gov.buf.push(gap); if(gov.buf.length > 90) gov.buf.shift();
+    if(gov.buf.length < 90 || now - gov.since < 3000) return;
+    var srt = gov.buf.slice().sort(function(a, b){ return a - b; }), med = srt[45];
+    if(med > 24 && rsStep() < 3){ C.save.rs = rsStep() + 1; gov.since = now; gov.buf = []; gov.good = 0; C.persist(); layout(); return; }
+    if(med < 17.5){ gov.good += gap; if(gov.good > 20000 && rsStep() > 0){ C.save.rs = rsStep() - 1; gov.since = now; gov.buf = []; gov.good = 0; C.persist(); layout(); } }
+    else gov.good = 0;
+  }
   function layout(){
     var r = stage.getBoundingClientRect();
     var w = Math.max(200, r.width), h = Math.max(300, r.height);
-    dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 2.5)*RS_STEPS[rsStep()]);
     cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr);
     bg.width = cv.width; bg.height = cv.height;
     k = w/G.W; G.H = h/k;
@@ -21854,9 +22801,9 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
   function boIcon(id){ return ICP_BAD['bo_' + id] ? '' : '<img alt="" class="bimg in" data-bo="' + id + '" src="assets/ui/bo_' + id + '.webp">'; }
   function boosterBtn(id){
     var labels = {stop:'stopBtn', tow:'tow', undo:'undo', hint:'hint', allstop:'allStop', zoom:'zoomBtn', hat:'hatBtn', magnet:'magnetBtn'};
-    var icon = ICP_BAD['bo_' + id] ? BOOST_SVG[id] : '<img alt="" class="bimg" data-bo="' + id + '" src="assets/ui/bo_' + id + '.webp">';
+    var icon = ICP_BAD['bo_' + id] ? (BOOST_SVG[id] || BOOST_SVG.hint) : '<img alt="" class="bimg" data-bo="' + id + '" src="assets/ui/bo_' + id + '.webp">';
     return '<button class="boost" data-boost="' + id + '">' + icon +
-      '<span class="txt"><span class="lbl">' + C.t(labels[id]) + '</span>' +
+      '<span class="txt"><span class="lbl">' + C.t(labels[id] || (id + 'Btn')) + '</span>' +
       '<span class="cost"><i class="coin sm"></i>' + C.COST[id] + '</span></span></button>';
   }
   function buildBar(){
@@ -21866,6 +22813,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
       '<button class="iconbtn' + (ICP_BAD.restart ? '' : ' painted') + '" id="btnRestart" aria-label="' + C.t('restart') + '">' +
       (ICP_BAD.restart ? RESTART_SVG : paintedImg('restart')) + '</button>';
     bar.innerHTML = html;
+    bar.classList.toggle('many', game.boosters.length > 2);         // (v91) three or more power-ups: icon and price only
     bar.querySelectorAll('[data-boost]').forEach(function(b){
       b.onclick = function(){ C.ensureAudio(); if(game) game.booster(b.dataset.boost); refresh(); };
     });
@@ -22137,7 +23085,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
   function goMap(scrollToStop){
     if(game && game.status === 'play') logPlay('quit');
     if(game && game.dispose) game.dispose();
-    screen = 'map'; game = null; paused = false;
+    screen = 'map'; game = null; paused = false; screenIn();
     Places.leave(); hidePlace(); C.setMusic('map'); if(C.setAmbience) C.setAmbience(null); map.amb = null; map.ambT = 0.4;
     warmTraffic(Math.max(1, C.save.reached));
     tip(null); layoutMap();
@@ -22202,7 +23150,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
     if(game.clayLight == null) game.clayLight = id !== 'find';     // the soft clay light, but never over spot-the-difference pictures
     game.isHard = !!(level.P && level.P.hard);
     game.isFinale = fin;
-    playT0 = Date.now(); rwDone = []; logPlay('start');
+    playT0 = Date.now(); rwDone = []; logPlay('start'); screenIn();
     game.layout(G);
     tip(game.tip || null);
     buildBar(); bgDirty = true; refresh();
@@ -24006,6 +24954,15 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
     coachTick(dt);
   }
   var shakeEnd = 0;
+  /* (v91) Screens change through a soft clay curtain that lifts away, and a level opens with a little zoom-in pop. */
+  var popT0 = 0, wipeEl = null;
+  function screenIn(){
+    if(reduceMotion || C.save.calm) return;
+    popT0 = performance.now();
+    if(!wipeEl){ wipeEl = document.createElement('div'); wipeEl.id = 'wipe'; document.body.appendChild(wipeEl); }
+    wipeEl.classList.remove('off'); wipeEl.classList.add('on'); void wipeEl.offsetWidth;
+    requestAnimationFrame(function(){ wipeEl.classList.remove('on'); wipeEl.classList.add('off'); });
+  }
   function render(){
     if(window.Kit3D) window.Kit3D.setBudget(4);      // a few new 3D sprites per frame, never a stall
     ctx.setTransform(1,0,0,1,0,0);
@@ -24018,10 +24975,13 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
     ctx.clearRect(0,0,cv.width,cv.height);
     var sl = (shakeEnd - performance.now())/1000, ox = 0, oy = 0;      // a shake moves the board and everything on it together
     if(sl > 0 && screen === 'game' && !reduceMotion){ var sa = Math.min(7, sl*16), sp = performance.now()/1000*38; ox = Math.sin(sp*1.3)*sa*dpr*k; oy = Math.cos(sp*1.1)*sa*dpr*k; }
-    ctx.drawImage(bg, ox, oy);
-    ctx.setTransform(dpr*k,0,0,dpr*k,ox,oy);
+    var pu = popT0 ? (performance.now() - popT0)/420 : 1, ps = 1;
+    if(pu < 1){ ps = 0.94 + 0.06*C.easeOutBack(Math.max(0, pu)); var cx0 = cv.width/2, cy0 = cv.height*0.55; ox = ox + cx0*(1 - ps); oy = oy + cy0*(1 - ps); } else popT0 = 0;
+    ctx.setTransform(ps, 0, 0, ps, ox, oy);
+    ctx.drawImage(bg, 0, 0);
+    ctx.setTransform(dpr*k*ps,0,0,dpr*k*ps,ox,oy);
     if(screen === 'map') drawMap(ctx);
-    else if(game){ game.draw(ctx); if(game.clayLight && C.save.gfx !== 'fast') clayLight(ctx); C.fx.draw(ctx); drawCoach(ctx); }
+    else if(game){ game.draw(ctx); if(game.clayLight && C.save.gfx !== 'fast' && rsStep() < 3) clayLight(ctx); C.fx.draw(ctx); drawCoach(ctx); }
   }
   /* v65: the 2D games sit under one soft light, like a clay set on a table: a warm glow from above,
      corners falling a little into shadow, and the fine grain of plasticine over everything. It is
@@ -24056,6 +25016,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
     var w0 = performance.now();
     try{ update(dt); render(); }catch(err){ console.error(err); }
     if(fpsEl) fpsTick(raw, performance.now() - w0);
+    govern(raw, now);
   }
   /* (v88) A hidden frame meter for checking smoothness on a phone: tap the coin counter five times quickly to show or
      hide it. It shows frames per second, the slowest frame and how long our own drawing took, over the last two seconds. */
@@ -24241,7 +25202,29 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
     el.innerHTML = tileTok('daily', calIcon(), '#ff8a1f', C.t('dailyShort'),
       done ? C.t('dailyIn').replace('{t}', untilMidnight()) : C.t('dailyReady'),
       stk ? '<span class="badge">' + flameIcon() + stk + '</span>' : '');
-    el.classList.toggle('dot', !done && !stk);           // the streak badge already calls for attention
+    el.classList.toggle('dot', !done && !stk && !el.classList.contains('locked'));           // the streak badge already calls for attention
+  }
+  /* (v91) The first session stays simple: features open one at a time as the player goes, each with a padlock and
+     its level until then, and a little reveal the first time it opens. The level is the next stop to play. */
+  var UNLOCK = {gift:3, goals:4, restore:6, daily:8, event:12, run:15};
+  function isOpen(f){ return C.save.reached >= UNLOCK[f] || C.save.reached > 40; }
+  function gateHome(){
+    [['hmCard', 'goals'], ['hmDaily', 'daily'], ['hmRun', 'run']].forEach(function(q){
+      var el = document.getElementById(q[0]); if(!el) return; var open = isOpen(q[1]);
+      el.classList.toggle('locked', !open); el.dataset.lock = open ? '' : C.t('unlockAt').replace('{n}', UNLOCK[q[1]]);
+      if(!open) el.classList.remove('dot');
+      if(!el.dataset.guard){ el.dataset.guard = 1; el.addEventListener('click', function(e){ if(el.classList.contains('locked')){ e.stopImmediatePropagation(); e.preventDefault(); C.sfx.bumpTone && C.sfx.bumpTone(); toast(C.t('lockedToast').replace('{n}', UNLOCK[q[1]])); } }, true); }
+    });
+    if(C.save.reached <= 1) return;
+    var seen = C.save.seenTwist = C.save.seenTwist || {}, ids = {goals:'hmCard', daily:'hmDaily', run:'hmRun', restore:'hmRestore', event:'hmEvent'};
+    ['goals', 'restore', 'daily', 'event', 'run'].some(function(f){
+      if(!isOpen(f) || seen['unl_' + f]) return false;
+      seen['unl_' + f] = 1; C.persist();
+      var el = document.getElementById(ids[f]);
+      setTimeout(function(){ if(el){ el.classList.remove('unlocking'); void el.offsetWidth; el.classList.add('unlocking'); setTimeout(function(){ el.classList.remove('unlocking'); }, 1900); }
+        toast(C.t('unl_' + f)); C.sfx.coin(); }, 700);
+      return true;
+    });
   }
   function showHome(){
     if(!homeEl) return;
@@ -24292,17 +25275,21 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
       // the 3-Star Week, as a badge on the street: progress and time left
       var wk = window.Rewards.weekChip(), ev = $('#hmEvent');
       if(ev){
-        ev.hidden = brandNew;
+        ev.hidden = !isOpen('event');
         ev.classList.toggle('ready', wk.ready);
         ev.innerHTML = '<img alt="" src="' + window.Rewards.art('stars') + '"><span><b>' + C.t('weekTitle') + '</b><small>' +
           (wk.got ? '✓ ' + wk.left : wk.ready ? C.t('collect') : wk.n + '/' + wk.goal + ' · ' + wk.left) + '</small></span>';
       }
-      if(news && window.Rewards.daily().ready && !giftShown && !brandNew){
+      var rsEl = $('#hmRestore');                                      // (v89) Restore Montréal, as a badge on the street
+      if(rsEl && window.Restore){ var rc = window.Restore.chip(); rsEl.hidden = !isOpen('restore'); rsEl.classList.toggle('ready', rc.ready);
+        rsEl.innerHTML = '<img alt="" src="' + rc.img + '"><span><b>' + (C.save.lang === 'fr' ? 'Rénover' : 'Restore') + '</b><small>' + rc.label + '</small></span>'; window.Restore.preload(); }
+      if(news && window.Rewards.daily().ready && !giftShown && isOpen('gift')){
         giftShown = true;
         setTimeout(function(){ if(screen === 'home' && ov.hidden) window.Rewards.showDaily(function(){ setTimeout(askRemind, 700); }); }, 900);
       }
     }
     homeEl.hidden = false; homeEl.classList.remove('leaving'); paused = true;
+    gateHome();
     startHomeArt();
     placeHomeArt();
     clearInterval(homeTimer);
@@ -25028,7 +26015,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
       };
     });
     pane.querySelectorAll('[data-gfx]').forEach(function(b){
-      b.onclick = function(){ C.save.gfx = b.dataset.gfx; C.save.safe = 0; C.persist(); applyGraphics(); renderPane(); };
+      b.onclick = function(){ C.save.gfx = b.dataset.gfx; C.save.safe = 0; C.save.rs = null; C.persist(); applyGraphics(); layout(); renderPane(); };
     });
     pane.querySelectorAll('[data-season]').forEach(function(b){
       b.onclick = function(){ C.save.season = b.dataset.season; C.persist(); bgDirty = true; renderPane(); if(screen === 'home') showHome(); };
@@ -25591,6 +26578,9 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
   hmCoinsEl.setAttribute('role', 'button'); hmCoinsEl.tabIndex = 0;
   (function(){ var ev = document.getElementById('hmEvent'); if(ev) ev.onclick = function(){ C.ensureAudio(); C.sfx.tap(); if(window.Rewards) window.Rewards.showWeek(); }; })();
   hmCoinsEl.onclick = function(){ C.ensureAudio(); C.sfx.tap(); if(window.Rewards) window.Rewards.showGoals(totalStars()); };   // v63: goals (the BMX garage is gone)
+  (function(){ var rs = document.getElementById('hmRestore'); if(rs) rs.onclick = function(){ C.ensureAudio(); C.sfx.tap(); if(window.Restore) window.Restore.show(); }; })();
+  if(window.Restore) window.Restore.init({open:openOverlay, close:closeOverlay, toast:toast, refresh:function(){ if(screen === 'home') showHome(); },
+    confetti:function(){ if(reduceMotion) return; var d = document.createElement('div'); d.innerHTML = confettiHTML(); while(d.firstChild) ov.appendChild(d.firstChild); }}, totalStars);
   if(window.Rewards) window.Rewards.init({open:openOverlay, close:closeOverlay, addCoins:addCoins, spend:spend, toast:toast,
     dailyDone:function(){ return dailyDone(); }, refresh:function(){ if(screen === 'home') showHome(); }});
 
@@ -25707,7 +26697,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
     screen:function(){ return screen; },
     stop:function(){ return gameStop; },
     update:function(dt){ update(dt); },
-    settings:function(){ showSettings('map'); }, win:function(){ if(game){ game.status = 'won'; showWin(); } },
+    settings:function(){ showSettings('map'); }, restore:function(){ if(window.Restore) window.Restore.show(); }, win:function(){ if(game){ game.status = 'won'; showWin(); } },
     start:startStop, map:goMap, close:closeOverlay, daily:startDaily, endless:startEndless, intro:showIntro, refresh:refresh,
     games:Games, districts:DISTRICTS, gameFor:gameFor, levelNumFor:levelNumFor,
     save:C.save
