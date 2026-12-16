@@ -1153,6 +1153,7 @@ button:focus-visible{ outline-color:var(--pp-lav-ink); }
 /* v75: the title sits in the middle of the ribbon's band, not on its top edge */
 .uikit .rwc .rib b{ line-height:106px; font-size:23px; padding:0 66px; }
 .uikit .rwc .rib b.long{ font-size:19px; letter-spacing:.5px; }
+.rwc .rib b .rl{ display:inline-block; transform-origin:50% 60%; }     /* (v86) letters set along the ribbon (fitRib) */
 .uikit .rwc.red .rib b{ background-image:url(assets/ui/ribbon_red.webp); -webkit-text-stroke-color:#a2443a; text-shadow:0 3px 0 #a2443a; }
 .uikit .rwc.green .rib b{ background-image:url(assets/ui/ribbon_green.webp); -webkit-text-stroke-color:#4a7a44; text-shadow:0 3px 0 #4a7a44; }
 .uikit .rwc .rib::before, .uikit .rwc .rib::after{ display:none; }
@@ -1386,19 +1387,20 @@ html{ background:var(--grain), var(--clay-band); }
 .lvl, #coinBox, .boost, .hm-coins, .hm-starsc, .rt small, .btn, .pl-go, #film .film-go, #film .film-skip{
   --pc:23px; --po:3px;
   background:none !important; box-shadow:none !important; border-style:solid !important; border-width:0 !important; border-color:transparent !important;
-  border-image:url(assets/ui/pill_cream.webp) 0 92 fill / 0 var(--pc) / var(--po) 2px stretch;
+  border-image-source:url(assets/ui/pill_cream.webp) !important; border-image-slice:0 92 fill !important; border-image-width:0 var(--pc) !important;
+  border-image-outset:var(--po) 2px !important; border-image-repeat:stretch !important;
   filter:drop-shadow(0 4px 4px rgba(60,40,60,.26)) drop-shadow(0 1px 1px rgba(60,40,60,.16)); }
 .lvl{ --pc:27px; } .boost{ --pc:28px; --po:2px; }
-.boost.on{ border-image-source:url(assets/ui/pill_mint.webp); }
-.btn{ --pc:28px; border-image-source:url(assets/ui/pill_mint.webp); }
-.btn.alt, .btn.mini.buy, #film .film-go{ border-image-source:url(assets/ui/pill_yellow.webp); }
-.btn.danger, .card .btn.cont, .pl-go{ border-image-source:url(assets/ui/pill_coral.webp); }
+.boost.on{ border-image-source:url(assets/ui/pill_mint.webp) !important; }
+.btn{ --pc:28px; border-image-source:url(assets/ui/pill_mint.webp) !important; }
+.btn.alt, .btn.mini.buy, #film .film-go{ border-image-source:url(assets/ui/pill_yellow.webp) !important; }
+.btn.danger, .card .btn.cont, .pl-go{ border-image-source:url(assets/ui/pill_coral.webp) !important; }
 .btn.mini{ --pc:18px; --po:2px; }
 .pl-go{ --pc:26px; }
 .btn:active, .pl-go:active, .hm-starsc:active, .hm-coins:active{ filter:drop-shadow(0 1px 2px rgba(60,40,60,.3)); }
 .btn:disabled{ filter:grayscale(.5) opacity(.7); }
 .rt small{ --pc:10px; --po:1px; margin-top:4px; padding:0 8px; line-height:18px; border-radius:0; }
-.rt.now small{ border-image-source:url(assets/ui/pill_orange.webp); color:#6b3010; }
+.rt.now small{ border-image-source:url(assets/ui/pill_orange.webp) !important; color:#6b3010; }
 /* the round icons sit in clay rims */
 .rt img{ box-shadow:none !important; padding:3px; box-sizing:border-box; background:url(assets/ui/ui_badge.webp) center/100% 100% no-repeat;
   filter:drop-shadow(0 3px 3px rgba(60,40,60,.24)); }
@@ -1409,23 +1411,38 @@ html{ background:var(--grain), var(--clay-band); }
 /* cards, the level card and the tiles */
 .card, .hm-panel, #film .alb-card{
   background:none !important; box-shadow:none !important; border-style:solid !important; border-width:0 !important; border-color:transparent !important;
-  border-image:url(assets/ui/ui_card.webp) 70 fill / 30px / 2px stretch;
+  border-image-source:url(assets/ui/ui_card.webp) !important; border-image-slice:70 fill !important; border-image-width:30px !important; border-image-outset:2px !important; border-image-repeat:stretch !important;
   filter:drop-shadow(0 10px 14px rgba(60,40,70,.3)) drop-shadow(0 2px 2px rgba(60,40,70,.18)); }
 .card::before{ display:none !important; }
 .hm-panel{ padding:20px 20px 18px !important; }
 .card{ padding-left:max(22px, var(--cpad, 0px)); padding-right:22px; }
 .hm-play{ background:none !important; box-shadow:none !important; border-style:solid !important; border-width:0 !important; border-color:transparent !important;
-  border-image:url(assets/ui/ui_card_mint.webp) 58 fill / 24px / 2px stretch;
+  border-image-source:url(assets/ui/ui_card_mint.webp) !important; border-image-slice:58 fill !important; border-image-width:24px !important; border-image-outset:2px !important; border-image-repeat:stretch !important;
   filter:drop-shadow(0 6px 8px rgba(40,80,60,.28)) drop-shadow(0 1px 1px rgba(40,80,60,.2)); animation:hmBreath 2.6s ease-in-out infinite; }
 @keyframes hmBreath{ 50%{ transform:scale(1.012); } }
 .hm-play{ padding:16px 20px 16px 19px !important; gap:10px; }               /* (v84) everything sits inside the clay rim */
 .hm-play .pl-ic img{ width:50px; height:50px; }
 .hm-play:active{ transform:translateY(3px); animation:none; filter:drop-shadow(0 2px 3px rgba(40,80,60,.3)); }
 .hm-tile{ background:none !important; box-shadow:none !important; border-style:solid !important; border-width:0 !important; border-color:transparent !important;
-  border-image:url(assets/ui/ui_tile.webp) 54 fill / 16px / 1px stretch;
+  border-image-source:url(assets/ui/ui_tile.webp) !important; border-image-slice:54 fill !important; border-image-width:16px !important; border-image-outset:1px !important; border-image-repeat:stretch !important;
   filter:drop-shadow(0 4px 4px rgba(60,40,60,.24)) drop-shadow(0 1px 1px rgba(60,40,60,.16)); }
 .hm-tile:active{ transform:translateY(2px); filter:drop-shadow(0 1px 2px rgba(60,40,60,.3)); }
+.hm-event{ --pc:30px; --po:3px; background:none !important; box-shadow:none !important; border-style:solid !important; border-width:0 !important; border-color:transparent !important;
+  border-image-source:url(assets/ui/pill_cream.webp) !important; border-image-slice:0 92 fill !important; border-image-width:0 var(--pc) !important;
+  border-image-outset:var(--po) 2px !important; border-image-repeat:stretch !important; padding:6px 22px 6px 10px !important;
+  filter:drop-shadow(0 4px 4px rgba(60,40,60,.26)) drop-shadow(0 1px 1px rgba(60,40,60,.16)); }   /* (v86) the 3-Star Week badge is clay too */
+.hm-event.ready{ animation:evBob 1.6s ease-in-out infinite; } @keyframes evBob{ 50%{ transform:translateY(-3px); } }
 @media (prefers-reduced-motion: reduce){ .hm-play, .rt.now img{ animation:none; } }
+/* (v87) clay confetti and the praise word on a win */
+.confetti{ z-index:5; }
+.confetti i{ border-radius:0 !important; background-color:transparent !important; background-position:center !important; background-size:contain !important; background-repeat:no-repeat !important; box-shadow:none !important; animation-name:clayFall !important; animation-timing-function:cubic-bezier(.3,.1,.6,1) !important;
+  filter:drop-shadow(0 2px 2px rgba(60,40,60,.2)); }
+@keyframes clayFall{ 0%{ opacity:0; transform:translate(0, -20px) rotate(0); } 8%{ opacity:1; } 85%{ opacity:1; } 100%{ opacity:0; transform:translate(var(--sx, 0), 105vh) rotate(var(--rz, 540deg)); } }
+#overlay .praise{ position:absolute; z-index:6; left:50%; top:max(10px, env(safe-area-inset-top)); width:min(62vw, 270px); height:auto; pointer-events:none;
+  filter:drop-shadow(0 6px 8px rgba(60,40,60,.3)); animation:praisePop 2.2s cubic-bezier(.2,.8,.3,1.2) both; }
+@keyframes praisePop{ 0%{ opacity:0; transform:translateX(-50%) scale(.2) rotate(-8deg); } 14%{ opacity:1; transform:translateX(-50%) scale(1.16) rotate(3deg); }
+  26%{ transform:translateX(-50%) scale(1) rotate(0); } 78%{ opacity:1; transform:translateX(-50%) scale(1) rotate(0); } 100%{ opacity:0; transform:translateX(-50%) translateY(-24px) scale(.96); } }
+.calm #overlay .praise{ animation:none; display:none; }
 .calm .hm-play, .calm .rt.now img{ animation:none; }
 </style>
 <script src="lib/three.min.js"></script>
@@ -3985,12 +4002,40 @@ window.Core = (function(){
     [[0,84,2.5],[3,79,.5],[3.5,76,.5]]
   ];
   var music = {want:null, cur:null, bufs:{}, busy:{}};
+  /* (v87) Don's own music (assets/music, Opus, each made into a seamless loop at the same loudness): home, the map, calm
+     puzzles, two winter tunes and a summer swing. They stream from an <audio> element into the music channel, so only the
+     part playing is in memory, and fade across when the place changes. The drawn tunes above stay as a fallback. */
+  var MFAIL = {}, MSYNTH = {home:'calm', swing:'calm'};
+  var MFILES = {home:['m_home'], map:['m_map'], calm:['m_calm'], snow:['m_snow1', 'm_snow2'], swing:['m_swing'], run:['m_swing']};
+  function fadeOutMusic(c, fast){
+    if(!c || !AC) return;
+    var t = AC.currentTime;
+    try{ c.g.gain.cancelScheduledValues(t); c.g.gain.setTargetAtTime(0, t, fast ? 0.12 : 0.45); }catch(e){}
+    if(c.el) setTimeout(function(){ try{ c.el.pause(); c.el.removeAttribute('src'); c.el.load(); }catch(e){} }, fast ? 900 : 2600);
+    else if(c.src){ try{ c.src.stop(t + (fast ? 0.8 : 2)); }catch(e){} }
+  }
   function setMusic(name){ music.want = name || null; if(AC && bus) startMusic(); }
   function startMusic(){
     if(!AC || !bus) return;
     var name = music.want;
     if(!name || !chanOn('music')){ stopMusic(); return; }
-    if(music.cur && music.cur.name === name) return;
+    if(music.cur && music.cur.name === name){ if(music.cur.el && music.cur.el.paused && !document.hidden){ var pp = music.cur.el.play(); if(pp && pp.catch) pp.catch(function(){}); } return; }
+    if(MFILES[name] && !MFAIL[name] && typeof Audio !== 'undefined' && AC.createMediaElementSource){
+      try{
+        var list = MFILES[name], f = list[(Math.random()*list.length) | 0], a = new Audio('assets/music/' + f + '.ogg');
+        a.loop = true; a.preload = 'auto';
+        a.addEventListener('error', function(){                         // a file that will not play: fall back to the drawn tune
+          MFAIL[name] = 1; if(music.cur && music.cur.el === a){ music.cur = null; startMusic(); } });
+        var node = AC.createMediaElementSource(a), g0 = AC.createGain(), t0 = AC.currentTime, prev = music.cur;
+        g0.gain.setValueAtTime(0.0001, t0); g0.gain.setTargetAtTime(1, t0 + 0.05, prev ? 0.6 : 0.3);
+        node.connect(g0); g0.connect(bus.music);
+        var pl = a.play(); if(pl && pl.catch) pl.catch(function(){});
+        fadeOutMusic(prev);
+        music.cur = {name:name, el:a, g:g0};
+        return;
+      }catch(e){}
+    }
+    if(MSYNTH[name] && !TRACKS[name]){ name = MSYNTH[name]; if(music.cur && music.cur.name === name) return; }
     var b = music.bufs[name];
     if(!b){ renderTrack(name); return; }                 // it starts by itself once recorded
     var t = AC.currentTime, old = music.cur;
@@ -4004,7 +4049,7 @@ window.Core = (function(){
     }catch(e){ music.cur = null; }
   }
   function stopMusic(){
-    if(music.cur && AC){ var t = AC.currentTime, c = music.cur; try{ c.g.gain.cancelScheduledValues(t); c.g.gain.setTargetAtTime(0, t, 0.12); c.src.stop(t + 0.8); }catch(e){} }
+    if(music.cur) fadeOutMusic(music.cur, true);
     music.cur = null;
   }
   function renderTrack(name){
@@ -4449,6 +4494,62 @@ window.Core = (function(){
     c.save(); c.globalAlpha *= Math.min(1, alpha); c.translate(x, y); if(rot) c.rotate(rot);
     c.drawImage(im, -r, -r, r*2, r*2); c.restore();
   }
+  /* (v87) The clay effects kit. Don's clay confetti, stars, sparkles and hearts burst out of good moves, and his clay praise
+     words (Bravo!, Super!, Wow!, Yum!) pop up, settle and float away. Games call C.fx.burst(x, y, n, kind) and
+     C.fx.praise(word, x, y); the shell moves and draws them over the board each frame. Reduce motion turns them off. */
+  var FXK = {confetti:['fx_cf1', 'fx_cf2', 'fx_cf3', 'fx_cf4', 'fx_cf5', 'fx_cf6', 'fx_dot1', 'fx_dot2', 'fx_dot3', 'fx_dot4', 'fx_st1'],
+             stars:['fx_st1', 'fx_st2', 'fx_sp1', 'fx_sp2', 'fx_st3', 'fx_sp1'], hearts:['fx_ht1', 'fx_ht2', 'fx_sp1', 'fx_st2'],
+             mix:['fx_st1', 'fx_sp1', 'fx_sp2', 'fx_dot1', 'fx_dot3', 'fx_cf2', 'fx_cf4', 'fx_st2']}, FXP = [], FXW = [];
+  setTimeout(function(){ ['fx_bravo', 'fx_super', 'fx_wow', 'fx_yum', 'fx_ht1', 'fx_ht2', 'fx_st2', 'fx_st3', 'fx_dot2', 'fx_dot4'].concat(FXK.confetti).forEach(function(n){ uiImg(n); }); }, 400);
+  function fxCalm(){ return !!(save && save.calm); }
+  var FX = {
+    burst:function(x, y, n, kind, o){
+      if(fxCalm()) return; o = o || {};
+      var list = FXK[kind || 'mix'] || FXK.mix, sz = o.size || 18, sp = o.speed || 1;
+      for(var i = 0; i < (n || 8); i++){
+        var a = -Math.PI/2 + (Math.random() - 0.5)*(o.spread || 2.6), v = (170 + Math.random()*230)*sp;
+        FXP.push({im:list[(Math.random()*list.length) | 0], x:x, y:y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, r:Math.random()*6.28, vr:(Math.random() - 0.5)*9,
+                  s:sz*(0.7 + Math.random()*0.6), t:0, T:0.75 + Math.random()*0.5, g:o.gravity == null ? 720 : o.gravity});
+      }
+      if(FXP.length > 220) FXP.splice(0, FXP.length - 220);
+    },
+    rain:function(W, n){                                                    // confetti falling over the whole board
+      if(fxCalm()) return;
+      for(var i = 0; i < (n || 40); i++) FXP.push({im:FXK.confetti[(Math.random()*FXK.confetti.length) | 0], x:Math.random()*W, y:-20 - Math.random()*260, vx:(Math.random() - 0.5)*60,
+        vy:90 + Math.random()*120, r:Math.random()*6.28, vr:(Math.random() - 0.5)*6, s:15 + Math.random()*9, t:0, T:2.6 + Math.random()*1.2, g:60, sway:Math.random()*6.28});
+    },
+    praise:function(word, x, y, o){
+      if(fxCalm()) return; o = o || {};
+      FXW = [{im:'fx_' + word, x:x, y:y, t:0, T:o.T || 1.3, w:o.w || 200}];
+    },
+    clear:function(){ FXP.length = 0; FXW.length = 0; },
+    busy:function(){ return FXP.length + FXW.length > 0; },
+    update:function(dt){
+      for(var i = FXP.length - 1; i >= 0; i--){
+        var p = FXP[i]; p.t += dt; if(p.t >= p.T){ FXP.splice(i, 1); continue; }
+        p.vy += p.g*dt; p.vx *= Math.pow(0.35, dt); if(p.sway != null){ p.sway += dt*3; p.x += Math.sin(p.sway)*30*dt; }
+        p.x += p.vx*dt; p.y += p.vy*dt; p.r += p.vr*dt;
+      }
+      for(var j = FXW.length - 1; j >= 0; j--){ FXW[j].t += dt; if(FXW[j].t >= FXW[j].T) FXW.splice(j, 1); }
+    },
+    draw:function(c){
+      if(!FXP.length && !FXW.length) return;
+      FXP.forEach(function(p){
+        var im = uiImg(p.im); if(!im) return;
+        var u = p.t/p.T, a = u < 0.7 ? 1 : 1 - (u - 0.7)/0.3, k = p.s/Math.max(im.width, im.height), pop = u < 0.12 ? 0.5 + u/0.12*0.5 : 1;
+        c.save(); c.globalAlpha = a; c.translate(p.x, p.y); c.rotate(p.r); c.scale(pop, pop);
+        c.drawImage(im, -im.width*k/2, -im.height*k/2, im.width*k, im.height*k); c.restore();
+      });
+      FXW.forEach(function(w){
+        var im = uiImg(w.im); if(!im) return;
+        var u = w.t/w.T, sc = u < 0.14 ? (u/0.14)*1.18 : u < 0.26 ? 1.18 - (u - 0.14)/0.12*0.18 : 1, a = u < 0.72 ? 1 : 1 - (u - 0.72)/0.28, rise = u < 0.72 ? 0 : (u - 0.72)/0.28*36;
+        var ww = w.w, hh = ww*im.height/im.width, wob = Math.sin(w.t*9)*0.04*(1 - Math.min(1, u*2));
+        c.save(); c.globalAlpha = a; c.translate(w.x, w.y - rise); c.rotate(wob); c.scale(sc, sc*(u < 0.14 ? 0.9 + u/0.14*0.1 : 1));
+        c.shadowColor = 'rgba(60,40,60,.28)'; c.shadowBlur = 10; c.shadowOffsetY = 5;
+        c.drawImage(im, -ww/2, -hh/2, ww, hh); c.restore();
+      });
+    }
+  };
   function clayBall(c, x, y, r, fill, deep){
     c.fillStyle = 'rgba(20,14,10,.22)'; c.beginPath(); c.ellipse(x + r*0.12, y + r*0.2, r*1.02, r*0.96, 0, 0, Math.PI*2); c.fill();
     if(deep){ c.fillStyle = deep; c.beginPath(); c.arc(x, y + r*0.08, r, 0, Math.PI*2); c.fill(); }
@@ -5087,11 +5188,12 @@ window.Core = (function(){
     COLORS:COLORS, SKINS:SKINS, COST:COST, STR:STR, SIGNS:SIGNS,
     save:save, persist:persist, t:t,
     ensureAudio:ensureAudio, applyAudio:applyAudio, setMusic:setMusic, __music:function(n){ if(n && !music.bufs[n]) renderTrack(n); return n ? music.bufs[n] : music; },
-    appHidden:function(h){ if(!AC) return; try{ if(h) AC.suspend(); else AC.resume(); }catch(e){} }, musicBuf:function(n){ return music.bufs[n] || null; }, renderMusic:function(n){ if(AC) renderTrack(n); }, musicState:function(){ return {want:music.want, playing:music.cur ? music.cur.name : null, ready:Object.keys(music.bufs), ctx:AC ? AC.state : null}; },
+    appHidden:function(h){ if(!AC) return; try{ if(h) AC.suspend(); else AC.resume(); }catch(e){}
+      var el = music.cur && music.cur.el; if(el){ try{ if(h) el.pause(); else { var p = el.play(); if(p && p.catch) p.catch(function(){}); } }catch(e){} } }, musicBuf:function(n){ return music.bufs[n] || null; }, renderMusic:function(n){ if(AC) renderTrack(n); }, musicState:function(){ return {want:music.want, playing:music.cur ? music.cur.name : null, ready:Object.keys(music.bufs), ctx:AC ? AC.state : null}; },
     sfx:sfx, haptic:haptic, snd:snd, preloadSnd:preloadSnd, setAmbience:setAmbience,
     clamp:clamp, easeInOut:easeInOut, easeOutBack:easeOutBack, easeOutCubic:easeOutCubic, trapez:trapez, lerpAngle:lerpAngle,
     rrect:rrect, poly:poly, fitText:fitText, popText:popText, fontsReady:fontsReady, pastelRGB:pastelRGB, softHex:softHex, isSoft:isSoft,
-    funName:funName, cleanName:cleanName, AVATARS:AVATARS, exportCode:exportCode, readCode:readCode, importCode:importCode, fromBackup:function(){ return fromBackup; }, clayShade:clayShade, grainPattern:grainPattern, drawLit:drawLit, litSprite:litSprite, litStats:litStats, litClear:litClear, clayFlat:clayFlat, claySlab:claySlab, clayWell:clayWell, clayLine:clayLine, clayRim:clayRim, clayBall:clayBall, claySnake:claySnake, smoke:smoke, clayPill:clayPill, grainCanvas:grainCanvas, shapePath:shapePath, symbolMark:symbolMark,
+    funName:funName, cleanName:cleanName, AVATARS:AVATARS, exportCode:exportCode, readCode:readCode, importCode:importCode, fromBackup:function(){ return fromBackup; }, clayShade:clayShade, grainPattern:grainPattern, drawLit:drawLit, litSprite:litSprite, litStats:litStats, litClear:litClear, clayFlat:clayFlat, claySlab:claySlab, clayWell:clayWell, clayLine:clayLine, clayRim:clayRim, clayBall:clayBall, claySnake:claySnake, smoke:smoke, clayPill:clayPill, fx:FX, grainCanvas:grainCanvas, shapePath:shapePath, symbolMark:symbolMark,
     drawCone:drawCone, drawCommuter:drawCommuter, uiImg:uiImg, placeBg:placeBg, placeBgName:placeBgName, onUiImg:onUiImg, nineSlice:nineSlice, drawArrow:drawArrow, drawSign:drawSign, drawSignEdge:drawSignEdge,
     coneSVG:coneSVG, conePose:conePose, starSVG:starSVG, landmarkSVG:landmarkSVG, homeSVG:homeSVG,
     makeSnow:makeSnow, stepSnow:stepSnow, drawSnow:drawSnow,
@@ -8350,6 +8452,7 @@ window.SyrupLogic = (function(){
 
     /* ---------- effects ---------- */
     function burst(x, y, ci, n){
+      C.fx.burst(x, y, Math.min(9, Math.max(3, Math.round(n*0.6))), 'mix');   // (v87) clay stars and sparkles too
       for(var i = 0; i < n; i++){
         var a = Math.random()*Math.PI*2, sp = 80 + Math.random()*190;
         S.parts.push({x:x, y:y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp - 120, rot:Math.random()*6,
@@ -9158,6 +9261,7 @@ window.SyrupLogic = (function(){
 
     /* ---------- effects ---------- */
     function burst(pos, colour, n){
+      C.fx.burst(pos.x, pos.y, Math.min(9, Math.max(3, Math.round(n*0.6))), 'mix');   // (v87) clay stars and sparkles too
       for(var i = 0; i < n; i++){
         var a = Math.random()*Math.PI*2, sp = 70 + Math.random()*170;
         S.parts.push({x:pos.x, y:pos.y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp - 110,
@@ -10021,6 +10125,7 @@ window.SyrupLogic = (function(){
     }
     function burst(car, n2, cols){
       var p = posOf(car), k;
+      C.fx.burst(p.x, p.y, Math.min(9, Math.max(3, Math.round(n2*0.6))), 'mix');   // (v87) clay stars and sparkles too
       for(k = 0; k < n2; k++){
         var ang = Math.random()*Math.PI*2, sp = 60 + Math.random()*200;
         S.parts.push({x:p.x, y:p.y, vx:Math.cos(ang)*sp, vy:Math.sin(ang)*sp - 100,
@@ -16009,6 +16114,7 @@ window.SyrupLogic = (function(){
 
     /* ---------- effects ---------- */
     function burst(x, y, col, n){
+      C.fx.burst(x, y, Math.min(9, Math.max(3, Math.round(n*0.6))), 'mix');   // (v87) clay stars and sparkles too
       for(var i = 0; i < n; i++){
         var a = Math.random()*Math.PI*2, sp = 60 + Math.random()*120;
         S.parts.push({x:x, y:y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp - 60, life:0, T:.6 + Math.random()*.3,
@@ -17831,7 +17937,7 @@ window.SyrupLogic = (function(){
         S.leave.push({x:sl.x, y:sl.y, who:person(wasQ), q:a.before.q[wasQ], t:0});
         if(S.s.at[slot] >= 0) S.enter[slot] = 0.6;
         sound('happy', .6, 1, C.sfx.clear); C.sfx.coin(); C.haptic([10, 30, 10]);
-        api.coins(6); S.earned = (S.earned || 0) + 6; if(api.stat) api.stat('serve');
+        api.coins(6); S.earned = (S.earned || 0) + 6; if(api.stat) api.stat('serve'); S.yumN = (S.yumN || 0) + 1; if(S.yumN % 2 === 0) C.fx.praise('yum', G.W/2, G.H*0.3, {w:Math.min(150, G.W*0.36)});   // (v87)
         float(sl.x, sl.y - G.jh*1.2, '+6', '#ffd34d', 20); burst({x:sl.x, y:sl.y - G.jh*0.6}, '#ffd34d', 18);
       }
       if(SL.done(S.s)){ S.over = true; S.winT = 0; sound('crunch', .7, 1, C.sfx.clear); if(api.stat) api.stat('taffy'); api.refresh(); return; }
@@ -17865,6 +17971,7 @@ window.SyrupLogic = (function(){
 
     /* ---------- effects ---------- */
     function burst(pos, colour, k){
+      C.fx.burst(pos.x, pos.y, Math.min(9, Math.max(3, Math.round(k*0.6))), 'mix');   // (v87) clay stars and sparkles too
       for(var i = 0; i < k; i++){
         var a = Math.random()*Math.PI*2, sp = 60 + Math.random()*160;
         S.parts.push({x:pos.x, y:pos.y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp - 100, rot:Math.random()*6, vr:(Math.random() - .5)*12,
@@ -18587,6 +18694,7 @@ window.SyrupLogic = (function(){
       S.hint = inst.nextMove(); S.hintT = 5; C.sfx.coin(); return true;
     }
     function burst(x, y, col, k){
+      C.fx.burst(x, y, Math.min(9, Math.max(3, Math.round(k*0.6))), 'mix');   // (v87) clay stars and sparkles too
       for(var i = 0; i < k; i++){ var a = Math.random()*6.28, sp = 60 + Math.random()*150;
         S.parts.push({x:x, y:y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp - 90, rot:Math.random()*6, vr:(Math.random() - .5)*12, life:0, T:.6 + Math.random()*.4, c:Math.random() < .4 ? '#fff' : col}); }
     }
@@ -19291,7 +19399,7 @@ window.SyrupLogic = (function(){
         c.lineWidth = 4; c.strokeStyle = 'rgba(17,24,36,.75)'; c.strokeText(f.text, f.x, f.y); c.fillStyle = f.color; c.fillText(f.text, f.x, f.y); c.restore(); });
     }
     function float(x, y, text, col, sz){ S.floats.push({x:x, y:y, text:text, color:col, size:sz, t:0, T:1}); }
-    function burst(x, y, col, nn){ for(var i = 0; i < nn; i++){ var a = Math.random()*Math.PI*2, v = 80 + Math.random()*160;
+    function burst(x, y, col, nn){ C.fx.burst(x, y, Math.min(9, Math.max(3, Math.round(nn*0.6))), 'mix'); for(var i = 0; i < nn; i++){ var a = Math.random()*Math.PI*2, v = 80 + Math.random()*160;
       S.parts.push({x:x, y:y, vx:Math.cos(a)*v, vy:Math.sin(a)*v - 120, rot:Math.random()*6, vr:(Math.random() - .5)*10, c:col, life:0, T:0.8 + Math.random()*0.4}); } }
     function update(dt){
       S.time += dt; S.intro += dt;
@@ -19776,6 +19884,7 @@ window.SyrupLogic = (function(){
         c.lineWidth = 4; c.strokeStyle = 'rgba(17,24,36,.75)'; c.strokeText(f.text, f.x, f.y); c.fillStyle = f.color; c.fillText(f.text, f.x, f.y); c.restore(); });
     }
     function burst(x, y, col, k){
+      C.fx.burst(x, y, Math.min(9, Math.max(3, Math.round(k*0.6))), 'mix');   // (v87) clay stars and sparkles too
       for(var i = 0; i < k; i++){ var a = Math.random()*6.28, sp = 60 + Math.random()*150;
         S.parts.push({x:x, y:y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp - 90, rot:Math.random()*6, vr:(Math.random() - .5)*12, life:0, T:.6 + Math.random()*.4, c:Math.random() < .4 ? '#fff' : col}); }
     }
@@ -20050,6 +20159,8 @@ window.SyrupLogic = (function(){
         var cr = cardRect(f.slot); api.coins(6); S.earned += 6; S.served++;
         float(cr.x + cr.w/2, cr.y - 8, '+6', '#ffd34d', 20); burst(cr.x + cr.w/2, cr.y + cr.h/2, '#ffd34d', 12); sound('register', .6, 1, C.sfx.clear); C.haptic([10, 20, 10]);
         if(api.stat) api.stat('serve');
+        var nowY = S.time; if(S.served % 3 === 0 || nowY - (S.lastServe == null ? -9 : S.lastServe) < 3.5) C.fx.praise('yum', cr.x + cr.w/2, cr.y - 34, {w:Math.min(150, G.W*0.36)});   // (v87)
+        S.lastServe = nowY;
       }
     }
     function step(k){ if(S.tut && S.tut === k) S.tut = k + 1; if(S.tut > 4) S.tut = 0; S.hint = null; S.hintT = 0; if(n <= 3 || S.tut) cheer(k); }
@@ -20422,9 +20533,11 @@ window.SyrupLogic = (function(){
           c.beginPath(); c.arc(cr.x + fs, cr.y + 17, 4, Math.PI*1.15, Math.PI*1.85); c.stroke(); c.restore(); }   // (v75) a clay frown, not an emoji
         c.restore();
       });
-      if(S.next < S.orders.length){ c.save(); c.font = '700 12px "Fredoka", sans-serif'; c.fillStyle = 'rgba(80,50,30,.8)'; c.textAlign = 'right';
-        if(P.tops){ c.textAlign = 'left'; c.fillText(C.t('bkWaiting').replace('{n}', S.orders.length - S.next), 12, G.cardY - 6); }
-        else c.fillText(C.t('bkWaiting').replace('{n}', S.orders.length - S.next), G.W - 12, G.cardY - 6); c.restore(); }
+      if(S.next < S.orders.length){                                     // (v86) the queue count on its own little clay pill, so it never runs over the board
+        var wt = C.t('bkWaiting').replace('{n}', S.orders.length - S.next);
+        c.save(); c.font = '700 12px "Fredoka", sans-serif'; var ww = c.measureText(wt).width + 22, wh = 20, wx = P.tops ? 10 : G.W - 10 - ww, wy = G.cardY - wh - 8;
+        C.claySlab(c, wx, wy, ww, wh, wh/2, '#ebdcc4', {lift:2, k:0.5, rim:0.3, pill:1});
+        c.fillStyle = '#6b4a2b'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(wt, wx + ww/2, wy + wh/2 + 0.5); c.restore(); }
       // bagels on their way
       S.fly.forEach(function(f){
         if(f.t < 0){ if(f.dip) spr(c, 'bk_boiled', f.dip.x + (f.x0 - f.dip.x)*(1 + f.t/0.15), f.dip.y + (f.y0 - f.dip.y)*(1 + f.t/0.15), G.B*0.9); else spr(c, f.img, f.x0, f.y0, G.B*0.9); return; }
@@ -20451,6 +20564,7 @@ window.SyrupLogic = (function(){
         c.lineWidth = 4; c.strokeStyle = 'rgba(17,24,36,.75)'; c.strokeText(f.text, f.x, f.y); c.fillStyle = f.color; c.fillText(f.text, f.x, f.y); c.restore(); });
     }
     function burst(x, y, col, k){
+      C.fx.burst(x, y, Math.min(9, Math.max(3, Math.round(k*0.6))), 'mix');   // (v87) clay stars and sparkles too
       for(var i = 0; i < k; i++){ var a = Math.random()*6.28, sp = 60 + Math.random()*150;
         S.parts.push({x:x, y:y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp - 90, g:420, rot:Math.random()*6, vr:(Math.random() - .5)*12, life:0, T:.6 + Math.random()*.4, c:Math.random() < .4 ? '#fff' : col}); }
     }
@@ -20685,6 +20799,26 @@ window.SyrupLogic = (function(){
     return {ready:true, day:d.last === today(-1) ? d.day : 0};          // a missed day starts the calendar again
   }
   function hasNews(totalStars){ return daily().ready || st().setReady || starChestsReady(totalStars) > 0 || weekReady(); }
+
+  /* (v86) Ribbon titles follow the ribbon. The painted ribbons (ribbon_red, _blue, _green; 1000 px wide) tilt up to the right and
+     bow a little, so each letter of a title is lifted and turned to sit on the middle of the band under it. RIB_MID: the middle of
+     the band, in px down the picture, every 50 px from x = 150 to x = 800 (the same on all three). */
+  var RIB_MID = [84, 83, 86, 87, 86, 82, 78, 72, 66, 59, 56, 52, 52, 54], RIB_H = 155;
+  function ribMid(px){ var f = (Math.min(799, Math.max(150, px)) - 150)/50, i = Math.floor(f), u = f - i; return RIB_MID[i]*(1 - u) + RIB_MID[i + 1]*u; }
+  function fitRib(){
+    var b = document.querySelector('#overlay .rwc .rib b'); if(!b || !b.clientWidth || !/ribbon_/.test(getComputedStyle(b).backgroundImage)) return;
+    if(!b.dataset.fit){
+      var txt = b.textContent; b.textContent = ''; b.dataset.fit = '1';
+      txt.split('').forEach(function(ch){ var sp = document.createElement('span'); sp.className = 'rl'; sp.textContent = ch === ' ' ? '\u00a0' : ch; b.appendChild(sp); });
+    }
+    var W = b.clientWidth, H = b.clientHeight, k = W/1000, top = (H - RIB_H*k)/2, fs = parseFloat(getComputedStyle(b).fontSize) || 20;
+    Array.prototype.forEach.call(b.querySelectorAll('.rl'), function(sp){
+      sp.style.transform = '';
+      var cx = sp.offsetLeft + sp.offsetWidth/2, px = cx/k, y = top + ribMid(px)*k, slope = (ribMid(px + 25) - ribMid(px - 25))/50;
+      var cy = sp.offsetTop + sp.offsetHeight/2 - fs*0.05;             // the middle of a capital, a touch above the middle of its box
+      sp.style.transform = 'translateY(' + (y - cy - fs*0.16).toFixed(1) + 'px) rotate(' + (Math.atan(slope)*57.3).toFixed(1) + 'deg)';
+    });
+  }
 
   /* ---------- the 3-Star Week ----------
      Every week, Monday to Sunday: win a number of levels with three stars
@@ -21066,7 +21200,7 @@ window.SyrupLogic = (function(){
   }
 
   window.Rewards = {
-    init:function(ui){ UI = ui; st(); },
+    init:function(ui){ UI = Object.create(ui); UI.open = function(h){ var r = ui.open.apply(ui, arguments); fitRib(); requestAnimationFrame(fitRib); return r; }; st(); },
     event:event, bonusRate:bonusRate, daily:daily, hasNews:hasNews, starChestsReady:starChestsReady,
     showDaily:showDaily, showGoals:showGoals, showGarage:showGarage, outfit:outfit, nextGoalHTML:nextGoalHTML,
     missions:function(){ return st().missions; }, rank:function(){ return st().rank; }, LOOKS:LOOKS,
@@ -21520,7 +21654,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 85;
+  var APP_VERSION = 87;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -21650,7 +21784,18 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
   /* ---------- HUD ---------- */
   var coinTxt = $('#coinTxt'), coinBox = $('#coinBox'), tipEl = $('#tip'), toastEl = $('#toast'), ov = $('#overlay');
   var bar = $('#bar'), titleMain = $('#titleMain'), titleSub = $('#titleSub'), btnBack = $('#btnBack');
+  /* (v87) Good moves in a row earn a clay cheer: three coin moments within a couple of seconds of each other bring "Super!",
+     five bring "Wow!". Games can also cheer for themselves (the bakery says "Yum!"). */
+  var streakN = 0, streakT = 0;
+  function cheerStreak(){
+    var now = performance.now();
+    streakN = now - streakT < 2200 ? streakN + 1 : 1; streakT = now;
+    if(screen !== 'game' || !game) return;
+    if(streakN === 3) C.fx.praise('super', G.W/2, G.H*0.36, {w:Math.min(230, G.W*0.55)});
+    else if(streakN === 5 || (streakN > 5 && streakN % 3 === 2)) C.fx.praise('wow', G.W/2, G.H*0.36, {w:Math.min(230, G.W*0.55)});
+  }
   function addCoins(d, quiet){
+    if(d > 0 && !quiet) cheerStreak();
     C.save.coins = Math.max(0, C.save.coins + d); C.persist();
     coinTxt.textContent = C.save.coins;
     if(d > 0){ coinBox.classList.remove('bump'); void coinBox.offsetWidth; coinBox.classList.add('bump'); }
@@ -22029,6 +22174,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
   }
   function hidePlace(){ clearTimeout(placeTimer); placeTag.classList.remove('show'); pendingPlace = null; }
   function startStop(stop){
+    C.fx.clear();
     var id = gameFor(stop), n = levelNumFor(stop), fin = isFinale(stop);
     var mod = Games[id], place = Places.forStop(stop);
     Places.enter(place); hidePlace();
@@ -22036,7 +22182,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
     var level = mod.generate(n);
     var firstTime = !C.save.seenTut[id];               // stays true until this game is first won, so a retry still teaches
     screen = 'game'; gameStop = stop; paused = false; coachReset();
-    C.setMusic(id === 'run' ? 'run' : place && place.season === 'winter' ? 'snow' : 'calm');   // winter places get the jingly tune
+    C.setMusic(id === 'run' ? 'run' : place && place.season === 'winter' ? 'snow' : place && place.season === 'summer' ? 'swing' : 'calm');   // winter places get the winter tunes, summer ones the swing
     if(game && game.dispose) game.dispose();          // frees the old level's 3D scene
     if(C.preloadSnd) C.preloadSnd(mod.sounds || []);
     if(C.setAmbience) C.setAmbience(mod.ambience || (id === 'plow' ? 'amb_rink' : null));   // each place's own sounds: wind for the snowplow, the city for the rest
@@ -23193,7 +23339,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
     chars.forEach(function(ch){ var cw = c.measureText(ch).width, mx = x + cw/2;
       at.push({ch:ch, x:mx, y:ribbonY(x0, y0, rw, rh, mx), a:Math.atan2(ribbonY(x0, y0, rw, rh, mx + 2) - ribbonY(x0, y0, rw, rh, mx - 2), 4)}); x += cw; });
     [true, false].forEach(function(outline){                  // all the outlines first, then all the letters over them
-      at.forEach(function(q){ if(q.ch === ' ') return; c.save(); c.translate(q.x, q.y); c.rotate(q.a);
+      at.forEach(function(q){ if(q.ch === ' ') return; c.save(); c.translate(q.x, q.y + size*0.11); c.rotate(q.a);   // (v86) set down onto the middle of the band (measured)
         if(outline) c.strokeText(q.ch, 0, 0); else c.fillText(q.ch, 0, 0); c.restore(); });
     });
   }
@@ -23808,6 +23954,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
 
   /* ---------- loop ---------- */
   function update(dt){
+    C.fx.update(Math.min(dt, 0.05));
     if(screen === 'map'){
       map.time += dt;
       for(var bi = map.burst.length - 1; bi >= 0; bi--){
@@ -23862,7 +24009,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
     ctx.drawImage(bg, ox, oy);
     ctx.setTransform(dpr*k,0,0,dpr*k,ox,oy);
     if(screen === 'map') drawMap(ctx);
-    else if(game){ game.draw(ctx); if(game.clayLight && C.save.gfx !== 'fast') clayLight(ctx); drawCoach(ctx); }
+    else if(game){ game.draw(ctx); if(game.clayLight && C.save.gfx !== 'fast') clayLight(ctx); C.fx.draw(ctx); drawCoach(ctx); }
   }
   /* v65: the 2D games sit under one soft light, like a clay set on a table: a warm glow from above,
      corners falling a little into shadow, and the fine grain of plasticine over everything. It is
@@ -23898,15 +24045,22 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
   }
 
   /* ---------- overlays ---------- */
+  /* (v87) Winning rains Don's clay confetti, spirals, discs, stars and hearts, each tumbling at its own pace, and a clay
+     praise word pops in over the card: Bravo! for one star, Super! for two, Wow! for three. */
+  var winStars = 0;
+  var CONF = ['fx_cf1', 'fx_cf2', 'fx_cf3', 'fx_cf4', 'fx_cf5', 'fx_cf6', 'fx_dot1', 'fx_dot2', 'fx_dot3', 'fx_dot4', 'fx_st1', 'fx_st2', 'fx_ht1', 'fx_sp1'];
   function confettiHTML(){
     if(reduceMotion) return '';
-    var cols = ['#ff6b1a','#ffd34d','#36b44a','#2f6fe0','#ee5fae','#26bfd6','#ffffff'].map(function(h){ return C.softHex(h, 0.85); }), out = '', i;
-    for(i = 0; i < 26; i++){
-      out += '<i style="left:' + Math.round(Math.random()*100) + '%;background-color:' + cols[i % cols.length] +
-             ';animation-delay:' + (Math.random()*0.5).toFixed(2) + 's;animation-duration:' +
-             (1.5 + Math.random()*0.9).toFixed(2) + 's"></i>';
+    var out = '', i;
+    for(i = 0; i < 30; i++){
+      var sz = 16 + Math.round(Math.random()*12);
+      out += '<i style="left:' + Math.round(Math.random()*100) + '%;width:' + sz + 'px;height:' + sz + 'px;background-image:url(assets/ui/' + CONF[i % CONF.length] + '.webp)' +
+             ';--rz:' + Math.round(360 + Math.random()*540)*(Math.random() < 0.5 ? -1 : 1) + 'deg;--sx:' + Math.round((Math.random() - 0.5)*80) + 'px' +
+             ';animation-delay:' + (Math.random()*0.6).toFixed(2) + 's;animation-duration:' + (1.9 + Math.random()*1.1).toFixed(2) + 's"></i>';
     }
-    return '<div class="confetti" aria-hidden="true">' + out + '</div>';
+    var word = winStars >= 3 ? 'wow' : winStars === 2 ? 'super' : winStars === 1 ? 'bravo' : '';
+    winStars = 0;
+    return '<div class="confetti" aria-hidden="true">' + out + '</div>' + (word ? '<img class="praise" alt="" src="assets/ui/fx_' + word + '.webp">' : '');
   }
   function openOverlay(html, celebrate){
     ov.innerHTML = (celebrate ? confettiHTML() : '') +
@@ -24052,7 +24206,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
   }
   function showHome(){
     if(!homeEl) return;
-    screen = 'home'; C.setMusic('calm'); if(C.setAmbience) C.setAmbience(null);
+    screen = 'home'; C.setMusic('home'); if(C.setAmbience) C.setAmbience(null);
     Places.leave(); hidePlace();
     var d = DISTRICTS[0], next = Math.max(1, C.save.reached), i;
     var brandNew = C.save.reached === 1 && !Object.keys(C.save.stars).length;
@@ -24411,6 +24565,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
     C.sfx.win(); C.haptic([20,40,30]);
     var isLast = gameStop === DISTRICTS[0].stops;
     var here = Places.forStop(gameStop), pic = Places.photoSrc(here);
+    winStars = res.stars;
     openOverlay('<h2>' + winTitle() + '</h2>' +
       (pic ? '<div class="wphoto"><img src="' + pic + '" alt=""><span class="wcap">' + esc(Places.name(here)) + '<i>' + esc(Places.photoBy(here)) + '</i></span></div>'
            : '<div class="wob">' + C.conePose(res.stars >= 3 ? 'cheer' : 'wink') + '</div>') + starRow(res.stars) +
@@ -24991,7 +25146,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
   ['pointerdown', 'touchend', 'click'].forEach(function(ev){ document.addEventListener(ev, function(){ C.ensureAudio(); }, true); });
   // inside the app the phone lets sound play without a tap: the music starts as the game opens
   if(window.DetourNative) setTimeout(function(){ try { C.ensureAudio(); } catch(e){} }, 350);
-  C.setMusic('calm');
+  C.setMusic('home');
   try{ if(sessionStorage.getItem('detour-restored')){ sessionStorage.removeItem('detour-restored'); setTimeout(function(){ toast(C.t('restoreOk')); }, 900); } }catch(err){}
 
   /* ---------- steadiness (the Android app) ----------
@@ -25480,6 +25635,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
     screen:function(){ return screen; },
     stop:function(){ return gameStop; },
     update:function(dt){ update(dt); },
+    settings:function(){ showSettings('map'); }, win:function(){ if(game){ game.status = 'won'; showWin(); } },
     start:startStop, map:goMap, close:closeOverlay, daily:startDaily, endless:startEndless, intro:showIntro, refresh:refresh,
     games:Games, districts:DISTRICTS, gameFor:gameFor, levelNumFor:levelNumFor,
     save:C.save
