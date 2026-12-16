@@ -1443,6 +1443,15 @@ html{ background:var(--grain), var(--clay-band); }
 @keyframes praisePop{ 0%{ opacity:0; transform:translateX(-50%) scale(.2) rotate(-8deg); } 14%{ opacity:1; transform:translateX(-50%) scale(1.16) rotate(3deg); }
   26%{ transform:translateX(-50%) scale(1) rotate(0); } 78%{ opacity:1; transform:translateX(-50%) scale(1) rotate(0); } 100%{ opacity:0; transform:translateX(-50%) translateY(-24px) scale(.96); } }
 .calm #overlay .praise{ animation:none; display:none; }
+/* (v88) coins flying into the counter, the frame meter, and a squish on every press */
+.flycoin{ position:fixed; left:0; top:0; width:28px; height:28px; margin:-14px 0 0 -14px; z-index:60; pointer-events:none;
+  background:url(assets/ui/icon_coin.webp) center/contain no-repeat; filter:drop-shadow(0 3px 3px rgba(60,40,0,.3)); will-change:transform; }
+.hud.coins-front{ z-index:11; pointer-events:none; }
+.fpsmeter{ position:fixed; left:8px; bottom:calc(8px + env(safe-area-inset-bottom)); z-index:80; pointer-events:none; color:#fff; border-radius:10px;
+  padding:4px 9px; font:700 12px "Poppins Text",sans-serif; background:rgba(30,120,60,.85); }
+.iconbtn, .hm-tile, .pl-go, .tabs button, .seg button, .hm-event, .hm-starsc, .hm-coins, .alb-card{ transition:transform .1s ease-out, filter .1s; }
+.iconbtn:active, .pl-go:active, .tabs button:active, .seg button:active, .hm-event:active, .hm-starsc:active, .hm-coins:active, .alb-card:active{ transform:scale(.94); }
+.hm-tile:active{ transform:scale(.95) translateY(1px); }
 .calm .hm-play, .calm .rt.now img{ animation:none; }
 </style>
 <script src="lib/three.min.js"></script>
@@ -3720,7 +3729,7 @@ window.Core = (function(){
     // and whether the opening film has played
     fails:{}, mapSeen:0, filmSeen:0,
     // (v82) the Taste of Montréal album: how many dishes have been revealed, and whether an older save was set up
-    dishes:0, dishInit:0
+    dishes:0, dishInit:0, fps:0
   };
   /* The save lives in this browser's (or the app's) local storage. A second
      copy, the last one that loaded cleanly, is kept beside it: if the main
@@ -4212,6 +4221,8 @@ window.Core = (function(){
     crash:function(){ if(!snd('thud_heavy', .75)) tone(110,.22,'square',.05,-50); snd('crunch', .45); },   // a bump on the road, not the end of the level (v75)
     lose:function(){ duck(2.0); if(!snd('lose', .7)) [392,330,262].forEach(function(f,i){ tone(f,.22,'sine',.05,0,i*.15); }); },
     star:function(i){ snd('star' + Math.min(2, i || 0), .5); },
+    chime:function(n){ var st = [0, 2, 4, 7, 9, 12, 14, 16][Math.min(7, Math.max(0, (n || 2) - 2))]; if(!snd('star0', .32, Math.pow(2, st/12))) tone(660*Math.pow(2, st/12), .09, 'triangle', .035); },   // (v88) a run of good moves climbs a scale
+    press:function(){ snd('ui_pop', .22, 1.12); },
     tap:function(){ if(!play('rotate', .5, wobble())) tone(300,.04,'sine',.025); },
     // the sign-sorting game keeps its original tones, which suit it better
     liftTone:function(){ tone(700,.06,'sine',.04,120); },
@@ -21654,7 +21665,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 87;
+  var APP_VERSION = 88;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -21791,6 +21802,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
     var now = performance.now();
     streakN = now - streakT < 2200 ? streakN + 1 : 1; streakT = now;
     if(screen !== 'game' || !game) return;
+    if(streakN >= 2 && C.sfx.chime) C.sfx.chime(streakN);          // (v88) each good move in a run rings a step higher
     if(streakN === 3) C.fx.praise('super', G.W/2, G.H*0.36, {w:Math.min(230, G.W*0.55)});
     else if(streakN === 5 || (streakN > 5 && streakN % 3 === 2)) C.fx.praise('wow', G.W/2, G.H*0.36, {w:Math.min(230, G.W*0.55)});
   }
@@ -24040,9 +24052,36 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
     requestAnimationFrame(frame);
     if(window.Kit3D && window.Kit3D.frameCap) window.Kit3D.frameCap(C.save.battery ? 1000/30 : 0);
     if(C.save.battery && now - lastT < 1000/30 - 4) return;         // battery saver: every other frame
-    var dt = Math.min(.05, Math.max(0, (now - lastT)/1000)); lastT = now;
+    var raw = now - lastT, dt = Math.min(.05, Math.max(0, raw/1000)); lastT = now;
+    var w0 = performance.now();
     try{ update(dt); render(); }catch(err){ console.error(err); }
+    if(fpsEl) fpsTick(raw, performance.now() - w0);
   }
+  /* (v88) A hidden frame meter for checking smoothness on a phone: tap the coin counter five times quickly to show or
+     hide it. It shows frames per second, the slowest frame and how long our own drawing took, over the last two seconds. */
+  var fpsEl = null, fpsBuf = [], fpsTaps = [];
+  function fpsTick(gap, work){
+    fpsBuf.push([performance.now(), gap, work]);
+    var cut = performance.now() - 2000; while(fpsBuf.length && fpsBuf[0][0] < cut) fpsBuf.shift();
+    if(fpsBuf.length % 10) return;
+    var worst = 0, wsum = 0; fpsBuf.forEach(function(f){ worst = Math.max(worst, f[1]); wsum += f[2]; });
+    fpsEl.textContent = Math.round(fpsBuf.length/2) + ' fps · slowest ' + Math.round(worst) + ' ms · draw ' + (wsum/fpsBuf.length).toFixed(1) + ' ms';
+    fpsEl.style.background = fpsBuf.length/2 >= 55 ? 'rgba(30,120,60,.85)' : fpsBuf.length/2 >= 40 ? 'rgba(170,120,20,.9)' : 'rgba(170,40,40,.9)';
+  }
+  function toggleFps(){
+    if(fpsEl){ fpsEl.remove(); fpsEl = null; C.save.fps = 0; C.persist(); return; }
+    fpsEl = document.createElement('div'); fpsEl.className = 'fpsmeter'; fpsEl.textContent = '…'; document.body.appendChild(fpsEl); C.save.fps = 1; C.persist();
+  }
+  coinBox.addEventListener('pointerdown', function(){
+    var t = performance.now(); fpsTaps = fpsTaps.filter(function(x){ return t - x < 2000; }); fpsTaps.push(t);
+    if(fpsTaps.length >= 5){ fpsTaps = []; toggleFps(); }
+  });
+  setTimeout(function(){ if(C.save.fps && !fpsEl) toggleFps(), C.save.fps = 1; }, 0);
+  // (v88) every button answers a press with a soft clay pop (the action's own sound follows when it happens)
+  document.addEventListener('pointerdown', function(e){
+    var b = e.target && e.target.closest && e.target.closest('button, .hm-tile, .alb-card');
+    if(b && !b.disabled && C.sfx.press) C.sfx.press();
+  }, true);
 
   /* ---------- overlays ---------- */
   /* (v87) Winning rains Don's clay confetti, spirals, discs, stars and hearts, each tumbling at its own pace, and a clay
@@ -24509,6 +24548,38 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
     if(homeArt){ homeArt.dispose(); homeArt = null; }
   }
 
+  /* (v88) The coins you earned fly out of the card into the coin counter, a few at a time, each one ringing and
+     bumping the counter as it lands, and the number counts up to the new total. The top bar steps in front of the
+     card's veil while they fly. */
+  function flyCoins(gained){
+    if(!(gained > 0) || reduceMotion) return;
+    var from = ov.querySelector('.earn .coin') || ov.querySelector('.earn'), to = coinBox.querySelector('.coin') || coinBox;
+    if(!from || !to) return;
+    var hud = document.querySelector('.hud'), end = C.save.coins, start = Math.max(0, end - gained), n = Math.min(8, Math.max(3, Math.ceil(gained/6))), landed = 0;
+    coinTxt.textContent = start; if(hud) hud.classList.add('coins-front');
+    setTimeout(function(){
+      var a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+      for(var i = 0; i < n; i++) (function(i){
+        setTimeout(function(){
+          var c = document.createElement('i'); c.className = 'flycoin'; document.body.appendChild(c);
+          var x0 = a.left + a.width/2 + (Math.random() - 0.5)*30, y0 = a.top + a.height/2, x1 = b.left + b.width/2, y1 = b.top + b.height/2;
+          var mx = (x0 + x1)/2 + (Math.random() - 0.5)*120, my = Math.min(y0, y1) - 60 - Math.random()*60;
+          var an = c.animate([{transform:'translate(' + x0 + 'px,' + y0 + 'px) scale(.6)', opacity:0},
+                              {transform:'translate(' + x0 + 'px,' + (y0 - 18) + 'px) scale(1.15)', opacity:1, offset:0.12},
+                              {transform:'translate(' + mx + 'px,' + my + 'px) scale(1)', opacity:1, offset:0.55},
+                              {transform:'translate(' + x1 + 'px,' + y1 + 'px) scale(.8)', opacity:1}], {duration:620 + i*25, easing:'cubic-bezier(.45,0,.55,1)'});
+          an.onfinish = function(){
+            c.remove(); landed++;
+            coinTxt.textContent = Math.round(start + (end - start)*landed/n);
+            coinBox.classList.remove('bump'); void coinBox.offsetWidth; coinBox.classList.add('bump');
+            if(C.sfx.coin) C.sfx.coin(); C.haptic(6);
+            if(landed >= n){ coinTxt.textContent = end; setTimeout(function(){ if(hud) hud.classList.remove('coins-front'); }, 350); }
+          };
+        }, i*90);
+      })(i);
+    }, 950);
+    setTimeout(function(){ coinTxt.textContent = C.save.coins; if(hud) hud.classList.remove('coins-front'); }, 4200);   // whatever happens, it ends right
+  }
   function starRow(nStars){
     // each star that pops in rings a little higher (v65)
     for(var k = 0; k < nStars; k++) (function(k){ setTimeout(function(){ if(C.sfx.star) C.sfx.star(k); }, 380 + k*110); })(k);
@@ -24578,6 +24649,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
       '<button class="btn alt" id="wMap">' + C.t('backToMap') + '</button></div>', true);
     // the first win is when we ask for the player's name, once (Skip keeps the fun one)
     function then(go){ return function(){ closeOverlay(); if(!C.save.named) askName(true, go); else go(); }; }
+    flyCoins(gained);
     if(!isLast) $('#wNext').onclick = then(function(){ startStop(gameStop + 1); });
     $('#wMap').onclick = then(function(){ if(isLast) showPostcard(); else goMap(C.save.reached); });
   }
