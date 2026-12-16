@@ -16193,7 +16193,9 @@ window.SyrupLogic = (function(){
   var SNOW_ART = null, ROAD_ART = null, ROAD0_ART = null;
   /* (v79) Don's whole buildings: eight snowy row houses, each its roof and its lit front drawn as one piece in
      true proportion (pl_houses.webp, 4 by 2, 256 each), for every building square that faces a street */
-  var HOUSE_ART = null;
+  /* (v80) the front: rows 138 to 228 of each house (the snowy ledge, the windows and the door, without the steps),
+     shown 0.22 of a square tall: a steeper look down, so less of the wall shows, at nearly its own proportions */
+  var HOUSE_ART = null, FACE_Y0 = 138, FACE_Y1 = 228, FACE_H = 0.22;
   try { var hsIm = new Image(); hsIm.onload = function(){ HOUSE_ART = hsIm; }; hsIm.src = 'assets/ui/pl_houses.webp'; } catch(e){}
   try { var snIm = new Image(); snIm.onload = function(){ SNOW_ART = snIm; }; snIm.src = 'assets/ui/pl_snow.webp'; } catch(e){}
   try { var rdIm = new Image(); rdIm.onload = function(){ ROAD_ART = rdIm; }; rdIm.src = 'assets/ui/pl_road.webp'; } catch(e){}
@@ -16213,7 +16215,8 @@ window.SyrupLogic = (function(){
     var S = {
       pos:level.start, cleared:new Uint8Array(W*H), dirOf:new Int8Array(W*H).fill(-1),
       moves:0, hist:[], anim:null, queue:null, time:0, over:false, winT:-1,
-      parts:[], floats:[], hintDir:-1, hintT:0, face:1, tut:0, undos:0, shake:0
+      parts:[], floats:[], hintDir:-1, hintT:0, face:1, tut:0, undos:0, shake:0,
+      trail:[level.start]                                            // (v80) every stop the plow made, for its tyre tracks
     };
     S.cleared[S.pos] = 1;
     var nRoad = 0;
@@ -16268,8 +16271,9 @@ window.SyrupLogic = (function(){
       var end = PL.slide(road, W, H, S.pos, d);
       S.face = d;
       if(end === S.pos){ S.shake = 0.25; C.sfx.bump(); C.haptic(14); return; }
-      S.hist.push({pos:S.pos, cleared:S.cleared.slice(), dirOf:S.dirOf.slice(), moves:S.moves});
+      S.hist.push({pos:S.pos, cleared:S.cleared.slice(), dirOf:S.dirOf.slice(), moves:S.moves, trail:S.trail.slice()});
       S.moves++;
+      S.trail.push(end);
       var cells = PL.cellsBetween(W, S.pos, end);
       S.anim = {cells:cells, d:d, t:0, T:(cells.length - 1)/SPEED + 0.1, from:S.pos, to:end};
       S.hintDir = -1; S.hintT = 0;
@@ -16325,6 +16329,7 @@ window.SyrupLogic = (function(){
       c.restore();
       C.claySlab(c, G.bx - 6, G.by - 6, G.bw + 12, G.bh + 12, 14, '#5d5862', {lift:0, k:0.5});
       var cs = G.cell, x, y, k;
+      G.faces = [];
       for(y = 0; y < H; y++) for(x = 0; x < W; x++){
         k = y*W + x;
         var px = G.bx + x*cs, py = G.by + y*cs;
@@ -16360,11 +16365,14 @@ window.SyrupLogic = (function(){
           // where the street is below, the front wall shows under it with two lit windows
           var south0 = y === H - 1 || road[k + W], hsh = (x*7 + y*13 + n*3) % 16, R = ROOF_R[hsh % 8];
           if(south0 && HOUSE_ART){
-            var hi = (x*5 + y*3 + n) % 16, hx = (hi % 4)*256, hy = (Math.floor(hi/4) % 2)*256;
+            /* (v80) the square stays a square roof (the roof of the same colour as the house), and only a short
+               strip of the house's lit front shows below it, leaning over the street (drawn with the snow) */
+            var hi = (x*5 + y*3 + n) % 16, Rr = ROOF_R[hi % 8];
             c.save(); c.translate(px + cs/2, py);
-            if(hi >= 8) c.scale(-1, 1);                                              // mirrored too: eight houses look like sixteen
-            c.drawImage(HOUSE_ART, hx, hy, 256, 256, -cs/2 - 0.5, -0.5, cs + 1, cs + 1);
+            if(hi >= 8) c.scale(-1, 1);
+            c.drawImage(ROOF_ART, Rr[0], Rr[1], Rr[2], Rr[3], -cs/2 - 0.5, -0.5, cs + 1, cs + 1);
             c.restore();
+            G.faces.push({x:px, y:py + cs, hi:hi});
             continue;
           }
           var fh = FRONT_ART && south0 ? cs*0.52 : 0, rh = fh ? cs - fh + cs*0.08 : south0 ? cs*0.8 : cs;
@@ -16400,6 +16408,36 @@ window.SyrupLogic = (function(){
       }
       c.beginPath(); c.rect(G.bx - 6, G.by - 6, G.bw + 12, G.bh + 12); C.clayShade(c, G.bx - 6, G.by - 6, G.bw + 12, G.bh + 12, .25);
     }
+    /* (v80) Tyre tracks that follow the plow's real run: two grooves pressed into the cleared street through
+       every stop it made, curving round each turn, growing behind the plow as it drives, and taken back with
+       an undo. Drawn as one layer, so where runs cross the tracks don't darken twice. */
+    function drawTracks(c){
+      if(!ROAD0_ART) return;
+      var pts = S.trail.map(cxy), cs = G.cell;
+      if(S.anim) pts[pts.length - 1] = plowXY();
+      if(pts.length < 2) return;
+      var k = Math.min(2, window.devicePixelRatio || 1), tw = Math.ceil(G.bw*k), th = Math.ceil(G.bh*k);
+      if(!G.trk || G.trk.width !== tw || G.trk.height !== th){ G.trk = document.createElement('canvas'); G.trk.width = tw; G.trk.height = th; }
+      var t = G.trk.getContext('2d');
+      t.setTransform(1, 0, 0, 1, 0, 0); t.globalCompositeOperation = 'source-over'; t.clearRect(0, 0, tw, th);
+      t.setTransform(k, 0, 0, k, -G.bx*k, -G.by*k);
+      t.beginPath(); t.moveTo(pts[0].x, pts[0].y);
+      for(var i = 1; i < pts.length - 1; i++){
+        var a = pts[i - 1], b = pts[i], n2 = pts[i + 1];
+        var r = Math.min(cs*0.42, Math.hypot(b.x - a.x, b.y - a.y)/2, Math.hypot(n2.x - b.x, n2.y - b.y)/2);
+        if(r > 1) t.arcTo(b.x, b.y, n2.x, n2.y, r); else t.lineTo(b.x, b.y);
+      }
+      t.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
+      t.lineJoin = 'round'; t.lineCap = 'butt';
+      t.strokeStyle = '#1c1c22'; t.lineWidth = cs*0.58; t.stroke();                     // the two wheels' width
+      t.globalCompositeOperation = 'destination-out';
+      t.lineWidth = cs*0.36; t.stroke();                                                 // the gap between them: two grooves left
+      t.setLineDash([cs*0.035, cs*0.045]); t.lineWidth = cs*0.6; t.globalAlpha = 0.55; t.stroke();   // the tread
+      t.setLineDash([]); t.globalAlpha = 1; t.globalCompositeOperation = 'source-over';
+      c.save();
+      c.globalAlpha = 0.42; c.drawImage(G.trk, G.bx, G.by, G.bw, G.bh);
+      c.restore();
+    }
     function draw(c){
       var cs = G.cell, k, p;
       // snow still on the streets, and tyre tracks where the plow has been
@@ -16408,6 +16446,7 @@ window.SyrupLogic = (function(){
         p = cxy(k);
         if(S.cleared[k]){
           var d = S.dirOf[k];
+          if(ROAD0_ART) continue;                                    // (v80) the plain street shows; the tracks are drawn along the plow's own path below
           if(ROAD_ART && d >= 0){                                    // (v79) the cleared street, its tyre tracks the way the plow went
             c.save(); c.translate(p.x, p.y); if(d === 1 || d === 3) c.rotate(Math.PI/2);
             c.drawImage(ROAD_ART, -cs/2 - 0.5, -cs/2 - 0.5, cs + 1, cs + 1); c.restore();
@@ -16429,6 +16468,7 @@ window.SyrupLogic = (function(){
         var tw = (Math.sin(S.time*3 + k*1.7) + 1)/2;
         if(tw > 0.85){ c.fillStyle = 'rgba(255,255,255,' + ((tw - 0.85)*6) + ')'; c.beginPath(); c.arc(p.x - cs*0.15, p.y - cs*0.18, 1.6, 0, Math.PI*2); c.fill(); }
       }
+      drawTracks(c);
       /* (v79) Don's fresh clay snow over every street still to clear, as one blanket (a tile every two and a
          half squares, so it never looks stamped), soft blue under the buildings' edges, and a raised bank
          with its shadow wherever the plow has cut through it */
@@ -16462,9 +16502,10 @@ window.SyrupLogic = (function(){
         for(k = 0; k < W*H; k++){
           if(!road[k]) continue;
           p = cxy(k); var qx = k % W, qy = (k - qx)/W, x0 = p.x - cs/2, y0 = p.y - cs/2, sh = cs*0.3;
-          var up = qy > 0 && !road[k - W], left = qx > 0 && !road[k - 1];
-          if(up){ var g3 = c.createLinearGradient(0, y0, 0, y0 + sh); g3.addColorStop(0, 'rgba(48,56,92,.34)'); g3.addColorStop(1, 'rgba(48,56,92,0)'); c.fillStyle = g3; c.fillRect(x0 + (left ? 0 : cs*0.12), y0, cs - (left ? 0 : cs*0.12), sh); }
-          if(left){ var g4 = c.createLinearGradient(x0, 0, x0 + sh, 0); g4.addColorStop(0, 'rgba(48,56,92,.3)'); g4.addColorStop(1, 'rgba(48,56,92,0)'); c.fillStyle = g4; c.fillRect(x0, y0 + (up ? 0 : cs*0.12), sh, cs - (up ? 0 : cs*0.12)); }
+          var up = qy > 0 && !road[k - W], left = qx > 0 && !road[k - 1], ul = qx > 0 && qy > 0 && !road[k - W - 1];   // (v80) a block continues up-left: no gap in its shadow
+          var yf = up && G.faces && G.faces.length ? y0 + cs*FACE_H : y0;       // below the house front, when there is one
+          if(up){ y0 = yf; var g3 = c.createLinearGradient(0, y0, 0, y0 + sh); g3.addColorStop(0, 'rgba(48,56,92,.34)'); g3.addColorStop(1, 'rgba(48,56,92,0)'); c.fillStyle = g3; c.fillRect(x0 + (left || ul ? 0 : cs*0.12), y0, cs - (left || ul ? 0 : cs*0.12), sh); }
+          if(left){ var g4 = c.createLinearGradient(x0, 0, x0 + sh, 0); g4.addColorStop(0, 'rgba(48,56,92,.3)'); g4.addColorStop(1, 'rgba(48,56,92,0)'); c.fillStyle = g4; c.fillRect(x0, y0 + (up || ul ? 0 : cs*0.12), sh, cs - (up || ul ? 0 : cs*0.12)); }
         }
       } else {
         var gp = C.grainPattern && C.grainPattern(c);
@@ -16473,6 +16514,20 @@ window.SyrupLogic = (function(){
           for(k = 0; k < W*H; k++){ if(road[k] && !S.cleared[k]){ p = cxy(k); c.rect(p.x - cs/2, p.y - cs/2, cs, cs); } }
           c.globalAlpha = 0.45; c.fillStyle = gp; c.fill(); c.restore();
         }
+      }
+      /* (v80) the house fronts: a short strip of each street-facing house's lit front, its top tucked under the
+         roof's snowy edge, foreshortened as if seen from high above, with its own shadow on the street */
+      if(HOUSE_ART && G.faces && G.faces.length){
+        var fh = cs*FACE_H;
+        c.save(); c.beginPath(); c.rect(G.bx, G.by, G.bw, G.bh); c.clip();
+        G.faces.forEach(function(f){
+          var hx = (f.hi % 4)*256, hy = (Math.floor(f.hi/4) % 2)*256;
+          c.save(); c.translate(f.x + cs/2, f.y);
+          if(f.hi >= 8) c.scale(-1, 1);
+          c.drawImage(HOUSE_ART, hx, hy + FACE_Y0, 256, FACE_Y1 - FACE_Y0, -cs/2, -cs*0.015, cs, fh + cs*0.015);
+          c.restore();
+        });
+        c.restore();
       }
       // the hint
       if(S.hintDir >= 0 && !S.anim){
@@ -16580,7 +16635,7 @@ window.SyrupLogic = (function(){
       if(id === 'undo'){
         if(!S.hist.length) return false;
         if(!api.spend(C.COST.undo)) return false;
-        var h = S.hist.pop(); S.pos = h.pos; S.cleared = h.cleared; S.dirOf = h.dirOf; S.moves = h.moves; S.undos++;
+        var h = S.hist.pop(); S.pos = h.pos; S.cleared = h.cleared; S.dirOf = h.dirOf; S.moves = h.moves; S.undos++; if(h.trail) S.trail = h.trail;
         C.sfx.tap(); api.refresh(); return true;
       }
       if(id === 'hint'){
@@ -21166,7 +21221,7 @@ window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,11
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 79;
+  var APP_VERSION = 80;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
