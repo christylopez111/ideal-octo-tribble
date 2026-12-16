@@ -1418,6 +1418,8 @@ html{ background:var(--grain), var(--clay-band); }
   border-image:url(assets/ui/ui_card_mint.webp) 58 fill / 24px / 2px stretch;
   filter:drop-shadow(0 6px 8px rgba(40,80,60,.28)) drop-shadow(0 1px 1px rgba(40,80,60,.2)); animation:hmBreath 2.6s ease-in-out infinite; }
 @keyframes hmBreath{ 50%{ transform:scale(1.012); } }
+.hm-play{ padding:16px 20px 16px 19px !important; gap:10px; }               /* (v84) everything sits inside the clay rim */
+.hm-play .pl-ic img{ width:50px; height:50px; }
 .hm-play:active{ transform:translateY(3px); animation:none; filter:drop-shadow(0 2px 3px rgba(40,80,60,.3)); }
 .hm-tile{ background:none !important; box-shadow:none !important; border-style:solid !important; border-width:0 !important; border-color:transparent !important;
   border-image:url(assets/ui/ui_tile.webp) 54 fill / 16px / 1px stretch;
@@ -21511,7 +21513,7 @@ window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,11
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 83;
+  var APP_VERSION = 84;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
