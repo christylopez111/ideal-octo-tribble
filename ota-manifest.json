@@ -1,8 +1,24 @@
 {
  "version": 91,
  "api": 1,
- "built": "2026-12-16T19:09:38.981Z",
+ "built": "2026-12-16T20:35:08.638Z",
  "files": {
+  "assets/app/icon-180.png": {
+   "sha": "c9b88946512ed7024a3351fc06d8e2a0c5d9d115be4af62ab6393bfa05d2fcf4",
+   "size": 35275
+  },
+  "assets/app/icon-192.png": {
+   "sha": "39c4911dcd842cf02b0a9a52e8cef5796c922a0e1affa428f514ca62bd421cde",
+   "size": 39531
+  },
+  "assets/app/icon-512.png": {
+   "sha": "02cc67c3ff7277234ef597de434ab802d064e604a61673060aec51844465b47f",
+   "size": 217872
+  },
+  "assets/app/manifest.webmanifest": {
+   "sha": "08a6c2d4f09732b4e20e9426629baa569ccfcde43d45f59f2e4c410c666f71ea",
+   "size": 424
+  },
   "assets/cars/Textures/colormap.png": {
    "sha": "f3622a03a20c6696065cae9cbe391351be873508af190c2ebd1d420c055787a5",
    "size": 12371
@@ -3364,8 +3380,8 @@
    "size": 52548
   },
   "index.html": {
-   "sha": "823918277429fede536e8ded64be322322d9e771935ebe35e6088781d680e828",
-   "size": 1719415
+   "sha": "8436803592d9055f1e2eb4a6729a59e746bc6b447d02f926df00b1656ac9785b",
+   "size": 1719971
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
