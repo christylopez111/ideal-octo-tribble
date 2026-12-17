@@ -5408,6 +5408,19 @@ window.Core = (function(){
   });
 })();
 (function(){
+  window.Core.addStrings({                                   // (v93) moving day's new furniture
+    newMvF_piano:'New at the curb: a piano! It takes two spaces.', newMvF_hockey:'New: a hockey bag, stick included! Two spaces.',
+    newMvF_crib:'New: a baby crib! Two spaces.', newMvF_aquarium:'New: a fish tank! The fish are moving too. Two spaces.',
+    newMvF_guitar:'New: a guitar case! Turn it to make it fit. Two spaces.', newMvF_xmasbox:'New: the Christmas tree box! Two spaces.',
+    newMvF_bbq:'New: a barbecue! One space.', newMvF_laundry:'New: a laundry basket! One space.', newMvF_officechair:'New: an office chair on wheels! One space.'
+  }, {
+    newMvF_piano:'Nouveau sur le trottoir: un piano! Il prend deux cases.', newMvF_hockey:'Nouveau: un sac de hockey, bâton compris! Deux cases.',
+    newMvF_crib:'Nouveau: un lit de bébé! Deux cases.', newMvF_aquarium:'Nouveau: un aquarium! Les poissons déménagent aussi. Deux cases.',
+    newMvF_guitar:'Nouveau: un étui de guitare! Tourne-le pour qu’il entre. Deux cases.', newMvF_xmasbox:'Nouveau: la boîte du sapin de Noël! Deux cases.',
+    newMvF_bbq:'Nouveau: un barbecue! Une case.', newMvF_laundry:'Nouveau: un panier à linge! Une case.', newMvF_officechair:'Nouveau: une chaise de bureau à roulettes! Une case.'
+  });
+})();
+(function(){
   window.Core.addStrings({
     unlockAt:'Level {n}', lockedToast:'This opens at level {n}. Keep going!',
     unl_goals:'New: Goals! Finish them for coins and gifts.', unl_restore:'New: Restore Montréal! Spend your stars to rebuild the city.',
@@ -5452,6 +5465,14 @@ window.Core = (function(){
     dp_bg_oldmtl:   [{fall:'fall', poly:[R(425, 437, 654, 854)], cut:[R(572, 437, 582, 854), R(425, 644, 654, 657)], n:6, sc:0.55}],
     dp_bg_mileend:  [{fall:'winter', poly:[R(225, 380, 495, 977)], cut:[R(356, 380, 369, 977), R(225, 517, 495, 534), R(225, 671, 495, 690), R(225, 817, 495, 834), R(283, 380, 293, 392), {e:[288, 420, 52, 38]}], n:16, sc:0.5},
                      {lamp:[206, 305, 100]}, {lamp:[290, 434, 100]}, {lamp:[779, 434, 100]}],
+    sy_bg_bush:     [{fall:'winter', poly:[R(0, 0, 1080, 1374)], n:30, sc:0.7}, {steam:[702, 362], w:26, h:150}],
+    sy_bg_cabin:    [{fall:'winter', poly:[R(424, 196, 656, 428)], cut:[R(532, 196, 552, 428), R(424, 296, 656, 314)], n:5, sc:0.4}, {lamp:[96, 746, 120], flick:1}, {lamp:[989, 743, 120], flick:1}],
+    sy_bg_hall:     [],
+    sy_bg_porch:    [{fall:'winter', poly:[R(0, 0, 1080, 245)], n:8, sc:0.55}],
+    dp_bg_night:    [{fall:'winter', poly:[R(152, 112, 928, 588)], cut:[R(152, 208, 928, 237), R(351, 112, 375, 210), R(700, 112, 716, 210), {e:[740, 180, 106, 60]}], n:18, sc:0.5}, {lamp:[740, 215, 130], a:0.5}],
+    dp_bg_chinatown:[{fall:'winter', poly:[R(172, 146, 912, 580)], cut:[R(150, 528, 214, 600), R(862, 552, 940, 600)], n:18, sc:0.5}, {lamp:[76, 250, 90], a:0.3}, {lamp:[1010, 250, 90], a:0.3}],
+    dp_bg_italy:    [{fall:'summer', poly:[R(183, 117, 897, 583)], n:6, sc:0.6}],
+    dp_bg_storm:    [{fall:'winter', poly:[R(145, 103, 933, 593)], n:34, sc:0.6}],
     bk_bg:          [{fall:'winter', poly:[[975, 165, 1080, 115, 1080, 500, 975, 500]], n:6, sc:0.5}],
     bk_bg_summer:   [{fall:'summer', poly:[R(200, 75, 392, 370)], n:3, sc:0.55}],
     bk_bg_fall:     [],
@@ -5760,28 +5781,28 @@ window.Core = (function(){
     {id:'jacquescartierpl', name:'Place Jacques-Cartier', area:{en:'Old Montréal', fr:'Vieux-Montréal'}, season:'summer', mood:'day', style:'greystone', lm:'cityhall', ground:'cobble', photo:{fy:0.5},
      fact:{en:'Nelson’s Column has stood at the top of Place Jacques-Cartier since 1809.',
            fr:'La colonne Nelson se dresse en haut de la place Jacques-Cartier depuis 1809.'}},
-    {id:'bonsecours', name:'Marché Bonsecours', area:{en:'Old Montréal', fr:'Vieux-Montréal'}, season:'spring', mood:'golden', style:'greystone', lm:'dome', water:true, ground:'cobble',
+    {id:'bonsecours', name:'Marché Bonsecours', area:{en:'Old Montréal', fr:'Vieux-Montréal'}, season:'spring', mood:'golden', style:'greystone', lm:'dome', water:true, ground:'cobble', photo:{fy:0.5},
      fact:{en:'The silver dome of Bonsecours Market has looked over the port since 1847.',
            fr:'Le dôme argenté du marché Bonsecours veille sur le port depuis 1847.'}},
-    {id:'stpaul', name:'Rue Saint-Paul', area:{en:'Old Montréal', fr:'Vieux-Montréal'}, season:'fall', mood:'morning', style:'greystone', lm:'church', ground:'cobble',
+    {id:'stpaul', name:'Rue Saint-Paul', area:{en:'Old Montréal', fr:'Vieux-Montréal'}, season:'fall', mood:'morning', style:'greystone', lm:'church', ground:'cobble', photo:{fy:0.5},
      fact:{en:'Rue Saint-Paul is the oldest street in Montréal.',
            fr:'La rue Saint-Paul est la plus vieille rue de Montréal.'}},
-    {id:'quaijc', name:'Quai Jacques-Cartier', area:{en:'Old Port', fr:'Vieux-Port'}, season:'summer', mood:'dusk', style:'greystone', lm:'clocktower', water:true,
+    {id:'quaijc', name:'Quai Jacques-Cartier', area:{en:'Old Port', fr:'Vieux-Port'}, season:'summer', mood:'dusk', style:'greystone', lm:'clocktower', water:true, photo:{fy:0.5},
      fact:{en:'The big observation wheel on the Old Port opened in 2017.',
            fr:'La grande roue du Vieux-Port a ouvert en 2017.'}},
-    {id:'horloge', name:'Quai de l’Horloge', area:{en:'Old Port', fr:'Vieux-Port'}, season:'summer', mood:'golden', style:'greystone', lm:'clocktower', water:true,
+    {id:'horloge', name:'Quai de l’Horloge', area:{en:'Old Port', fr:'Vieux-Port'}, season:'summer', mood:'golden', style:'greystone', lm:'clocktower', water:true, photo:{fy:0.5},
      fact:{en:'The Clock Tower Beach has sand and umbrellas right in the Old Port.',
            fr:'La plage de l’Horloge offre du sable et des parasols en plein Vieux-Port.'}},
-    {id:'kingedward', name:'Quai King-Edward', area:{en:'Old Port', fr:'Vieux-Port'}, season:'spring', mood:'day', style:'glass', lm:'church', water:true,
+    {id:'kingedward', name:'Quai King-Edward', area:{en:'Old Port', fr:'Vieux-Port'}, season:'spring', mood:'day', style:'glass', lm:'church', water:true, photo:{fy:0.5},
      fact:{en:'The Montréal Science Centre sits on King Edward Pier.',
            fr:'Le Centre des sciences de Montréal se trouve sur le quai King-Edward.'}},
-    {id:'peelbasin', name:'Bassin Peel', area:{en:'Lachine Canal', fr:'Canal de Lachine'}, season:'winter', mood:'morning', style:'brick', lm:'atwater', water:true,
+    {id:'peelbasin', name:'Bassin Peel', area:{en:'Lachine Canal', fr:'Canal de Lachine'}, season:'winter', mood:'morning', style:'brick', lm:'atwater', water:true, photo:{fy:0.5},
      fact:{en:'The Lachine Canal opened in 1825 so ships could get around the Lachine Rapids.',
            fr:'Le canal de Lachine a ouvert en 1825 pour contourner les rapides de Lachine.'}},
-    {id:'silo5', name:'Silo n° 5', area:{en:'Old Port', fr:'Vieux-Port'}, season:'fall', mood:'morning', style:'brick', lm:'dome', water:true,
+    {id:'silo5', name:'Silo n° 5', area:{en:'Old Port', fr:'Vieux-Port'}, season:'fall', mood:'morning', style:'brick', lm:'dome', water:true, photo:{fy:0.5},
      fact:{en:'Silo No. 5 is a huge old grain elevator at the edge of the port.',
            fr:'Le silo n° 5 est un immense ancien élévateur à grain au bord du port.'}},
-    {id:'dorchester', name:'Square Dorchester', area:{en:'Downtown', fr:'Centre-ville'}, season:'winter', mood:'dusk', style:'greystone', lm:'pvm',
+    {id:'dorchester', name:'Square Dorchester', area:{en:'Downtown', fr:'Centre-ville'}, season:'winter', mood:'dusk', style:'greystone', lm:'pvm', photo:{fy:0.5},
      fact:{en:'Square Dorchester is a green square in the middle of the downtown towers.',
            fr:'Le square Dorchester est un îlot de verdure au milieu des tours du centre-ville.'}},
     {id:'souterrain', name:'Montréal souterrain', area:{en:'Underground city', fr:'Ville souterraine'}, season:'winter', mood:'night', style:'glass', lm:'pvm',
@@ -18336,12 +18357,21 @@ window.SyrupLogic = (function(){
      brick homes, a café counter among triplexes, a food hall downtown, a Christmas market chalet in
      winter (Don's sheets 43 to 47). counter: how far down its picture the counter's top is. */
   var SHOPS = {shack:{img:'sy_bg', counter:0.745}, old:{img:'sy_bg_old', counter:0.878}, market:{img:'sy_bg_market', counter:0.878},
-               cafe:{img:'sy_bg_cafe', counter:0.755}, downtown:{img:'sy_bg_downtown', counter:0.755}, xmas:{img:'sy_bg_xmas', counter:0.755}};
+               cafe:{img:'sy_bg_cafe', counter:0.755}, downtown:{img:'sy_bg_downtown', counter:0.755}, xmas:{img:'sy_bg_xmas', counter:0.755},
+               bush:{img:'sy_bg_bush', counter:0.718}, cabin:{img:'sy_bg_cabin', counter:0.745}, hall:{img:'sy_bg_hall', counter:0.778}, porch:{img:'sy_bg_porch', counter:0.80}};
+  /* (v93) Don's new Maple scenes: the sugar bush table out in the snow and the shack's porch go with
+     parks and late-winter stops, the lantern-lit log cabin with winter evenings, the party hall with
+     fall. Each place keeps its own pick, so a revisit looks the same. */
+  function placeHash(p){ var h = 7, nm = String(p.name || p.id || ''); for(var i = 0; i < nm.length; i++) h = (h*31 + nm.charCodeAt(i)) | 0; return Math.abs(h); }
   function shopFor(){
+    var f = window.__bgForce && window.__bgForce.sy_bg;
+    if(f) for(var k in SHOPS) if(SHOPS[k].img === f) return SHOPS[k];
     var p = window.Places && Places.current && Places.current(), want = 'shack';
     if(p){
-      if(p.style === 'park') want = 'shack';
-      else if(p.season === 'winter') want = 'xmas';
+      var hh = placeHash(p);
+      if(p.style === 'park') want = (p.season === 'winter' || p.season === 'spring') ? ['shack', 'bush', 'porch'][hh % 3] : 'shack';
+      else if(p.season === 'winter') want = ['xmas', 'cabin', 'porch'][hh % 3];
+      else if(p.season === 'fall' && hh % 2) want = 'hall';
       else if(p.style === 'greystone' || p.style === 'victorian') want = 'old';
       else if(p.style === 'glass') want = 'downtown';
       else if(p.style === 'triplex') want = 'cafe';
@@ -18483,7 +18513,7 @@ window.SyrupLogic = (function(){
       G.top = Math.min(104, H*0.13); G.bot = 100;
       // the backdrop covers the screen; its counter top is 74.5% down the picture
       S.shop = shopFor(); img(S.shop.img);
-      if(C.setAmbience) C.setAmbience(S.shop.img === 'sy_bg' ? 'amb_shack' : S.shop.img === 'sy_bg_xmas' ? 'amb_street' : 'amb_shop');
+      if(C.setAmbience) C.setAmbience(/^sy_bg(_bush|_cabin|_porch)?$/.test(S.shop.img) ? 'amb_shack' : S.shop.img === 'sy_bg_xmas' ? 'amb_street' : 'amb_shop');
       G.bs = Math.max(W/1080, H/1920); G.bx = (W - 1080*G.bs)/2; G.by = Math.min(0, (H - 1920*G.bs)/2);
       // a picture whose counter sits low is moved up so the counter clears the buttons at the bottom
       var want = H - G.bot - 34, nat = G.by + S.shop.counter*1920*G.bs;
@@ -19374,8 +19404,9 @@ window.SyrupLogic = (function(){
     /* ---------- drawing ---------- */
     /* (v76) Don's other dépanneurs (sheet 78). Each picture's counter sits at its own height, so each
        is lined up so the basket rests on its counter top. */
-    var DP_BGS = [['dp_bg_plateau', 'spring summer'], ['dp_bg_oldmtl', 'fall'], ['dp_bg_mileend', 'winter']],
-        DP_CF = {dp_bg:0.835, dp_bg_plateau:0.705, dp_bg_oldmtl:0.66, dp_bg_mileend:0.67};
+    var DP_BGS = [['dp_bg_plateau', 'spring summer'], ['dp_bg_oldmtl', 'fall'], ['dp_bg_mileend', 'winter'],
+                  ['dp_bg_italy', 'spring summer fall'], ['dp_bg_night', 'fall winter'], ['dp_bg_chinatown', 'winter'], ['dp_bg_storm', 'winter']],   // (v93) four more shops
+        DP_CF = {dp_bg:0.835, dp_bg_plateau:0.705, dp_bg_oldmtl:0.66, dp_bg_mileend:0.67, dp_bg_italy:0.745, dp_bg_night:0.744, dp_bg_chinatown:0.745, dp_bg_storm:0.762};
     function paintStatic(c){
       var nm = C.placeBgName ? C.placeBgName('dp_bg', DP_BGS) : 'dp_bg', bg = img(nm), cf = DP_CF[nm] || 0.835;
       if(!bg){ bg = img('dp_bg'); cf = 0.835; nm = 'dp_bg'; }
@@ -19577,10 +19608,17 @@ window.SyrupLogic = (function(){
     armchair:{c:[[0,0]], img:'mv_armchair'}, chair:{c:[[0,0]], img:'mv_chair'}, lamp:{c:[[0,0]], img:'mv_lamp'},
     box:{c:[[0,0]], img:'mv_box'}, washer:{c:[[0,0]], img:'mv_washer'},
     plant:{c:[[0,0]], img:'mv_plant', doors:1}, fragile:{c:[[0,0]], img:'mv_fragile', fragile:1}, trunk:{c:[[0,0],[1,0]], img:'mv_trunk'}, floorlamp:{c:[[0,0],[1,0]], img:'mv_floorlamp'},
+    piano:{c:[[0,0],[1,0]], img:'mv_piano'}, hockey:{c:[[0,0],[1,0]], img:'mv_hockey'}, crib:{c:[[0,0],[1,0]], img:'mv_crib'},
+    aquarium:{c:[[0,0],[1,0]], img:'mv_aquarium'}, guitar:{c:[[0,0],[1,0]], img:'mv_guitar'}, xmasbox:{c:[[0,0],[1,0]], img:'mv_xmasbox'},
+    bbq:{c:[[0,0]], img:'mv_bbq'}, laundry:{c:[[0,0]], img:'mv_laundry'}, officechair:{c:[[0,0]], img:'mv_officechair'},
     rocker:{c:[[0,0]], img:'mv_rocker', find:1}, record:{c:[[0,0]], img:'mv_record', find:1}, fern:{c:[[0,0]], img:'mv_fern', find:1}, books:{c:[[0,0]], img:'mv_books', find:1}
   };
   var BIG = ['mattress', 'fridge', 'stove', 'table', 'desk', 'carpet', 'couch', 'bookcase', 'bike', 'dresser', 'box2'];
   var SMALL = ['armchair', 'chair', 'lamp', 'box', 'washer'];
+  /* (v93) Don's furniture sheet seen from straight above: one more piece joins the curb every 4 levels from level 28,
+     where the game used to stop bringing anything new. Earlier levels stay exactly as they were. */
+  var MV_FURN = {piano:28, hockey:32, crib:36, aquarium:40, guitar:44, xmasbox:48, bbq:52, laundry:56, officechair:60};
+  function isSmall(name){ return SMALL.indexOf(name) >= 0 || (MV_FURN[name] != null && PIECES[name].c.length === 1); }
   var FLOOR = [0.27, 0.272, 0.735, 0.725];        // the truck's floor in its picture (753 x 900)
   var TW = 753, TH = 900;
   function img(n){ return C.uiImg(n); }
@@ -19607,7 +19645,7 @@ window.SyrupLogic = (function(){
   function size(cells){ return [Math.max.apply(null, cells.map(function(c){ return c[0]; })) + 1, Math.max.apply(null, cells.map(function(c){ return c[1]; })) + 1]; }
   function params(n){
     var g = n <= 2 ? [3, 4] : n <= 5 ? [4, 4] : n <= 10 ? [4, 5] : n <= 15 ? [5, 5] : [5, 6];
-    return {n:n, cols:g[0], rows:g[1], finds:n <= 3 ? 0 : n <= 10 ? 1 : 2, heavy:n <= 1 ? 0 : g[0] < 4 || n <= 6 ? 1 : 2,
+    return {n:n, furn:Object.keys(MV_FURN).filter(function(k){ return n >= MV_FURN[k]; }), cols:g[0], rows:g[1], finds:n <= 3 ? 0 : n <= 10 ? 1 : 2, heavy:n <= 1 ? 0 : g[0] < 4 || n <= 6 ? 1 : 2,
             maxSmall:Math.max(2, Math.round(g[0]*g[1]*(n <= 5 ? 0.25 : 0.15)))};
   }
   /* A packing that fills the floor: cells taken in reading order, each by a piece whose top left
@@ -19640,17 +19678,17 @@ window.SyrupLogic = (function(){
       var f = firstFree(); if(f < 0) return findLeft <= 0;
       if(lonely()) return false;
       var fx = f % W, fy = Math.floor(f/W), cands = [];
-      var order = BIG.slice();
+      var order = BIG.concat(P.furn.filter(function(k){ return PIECES[k].c.length > 1; }));
       for(var o = order.length - 1; o > 0; o--){ var q = Math.floor(rng()*(o + 1)), t = order[o]; order[o] = order[q]; order[q] = t; }
-      var sm = SMALL[Math.floor(rng()*SMALL.length)];
+      var smalls = SMALL.concat(P.furn.filter(function(k){ return PIECES[k].c.length === 1; })), sm = smalls[Math.floor(rng()*smalls.length)];
       order.splice(Math.floor(rng()*(order.length + 1)), 0, sm);
       if(findLeft > 0) order.splice(Math.floor(rng()*(order.length + 1)), 0, 'find');
       order.forEach(function(name){
         if(name === 'find'){ cands.push({name:'find', cells:[[0,0]], r:0, x:fx, y:fy}); return; }
         var pc = PIECES[name];
         if(pc.heavy && heavyLeft <= 0) return;
-        if(used[name] && (name !== 'box2' || used[name] >= 2) && SMALL.indexOf(name) < 0) return;    // most pieces once
-        if(SMALL.indexOf(name) >= 0 && smallLeft <= 0) return;
+        if(used[name] && (name !== 'box2' || used[name] >= 2) && !isSmall(name)) return;    // most pieces once
+        if(isSmall(name) && smallLeft <= 0) return;
         var seen = {};
         [0, 1, 2, 3].forEach(function(r){
           var cl = rot(pc.c, r), key = JSON.stringify(cl.slice().sort());
@@ -19667,10 +19705,10 @@ window.SyrupLogic = (function(){
         var cd = cands[k], name = cd.name, pc = PIECES[name];
         cd.cells.forEach(function(c){ grid[(cd.y + c[1])*W + cd.x + c[0]] = out.length; });
         out.push({name:name, x:cd.x, y:cd.y, r:cd.r}); used[name] = (used[name] || 0) + 1;
-        if(name === 'find') findLeft--; else if(pc.heavy) heavyLeft--; else if(SMALL.indexOf(name) >= 0) smallLeft--;
+        if(name === 'find') findLeft--; else if(pc.heavy) heavyLeft--; else if(isSmall(name)) smallLeft--;
         if(go()) return true;
         out.pop(); used[name]--;
-        if(name === 'find') findLeft++; else if(pc.heavy) heavyLeft++; else if(SMALL.indexOf(name) >= 0) smallLeft++;
+        if(name === 'find') findLeft++; else if(pc.heavy) heavyLeft++; else if(isSmall(name)) smallLeft++;
         cd.cells.forEach(function(c){ grid[(cd.y + c[1])*W + cd.x + c[0]] = -1; });
         if(steps > 1500) return false;
       }
@@ -19683,6 +19721,12 @@ window.SyrupLogic = (function(){
     var lv = generate0(n, o), want = Object.keys(MV_NEW).filter(function(k){ return MV_NEW[k] === n && k !== 'lamp'; })[0];
     if(!want || (o && o.seed != null)) return lv;
     for(var k = 1; k < 40 && !lv.P[want]; k++) lv = generate0(n, {seed:n*104729 + k*7907});
+    return lv;
+  }
+  function withFurn(n, o){                                   // (v93) the level a piece of furniture joins always has it
+    var lv = generate(n, o), fw = Object.keys(MV_FURN).filter(function(k){ return MV_FURN[k] === n; })[0];
+    if(!fw || (o && o.seed != null)) return lv;
+    for(var k = 1; k < 60 && !lv.pieces.some(function(p){ return p.name === fw; }); k++) lv = generate0(n, {seed:n*104729 + k*6151});
     return lv;
   }
   function generate0(n, o){
@@ -19751,6 +19795,7 @@ window.SyrupLogic = (function(){
       [['plant', 'newMvPlant'], ['fragile', 'newMvFragile'], ['cat', 'newMvCat'], ['trunk', 'newMvTrunk']].forEach(function(q){ if(!said && P[q[0]]) said = C.newTip(inst, api, 'mv_' + q[0], q[1]); });
       if(!said && P.fragile && n >= MV_PW.bubble) said = C.newTip(inst, api, 'pw_bubble', 'newPwBubble');
       if(!said && n >= MV_PW.tape) said = C.newTip(inst, api, 'pw_tape', 'newPwTape');
+      Object.keys(MV_FURN).forEach(function(k){ if(!said && level.pieces.some(function(p){ return p.name === k; })) said = C.newTip(inst, api, 'mv_f_' + k, 'newMvF_' + k); });
     })();
     function dust(p, gx, gy){                                               // a puff of dust where it lands
       var sz = size(cellsOf(p)), cx = G.gx + (gx + sz[0]/2)*G.c, cy = G.gy + (gy + sz[1]/2)*G.c, n = 6 + sz[0]*sz[1]*2;
@@ -20283,7 +20328,7 @@ window.SyrupLogic = (function(){
     return inst;
   }
   window.Games = window.Games || {};
-  window.Games.move = {id:'move', titleKey:'gameMove', boosters:['hint'], ambience:'amb_street', sounds:['thud', 'thud_heavy', 'clay_drop', 'clay_pick', 'scrape', 'turn', 'truck', 'found', 'ratchet'], generate:generate, create:create, preload:preload, _logic:{pack:pack, params:params, rot:rot, generate:generate}};
+  window.Games.move = {id:'move', titleKey:'gameMove', boosters:['hint'], ambience:'amb_street', sounds:['thud', 'thud_heavy', 'clay_drop', 'clay_pick', 'scrape', 'turn', 'truck', 'found', 'ratchet'], generate:withFurn, create:create, preload:preload, _logic:{pack:pack, params:params, rot:rot, generate:withFurn}};
 })();
 </script>
 <script>
@@ -22800,7 +22845,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 92;
+  var APP_VERSION = 93;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
