@@ -5408,16 +5408,30 @@ window.Core = (function(){
   });
 })();
 (function(){
+  window.Core.addStrings({ newDp_poutine:'New on the shelf: a poutine!', newDp_curds:'New on the shelf: cheese curds!', newDp_syruptin:'New on the shelf: a tin of maple syrup!', newDp_hockeytape:'New on the shelf: hockey tape!', newDp_milkbag:'New on the shelf: a bag of milk!', newDp_cards:'New on the shelf: a deck of cards!', newDp_pickles:'New on the shelf: a jar of pickles!', newDp_toycar:'New on the shelf: a toy car!', newDp_honey:'New on the shelf: a pot of honey!', newDp_sponge:'New on the shelf: a sponge!', newDp_cake:'New on the shelf: a slice of birthday cake!', newDp_dogbone:'New on the shelf: a dog treat!', newDp_cocoa:'New on the shelf: hot chocolate!', newDp_toothpaste:'New on the shelf: toothpaste!', newDp_lemonade:'New on the shelf: lemonade!', newDp_candle:'New on the shelf: a candle!', newDp_icebag:'New on the shelf: a bag of ice!', newDp_sunglasses:'New on the shelf: sunglasses!' },
+  { newDp_poutine:'Nouveau sur les tablettes: une poutine!', newDp_curds:'Nouveau sur les tablettes: du fromage en grains!', newDp_syruptin:'Nouveau sur les tablettes: une canne de sirop d’érable!', newDp_hockeytape:'Nouveau sur les tablettes: du ruban de hockey!', newDp_milkbag:'Nouveau sur les tablettes: un sac de lait!', newDp_cards:'Nouveau sur les tablettes: un jeu de cartes!', newDp_pickles:'Nouveau sur les tablettes: un pot de cornichons!', newDp_toycar:'Nouveau sur les tablettes: une petite auto!', newDp_honey:'Nouveau sur les tablettes: un pot de miel!', newDp_sponge:'Nouveau sur les tablettes: une éponge!', newDp_cake:'Nouveau sur les tablettes: une part de gâteau de fête!', newDp_dogbone:'Nouveau sur les tablettes: une gâterie pour chien!', newDp_cocoa:'Nouveau sur les tablettes: du chocolat chaud!', newDp_toothpaste:'Nouveau sur les tablettes: du dentifrice!', newDp_lemonade:'Nouveau sur les tablettes: de la limonade!', newDp_candle:'Nouveau sur les tablettes: une chandelle!', newDp_icebag:'Nouveau sur les tablettes: un sac de glace!', newDp_sunglasses:'Nouveau sur les tablettes: des lunettes de soleil!' });
+})();
+(function(){
   window.Core.addStrings({                                   // (v93) moving day's new furniture
     newMvF_piano:'New at the curb: a piano! It takes two spaces.', newMvF_hockey:'New: a hockey bag, stick included! Two spaces.',
     newMvF_crib:'New: a baby crib! Two spaces.', newMvF_aquarium:'New: a fish tank! The fish are moving too. Two spaces.',
     newMvF_guitar:'New: a guitar case! Turn it to make it fit. Two spaces.', newMvF_xmasbox:'New: the Christmas tree box! Two spaces.',
-    newMvF_bbq:'New: a barbecue! One space.', newMvF_laundry:'New: a laundry basket! One space.', newMvF_officechair:'New: an office chair on wheels! One space.'
+    newMvF_bbq:'New: a barbecue! One space.', newMvF_laundry:'New: a laundry basket! One space.', newMvF_officechair:'New: an office chair on wheels! One space.',
+    newMvF_mirror:'New: a big mirror! Two spaces.', newMvF_tvstand:'New: a TV stand! Two spaces.', newMvF_microwave:'New: a microwave! One space.',
+    newMvF_bench:'New: a dining bench! Two spaces.', newMvF_toolbox:'New: a toolbox! One space.', newMvF_cattree:'New: a cat tree, cat included! One space.',
+    newMvF_nightstand:'New: a nightstand with its lamp! One space.', newMvF_stroller:'New: a baby stroller! Two spaces.',
+    newMvF_coatrack:'New: a coat rack! One space.', newMvF_boxstack:'New: a stack of boxes! One space.', newMvF_foldmattress:'New: a folded mattress! Two spaces.',
+    newMvWell:'New: wheel wells! Nothing can sit on those humps in the truck floor, so pack around them.', newMvF_ironing:'New: an ironing board! Long and thin: three spaces in a row.'
   }, {
     newMvF_piano:'Nouveau sur le trottoir: un piano! Il prend deux cases.', newMvF_hockey:'Nouveau: un sac de hockey, bâton compris! Deux cases.',
     newMvF_crib:'Nouveau: un lit de bébé! Deux cases.', newMvF_aquarium:'Nouveau: un aquarium! Les poissons déménagent aussi. Deux cases.',
     newMvF_guitar:'Nouveau: un étui de guitare! Tourne-le pour qu’il entre. Deux cases.', newMvF_xmasbox:'Nouveau: la boîte du sapin de Noël! Deux cases.',
-    newMvF_bbq:'Nouveau: un barbecue! Une case.', newMvF_laundry:'Nouveau: un panier à linge! Une case.', newMvF_officechair:'Nouveau: une chaise de bureau à roulettes! Une case.'
+    newMvF_bbq:'Nouveau: un barbecue! Une case.', newMvF_laundry:'Nouveau: un panier à linge! Une case.', newMvF_officechair:'Nouveau: une chaise de bureau à roulettes! Une case.',
+    newMvF_mirror:'Nouveau: un grand miroir! Deux cases.', newMvF_tvstand:'Nouveau: un meuble télé! Deux cases.', newMvF_microwave:'Nouveau: un micro-ondes! Une case.',
+    newMvF_bench:'Nouveau: un banc de cuisine! Deux cases.', newMvF_toolbox:'Nouveau: un coffre à outils! Une case.', newMvF_cattree:'Nouveau: un arbre à chat, chat compris! Une case.',
+    newMvF_nightstand:'Nouveau: une table de chevet et sa lampe! Une case.', newMvF_stroller:'Nouveau: une poussette! Deux cases.',
+    newMvF_coatrack:'Nouveau: un portemanteau! Une case.', newMvF_boxstack:'Nouveau: une pile de boîtes! Une case.', newMvF_foldmattress:'Nouveau: un matelas plié! Deux cases.',
+    newMvWell:'Nouveau: les passages de roue! Rien ne tient sur ces bosses du plancher, alors range autour.', newMvF_ironing:'Nouveau: une planche à repasser! Longue et mince: trois cases en ligne.'
   });
 })();
 (function(){
@@ -5446,6 +5460,7 @@ window.Core = (function(){
   'use strict';
   var C = window.Core;
   var LIGHTS = {
+    fest:[822,38,256,37,341,79,741,78,436,107,645,107,540,120,239,135,838,135,447,142,632,142,196,153,293,153,786,154,881,153,398,156,681,156,345,161,734,161,183,169,895,170,153,174,926,175,169,179,910,178],   // (v94) the festival booth's string of bulbs
     xmas:[696,233,696,241,702,269,696,274,702,334,716,349,719,351,716,356,677,357,673,361,675,367,387,369,479,372,319,375,725,376,778,377,700,379,394,379,484,381,471,383,312,385,783,386,753,386,466,389,489,390,702,391,721,392,683,396,402,396,460,398,793,400,281,402,261,404,454,405,499,406,742,408,449,412,652,414,313,414,303,415,311,417,427,424,655,425,412,425,436,427,450,430,702,431,673,432,460,433,779,434,471,434,791,434,707,435,713,439,477,439,734,446,561,449,612,449,580,450,570,450,590,450,474,457,342,459,526,459,507,460,360,461,367,461,743,462,337,463,645,467,723,472,684,477],
     dusk:[127,430,132,434,146,438,47,442,194,446,77,448,74,450,166,457,54,457,183,458,183,463,116,463,198,473,170,474,221,478,742,494,737,495,672,503,741,503,1012,504,177,523,632,549,211,564,38,601,368,608,383,619,320,628,401,630,255,642,289,659,372,661,360,662,360,678,670,710,203,716,742,720,641,726,877,727,846,731,604,734,206,735,915,737,478,746,460,770,981,784,421,801,402,807,945,829,957,833,1023,862,1012,886,327,889,304,904,997,923,250,943,989,955,979,982,196,1001,966,1004,165,1021,134,1034,938,1063,104,1079,926,1105,86,1114,95,1115,79,1135,70,1141,913,1144,57,1157,880,1211,865,1235,107,1267,138,1281,812,1304,259,1331,766,1341,442,1359,384,1359,718,1369,709,1371,528,1371,584,1385,646,1386]
   };
@@ -5476,6 +5491,10 @@ window.Core = (function(){
     bk_bg:          [{fall:'winter', poly:[[975, 165, 1080, 115, 1080, 500, 975, 500]], n:6, sc:0.5}],
     bk_bg_summer:   [{fall:'summer', poly:[R(200, 75, 392, 370)], n:3, sc:0.55}],
     bk_bg_fall:     [],
+    bk_bg_market:   [{lamp:[525, 402, 120], flick:1, a:0.45}],
+    bk_bg_truck:    [{lamp:[540, 406, 120], flick:1, a:0.45}],
+    bk_bg_festival: [{lamp:[540, 406, 120], flick:1, a:0.45}, {tw:'fest', s:30}],
+    bk_bg_cafe:     [{lamp:[540, 406, 120], flick:1, a:0.45}, {lamp:[99, 170, 70], a:0.3}, {lamp:[200, 170, 70], a:0.3}, {lamp:[883, 170, 70], a:0.3}],
     bk_bg_night:    [{fall:'winter', poly:[[140, 0, 255, 0, 255, 95, 143, 95], R(278, 0, 375, 95), [146, 123, 255, 123, 255, 223, 150, 223], R(278, 123, 375, 223)], n:6, sc:0.45}],
     rk_bg:          [{fall:'winter', full:1, n:44, sc:1.1}],
     rk_bg_dusk:     [{fall:'winter', full:1, n:40, sc:1.1}, {tw:'dusk', s:34}],
@@ -19154,13 +19173,20 @@ window.SyrupLogic = (function(){
   var C = window.Core, SLOTS = 7;
   var ITEMS = ['dp_milk', 'dp_bread', 'dp_apples', 'dp_bananas', 'dp_eggs', 'dp_cheese', 'dp_cookies', 'dp_coffee', 'dp_jam', 'dp_cereal',
                'dp_soup', 'dp_icecream', 'dp_tp', 'dp_batt', 'dp_bulb', 'dp_umbrella', 'dp_plant', 'dp_mittens', 'dp_toque', 'dp_sunscreen',
-               'dp_catfood', 'dp_scraper', 'dp_flowers', 'dp_popsicle'];
-  var WINTER = ['dp_mittens', 'dp_toque', 'dp_scraper'], SUMMER = ['dp_sunscreen', 'dp_popsicle', 'dp_flowers'];
+               'dp_catfood', 'dp_scraper', 'dp_flowers', 'dp_popsicle',
+               // (v94) Don's two new grocery sheets: one more joins the shelves every 3 levels from level 22 (DP_NEW)
+               'dp_poutine', 'dp_curds', 'dp_syruptin', 'dp_hockeytape', 'dp_milkbag', 'dp_cards', 'dp_pickles', 'dp_toycar', 'dp_honey',
+               'dp_sponge', 'dp_cake', 'dp_dogbone', 'dp_cocoa', 'dp_toothpaste', 'dp_lemonade', 'dp_candle', 'dp_icebag', 'dp_sunglasses'];
+  var DP_NEW = {}; ITEMS.slice(24).forEach(function(nm, i){ DP_NEW[nm] = 22 + i*3; });
+  var WINTER = ['dp_mittens', 'dp_toque', 'dp_scraper', 'dp_cocoa'], SUMMER = ['dp_sunscreen', 'dp_popsicle', 'dp_flowers', 'dp_icebag', 'dp_sunglasses', 'dp_lemonade'];
   // one clay colour per grocery (inner, outer), in ITEMS order
   var KCOL = [['#a9d4f5','#6aa8de'], ['#f7d29a','#e0a75a'], ['#f6a9a4','#e06c66'], ['#fff1a0','#f0cf4e'], ['#ffe0c2','#f0b27a'], ['#fff3b8','#f2d36b'],
               ['#e9c4a2','#c48a5c'], ['#d9b8a0','#a87656'], ['#f3a8c8','#d8679a'], ['#ffd59e','#f0a04a'], ['#f5b39a','#de7a58'], ['#f8c9e0','#e590b8'],
               ['#d8e6f5','#a9c2e0'], ['#c9e9b4','#86c463'], ['#fff2a8','#efc93e'], ['#c7b8f0','#9380d8'], ['#bfe6c4','#6fbf7c'], ['#f5b2b2','#d96a6a'],
-              ['#b8d8f5','#6f9fd8'], ['#fff0a8','#f0b93e'], ['#e6d2b8','#b8936a'], ['#b8e8f0','#5cbcd0'], ['#f8c0d8','#e07aa8'], ['#ffd0b0','#f59a62']];
+              ['#b8d8f5','#6f9fd8'], ['#fff0a8','#f0b93e'], ['#e6d2b8','#b8936a'], ['#b8e8f0','#5cbcd0'], ['#f8c0d8','#e07aa8'], ['#ffd0b0','#f59a62'],
+              ['#f7d9a0','#d9a55a'], ['#fff6d8','#e8d79a'], ['#e3c08a','#b9864a'], ['#cfd6de','#8e9aa8'], ['#dbeaf7','#9fbfdc'], ['#f7b0a8','#d9685e'],
+              ['#cfe8b0','#8cbf5c'], ['#b8d4f0','#6f98cc'], ['#ffe0a0','#e8a83a'], ['#fff2a0','#d8c040'], ['#fde2c8','#e8b088'], ['#ecd5b5','#c49a68'],
+              ['#dcc0a8','#a4785a'], ['#d0ecf8','#78b8e0'], ['#fff4b0','#ecd250'], ['#fff0d0','#e8c890'], ['#d8f0fa','#88c8e8'], ['#f0d4b0','#c8945a']];
   var PEOPLE = ['nb_gran', 'nb_teen', 'nb_dad', 'nb_rain', 'nb_cap', 'nb_kid', 'nb_nurse', 'nb_student', 'nb_rink', 'nb_baker', 'nb_host',
                 'nb_cyclist', 'nb_grandpa', 'nb_lady', 'nb_boy', 'nb_musician', 'nb_berries', 'nb_chef', 'nb_scarf', 'nb_painter', 'nb_mail', 'nb_dog', 'nb_plaid'];
   function img(n){ return C.uiImg(n); }
@@ -19285,9 +19311,12 @@ window.SyrupLogic = (function(){
     var P = params(n), seed = (o && o.seed != null ? o.seed : n*7919) + 17, rng = mulberry32(seed);
     var season = (C.season && C.season().id) || 'summer';
     var pool = ITEMS.map(function(x, i){ return i; }).filter(function(i){
+      if(DP_NEW[ITEMS[i]] != null && n < DP_NEW[ITEMS[i]]) return false;               // (v94) not on the shelves yet
       return season === 'winter' ? SUMMER.indexOf(ITEMS[i]) < 0 : WINTER.indexOf(ITEMS[i]) < 0;
     });
     for(var p = pool.length - 1; p > 0; p--){ var q = Math.floor(rng()*(p + 1)), tt = pool[p]; pool[p] = pool[q]; pool[q] = tt; }
+    var fresh = pool.filter(function(i){ return DP_NEW[ITEMS[i]] === n; })[0];          // the level a grocery arrives always stocks it
+    if(fresh != null){ pool.splice(pool.indexOf(fresh), 1); pool.unshift(fresh); }
     // a few deals; early levels take the friendliest, later ones a harder one
     var best = null, target = n <= 3 ? 24 : n <= 10 ? 16 : n <= 20 ? 10 : 6;
     for(var tries = 0; tries < 8; tries++){
@@ -19313,6 +19342,10 @@ window.SyrupLogic = (function(){
              orders:level.orders.map(function(o){ return {want:o.slice(), got:[]}; }), oi:0, time:0, over:false, winT:-1, peak:0,
              parts:[], floats:[], shake:-1, winWait:0, intro:0, motes:motes(), hint:-1, hintT:0, cust:{hop:0, enter:0.5}, tut:api.firstTime ? 1 : 0, earned:0};
     var G = null, inst = {status:'play', result:null, lose:null, tip:null, boosters:['undo', 'hint'], subtitle:null, showHud:true, clayLight:true};
+    (function(){ var said = false, has = {};                                            // (v94) Ti-Cone shows each new grocery once
+      level.tiles.forEach(function(t){ has[ITEMS[t.k]] = 1; });
+      Object.keys(DP_NEW).forEach(function(nm){ if(!said && has[nm]) said = C.newTip(inst, api, 'dpn_' + nm, 'newDp_' + nm.slice(3)); });
+    })();
     function who(i){ return PEOPLE[(i + n*2) % PEOPLE.length]; }
 
     function layoutG(g){
@@ -19611,13 +19644,18 @@ window.SyrupLogic = (function(){
     piano:{c:[[0,0],[1,0]], img:'mv_piano'}, hockey:{c:[[0,0],[1,0]], img:'mv_hockey'}, crib:{c:[[0,0],[1,0]], img:'mv_crib'},
     aquarium:{c:[[0,0],[1,0]], img:'mv_aquarium'}, guitar:{c:[[0,0],[1,0]], img:'mv_guitar'}, xmasbox:{c:[[0,0],[1,0]], img:'mv_xmasbox'},
     bbq:{c:[[0,0]], img:'mv_bbq'}, laundry:{c:[[0,0]], img:'mv_laundry'}, officechair:{c:[[0,0]], img:'mv_officechair'},
+    mirror:{c:[[0,0],[1,0]], img:'mv_mirror'}, tvstand:{c:[[0,0],[1,0]], img:'mv_tvstand'}, bench:{c:[[0,0],[1,0]], img:'mv_bench'}, stroller:{c:[[0,0],[1,0]], img:'mv_stroller'},
+    ironing:{c:[[0,0],[0,1],[0,2]], img:'mv_ironing'}, microwave:{c:[[0,0]], img:'mv_microwave'}, toolbox:{c:[[0,0]], img:'mv_toolbox'},
+    boxstack:{c:[[0,0]], img:'mv_boxstack'}, foldmattress:{c:[[0,0],[1,0]], img:'mv_foldmattress'},
+    cattree:{c:[[0,0]], img:'mv_cattree'}, nightstand:{c:[[0,0]], img:'mv_nightstand'}, coatrack:{c:[[0,0]], img:'mv_coatrack'},
     rocker:{c:[[0,0]], img:'mv_rocker', find:1}, record:{c:[[0,0]], img:'mv_record', find:1}, fern:{c:[[0,0]], img:'mv_fern', find:1}, books:{c:[[0,0]], img:'mv_books', find:1}
   };
   var BIG = ['mattress', 'fridge', 'stove', 'table', 'desk', 'carpet', 'couch', 'bookcase', 'bike', 'dresser', 'box2'];
   var SMALL = ['armchair', 'chair', 'lamp', 'box', 'washer'];
-  /* (v93) Don's furniture sheet seen from straight above: one more piece joins the curb every 4 levels from level 28,
+  /* (v93, v94) Don's furniture sheets seen from straight above: one more piece joins the curb every 3 levels from level 28,
      where the game used to stop bringing anything new. Earlier levels stay exactly as they were. */
-  var MV_FURN = {piano:28, hockey:32, crib:36, aquarium:40, guitar:44, xmasbox:48, bbq:52, laundry:56, officechair:60};
+  var MV_FURN = {piano:28, hockey:31, crib:34, aquarium:37, guitar:40, xmasbox:43, bbq:46, laundry:49, officechair:52, mirror:55,
+                 tvstand:58, microwave:61, bench:64, toolbox:67, cattree:70, nightstand:73, stroller:76, coatrack:79, ironing:82, boxstack:85, foldmattress:88};
   function isSmall(name){ return SMALL.indexOf(name) >= 0 || (MV_FURN[name] != null && PIECES[name].c.length === 1); }
   var FLOOR = [0.27, 0.272, 0.735, 0.725];        // the truck's floor in its picture (753 x 900)
   var TW = 753, TH = 900;
@@ -19629,7 +19667,7 @@ window.SyrupLogic = (function(){
      left out to fit each level's grid, as if the truck were shorter, so the grid fills the floor. */
   var TK = {W:970, H:1962, F0:176, F1:796, F2:800, Fo:1868, Fs:1655, top:560, roofEnd:1710};   // Fo, Fs: where the floor ends, open and shut
   var MV_BGS = [];                                         // (v78) Don keeps the original street for moving day
-  function preload(){ ['mv_cat', 'mv_key', 'pw_bubble', 'mv_bg', 'mv_tk_open', 'mv_tk_sdl', 'mv_tk_sdr', 'mv_tk_dl', 'mv_tk_dr', 'mv_truck_cover'].concat(Object.keys(PIECES).map(function(k){ return PIECES[k].img; })).forEach(img); }
+  function preload(){ ['mv_wheelwell', 'mv_cat', 'mv_key', 'pw_bubble', 'mv_bg', 'mv_tk_open', 'mv_tk_sdl', 'mv_tk_sdr', 'mv_tk_dl', 'mv_tk_dr', 'mv_truck_cover'].concat(Object.keys(PIECES).map(function(k){ return PIECES[k].img; })).forEach(img); }
   // v65: the game's own sounds (C.snd plays from Détour's sound pack); the old tone if it has not arrived yet
   function sound(n, v, r, fb){ if(!(C.snd && C.snd(n, v, r)) && fb) fb(); }
   function mulberry32(a){
@@ -19653,6 +19691,7 @@ window.SyrupLogic = (function(){
   function pack(P, rng){
     var W = P.cols, H = P.rows, grid = [], out = [], used = {}, i;
     for(i = 0; i < W*H; i++) grid.push(-1);
+    (P.wells || []).forEach(function(w){ grid[w[1]*W + w[0]] = 9999; });              // (v94) the wheel wells are never free
     var heavyLeft = 0, findLeft = P.finds, smallLeft = P.maxSmall, steps = 0;
     // the heavy pieces go in first, against the doors, at random places along the back row
     var hv = ['fridge', 'stove'].slice(0, P.heavy), xs = [];
@@ -19731,6 +19770,10 @@ window.SyrupLogic = (function(){
   }
   function generate0(n, o){
     var P = params(n), rng = mulberry32((o && o.seed != null ? o.seed : n*104729) + 5), sol = null, t;
+    /* (v94) a new rule from level 30: the truck's two wheel wells, humps in the floor opposite each other that
+       nothing can sit on, so the load has to be packed around them (in about half the levels after) */
+    if(n >= MV_NEW.well && (n === MV_NEW.well || rng() < 0.5) && P.rows >= 5){
+      var wy = 1 + Math.floor(rng()*(P.rows - 3)); P.wells = [[0, wy], [P.cols - 1, wy]]; P.well = 1; }
     for(t = 0; t < 60 && (!sol || (sol.length > 14 && t < 40)); t++) sol = pack(P, rng) || sol;
     if(!sol){ P.maxSmall += 3; for(t = 0; t < 60 && !sol; t++) sol = pack(P, rng); }
     var finds = ['rocker', 'record', 'fern', 'books'], fi = Math.floor(rng()*4);
@@ -19745,7 +19788,7 @@ window.SyrupLogic = (function(){
   /* (v91) Don's new pieces, chosen from the packing itself so the level always still has its answer: a plant (by the
      doors, like the fridge), a fragile box (never touching the fridge or the stove), a cat napping in the truck (shoo it),
      a locked trunk whose key is under another piece at the curb, and a floor lamp for variety. */
-  var MV_NEW = {plant:3, fragile:6, cat:15, trunk:20, lamp:25}, MV_PW = {bubble:10, tape:12};
+  var MV_NEW = {plant:3, fragile:6, cat:15, trunk:20, lamp:25, well:30}, MV_PW = {bubble:10, tape:12};
   function newPieces(lv, n){
     var P = lv.P, sol = lv.sol, R = C.pieceRng(n*31337 + 11 + (lv.seedK || 0)), W = P.cols, H = P.rows, r1 = R(), r2 = R(), r3 = R(), r4 = R(), r5 = R(), r6 = R();
     function cellsSol(q){ return rot(PIECES[q.name].c, q.r).map(function(c){ return [q.x + c[0], q.y + c[1]]; }); }
@@ -19775,7 +19818,9 @@ window.SyrupLogic = (function(){
       if(lv.keyUnder < 0) P.trunk = 0;
     }
     if(n === MV_NEW.cat || (n > MV_NEW.cat && r6 < 0.45)){
-      var cc = Math.floor(R()*W*H); lv.cat = {x:cc % W, y:Math.floor(cc/W), taps:n < 40 ? 2 : 3, hop:n >= 45 ? 1 : 0}; P.cat = 1;
+      var cc = Math.floor(R()*W*H), wl = (P.wells || []).map(function(w){ return w[1]*W + w[0]; });
+      while(wl.indexOf(cc) >= 0) cc = (cc + 1) % (W*H);                                // not on a wheel well
+      lv.cat = {x:cc % W, y:Math.floor(cc/W), taps:n < 40 ? 2 : 3, hop:n >= 45 ? 1 : 0}; P.cat = 1;
     }
     return lv;
   }
@@ -19789,10 +19834,11 @@ window.SyrupLogic = (function(){
       cat:level.cat ? {x:level.cat.x, y:level.cat.y, taps:level.cat.taps, hop:level.cat.hop, shake:0, out:null} : null,
       locked:!!P.trunk, keyUnder:level.keyUnder, keyT:-1, wrapped:false};
     for(var i = 0; i < P.cols*P.rows; i++) S.grid.push(-1);
+    (P.wells || []).forEach(function(w){ S.grid[w[1]*P.cols + w[0]] = -2; });         // (v94) a wheel well: -2, never free
     var G = null, inst = {status:'play', result:null, lose:null, tip:null, subtitle:null, showHud:true, clayLight:true,
       boosters:['hint'].concat(C.pw.open(n, MV_PW).filter(function(id){ return id !== 'bubble' || P.fragile; }))};
     (function(){ var said = false;
-      [['plant', 'newMvPlant'], ['fragile', 'newMvFragile'], ['cat', 'newMvCat'], ['trunk', 'newMvTrunk']].forEach(function(q){ if(!said && P[q[0]]) said = C.newTip(inst, api, 'mv_' + q[0], q[1]); });
+      [['well', 'newMvWell'], ['plant', 'newMvPlant'], ['fragile', 'newMvFragile'], ['cat', 'newMvCat'], ['trunk', 'newMvTrunk']].forEach(function(q){ if(!said && P[q[0]]) said = C.newTip(inst, api, 'mv_' + q[0], q[1]); });
       if(!said && P.fragile && n >= MV_PW.bubble) said = C.newTip(inst, api, 'pw_bubble', 'newPwBubble');
       if(!said && n >= MV_PW.tape) said = C.newTip(inst, api, 'pw_tape', 'newPwTape');
       Object.keys(MV_FURN).forEach(function(k){ if(!said && level.pieces.some(function(p){ return p.name === k; })) said = C.newTip(inst, api, 'mv_f_' + k, 'newMvF_' + k); });
@@ -19859,7 +19905,7 @@ window.SyrupLogic = (function(){
       var cl = cellsOf(p, r), heavy = PIECES[p.name].heavy, ok = true, back = false;
       var me = S.pieces.indexOf(p), cat = false, own = {};
       cl.forEach(function(c){ var x = gx + c[0], y = gy + c[1]; own[x + ',' + y] = 1;
-        if(x < 0 || y < 0 || x >= P.cols || y >= P.rows || (S.grid[y*P.cols + x] >= 0 && S.grid[y*P.cols + x] !== me)) ok = false;
+        if(x < 0 || y < 0 || x >= P.cols || y >= P.rows || (S.grid[y*P.cols + x] >= 0 && S.grid[y*P.cols + x] !== me) || S.grid[y*P.cols + x] === -2) ok = false;
         if(S.cat && !S.cat.out && S.cat.x === x && S.cat.y === y) cat = true;
         if(y === P.rows - 1) back = true; });
       if(!ok) return 'no';
@@ -19948,7 +19994,7 @@ window.SyrupLogic = (function(){
       var cx = G.gx + (ct.x + 0.5)*G.c, cy = G.gy + (ct.y + 0.5)*G.c;
       if(ct.taps > 0) return;
       if(ct.hop > 0){                                                       // it only jumps to another empty spot
-        var free = []; for(var j = 0; j < P.cols*P.rows; j++){ var x = j % P.cols, y = Math.floor(j/P.cols); if(S.grid[j] < 0 && !(x === ct.x && y === ct.y)) free.push(j); }
+        var free = []; for(var j = 0; j < P.cols*P.rows; j++){ var x = j % P.cols, y = Math.floor(j/P.cols); if(S.grid[j] === -1 && !(x === ct.x && y === ct.y)) free.push(j); }
         if(free.length){ var to = free[Math.floor(Math.random()*free.length)]; ct.hop--; ct.taps = 2; ct.from = {x:ct.x, y:ct.y, t:0}; ct.x = to % P.cols; ct.y = Math.floor(to/P.cols);
           float(cx, cy - G.c*0.5, C.t('mvCatHop'), '#fffaf0', 15); return; }
       }
@@ -20150,6 +20196,13 @@ window.SyrupLogic = (function(){
       // the floor's squares: each empty one a soft pressed-in tile, so the space left is easy to read
       c.save();
       for(var y = 0; y < P.rows; y++) for(var x = 0; x < P.cols; x++){
+        if(S.grid[y*P.cols + x] === -2){                                       // (v94) a wheel well, raised from the floor
+          var wim = img('mv_wheelwell'), wx = G.gx + x*G.c, wyy = G.gy + y*G.c;
+          if(wim && C.drawLit) C.drawLit(c, wim, wx + G.c/2, wyy + G.c/2, G.c*0.92, G.c*0.92, {lift:3, shade:0.75, shadow:0.35});
+          else if(wim) c.drawImage(wim, wx + G.c*0.04, wyy + G.c*0.04, G.c*0.92, G.c*0.92);
+          else { c.fillStyle = '#9a9ea4'; C.rrect(c, wx + 4, wyy + 4, G.c - 8, G.c - 8, G.c*0.2); c.fill(); }
+          continue;
+        }
         if(S.grid[y*P.cols + x] >= 0) continue;
         var px = G.gx + x*G.c + 3, py = G.gy + y*G.c + 3, w = G.c - 6;
         c.fillStyle = 'rgba(120,70,30,.10)'; C.rrect(c, px, py, w, w, G.c*0.14); c.fill();
@@ -20328,7 +20381,7 @@ window.SyrupLogic = (function(){
     return inst;
   }
   window.Games = window.Games || {};
-  window.Games.move = {id:'move', titleKey:'gameMove', boosters:['hint'], ambience:'amb_street', sounds:['thud', 'thud_heavy', 'clay_drop', 'clay_pick', 'scrape', 'turn', 'truck', 'found', 'ratchet'], generate:withFurn, create:create, preload:preload, _logic:{pack:pack, params:params, rot:rot, generate:withFurn}};
+  window.Games.move = {id:'move', titleKey:'gameMove', boosters:['hint'], ambience:'amb_street', sounds:['thud', 'thud_heavy', 'clay_drop', 'clay_pick', 'scrape', 'turn', 'truck', 'found', 'ratchet'], generate:withFurn, create:create, preload:preload, _logic:{pack:pack, params:params, rot:rot, generate:withFurn, PIECES:PIECES}};
 })();
 </script>
 <script>
@@ -21190,7 +21243,7 @@ window.SyrupLogic = (function(){
     /* (v78) Don's other kitchens (sheet 79): summer, fall and a winter night, by season and place. Each oven's
        mouth, measured on the 1080 x 1920 picture (centre x, arch top, mouth bottom, half width, where the logs
        sit), so the live flames, the glow and the sparks come from that picture's own fire. */
-    var BK_BGS = [['bk_bg_summer', 'spring summer'], ['bk_bg_fall', 'fall'], ['bk_bg_night', 'winter']];
+    var BK_BGS = [['bk_bg_summer', 'spring summer'], ['bk_bg_fall', 'fall'], ['bk_bg_night', 'winter'], ['bk_bg_market', 'spring summer'], ['bk_bg_truck', 'spring summer fall'], ['bk_bg_cafe', 'fall winter'], ['bk_bg_festival', 'summer']];   // (v94) Don's market stall, food truck, café and festival booth
     var FIRE = {bk_bg:{mx:537, top:335, base:522, hw:112, fb:505}, bk_bg_summer:{mx:677, top:330, base:430, hw:82, fb:418},
                 bk_bg_fall:{mx:545, top:335, base:410, hw:74, fb:400}, bk_bg_night:{mx:663, top:208, base:318, hw:94, fb:305}};
     function bgName(){ var n = C.placeBgName ? C.placeBgName('bk_bg', BK_BGS) : 'bk_bg'; return img(n) ? n : 'bk_bg'; }
@@ -22845,7 +22898,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 93;
+  var APP_VERSION = 94;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;

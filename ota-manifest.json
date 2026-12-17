@@ -1,7 +1,7 @@
 {
- "version": 93,
+ "version": 94,
  "api": 1,
- "built": "2026-12-17T15:50:12.414Z",
+ "built": "2026-12-17T19:05:47.718Z",
  "files": {
   "assets/app/icon-180.png": {
    "sha": "c9b88946512ed7024a3351fc06d8e2a0c5d9d115be4af62ab6393bfa05d2fcf4",
@@ -771,9 +771,21 @@
    "sha": "ffe5a3846fcf3e91b7745e7301a90dd5d0d0c34caaa77dc1c4e8b2cb3fcf6bb2",
    "size": 130720
   },
+  "assets/ui/bk_bg_cafe.webp": {
+   "sha": "e8b3045168277a6137d702ba10b35b2258c315b0bb315571254caf697d7f102e",
+   "size": 121400
+  },
   "assets/ui/bk_bg_fall.webp": {
    "sha": "a3766e085cd47fe068aa3bb60019ca52bd61300e11ad97f552d0f71034c7f54f",
    "size": 215306
+  },
+  "assets/ui/bk_bg_festival.webp": {
+   "sha": "d84fec64bdc9b879d2ce9f0e2f82295c95fec5e3252709f2d4a65350f85eb1ff",
+   "size": 134006
+  },
+  "assets/ui/bk_bg_market.webp": {
+   "sha": "01a581813d53f10ef4b9f0209b4ebbb7766da0cb9525667a967f3c04a24a7921",
+   "size": 83820
   },
   "assets/ui/bk_bg_night.webp": {
    "sha": "4ab15769afd2ddf19a80e4e1b27829fc6b42311d5c7c569b60fb88edb71cd4b3",
@@ -782,6 +794,10 @@
   "assets/ui/bk_bg_summer.webp": {
    "sha": "ac57b2b007969909d53b520f26f504e72b15b71132d6341c3830460e346d0fbd",
    "size": 132678
+  },
+  "assets/ui/bk_bg_truck.webp": {
+   "sha": "07f798625406b31f80c81f5fede1b2be44df15d1e7079b8af7d076132dec5345",
+   "size": 111008
   },
   "assets/ui/bk_board.webp": {
    "sha": "18e5d9005b669816c5d55535f93fbdccedd8c785e4a19cf67ac68f9508ccfa4c",
@@ -1171,6 +1187,18 @@
    "sha": "12b6812acc7f3480a2fad207f93f7dbf5fa7f0f8d8954df6ab49d597652435d0",
    "size": 7736
   },
+  "assets/ui/dp_cake.webp": {
+   "sha": "052f5b41c9a4922758447f4234deeef0f6b578d41c51baea2438bb83e91d43a4",
+   "size": 13140
+  },
+  "assets/ui/dp_candle.webp": {
+   "sha": "22fca4e40dc19fccdf7ffadf08a5ebef894664b6c391f4d80aa19fc827b441cb",
+   "size": 9218
+  },
+  "assets/ui/dp_cards.webp": {
+   "sha": "8d2825c6a3d3777ef6facb03da943ef051760e09e8eaab22063d3275bd4b5dae",
+   "size": 7534
+  },
   "assets/ui/dp_catfood.webp": {
    "sha": "319dbb2decf27596446be703039474f692b8c7ceceef62a33626b6a484c7a2f8",
    "size": 10918
@@ -1183,6 +1211,10 @@
    "sha": "dec8cd9864ab7cd366e49769ae840d1cdc13985c58e557e207cfba23d66e04dd",
    "size": 9404
   },
+  "assets/ui/dp_cocoa.webp": {
+   "sha": "a0901b746e7380b4ed1c59fb51613a33f6a2db684c646ae61f9ec2f72e879cbe",
+   "size": 10338
+  },
   "assets/ui/dp_coffee.webp": {
    "sha": "5b7fc4c7fd8f3eff856c8d9fd8f78041e7b560f730423a8228f6d38eebec96e2",
    "size": 9746
@@ -1190,6 +1222,14 @@
   "assets/ui/dp_cookies.webp": {
    "sha": "269bf782d78918e5ca4205470c519e41d528aed5c0302dac8027009fb2730421",
    "size": 17034
+  },
+  "assets/ui/dp_curds.webp": {
+   "sha": "1e56aa1a71992bc6754532cc3a191851354cbbe2ef20fc72d947211b85e8bb18",
+   "size": 12500
+  },
+  "assets/ui/dp_dogbone.webp": {
+   "sha": "beaa9be5a9b1c10727d8c9c2af60ee9c84ad1a0926e0d098034961ce638debfa",
+   "size": 9574
   },
   "assets/ui/dp_eggs.webp": {
    "sha": "1bb9cf135325d4a415195891f2d7b702abef916d2aed93ad31c051bb3978be08",
@@ -1199,6 +1239,18 @@
    "sha": "473cef0aa39e6f65fea7377f30db09964e52de3b8b3d38ab00415e21f4cf35e1",
    "size": 14050
   },
+  "assets/ui/dp_hockeytape.webp": {
+   "sha": "f1d3ab4f665380de26daf7eb5a55fb65b8e84a93451fa44ff88927642d93bcda",
+   "size": 12716
+  },
+  "assets/ui/dp_honey.webp": {
+   "sha": "aa67b5c14494d9d981532ec575a50ad20180a83b347de1dc109ccf61eae2cfab",
+   "size": 11972
+  },
+  "assets/ui/dp_icebag.webp": {
+   "sha": "e5890d51836726b2cd6af0fda071c7d6154d3b73ba3f274c49d372558546ce66",
+   "size": 12068
+  },
   "assets/ui/dp_icecream.webp": {
    "sha": "67d7233e51fe0da54dce3f1be5bb118204ea443b918e510ddf17cd6b2af6588c",
    "size": 9768
@@ -1207,13 +1259,25 @@
    "sha": "8aa63e8285c879f353abb706da39e562ac3caea03e9763fa9cb63ae4a3c7d102",
    "size": 13412
   },
+  "assets/ui/dp_lemonade.webp": {
+   "sha": "3d0625d2afe4a398db83d5ab85c8a080d0c6f2ada662561f3f159a85a23ccd6d",
+   "size": 8494
+  },
   "assets/ui/dp_milk.webp": {
    "sha": "88ef29d04e1bb930915e85657a023e24a2d3e813229ef9c19836e611f752a278",
    "size": 8740
   },
+  "assets/ui/dp_milkbag.webp": {
+   "sha": "c4897f0e3e63633b24b82910507697b7db1e7e715e224b60f2cc23ec30c8e8be",
+   "size": 10692
+  },
   "assets/ui/dp_mittens.webp": {
    "sha": "6bcfc98ebc7ec5d1bc4c5d988e9d6db77924e541fa3979c3174e802bdebebd55",
    "size": 13580
+  },
+  "assets/ui/dp_pickles.webp": {
+   "sha": "40ef1bea4becb0b36c996c942773456ff06f9710ca0e7474d66b0129f0eef5df",
+   "size": 11334
   },
   "assets/ui/dp_plant.webp": {
    "sha": "1f4507cf83badb7fd6847c989b2c6e33578c91d948a5273bae8b53f32da69b64",
@@ -1222,6 +1286,10 @@
   "assets/ui/dp_popsicle.webp": {
    "sha": "5ab4dfc70780751fbe1c1f0cf83d326296c4f1c1eda1eb8d3e02370490c07630",
    "size": 8756
+  },
+  "assets/ui/dp_poutine.webp": {
+   "sha": "ac3a04d6ab47519a57d490edd89ddf9b58e6f664f126b9ce74dd59a6daeefc94",
+   "size": 14248
   },
   "assets/ui/dp_register.webp": {
    "sha": "f2d61429790a10e9329af7d9f43418c96f89edc4aabf81bb35e660a16ede3147",
@@ -1235,17 +1303,37 @@
    "sha": "b488b0cb1998a288727b5f137bf8616bceb1b8c5a11160e3ecea01663b818e78",
    "size": 10152
   },
+  "assets/ui/dp_sponge.webp": {
+   "sha": "6bbfff128b40cdb540528450f78e7d4b9aeb48c5d48bca86b0c9a06c17e997ca",
+   "size": 13442
+  },
+  "assets/ui/dp_sunglasses.webp": {
+   "sha": "0e997ea2d8ad0c8082d9f58ee02ee81d13bae4202d81d90f91b2bd2015a11a43",
+   "size": 9766
+  },
   "assets/ui/dp_sunscreen.webp": {
    "sha": "8e0d9d8b7e35123b673f15e4bcca02f5115d4b54ffb8d06ae5733538db7651d1",
    "size": 7760
+  },
+  "assets/ui/dp_syruptin.webp": {
+   "sha": "8bd4286c925a027cde9a46fbaca3a0596298bf7a4775dd5093f4ef5534b429c1",
+   "size": 11620
   },
   "assets/ui/dp_tile.webp": {
    "sha": "30e67703988fa6e9e4238e9fb0d0623f1a9e58f83c0d2212942f25b44f881f1f",
    "size": 4686
   },
+  "assets/ui/dp_toothpaste.webp": {
+   "sha": "b4e035cfe16373cd95417ca2a6d8c38038c7d782b1d46c56eab3edcf5a8a365b",
+   "size": 9006
+  },
   "assets/ui/dp_toque.webp": {
    "sha": "5a952820d9654fc227b5513c4eff91fe26a4df64c5a34098a2c507bd8faf5d70",
    "size": 17246
+  },
+  "assets/ui/dp_toycar.webp": {
+   "sha": "933d4ca2447db69e941d7386f0f317b95c36acfacdf9dccb1fe63c565ce43164",
+   "size": 10920
   },
   "assets/ui/dp_tp.webp": {
    "sha": "fc806a246902642992c71ca135c3aca34e1b1da318359f2423136e1af89a4e92",
@@ -2427,6 +2515,10 @@
    "sha": "4ce30887250add0f79ae966c1e624ce1e11f2a3954a4545f54ef06a2d3e23b9d",
    "size": 18980
   },
+  "assets/ui/mv_bench.webp": {
+   "sha": "699a160e0417e36df29d0461f6b95caaff81b2804ad95af0b339867c7a167855",
+   "size": 14702
+  },
   "assets/ui/mv_bg.webp": {
    "sha": "414c19bf33b94ef5938001254b83742fe6a2c1d88f858b1a6f321c89f253f462",
    "size": 128648
@@ -2451,6 +2543,10 @@
    "sha": "e649211ca26fbe634440eebad7449f775a44dead47fc1e95682c6110dce09207",
    "size": 6578
   },
+  "assets/ui/mv_boxstack.webp": {
+   "sha": "756e8274cf01fdba6ad9964513a4934900b5a0217b3816fc3ea160944a2dcf40",
+   "size": 21414
+  },
   "assets/ui/mv_cab.webp": {
    "sha": "9002114b28dde5cccdd33c081cbd127c8fd2b07b72a35565d6c2d99fde30a8c4",
    "size": 16744
@@ -2463,9 +2559,17 @@
    "sha": "2f59a33da03109b25e8653a12ad2d0708ce8fe172d1860becc0081b2f1d2fbe0",
    "size": 19178
   },
+  "assets/ui/mv_cattree.webp": {
+   "sha": "0efec925fb01eecabb8bc7862243f57ae0ac91bb2a103c485b8395cc9980452e",
+   "size": 32074
+  },
   "assets/ui/mv_chair.webp": {
    "sha": "0173e5966895c22337472a5f573084988474a56122297071e5a86ff7844a1ad9",
    "size": 7684
+  },
+  "assets/ui/mv_coatrack.webp": {
+   "sha": "6de58d1e36a61ddfd5ecea7ef2f3e480a2f1fc4ef42b2a1d82a1318b5730e6e0",
+   "size": 23316
   },
   "assets/ui/mv_couch.webp": {
    "sha": "f357c0c75e9541fe73fd06a77c62d15dfa87707aaf0bc1b1b9c5a8642e1d66bd",
@@ -2503,6 +2607,10 @@
    "sha": "b4215f5ea4e6ba322a89fcbf80d58eaec2fad44349eb7ab2970362b0491322b7",
    "size": 8418
   },
+  "assets/ui/mv_foldmattress.webp": {
+   "sha": "e4530c34c853c22276e6221cf236121b215fafd480730e131932a65f54e57a75",
+   "size": 16678
+  },
   "assets/ui/mv_fragile.webp": {
    "sha": "7c08e69396a6bc3dc8ae125e99afbd3b8f8ca53719b8362b1dbebc0af8b39ba6",
    "size": 17770
@@ -2519,6 +2627,10 @@
    "sha": "31cd6bbbbe74aeeb23eebc5ec259fa2f51e5694ca7b71ae2daab785d832722e8",
    "size": 22852
   },
+  "assets/ui/mv_ironing.webp": {
+   "sha": "e2733e316620c1cf2a930b52c0c1faad70ef4553c4d4868dfce534f9918d5832",
+   "size": 20340
+  },
   "assets/ui/mv_key.webp": {
    "sha": "f3159f3f1c65507266fd3503726123f9409bd2cde4c1bf68a46690f016157ba8",
    "size": 16332
@@ -2534,6 +2646,18 @@
   "assets/ui/mv_mattress.webp": {
    "sha": "169492e92fa46d04603cf15f8e047414b082daebed9034d3f5c65c2c1089183c",
    "size": 11394
+  },
+  "assets/ui/mv_microwave.webp": {
+   "sha": "e236177eef7aae5aa49509a4e1aa8f803d8c652a67ba07043157d61d1810ecc7",
+   "size": 13026
+  },
+  "assets/ui/mv_mirror.webp": {
+   "sha": "af9cc0fddaa8f025e17cd73cde78f2c6c5f0159cdae7d819e6e7fa3305ed9ed0",
+   "size": 10460
+  },
+  "assets/ui/mv_nightstand.webp": {
+   "sha": "d81150075088954d39a76777bdd902faca7e2e04fa51ea3fd29a61e9493e30f5",
+   "size": 16176
   },
   "assets/ui/mv_officechair.webp": {
    "sha": "dfb9d1d36d1390985d6eae6fe47fd864029ea18afd31fb37f1255e84d8c52593",
@@ -2563,6 +2687,10 @@
    "sha": "54694d3afbd8e73b478901f57f7ebb3c2a2de8057cb6899984b45fe04c909154",
    "size": 10046
   },
+  "assets/ui/mv_stroller.webp": {
+   "sha": "5ba0fc651106ce1a7fabe16272a8ff95c58768ca6777c77d1ddb6a5aaca641c3",
+   "size": 23940
+  },
   "assets/ui/mv_table.webp": {
    "sha": "b4c5563a622d2c929a6dd1fd4b5506f147c6d2992663a84dd101dec448ce35e4",
    "size": 5968
@@ -2586,6 +2714,10 @@
   "assets/ui/mv_tk_sdr.webp": {
    "sha": "e5839a6047288383d9c5f20781268965f8a4cf545752c7e5ee1c11842ada2eae",
    "size": 10490
+  },
+  "assets/ui/mv_toolbox.webp": {
+   "sha": "88a48c9054712f76541357dd8d7801e850e186a234604ce9069a2cf00b822eef",
+   "size": 15122
   },
   "assets/ui/mv_trailer.webp": {
    "sha": "43381a70f7ce240705898c85cd1643aa516239f6c1149794b56b89af2225b2b2",
@@ -2615,9 +2747,17 @@
    "sha": "3fcb3d691ed2cc72ee44a0d99b409b294ec91005283d329eb7e35381e04f0b86",
    "size": 21732
   },
+  "assets/ui/mv_tvstand.webp": {
+   "sha": "54307f5bf99a525328eef2d2e61d1e5186db7b565eeaf29098fe7f657aefe904",
+   "size": 15010
+  },
   "assets/ui/mv_washer.webp": {
    "sha": "146601a2dc07aabb5640b614d54f5ba60bb4cbdae7aa46fb4cd4e6dd13ce8dec",
    "size": 6034
+  },
+  "assets/ui/mv_wheelwell.webp": {
+   "sha": "01a97fb197cf1cbdae4f845cc7d2de9f4b99ee0d7fb041456171f2d158be88ec",
+   "size": 19854
   },
   "assets/ui/mv_xmasbox.webp": {
    "sha": "9c9de8973560d28a8477e9c2810f9c34c27f6e284124beb1c38798987e0468d6",
@@ -3448,8 +3588,8 @@
    "size": 52548
   },
   "index.html": {
-   "sha": "dc2a59b363a1f5e1acb7d7fd99c43ed544c1060296bfeed9689492aa3737db0d",
-   "size": 1740436
+   "sha": "d540eb1d6052553ac117c97d68be69da0e4b7dc56bde992fd82487bf17486db7",
+   "size": 1748878
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
