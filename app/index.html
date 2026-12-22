@@ -1403,6 +1403,42 @@ html{ background:var(--grain), var(--clay-band); }
   box-shadow:inset 0 -4px 8px rgba(90,60,80,.16), inset 0 3px 3px rgba(255,255,255,.65), 0 5px 10px rgba(0,0,0,.3); opacity:.92; }
 #film .film-skip:active{ transform:translateY(2px); }
 
+/* (v116) the story: a picture book. The whole picture shows, the words sit under it. */
+#tale{ position:fixed; inset:0; z-index:81; display:flex; align-items:center; justify-content:center; opacity:1; transition:opacity .4s;
+  background:var(--grain), radial-gradient(120% 80% at 50% 0%, #fff7ea, #f3e3cc 70%, #ead5b8); touch-action:manipulation; animation:tlIn .45s ease-out both; }
+#tale.gone{ opacity:0; pointer-events:none; }
+@keyframes tlIn{ from{ opacity:0; } to{ opacity:1; } }
+#tale .tl-col{ width:min(100vw, 480px, calc((100vh - 196px)*0.75 + 28px)); max-height:100vh; padding:calc(max(env(safe-area-inset-top,0px), var(--cut-top,0px)) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 12px); box-sizing:border-box;
+  display:flex; flex-direction:column; align-items:stretch; }
+#tale .tl-frame{ position:relative; width:100%; aspect-ratio:3/4; border-radius:26px 22px 28px 20px / 22px 28px 20px 26px; overflow:hidden; background:#2b2230;
+  box-shadow:0 0 0 5px #fffaf0, 0 0 0 6px rgba(120,90,50,.18), 0 12px 22px rgba(90,60,20,.28); cursor:pointer; }
+#tale .tl-pic{ position:absolute; inset:0; background:center/cover no-repeat; animation:tlFade .6s ease-out both, tlZoom 14s ease-out both; }
+#tale .tl-pic.still{ animation:tlFade .6s ease-out both; }
+#tale .tl-fx{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+#tale .tl-next.pop{ animation:tlBtn .4s cubic-bezier(.3,1.5,.5,1) both; }
+#tale .tl-next.last.pop{ animation:tlBtn .4s cubic-bezier(.3,1.5,.5,1) both, tlPulse 1.5s .5s ease-in-out infinite; }
+@keyframes tlBtn{ from{ transform:scale(.9); opacity:.4; } to{ transform:none; opacity:1; } }
+@keyframes tlPulse{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.045); } }
+#tale .tl-dots i{ transition:transform .3s cubic-bezier(.3,1.6,.5,1), background .3s; }
+@keyframes tlFade{ from{ opacity:0; } to{ opacity:1; } }
+@keyframes tlZoom{ from{ transform:scale(1); } to{ transform:scale(1.09); } }
+#tale .tl-panel{ display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px 4px 0; }
+#tale .tl-cap{ margin:0; min-height:66px; display:flex; align-items:center; justify-content:center; text-align:center; font:600 15.5px/1.42 "Poppins Text","Poppins",sans-serif; color:#4a3428; opacity:0; }
+#tale .tl-cap.in{ animation:tlCap .5s .12s ease-out both; }
+@keyframes tlCap{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
+#tale .tl-dots{ display:flex; gap:7px; }
+#tale .tl-dots i{ width:8px; height:8px; border-radius:50%; background:#dcc7a6; box-shadow:inset 0 1px 1px rgba(90,60,20,.2); }
+#tale .tl-dots i.on{ background:var(--cone,#f08a3c); transform:scale(1.25); }
+#tale .tl-next{ width:min(100%, 250px); margin-top:2px; font-family:"Fredoka","Poppins Text",sans-serif; }
+#tale .tl-skip{ position:absolute; top:calc(max(env(safe-area-inset-top,0px), var(--cut-top,0px)) + 22px); right:max(24px, calc(50vw - 216px)); border:0; border-radius:18px 15px 19px 14px / 15px 19px 14px 18px;
+  padding:8px 16px; font:700 14px "Poppins Text","Poppins",sans-serif; color:var(--pp-ink,#3b3550); cursor:pointer;
+  background:var(--grain), radial-gradient(130% 120% at 24% 8%, rgba(255,255,255,.55), rgba(255,255,255,0) 58%), #fbf0e6;
+  box-shadow:inset 0 -4px 8px rgba(90,60,80,.16), inset 0 3px 3px rgba(255,255,255,.65), 0 5px 10px rgba(0,0,0,.3); opacity:.94; }
+#tale .tl-skip[hidden]{ display:none; }
+#tale .tl-skip:active{ transform:translateY(2px); }
+@media (max-height:700px){ #tale .tl-cap{ font-size:14px; min-height:60px; } #tale .tl-panel{ gap:6px; padding-top:10px; } }
+@media (prefers-reduced-motion:reduce){ #tale .tl-pic{ animation:tlFade .3s both; } }
+
 /* (v82) Taste of Montréal: the postcard's button and the album */
 #film .film-go{ position:absolute; left:50%; bottom:calc(env(safe-area-inset-bottom,0px) + 30px); transform:translateX(-50%); border:0;
   border-radius:22px 18px 23px 17px / 18px 23px 17px 22px; padding:13px 30px; font:700 17px "Poppins Text",sans-serif; color:#3a2a20;
@@ -1504,7 +1540,7 @@ html{ background:var(--grain), var(--clay-band); }
 .rs h2{ margin-bottom:2px; }
 .rs-name{ margin:2px 0 0; text-align:center; font:600 18px "Fredoka","Poppins Text",sans-serif; color:var(--pp-ink, #3a2a4a); }
 .rs-name span{ font:700 12px "Poppins Text",sans-serif; color:#9a8a7a; margin-left:4px; }
-.rs-cv{ display:block; width:auto; max-width:100%; height:auto; max-height:calc(100vh - 452px); min-height:120px; aspect-ratio:640/560; margin:2px auto 0; }
+.rs-cv{ display:block; width:auto; max-width:100%; height:auto; max-height:calc(100vh - 512px); min-height:120px; aspect-ratio:640/560; margin:2px auto 0; }
 .rs-steps{ display:flex; justify-content:center; gap:8px; margin:2px 0 4px; }
 .rs-steps b{ width:34px; height:10px; border-radius:6px; background:#e6dccd; box-shadow:inset 0 2px 2px rgba(90,60,30,.18); }
 .rs-steps b.on{ background:linear-gradient(#9fe39a, #5cbf58); box-shadow:0 1px 0 #3f8f3c; }
@@ -1653,10 +1689,10 @@ html{ background:var(--grain), var(--clay-band); }
 .rt .nw.tg.med{ background-image:url(assets/ui/tg_med.webp); color:#5a4300; text-shadow:none; }
 .rt .nw.tg.hard{ background-image:url(assets/ui/tg_hard.webp); }
 .rt .nw.tg.wall{ background-image:url(assets/ui/tg_wall.webp); }
-.gb{ display:inline-block; position:relative; width:21px; height:27px; margin:-8px 6px -8px 0; vertical-align:-6px; background:center/contain no-repeat; font-style:normal; }
-.gb b{ position:absolute; left:0; right:0; top:3.5px; text-align:center; font:700 11px/1 "Fredoka","Poppins Text",sans-serif; color:#fff; text-shadow:0 1px 1px rgba(0,0,0,.45); }
+.gb{ display:inline-block; position:relative; width:21px; height:27px; margin:-8px 6px -8px 0; vertical-align:-4px; background:center/contain no-repeat; font-style:normal; }
+.gb b{ position:absolute; left:0; right:0; top:5.3px; text-align:center; font:700 11px/1 "Fredoka","Poppins Text",sans-serif; color:#fff; text-shadow:0 1px 1px rgba(0,0,0,.45); }
 .gb.dip{ position:absolute; right:8%; bottom:2%; width:64px; height:84px; margin:0; animation:gbPop .5s .35s cubic-bezier(.2,1.5,.4,1) both; }
-.gb.dip b{ top:13px; font-size:30px; }
+.gb.dip b{ top:17.5px; font-size:30px; }
 @keyframes gbPop{ from{ transform:scale(0) rotate(-20deg); } to{ transform:scale(1) rotate(8deg); } }
 .sc-note{ color:#8a5a00; }
 .rwc.scr .small{ margin:4px 0; }
@@ -1674,6 +1710,65 @@ html{ background:var(--grain), var(--clay-band); }
 @keyframes scCurl{ from{ transform:translate(0,0) rotate(0); opacity:1; } to{ transform:translate(var(--dx, 0), 90px) rotate(160deg); opacity:0; } }
 .sc-every{ opacity:.8; }
 #scOk[hidden], #scShow[hidden]{ display:none !important; }
+/* (v116) the keeper's bubble on the Restore card, and the story pages at the end of a landmark */
+.rs-say{ display:flex; align-items:center; gap:8px; text-align:left; margin:2px 0 6px; padding:5px 10px 5px 5px; min-height:50px; background:rgba(255,255,255,.62); border-radius:16px; box-shadow:0 1px 0 rgba(120,90,50,.18) inset, 0 2px 0 rgba(120,90,50,.12); }
+.rs-face{ flex:none; width:42px; height:42px; border-radius:50%; background:#ffe9c9 center 20%/auto 150% no-repeat; box-shadow:0 0 0 2px #fff, 0 2px 4px rgba(90,60,20,.25); }
+.rs-say.cone .rs-face, .rs-face[style*="tc_"]{ background-size:auto 118%; background-position:center 8%; }
+.rs-say p{ margin:0; font:600 11.5px/1.32 "Poppins Text",sans-serif; color:var(--pp-ink, #4a3b5c); }
+.rs-say p b{ display:block; font:700 10px/1.3 "Poppins Text",sans-serif; letter-spacing:.2px; color:#a0702f; text-transform:none; }
+.rs-big{ width:150px; height:150px; margin:6px auto 4px; border-radius:50%; background:#ffe9c9 center 15%/auto 135% no-repeat; box-shadow:0 0 0 4px #fff, 0 6px 14px rgba(90,60,20,.25); }
+.rs-big[style*="tc_"]{ background-size:auto 105%; background-position:center 30%; }
+.rs-who{ margin:6px 0 2px; font:700 12px/1.3 "Poppins Text",sans-serif; color:#a0702f; }
+.rs-line{ margin:0 6px 12px; font:600 15px/1.4 "Poppins Text",sans-serif; color:var(--pp-ink, #4a3b5c); min-height:64px; }
+@media (max-height:720px){ .rs-strip{ display:none; } }
+.rs-chips{ display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px; margin:0 0 8px; }
+.rs-chips .rs-have{ margin:0 4px 0 0; }
+.rs-chipb{ position:relative; border:0; padding:5px 11px 6px; border-radius:14px; background:#fff3d6; color:#7a5a16; font:700 11px/1 "Poppins Text",sans-serif; box-shadow:0 2px 0 #e2c88c, 0 0 0 1px rgba(160,120,40,.18) inset; }
+.rs-chipb b{ position:absolute; top:-3px; right:-3px; width:9px; height:9px; border-radius:50%; background:#ef6a4a; box-shadow:0 0 0 2px #fff; }
+.rs-th.done{ cursor:pointer; }
+.rs-th.full{ outline:2px solid #e9b83a; outline-offset:1px; }
+.rs-big.keep{ border-radius:24px; background-size:74% auto; background-position:center; background-color:#fff6e0; }
+/* (v116) small life on the Restore screens: the keeper breathes, the bubble and the choices pop in, a keepsake rocks and shines */
+@keyframes rsBob{ 0%,100%{ transform:translateY(0) rotate(-1.5deg); } 50%{ transform:translateY(-1.5px) rotate(1.5deg); } }
+@keyframes rsPopIn{ from{ transform:scale(.6); opacity:0; } to{ transform:none; opacity:1; } }
+@keyframes rsUp{ from{ transform:translateY(8px); opacity:0; } to{ transform:none; opacity:1; } }
+@keyframes rsFloat{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-4px); } }
+@keyframes rsRock{ 0%,100%{ transform:rotate(-3deg) scale(1); box-shadow:0 0 0 4px #fff, 0 6px 14px rgba(90,60,20,.25), 0 0 0 0 rgba(246,200,90,.0); } 50%{ transform:rotate(3deg) scale(1.04); box-shadow:0 0 0 4px #fff, 0 6px 14px rgba(90,60,20,.25), 0 0 26px 8px rgba(246,200,90,.55); } }
+@keyframes rsDot{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.35); } }
+@keyframes rsRing{ 0%,100%{ box-shadow:0 0 0 3px #f5a04a, 0 2px 0 #d9c7a2; } 50%{ box-shadow:0 0 0 5px rgba(245,160,74,.55), 0 2px 0 #d9c7a2; } }
+.rs-say{ animation:rsUp .32s ease-out both; }
+.rs-face{ animation:rsBob 3.4s ease-in-out infinite; }
+.rs-story .rs-big{ animation:rsPopIn .45s cubic-bezier(.3,1.5,.5,1) both, rsFloat 3.2s .5s ease-in-out infinite; }
+.rs-story .rs-big.keep{ animation:rsPopIn .5s cubic-bezier(.3,1.6,.5,1) both, rsRock 2.8s .5s ease-in-out infinite; }
+.rs-story .rs-who{ animation:rsUp .35s .15s ease-out both; }
+.rs-story .rs-line{ animation:rsUp .4s .25s ease-out both; }
+.rs-chipb b{ animation:rsDot 1.3s ease-in-out infinite; }
+.dc-spot.on{ animation:rsRing 1.4s ease-in-out infinite; }
+.dc-opt{ animation:rsPopIn .3s cubic-bezier(.3,1.5,.5,1) both; }
+.dc-opt:nth-child(2){ animation-delay:60ms; } .dc-opt:nth-child(3){ animation-delay:120ms; }
+.dc-opt:active{ transform:scale(.94); }
+.ks{ animation:rsPopIn .36s cubic-bezier(.3,1.5,.5,1) both; } .ks:nth-child(1){ animation-delay:68ms; } .ks:nth-child(2){ animation-delay:106ms; } .ks:nth-child(3){ animation-delay:144ms; } .ks:nth-child(4){ animation-delay:182ms; } .ks:nth-child(5){ animation-delay:220ms; } .ks:nth-child(6){ animation-delay:258ms; } .ks:nth-child(7){ animation-delay:296ms; } .ks:nth-child(8){ animation-delay:334ms; } .ks:nth-child(9){ animation-delay:372ms; } .ks:nth-child(10){ animation-delay:410ms; } .ks:nth-child(11){ animation-delay:448ms; } .ks:nth-child(12){ animation-delay:486ms; } .ks:nth-child(13){ animation-delay:524ms; } .ks:nth-child(14){ animation-delay:562ms; } .ks:nth-child(15){ animation-delay:600ms; } .ks:nth-child(16){ animation-delay:638ms; } 
+.dc-nav{ display:flex; align-items:center; justify-content:center; gap:8px; }
+.dc-arr{ border:0; width:28px; height:28px; border-radius:50%; background:#fff3d6; color:#7a5a16; font:700 18px/1 "Fredoka","Poppins Text",sans-serif; box-shadow:0 2px 0 #e2c88c; padding:0 0 3px; }
+.dc-spots{ display:flex; justify-content:center; gap:8px; margin:2px 0 6px; }
+.dc-spot{ width:40px; height:40px; border-radius:50%; border:0; padding:0; background:#f2e6cf; box-shadow:0 2px 0 #d9c7a2; }
+.dc-spot i, .dc-opt i{ display:block; width:100%; height:100%; background:center/70% 70% no-repeat; background-size:contain; background-origin:content-box; padding:6px; box-sizing:border-box; }
+.dc-spot:not(.got) i{ filter:grayscale(1) opacity(.45); }
+.dc-spot[disabled]{ opacity:.45; }
+.dc-spot.on{ box-shadow:0 0 0 3px #f5a04a, 0 2px 0 #d9c7a2; background:#fff6e0; }
+.dc-what{ margin:0 0 4px; font:700 11px/1.2 "Poppins Text",sans-serif; color:#a0702f; text-transform:uppercase; letter-spacing:.6px; }
+.dc-opts{ display:flex; justify-content:center; gap:10px; margin:0 0 10px; }
+.dc-opt{ width:72px; height:72px; border-radius:18px; border:0; padding:0; background:#fffaf0; box-shadow:0 3px 0 #dcc9a4, 0 0 0 1px rgba(160,120,40,.15) inset; }
+.dc-opt.on{ box-shadow:0 0 0 3px #62b98a, 0 3px 0 #dcc9a4; background:#eefaf1; }
+.rs-dec .rs-cv{ max-height:calc(100vh - 560px); }
+@media (max-height:720px){ .dc-what{ display:none; } .dc-opt{ width:56px; height:56px; border-radius:14px; } .dc-spot{ width:34px; height:34px; } .rs-dec .rs-cv{ max-height:calc(100vh - 500px); min-height:110px; } .dc-opts{ margin-bottom:6px; } }
+.ks-grid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:8px 6px; margin:6px 0 12px; }
+.ks{ display:flex; flex-direction:column; align-items:center; gap:2px; }
+.ks i{ width:54px; height:54px; border-radius:16px; background:#f2e6cf center/72% auto no-repeat; filter:brightness(0) opacity(.16); }
+.ks.got i{ filter:none; background-color:#fff6e0; box-shadow:0 2px 0 #e2c88c; }
+.ks small{ font:600 9.5px/1.15 "Poppins Text",sans-serif; color:#7a6a8a; text-align:center; min-height:22px; }
+
+
 
 </style>
 <script src="lib/three.min.js"></script>
@@ -3744,7 +3839,7 @@ window.Core = (function(){
       symbolsSub:'Adds a shape to every colour, for colour blindness',
       howTo:'How to play', howToSub:'The seven games, in a few words',
       film:'Watch the opening film', filmSub:'Montréal’s best food, in clay',
-      album:'Taste of Montréal', albumSub:'The dishes you have earned, one per chapter',
+      taleRow:'The story', taleSub:'How Ti‑Cône came to reopen Montréal', album:'Taste of Montréal', albumSub:'The dishes you have earned, one per chapter',
       dishNew:'A new dish for your album!', dishChapter:'Finish chapter {n} to taste it', dishGo:'Yum, continue', albumDone:'Done',
       feedback:'Send feedback', feedbackSub:'Tell us what to fix or add', hardSplashSub:'Take your time. You can do it!', wall:'Wall level', wallShort:'Wall', exam:'Exam', examShort:'Exam', easyShort:'Easy', medShort:'Medium', gradeN:'Grade {n}', gradeDone:'{g} done!', gradeNote:'Welcome to {g}!', gradAll:'You graduated!', gradAllNote:'All eight grades done. Montréal is proud of you!', scTitle:'Surprise card', scRub:'Rub the silver to find your prize', scEvery:'Every card wins 30 to 200 coins.', scReveal:'Show me', scCollect:'Collect', scWon:'You won {n} coins!', scEarned:'You earned a surprise card!', shareBtn:'Share my 3 stars', shareDare:'Can you beat me?', shareText:'I got 3 stars on level {n} of Détour!, a Montréal puzzle game. Can you beat me?', shareNo:'Sharing is not available here', wDone:'Nice playing today!', wGift:'Your daily gift is ready!', wLate:'Save your {n}-day streak. Play one level!', wLateS:'Play one level before the day ends!', wSleep:'Ti-Cône fell asleep. Wake him up!', widgetRow:'Home screen widget', widgetSub:'Ti-Cône, your streak and your stars on your home screen', remindStreak:'Your {n}-day streak is waiting. Play one level to keep it!', fbAsk:'What is it about?', fbBug:'Something is broken', fbIdea:'I have an idea', fbHard:'A level is too hard', fbLove:'I love this!', fbHint:'Write a few words here…', fbSend:'Send', fbEmpty:'Write a few words first', fbThanks:'Thank you!', fbThanksSub:'Your message is on its way. We read every one.', remindMedal:'A medal is waiting for you at the {f}!', remindClose:'Only {n} more wins to your next {f} medal!', remindEnds:'The {f} ends on Sunday. Come and grab a medal!',
       levelSel:'Level select', levelSelSub:'Jump to any level to try it',
@@ -3916,7 +4011,7 @@ window.Core = (function(){
       symbolsSub:'Ajoute une forme à chaque couleur, pour les daltoniens',
       howTo:'Comment jouer', howToSub:'Les sept jeux, en quelques mots',
       film:'Revoir le film d’ouverture', filmSub:'Le meilleur de la bouffe de Montréal, en pâte à modeler',
-      album:'Saveurs de Montréal', albumSub:'Les plats que tu as gagnés, un par chapitre',
+      taleRow:'L’histoire', taleSub:'Comment Ti‑Cône a rouvert Montréal', album:'Saveurs de Montréal', albumSub:'Les plats que tu as gagnés, un par chapitre',
       dishNew:'Un nouveau plat pour ton album!', dishChapter:'Termine le chapitre {n} pour y goûter', dishGo:'Miam, on continue', albumDone:'Terminé',
       feedback:'Envoyer un commentaire', feedbackSub:'Dis-nous quoi corriger ou ajouter', hardSplashSub:'Prends ton temps. Tu es capable!', wall:'Niveau mur', wallShort:'Mur', exam:'Examen', examShort:'Examen', easyShort:'Facile', medShort:'Moyen', gradeN:'{n}e année', gradeDone:'{g} réussie!', gradeNote:'Bienvenue en {g}!', gradAll:'Diplôme obtenu!', gradAllNote:'Les huit années sont réussies. Montréal est fière de toi!', scTitle:'Carte-surprise', scRub:'Frotte l’argent pour trouver ton prix', scEvery:'Chaque carte gagne de 30 à 200 pièces.', scReveal:'Montre-moi', scCollect:'Récupérer', scWon:'Tu as gagné {n} pièces!', scEarned:'Tu as gagné une carte-surprise!', shareBtn:'Partager mes 3 étoiles', shareDare:'Peux-tu me battre?', shareText:'J’ai eu 3 étoiles au niveau {n} de Détour!, un casse-tête montréalais. Peux-tu me battre?', shareNo:'Le partage n’est pas disponible ici', wDone:'Belle partie aujourd’hui!', wGift:'Ton cadeau du jour est prêt!', wLate:'Sauve ta série de {n} jours. Joue un niveau!', wLateS:'Joue un niveau avant la fin de la journée!', wSleep:'Ti-Cône s’est endormi. Réveille-le!', widgetRow:'Widget d’écran d’accueil', widgetSub:'Ti-Cône, ta série et tes étoiles sur ton écran d’accueil', remindStreak:'Ta série de {n} jours t’attend. Joue un niveau pour la garder!', fbAsk:'C’est à propos de quoi?', fbBug:'Quelque chose est brisé', fbIdea:'J’ai une idée', fbHard:'Un niveau est trop dur', fbLove:'J’adore!', fbHint:'Écris quelques mots ici…', fbSend:'Envoyer', fbEmpty:'Écris d’abord quelques mots', fbThanks:'Merci!', fbThanksSub:'Ton message est en route. On les lit tous.', remindMedal:'Une médaille t’attend : {f}!', remindClose:'Encore {n} victoires pour ta prochaine médaille ({f})!', remindEnds:'{f} : ça finit dimanche. Viens chercher une médaille!',
       levelSel:'Choisir un niveau', levelSelSub:'Saute à n’importe quel niveau pour l’essayer',
@@ -3953,7 +4048,9 @@ window.Core = (function(){
     // and whether the opening film has played
     fails:{}, mapSeen:0, filmSeen:0,
     // (v82) the Taste of Montréal album: how many dishes have been revealed, and whether an older save was set up
-    dishes:0, dishInit:0, fps:0, restore:{done:0, spent:0}, rs:null
+    dishes:0, dishInit:0, fps:0, restore:{done:0, spent:0}, rs:null,
+    // (v116) kept across restarts: surprise cards and a diploma still waiting to be shown (v115 lost them if the app closed first), and which parts of the story were seen
+    scratch:0, dipl:0, tale:{}
   };
   /* The save lives in this browser's (or the app's) local storage. A second
      copy, the last one that loaded cleanly, is kept beside it: if the main
@@ -22956,6 +23053,257 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
 })();
 </script>
 <script>
+/* The story (v116): "The Big Detour". Six clay pictures painted by Don. Four open the game the first time it
+   starts (the city closes, one cone is left behind, the Captain gives him his first star, the plan); two close
+   it when the last landmark is restored (the Grand Reopening, and the city thanking Ti-Cône).
+   A picture book, not a film: the player turns each page, and can skip. It plays again from Settings.
+
+   window.DetourTale.play('open' | 'end' | 'all', done) */
+(function(){
+  'use strict';
+  var C = window.Core;
+  var TI = 'Ti\u2011Cône';
+  var PAGES = {
+    open:[
+      {img:'tale_o1', at:'50% 40%', fx:[{t:'dust', n:26}],
+       en:'One spring, the orange signs arrived. Street by street, Montréal closed.',
+       fr:'Un printemps, les panneaux orange sont arrivés. Rue après rue, Montréal a fermé.'},
+      {img:'tale_o2', at:'60% 35%', fx:[{t:'glow', x:.226, y:.262, r:.30, c:'255,196,110', a:.42, flick:1}, {t:'glow', x:.735, y:.497, r:.07, c:'255,196,110', a:.4, flick:1}, {t:'dust', n:10}],
+       en:'Then the crews moved on. They forgot one small cone. ' + TI + ' had nowhere to go, so he looked up.',
+       fr:'Puis les équipes sont parties. Elles ont oublié un petit cône. ' + TI + ' n’avait nulle part où aller, alors il a levé les yeux.'},
+      {img:'tale_o3', at:'45% 50%', fx:[{t:'glow', x:.414, y:.482, r:.20, c:'255,226,120', a:.5}, {t:'spark', pts:[[.36,.44],[.47,.43],[.41,.54],[.33,.5],[.49,.5],[.42,.41]], r:.022}],
+       en:'“You want to help?” said Captain Émile. “Start here. Every job well done earns you a star.”',
+       fr:'« Tu veux aider? a dit le capitaine Émile. Commence ici. Chaque travail bien fait te vaut une étoile. »'},
+      {img:'tale_o4', at:'55% 60%', fx:[{t:'glow', x:.243, y:.565, r:.13, c:'255,210,120', a:.45}, {t:'spark', pts:[[.685,.845],[.385,.928],[.742,.925],[.95,.668],[.93,.51],[.655,.885],[.253,.928]], r:.02}],
+       en:'A whole city to bring back, one place at a time. Ready, ' + TI + '?',
+       fr:'Toute une ville à faire revivre, un lieu à la fois. Prêt, ' + TI + '?'}
+    ],
+    end:[
+      {img:'tale_e1', at:'62% 35%', fx:[{t:'fire', pts:[[.585,.21,.17,'255,214,130'],[.77,.125,.13,'150,190,255'],[.765,.262,.13,'255,120,110'],[.55,.32,.09,'255,170,120']]}, {t:'spark', pts:[[.07,.38],[.2,.405],[.33,.43],[.45,.46],[.6,.47],[.72,.455],[.85,.44],[.93,.41],[.4,.5],[.66,.5]], r:.014}],
+       en:'The last barrier came down. That night, the whole city came out.',
+       fr:'La dernière barrière est tombée. Ce soir-là, toute la ville est sortie.'},
+      {img:'tale_e2', at:'50% 55%', fx:[{t:'fire', pts:[[.19,.17,.15,'255,220,130'],[.465,.205,.12,'255,120,110'],[.62,.105,.11,'255,130,120'],[.85,.14,.11,'140,180,255'],[.895,.29,.07,'255,214,130'],[.36,.08,.07,'255,220,130']]}, {t:'confetti', n:30}],
+       en:'“To ' + TI + '!” The little cone everyone forgot had reopened Montréal.',
+       fr:'« À ' + TI + '! » Le petit cône que tout le monde avait oublié venait de rouvrir Montréal.'}
+    ]
+  };
+  var TX = {en:{next:'Next', go:'Let’s go!', done:'Continue', skip:'Skip'}, fr:{next:'Suivant', go:'C’est parti!', done:'Continuer', skip:'Passer'}};
+  function lang(){ return C.save.lang === 'fr' ? 'fr' : 'en'; }
+  function src(n){ return 'assets/ui/' + n + '.webp'; }
+  function seen(which){ return !!(C.save.tale && C.save.tale[which]); }
+  function mark(which){ if(!C.save.tale || typeof C.save.tale !== 'object') C.save.tale = {}; C.save.tale[which] = 1; C.persist(); }
+  function preload(which){ (which === 'all' ? PAGES.open.concat(PAGES.end) : PAGES[which] || []).forEach(function(p){ var im = new Image(); im.src = src(p.img); }); }
+
+  /* (v116) every page is alive: dust in the closed street, the lamp flickers, the star glows, fireworks burst again,
+     confetti falls. Drawn on a small canvas inside the picture, so it zooms with it. Off in calm mode. */
+  var still = function(){ return !!C.save.calm || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); };
+  var CONF = ['#f08a3c', '#f6d77a', '#62b98a', '#7fb2e8', '#ef6a4a', '#c79be0'];
+  function rnd(i, j){ var v = Math.sin(i*127.1 + j*311.7)*43758.5453; return v - Math.floor(v); }
+  function star4(c, x, y, r){ c.beginPath(); for(var i = 0; i < 8; i++){ var a = i*Math.PI/4, q = i % 2 ? r*0.28 : r; c.lineTo(x + Math.cos(a)*q, y + Math.sin(a)*q); } c.closePath(); c.fill(); }
+  function drawFx(c, W, H, fx, t){
+    c.clearRect(0, 0, W, H);
+    fx.forEach(function(f, fi){
+      var i, u, x, y, a;
+      if(f.t === 'glow'){
+        a = f.a*(0.72 + 0.28*Math.sin(t*2.1 + fi)); if(f.flick) a *= 0.86 + 0.14*Math.sin(t*13.7)*Math.sin(t*5.3 + 1);
+        var g = c.createRadialGradient(f.x*W, f.y*H, 0, f.x*W, f.y*H, f.r*W*(1 + 0.05*Math.sin(t*1.6)));
+        g.addColorStop(0, 'rgba(' + f.c + ',' + a.toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + f.c + ',0)');
+        c.globalCompositeOperation = 'lighter'; c.fillStyle = g; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'source-over';
+      } else if(f.t === 'spark'){
+        c.globalCompositeOperation = 'lighter'; c.fillStyle = '#fff6d0';
+        f.pts.forEach(function(p, j){ u = (t*0.55 + rnd(j, fi + 3)) % 1; a = Math.sin(Math.PI*u); a = a*a*a; if(a < 0.03) return; c.globalAlpha = a*0.95; star4(c, p[0]*W, p[1]*H, f.r*W*(0.5 + a)); });
+        c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+      } else if(f.t === 'fire'){
+        c.globalCompositeOperation = 'lighter';
+        f.pts.forEach(function(p, j){
+          u = (t/2.6 + rnd(j, 9)) % 1; if(u > 0.8) return; u /= 0.8;
+          var e = 1 - Math.pow(1 - u, 3), R = p[2]*W*(0.25 + 0.85*e); a = (1 - u)*(1 - u);
+          c.fillStyle = 'rgba(' + p[3] + ',' + (a*0.9).toFixed(3) + ')';
+          for(i = 0; i < 34; i++){ var an = i/34*Math.PI*2 + j + rnd(i, j + 5)*0.3, rr = R*(0.38 + 0.62*rnd(i, j)); c.beginPath(); c.arc(p[0]*W + Math.cos(an)*rr, p[1]*H + Math.sin(an)*rr + e*e*W*0.02, Math.max(0.6, W*0.006*(1 - u*0.6)), 0, 6.3); c.fill(); }
+          if(u < 0.25){ var g2 = c.createRadialGradient(p[0]*W, p[1]*H, 0, p[0]*W, p[1]*H, p[2]*W*0.9); g2.addColorStop(0, 'rgba(' + p[3] + ',' + ((0.25 - u)*1.5).toFixed(3) + ')'); g2.addColorStop(1, 'rgba(' + p[3] + ',0)'); c.fillStyle = g2; c.fillRect(0, 0, W, H); }
+        });
+        c.globalCompositeOperation = 'source-over';
+      } else if(f.t === 'dust'){
+        c.fillStyle = '#ffffff';
+        for(i = 0; i < f.n; i++){ u = (t*(0.018 + 0.02*rnd(i, 1)) + rnd(i, 2)) % 1; x = (rnd(i, 3) + 0.04*Math.sin(t*0.5 + i))*W; y = u*H; c.globalAlpha = 0.34*Math.sin(Math.PI*u)*(0.5 + 0.5*rnd(i, 4)); c.beginPath(); c.arc(x, y, W*(0.0025 + 0.004*rnd(i, 5)), 0, 6.3); c.fill(); }
+        c.globalAlpha = 1;
+      } else if(f.t === 'confetti'){
+        for(i = 0; i < f.n; i++){
+          u = (t*(0.09 + 0.07*rnd(i, 1)) + rnd(i, 2)) % 1; x = (rnd(i, 3) + 0.05*Math.sin(t*1.3 + i*2.1))*W; y = (u*1.1 - 0.05)*H;
+          c.save(); c.translate(x, y); c.rotate(t*(1.5 + 2*rnd(i, 6)) + i); c.scale(1, Math.cos(t*3 + i)); c.fillStyle = CONF[i % CONF.length]; c.globalAlpha = 0.9;
+          var w = W*0.018; c.fillRect(-w/2, -w*0.32, w, w*0.64); c.restore();
+        }
+      }
+    });
+  }
+  var fxRaf = 0;
+  function runFx(pic, fx){
+    cancelAnimationFrame(fxRaf); if(!fx || still()) return;
+    var cv = document.createElement('canvas'); cv.className = 'tl-fx'; pic.appendChild(cv);
+    var r = pic.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1), W = Math.max(60, Math.round(pic.offsetWidth || r.width)), H = Math.round(W*4/3);
+    cv.width = Math.round(W*d); cv.height = Math.round(H*d); var c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0);
+    var t0 = performance.now();
+    (function step(now){ if(!root || !cv.isConnected) return; drawFx(c, W, H, fx, ((now || performance.now()) - t0)/1000 + 0.4); fxRaf = requestAnimationFrame(step); })();
+  }
+
+  var root = null, onDone = null, list = null, k = 0, kind = '', busy = false;
+  function finish(){
+    if(!root) return;
+    var r = root, d = onDone; root = null; onDone = null;
+    if(kind === 'open' || kind === 'all') mark('open'); if(kind === 'end') mark('end');
+    cancelAnimationFrame(fxRaf); r.classList.add('gone'); setTimeout(function(){ if(r.parentNode) r.parentNode.removeChild(r); }, 420);
+    if(d) d();
+  }
+  function page(first){
+    var p = list[k], T = TX[lang()], last = k === list.length - 1;
+    var pic = document.createElement('div'); pic.className = 'tl-pic' + (C.save.calm ? ' still' : ''); pic.style.backgroundImage = 'url(' + src(p.img) + ')'; pic.style.transformOrigin = p.at;
+    var fr = root.querySelector('.tl-frame'), old = fr.querySelectorAll('.tl-pic');
+    fr.appendChild(pic); runFx(pic, p.fx);
+    Array.prototype.forEach.call(old, function(o){ setTimeout(function(){ if(o.parentNode) o.parentNode.removeChild(o); }, 700); });
+    var cap = root.querySelector('.tl-cap'); cap.classList.remove('in'); void cap.offsetWidth; cap.textContent = p[lang()]; cap.classList.add('in');
+    root.querySelector('.tl-dots').innerHTML = list.map(function(_, i){ return '<i' + (i === k ? ' class="on"' : '') + '></i>'; }).join('');
+    var nb = root.querySelector('.tl-next'); nb.classList.toggle('last', last); nb.classList.remove('pop'); void nb.offsetWidth; nb.classList.add('pop');
+    nb.textContent = last ? (kind === 'end' ? T.done : kind === 'all' && list.length > PAGES.open.length ? T.done : T.go) : T.next;
+    root.querySelector('.tl-skip').hidden = last;
+    if(!first && C.snd) C.snd('ui_whoosh', .12, 1.2);
+    if(kind !== 'open' && p.img === 'tale_e1'){ if(C.sfx.win) C.sfx.win(); if(C.haptic) C.haptic([20, 40, 30]); }
+    if(p.img === 'tale_o3' && C.sfx.star) C.sfx.star(2);
+  }
+  function next(){
+    if(!root || busy) return;
+    busy = true; setTimeout(function(){ busy = false; }, 320);           // a double tap does not skip a page
+    if(C.sfx.tap) C.sfx.tap(); if(C.haptic) C.haptic(8);
+    if(k >= list.length - 1){ finish(); return; }
+    k++; page(false);
+  }
+  function play(which, done){
+    if(root) return;
+    kind = which; list = which === 'all' ? PAGES.open.concat(PAGES.end) : PAGES[which]; if(!list){ if(done) done(); return; }
+    k = 0; onDone = done || null; busy = false;
+    root = document.createElement('div'); root.id = 'tale'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Détour!');
+    root.innerHTML = '<div class="tl-col"><div class="tl-frame"></div><div class="tl-panel"><p class="tl-cap" aria-live="polite"></p><div class="tl-dots" aria-hidden="true"></div>' +
+      '<button class="btn tl-next" type="button"></button></div></div><button class="tl-skip" type="button">' + TX[lang()].skip + '</button>';
+    document.body.appendChild(root);
+    root.querySelector('.tl-next').addEventListener('click', next);
+    root.querySelector('.tl-frame').addEventListener('click', next);
+    root.querySelector('.tl-skip').addEventListener('click', function(e){ e.stopPropagation(); if(C.sfx.tap) C.sfx.tap(); finish(); });
+    root.addEventListener('pointerdown', function(){ if(C.ensureAudio) C.ensureAudio(); });
+    page(true);
+  }
+  window.DetourTale = {play:play, playing:function(){ return !!root; }, skip:finish, seen:seen, preload:preload, pages:function(w){ return PAGES[w].length; }};
+})();
+</script>
+<script>
+/* =========================================================================
+   (v116) The neighbours of Restore Montréal. Every landmark has a keeper who
+   asks for help, says something after each of the five steps, and hands the
+   last word to Ti-Cône when the place is alive again. Lines are short on
+   purpose: they sit in a small bubble on the Restore card.
+   who: the keeper's name and trade; ask: before the first step; r: after
+   steps 1 to 5; ti: Ti-Cône's answer at the end.
+   ========================================================================= */
+window.RestoreStory = {
+  clock:{who:{en:'Captain Émile, clock keeper', fr:'Capitaine Émile, gardien de l’horloge'},
+    en:{ask:'This clock told every sailor when to come home. Now it tells nothing. Help me wake it up?',
+        r:['I can see the door again! I had forgotten it was blue.', 'The stairs hold. I climbed all 192 steps. My knees complained, my heart did not.', 'White as a sail! The gulls think it is new.', 'Flags on the quay. Now it looks like a day the boats come in.', 'Listen... tick, tock. The whole port is on time again.'],
+        ti:'Right on time, Captain! Who is next?'},
+    fr:{ask:'Cette horloge disait à chaque marin quand rentrer. Aujourd’hui, elle ne dit plus rien. Tu m’aides à la réveiller?',
+        r:['Je revois la porte! J’avais oublié qu’elle était bleue.', 'L’escalier tient bon. J’ai monté les 192 marches. Mes genoux ont râlé, pas mon cœur.', 'Blanche comme une voile! Les goélands la croient neuve.', 'Des drapeaux sur le quai. On dirait un jour où les bateaux arrivent.', 'Écoute... tic, tac. Tout le port est de nouveau à l’heure.'],
+        ti:'Pile à l’heure, Capitaine! À qui le tour?'}},
+  notredame:{who:{en:'Baptiste, bell ringer', fr:'Baptiste, sonneur de cloches'},
+    en:{ask:'The big bell has been silent so long the pigeons moved in. Shall we give the square its voice back?',
+        r:['No more planks on the doors. The square already feels wider.', 'Both towers stand straight. I checked with a string and a stone.', 'Look at that stone! It glows like honey in the morning.', 'Lanterns and flowers. The pigeons approve, sadly.', 'BONG! Did you hear that? I felt it in my shoes.'],
+        ti:'My cone is still ringing! Beautiful.'},
+    fr:{ask:'La grosse cloche se tait depuis si longtemps que les pigeons s’y sont installés. On redonne sa voix à la place?',
+        r:['Plus de planches sur les portes. La place paraît déjà plus grande.', 'Les deux tours sont bien droites. J’ai vérifié avec une ficelle et un caillou.', 'Regarde cette pierre! Elle brille comme du miel au matin.', 'Des lanternes et des fleurs. Les pigeons approuvent, hélas.', 'DONG! Tu as entendu? Je l’ai senti jusque dans mes souliers.'],
+        ti:'Mon cône résonne encore! Magnifique.'}},
+  plateau:{who:{en:'Rosalie, staircase painter', fr:'Rosalie, peintre d’escaliers'},
+    en:{ask:'Every staircase here had its own colour once. Now they are all the colour of rust. I have brushes. Do you have stars?',
+        r:['The junk is gone. I found my old ladder under it!', 'The steps do not squeak any more. I almost miss it. Almost.', 'Blue, yellow, green... the street looks like a box of candy.', 'Flower boxes on every balcony. The neighbours already argue over who waters them.', 'People are sitting on the stairs again. That is how you know a street is alive.'],
+        ti:'I counted the steps twice. I still lost count.'},
+    fr:{ask:'Chaque escalier d’ici avait sa couleur. Maintenant, ils ont tous la couleur de la rouille. J’ai des pinceaux. As-tu des étoiles?',
+        r:['Les vieilleries sont parties. J’ai retrouvé mon escabeau en dessous!', 'Les marches ne grincent plus. Ça me manque presque. Presque.', 'Bleu, jaune, vert... la rue ressemble à une boîte de bonbons.', 'Des boîtes à fleurs à chaque balcon. Les voisins se chicanent déjà pour savoir qui arrose.', 'Les gens s’assoient de nouveau dans les escaliers. C’est comme ça qu’on sait qu’une rue est vivante.'],
+        ti:'J’ai compté les marches deux fois. J’ai encore perdu le compte.'}},
+  bakery:{who:{en:'Sami, baker', fr:'Sami, boulanger'},
+    en:{ask:'My oven has been cold for a year. A bakery without the smell of bread is just a room. Help me light it?',
+        r:['The front is clear. I can open the door without climbing!', 'New bricks in the oven. She is ready to be hot again.', 'Fresh paint! Now the shop looks as warm as the bagels will be.', 'The sign is up and the baskets are out. All we need is a line of people.', 'First batch! Careful, they are hot. The line goes around the corner.'],
+        ti:'One sesame for me, please. For science.'},
+    fr:{ask:'Mon four est froid depuis un an. Une boulangerie sans odeur de pain, c’est juste une pièce. Tu m’aides à le rallumer?',
+        r:['La devanture est dégagée. Je peux ouvrir la porte sans grimper!', 'Des briques neuves dans le four. Il est prêt à chauffer.', 'De la peinture fraîche! La boutique a l’air aussi chaude que les bagels.', 'L’enseigne est posée, les paniers sont sortis. Il ne manque que la file d’attente.', 'Première fournée! Attention, c’est chaud. La file fait le tour du coin.'],
+        ti:'Un au sésame pour moi, s’il te plaît. C’est pour la science.'}},
+  market:{who:{en:'Pia, market gardener', fr:'Pia, maraîchère'},
+    en:{ask:'This market fed the whole neighbourhood. Now only weeds grow here, and I do not sell weeds. Help me?',
+        r:['Clean ground! I had forgotten how big this place is.', 'The roof is fixed. Rain can stay outside where it belongs.', 'Red, green, yellow stalls. It looks like my garden in August.', 'Crates of apples, corn, flowers... my hands smell like summer.', 'Listen to them haggle! That is the sound of a happy market.'],
+        ti:'Someone said I look like a carrot. I am taking it as a compliment.'},
+    fr:{ask:'Ce marché nourrissait tout le quartier. Il n’y pousse plus que des mauvaises herbes, et je n’en vends pas. Tu m’aides?',
+        r:['Un sol propre! J’avais oublié comme c’est grand ici.', 'Le toit est réparé. La pluie peut rester dehors, à sa place.', 'Des étals rouges, verts, jaunes. On dirait mon jardin en août.', 'Des caisses de pommes, de maïs, de fleurs... mes mains sentent l’été.', 'Écoute-les marchander! C’est le bruit d’un marché heureux.'],
+        ti:'On m’a dit que je ressemble à une carotte. Je le prends comme un compliment.'}},
+  cross:{who:{en:'Théo, park ranger', fr:'Théo, garde du parc'},
+    en:{ask:'From up here you could see the cross from every street. Tonight you cannot even find it. Let us fix that.',
+        r:['The path is clear. The squirrels were not helping, by the way.', 'Every beam is tight. I climbed up to check. Do not tell my boss.', 'Fresh paint. It shines even before we plug it in.', 'Benches and lamps along the lookout. Best seats in the city.', 'Lights on! Go down to the street and look up. I will wave.'],
+        ti:'I can see my street from here! I think. They all have cones.'},
+    fr:{ask:'D’ici, on voyait la croix de toutes les rues. Ce soir, on ne la trouve même plus. On arrange ça.',
+        r:['Le sentier est dégagé. Les écureuils n’ont pas aidé, soit dit en passant.', 'Chaque poutre est bien serrée. Je suis monté vérifier. Ne le dis pas à ma patronne.', 'Peinture fraîche. Elle brille avant même d’être branchée.', 'Des bancs et des lampadaires au belvédère. Les meilleures places en ville.', 'Lumières allumées! Descends dans la rue et lève les yeux. Je te ferai signe.'],
+        ti:'Je vois ma rue d’ici! Je crois. Elles ont toutes des cônes.'}},
+  stadium:{who:{en:'Coach Nadia', fr:'Nadia, entraîneuse'},
+    en:{ask:'My team trains in the parking lot because the stadium is closed. Help me bring them home?',
+        r:['Field clear! I found three balls and one very old sandwich.', 'The big roof holds. The tower leans, but it is supposed to.', 'White and bright. It looks like a spaceship that landed for the game.', 'Flags all around the ring. The kids are counting them.', 'Hear that crowd? First game tonight. You get the best seat.'],
+        ti:'I will be the cone on the field. A classic role.'},
+    fr:{ask:'Mon équipe s’entraîne dans le stationnement parce que le stade est fermé. Tu m’aides à la ramener à la maison?',
+        r:['Terrain dégagé! J’ai trouvé trois ballons et un très vieux sandwich.', 'Le grand toit tient. La tour penche, mais c’est voulu.', 'Blanc et brillant. On dirait un vaisseau spatial venu voir le match.', 'Des drapeaux tout autour. Les enfants les comptent.', 'Tu entends la foule? Premier match ce soir. Tu as la meilleure place.'],
+        ti:'Je ferai le cône sur le terrain. Un rôle classique.'}},
+  biosphere:{who:{en:'Professor Kim', fr:'Professeure Kim'},
+    en:{ask:'This dome is a giant window on nature, and it is too dirty to see through. Shall we wash a window the size of a hill?',
+        r:['The island is tidy. The ducks have returned to supervise.', 'Every triangle of the dome is back in place. I counted. Do not ask how many.', 'It sparkles! From the bridge it looks like a soap bubble.', 'Gardens around the dome, with a label on every plant. I may have overdone the labels.', 'Lights inside, visitors in a line outside. Science is open!'],
+        ti:'A bubble that never pops. My kind of science.'},
+    fr:{ask:'Ce dôme est une fenêtre géante sur la nature, trop sale pour voir au travers. On lave une fenêtre grande comme une colline?',
+        r:['L’île est propre. Les canards sont revenus superviser.', 'Chaque triangle du dôme est à sa place. J’ai compté. Ne me demande pas combien.', 'Ça étincelle! Du pont, on dirait une bulle de savon.', 'Des jardins autour du dôme, avec une étiquette pour chaque plante. J’ai peut-être exagéré sur les étiquettes.', 'De la lumière dedans, des visiteurs en file dehors. La science est ouverte!'],
+        ti:'Une bulle qui n’éclate jamais. Ma science préférée.'}},
+  habitat:{who:{en:'Léa, architect', fr:'Léa, architecte'},
+    en:{ask:'Someone stacked these homes like blocks, and it was brilliant. Now the blocks are crumbling. I have the plans. Help me?',
+        r:['The terraces are clear. Every home has its own little roof garden, remember?', 'Solid again. You could stack three more on top. Please do not.', 'Clean concrete, bright windows. It looks like the model on my desk.', 'Plants on every terrace. From the river it looks like a hanging garden.', 'Lights in the windows, one by one. People are moving back in tonight.'],
+        ti:'I tried stacking cones once. It works for about one second.'},
+    fr:{ask:'Quelqu’un a empilé ces maisons comme des blocs, et c’était génial. Maintenant, les blocs s’effritent. J’ai les plans. Tu m’aides?',
+        r:['Les terrasses sont dégagées. Chaque maison a son petit jardin sur le toit, tu te souviens?', 'C’est de nouveau solide. On pourrait en empiler trois de plus. S’il te plaît, non.', 'Béton propre, fenêtres claires. On dirait la maquette sur mon bureau.', 'Des plantes sur chaque terrasse. Du fleuve, on dirait un jardin suspendu.', 'Les fenêtres s’allument une à une. Les gens emménagent ce soir.'],
+        ti:'J’ai déjà essayé d’empiler des cônes. Ça tient environ une seconde.'}},
+  lachine:{who:{en:'Gustave, lock keeper', fr:'Gustave, éclusier'},
+    en:{ask:'Boats used to climb this canal like stairs. The gates are stuck and the water is green. Give me a hand with the crank?',
+        r:['The water is clear enough to see the fish. They look surprised.', 'The gates swing again. Smooth as butter.', 'Fresh paint on the bridge. The cyclists slow down to look. A miracle.', 'Benches, lamps and a bike path. A canal is for strolling too.', 'First boat through the lock! I waved. They waved. A good day.'],
+        ti:'I floated once. Briefly. Nice canal, though!'},
+    fr:{ask:'Les bateaux montaient ce canal comme un escalier. Les portes sont coincées et l’eau est verte. Tu m’aides à tourner la manivelle?',
+        r:['L’eau est assez claire pour voir les poissons. Ils ont l’air surpris.', 'Les portes pivotent de nouveau. Comme dans du beurre.', 'Peinture fraîche sur le pont. Les cyclistes ralentissent pour regarder. Un miracle.', 'Des bancs, des lampadaires et une piste cyclable. Un canal, c’est aussi fait pour flâner.', 'Premier bateau dans l’écluse! J’ai salué. Ils ont salué. Une bonne journée.'],
+        ti:'J’ai déjà flotté. Brièvement. Beau canal, en tout cas!'}},
+  bonsecours:{who:{en:'Odile, dressmaker', fr:'Odile, couturière'},
+    en:{ask:'Under that silver dome there used to be a hundred little shops. Mine was the one with the red door. Let us open them all again.',
+        r:['The quay is clear. I can hear the river instead of the wind in the tarps.', 'Glass in every window. No more pigeons trying on my hats.', 'The dome shines like a thimble. A very large thimble.', 'Flowers under every window. I sewed the little flags myself.', 'The lights are on and the doors are open. Come in, come in!'],
+        ti:'Do you make hats for cones? Asking for a friend.'},
+    fr:{ask:'Sous ce dôme argenté, il y avait cent petites boutiques. La mienne avait la porte rouge. On les rouvre toutes.',
+        r:['Le quai est dégagé. J’entends le fleuve au lieu du vent dans les bâches.', 'Des vitres à chaque fenêtre. Fini, les pigeons qui essaient mes chapeaux.', 'Le dôme brille comme un dé à coudre. Un très gros dé à coudre.', 'Des fleurs sous chaque fenêtre. Les petits drapeaux, je les ai cousus moi-même.', 'Les lumières sont allumées et les portes ouvertes. Entre, entre!'],
+        ti:'Fais-tu des chapeaux pour cônes? C’est pour un ami.'}},
+  ramezay:{who:{en:'Armand, gardener', fr:'Armand, jardinier'},
+    en:{ask:'This garden fed a governor’s table. Now the brambles eat better than anyone. I have a spade. Do you have stars?',
+        r:['Brambles gone. My spade and I are both exhausted.', 'The old walls are mended. They have stood for three hundred years and plan to stay.', 'New slate on the roof, white on the windows. The house is smiling.', 'Tulips, herbs, and a fountain that works. Smell that? Thyme.', 'Lanterns in the garden, visitors at the gate. Mind the tulips, please!'],
+        ti:'I stood very still in the garden. A bee took me for a flower.'},
+    fr:{ask:'Ce jardin garnissait la table d’un gouverneur. Aujourd’hui, ce sont les ronces qui mangent le mieux. J’ai une bêche. As-tu des étoiles?',
+        r:['Finies, les ronces. Ma bêche et moi, on est épuisés.', 'Les vieux murs sont réparés. Ils tiennent depuis trois cents ans et comptent bien rester.', 'De l’ardoise neuve sur le toit, du blanc aux fenêtres. La maison sourit.', 'Des tulipes, des fines herbes et une fontaine qui marche. Tu sens? Du thym.', 'Des lanternes au jardin, des visiteurs à la grille. Attention aux tulipes, s’il vous plaît!'],
+        ti:'Je suis resté immobile dans le jardin. Une abeille m’a pris pour une fleur.'}},
+  atwater:{who:{en:'Farid, florist', fr:'Farid, fleuriste'},
+    en:{ask:'The clock on this tower stopped at ten past ten, and so did the market. Help me start them both?',
+        r:['The stalls are swept. I found my old watering can!', 'The tower clock ticks. Ten past ten is finally over.', 'Stripes on every awning. You can see us from the canal now.', 'Apples, carrots, and my flowers, of course. Take a tulip, it is on the house.', 'Lights under the awnings, bags full of vegetables. The market is back!'],
+        ti:'I match the carrots AND the tulips. Today is my day.'},
+    fr:{ask:'L’horloge de cette tour s’est arrêtée à dix heures dix, et le marché aussi. Tu m’aides à les faire repartir?',
+        r:['Les étals sont balayés. J’ai retrouvé mon vieil arrosoir!', 'L’horloge de la tour fait tic-tac. Dix heures dix, c’est enfin fini.', 'Des rayures sur chaque auvent. On nous voit du canal, maintenant.', 'Des pommes, des carottes et mes fleurs, bien sûr. Prends une tulipe, c’est offert.', 'Des lumières sous les auvents, des sacs pleins de légumes. Le marché est de retour!'],
+        ti:'Je suis assorti aux carottes ET aux tulipes. C’est ma journée.'}},
+  oratory:{who:{en:'Jules, bell player', fr:'Jules, carillonneur'},
+    en:{ask:'From the top of these stairs you can see half the island. But nobody climbs to a ruin. Shall we give them a reason?',
+        r:['The stairs are clear, all of them. I stopped counting at two hundred.', 'Stone by stone, it is whole again. The dome no longer leaks on my bells.', 'The copper dome is green again. It is the proudest roof in town.', 'Flowers on every terrace. The climb feels shorter with something to look at.', 'The bells are ringing and the lights are on. Come up, the view is waiting.'],
+        ti:'So many stairs. Good thing I have no knees.'},
+    fr:{ask:'Du haut de ces marches, on voit la moitié de l’île. Mais personne ne grimpe vers une ruine. On leur donne une raison?',
+        r:['Les escaliers sont dégagés, tous. J’ai arrêté de compter à deux cents.', 'Pierre par pierre, tout est réparé. Le dôme ne coule plus sur mes cloches.', 'Le dôme de cuivre est de nouveau vert. C’est le toit le plus fier en ville.', 'Des fleurs sur chaque terrasse. La montée paraît plus courte quand il y a quelque chose à regarder.', 'Les cloches sonnent et les lumières sont allumées. Monte, la vue t’attend.'],
+        ti:'Tant de marches. Heureusement que je n’ai pas de genoux.'}}
+};
+</script>
+<script>
 /* =========================================================================
    (v89) Restore Montréal. Stars won in the levels rebuild ten landmarks,
    each a clay diorama Don made twice: run down (lm_<id>_0) and restored
@@ -23081,24 +23429,217 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
     anim = {raf:requestAnimationFrame(step)};
   }
 
+  /* ---------- (v116) the neighbours: each landmark's keeper talks on the card ---------- */
+  var FACE = {};                                              // does this keeper have a portrait yet? (assets/ui/ch_<id>.webp)
+  function faceOf(id, cb){
+    if(FACE[id] !== undefined){ if(cb) cb(FACE[id]); return; }
+    var im = new Image(); im.onload = function(){ FACE[id] = true; if(cb) cb(true); }; im.onerror = function(){ FACE[id] = false; if(cb) cb(false); };
+    im.src = img('ch_' + id);
+  }
+  function story(l){ var S = window.RestoreStory && window.RestoreStory[l.id]; if(!S) return null; var L = C.save.lang === 'fr' ? 'fr' : 'en'; return {who:S.who[L], ask:S[L].ask, r:S[L].r, ti:S[L].ti}; }
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(ch){ return {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[ch]; }); }
+  var TI = 'Ti\u2011Cône';
+  /* the bubble: the keeper's face when it exists, Ti-Cône otherwise (he then passes the message on) */
+  function sayHTML(l, who, text, cone){
+    var has = !cone && FACE[l.id] === true;
+    return '<div class="rs-say' + (cone ? ' cone' : '') + '"><i class="rs-face" style="background-image:url(' + img(has ? 'ch_' + l.id : cone ? 'tc_thumb' : 'tc_point') + ')"></i>' +
+      '<p><b>' + esc(cone ? TI : who) + '</b>' + esc(text) + '</p></div>';
+  }
+  /* the end of a landmark: the keeper's last word, then Ti-Cône's */
+  function finale(l, after){
+    var S = story(l); if(!S){ after(); return; }
+    var pages = [[false, S.who, S.r[4]], [true, TI, S.ti], ['keep', dtx('gives').replace('{who}', S.who.split(',')[0]), keepName(l)]], k = 0;
+    (function page(){
+      var pg = pages[k], has = !pg[0] && FACE[l.id] === true; if(pg[0] === 'keep' && C.sfx.star) C.sfx.star(3);
+      UI.open('<div class="rs rs-story"><h2>' + esc(nameOf(l)) + '</h2>' +
+        '<div class="rs-big' + (pg[0] === 'keep' ? ' keep' : '') + '" style="background-image:url(' + img(pg[0] === 'keep' ? 'ks_' + l.id : has ? 'ch_' + l.id : pg[0] ? 'tc_party' : 'tc_cheer') + ')"></div>' +
+        '<p class="rs-who">' + esc(pg[1]) + '</p><p class="rs-line">' + esc(pg[2]) + '</p>' +
+        '<div class="stack"><button class="btn" id="rsNext">' + (k < pages.length - 1 ? (C.save.lang === 'fr' ? 'Suivant' : 'Next') : C.t('continueBtn')) + '</button></div></div>');
+      var card = document.querySelector('#overlay .card'); if(card) card.classList.add('rscard', 'rs-again');
+      var b = document.getElementById('rsNext');
+      if(b) b.onclick = function(){ if(C.sfx.tap) C.sfx.tap(); k++; if(k < pages.length) page(); else after(); };
+    })();
+  }
+
+  /* ---------- (v116) decorating a restored landmark: five spots on its front terrace, three looks for each ---------- */
+  var DC = {lamp:['Lamp', 'Lampadaire', 122], bench:['Bench', 'Banc', 72], planter:['Flowers', 'Fleurs', 74], tree:['Tree', 'Arbre', 128], fountain:['Fountain', 'Fontaine', 84],
+            stall:['Stall', 'Kiosque', 108], flags:['Flags', 'Fanions', 112], bike:['Bike', 'Vélo', 74], sign:['Sign', 'Panneau', 88], pet:['A regular', 'Un habitué', 72],
+            statue:['Statue', 'Statue', 108], extra:['Surprise', 'Surprise', 80]};
+  var SPOTS = {clock:['lamp', 'bench', 'flags', 'pet', 'statue'], notredame:['lamp', 'planter', 'bench', 'statue', 'pet'], plateau:['tree', 'bike', 'planter', 'pet', 'bench'],
+               bakery:['sign', 'bench', 'bike', 'planter', 'pet'], market:['stall', 'planter', 'sign', 'extra', 'flags'], cross:['tree', 'bench', 'lamp', 'statue', 'extra'],
+               stadium:['flags', 'stall', 'bench', 'statue', 'tree'], biosphere:['tree', 'fountain', 'sign', 'bench', 'bike'], habitat:['planter', 'tree', 'lamp', 'fountain', 'bike'],
+               lachine:['bike', 'bench', 'tree', 'flags', 'pet'], bonsecours:['lamp', 'stall', 'flags', 'planter', 'bench'], ramezay:['fountain', 'planter', 'tree', 'bench', 'statue'],
+               atwater:['stall', 'bike', 'planter', 'extra', 'sign'], oratory:['lamp', 'planter', 'tree', 'fountain', 'statue']};
+  var NSPOT = 5;
+  var DTX = {
+    en:{title:'Decorate', add:'Add', pick:'Pick one of the three', full:'Fully decorated!', chip:'Decorate', keeps:'Keepsakes', gives:'{who} gives you a keepsake:', need:'{n} more ★ needed',
+        ask:{lamp:'It gets dark early here. Which lamp do you like?', bench:'People will want to sit and look. Pick a bench.', planter:'A little colour by the door? Choose the flowers.',
+             tree:'Some shade would be nice. Which tree?', fountain:'I have always wanted a fountain here. Which one?', stall:'A stall would bring people. What should it sell?',
+             flags:'Something to flutter in the wind. Your pick.', bike:'People will come by bike. Which one parks here?', sign:'Visitors need to find us. Choose a sign.',
+             pet:'Every good place has a regular. Who moves in?', statue:'A statue for the square! Which one?', extra:'One last touch, just for fun. You choose.'},
+        thanks:['Perfect. I would not change a thing.', 'Look at that. It feels like home.', 'Good eye! Everyone will notice.', 'Yes! That is the one I hoped for.'],
+        all:'It has never looked this good. Thank you, truly.',
+        keep:{clock:'the clock key', notredame:'a bronze bell', plateau:'a paintbrush', bakery:'a sesame bagel', market:'a ripe tomato', cross:'a pine cone', stadium:'a whistle',
+              biosphere:'a leaf under glass', habitat:'rolled plans', lachine:'a toy boat', bonsecours:'a thimble and thread', ramezay:'a trowel', atwater:'a red tulip', oratory:'a hand bell'}},
+    fr:{title:'Décorer', add:'Ajouter', pick:'Choisis un des trois', full:'Entièrement décoré!', chip:'Décorer', keeps:'Souvenirs', gives:'{who} t’offre un souvenir :', need:'Encore {n} ★',
+        ask:{lamp:'Il fait noir tôt, ici. Quel lampadaire préfères-tu?', bench:'Les gens voudront s’asseoir et regarder. Choisis un banc.', planter:'Un peu de couleur près de la porte? Choisis les fleurs.',
+             tree:'Un peu d’ombre ferait du bien. Quel arbre?', fountain:'J’ai toujours voulu une fontaine ici. Laquelle?', stall:'Un kiosque attirerait du monde. Qu’est-ce qu’on y vend?',
+             flags:'Quelque chose qui flotte au vent. À toi de choisir.', bike:'Les gens viendront à vélo. Lequel se stationne ici?', sign:'Les visiteurs doivent nous trouver. Choisis un panneau.',
+             pet:'Tout bon endroit a son habitué. Qui s’installe?', statue:'Une statue pour la place! Laquelle?', extra:'Une dernière touche, juste pour le plaisir. Tu choisis.'},
+        thanks:['Parfait. Je ne changerais rien.', 'Regarde-moi ça. On se sent chez soi.', 'Bon œil! Tout le monde va le remarquer.', 'Oui! C’est celui que j’espérais.'],
+        all:'Ça n’a jamais été aussi beau. Merci, vraiment.',
+        keep:{clock:'la clé de l’horloge', notredame:'une cloche de bronze', plateau:'un pinceau', bakery:'un bagel au sésame', market:'une tomate mûre', cross:'une cocotte de pin', stadium:'un sifflet',
+              biosphere:'une feuille sous la loupe', habitat:'des plans roulés', lachine:'un petit bateau', bonsecours:'un dé et du fil', ramezay:'un transplantoir', atwater:'une tulipe rouge', oratory:'une clochette'}}
+  };
+  function dtx(k){ return DTX[C.save.lang === 'fr' ? 'fr' : 'en'][k]; }
+  function dname(t){ return DC[t][C.save.lang === 'fr' ? 1 : 0]; }
+  function decOf(id){ var r = st(); if(!r.dec || typeof r.dec !== 'object') r.dec = {}; var a = r.dec[id]; if(!a || a.length !== NSPOT){ a = r.dec[id] = [-1, -1, -1, -1, -1]; } return a; }
+  function decLeft(id){ return decOf(id).filter(function(v){ return v < 0; }).length; }
+  function decCost(i){ return 3 + Math.floor(i/3); }
+  function restored(){ return Math.min(LM.length, Math.floor(st().done/STEPS)); }
+  function decTodo(){ for(var j = 0; j < restored(); j++) if(decLeft(LM[j].id) > 0) return j; return -1; }
+  function keepName(l){ return dtx('keep')[l.id] || ''; }
+  var DIM = {};                                                // decoration sprites, loaded once
+  function dimg(n){ if(!DIM[n]){ DIM[n] = new Image(); DIM[n].src = img(n); } return DIM[n]; }
+  /* the picture: the landmark on top, its terrace in front, the chosen pieces standing on it */
+  function drawDecor(cv, lm, id, sel, T, pops){
+    var c = cv.getContext('2d'), W = cv.width, H = cv.height, a = decOf(id), types = SPOTS[id];
+    c.clearRect(0, 0, W, H);
+    if(lm.complete && lm.naturalWidth){
+      var k = Math.min(W*0.80/lm.naturalWidth, H*0.70/lm.naturalHeight), w = lm.naturalWidth*k, h = lm.naturalHeight*k;
+      c.drawImage(lm, (W - w)/2, H*0.725 - h, w, h);
+    }
+    var cx = W/2, cy = H*0.835, rx = W*0.485, ry = H*0.125;
+    c.save();
+    c.fillStyle = 'rgba(60,40,40,.16)'; c.beginPath(); c.ellipse(cx, cy + 20, rx*0.98, ry*0.95, 0, 0, 6.283); c.fill();
+    c.fillStyle = '#b79f84'; c.beginPath(); c.ellipse(cx, cy + 12, rx, ry, 0, 0, 6.283); c.fill();          // the clay rim
+    var g = c.createRadialGradient(cx - rx*0.3, cy - ry*0.6, 10, cx, cy, rx); g.addColorStop(0, '#f1e6d2'); g.addColorStop(1, '#dccbb0');
+    c.fillStyle = g; c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, 6.283); c.fill();
+    c.strokeStyle = 'rgba(150,125,95,.28)'; c.lineWidth = 1.5;                                               // a few paving joints
+    c.beginPath(); c.ellipse(cx, cy, rx*0.72, ry*0.66, 0, 0, 6.283); c.stroke(); c.beginPath(); c.ellipse(cx, cy, rx*0.42, ry*0.34, 0, 0, 6.283); c.stroke();
+    c.restore();
+    var order = [0, 1, 2, 3, 4].map(function(i){ var x = 0.15 + i*0.175; return {i:i, x:W*x, y:cy + ry*(0.02 + 0.36*Math.cos(Math.PI*(x - 0.5)*1.25))}; }).sort(function(p, q){ return p.y - q.y; });
+    order.forEach(function(sp){
+      var i = sp.i, t = types[i], style = a[i], ghost = false;
+      if(sel && sel.slot === i && sel.style >= 0 && style !== sel.style){ style = sel.style; ghost = a[i] < 0; }
+      if(style < 0){                                                                                         // an empty spot: a ring, pulsing when it is the one to fill
+        var on = sel && sel.slot === i, pr = on ? 1 + 0.08*Math.sin(T*5) : 1;
+        c.save(); c.setLineDash([7, 6]); c.lineWidth = 3; c.strokeStyle = on ? 'rgba(245,150,60,.95)' : 'rgba(150,125,95,.55)';
+        c.beginPath(); c.ellipse(sp.x, sp.y, 30*pr, 11*pr, 0, 0, 6.283); c.stroke(); c.restore();
+        return;
+      }
+      var im = dimg('dc_' + t + (style + 1)); if(!im.complete || !im.naturalWidth) return;
+      var hh = DC[t][2]*1.32, sc = Math.min(hh/im.naturalHeight, 138/im.naturalWidth), w2 = im.naturalWidth*sc, h2 = im.naturalHeight*sc, pop = 1;
+      pops.forEach(function(p){ if(p.slot === i){ var u = Math.min(1, (T - p.t0)/0.45); pop = u < 1 ? 1 + 0.35*Math.sin(u*Math.PI)*(1 - u) + (u < 0.25 ? -0.3*(1 - u/0.25) : 0) : 1; } });
+      c.save();
+      c.fillStyle = 'rgba(60,40,40,.2)'; c.beginPath(); c.ellipse(sp.x, sp.y, w2*0.42, Math.max(5, w2*0.1), 0, 0, 6.283); c.fill();
+      if(ghost) c.globalAlpha = 0.72 + 0.2*Math.sin(T*5);
+      c.translate(sp.x, sp.y + 4); c.scale(pop, pop); c.drawImage(im, -w2/2, -h2, w2, h2);
+      c.restore();
+    });
+    pops.forEach(function(p){                                                                               // sparkles where a piece has just landed
+      var u = (T - p.t0)/0.8; if(u >= 1) return;
+      var sp = order.filter(function(o){ return o.i === p.slot; })[0];
+      for(var q = 0; q < 9; q++){ var an = q*0.7 + p.t0, d = 26 + 60*u; c.save(); c.globalAlpha = 1 - u; c.fillStyle = q % 2 ? '#ffd76a' : '#fff';
+        c.beginPath(); c.arc(sp.x + Math.cos(an)*d, sp.y - 40 + Math.sin(an)*d*0.7, 4*(1 - u) + 1, 0, 6.283); c.fill(); c.restore(); }
+    });
+  }
+  function showDecor(j, after, keepSel){
+    var n = restored(); if(n < 1){ show(after); return; }
+    j = Math.max(0, Math.min(n - 1, j));
+    var l = LM[j], id = l.id, a = decOf(id), types = SPOTS[id], S = story(l), need = decCost(j);
+    var next = a.indexOf(-1), sel = keepSel || {slot:next >= 0 ? next : 0, style:next >= 0 ? -1 : a[0]}, pops = [], said = null;
+    function bubble(){
+      var txt = said || (next < 0 ? dtx('all') : dtx('ask')[types[sel.slot]] || dtx('pick'));
+      return S ? sayHTML(l, S.who, txt, false) : '';
+    }
+    for(var s = 0; s < NSPOT; s++) for(var v = 0; v < 3; v++) dimg('dc_' + types[s] + (v + 1));
+    function html(){
+      var chips = '', ch = '', t = types[sel.slot], placed = a[sel.slot] >= 0;
+      for(var i = 0; i < NSPOT; i++){
+        var open = a[i] >= 0 || i === next;
+        chips += '<button class="dc-spot' + (i === sel.slot ? ' on' : '') + (a[i] >= 0 ? ' got' : '') + '" data-i="' + i + '"' + (open ? '' : ' disabled') + ' aria-label="' + esc(dname(types[i])) + '">' +
+          '<i style="background-image:url(' + img('dc_' + types[i] + ((a[i] >= 0 ? a[i] : 0) + 1)) + ')"></i></button>';
+      }
+      for(var v2 = 0; v2 < 3; v2++) ch += '<button class="dc-opt' + ((sel.style === v2 || (sel.style < 0 && a[sel.slot] === v2)) ? ' on' : '') + '" data-v="' + v2 + '"><i style="background-image:url(' + img('dc_' + t + (v2 + 1)) + ')"></i></button>';
+      var can = !placed && sel.style >= 0, ok = have() >= need;
+      return '<div class="rs rs-dec"><h2>' + dtx('title') + '</h2>' +
+        '<p class="rs-name dc-nav">' + (n > 1 ? '<button class="dc-arr" id="dcPrev" aria-label="‹">‹</button>' : '') + '<span>' + esc(nameOf(l)) + ' <span>' + (NSPOT - decLeft(id)) + '/' + NSPOT + '</span></span>' +
+          (n > 1 ? '<button class="dc-arr" id="dcNext" aria-label="›">›</button>' : '') + '</p>' +
+        '<canvas class="rs-cv" width="640" height="560"></canvas>' +
+        '<div class="dc-spots">' + chips + '</div>' + bubble() +
+        '<p class="dc-what">' + esc(dname(t)) + '</p><div class="dc-opts">' + ch + '</div>' +
+        '<div class="stack">' +
+          (placed ? '' : '<button class="btn" id="dcAdd"' + (can && ok ? '' : ' disabled') + '>' + (can && !ok ? dtx('need').replace('{n}', need - have()) : dtx('add') + ' · ' + need + ' ★') + '</button>') +
+          '<button class="btn alt" id="dcBack">' + tx('back') + '</button></div></div>';
+    }
+    var lm = new Image(), cv = null, raf = 0, T0 = performance.now(), alive = true;
+    function frame(){ if(!alive || !cv || !document.body.contains(cv)){ alive = false; return; } drawDecor(cv, lm, id, sel, (performance.now() - T0)/1000, pops); raf = requestAnimationFrame(frame); }
+    function paint(first){
+      UI.open(html());
+      var card = document.querySelector('#overlay .card'); if(card){ card.classList.add('rscard'); if(!first) card.classList.add('rs-again'); }
+      cv = document.querySelector('#overlay .rs-cv'); cancelAnimationFrame(raf); alive = true; frame();
+      var q = function(s2){ return document.querySelectorAll('#overlay ' + s2); };
+      [].forEach.call(q('.dc-spot'), function(b){ b.onclick = function(){ if(C.sfx.tap) C.sfx.tap(); var i = +b.getAttribute('data-i'); sel = {slot:i, style:a[i] >= 0 ? a[i] : -1}; said = null; paint(); }; });
+      [].forEach.call(q('.dc-opt'), function(b){ b.onclick = function(){
+        var v = +b.getAttribute('data-v'); if(C.sfx.tap) C.sfx.tap();
+        if(a[sel.slot] >= 0){ if(a[sel.slot] !== v){ a[sel.slot] = v; C.persist(); pops.push({slot:sel.slot, t0:(performance.now() - T0)/1000}); } sel.style = v; }   // a placed piece changes its look for free
+        else sel.style = v;
+        paint();
+      }; });
+      var add = document.getElementById('dcAdd');
+      if(add) add.onclick = function(){
+        if(add.disabled || sel.style < 0 || a[sel.slot] >= 0 || have() < need) return;
+        var r = st(); r.spent += need; a[sel.slot] = sel.style; C.persist();
+        if(C.sfx.star) C.sfx.star(2); if(C.haptic) C.haptic([10, 30, 10]);
+        pops.push({slot:sel.slot, t0:(performance.now() - T0)/1000});
+        next = a.indexOf(-1); said = next < 0 ? dtx('all') : dtx('thanks')[(j + sel.slot) % 4];
+        if(next < 0){ if(C.sfx.win) C.sfx.win(); if(UI.confetti) UI.confetti(); if(UI.toast) UI.toast(dtx('full')); sel = {slot:sel.slot, style:a[sel.slot]}; }
+        else sel = {slot:next, style:-1};
+        var keepSaid = said; paint(); said = keepSaid;
+      };
+      var bk = document.getElementById('dcBack'); if(bk) bk.onclick = function(){ alive = false; cancelAnimationFrame(raf); show(after); };
+      var pv = document.getElementById('dcPrev'), nx = document.getElementById('dcNext');
+      if(pv) pv.onclick = function(){ alive = false; if(C.sfx.tap) C.sfx.tap(); showDecor((j + n - 1) % n, after); };
+      if(nx) nx.onclick = function(){ alive = false; if(C.sfx.tap) C.sfx.tap(); showDecor((j + 1) % n, after); };
+    }
+    lm.src = finalImg(l); stages(l, function(){ lm.src = finalImg(l); });
+    faceOf(id, function(){ paint(true); });
+  }
+  /* the keepsakes: one from every keeper, given when their landmark is alive again */
+  function showKeeps(after){
+    var n = restored(), cells = '';
+    LM.forEach(function(x, j){
+      var got = j < n, S = story(x);
+      cells += '<div class="ks' + (got ? ' got' : '') + '"><i style="background-image:url(' + img('ks_' + x.id) + ')"></i><small>' + (got ? esc(keepName(x)) : '?') + '</small></div>';
+    });
+    UI.open('<div class="rs rs-keeps"><h2>' + dtx('keeps') + '</h2><p class="rs-name">' + n + '/' + LM.length + '</p><div class="ks-grid">' + cells + '</div>' +
+      '<div class="stack"><button class="btn alt" id="ksBack">' + tx('back') + '</button></div></div>');
+    var card = document.querySelector('#overlay .card'); if(card) card.classList.add('rscard');
+    document.getElementById('ksBack').onclick = function(){ show(after); };
+  }
+
   /* ---------- the card ---------- */
   function show(after, again){
     var c = cur(), r = st(), i = c ? c.i : LM.length - 1, l = LM[i];
     var thumbs = LM.map(function(x, j){
       var state = j < (c ? c.i : LM.length) ? 'done' : j === i && c ? 'now' : 'lock';
       var pic = state === 'done' ? finalImg(x) : state === 'now' && c.s > 0 && STAGED[x.id] ? img('lm_' + x.id + '_st' + c.s) : img('lm_' + x.id + '_0');
-      return '<i class="rs-th ' + state + '" title="' + nameOf(x) + '" style="background-image:url(' + pic + ')"></i>';
+      return '<i class="rs-th ' + state + (state === 'done' && decLeft(x.id) === 0 ? ' full' : '') + '" data-j="' + j + '" title="' + nameOf(x) + '" style="background-image:url(' + pic + ')"></i>';
     }).join('');
     var stepDots = '';
     for(var s = 0; s < STEPS; s++) stepDots += '<b class="' + (!c || s < c.s ? 'on' : s === c.s ? 'now' : '') + '"></b>';
     var need = c ? cost(c.i, c.s) : 0, ok = c && have() >= need;
+    var S = story(l), say = !S ? '' : !c ? sayHTML(l, '', S.ti, true) : sayHTML(l, S.who, c.s === 0 ? S.ask : S.r[c.s - 1], false);
+    if(FACE[l.id] === undefined) faceOf(l.id, function(yes){ if(yes){ var f = document.querySelector('#overlay .rs-say:not(.cone) .rs-face'); if(f) f.style.backgroundImage = 'url(' + img('ch_' + l.id) + ')'; } });
     UI.open('<div class="rs">' +
       '<h2>' + tx('title') + '</h2>' +
       '<p class="rs-name">' + nameOf(l) + ' <span>' + (i + 1) + '/' + LM.length + '</span></p>' +
       '<canvas class="rs-cv" width="640" height="560"></canvas>' +
       '<div class="rs-steps">' + stepDots + '</div>' +
-      (c ? '<p class="rs-task">' + tx('step')[c.s] + '</p>' : '<p class="rs-task">' + tx('allDone') + '</p>') +
-      '<p class="rs-have">' + tx('have').replace('{n}', have()) + '</p>' +
+      (c ? '<p class="rs-task">' + tx('step')[c.s] + '</p>' : '<p class="rs-task">' + tx('allDone') + '</p>') + say +
+      '<div class="rs-chips"><span class="rs-have">' + tx('have').replace('{n}', have()) + '</span>' +
+        (restored() > 0 ? '<button class="rs-chipb" id="rsDec">' + dtx('chip') + (decTodo() >= 0 ? '<b></b>' : '') + '</button><button class="rs-chipb" id="rsKeeps">' + dtx('keeps') + ' ' + restored() + '/' + LM.length + '</button>' : '') + '</div>' +
       '<div class="rs-strip">' + thumbs + '</div>' +
       '<div class="stack">' +
       (c ? '<button class="btn' + (ok ? ' cont' : '') + '" id="rsGo"' + (ok ? '' : ' disabled') + '>' + tx('go') + ' · ' + need + ' ★</button>' +
@@ -23113,6 +23654,10 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
       if(staged){ var s0 = c ? c.s : STEPS - 1; a.src = s0 === 0 ? img('lm_' + l.id + '_0') : img('lm_' + l.id + '_st' + s0); b.src = img('lm_' + l.id + '_st' + (s0 + 1)); }
       else { a.src = img('lm_' + l.id + '_0'); b.src = img('lm_' + l.id + '_1'); }
     });
+    var dcb = document.getElementById('rsDec'), ksb = document.getElementById('rsKeeps');
+    if(dcb) dcb.onclick = function(){ if(anim) return; if(C.sfx.tap) C.sfx.tap(); var t0 = decTodo(); showDecor(t0 >= 0 ? t0 : restored() - 1, after); };
+    if(ksb) ksb.onclick = function(){ if(anim) return; if(C.sfx.tap) C.sfx.tap(); showKeeps(after); };
+    [].forEach.call(document.querySelectorAll('#overlay .rs-th.done'), function(el){ el.onclick = function(){ if(anim) return; if(C.sfx.tap) C.sfx.tap(); showDecor(+el.getAttribute('data-j'), after); }; });
     document.getElementById('rsBack').onclick = function(){ if(anim){ cancelAnimationFrame(anim.raf); anim = null; } UI.close(); if(after) after(); else if(UI.refresh) UI.refresh(); };
     var go = document.getElementById('rsGo');
     if(go) go.onclick = function(){
@@ -23128,7 +23673,10 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
           if(UI.toast) UI.toast(tx('newBit').replace('{x}', nameOf(l)));
           var ov = document.getElementById('overlay');
           if(ov && !C.save.calm){ var w = document.createElement('img'); w.className = 'praise'; w.alt = ''; w.src = img('fx_wow'); ov.appendChild(w); }
-          setTimeout(function(){ show(after); }, 1600);
+          setTimeout(function(){ finale(l, function(){
+            if(!cur() && window.DetourTale && !DetourTale.seen('end')){ UI.close(); DetourTale.play('end', function(){ show(after); }); }   // the last landmark: the Grand Reopening
+            else show(after);
+          }); }, 1700);
         } else show(after, true);
       });
       if(last && UI.confetti) UI.confetti();
@@ -23137,9 +23685,9 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
 
   window.Restore = {
     init:function(ui, stars){ UI = ui; if(stars) starsFn = stars; st(); },
-    show:show, chip:chip, have:have,
+    show:show, chip:chip, have:have, allDone:function(){ return !cur(); },
     preload:function(){ var c = cur(); if(!c) return; var im = new Image(); im.src = img('lm_' + LM[c.i].id + '_0'); stages(LM[c.i], function(){}); },
-    __state:function(){ return {st:st(), have:have(), cur:cur()}; }
+    __state:function(){ return {st:st(), have:have(), cur:cur()}; }, __finale:function(i){ finale(LM[i], function(){ show(); }); }, __decor:function(j){ showDecor(j); }, __keeps:function(){ showKeeps(); }
   };
 })();
 </script>
@@ -23380,7 +23928,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 115;
+  var APP_VERSION = 116;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -24359,17 +24907,17 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
         var bx = stopX(k), by = stopY0(k), nm = Places.name(Places.forStop(k)) || '', lw = Math.min(130, nm.length*6.4 + 14), lx = bx > W/2 ? bx - 39 - lw : bx + 39;
         boxes.push([bx - 34, by - 36, bx + 34, by + 60]); if(nm) boxes.push([lx - 4, by - 15, lx + lw + 4, by + 15]);
       }
-      var lo = W*0.22 + 34, hi = W*0.78 - 34, best = null, bestBad = 1e9;   // (v77) as close to stop 1 as it fits
-      [[s1x - s1side*58, y1 - 36], [s1x - s1side*62, y1 - 30], [s1x - s1side*62, y1 + 30], [s1x - s1side*66, y1 + 6], [s1x + s1side*62, y1 + 34], [s1x - s1side*78, y1 - 30], [s1x - s1side*92, y1 - 4], [s1x - s1side*70, y1 - 70], [W/2, y1 - 120]].forEach(function(cd){
-        var x = Math.max(lo, Math.min(hi, cd[0])), y = cd[1], b = [x - 36, y - 64, x + 36, y + 6], bad = 0;
+      var lo = W*0.22 + 40, hi = W*0.78 - 40, best = null, bestBad = 1e9;   // (v77) as close to stop 1 as it fits
+      [[s1x - s1side*74, y1 - 36], [s1x - s1side*78, y1 - 30], [s1x - s1side*78, y1 + 30], [s1x - s1side*82, y1 + 6], [s1x + s1side*78, y1 + 34], [s1x - s1side*92, y1 - 30], [s1x - s1side*106, y1 - 4], [s1x - s1side*86, y1 - 70], [W/2, y1 - 120]].forEach(function(cd){
+        var x = Math.max(lo, Math.min(hi, cd[0])), y = cd[1], b = [x - 48, y - 48, x + 48, y + 6], bad = 0;
         boxes.forEach(function(q){ var ox = Math.min(b[2], q[2]) - Math.max(b[0], q[0]), oy = Math.min(b[3], q[3]) - Math.max(b[1], q[1]); if(ox > 0 && oy > 0) bad += ox*oy; });
-        for(var yy = b[1]; yy <= b[3]; yy += 8){ var d = Math.abs(pathXAt(yy) - x); if(d < 34 + 22) bad += (56 - d)*8; }
+        for(var yy = b[1]; yy <= b[3]; yy += 8){ var d = Math.abs(pathXAt(yy) - x); if(d < 48 + 24) bad += (72 - d)*8; }
         if(bestBad > 160 && bad < bestBad){ bestBad = bad; best = {x:x, y:y}; }          // the first spot near stop 1 that is (nearly) clear
       });
       map.startSign = best;
     })();
     var keepOut = map.chests.map(function(ch){ return {x:ch.x, y:ch.y}; });
-    keepOut.push({x:map.startSign.x, y:map.startSign.y - 30, r:44});
+    keepOut.push({x:map.startSign.x, y:map.startSign.y - 22, r:52});
     feat.ponds.forEach(function(p){ keepOut.push({x:p.x, y:p.y, r:70}); });
     items = items.filter(function(it){
       if(it.abs) return true;
@@ -24410,7 +24958,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
     }
     (map.marks || []).forEach(function(mk){ var x = mk.side ? W - 58 : 58; file(fixed, [x - 46, mk.y - 86, x + 46, mk.y + 32]); });
     (map.chests || []).forEach(function(ch){ file(fixed, [ch.x - 32, ch.y - 42, ch.x + 32, ch.y + 22]); });
-    if(map.startSign) file(fixed, [map.startSign.x - 36, map.startSign.y - 62, map.startSign.x + 36, map.startSign.y + 6]);
+    if(map.startSign) file(fixed, [map.startSign.x - 48, map.startSign.y - 48, map.startSign.x + 48, map.startSign.y + 6]);
     for(si = 0; si < map.zones.length - 1; si++){                 // each zone's ribbon across the path
       var rw0 = Math.min(W - 40, 300), ry0 = map.zones[si].top;
       file(fixed, [W/2 - rw0/2 - 4, ry0 - 26, W/2 + rw0/2 + 4, ry0 + 32]);
@@ -25257,13 +25805,13 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
       }
       var lbl = '+' + chestCoins(ch.zone);
       c.font = '15px "Fredoka", "Poppins Text", sans-serif';
-      var lw = c.measureText(lbl).width + 30;
+      var lw = c.measureText(lbl).width + 31;
       c.fillStyle = 'rgba(30,36,48,.18)'; C.rrect(c, -lw/2, -60, lw, 22, 11); c.fill();
       c.fillStyle = '#fffaf0'; C.rrect(c, -lw/2, -62, lw, 22, 11); c.fill();
-      c.fillStyle = '#f5b621'; c.beginPath(); c.arc(-lw/2 + 12, -51, 6.5, 0, TAU); c.fill();
+      c.fillStyle = '#f5b621'; c.beginPath(); c.arc(-lw/2 + 13.5, -51, 6.5, 0, TAU); c.fill();
       c.strokeStyle = '#b8860b'; c.lineWidth = 1.4; c.stroke();
       c.fillStyle = '#3a4556'; c.textAlign = 'left'; c.textBaseline = 'middle';
-      c.fillText(lbl, -lw/2 + 22, -50.5);
+      c.fillText(lbl, -lw/2 + 24, -50.2);
     }
     if(grey && !MK_OK) drawPadlock(c, 0, 2, 0.75);
     c.restore();
@@ -25307,7 +25855,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
      map draws its own clay buttons instead. */
   var MK = {}, MK_OK = false;
   (function(){
-    var names = ['bt_mint', 'bt_yellow', 'bt_coral', 'bt_lilac', 'bt_stone', 'bt_tag', 'icon_star', 'btn_crown', 'pin', 'signpost',
+    var names = ['bt_mint', 'bt_yellow', 'bt_coral', 'bt_lilac', 'bt_stone', 'bt_tag', 'icon_star', 'btn_crown', 'pin', 'signpost', 'start_banner',
                  'reward_chest_closed', 'reward_chest_open', 'ribbon_blue', 'ribbon_green', 'ribbon_red'], left = names.length;
     names.forEach(function(n){
       try {
@@ -25644,19 +26192,22 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
       if(i <= C.save.reached) placeLabel(c, i, pos.x, pos.y, stopRadius(i));
       if(i === cur) curPos = pos;
     }
-    if(MK_OK && map.startSign){                     // a wooden sign where the route begins
-      var ss = map.startSign, sy2 = ss.y + map.scroll, sg = MK.signpost, sw = 66, sh = sg.height*sw/sg.width;
+    if(MK_OK && map.startSign){                     // (v116) the Start banner from the ride stands where the route begins: orange cloth between two posts
+      var ss = map.startSign, sy2 = ss.y + map.scroll, sg = MK.start_banner, sw = 92, sh = sg.height*sw/sg.width;
       if(sy2 > -80 && sy2 < G.H + 80){
-        c.save();                                                       // (v77) it stands in the ground: a soft shadow at its foot,
-        var shg = c.createRadialGradient(ss.x + 6, sy2 - 1, 1, ss.x + 6, sy2 - 1, 26);       // and its shape cast to the lower right
-        shg.addColorStop(0, 'rgba(40,26,20,.42)'); shg.addColorStop(1, 'rgba(40,26,20,0)');
-        c.fillStyle = shg; c.beginPath(); c.ellipse(ss.x + 6, sy2 - 1, 26, 9, 0, 0, 6.283); c.fill();
-        c.globalAlpha = 0.2; c.translate(ss.x, sy2); c.transform(1, 0, -0.55, 0.35, 0, 0); if('filter' in c) c.filter = 'brightness(0)';
-        c.drawImage(sg, -sw/2, -sh, sw, sh); c.restore();
-        c.drawImage(sg, ss.x - sw/2, sy2 - sh, sw, sh);
-        c.save(); c.font = '12px "Fredoka", "Poppins Text", sans-serif'; c.fillStyle = '#fff8ea'; c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.lineWidth = 3; c.strokeStyle = '#6a3e1c'; c.lineJoin = 'round';
-        C.fitText(c, C.t('signStart'), ss.x - sw*0.04, sy2 - sh + sh*0.36, sw*0.6, true);
+        c.save();                                                       // a soft shadow under each post
+        c.fillStyle = 'rgba(40,26,20,.3)';
+        c.beginPath(); c.ellipse(ss.x - sw*0.455 + 4, sy2 - 1, 9, 3.4, 0, 0, 6.283); c.fill();
+        c.beginPath(); c.ellipse(ss.x + sw*0.455 + 4, sy2 - 1, 9, 3.4, 0, 0, 6.283); c.fill();
+        c.restore();
+        var NS = 14, calmS = C.save.calm || reduceMotion, wv = function(u){ return calmS ? 0 : Math.sin(map.time*2.6 - u*5.2)*1.5*Math.sin(Math.PI*u); };   // the cloth ripples, the posts stand still
+        for(var si = 0; si < NS; si++){
+          var u0 = si/NS, sx0 = Math.floor(u0*sg.width), sx1 = Math.floor((si + 1)/NS*sg.width);
+          c.drawImage(sg, sx0, 0, sx1 - sx0, sg.height, ss.x - sw/2 + u0*sw, sy2 - sh + wv(u0 + 0.5/NS), sw/NS + 0.6, sh);
+        }
+        c.save(); c.font = '13px "Fredoka", "Poppins Text", sans-serif'; c.fillStyle = '#fffaf0'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.lineWidth = 3; c.strokeStyle = '#a2491a'; c.lineJoin = 'round';
+        C.fitText(c, C.t('signStart'), ss.x, sy2 - sh + sh*0.345 + wv(0.5) + 0.5, sw*0.7, true);
         c.restore();
       }
     }
@@ -25669,6 +26220,35 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
   }
   /* (v108) Life over the map: the soft shadows of clouds drifting across the city (they move with the ground when it
      scrolls), and now and then a few birds flapping across. Not at night, not in calm mode. */
+  /* (v116) the gull flies instead of floating: the one picture is split once into its far wing, its body and its near wing,
+     and each wing turns about its shoulder. It beats for a while, then glides, and its body rises and sinks with the beat. */
+  var GULL = null;
+  function gullParts(im){
+    if(GULL) return GULL.ok;
+    GULL = {ok:false};
+    try {
+      var W = im.width, H = im.height, mk = function(fn){ var cv = document.createElement('canvas'); cv.width = W; cv.height = H; var x = cv.getContext('2d'); x.save(); x.beginPath(); fn(x); x.clip(); x.drawImage(im, 0, 0); x.restore(); return cv; };
+      var cx = W*0.53, cy = H*0.52, an = -0.29, rx = W*0.47, ry = H*0.135, ax = function(X){ return cy + (X - cx)*Math.tan(an); };   // the body line: tail to beak, tilted up toward the head
+      var upP = function(x){ x.moveTo(-60, ax(-60)); x.lineTo(W*0.62, ax(W*0.62)); x.lineTo(W*0.62, -60); x.lineTo(-60, -60); x.closePath(); };            // the far wing: above the body, behind the head
+      var dnP = function(x){ x.moveTo(W*0.53, ax(W*0.53)); x.lineTo(W + 60, ax(W + 60)); x.lineTo(W + 60, H + 60); x.lineTo(W*0.53, H + 60); x.closePath(); };   // the near wing: below the body, ahead of the tail
+      GULL.up = mk(upP); GULL.dn = mk(dnP);
+      var bc = document.createElement('canvas'); bc.width = W; bc.height = H; var bx = bc.getContext('2d');                        // the body: everything else (head, tail, feet), plus the middle
+      bx.drawImage(im, 0, 0); bx.globalCompositeOperation = 'destination-out'; bx.beginPath(); upP(bx); bx.fill(); bx.beginPath(); dnP(bx); bx.fill();
+      bx.globalCompositeOperation = 'source-over'; bx.save(); bx.beginPath(); bx.ellipse(cx, cy, rx, ry, an, 0, 6.283); bx.clip(); bx.drawImage(im, 0, 0); bx.restore();
+      GULL.body = bc;
+      GULL.pu = [W*0.47, H*0.42]; GULL.pd = [W*0.62, H*0.61]; GULL.W = W; GULL.H = H; GULL.ok = true;
+    } catch(e){ GULL.ok = false; }
+    return GULL.ok;
+  }
+  function drawGull(c, im, tw, th, t){
+    var calmG = C.save.calm || reduceMotion, cyc = (t % 5.2)/5.2, env = calmG ? 0 : cyc < 0.62 ? Math.sin(Math.PI*cyc/0.62) : 0;      // beat, then glide
+    env = Math.min(1, env*1.6); var beat = Math.sin(t*9.5), a = beat*0.2*env + (1 - env)*-0.05, s = tw/GULL.W;
+    c.translate(0, -beat*1.6*env + Math.sin(t*1.1)*1.2); c.rotate(Math.sin(t*1.4)*0.035);
+    c.scale(s, s); c.translate(-GULL.W/2, -GULL.H/2);
+    c.save(); c.translate(GULL.pd[0], GULL.pd[1]); c.rotate(a); c.scale(1, 1 - 0.07*beat*env); c.translate(-GULL.pd[0], -GULL.pd[1]); c.drawImage(GULL.dn, 0, 0); c.restore();
+    c.drawImage(GULL.body, 0, 0);
+    c.save(); c.translate(GULL.pu[0], GULL.pu[1]); c.rotate(-a); c.scale(1, 1 + 0.07*beat*env); c.translate(-GULL.pu[0], -GULL.pu[1]); c.drawImage(GULL.up, 0, 0); c.restore();
+  }
   var skyCloud = null, skyBirds = null, skyNextBirds = 4, skyTrav = null, skyNextTrav = 9;
   function cloudSprite(){
     var cv = document.createElement('canvas'), w = 300, h = 170, g = cv.getContext('2d');
@@ -25758,7 +26338,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
       logPlay('share');
     } catch(e){ toast(C.t('shareNo')); }
   }
-  window.__fx = {music:function(n){ return musicFor(Places.forStop(n)); }, scratch:function(a){ showScratch(a || function(){}); }, diploma:function(g, a){ showDiploma(g, a || function(){}); }, tag:function(n){ return tagOf(n); }, party:function(){ partyBurst(); }, hard:hardSplash, clouds:cloudsPart, share:shareCard, canShare:canShare};
+  window.__fx = {music:function(n){ return musicFor(Places.forStop(n)); }, scratch:function(a){ showScratch(a || function(){}); }, diploma:function(g, a){ showDiploma(g, a || function(){}); }, tag:function(n){ return tagOf(n); }, party:function(){ partyBurst(); }, hard:hardSplash, clouds:cloudsPart, share:shareCard, canShare:canShare, tale:function(w, a){ if(window.DetourTale) DetourTale.play(w || 'open', a); }};
   var skySlow = 0, skyOff = false;
   function drawSkyLife(c){
     if(reduceMotion || skyOff) return;
@@ -25809,7 +26389,10 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
       if(tim){
         var tw = TV.w, th = tw*tim.height/tim.width, ty = TV.y + Math.sin(t*1.1 + TV.ph)*7;
         c.save(); c.globalAlpha = 0.15*k; c.fillStyle = '#1a2a3a'; c.beginPath(); c.ellipse(TV.x + 30, ty + th*0.5 + 58, tw*0.36, 5, 0, 0, Math.PI*2); c.fill();
-        c.globalAlpha = k; c.translate(TV.x, ty); if(TV.dir < 0) c.scale(-1, 1); c.rotate(Math.sin(t*1.4 + TV.ph)*0.045); c.drawImage(tim, -tw/2, -th/2, tw, th); c.restore();
+        c.globalAlpha = k; c.translate(TV.x, ty); if(TV.dir < 0) c.scale(-1, 1);
+        if(TV.n === 'sky_gull' && gullParts(tim)){ drawGull(c, tim, tw, th, t + TV.ph); }
+        else { c.rotate(Math.sin(t*1.4 + TV.ph)*0.045); c.drawImage(tim, -tw/2, -th/2, tw, th); }
+        c.restore();
       }
       if(TV.x > G.W + 90 || TV.x < -90){ skyTrav = null; skyNextTrav = 14 + Math.random()*18; }
     }
@@ -27194,6 +27777,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
         linkRow('sProf', 'user', T('profile'), T('profileSub')) +
         linkRow('sBak', 'save', T('backup'), T('backupSub')) +
         linkRow('sHow', 'book', T('howTo'), T('howToSub')) +
+        (window.DetourTale && screen !== 'game' ? linkRow('sTale', 'book', T('taleRow'), T('taleSub')) : '') +
         (window.DetourFilm && screen !== 'game' ? linkRow('sAlbum', 'dish', T('album'), T('albumSub')) : '') +
         (window.DetourNative && !waiting ? linkRow('sUpd', 'restart', T('updCheck'), T('updSub')) : '') +
         (window.DetourNative && window.DetourNative.canPinWidget && window.DetourNative.canPinWidget() ? linkRow('sWidget', 'flag', T('widgetRow'), T('widgetSub')) : '') +
@@ -27262,6 +27846,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
     on('sHow', function(){ setUI.sub = 'howto'; renderPane(); });
     on('sLvl', function(){ setUI.sub = 'level'; renderPane(); });
     on('sAlbum', function(){ closeOverlay(); if(window.DetourFilm) DetourFilm.album(C.save.dishes); });
+    on('sTale', function(){ closeOverlay(); DetourTale.play(window.Restore && Restore.allDone && Restore.allDone() ? 'all' : 'open'); });
     on('sReset', function(){ setUI.sub = 'reset'; renderPane(); });
     on('sProf', function(){ showProfile(); });
     on('sUpd', function(){ if(updWaiting()){ setUI.sub = 'update'; renderPane(); } else otaCheck(true); });
@@ -27798,6 +28383,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
   document.addEventListener('keydown', function(e){
     if(e.key !== 'Escape') return;
     if(window.DetourFilm && DetourFilm.playing()){ e.preventDefault(); DetourFilm.skip(); return; }
+    if(window.DetourTale && DetourTale.playing()){ e.preventDefault(); DetourTale.skip(); return; }
     if(!ov.hidden){
       if(ov.querySelector('.pzcard')){ e.preventDefault(); closeOverlay(); }
       else if(ov.querySelector('.setcard')){ e.preventDefault(); $('#sDone').click(); }
@@ -27921,7 +28507,11 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
   var splash = document.getElementById('splash');
   /* (v78) The opening film plays once, the first time the game opens (and from Settings after that).
      Automated test browsers skip it. */
-  function maybeFilm(){}                                              // (v82) no film on opening: the dishes are earned instead
+  /* (v116) the story opens the game once: four pictures, a page at a time, with Skip. Test browsers do not get it on their own. */
+  function maybeFilm(){
+    if(!window.DetourTale || DetourTale.seen('open') || navigator.webdriver || /[?&]notale/.test(location.search)) return;
+    DetourTale.preload('open'); DetourTale.play('open');
+  }
   /* (v82) Taste of Montréal: one of Don's six dishes for each chapter of 25 levels finished, shown as a postcard
      back on the map, and kept in an album (Settings). An older save starts with the dishes it has already earned. */
   function dishesEarned(){ return Math.min(6, Math.floor((Math.min(C.save.reached, DISTRICTS[0].stops) - 1)/25)); }
