@@ -1038,6 +1038,90 @@ button:focus-visible{ outline-color:var(--pp-lav-ink); }
 .pav.big{ width:64px; height:64px; font-size:34px; box-shadow:inset 0 3px 2px rgba(255,255,255,.6), inset 0 -5px 7px rgba(80,50,90,.18), 0 0 0 3px #fff, 0 5px 0 3px var(--pp-chip-deep); }
 .hm-starsc{ padding-left:5px; }
 .hm-starsc .pav{ margin-right:2px; }
+/* (v119) friends: a clay animal in the player's disc, the album, a new friend's arrival */
+.pav.face{ position:relative; overflow:hidden; }
+.pav.face img{ position:absolute; left:50%; bottom:-4%; height:90%; width:auto; transform:translateX(-50%); pointer-events:none; }
+#overlay .avcard .av-p{ margin:2px 0 10px; }
+.av-g{ display:grid; grid-template-columns:repeat(4, 1fr); gap:9px; max-height:46vh; overflow-y:auto; padding:6px 4px 8px; margin:0 -4px; -webkit-overflow-scrolling:touch; }
+.av-t{ position:relative; aspect-ratio:1; border:0; border-radius:50%; background:#fff3d9; padding:0; overflow:hidden; cursor:pointer;
+  box-shadow:inset 0 3px 2px rgba(255,255,255,.7), inset 0 -4px 6px rgba(120,80,40,.14), 0 3px 0 #e2c9a0; transition:transform .15s; }
+.av-t img{ position:absolute; left:50%; bottom:-3%; height:88%; width:auto; transform:translateX(-50%); pointer-events:none; }
+.av-t.on{ box-shadow:inset 0 3px 2px rgba(255,255,255,.7), 0 0 0 3px #fff, 0 0 0 6px #5cc08f, 0 4px 0 6px #3f8a64; }
+.av-t.pop{ animation:rsPopIn .4s cubic-bezier(.3,1.6,.5,1) both; }
+.av-t.lock{ background:#e9e2d6; cursor:default; box-shadow:inset 0 -3px 5px rgba(90,80,70,.12), 0 3px 0 #d5cbbb; }
+.av-t.lock img{ filter:brightness(0); opacity:.2; }
+.av-t.lock small{ position:absolute; left:0; right:0; bottom:9%; text-align:center; font:700 10.5px/1 "Poppins Text","Poppins",sans-serif; color:#6b6257; }
+.av-t.ltr b{ font:30px/1 "Fredoka","Poppins Text",sans-serif; color:#7a5a3a; }
+.av-new{ position:relative; width:150px; height:150px; margin:12px auto 18px; border-radius:50%; overflow:hidden; box-shadow:0 0 0 4px #fff, 0 0 0 7px #f2cf63, 0 6px 0 7px #d9a93a; }   /* the friend sits in a round clay frame, cut by it like every avatar */
+.av-new i{ position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle, #fffbe6 0, #ffe9a6 60%, #ffd873 100%); }
+.av-new img{ position:absolute; left:0; right:0; margin:0 auto; bottom:-4%; height:88%; width:auto; animation:rsPopIn .6s .1s cubic-bezier(.3,1.6,.5,1) both, rsBob 2.6s 1s ease-in-out infinite; filter:drop-shadow(0 6px 5px rgba(90,60,20,.28)); }
+#overlay .avcard .av-nm{ font:24px/1.1 "Fredoka","Poppins Text",sans-serif; color:#4a3428; margin:2px 0 2px; text-align:center; }
+/* (v119) choosing the first travel friend: three full figures side by side */
+#overlay .ffcard .ff-p{ margin:2px 0 8px; }
+.ff-row{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin:4px 0 12px; }
+.ff-t{ min-width:0; border:0; padding:8px 2px 9px; border-radius:18px; background:#fff3d9; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:4px;
+  box-shadow:inset 0 3px 2px rgba(255,255,255,.7), inset 0 -4px 6px rgba(120,80,40,.12), 0 3px 0 #e2c9a0; transition:transform .18s, background .18s; }
+.ff-t span{ display:block; width:100%; max-width:88px; aspect-ratio:1/1; }   /* shrinks with the tile: the card never grows wider than the others */
+.ff-t i{ display:block; width:100%; height:100%; background-repeat:no-repeat; background-size:1000% 100%; background-position:0 0; transform-origin:50% 100%; animation:frPeek 3.2s ease-in-out infinite; }
+.ff-t:nth-child(2) i{ animation-delay:-1.1s; } .ff-t:nth-child(3) i{ animation-delay:-2.2s; }
+.ff-t b{ font:15px/1.1 "Fredoka","Poppins Text",sans-serif; color:#4a3428; text-align:center; }
+.ff-t.on{ background:#dff3e6; transform:translateY(-4px); box-shadow:inset 0 3px 2px rgba(255,255,255,.7), 0 0 0 3px #5cc08f, 0 5px 0 3px #3f8a64; }
+.ff-t.on i{ animation:frHop .55s ease-in-out infinite; }
+#overlay .ffcard #ffGo[disabled]{ opacity:.5; }
+.fr-ban img.bust{ height:30px; border-radius:50%; background:#fff3d9; animation:none; }
+/* (v119) a level's character: weather over the board, the bonus banner, the lightning bolt beside the level number */
+.fr-wx{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; }
+.fr-ban{ position:absolute; left:50%; bottom:10px; transform:translate(-50%, 28px); max-width:calc(100% - 20px); display:flex; align-items:center; gap:6px; padding:6px 13px 6px 8px; border-radius:20px;
+  background:#fffaf0; box-shadow:0 3px 0 #e2c9a0, 0 8px 16px rgba(40,30,20,.22); font:600 12.5px/1.2 "Poppins Text","Poppins",sans-serif; color:#4a3428; opacity:0; pointer-events:none; z-index:2;
+  transition:transform .45s cubic-bezier(.3,1.5,.5,1), opacity .3s; white-space:nowrap; }
+.fr-ban.show{ transform:translate(-50%, 0); opacity:1; }
+.fr-ban.withpal{ left:8px; right:104px; width:fit-content; max-width:none; margin:0 auto; transform:translate(0, 28px); white-space:normal; }
+.fr-ban.withpal.show{ transform:translate(0, 0); }
+.fr-ban img{ height:24px; width:auto; flex:none; animation:frRock 1.6s ease-in-out infinite; }
+.fr-ban b{ font:15px/1 "Fredoka","Poppins Text",sans-serif; color:#b07a2c; margin-right:2px; }
+.fr-ban em{ font:15px/1 "Fredoka","Poppins Text",sans-serif; font-style:normal; color:#3f8a64; }
+.fr-ban .md{ padding-left:5px; }
+/* (v119) the friend in the corner: a box that clips it at the foot of the board; touches pass through */
+.fr-pal{ position:absolute; right:0; bottom:0; width:112px; height:118px; overflow:hidden; pointer-events:none; z-index:2; }
+.fr-pal span{ position:absolute; left:0; bottom:0; width:112px; height:112px; transform:translate(0, 44px); transition:transform .42s cubic-bezier(.3,1.35,.5,1); will-change:transform; }
+.fr-pal i{ position:absolute; inset:0; background-repeat:no-repeat; background-size:1000% 100%; background-position:0 0; transform-origin:50% 100%; filter:drop-shadow(0 2px 2px rgba(40,30,20,.28)); }
+.fr-pal.peek i{ animation:frPeek 3.4s ease-in-out infinite; }
+.fr-pal.up span{ transform:translate(0, 20px); }   /* up to the waist: enough for arms and face, little of the board covered */
+.fr-pal.up.hop i{ animation:frHop .5s ease-in-out infinite; }
+.fr-pal.up.shake i{ animation:frShake .4s ease-in-out 2; }
+.fr-pal.in span{ transform:translate(120px, 20px); transition:none; }
+.fr-pal.in.go span{ transform:translate(0, 20px); transition:transform .9s linear; }
+.fr-pal.in i{ transform:scaleX(-1); animation:frStep .3s ease-in-out infinite; }
+.fr-pal.up.out span{ transform:translate(124px, 20px); transition:transform .7s cubic-bezier(.5,0,.9,.6); }
+.fr-pal.up.out i{ animation:frStep .22s ease-in-out infinite; }
+.fr-pal.off span{ transform:translate(0, 124px); }
+.fr-pal.off.now span{ transition:none; }
+@keyframes frPeek{ 0%,100%{ transform:translateY(0) rotate(-1.2deg); } 50%{ transform:translateY(-2px) rotate(1.2deg); } }
+@keyframes frHop{ 0%,100%{ transform:translateY(0) scale(1.04, .96); } 45%{ transform:translateY(-13px) scale(.98, 1.03); } }
+@keyframes frShake{ 0%,100%{ transform:translateX(0); } 25%{ transform:translateX(-3px) rotate(-3deg); } 75%{ transform:translateX(3px) rotate(3deg); } }
+@keyframes frStep{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-3px); } }
+.fr-pal.in i{ animation-name:frStepL; } @keyframes frStepL{ 0%,100%{ transform:scaleX(-1) translateY(0); } 50%{ transform:scaleX(-1) translateY(-3px); } }
+html.calm .fr-pal i{ animation:none !important; } html.calm .fr-pal span{ transition:none; }
+.fr-mk{ height:19px; width:auto; vertical-align:-3px; margin-left:6px; filter:drop-shadow(0 1px 1px rgba(60,40,10,.3)); animation:frRock 2.2s ease-in-out infinite; }
+.fr-mk.lost{ filter:grayscale(1) opacity(.42); animation:none; }
+.fr-mk.drop{ animation:frDrop .5s ease-out both; }
+@keyframes frRock{ 0%,100%{ transform:rotate(-5deg); } 50%{ transform:rotate(5deg) scale(1.06); } }
+@keyframes frDrop{ 0%{ transform:rotate(0) scale(1.25); } 30%{ transform:rotate(-14deg) scale(1.1); } 60%{ transform:rotate(10deg); } 100%{ transform:none; } }
+#overlay .card p.fr-win{ display:flex; align-items:center; justify-content:center; gap:6px; margin:6px auto 0; padding:5px 12px 5px 7px; width:fit-content; max-width:100%; box-sizing:border-box; border-radius:18px; background:#fff3c4; text-align:left;
+  font:600 13px/1.2 "Poppins Text","Poppins",sans-serif; color:#4a3428; animation:rsPopIn .5s .5s cubic-bezier(.3,1.6,.5,1) both; }
+#overlay .card p.fr-win img{ height:26px; width:auto; flex:none; }
+#overlay .card p.fr-win.ask img{ height:34px; border-radius:8px; }
+#overlay .card p.fr-win b{ font:16px/1 "Fredoka","Poppins Text",sans-serif; color:#3f8a64; }
+#overlay .card.fit1 .wphoto{ max-width:150px; margin:2px auto 6px; } #overlay .card.fit1 .wob{ height:84px; margin:0 auto; display:grid; place-items:center; } #overlay .card.fit1 .wob > *{ transform:scale(.66); }
+#overlay .card.fit1 p.fr-win{ margin-top:4px; padding:3px 10px 3px 6px; } #overlay .card.fit1 p.fr-win img{ height:22px; } #overlay .card.fit1 p.fr-win.ask img{ height:28px; }
+#overlay .card.fit2 .goal + .goal{ display:none; }
+#overlay .card.fit3 .wphoto, #overlay .card.fit3 .wob{ display:none; }
+#overlay .card p.fr-win.gold{ background:#ffe7a3; } #overlay .card p.fr-win.ask{ background:#dff3e6; }
+.fx-hard.fr-sp.gold{ background:radial-gradient(circle at 50% 42%, #ffe9a6 0, #f3bf4f 55%, #d99a2b 100%); }
+.fx-hard.fr-sp.ask{ background:radial-gradient(circle at 50% 42%, #cdeee0 0, #7fc8ab 60%, #4f9e84 100%); }
+.fx-hard.fr-sp.dare{ background:radial-gradient(circle at 50% 42%, #bfe0ff 0, #6aa6e6 58%, #3d6fb8 100%); }
+.fx-hard.fr-sp b{ font-size:34px; } .fx-hard.fr-sp.ask img{ border-radius:22px; }
+
 .pf-head{ display:flex; align-items:center; gap:14px; margin:2px 2px 14px; text-align:left; }
 .pf-n{ display:flex; flex-direction:column; min-width:0; flex:1; }
 .pf-n b{ font:400 26px/1.1 "Fredoka","Poppins Text",sans-serif; color:var(--pp-ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -1427,6 +1511,12 @@ html{ background:var(--grain), var(--clay-band); }
 #tale .tl-cap{ margin:0; min-height:66px; display:flex; align-items:center; justify-content:center; text-align:center; font:600 15.5px/1.42 "Poppins Text","Poppins",sans-serif; color:#4a3428; opacity:0; }
 #tale .tl-cap.in{ animation:tlCap .5s .12s ease-out both; }
 @keyframes tlCap{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
+#tale .tl-title{ margin:0 0 -2px; text-align:center; animation:tlCap .5s ease-out both; }
+#tale .tl-title[hidden]{ display:none; }
+#tale .tl-title small{ display:block; font:700 11.5px/1.2 "Poppins Text","Poppins",sans-serif; letter-spacing:2.4px; text-transform:uppercase; color:#b07a2c; }
+#tale .tl-title b{ display:block; font:27px/1.12 "Fredoka","Poppins Text",sans-serif; color:#4a3428; animation:rsPopIn .5s .15s cubic-bezier(.3,1.6,.5,1) both; }
+#tale .tl-title:not([hidden]) + .tl-cap{ min-height:46px; }
+@media (max-height:700px){ #tale .tl-title b{ font-size:22px; } #tale .tl-title:not([hidden]) + .tl-cap{ min-height:40px; font-size:13px; } }
 #tale .tl-dots{ display:flex; gap:7px; }
 #tale .tl-dots i{ width:8px; height:8px; border-radius:50%; background:#dcc7a6; box-shadow:inset 0 1px 1px rgba(90,60,20,.2); }
 #tale .tl-dots i.on{ background:var(--cone,#f08a3c); transform:scale(1.25); }
@@ -3922,6 +4012,7 @@ window.Core = (function(){
       gfxSub:'Auto picks the best look for this device',
       battery:'Battery saver', batterySub:'30 frames a second: cooler phone, longer battery',
       calm:'Reduce motion', calmSub:'No confetti, bouncing or moving home screen',
+      palRow:'Friend in the corner', palSub:'Your friend watches some levels and cheers you on',
       symbolsSub:'Adds a shape to every colour, for colour blindness',
       howTo:'How to play', howToSub:'The seven games, in a few words',
       film:'Watch the opening film', filmSub:'Montréal’s best food, in clay',
@@ -4094,6 +4185,7 @@ window.Core = (function(){
       gfxSub:'Auto choisit le meilleur rendu pour cet appareil',
       battery:'Économie de batterie', batterySub:'30 images par seconde : téléphone plus frais, batterie plus longue',
       calm:'Moins de mouvement', calmSub:'Sans confettis, rebonds ni écran d’accueil animé',
+      palRow:'Ami dans le coin', palSub:'Ton ami regarde certains niveaux et t’encourage',
       symbolsSub:'Ajoute une forme à chaque couleur, pour les daltoniens',
       howTo:'Comment jouer', howToSub:'Les sept jeux, en quelques mots',
       film:'Revoir le film d’ouverture', filmSub:'Le meilleur de la bouffe de Montréal, en pâte à modeler',
@@ -4123,7 +4215,7 @@ window.Core = (function(){
     seenTut:{}, postcards:[], seenTwist:{}, daily:{}, season:'auto', gfx:'auto', runBest:0, streak:0, plog:[], rw:null, v:2,
     // audio: a volume (0 to 1) and a mute for each channel; play options
     vol:{music:0.6, sfx:0.8, amb:0.6}, mute:{music:false, sfx:false, amb:false},
-    hints:true, battery:false, calm:false, av:0, remind:0,
+    hints:true, battery:false, calm:false, av:0, remind:0, pal:true,
     // the player: a name (a fun one until they pick their own), a colour, since when, and time played (seconds)
     name:'', named:0, avatar:-1, since:'', playS:0,
     // when this save was written (to pick the newest copy), and how much lighter the graphics run after unexpected closes
@@ -17198,7 +17290,8 @@ window.SyrupLogic = (function(){
       var o = ownerOf(cell);
       if(o >= 0 && o !== c){                                       // cut the line in the way
         var q = S.paths[o]; q.length = q.indexOf(cell); S.done[o] = false;
-        C.sfx.bump(); C.haptic(12);
+        S.pops.push({cell:cell, t:0}); if(q.length) S.pops.push({cell:q[q.length - 1], t:0});
+        C.sfx.bump(); C.haptic([18, 30, 12]);
       }
       p.push(cell); S.changed = true;
       if(S.time - S.lastTick > 0.035){ S.lastTick = S.time; C.sfx.board(Math.min(14, p.length)); }
@@ -17206,9 +17299,12 @@ window.SyrupLogic = (function(){
         S.done[c] = true; S.active = null;
         var e = cxy(cell);
         S.pops.push({cell:cell, t:0}); S.pops.push({cell:p[0], t:0});
-        burst(e.x, e.y, COLS[c].c, 14);
+        for(var ri = 1; ri < p.length - 1; ri++) S.pops.push({cell:p[ri], t:-ri*0.028});      // the ripple along the line
+        burst(e.x, e.y, COLS[c].c, 14); var s0 = cxy(p[0]); burst(s0.x, s0.y, COLS[c].c, 10);
+        var nd = 0; for(var dk in S.done) if(S.done[dk]) nd++;
+        if(C.sfx.star) setTimeout(function(){ C.sfx.star(Math.min(2, nd - 1)); }, 120);
         S.trains[c] = {s:0, dir:1};
-        C.sfx.park(); C.haptic(16);
+        C.sfx.park(); C.haptic([14, 26, 18]);
         if(S.tut){ S.tut = 0; }
       }
       return true;
@@ -23179,6 +23275,19 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
        fr:'« À ' + TI + '! » Le petit cône que tout le monde avait oublié venait de rouvrir Montréal.'}
     ]
   };
+  /* (v118) the ten parts of town, one full picture each: a line under the chapter's name, and a little life in the picture */
+  var CHAP = {
+    oldmtl:{at:'55% 45%', fx:[{t:'dust', n:10}], en:'Cobblestones, stone houses and almost four hundred years of stories. The detours start here.', fr:'Des pavés, des maisons de pierre et près de quatre cents ans d’histoires. Les détours commencent ici.'},
+    plateau:{at:'40% 45%', fx:[{t:'dust', n:10}], en:'Spiral staircases, balconies and bikes everywhere. Mind the steps!', fr:'Des escaliers en colimaçon, des balcons et des vélos partout. Attention aux marches!'},
+    royal:{at:'50% 30%', fx:[{t:'dust', n:14}], en:'The mountain in the middle of the city. Climb up: the view is worth every step.', fr:'La montagne au cœur de la ville. Monte : la vue vaut chaque marche.'},
+    port:{at:'60% 40%', fx:[{t:'spark', pts:[[.2,.62],[.34,.58],[.12,.7],[.45,.66],[.28,.75]], r:.012}], en:'Boats, gulls and the Clock Tower by the river. Captain Émile is waiting.', fr:'Des bateaux, des goélands et la tour de l’Horloge au bord du fleuve. Le capitaine Émile t’attend.'},
+    market:{at:'45% 50%', fx:[{t:'spark', pts:[[.06,.11],[.2,.16],[.28,.19],[.5,.2],[.62,.19],[.73,.2],[.88,.2],[.97,.17]], r:.013}], en:'Pumpkins, apples and flowers under the big roof. Pia saved you the best tomato.', fr:'Des citrouilles, des pommes et des fleurs sous le grand toit. Pia t’a gardé la plus belle tomate.'},
+    islands:{at:'60% 35%', fx:[{t:'spark', pts:[[.3,.5],[.45,.62],[.2,.72],[.55,.74],[.1,.3],[.4,.68]], r:.011}], en:'Two islands in the river and a giant sphere you can see right through.', fr:'Deux îles au milieu du fleuve et une sphère géante qui laisse passer la lumière.'},
+    fest:{at:'45% 45%', fx:[{t:'glow', x:.4, y:.42, r:.3, c:'255,170,220', a:.22}, {t:'spark', pts:[[.05,.41],[.14,.4],[.6,.39],[.72,.41],[.84,.42],[.62,.57],[.56,.62],[.68,.6]], r:.013}], en:'Stages, fountains and music until late. The whole city comes here to dance.', fr:'Des scènes, des fontaines et de la musique jusqu’à tard. Toute la ville vient danser ici.'},
+    lachine:{at:'50% 45%', fx:[{t:'dust', n:16}], en:'A quiet canal, old brick factories and a bike path that never seems to end.', fr:'Un canal tranquille, de vieilles usines de brique et une piste cyclable qui n’en finit plus.'},
+    mileend:{at:'45% 60%', fx:[{t:'glow', x:.41, y:.585, r:.11, c:'255,170,80', a:.42, flick:1}, {t:'dust', n:8}], en:'Wood ovens, warm bagels and painted walls. Follow your nose.', fr:'Des fours à bois, des bagels chauds et des murs peints. Suis ton nez.'},
+    xmas:{at:'50% 35%', fx:[{t:'glow', x:.5, y:.122, r:.12, c:'255,236,150', a:.5}, {t:'dust', n:46}, {t:'spark', pts:[[.1,.25],[.25,.27],[.38,.25],[.62,.25],[.75,.27],[.9,.25],[.5,.3],[.44,.42],[.56,.47]], r:.012}], en:'Lights, snow and wooden huts around the big tree. Dress warmly!', fr:'Des lumières, de la neige et des cabanes de bois autour du grand sapin. Habille-toi chaudement!'}
+  };
   var TX = {en:{next:'Next', go:'Let’s go!', done:'Continue', skip:'Skip'}, fr:{next:'Suivant', go:'C’est parti!', done:'Continuer', skip:'Passer'}};
   function lang(){ return C.save.lang === 'fr' ? 'fr' : 'en'; }
   function src(n){ return 'assets/ui/' + n + '.webp'; }
@@ -23253,6 +23362,8 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
     fr.appendChild(pic); runFx(pic, p.fx);
     Array.prototype.forEach.call(old, function(o){ setTimeout(function(){ if(o.parentNode) o.parentNode.removeChild(o); }, 700); });
     var cap = root.querySelector('.tl-cap'); cap.classList.remove('in'); void cap.offsetWidth; cap.textContent = p[lang()]; cap.classList.add('in');
+    var ttl = root.querySelector('.tl-title'); ttl.hidden = !p.title; if(p.title){ ttl.innerHTML = '<small></small><b></b>'; ttl.firstChild.textContent = p.title[0]; ttl.lastChild.textContent = p.title[1]; }
+    root.querySelector('.tl-dots').style.display = list.length < 2 ? 'none' : '';
     root.querySelector('.tl-dots').innerHTML = list.map(function(_, i){ return '<i' + (i === k ? ' class="on"' : '') + '></i>'; }).join('');
     var nb = root.querySelector('.tl-next'); nb.classList.toggle('last', last); nb.classList.remove('pop'); void nb.offsetWidth; nb.classList.add('pop');
     nb.textContent = last ? (kind === 'end' ? T.done : kind === 'all' && list.length > PAGES.open.length ? T.done : T.go) : T.next;
@@ -23268,12 +23379,18 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
     if(k >= list.length - 1){ finish(); return; }
     k++; page(false);
   }
+  var chapList = null;
+  function chapter(key, num, name, done){
+    var c = CHAP[key]; if(!c){ if(done) done(); return; }
+    chapList = [{img:'chap_' + key, at:c.at, fx:c.fx, en:c.en, fr:c.fr, title:[num, name]}];
+    var im = new Image(); im.src = src('chap_' + key); play('chapter', done);
+  }
   function play(which, done){
     if(root) return;
-    kind = which; list = which === 'all' ? PAGES.open.concat(PAGES.end) : PAGES[which]; if(!list){ if(done) done(); return; }
+    kind = which; list = which === 'chapter' ? chapList : which === 'all' ? PAGES.open.concat(PAGES.end) : PAGES[which]; if(!list){ if(done) done(); return; }
     k = 0; onDone = done || null; busy = false;
     root = document.createElement('div'); root.id = 'tale'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Détour!');
-    root.innerHTML = '<div class="tl-col"><div class="tl-frame"></div><div class="tl-panel"><p class="tl-cap" aria-live="polite"></p><div class="tl-dots" aria-hidden="true"></div>' +
+    root.innerHTML = '<div class="tl-col"><div class="tl-frame"></div><div class="tl-panel"><p class="tl-title" hidden></p><p class="tl-cap" aria-live="polite"></p><div class="tl-dots" aria-hidden="true"></div>' +
       '<button class="btn tl-next" type="button"></button></div></div><button class="tl-skip" type="button">' + TX[lang()].skip + '</button>';
     document.body.appendChild(root);
     if(!still()){                                                        // the story opens as the clay clouds part (its own set: it sits above the game's effects layer)
@@ -23288,7 +23405,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
     root.addEventListener('pointerdown', function(){ if(C.ensureAudio) C.ensureAudio(); });
     page(true);
   }
-  window.DetourTale = {play:play, playing:function(){ return !!root; }, skip:finish, seen:seen, preload:preload, pages:function(w){ return PAGES[w].length; }};
+  window.DetourTale = {play:play, chapter:chapter, chapters:Object.keys(CHAP), playing:function(){ return !!root; }, skip:finish, seen:seen, preload:preload, pages:function(w){ return PAGES[w].length; }};
 })();
 </script>
 <script>
@@ -24073,6 +24190,432 @@ window.RestoreStory = {
 })();
 </script>
 <script>
+/* (v119) Fresh: what keeps a thousand levels from feeling the same.
+   - Friends: 36 clay animal avatars (Don's pictures, av_<id>.webp). Three from the start, one more with every new chapter.
+   - Every level has a character: weather that fits the place's season, and often a bonus goal
+     ("no wrong moves", "no helpers") worth a lightning bolt on the map and a few coins.
+   - Every chapter of 25 levels has three special levels: a double dare (5th), a keeper's request (10th)
+     and an unannounced golden level (13th).
+   - The map hints at the next new thing: "New friend in 7 levels", with the friend as a shadow.
+   The shell calls in at a level's start, on a wrong move, on a helper, on a win and while drawing the map. */
+(function(){
+  'use strict';
+  var C = window.Core, api = null;
+  function fr(){ return C.save.lang === 'fr'; }
+  function T(k){ var v = TX[k]; return v ? v[fr() ? 1 : 0] : k; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(ch){ return {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[ch]; }); }
+  function ui(n){ return 'assets/ui/' + n + '.webp'; }
+  function calm(){ return !!(C.save.calm || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)); }
+
+  var TX = {
+    friends:['Friends', 'Amis'], friendsSub:['{a} of {b} met', '{a} sur {b} rencontrés'],
+    albumTxt:['Pick who stands in for you. A new friend joins with every chapter.', 'Choisis qui te représente. Un nouvel ami arrive à chaque chapitre.'],
+    letter:['My letter', 'Ma lettre'], chap:['Ch. {n}', 'Ch. {n}'], done:['Done', 'Terminé'],
+    newFriend:['A new friend!', 'Un nouvel ami!'], newFriendTxt:['{n} wants to travel with you.', '{n} veut voyager avec toi.'],
+    wear:['Travel together', 'Voyager ensemble'], later:['Later', 'Plus tard'],
+    bonus:['Bonus', 'Boni'], careful:['no wrong moves', 'aucun faux pas'], pure:['no helpers', 'sans coup de pouce'], both:['no wrong moves, no helpers', 'aucun faux pas, sans coup de pouce'],
+    won:['Bonus earned!', 'Boni gagné!'], dare:['Double dare', 'Double défi'], dareSub:['No wrong moves and no helpers', 'Aucun faux pas et sans coup de pouce'],
+    gold:['Golden level!', 'Niveau doré!'], goldSub:['A surprise: double coins', 'Surprise : pièces en double'], goldWon:['Golden level', 'Niveau doré'],
+    ask:['{n} needs a hand!', '{n} a besoin d’aide!'], askSub:['Clear this one for a thank-you gift', 'Réussis ce niveau pour un cadeau'], thanks:['{n} says thank you!', '{n} te dit merci!'],
+    pigeon:['The pigeon', 'Le pigeon'],
+    pickT:['Choose a travel friend', 'Choisis un ami de voyage'], pickTxt:['It comes along on some levels and cheers you on. More friends join as you travel.', 'Il t’accompagne dans certains niveaux et t’encourage. D’autres amis se joindront à toi en chemin.'],
+    pickBtn:['Choose a friend', 'Choisis un ami'], pickGo:['Travel with the {n}', 'Voyager avec {n}'], meet:['The {n} is here to cheer you on', '{N} est là pour t’encourager'],
+    soonFriend:['New friend in {n}', 'Nouvel ami dans {n}'], soonNew:['Something new in {n}', 'Du nouveau dans {n}'], soonOne:['New friend next level', 'Nouvel ami au prochain niveau'], soonNewOne:['Something new next level', 'Du nouveau au prochain niveau'],
+    m_snow:['Snowfall', 'Il neige'], m_flurry:['Blowing snow', 'Poudrerie'], m_leaves:['Falling leaves', 'Feuilles au vent'], m_rain:['Light rain', 'Petite pluie'],
+    m_fog:['Misty morning', 'Matin brumeux'], m_petals:['Blossom time', 'Pétales au vent'], m_motes:['Sunny day', 'Grand soleil'], m_fire:['Firefly evening', 'Soirée de lucioles']
+  };
+
+  /* ---------- friends ---------- */
+  var AV = ['squirrel', 'cat', 'pigeon', 'raccoon', 'beaver', 'owl', 'husky', 'cardinal', 'fox', 'otter', 'frog', 'bluejay', 'moose', 'goose', 'bee', 'chipmunk', 'bear', 'beluga',
+            'ladybug', 'groundhog', 'deer', 'seal', 'monarch', 'duck', 'wolf', 'polarbear', 'bat', 'gull', 'lynx', 'puffin', 'skunk', 'porcupine', 'loon', 'hare', 'turtle', 'mouse'];
+  var AVN = {squirrel:['Squirrel', 'L’écureuil'], cat:['Cat', 'Le chat'], pigeon:['Pigeon', 'Le pigeon'], raccoon:['Raccoon', 'Le raton laveur'], beaver:['Beaver', 'Le castor'], owl:['Snowy owl', 'Le harfang des neiges'],
+    husky:['Husky', 'Le husky'], cardinal:['Cardinal', 'Le cardinal'], fox:['Fox', 'Le renard'], otter:['Otter', 'La loutre'], frog:['Frog', 'La grenouille'], bluejay:['Blue jay', 'Le geai bleu'],
+    moose:['Moose', 'L’orignal'], goose:['Goose', 'La bernache'], bee:['Bumblebee', 'Le bourdon'], chipmunk:['Chipmunk', 'Le tamia'], bear:['Black bear', 'L’ours noir'], beluga:['Beluga', 'Le béluga'],
+    ladybug:['Ladybug', 'La coccinelle'], groundhog:['Groundhog', 'La marmotte'], deer:['Deer', 'Le chevreuil'], seal:['Seal', 'Le phoque'], monarch:['Monarch', 'Le monarque'], duck:['Duck', 'Le canard'],
+    wolf:['Wolf', 'Le loup'], polarbear:['Polar bear', 'L’ours polaire'], bat:['Bat', 'La chauve-souris'], gull:['Gull', 'Le goéland'], lynx:['Lynx', 'Le lynx'], puffin:['Puffin', 'Le macareux'],
+    skunk:['Skunk', 'La mouffette'], porcupine:['Porcupine', 'Le porc-épic'], loon:['Loon', 'Le huard'], hare:['Hare', 'Le lièvre'], turtle:['Turtle', 'La tortue'], mouse:['Mouse', 'La souris']};
+  var FREE = 3;
+  function chapterNow(){ return Math.floor((Math.max(1, C.save.reached || 1) - 1)/25) + 1; }
+  function avCount(){ return Math.min(AV.length, FREE + chapterNow() - 1); }
+  function avHas(id){ var k = AV.indexOf(id); return k >= 0 && k < avCount(); }
+  function face(){ return C.save.face && avHas(C.save.face) ? C.save.face : ''; }
+  function avName(id){ return (AVN[id] || [id, id])[fr() ? 1 : 0]; }
+  function avChapter(k){ return k - FREE + 2; }                              // the chapter that brings friend number k (0-based)
+  function album(after){
+    var n = avCount(), cur = face();
+    function tile(id, k){
+      var open = k < n;
+      return '<button class="av-t' + (open ? '' : ' lock') + (id === cur ? ' on' : '') + '"' + (open ? ' data-av="' + id + '" aria-label="' + esc(avName(id)) + '"' : ' disabled aria-label="' + esc(T('chap').replace('{n}', avChapter(k))) + '"') + '>' +
+        '<img alt="" loading="lazy" src="' + ui('av_' + id) + '">' + (open ? '' : '<small>' + esc(T('chap').replace('{n}', avChapter(k))) + '</small>') + '</button>';
+    }
+    api.open('<h2>' + esc(T('friends')) + '</h2><p class="small av-p">' + esc(T('albumTxt')) + '</p>' +
+      '<div class="av-g">' + '<button class="av-t ltr' + (cur ? '' : ' on') + '" data-av="" aria-label="' + esc(T('letter')) + '"><b>' + esc(api.initial()) + '</b></button>' + AV.map(tile).join('') + '</div>' +
+      '<div class="stack"><button class="btn" id="avDone">' + esc(T('done')) + '</button></div>');
+    var card = document.querySelector('#overlay .card'); if(card) card.classList.add('avcard');
+    document.querySelectorAll('#overlay [data-av]').forEach(function(b){
+      b.onclick = function(){
+        C.save.face = b.dataset.av; C.persist(); if(C.sfx.tap) C.sfx.tap();
+        document.querySelectorAll('#overlay .av-t').forEach(function(x){ x.classList.toggle('on', x === b); });
+        b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+      };
+    });
+    document.getElementById('avDone').onclick = function(){ api.close(); if(after) after(); };
+  }
+  function lowName(id){ var n = avName(id); return fr() ? n.charAt(0).toLowerCase() + n.slice(1) : n.toLowerCase(); }
+  /* the first friend: once, early on, the player picks one of the three who are there from the start */
+  function firstFriend(after){
+    if(C.save.frOn){ if(after) after(); return false; }
+    if(face()){ C.save.frOn = 1; C.persist(); if(after) after(); return false; }           // already picked one in the album
+    var ids = AV.slice(0, FREE), pick = '';
+    api.open('<h2>' + esc(T('pickT')) + '</h2><p class="small ff-p">' + esc(T('pickTxt')) + '</p><div class="ff-row">' + ids.map(function(id){
+        return '<button class="ff-t" data-ff="' + id + '" aria-label="' + esc(avName(id)) + '"><span><i style="background-image:url(' + ui('pal_' + id) + ')"></i></span><b>' + esc(fr() ? avName(id) : avName(id)) + '</b></button>'; }).join('') +
+      '</div><div class="stack"><button class="btn" id="ffGo" disabled>' + esc(T('pickBtn')) + '</button></div>');
+    var card = document.querySelector('#overlay .card'); if(card) card.classList.add('avcard', 'ffcard');
+    document.querySelectorAll('#overlay [data-ff]').forEach(function(b){
+      b.onclick = function(){
+        pick = b.dataset.ff; if(C.sfx.tap) C.sfx.tap(); if(C.haptic) C.haptic(10);
+        document.querySelectorAll('#overlay .ff-t').forEach(function(x){ x.classList.toggle('on', x === b); x.querySelector('i').style.backgroundPosition = (x === b ? POSE.wave : POSE.stand)*100/9 + '% 0'; });
+        var go = document.getElementById('ffGo'); go.disabled = false; go.textContent = T('pickGo').replace('{n}', lowName(pick));
+      };
+    });
+    document.getElementById('ffGo').onclick = function(){
+      if(!pick) return;
+      C.save.face = pick; C.save.frOn = 1; C.persist(); if(C.sfx.coin) C.sfx.coin(); if(api.confetti) api.confetti();
+      setTimeout(function(){ api.close(); api.homeRefresh(); if(after) after(); }, 650);
+    };
+    return true;
+  }
+  /* a chapter began: the friend who comes with it steps forward */
+  function avatarNew(after){
+    var n = avCount(), seen = Math.max(FREE, C.save.avSeen || 0);
+    if(n <= seen){ if(after) after(); return false; }
+    var id = AV[n - 1]; C.save.avSeen = n; C.persist();
+    api.open('<h2>' + esc(T('newFriend')) + '</h2><div class="av-new"><i></i><img alt="" src="' + ui('av_' + id) + '"></div>' +
+      '<p class="av-nm">' + esc(avName(id).replace(/^(Le |La |L’)/, function(m){ return m; })) + '</p><p class="small">' + esc(T('newFriendTxt').replace('{n}', avName(id))) + '</p>' +
+      '<div class="stack"><button class="btn" id="avWear">' + esc(T('wear')) + '</button><button class="linkbtn" id="avLater">' + esc(T('later')) + '</button></div>');
+    var card = document.querySelector('#overlay .card'); if(card) card.classList.add('avcard');
+    if(C.sfx.star) C.sfx.star(2); if(C.haptic) C.haptic([14, 30, 18]); if(api.confetti) api.confetti();
+    document.getElementById('avWear').onclick = function(){ C.save.face = id; C.persist(); if(C.sfx.coin) C.sfx.coin(); api.close(); api.homeRefresh(); if(after) after(); };
+    document.getElementById('avLater').onclick = function(){ api.close(); if(after) after(); };
+    return true;
+  }
+
+  /* ---------- a level's character ---------- */
+  var CAREFUL = {bus:1, signs:1, find:1, metro:1, dep:1, rink:1, move:1, syrup:1, bagel:1};     // games where a wrong tap is plainly a wrong move
+  var OUTDOORS = {bus:1, signs:1, traffic:1, plow:1, move:1, rink:1};
+  function rnd(stop, salt){ var x = Math.imul(stop ^ (salt*0x9E3779B1), 0x85EBCA6B); x ^= x >>> 13; x = Math.imul(x, 0xC2B2AE35); x ^= x >>> 16; return (x >>> 0)/4294967296; }
+  var WEATHER = {winter:['snow', 'flurry', 'snow', '', ''], fall:['leaves', 'rain', 'fog', 'leaves', '', ''], spring:['petals', 'rain', 'petals', '', ''], summer:['motes', 'fire', 'motes', '', '']};     // street levels: about three in five have weather
+  function plan(stop){
+    var id = api.gameFor(stop), k = ((stop - 1) % 25) + 1, plain = stop < 8 || api.isFinale(stop) || api.levelNum(stop) === 1;
+    var special = plain ? '' : k === 5 && CAREFUL[id] ? 'dare' : k === 10 ? 'ask' : k === 13 ? 'gold' : '';
+    var goal = '';
+    if(!plain){
+      if(special === 'dare') goal = 'both';
+      else { var r = rnd(stop, 1); goal = r < 0.3 ? '' : r < 0.68 && CAREFUL[id] ? 'careful' : 'pure'; }
+    }
+    var pl = api.place(stop) || {}, list = WEATHER[pl.season] || [''], mood = list[Math.floor(rnd(stop, 2)*list.length)] || '';
+    if(mood === 'fire' && !(pl.mood === 'dusk' || pl.mood === 'golden')) mood = 'motes';
+    if(mood === 'fog' && pl.mood && pl.mood !== 'morning') mood = 'leaves';
+    if(!OUTDOORS[id]) mood = '';                                             // weather only where the board is a street: never in a shop, a kitchen, a picture or the Métro plan
+    var pal = !plain && id !== 'find' && (!!special || rnd(stop, 3) < 0.36);      // the friend comes along on about one level in three, and on every special one
+    return {stop:stop, game:id, special:special, goal:goal, mood:mood, pal:pal};
+  }
+  function goalText(g){ return T(g === 'both' ? 'both' : g); }
+  function goalCoins(g){ return g === 'both' ? 40 : 15; }
+  function keeper(){
+    var R = window.Restore && window.Restore.now ? window.Restore.now() : null, id = R ? R.id : 'pigeon';
+    var S = window.RestoreStory && window.RestoreStory[id], who = S && S.who ? String(S.who[fr() ? 'fr' : 'en']).split(',')[0] : T('pigeon');
+    return {id:id, who:who};
+  }
+
+  var cur = null;                                                            // the level being played
+  function splash(kind, img, title, sub, delay){
+    if(calm() || !api.fxLayer) return;
+    var forLevel = cur;
+    setTimeout(function show(){
+      if(!cur || cur !== forLevel || api.screen() !== 'game') return;
+      if(api.busy && api.busy()){ setTimeout(show, 500); return; }               // a card is open: the splash waits its turn
+      var d = document.createElement('div'); d.className = 'fx-hard fr-sp ' + kind;
+      d.innerHTML = '<img alt="" src="' + img + '"><b>' + esc(title) + '</b><small>' + esc(sub) + '</small>';
+      api.fxLayer().appendChild(d);
+      if(C.snd) C.snd('ui_whoosh', .3, kind === 'gold' ? 1.1 : .85); if(kind === 'gold' && C.sfx.star) setTimeout(function(){ C.sfx.star(2); }, 320);
+      if(C.haptic) C.haptic([20, 40, 20]);
+      setTimeout(function(){ d.classList.add('out'); }, 1500);
+      setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 1950);
+    }, delay || 0);
+  }
+  var banEl = null, banT = 0;
+  function banner(html, ms){
+    var st = document.getElementById('stage'); if(!st) return;
+    if(!banEl){ banEl = document.createElement('div'); banEl.className = 'fr-ban'; banEl.setAttribute('role', 'status'); st.appendChild(banEl); }
+    banEl.innerHTML = html; banEl.classList.remove('show'); banEl.classList.toggle('withpal', !!(cur && cur.p.pal && C.save.pal !== false)); void banEl.offsetWidth; banEl.classList.add('show');   // beside the friend, never under it
+    clearTimeout(banT); banT = setTimeout(function(){ if(banEl) banEl.classList.remove('show'); }, ms || 3600);
+  }
+  function levelStart(stop, o){
+    o = o || {};
+    var p = plan(stop), meet = C.save.frOn === 1 && !C.save.frMet && !!face() && p.game !== 'find' && C.save.pal !== false;
+    if(o.intro) p = {stop:stop, game:p.game, special:'', goal:'', mood:p.mood, pal:false};          // a level that explains something new stays plain: one new thing at a time
+    if(meet) p = {stop:stop, game:p.game, special:p.special, goal:p.goal, mood:p.mood, pal:true};      // the first level after choosing a friend: it comes along, whatever the plan
+    cur = {p:p, miss:0, used:0, lost:false, earned:!!(C.save.bonus && C.save.bonus[stop]), first:!!o.fresh};
+    var wait = (o.hard ? 1950 : 0) + (o.intro ? 400 : 0);
+    if(p.special === 'gold') splash('gold', ui('rw_trophy'), T('gold'), T('goldSub'), wait + 250);
+    else if(p.special === 'ask' && o.fresh){ var kp = keeper(); cur.kp = kp; splash('ask', ui('ch_' + kp.id + '_w'), T('ask').replace('{n}', kp.who), T('askSub'), wait + 250); }
+    else if(p.special === 'dare') splash('dare', ui('rw_bolt'), T('dare'), T('dareSub'), wait + 250);
+    var bits = [];
+    if(p.goal && !cur.earned) bits.push('<img alt="" src="' + ui('rw_bolt') + '"><span><b>' + esc(T('bonus')) + '</b> ' + esc(goalText(p.goal)) + '</span><i class="coin sm"></i><em>+' + goalCoins(p.goal) + '</em>');
+    else if(p.mood) bits.push('<span class="md">' + esc(T('m_' + p.mood)) + '</span>');
+    if(bits.length && !o.intro) setTimeout(function(){ if(cur && cur.p === p && api.screen() === 'game') banner(bits.join(''), 4200); }, wait + (p.special ? 2300 : 900));
+    if(meet){                                                                   // said once: who this is and what it does
+      C.save.frMet = 1; C.persist(); var fid = face();
+      (function say(n){ setTimeout(function(){
+        if(!cur || cur.p !== p || api.screen() !== 'game') return;
+        if((api.busy && api.busy()) || !pal.on){ if(n < 40) say(n + 1); return; }
+        banner('<img class="bust" alt="" src="' + ui('av_' + fid) + '"><span>' + esc(T('meet').replace('{n}', lowName(fid)).replace('{N}', avName(fid))) + '</span>', 5600);
+      }, n ? 600 : wait + (bits.length ? 5400 : 3200)); })(0);
+    }
+    weather(p.mood, p.special === 'gold');
+    palHide(true); if(p.pal && C.save.pal !== false) palCome(wait + (p.special ? 2400 : 1300));
+  }
+  function goalLive(){ return cur && cur.p.goal && !cur.earned && !cur.lost; }
+  function lose(){
+    if(!goalLive()) return;
+    cur.lost = true; if(C.haptic) C.haptic(8);
+    api.refresh();
+    var m = document.querySelector('.fr-mk'); if(m){ m.classList.add('drop'); }
+  }
+  /* a wrong move counts only once the player has touched the board: opening effects make sounds too */
+  function miss(){ if(!cur || !cur.live || !api.playing()) return; cur.miss++; palReact('oops', 1150); if(cur.p.goal === 'careful' || cur.p.goal === 'both') lose(); }
+  function used(){ if(!cur || !api.playing()) return; cur.used++; if(cur.p.goal === 'pure' || cur.p.goal === 'both') lose(); }
+  /* the little lightning bolt beside the level number: bright while the bonus is still on, grey once it is lost */
+  function mark(){
+    if(!cur || !cur.p.goal || cur.earned || api.screen() !== 'game') return '';
+    return '<img class="fr-mk' + (cur.lost ? ' lost' : '') + '" alt="" src="' + ui('rw_bolt') + '">';
+  }
+  /* a win: what this level's character adds to the win card. Returns its lines of HTML. */
+  function levelWin(stop, o){
+    if(!cur || cur.p.stop !== stop) return '';
+    var p = cur.p, html = '', add = 0;
+    if(p.goal && !cur.earned && !cur.lost){
+      C.save.bonus = C.save.bonus || {}; C.save.bonus[stop] = 1; cur.earned = true; add += goalCoins(p.goal);
+      html += '<p class="fr-win"><img alt="" src="' + ui('rw_bolt') + '"><span>' + esc(T('won')) + '</span><i class="coin sm"></i><b>+' + goalCoins(p.goal) + '</b></p>';
+    }
+    if(o.fresh && p.special === 'gold' && o.bonus > 0){ add += o.bonus; html += '<p class="fr-win gold"><img alt="" src="' + ui('rw_trophy') + '"><span>' + esc(T('goldWon')) + '</span><i class="coin sm"></i><b>+' + o.bonus + '</b></p>'; }
+    if(o.fresh && p.special === 'ask' && cur.kp){ add += 30; html += '<p class="fr-win ask"><img alt="" src="' + ui('ch_' + cur.kp.id + '_h') + '"><span>' + esc(T('thanks').replace('{n}', cur.kp.who)) + '</span><i class="coin sm"></i><b>+30</b></p>'; }
+    if(add > 0) api.addCoins(add);
+    stopWeather(); palLeave();
+    return html;
+  }
+  function levelEnd(){ stopWeather(); palHide(true); if(banEl) banEl.classList.remove('show'); }
+
+  /* ---------- the friend in the corner ----------
+     On some levels the player's friend walks in at the bottom right, waves, then settles down so only its head shows over the
+     edge. It watches: it claps or cheers on a run of good moves, makes a small "oops" on a wrong one, scratches its chin when
+     nothing has happened for a while, cheers on a win and runs off. It never talks, never covers a tap (touches pass through it)
+     and never moves while nothing is happening. One strip of ten poses per friend: assets/ui/pal_<id>.webp. */
+  var POSE = {stand:0, wave:1, cheer:2, clap:3, oops:4, think:5, walk1:6, walk2:7, run1:8, run2:9};
+  var pal = {box:null, mv:null, el:null, id:'', on:false, pose:'stand', up:false, busy:0, timers:[], iv:0, last:0, touch:0, mused:false};
+  function palClear(){ pal.timers.forEach(clearTimeout); pal.timers = []; if(pal.iv){ clearInterval(pal.iv); pal.iv = 0; } }
+  function palLater(fn, ms){ pal.timers.push(setTimeout(fn, ms)); }
+  function palPose(p){ pal.pose = p; if(pal.el) pal.el.style.backgroundPosition = (POSE[p]*100/9) + '% 0'; }
+  function palSet(cls){ if(pal.box) pal.box.className = 'fr-pal ' + cls; pal.up = /\bup\b/.test(cls); }
+  function palHide(now){
+    palClear(); pal.on = false; pal.busy = 0;
+    if(pal.box){ palSet(now ? 'off now' : 'off'); }
+  }
+  function palCome(delay){
+    var st = document.getElementById('stage'); if(!st) return;
+    var id = face() || AV[avCount() - 1];
+    if(!pal.box){
+      pal.box = document.createElement('div'); pal.box.className = 'fr-pal off now'; pal.box.setAttribute('aria-hidden', 'true');
+      pal.box.innerHTML = '<span><i></i></span>'; st.appendChild(pal.box); pal.mv = pal.box.firstChild; pal.el = pal.mv.firstChild;
+    }
+    if(pal.id !== id){ pal.id = id; pal.el.style.backgroundImage = 'url(' + ui('pal_' + id) + ')'; }
+    var im = new Image(); im.src = ui('pal_' + id);                             // in the cache before it walks in
+    palLater(function come(){
+      if(!cur || api.screen() !== 'game') return;
+      if(api.busy && api.busy()){ palLater(come, 600); return; }               // a card is open (something new is being explained): it waits outside
+      pal.on = true; pal.touch = performance.now(); pal.mused = false;
+      if(calm()){ palPose('stand'); palSet('peek'); palWatch(); return; }
+      var k = 0; palPose('walk1'); palSet('in');                                 // walks in from the right (mirrored: the strip faces right)
+      void pal.box.offsetWidth; palSet('in go');
+      pal.iv = setInterval(function(){ palPose(++k % 2 ? 'walk2' : 'walk1'); }, 150);
+      palLater(function(){ clearInterval(pal.iv); pal.iv = 0; palPose('wave'); palSet('up'); }, 900);
+      palLater(function(){ palPose('stand'); palSet('peek'); palWatch(); }, 2500);
+    }, delay || 0);
+  }
+  function palWatch(){                                                           // nothing for a while: it wonders, once
+    if(pal.iv) clearInterval(pal.iv);
+    pal.iv = setInterval(function(){
+      if(!pal.on || api.screen() !== 'game'){ palHide(true); return; }
+      if(!pal.mused && !pal.busy && api.playing() && performance.now() - pal.touch > 14000){ pal.mused = true; palReact('think', 2600); }
+    }, 1000);
+  }
+  function palReact(pose, ms, hop){
+    if(!pal.on || !pal.box || api.screen() !== 'game') return;
+    var now = performance.now();
+    if(pose === 'oops'){ if(now - (pal.lastOops || 0) < 3500) return; pal.lastOops = now; }   // not at every slip
+    if(pal.busy && now < pal.busy && pose !== 'cheer') return;                   // one thing at a time; a cheer may cut in
+    pal.last = now; pal.busy = now + ms;
+    palPose(pose); palSet(calm() ? 'peek' : 'up' + (hop ? ' hop' : pose === 'oops' ? ' shake' : ''));
+    palLater(function(){ if(!pal.on || performance.now() < pal.busy - 30) return; pal.busy = 0; palPose('stand'); palSet('peek'); }, ms + 20);
+  }
+  function palLeave(){                                                           // the level is won: a cheer, then it runs off to the right
+    if(!pal.on) return;
+    palClear(); pal.busy = 0;
+    if(calm()){ palPose('cheer'); palSet('peek'); pal.on = false; return; }
+    palPose('cheer'); palSet('up hop');
+    palLater(function(){ var k = 0; palPose('run1'); palSet('up out'); pal.iv = setInterval(function(){ palPose(++k % 2 ? 'run2' : 'run1'); }, 110); }, 1300);
+    palLater(function(){ palHide(true); }, 2100);
+    pal.on = false;
+  }
+
+  /* ---------- weather over the board: light, slow, never in the way ---------- */
+  var wx = {cv:null, c:null, kind:'', gold:false, parts:[], raf:0, t0:0, last:0, W:0, H:0, dpr:1};
+  function stopWeather(){ wx.kind = ''; wx.gold = false; if(wx.raf){ cancelAnimationFrame(wx.raf); wx.raf = 0; } if(wx.cv) wx.cv.style.display = 'none'; }
+  function weather(kind, gold){
+    stopWeather();
+    if((!kind && !gold) || calm()) return;
+    var st = document.getElementById('stage'); if(!st) return;
+    if(!wx.cv){ wx.cv = document.createElement('canvas'); wx.cv.className = 'fr-wx'; wx.cv.setAttribute('aria-hidden', 'true'); st.appendChild(wx.cv); wx.c = wx.cv.getContext('2d'); }
+    wx.kind = kind; wx.gold = !!gold; wx.cv.style.display = '';
+    wx.dpr = Math.min(2, window.devicePixelRatio || 1); wx.W = st.clientWidth; wx.H = st.clientHeight;
+    wx.cv.width = Math.round(wx.W*wx.dpr); wx.cv.height = Math.round(wx.H*wx.dpr);
+    var n = kind === 'snow' ? 46 : kind === 'flurry' ? 52 : kind === 'rain' ? 44 : kind === 'leaves' ? 14 : kind === 'petals' ? 18 : kind === 'motes' ? 20 : kind === 'fire' ? 12 : kind === 'fog' ? 4 : 0;
+    if(C.save.battery) n = Math.round(n*0.6);
+    wx.parts = [];
+    for(var i = 0; i < n; i++) wx.parts.push(seed(kind, true));
+    if(gold) for(var g = 0; g < 14; g++) wx.parts.push(seed('gold', true));
+    wx.t0 = wx.last = performance.now(); wx.raf = requestAnimationFrame(tick);
+  }
+  function seed(kind, anywhere){
+    var r = Math.random, p = {k:kind, x:r()*wx.W, y:anywhere ? r()*wx.H : -12, a:r()*6.28, s:0.6 + r()*0.8, ph:r()*6.28};
+    if(kind === 'snow'){ p.vy = 22 + r()*26; p.vx = -6 + r()*12; p.r = 1.7 + r()*2.6; }
+    else if(kind === 'flurry'){ p.vy = 34 + r()*30; p.vx = 60 + r()*50; p.r = 1.5 + r()*2.3; if(!anywhere && r() < 0.5){ p.x = -10; p.y = r()*wx.H; } }
+    else if(kind === 'rain'){ p.vy = 420 + r()*160; p.vx = -46; p.r = 13 + r()*10; }
+    else if(kind === 'leaves'){ p.vy = 26 + r()*22; p.vx = 10 + r()*22; p.r = 6.5 + r()*4.5; p.col = ['#e08a3c', '#d9a03a', '#c8602e', '#b9772a'][Math.floor(r()*4)]; p.va = (r() - .5)*3; }
+    else if(kind === 'petals'){ p.vy = 20 + r()*18; p.vx = 8 + r()*16; p.r = 4.2 + r()*2.8; p.col = ['#ffd9e2', '#fff1f4', '#ffe3ea'][Math.floor(r()*3)]; p.va = (r() - .5)*4; }
+    else if(kind === 'motes'){ p.vy = -(4 + r()*8); p.vx = 3 + r()*6; p.r = 2 + r()*2.6; if(!anywhere) p.y = wx.H + 8; }
+    else if(kind === 'fire'){ p.vy = 0; p.vx = 0; p.r = 2 + r()*1.6; p.cx = p.x; p.cy = wx.H*(0.15 + r()*0.7); p.rx = 20 + r()*40; p.ry = 12 + r()*24; p.sp = 0.3 + r()*0.4; }
+    else if(kind === 'fog'){ p.vy = 0; p.vx = 7 + r()*7; p.y = wx.H*(0.12 + r()*0.76); p.r = wx.W*(0.5 + r()*0.35); p.x = r()*wx.W*1.6 - wx.W*0.3; }
+    else if(kind === 'gold'){ p.vy = 16 + r()*20; p.vx = -4 + r()*8; p.r = 2 + r()*2.6; }
+    return p;
+  }
+  function tick(now){
+    wx.raf = 0;
+    if(!wx.kind && !wx.gold) return;
+    if(api.screen() !== 'game'){ stopWeather(); return; }
+    wx.raf = requestAnimationFrame(tick);
+    if(now - wx.last < 30) return;                                           // about 30 pictures a second is plenty
+    var dt = Math.min(0.06, (now - wx.last)/1000), t = (now - wx.t0)/1000, c = wx.c, W = wx.W, H = wx.H; wx.last = now;
+    c.setTransform(wx.dpr, 0, 0, wx.dpr, 0, 0); c.clearRect(0, 0, W, H);
+    for(var i = 0; i < wx.parts.length; i++){
+      var p = wx.parts[i], k = p.k;
+      if(k === 'fire'){
+        p.x = p.cx + Math.cos(t*p.sp + p.ph)*p.rx; p.y = p.cy + Math.sin(t*p.sp*1.3 + p.ph)*p.ry;
+        var gl = 0.35 + 0.65*Math.max(0, Math.sin(t*1.7 + p.ph*3));
+        var g = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r*4); g.addColorStop(0, 'rgba(255,244,150,' + (0.75*gl).toFixed(3) + ')'); g.addColorStop(1, 'rgba(255,230,120,0)');
+        c.fillStyle = g; c.beginPath(); c.arc(p.x, p.y, p.r*4, 0, 6.283); c.fill();
+        continue;
+      }
+      p.x += (p.vx + (k === 'snow' || k === 'petals' || k === 'leaves' ? Math.sin(t*1.1 + p.ph)*14 : 0))*dt; p.y += p.vy*dt;
+      if(k === 'fog'){
+        if(p.x - p.r > W) p.x = -p.r;
+        var fg = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r); fg.addColorStop(0, 'rgba(255,255,255,.13)'); fg.addColorStop(1, 'rgba(255,255,255,0)');
+        c.fillStyle = fg; c.save(); c.translate(p.x, p.y); c.scale(1, 0.34); c.translate(-p.x, -p.y); c.beginPath(); c.arc(p.x, p.y, p.r, 0, 6.283); c.fill(); c.restore();
+        continue;
+      }
+      if(p.y > H + 14 || p.x > W + 20 || p.x < -24 || p.y < -20){ wx.parts[i] = seed(k, false); continue; }
+      if(k === 'snow' || k === 'flurry'){ c.fillStyle = 'rgba(255,255,255,.9)'; c.shadowColor = 'rgba(60,80,110,.28)'; c.shadowBlur = 2; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 6.283); c.fill(); c.shadowBlur = 0; }
+      else if(k === 'rain'){ c.strokeStyle = 'rgba(214,232,250,.6)'; c.lineWidth = 1.6; c.lineCap = 'round'; c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(p.x - p.r*0.11, p.y - p.r); c.stroke(); }
+      else if(k === 'leaves' || k === 'petals'){
+        p.a += p.va*dt; c.save(); c.translate(p.x, p.y); c.rotate(p.a); c.scale(1, 0.55 + 0.4*Math.sin(t*2 + p.ph)); c.globalAlpha = k === 'leaves' ? 0.86 : 0.9;
+        c.fillStyle = p.col; c.beginPath(); c.ellipse(0, 0, p.r, p.r*0.62, 0, 0, 6.283); c.fill(); c.restore();
+      }
+      else if(k === 'motes'){ c.fillStyle = 'rgba(255,246,196,' + (0.45 + 0.3*Math.sin(t*1.3 + p.ph)).toFixed(3) + ')'; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 6.283); c.fill(); }
+      else if(k === 'gold'){
+        var tw = 0.5 + 0.5*Math.sin(t*3 + p.ph); c.save(); c.translate(p.x, p.y); c.rotate(0.785); c.fillStyle = 'rgba(255,214,90,' + (0.5 + 0.45*tw).toFixed(3) + ')';
+        var q = p.r*(0.8 + 0.5*tw); c.fillRect(-q/2, -q/2, q, q); c.restore();
+      }
+    }
+  }
+
+  /* ---------- the map: bolts on levels whose bonus is earned, and a hint of the next new thing ---------- */
+  var bolt = null, sil = {}, nextCache = {at:-1, v:null};
+  function img1(name){ var im = new Image(); im.src = ui(name); return im; }
+  function drawStop(c, i, x, y, R){
+    if(!C.save.bonus || !C.save.bonus[i]) return;
+    if(!bolt) bolt = img1('rw_bolt');
+    if(!bolt.complete || !bolt.naturalWidth) return;
+    var h = R*0.78, w = h*bolt.naturalWidth/bolt.naturalHeight;
+    c.save(); c.translate(x - R*0.78, y - R*0.6); c.rotate(-0.2); c.drawImage(bolt, -w/2, -h/2, w, h); c.restore();
+  }
+  function shadowOf(id){
+    if(sil[id]) return sil[id].ok ? sil[id].cv : null;
+    var s = sil[id] = {ok:false, cv:null}, im = img1('av_' + id);
+    im.onload = function(){
+      var cv = document.createElement('canvas'); cv.width = im.naturalWidth; cv.height = im.naturalHeight; var x = cv.getContext('2d');
+      x.drawImage(im, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#4a5568'; x.fillRect(0, 0, cv.width, cv.height); s.cv = cv; s.ok = true;
+    };
+    return null;
+  }
+  /* the next new thing ahead of the player: a friend (with the next chapter) or a new game or twist */
+  function nextNew(){
+    var r = Math.min(C.save.reached || 1, 1000);
+    if(nextCache.at === r) return nextCache.v;
+    var v = null, s;
+    for(s = r + 1; s <= Math.min(1000, r + 25) && !v; s++){
+      if(api.newAt(s)) v = {stop:s, kind:'new'};
+      else if((s - 1) % 25 === 0 && FREE + Math.floor((s - 1)/25) <= AV.length) v = {stop:s, kind:'friend', id:AV[FREE + Math.floor((s - 1)/25) - 1]};
+    }
+    nextCache = {at:r, v:v}; return v;
+  }
+  function soon(){
+    var v = nextNew(); if(!v) return null;
+    var n = v.stop - Math.min(C.save.reached || 1, 1000), lv = n + ' ' + (fr() ? 'niveaux' : 'levels');
+    return {stop:v.stop, id:v.id || '', kind:v.kind, text:n <= 1 ? T(v.kind === 'friend' ? 'soonOne' : 'soonNewOne') : T(v.kind === 'friend' ? 'soonFriend' : 'soonNew').replace('{n}', lv)};
+  }
+  /* over the stop that brings it: a bubble with the friend's shadow (or a question mark), gently bobbing */
+  function drawSoon(c, x, y, R, time){
+    var v = nextNew(); if(!v) return;
+    var bob = calm() ? 0 : Math.sin(time*2.4)*2.5, by = y - R - 30 + bob, r = 19;
+    c.save();
+    c.fillStyle = 'rgba(30,36,48,.2)'; c.beginPath(); c.arc(x, by + 3, r, 0, 6.283); c.fill();
+    c.fillStyle = '#fffaf0'; c.beginPath(); c.arc(x, by, r, 0, 6.283); c.fill();
+    c.beginPath(); c.moveTo(x - 6, by + r - 3); c.lineTo(x + 6, by + r - 3); c.lineTo(x, by + r + 6); c.closePath(); c.fill();
+    c.lineWidth = 2.5; c.strokeStyle = '#f2cf63'; c.beginPath(); c.arc(x, by, r - 1.5, 0, 6.283); c.stroke();
+    var sh = v.kind === 'friend' ? shadowOf(v.id) : null;
+    if(sh){ c.beginPath(); c.arc(x, by, r - 3.5, 0, 6.283); c.clip(); var hh = (r - 3)*2*0.92, ww = hh*sh.width/sh.height; c.globalAlpha = 0.8; c.drawImage(sh, x - ww/2, by - hh/2 + 2, ww, hh); }
+    else { c.font = '22px "Fredoka", "Poppins Text", sans-serif'; c.fillStyle = '#b07a2c'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('?', x, by + 1.5); }
+    c.restore();
+  }
+
+  /* when that stop is off the screen: a small plate at the foot of the map says how far away it is. Returns its box (a tap glides the map there). */
+  function drawPill(c, W, H, time){
+    var v = soon(); if(!v) return null;
+    c.save(); c.font = '600 12.5px "Poppins Text", "Poppins", sans-serif';
+    var tw = Math.min(W - 86, c.measureText(v.text).width), h = 34, w = tw + 54, x = 10, y = H - h - 12, r = 15, cx = x + 19, cy = y + h/2;
+    var pulse = calm() ? 0 : Math.max(0, Math.sin(time*2.2));
+    c.fillStyle = 'rgba(30,36,48,.22)'; C.rrect(c, x, y + 3, w, h, h/2); c.fill();
+    c.fillStyle = '#fffaf0'; C.rrect(c, x, y, w, h, h/2); c.fill();
+    c.fillStyle = '#ffe9a6'; c.beginPath(); c.arc(cx, cy, r + pulse*1.5, 0, 6.283); c.fill();
+    var sh = v.kind === 'friend' ? shadowOf(v.id) : null;
+    if(sh){ c.save(); c.beginPath(); c.arc(cx, cy, r, 0, 6.283); c.clip(); var hh = r*2*0.92, ww = hh*sh.width/sh.height; c.globalAlpha = 0.82; c.drawImage(sh, cx - ww/2, cy - hh/2 + 2, ww, hh); c.restore(); }
+    else { c.font = '19px "Fredoka", "Poppins Text", sans-serif'; c.fillStyle = '#b07a2c'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('?', cx, cy + 1); c.font = '600 12.5px "Poppins Text", "Poppins", sans-serif'; }
+    c.fillStyle = '#4a3428'; c.textAlign = 'center'; c.textBaseline = 'middle'; C.fitText(c, v.text, x + 41 + tw/2, cy + 0.5, tw, false);
+    c.restore();
+    return {x:x, y:y, w:w, h:h};
+  }
+  window.Fresh = {
+    init:function(a){ api = a; if(C.save.pal === undefined) C.save.pal = true;
+      document.addEventListener('pointerdown', function(e){ pal.touch = performance.now(); pal.mused = false; if(cur && !cur.live && api.screen() === 'game' && e.target && e.target.closest && e.target.closest('#stage, #bar')) cur.live = true; }, true); },
+    praise:function(m){ if(m >= 5) palReact('cheer', 1500, true); else palReact('clap', 1300); }, __pal:function(){ return {on:pal.on, id:pal.id, pose:pal.pose, up:pal.up, busy:pal.busy}; }, palReact:function(p, ms, hop){ palReact(p, ms, hop); }, plan:plan, levelStart:levelStart, levelWin:levelWin, levelEnd:levelEnd, miss:miss, used:used, mark:mark,
+    face:face, faceSrc:function(){ var f = face(); return f ? ui('av_' + f) : ''; }, album:album, avatarNew:avatarNew, count:avCount, total:AV.length, list:AV, name:avName,
+    drawStop:drawStop, drawSoon:drawSoon, drawPill:drawPill, soon:soon, sub:function(){ return T('friendsSub').replace('{a}', avCount()).replace('{b}', AV.length); }, title:function(){ return T('friends'); },
+    firstFriend:firstFriend, __cur:function(){ return cur; }, __wx:function(){ return {kind:wx.kind, gold:wx.gold, n:wx.parts.length, on:!!wx.raf}; }
+  };
+})();
+</script>
+<script>
 /* Détour! shell. Owns the canvas, the map, the HUD and the overlays.
    A mini-game only has to implement: layout, paintStatic, update, draw, down,
    booster, boosterState, hud. It never touches the DOM. */
@@ -24309,7 +24852,7 @@ window.RestoreStory = {
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 117;
+  var APP_VERSION = 119;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -24531,7 +25074,7 @@ window.RestoreStory = {
     bar.innerHTML = html;
     bar.classList.toggle('many', game.boosters.length > 2);         // (v91) three or more power-ups: icon and price only
     bar.querySelectorAll('[data-boost]').forEach(function(b){
-      b.onclick = function(){ C.ensureAudio(); if(game) game.booster(b.dataset.boost); refresh(); };
+      b.onclick = function(){ C.ensureAudio(); var c0 = C.save.coins, r0 = game ? game.booster(b.dataset.boost) : false; if(window.Fresh && game && (r0 || C.save.coins < c0)) window.Fresh.used(); refresh(); };
     });
     $('#btnRestart').onclick = function(){ C.ensureAudio(); if(ov.hidden) restartCurrent(); };
     refresh();
@@ -24573,7 +25116,7 @@ window.RestoreStory = {
       var hardMark = game.isFinale ? '<span class="hard fin">' + C.t('finale') + '</span>'
                    : game.isExam ? '<span class="hard">' + C.t('exam') + '</span>' : game.isWall ? '<span class="hard">' + C.t('wall') + '</span>'
                    : game.isHard ? '<span class="hard">' + C.t('hard') + '</span>' : '';
-      titleMain.innerHTML = game.isDaily ? C.t('daily') : game.isEndless ? C.t('endless') : C.t('level') + ' ' + gameStop + hardMark;
+      titleMain.innerHTML = game.isDaily ? C.t('daily') : game.isEndless ? C.t('endless') : C.t('level') + ' ' + gameStop + hardMark + (window.Fresh ? window.Fresh.mark() : '');
       var h = (game.showHud && game.hud) ? game.hud() : null;   // bus shows its count on the board already
       // When a game reports a live counter, that counter IS the subtitle. Adding
       // the game name as well just pushed it off the end with an ellipsis.
@@ -24875,10 +25418,31 @@ window.RestoreStory = {
       } catch(e){}
     }, 900);
   }
+  /* (v118) Every 25 levels is a part of town. The first time the map opens there, a full picture of it (painted by Don)
+     comes up through the clouds with its name. Test browsers do not get it on their own. */
+  function chapterNow(){ return Math.floor((Math.max(1, C.save.reached) - 1)/25) + 1; }
+  function chapterCard(num, done){
+    if(!window.DetourTale || !DetourTale.chapter){ if(done) done(); return; }
+    var cp = CH_PICS[(num - 1) % CH_PICS.length];
+    DetourTale.chapter(cp.img.replace('map_ch_', ''), (C.save.lang === 'fr' ? 'Chapitre ' : 'Chapter ') + num, C.save.lang === 'fr' ? cp.fr : cp.en, done);
+  }
+  function maybeChapter(){
+    var num = chapterNow(); if((C.save.chSeen || 0) >= num || navigator.webdriver || reduceMotion) return;
+    setTimeout(function(){
+      if(screen !== 'map' || !ov.hidden || (window.DetourTale && DetourTale.playing())) return;
+      C.save.chSeen = num; C.persist(); if(C.sfx.star) C.sfx.star(2); chapterCard(num, function(){ if(window.Fresh) window.Fresh.avatarNew(function(){ window.Fresh.firstFriend(); }); });
+    }, 900);
+  }
+  /* (v119) a player who has not chosen a travel friend yet is asked on the map, once (after the chapter card when there is one) */
+  function maybeFriend(){
+    if(navigator.webdriver || !window.Fresh || C.save.frOn || C.save.reached < 4) return;
+    setTimeout(function(){ if(screen !== 'map' || !ov.hidden || (window.DetourTale && DetourTale.playing())) return; window.Fresh.firstFriend(); }, 1500);
+  }
   function goMap(scrollToStop){
     if(game && game.status === 'play') logPlay('quit');
     if(game && game.dispose) game.dispose();
-    screen = 'map'; game = null; paused = false; screenIn();
+    if(window.Fresh) window.Fresh.levelEnd();
+    screen = 'map'; game = null; paused = false; screenIn(); maybeChapter(); maybeFriend();
     Places.leave(); hidePlace(); C.setMusic('map'); if(C.setAmbience) C.setAmbience(null); map.amb = null; map.ambT = 0.4;
     warmTraffic(Math.max(1, C.save.reached));
     tip(null); layoutMap();
@@ -24944,7 +25508,7 @@ window.RestoreStory = {
     game.isHard = !!(level.P && level.P.hard);
     game.isFinale = fin;
     game.isWall = !fin && isWallStop(stop); game.isExam = game.isWall && isExamStop(stop);
-    playT0 = Date.now(); rwDone = []; logPlay('start'); screenIn();
+    playT0 = Date.now(); rwDone = []; combo.n = 0; logPlay('start'); screenIn();
     game.layout(G);
     tip(game.tip || null);
     buildBar(); bgDirty = true; refresh();
@@ -24954,6 +25518,8 @@ window.RestoreStory = {
     if(card && INTRO[card]){ showIntro(card); pendingPlace = place; }
     else showPlace(place);
     if(game.isHard && !fin) hardSplash(game.isExam ? C.t('exam') : game.isWall ? C.t('wall') : null);
+    if(window.Fresh) window.Fresh.levelStart(stop, {fresh:starsAt(stop) === 0, hard:game.isHard && !fin, intro:!!(card && INTRO[card])});   // (v119) the level's weather, bonus goal and surprises
+    refresh();
   }
   /* The daily puzzle: one Métro map a day, the same for everyone that day. */
   function dayKey(d){ d = d || new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
@@ -26583,7 +27149,7 @@ window.RestoreStory = {
       if(ry > -40 && ry < G.H + 40) drawRibbon(c, i + 1, ry);
     }
     map.chests.forEach(function(ch){ drawChest(c, ch); });
-    var cur = Math.min(C.save.reached, d.stops), curPos = null;
+    var cur = Math.min(C.save.reached, d.stops), curPos = null, soonV = window.Fresh ? window.Fresh.soon() : null, soonAt = soonV ? soonV.stop : -1, soonPos = null;
     for(i = d.stops; i >= 1; i--){                // the top row first, so lower stops sit in front
       var pos = stopPos(i);
       if(pos.y < -70 || pos.y > G.H + 70) continue;
@@ -26593,6 +27159,7 @@ window.RestoreStory = {
         else { c.save(); c.translate(pos.x, pos.y); c.scale(gs, gs); c.translate(-pos.x, -pos.y); drawStop(c, i, pos.x, pos.y); c.restore(); }
       } else drawStop(c, i, pos.x, pos.y);
       if(i <= C.save.reached) placeLabel(c, i, pos.x, pos.y, stopRadius(i));
+      if(window.Fresh){ if(i <= C.save.reached) window.Fresh.drawStop(c, i, pos.x, pos.y, stopRadius(i)); else if(soonAt === i) soonPos = pos; }
       if(i === cur) curPos = pos;
     }
     if(MK_OK && map.startSign){                     // (v116) the Start banner from the ride stands where the route begins: orange cloth between two posts
@@ -26614,12 +27181,15 @@ window.RestoreStory = {
         c.restore();
       }
     }
+    if(soonPos) window.Fresh.drawSoon(c, soonPos.x, soonPos.y, stopRadius(soonAt), map.time);            // (v119) the next new thing waits over its stop
     if(map.walk && map.walk.t < 0.9){ var wp = walkPos(); drawToken(c, wp.x, wp.y, stopRadius(cur)); }
     else if(curPos) drawToken(c, curPos.x, curPos.y, stopRadius(cur));
     if(curPos && !(map.walk && map.walk.t < 0.9)) drawKeeper(c, curPos.x, curPos.y); else map.keeper = null;
     drawBurst(c);
     drawSkyLife(c);
     drawHeader(c);
+    map.soon = soonV && !soonPos && window.Fresh.drawPill ? window.Fresh.drawPill(c, G.W, G.H, map.time) : null;      // (v119) the next new thing, when its stop is off the screen
+    if(map.soon) map.soon.stop = soonAt;
     C.drawSnow(c, map.flakes, mapSeason(), nightK());
   }
   /* (v108) Life over the map: the soft shadows of clouds drifting across the city (they move with the ground when it
@@ -26759,7 +27329,7 @@ window.RestoreStory = {
       logPlay('share');
     } catch(e){ toast(C.t('shareNo')); }
   }
-  window.__fx = {music:function(n){ return musicFor(Places.forStop(n)); }, scratch:function(a){ showScratch(a || function(){}); }, diploma:function(g, a){ showDiploma(g, a || function(){}); }, tag:function(n){ return tagOf(n); }, party:function(){ partyBurst(); }, hard:hardSplash, clouds:cloudsPart, share:shareCard, canShare:canShare, bars:barrierWipe, iris:irisClose, hello:function(){ mascotSays(0); }, school:function(){ window.School.report(); }, klass:function(stop, practice, cb){ window.School.show(stop, {practice:!!practice}, cb || function(){}); }, afterWin:function(cb){ afterWin(cb || function(){}); }, remindTitle:function(){ return C.tn('remindHi', 14); }, tale:function(w, a){ if(window.DetourTale) DetourTale.play(w || 'open', a); }};
+  window.__fx = {music:function(n){ return musicFor(Places.forStop(n)); }, scratch:function(a){ showScratch(a || function(){}); }, diploma:function(g, a){ showDiploma(g, a || function(){}); }, tag:function(n){ return tagOf(n); }, party:function(){ partyBurst(); }, hard:hardSplash, clouds:cloudsPart, share:shareCard, canShare:canShare, combo:function(){ return combo.n; }, bars:barrierWipe, iris:irisClose, hello:function(){ mascotSays(0); }, fresh:function(){ return window.Fresh; }, chapter:function(n, cb){ chapterCard(n || chapterNow(), cb); }, school:function(){ window.School.report(); }, klass:function(stop, practice, cb){ window.School.show(stop, {practice:!!practice}, cb || function(){}); }, afterWin:function(cb){ afterWin(cb || function(){}); }, remindTitle:function(){ return C.tn('remindHi', 14); }, tale:function(w, a){ if(window.DetourTale) DetourTale.play(w || 'open', a); }};
   var skySlow = 0, skyOff = false;
   function drawSkyLife(c){
     if(reduceMotion || skyOff) return;
@@ -27022,6 +27592,28 @@ window.RestoreStory = {
     }
     coachTick(dt);
   }
+  /* (v118) Praise for a run of good moves, in every mini-game, from one place: each game already plays a "that worked"
+     sound (a cleared pole, a full bus, a finished métro line, a packed order...) and a "that did not" sound. Three good
+     moves in a row with no miss bring a clay "Bravo!", five "Super!", eight "Wow!", each with sparks and a rising chime. */
+  var combo = {n:0, t:0};
+  function comboGood(){
+    if(screen !== 'game' || !game || game.status !== 'play' || game.isEndless) return;
+    var now = performance.now(); if(now - combo.t < 260) return;              // one move, several sounds
+    combo.n = now - combo.t < 7000 ? combo.n + 1 : 1; combo.t = now;
+    var m = combo.n; if(!(m === 3 || m === 5 || (m >= 8 && (m - 8) % 4 === 0))) return;
+    var word = m === 3 ? 'bravo' : m === 5 ? 'super' : 'wow', px = G.W/2, py = Math.max(96, G.H*0.27);
+    C.fx.praise(word, px, py, {w:Math.min(200, G.W*0.5), T:1.15}); if(window.Fresh) window.Fresh.praise(m);
+    C.fx.burst(px, py + 8, m >= 8 ? 20 : 12, 'mix', {size:16, spread:3.4});
+    setTimeout(function(){ if(C.sfx.star) C.sfx.star(m === 3 ? 0 : m === 5 ? 1 : 2); }, 90); C.haptic([10, 24, 14]);
+  }
+  function comboBad(){ combo.n = 0; if(window.Fresh && screen === 'game') window.Fresh.miss(); }
+  (function(){
+    ['clear', 'park'].forEach(function(k){ var f = C.sfx[k]; if(f) C.sfx[k] = function(){ comboGood(); return f.apply(this, arguments); }; });
+    ['bump', 'bumpTone', 'lose', 'crash'].forEach(function(k){ var f = C.sfx[k]; if(f) C.sfx[k] = function(){ comboBad(); return f.apply(this, arguments); }; });
+    var GOOD = {pack:1, crate_done:1, found:1, happy:1, register:1}, s0 = C.snd;
+    if(s0) C.snd = function(n){ if(GOOD[n]) comboGood(); return s0.apply(this, arguments); };
+    ['fx_bravo', 'fx_super', 'fx_wow'].forEach(function(n){ C.uiImg(n); });
+  })();
   var shakeEnd = 0;
   /* (v91) Screens change through a soft clay curtain that lifts away, and a level opens with a little zoom-in pop. */
   var popT0 = 0, wipeEl = null;
@@ -27320,6 +27912,7 @@ window.RestoreStory = {
   function showHome(){
     if(!homeEl) return;
     if(homeEl.hidden && performance.now() > 6000 && !reduceMotion && !C.save.calm) cloudsPart();      // (v117) coming back to the home street: the clouds part here too
+    if(window.Fresh) window.Fresh.levelEnd();
     screen = 'home'; C.setMusic('home'); if(C.setAmbience) C.setAmbience(null);
     Places.leave(); hidePlace(); [60, 500, 1600].forEach(function(ms){ setTimeout(fitHomeTitle, ms); });
     var d = DISTRICTS[0], next = Math.max(1, C.save.reached), i;
@@ -27527,8 +28120,8 @@ window.RestoreStory = {
      first frame is shown. */
   var HOME_FILM = 'assets/ui/home_street.mp4', HOME_STILL = 'assets/ui/home_street.webp', filmURL = null, filmBad = false;
   var TC_POSE = {tc_wave1:[1, 0.527], tc_wave2:[1, 0.528], tc_wave3:[1, 0.525], tc_cheer:[263/234, 0.488],
-                 tc_cheer_m:[263/234, 0.488], tc_cheer_b:[263/234, 0.488], tc_walk1:[1.088, 0.496], tc_walk2:[1.109, 0.499], tc_talk:[1.122, 0.547], tc_laugh:[1.118, 0.499]};   // (v117) Don's new poses
-  var TC_SIZE = {tc_wave1:[339, 383], tc_wave2:[339, 383], tc_wave3:[339, 383], tc_cheer:[320, 383], tc_cheer_m:[320, 383], tc_cheer_b:[320, 383],
+                 tc_cheer_m:[263/234, 0.488], tc_cheer_b:[263/234, 0.488], tc_wave1_m:[1, 0.527], tc_wave1_b:[1, 0.527], tc_walk1:[1.088, 0.496], tc_walk2:[1.109, 0.499], tc_talk:[1.122, 0.547], tc_laugh:[1.118, 0.499]};   // (v117) Don's new poses
+  var TC_SIZE = {tc_wave1:[339, 383], tc_wave2:[339, 383], tc_wave3:[339, 383], tc_cheer:[320, 383], tc_cheer_m:[320, 383], tc_cheer_b:[320, 383], tc_wave1_m:[339, 383], tc_wave1_b:[339, 383],
                  tc_walk1:[352, 420], tc_walk2:[347, 420], tc_talk:[359, 420], tc_laugh:[351, 420]};
   var tcWalkedIn = false;
   /* Don's call: the film keeps its own café people and car; no extra walkers on top. */
@@ -27638,8 +28231,9 @@ window.RestoreStory = {
           if(wu >= 1){ walk = -1; hop = 0; }                 // and lands with a little hop
         } else {
           // a hop is a giggle: smile, eyes shut laughing, smile; while his bubble is up he talks
-          show(hop >= 0 ? (hop < 0.14 || hop > 0.44 ? 'tc_cheer_m' : 'tc_cheer_b') : talk > 0 ? 'tc_talk' : cyc < 1.6 ? ['tc_wave1', 'tc_wave2', 'tc_wave3', 'tc_wave2'][wf] : 'tc_wave1');
-          var y = hop >= 0 ? -Math.sin(Math.PI*hop/0.6)*0.25*th*H : 0, sq = hop >= 0 && hop < 0.08 ? 0.92 : talk > 0 && hop < 0 ? 1 + 0.028*Math.sin(t*24) : 1;
+          var bl = (t % 4.3) > 4.16 || ((t + 1.7) % 9.1) > 8.97;                                 // a blink, and now and then a second one soon after
+          show(hop >= 0 ? (hop < 0.14 || hop > 0.44 ? 'tc_cheer_m' : 'tc_cheer_b') : talk > 0 ? (Math.floor(t*7.5) % 2 ? 'tc_wave1_m' : 'tc_wave1') : cyc < 1.6 ? ['tc_wave1', 'tc_wave2', 'tc_wave3', 'tc_wave2'][wf] : bl ? 'tc_wave1_b' : 'tc_wave1');
+          var y = hop >= 0 ? -Math.sin(Math.PI*hop/0.6)*0.25*th*H : 0, sq = hop >= 0 && hop < 0.08 ? 0.92 : talk > 0 && hop < 0 ? 1 + 0.012*Math.sin(t*15) : 1;
           tc.style.transform = 'translateY(' + y.toFixed(1) + 'px) scaleY(' + sq.toFixed(3) + ')';
         }
         if(v.paused && !reduceMotion && v.src && t > 0.5 && (t % 2) < dt) play();       // started again if the phone paused it
@@ -27786,6 +28380,7 @@ window.RestoreStory = {
     if(better){ rewardEvent('win'); if(res.stars === 3) rewardEvent('stars3'); if(game.isHard) rewardEvent('hard'); }   // (v95) replays count only when better
     var paidHeld = !fresh && better ? replayHeld : 0; replayHold = false; replayHeld = 0;
     if(bonus + paidHeld > 0) addCoins(bonus + paidHeld);
+    var freshHTML = window.Fresh ? window.Fresh.levelWin(gameStop, {fresh:fresh, bonus:fresh ? bonus : 0}) : '';      // (v119) the bonus goal, a golden level, a keeper's thanks
     var gained = fresh ? (res.coins || 0) + bonus : bonus + paidHeld;
     var prev = starsAt(gameStop);
     var best = Math.max(prev, res.stars);
@@ -27802,16 +28397,25 @@ window.RestoreStory = {
       (res.stars > prev && prev > 0 ? '<p class="small">' + C.t('newBest') + '</p>' : '') +
       (better ? '<div class="earn"><i class="coin"></i>+' + gained + ' <span class="small">' + C.t('earned') + '</span></div>'
               : '<p class="small">' + (before >= 3 ? C.t('replayAll3') : C.t('replayNoCoins').replace('{n}', before)) + '</p>') +
-      (streakOn ? '<p class="wstreak">' + C.t('streakLbl').replace('{n}', streak) + '</p>' : '') +
+      (streakOn ? '<p class="wstreak">' + C.t('streakLbl').replace('{n}', streak) + '</p>' : '') + freshHTML +
       (gotCard ? '<p class="wstreak sc-note">' + C.t('scEarned') + '</p>' : '') +
       (window.Rewards ? window.Rewards.nextGoalHTML(rwDone) : '') +
       '<div class="stack">' +
       (isLast ? '' : '<button class="btn" id="wNext">' + C.t('next') + '</button>') +
       '<button class="btn alt" id="wMap">' + C.t('backToMap') + '</button></div>', true);
+    // (v119) a short screen with every extra line (streak, bonus, thanks, goals): the card tightens step by step until both buttons are on screen
+    (function(){
+      var cd = ov.querySelector('.card'); if(!cd) return;
+      ['fit1', 'fit2', 'fit3'].some(function(k){ if(cd.offsetHeight <= window.innerHeight - 30) return true; cd.classList.add(k); return false; });      // its laid-out height: the card is still popping in, so its drawn box is smaller
+    })();
     // the first win is when we ask for the player's name, once (Skip keeps the fun one)
     function then(go){ return function(){ closeOverlay(); afterWin(function(){ if(!C.save.named) askName(true, go); else go(); }); }; }
     if(gained > 0) flyCoins(gained);
-    if(!isLast) $('#wNext').onclick = then(function(){ startStop(gameStop + 1); });
+    if(!isLast) $('#wNext').onclick = then(function(){
+      // (v119) once, after the third level, Next goes by way of the map: the player sees the road, the chapter and picks a travel friend
+      if(gameStop === 3 && !C.save.mapTour && !navigator.webdriver){ C.save.mapTour = 1; C.persist(); goMap(C.save.reached); }
+      else startStop(gameStop + 1);
+    });
     $('#wMap').onclick = then(function(){ if(isLast) showPostcard(); else goMap(C.save.reached); });
   }
   /* (v115) What waits behind a win card: a grade's diploma, then any surprise cards. */
@@ -27893,7 +28497,8 @@ window.RestoreStory = {
   function initial(n){ var ch = Array.from(String(n || '').trim())[0] || '?'; return ch.toLocaleUpperCase(); }
   function avatarHTML(big, col, name){
     var c = C.AVATARS[col == null ? C.save.avatar : col] || C.AVATARS[0];
-    return '<span class="pav' + (big ? ' big' : '') + '" style="background:' + c + '" aria-hidden="true">' + esc(initial(name == null ? C.save.name : name)) + '</span>';
+    var fsrc = window.Fresh ? window.Fresh.faceSrc() : '';                    // (v119) a friend stands in for the letter once one is chosen
+    return '<span class="pav' + (big ? ' big' : '') + (fsrc ? ' face' : '') + '" style="background:' + c + '" aria-hidden="true">' + (fsrc ? '<img alt="" src="' + fsrc + '">' : esc(initial(name == null ? C.save.name : name))) + '</span>';
   }
   function playTime(sec){
     var m = Math.floor((sec || 0)/60);
@@ -27918,10 +28523,13 @@ window.RestoreStory = {
         tile('<i class="coin sm"></i>' + C.save.coins, C.t('stCoins')) + tile(((C.save.daily || {}).best || 0), C.t('stBestStreak')) +
         tile(playTime(C.save.playS), C.t('stTime')) + tile(streakNow(), C.t('stStreak')) +
       '</div>' +
+      (window.Fresh ? '<button class="lrow" id="pfAv">' + ic('user') + rowText(window.Fresh.title(), window.Fresh.sub()) + ic('chev', 'chev') + '</button>' : '') +
       '<button class="lrow" id="pfBackup">' + ic('save') + rowText(C.t('backup'), C.t('backupSub')) + ic('chev', 'chev') + '</button>' +
       '<div class="stack"><button class="btn" id="pfDone">' + C.t('done') + '</button></div>');
     ov.querySelector('.card').classList.add('pfcard');
     $('#pfEdit').onclick = function(){ askName(false, showProfile); };
+    if($('#pfAv')) $('#pfAv').onclick = function(){ window.Fresh.album(showProfile); };
+    var pfa = ov.querySelector('.pf-head .pav'); if(pfa && window.Fresh){ pfa.style.cursor = 'pointer'; pfa.onclick = function(){ window.Fresh.album(showProfile); }; }
     $('#pfBackup').onclick = function(){ setUI.tab = 'more'; showSettings(); setUI.sub = 'backup'; renderPane(); };
     $('#pfDone').onclick = function(){ closeOverlay(); if(!homeEl.hidden) showHome(); };
   }
@@ -28184,6 +28792,7 @@ window.RestoreStory = {
       h = choiceRow(T('gfxLbl'), T('gfxSub'), gfxSeg()) +
         togRow('battery', T('battery'), T('batterySub')) +
         togRow('calm', T('calm'), T('calmSub')) +
+        togRow('pal', T('palRow'), T('palSub')) +
         togRow('symbols', T('symbols'), T('symbolsSub'));
     } else if(sub === 'howto'){
       h = backRow() + '<div class="howto">' + [['bus', 'gameBus', 'htBus'], ['signs', 'gameSigns', 'htSigns'], ['traffic', 'gameTraffic', 'htTraffic'],
@@ -28801,6 +29410,7 @@ window.RestoreStory = {
           var ch = map.chests[ci];
           if(Math.hypot(ch.x - p.x, ch.y + map.scroll - 8 - p.y) < 34){ tapChest(ch); return; }
         }
+        if(map.soon && p.x >= map.soon.x && p.x <= map.soon.x + map.soon.w && p.y >= map.soon.y && p.y <= map.soon.y + map.soon.h){ C.sfx.tap(); C.haptic(8); map.target = C.clamp(map.scroll + G.H*0.45 - stopPos(map.soon.stop).y, 0, map.maxScroll || 0); return; }   // (v119) the hint: the map glides to the stop that brings it
         if(map.keeper && window.Restore && Math.hypot(map.keeper.x - p.x, map.keeper.y - p.y) < map.keeper.r){ C.sfx.tap(); C.haptic(10); cloudsPart(); window.Restore.show(); return; }   // (v117) the keeper on the map
         var curS = Math.min(C.save.reached, DISTRICTS[0].stops), cp = stopPos(curS);
         if(Math.hypot(cp.x - p.x, cp.y - stopRadius(curS) - (MK_OK ? 38 : 31) - p.y) < (MK_OK ? 26 : 22)){ C.sfx.tap(); startStop(curS); return; }
@@ -28887,6 +29497,10 @@ window.RestoreStory = {
   (function(){ var rs = document.getElementById('hmRestore'); if(rs) rs.onclick = function(){ C.ensureAudio(); C.sfx.tap(); if(window.Restore){ if(!reduceMotion && !C.save.calm) cloudsPart(); window.Restore.show(); } }; })();
   if(window.Restore) window.Restore.init({open:openOverlay, close:closeOverlay, toast:toast, refresh:function(){ if(screen === 'home') showHome(); },
     confetti:function(){ if(reduceMotion) return; var d = document.createElement('div'); d.innerHTML = confettiHTML(); while(d.firstChild) ov.appendChild(d.firstChild); }}, totalStars);
+  if(window.Fresh) window.Fresh.init({open:openOverlay, close:closeOverlay, addCoins:addCoins, toast:toast, fxLayer:fxLayer, refresh:function(){ refresh(); },
+    screen:function(){ return screen; }, busy:function(){ return !ov.hidden; }, playing:function(){ return screen === 'game' && !!game && game.status === 'play' && !game.isEndless && !game.isDaily; },
+    gameFor:gameFor, levelNum:levelNumFor, isFinale:isFinale, newAt:newAt, place:function(s){ return Places.forStop(s); }, initial:function(){ return initial(C.save.name); },
+    homeRefresh:function(){ if(!homeEl.hidden) showHome(); }, confetti:function(){ if(reduceMotion) return; var d = document.createElement('div'); d.innerHTML = confettiHTML(); while(d.firstChild) ov.appendChild(d.firstChild); }});
   if(window.School) window.School.init({open:openOverlay, close:closeOverlay, addCoins:addCoins, toast:toast,
     confetti:function(){ if(reduceMotion) return; var d = document.createElement('div'); d.innerHTML = confettiHTML(); while(d.firstChild) ov.appendChild(d.firstChild); }});
   if(window.Rewards) window.Rewards.init({open:openOverlay, close:closeOverlay, addCoins:addCoins, spend:spend, toast:toast,
