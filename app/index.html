@@ -1039,8 +1039,33 @@ button:focus-visible{ outline-color:var(--pp-lav-ink); }
 .hm-starsc{ padding-left:5px; }
 .hm-starsc .pav{ margin-right:2px; }
 /* (v119) friends: a clay animal in the player's disc, the album, a new friend's arrival */
-.pav.face{ position:relative; overflow:hidden; }
-.pav.face img{ position:absolute; left:50%; bottom:-4%; height:90%; width:auto; transform:translateX(-50%); pointer-events:none; }
+.pav{ position:relative; }
+.pav .pv{ position:absolute; inset:0; border-radius:50%; overflow:hidden; }
+.pav .pv img{ position:absolute; left:50%; bottom:-4%; height:90%; width:auto; transform:translateX(-50%); pointer-events:none; }
+.pav.mid{ width:46px; height:46px; font-size:24px; }
+/* (v120) frames, earned in the last six chapters: three clay rings round the disc */
+.pav.frm{ --fw:2.5px; box-shadow:0 0 0 var(--fw) var(--f1), 0 0 0 calc(var(--fw)*1.9) var(--f2), 0 calc(var(--fw)*.8) 0 calc(var(--fw)*1.9) var(--f3); }
+.pav.mid.frm{ --fw:3px; } .pav.big.frm{ --fw:4px; }
+.pav.frm-gold{ --f1:#fff3c4; --f2:#eebf46; --f3:#b98a1c; } .pav.frm-maple{ --f1:#fff3d9; --f2:#de5347; --f3:#a12d24; } .pav.frm-ice{ --f1:#ffffff; --f2:#9fd3ee; --f3:#5a9fc6; }
+.pav.frm-fest{ --f1:#ffe27a; --f2:#ff8f6b; --f3:#3aa7c9; } .pav.frm-forest{ --f1:#eef8dc; --f2:#5cc08f; --f3:#2f7d56; } .pav.frm-crown{ --f1:#fff3c4; --f2:#eebf46; --f3:#b98a1c; }
+.pav .crn{ position:absolute; left:19%; top:-40%; width:62%; height:50%; background:url(assets/ui/rw_crown.webp) center bottom/contain no-repeat; pointer-events:none; }
+.av-h{ margin:10px 0 4px; font:15px/1 "Fredoka","Poppins Text",sans-serif; color:#7a5a3a; text-align:center; }
+#overlay .card p.av-h{ font:15px/1 "Fredoka","Poppins Text",sans-serif; color:#7a5a3a; }
+.av-fr{ display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:2px; padding:12px 0 2px; }
+.av-f{ border:0; background:none; padding:6px 0 2px; display:flex; flex-direction:column; align-items:center; gap:9px; cursor:pointer; border-radius:12px; min-width:0; }
+.av-f .pav.mid{ width:32px; height:32px; --fw:2.2px; } .av-f small{ font:600 9px/1.1 "Poppins Text","Poppins",sans-serif; color:#6b6257; white-space:nowrap; }
+@media (max-width:380px){ .av-f small{ font-size:7.8px; letter-spacing:-.25px; } }
+.av-f.on{ background:#dff3e6; box-shadow:0 0 0 2px #5cc08f; } .av-f.lock{ cursor:default; opacity:.55; }
+.av-nf{ display:grid; place-items:center; height:120px; }
+.av-nf .pav{ animation:rsPopIn .6s .1s cubic-bezier(.3,1.6,.5,1) both; }
+/* (v120) the friend on the home street, at Ti-Cone's side */
+.hm-pal{ position:absolute; pointer-events:none; background-repeat:no-repeat; background-size:1000% 100%; filter:drop-shadow(0 3px 3px rgba(30,30,40,.25)); will-change:transform; }
+.isvid.night .hm-pal{ filter:brightness(.78) saturate(.92) drop-shadow(0 3px 3px rgba(30,30,40,.25)); }
+/* (v120) the privacy notice */
+#overlay .pvcard .pv-txt{ max-height:52vh; overflow-y:auto; text-align:left; padding:2px 4px; margin:0 -4px 8px; -webkit-overflow-scrolling:touch; }
+#overlay .card .pv-txt p{ font:500 13px/1.45 "Poppins Text","Poppins",sans-serif; color:#4a3428; margin:0 0 9px; text-align:left; overflow-wrap:anywhere; }
+#overlay .card .pv-txt p.pv-id{ margin-top:4px; padding:7px 10px; border-radius:12px; background:#fff3d9; }
+#overlay .card .pv-txt p.pv-id b{ font:15px/1 "Fredoka","Poppins Text",sans-serif; letter-spacing:.5px; }
 #overlay .avcard .av-p{ margin:2px 0 10px; }
 .av-g{ display:grid; grid-template-columns:repeat(4, 1fr); gap:9px; max-height:46vh; overflow-y:auto; padding:6px 4px 8px; margin:0 -4px; -webkit-overflow-scrolling:touch; }
 .av-t{ position:relative; aspect-ratio:1; border:0; border-radius:50%; background:#fff3d9; padding:0; overflow:hidden; cursor:pointer;
@@ -1123,7 +1148,10 @@ html.calm .fr-pal i{ animation:none !important; } html.calm .fr-pal span{ transi
 .fx-hard.fr-sp b{ font-size:34px; } .fx-hard.fr-sp.ask img{ border-radius:22px; }
 
 .pf-head{ display:flex; align-items:center; gap:14px; margin:2px 2px 14px; text-align:left; }
-.pf-n{ display:flex; flex-direction:column; min-width:0; flex:1; }
+.pf-n{ display:flex; flex-direction:column; min-width:0; flex:1; overflow:hidden; }   /* (v120) a long name is cut with an ellipsis: it used to push the whole card off a narrow screen */
+.pf-n b, .pf-n small{ min-width:0; max-width:100%; }
+.pf-head{ min-width:0; max-width:100%; }
+#overlay > .card{ min-width:0; }   /* (v120) a card is a flex item: without this its widest line (a long name) could make it wider than the screen */
 .pf-n b{ font:400 26px/1.1 "Fredoka","Poppins Text",sans-serif; color:var(--pp-ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .pf-n small{ font:800 12.5px "Poppins Text",sans-serif; color:var(--pp-ink2); margin-top:3px; }
 .card .pf-edit{ position:static; flex:none; }
@@ -1765,7 +1793,16 @@ html{ background:var(--grain), var(--clay-band); }
   -webkit-text-stroke:2px #b5532a; text-shadow:0 4px 0 #b5532a, 0 9px 14px rgba(20,30,50,.45); animation:fxHardPop .5s .36s cubic-bezier(.2,1.6,.4,1) both; }
 .fx-hard small{ font:800 15px "Poppins Text",sans-serif; color:#fff; text-shadow:0 2px 4px rgba(20,30,50,.6); animation:fxHardPop .5s .5s both; }
 /* (v117) the work-site wipe: five striped clay barriers */
-.fx-bars{ position:absolute; inset:0; background:#f3e3cc; animation:fxBarsBg .3s .25s ease-out both; }
+.fx-bars{ position:absolute; inset:0; background:#f3e3cc; animation:fxBarsBg .3s .3s ease-out both, fxBarShake .3s .1s ease-out both; }
+.fx-bars::after{ content:""; position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none; animation:fxBarFlash .3s .09s ease-out both; }
+@keyframes fxBarFlash{ 0%{ opacity:.5; } 100%{ opacity:0; } }
+@keyframes fxBarShake{ 0%{ transform:translateY(0); } 25%{ transform:translateY(6px); } 55%{ transform:translateY(-3px); } 80%{ transform:translateY(1px); } 100%{ transform:none; } }
+.fx-bars i u.lp{ position:absolute; top:50%; width:17px; height:17px; margin-top:-8.5px; border-radius:50%; background:radial-gradient(circle at 40% 34%, #fff8cf, #ffc531 55%, #e08a12);
+  box-shadow:0 0 0 3px rgba(70,46,20,.4), 0 0 16px 7px rgba(255,197,49,.8); animation:fxLamp .24s steps(1) infinite; }
+.fx-bars i u.lp.a{ left:13%; } .fx-bars i u.lp.b{ right:13%; animation-delay:.12s; }
+@keyframes fxLamp{ 0%{ opacity:1; } 50%{ opacity:.22; } }
+.fx-bars s.pf{ position:absolute; width:84px; height:84px; margin:-42px; border-radius:50%; background:radial-gradient(circle, rgba(255,250,240,.95) 0, rgba(255,250,240,.5) 40%, rgba(255,250,240,0) 70%); opacity:0; animation:fxPuff .55s ease-out both; }
+@keyframes fxPuff{ 0%{ opacity:0; transform:scale(.25); } 30%{ opacity:.95; } 100%{ opacity:0; transform:scale(2) translateY(-16px); } }
 @keyframes fxBarsBg{ from{ background:#f3e3cc; } to{ background:rgba(243,227,204,0); } }
 .fx-bars i{ position:absolute; left:-6%; width:112%; height:22%; border-radius:26px 22px 28px 20px / 22px 28px 20px 26px; overflow:hidden;
   background:var(--grain), repeating-linear-gradient(-58deg, #f08a3c 0 46px, #fff6e6 46px 92px);
@@ -1776,10 +1813,14 @@ html{ background:var(--grain), var(--clay-band); }
 @keyframes fxBarShine{ from{ left:-30%; } to{ left:120%; } }
 .fx-bars.go i.l{ animation:fxBarL .62s cubic-bezier(.6,0,.9,.4) both !important; }
 .fx-bars.go i.r{ animation:fxBarR .62s cubic-bezier(.6,0,.9,.4) both !important; }
+.fx-bars.go i:nth-of-type(2){ animation-delay:45ms !important; } .fx-bars.go i:nth-of-type(3){ animation-delay:90ms !important; } .fx-bars.go i:nth-of-type(4){ animation-delay:135ms !important; } .fx-bars.go i:nth-of-type(5){ animation-delay:180ms !important; }
+.fx-bars.go u.lp{ animation:none; opacity:.9; }
 @keyframes fxBarL{ from{ transform:none; } 18%{ transform:translateX(3%) rotate(.6deg); } to{ transform:translateX(-125%) rotate(-7deg); } }
 @keyframes fxBarR{ from{ transform:none; } 18%{ transform:translateX(-3%) rotate(-.6deg); } to{ transform:translateX(125%) rotate(7deg); } }
 /* the iris: a hole that closes on one point */
-.fx-iris{ position:absolute; width:0; height:0; border-radius:50%; transform:translate(-50%,-50%); box-shadow:0 0 0 250vmax #2a2238; animation:fxIris .38s cubic-bezier(.5,0,.8,.5) both; }
+.fx-iris-st{ position:absolute; width:70px; height:70px; margin:-35px; pointer-events:none; animation:fxIrisSt .46s ease-out both; }
+@keyframes fxIrisSt{ 0%{ transform:scale(0) rotate(-70deg); opacity:0; } 45%{ transform:scale(1.25) rotate(8deg); opacity:1; } 100%{ transform:scale(.85) rotate(34deg); opacity:0; } }
+.fx-iris{ position:absolute; width:0; height:0; border-radius:50%; transform:translate(-50%,-50%); box-shadow:0 0 0 7px #ffb04a, 0 0 0 16px #fff3d9, 0 0 0 250vmax #2a2238; animation:fxIris .38s cubic-bezier(.5,0,.8,.5) both; }
 @keyframes fxIris{ from{ width:260vmax; height:260vmax; } to{ width:0; height:0; } }
 .fx-iris.out{ transition:opacity .4s; opacity:0; }
 .fx-clouds{ position:absolute; inset:0; }
@@ -1787,9 +1828,26 @@ html{ background:var(--grain), var(--clay-band); }
 .fx-clouds.go::before{ animation:fxCloudFade .4s .05s ease-out both; }
 @keyframes fxCloudFade{ from{ opacity:1; } to{ opacity:0; } }
 .fx-clouds img{ position:absolute; width:128%; height:auto; filter:drop-shadow(0 8px 10px rgba(60,80,120,.25)); }
-.fx-clouds .l{ left:-34%; } .fx-clouds.go .l{ animation:fxCloudL .78s .1s cubic-bezier(.55,0,.85,.45) both; }
-.fx-clouds .r{ right:-34%; } .fx-clouds.go .r{ animation:fxCloudR .78s .1s cubic-bezier(.55,0,.85,.45) both; }
-@keyframes fxCloudL{ to{ transform:translateX(-118%); } } @keyframes fxCloudR{ to{ transform:translateX(118%); } }
+.fx-clouds .l{ left:-34%; } .fx-clouds.go .l{ animation:fxCloudL calc(.8s*var(--k, 1)) calc(.1s + var(--d, 0ms)) cubic-bezier(.5,0,.85,.45) both; }
+.fx-clouds .r{ right:-34%; } .fx-clouds.go .r{ animation:fxCloudR calc(.8s*var(--k, 1)) calc(.1s + var(--d, 0ms)) cubic-bezier(.5,0,.85,.45) both; }
+@keyframes fxCloudL{ 0%{ transform:none; } 17%{ transform:translateX(3.5%) scale(1.03, .975); } 100%{ transform:translateX(-124%) rotate(-5deg) scale(1.1); } }
+@keyframes fxCloudR{ 0%{ transform:none; } 17%{ transform:translateX(-3.5%) scale(1.03, .975); } 100%{ transform:translateX(124%) rotate(5deg) scale(1.1); } }
+/* (v120) the sun comes out behind the parting clouds, a gull crosses, sparkles stay a moment */
+.fx-clouds u.sun{ position:absolute; left:50%; top:42%; width:24vmax; height:24vmax; margin:-12vmax; border-radius:50%; opacity:0;
+  background:radial-gradient(circle, rgba(255,250,214,.98) 0, rgba(255,228,140,.7) 34%, rgba(255,228,140,0) 70%); }
+.fx-clouds.go u.sun{ animation:fxSun 1s .14s ease-out both; }
+@keyframes fxSun{ 0%{ opacity:0; transform:scale(.3); } 30%{ opacity:1; } 100%{ opacity:0; transform:scale(5.2); } }
+.fx-clouds u.rays{ position:absolute; left:50%; top:42%; width:150vmax; height:150vmax; margin:-75vmax; border-radius:50%; opacity:0;
+  background:repeating-conic-gradient(rgba(255,236,170,.42) 0 5deg, rgba(255,236,170,0) 5deg 18deg);
+  -webkit-mask-image:radial-gradient(circle, #000 0, rgba(0,0,0,.5) 30%, transparent 62%); mask-image:radial-gradient(circle, #000 0, rgba(0,0,0,.5) 30%, transparent 62%); }
+.fx-clouds.go u.rays{ animation:fxRays 1.1s .12s ease-out both; }
+@keyframes fxRays{ 0%{ opacity:0; transform:rotate(0deg) scale(.55); } 28%{ opacity:1; } 100%{ opacity:0; transform:rotate(26deg) scale(1.1); } }
+.fx-clouds img.sp{ width:20px; height:auto; margin:-10px; opacity:0; filter:none; }
+.fx-clouds.go img.sp{ animation:fxSpark .75s ease-out both; }
+@keyframes fxSpark{ 0%{ opacity:0; transform:scale(.2) rotate(0deg); } 40%{ opacity:1; transform:scale(1.2) rotate(45deg); } 100%{ opacity:0; transform:scale(.4) rotate(110deg); } }
+.fx-clouds img.gull{ width:58px; left:-80px; top:24%; opacity:0; filter:drop-shadow(0 6px 5px rgba(60,80,120,.2)); }
+.fx-clouds.go img.gull{ animation:fxGull 1.05s .16s linear both; }
+@keyframes fxGull{ 0%{ opacity:0; transform:translate(0, 0) rotate(-4deg); } 12%{ opacity:1; } 50%{ transform:translate(calc(50vw + 80px), -7vh) rotate(2deg); } 88%{ opacity:1; } 100%{ opacity:0; transform:translate(calc(100vw + 170px), -3vh) rotate(-3deg); } }
 #wShare{ margin-top:8px; display:inline-flex; align-items:center; gap:6px; }
 /* (v115) school ladder: clay tag plates on the route, the grade badge, the diploma; the surprise card */
 .rt .nw.tg{ background:center/100% 100% no-repeat; background-color:transparent; min-width:46px; width:auto; height:23px; top:-12px; right:auto; left:50%; margin-left:-4px; padding:0 7px 1px 14px; white-space:nowrap; border:0; border-radius:0; box-shadow:none;
@@ -24218,6 +24276,8 @@ window.RestoreStory = {
     gold:['Golden level!', 'Niveau doré!'], goldSub:['A surprise: double coins', 'Surprise : pièces en double'], goldWon:['Golden level', 'Niveau doré'],
     ask:['{n} needs a hand!', '{n} a besoin d’aide!'], askSub:['Clear this one for a thank-you gift', 'Réussis ce niveau pour un cadeau'], thanks:['{n} says thank you!', '{n} te dit merci!'],
     pigeon:['The pigeon', 'Le pigeon'],
+    frames:['Frames', 'Cadres'], noFrame:['None', 'Aucun'], newFrame:['A new frame!', 'Un nouveau cadre!'], newFrameTxt:['The {n} frame, for travelling this far.', 'Le cadre {n}, pour avoir voyagé si loin.'], wearFrame:['Wear it', 'Le porter'],
+    privRow:['Privacy', 'Confidentialité'], privSub:['What the game sends, and how to stop it', 'Ce que le jeu envoie, et comment l’arrêter'], privNum:['Your random number', 'Ton numéro au hasard'], privNone:['none yet', 'pas encore'],
     pickT:['Choose a travel friend', 'Choisis un ami de voyage'], pickTxt:['It comes along on some levels and cheers you on. More friends join as you travel.', 'Il t’accompagne dans certains niveaux et t’encourage. D’autres amis se joindront à toi en chemin.'],
     pickBtn:['Choose a friend', 'Choisis un ami'], pickGo:['Travel with the {n}', 'Voyager avec {n}'], meet:['The {n} is here to cheer you on', '{N} est là pour t’encourager'],
     soonFriend:['New friend in {n}', 'Nouvel ami dans {n}'], soonNew:['Something new in {n}', 'Du nouveau dans {n}'], soonOne:['New friend next level', 'Nouvel ami au prochain niveau'], soonNewOne:['Something new next level', 'Du nouveau au prochain niveau'],
@@ -24236,6 +24296,18 @@ window.RestoreStory = {
     skunk:['Skunk', 'La mouffette'], porcupine:['Porcupine', 'Le porc-épic'], loon:['Loon', 'Le huard'], hare:['Hare', 'Le lièvre'], turtle:['Turtle', 'La tortue'], mouse:['Mouse', 'La souris']};
   var FREE = 3;
   function chapterNow(){ return Math.floor((Math.max(1, C.save.reached || 1) - 1)/25) + 1; }
+  /* frames: once every friend has joined (chapter 34), each of the last six chapters brings a frame for the player's disc */
+  var FRAMES = ['gold', 'maple', 'ice', 'fest', 'forest', 'crown'];
+  var FRN = {gold:['Gold', 'Or'], maple:['Maple', 'Érable'], ice:['Ice', 'Glace'], fest:['Festival', 'Festival'], forest:['Forest', 'Forêt'], crown:['Crown', 'Couronne']};
+  function frCount(){ return Math.max(0, Math.min(FRAMES.length, chapterNow() - 34)); }
+  function frame(){ var k = FRAMES.indexOf(C.save.frame); return k >= 0 && k < frCount() ? C.save.frame : ''; }
+  function frName(id){ return (FRN[id] || [id, id])[fr() ? 1 : 0]; }
+  /* the player's disc: colour, a friend's face or the letter, and a frame. size: '' (30 px), 'mid' (46) or 'big' (64) */
+  function avatar(size, col, letter, faceId, frameId){
+    var f = faceId === undefined ? face() : faceId, g = frameId === undefined ? frame() : frameId;
+    return '<span class="pav' + (size ? ' ' + size : '') + (f ? ' face' : '') + (g ? ' frm frm-' + g : '') + '" style="background:' + col + '" aria-hidden="true">' +
+      (f ? '<span class="pv"><img alt="" src="' + ui('av_' + f) + '"></span>' : esc(letter)) + (g === 'crown' ? '<i class="crn"></i>' : '') + '</span>';
+  }
   function avCount(){ return Math.min(AV.length, FREE + chapterNow() - 1); }
   function avHas(id){ var k = AV.indexOf(id); return k >= 0 && k < avCount(); }
   function face(){ return C.save.face && avHas(C.save.face) ? C.save.face : ''; }
@@ -24250,8 +24322,15 @@ window.RestoreStory = {
     }
     api.open('<h2>' + esc(T('friends')) + '</h2><p class="small av-p">' + esc(T('albumTxt')) + '</p>' +
       '<div class="av-g">' + '<button class="av-t ltr' + (cur ? '' : ' on') + '" data-av="" aria-label="' + esc(T('letter')) + '"><b>' + esc(api.initial()) + '</b></button>' + AV.map(tile).join('') + '</div>' +
+      '<p class="av-h">' + esc(T('frames')) + '</p><div class="av-fr">' + [''].concat(FRAMES).map(function(id, k){
+        var open = k === 0 || k - 1 < frCount(), on = id === frame();
+        return '<button class="av-f' + (open ? '' : ' lock') + (on ? ' on' : '') + '"' + (open ? ' data-fr="' + id + '"' : ' disabled') + ' aria-label="' + esc(id ? frName(id) : T('noFrame')) + '">' +
+          avatar('mid', open ? api.colour() : '#e9e2d6', '', '', id) + '<small>' + esc(open ? (id ? frName(id) : T('noFrame')) : T('chap').replace('{n}', 34 + k)) + '</small></button>'; }).join('') + '</div>' +
       '<div class="stack"><button class="btn" id="avDone">' + esc(T('done')) + '</button></div>');
     var card = document.querySelector('#overlay .card'); if(card) card.classList.add('avcard');
+    document.querySelectorAll('#overlay [data-fr]').forEach(function(b){
+      b.onclick = function(){ C.save.frame = b.dataset.fr; C.persist(); if(C.sfx.tap) C.sfx.tap(); document.querySelectorAll('#overlay .av-f').forEach(function(x){ x.classList.toggle('on', x === b); }); };
+    });
     document.querySelectorAll('#overlay [data-av]').forEach(function(b){
       b.onclick = function(){
         C.save.face = b.dataset.av; C.persist(); if(C.sfx.tap) C.sfx.tap();
@@ -24260,6 +24339,44 @@ window.RestoreStory = {
       };
     });
     document.getElementById('avDone').onclick = function(){ api.close(); if(after) after(); };
+  }
+  function frameNew(after){
+    var n = frCount(), seen = C.save.frSeen || 0;
+    if(n <= seen){ if(after) after(); return false; }
+    var id = FRAMES[n - 1]; C.save.frSeen = n; C.persist();
+    api.open('<h2>' + esc(T('newFrame')) + '</h2><div class="av-nf">' + avatar('big', api.colour(), api.initial(), undefined, id) + '</div>' +
+      '<p class="av-nm">' + esc(frName(id)) + '</p><p class="small">' + esc(T('newFrameTxt').replace('{n}', frName(id))) + '</p>' +
+      '<div class="stack"><button class="btn" id="avWear">' + esc(T('wearFrame')) + '</button><button class="linkbtn" id="avLater">' + esc(T('later')) + '</button></div>');
+    var card = document.querySelector('#overlay .card'); if(card) card.classList.add('avcard');
+    if(C.sfx.star) C.sfx.star(2); if(C.haptic) C.haptic([14, 30, 18]); if(api.confetti) api.confetti();
+    document.getElementById('avWear').onclick = function(){ C.save.frame = id; C.persist(); if(C.sfx.coin) C.sfx.coin(); api.close(); api.homeRefresh(); if(after) after(); };
+    document.getElementById('avLater').onclick = function(){ api.close(); if(after) after(); };
+    return true;
+  }
+  /* what the game sends and what it does not: plain words, for players and parents (Settings > More > Privacy) */
+  function privacy(after){
+    var MAIL = 'christylopez111@gmail.com';                                      // the contact address Don chose for the privacy policy (public)
+    var F = fr(), pid = C.save.pid || '', st = api.statsLabel ? api.statsLabel() : ['Game', 'Share play stats'];
+    var L = F ? [
+      'Détour! ne demande ni ton vrai nom, ni courriel, ni numéro de téléphone, ni photos, ni position. Il n’y a aucune publicité et rien à acheter.',
+      'Ta progression, ton surnom et ton ami restent sur cet appareil.',
+      'Pour rendre les niveaux meilleurs, le jeu envoie des statistiques anonymes : le niveau commencé, gagné ou perdu, le temps, les étoiles, la version du jeu, la langue et un numéro au hasard créé sur cet appareil. Pour arrêter : Réglages > ' + st[0] + ' > ' + st[1] + '.',
+      'Si tu envoies un commentaire, ton message part avec ce même numéro. N’y écris rien de personnel.',
+      'Ces données vont dans un tableau privé que seul le créateur du jeu peut lire. Elles ne sont ni vendues ni partagées. Les mises à jour du jeu sont téléchargées depuis GitHub.',
+      'Pour tout effacer sur cet appareil, désinstalle le jeu. Pour faire retirer tes statistiques, envoie ton numéro par Réglages > Commentaires ou à ' + MAIL + '.'
+    ] : [
+      'Détour! does not ask for your real name, email, phone number, photos or location. It has no ads and nothing to buy.',
+      'Your progress, your nickname and your friend stay on this device.',
+      'To make levels better, the game sends anonymous play statistics: the level started, won or lost, the time taken, the stars, the game version, the language and a random number made on this device. To stop this: Settings > ' + st[0] + ' > ' + st[1] + '.',
+      'If you send feedback, your message goes with that same number. Please do not write anything personal in it.',
+      'This data goes to a private sheet that only the game’s maker can read. It is never sold or shared. Game updates are downloaded from GitHub.',
+      'To erase everything on this device, uninstall the game. To have your statistics removed, send your number through Settings > Feedback or to ' + MAIL + '.'
+    ];
+    api.open('<h2>' + esc(T('privRow')) + '</h2><div class="pv-txt">' + L.map(function(x){ return '<p>' + esc(x) + '</p>'; }).join('') +
+      '<p class="pv-id">' + esc(T('privNum')) + ': <b>' + esc(pid || T('privNone')) + '</b></p></div>' +
+      '<div class="stack"><button class="btn" id="pvDone">' + esc(T('done')) + '</button></div>');
+    var card = document.querySelector('#overlay .card'); if(card) card.classList.add('pvcard');
+    document.getElementById('pvDone').onclick = function(){ api.close(); if(after) after(); };
   }
   function lowName(id){ var n = avName(id); return fr() ? n.charAt(0).toLowerCase() + n.slice(1) : n.toLowerCase(); }
   /* the first friend: once, early on, the player picks one of the three who are there from the start */
@@ -24558,6 +24675,21 @@ window.RestoreStory = {
     };
     return null;
   }
+  /* the player's friend stands on the stop to play (in place of the letter pin) and walks to the next one */
+  var pin = {id:'', im:null, x:null, dir:1};
+  function drawPin(c, x, y, R, time, walking){
+    var id = face(); if(!id) return false;
+    if(pin.id !== id){ pin.id = id; pin.im = img1('pal_' + id); }
+    var im = pin.im; if(!im.complete || !im.naturalWidth) return false;
+    if(walking && pin.x != null && Math.abs(x - pin.x) > 0.25) pin.dir = x > pin.x ? 1 : -1;
+    if(!walking) pin.dir = 1; pin.x = x;
+    var S = 86, pose = walking ? (Math.floor(time/0.13) % 2 ? 6 : 7) : 0, bob = walking || calm() ? 0 : Math.sin(time*2.6)*1.4, fy = y - R*0.7;
+    c.save();
+    c.fillStyle = 'rgba(30,36,48,.24)'; c.beginPath(); c.ellipse(x, fy + 1, 15 - Math.abs(bob), 4.5, 0, 0, 6.283); c.fill();
+    c.translate(x, fy - S*238/240 - Math.abs(bob)); if(pin.dir < 0) c.scale(-1, 1);
+    c.drawImage(im, pose*240, 0, 240, 240, -S/2, 0, S, S);
+    c.restore(); return true;
+  }
   /* the next new thing ahead of the player: a friend (with the next chapter) or a new game or twist */
   function nextNew(){
     var r = Math.min(C.save.reached || 1, 1000);
@@ -24611,7 +24743,7 @@ window.RestoreStory = {
     praise:function(m){ if(m >= 5) palReact('cheer', 1500, true); else palReact('clap', 1300); }, __pal:function(){ return {on:pal.on, id:pal.id, pose:pal.pose, up:pal.up, busy:pal.busy}; }, palReact:function(p, ms, hop){ palReact(p, ms, hop); }, plan:plan, levelStart:levelStart, levelWin:levelWin, levelEnd:levelEnd, miss:miss, used:used, mark:mark,
     face:face, faceSrc:function(){ var f = face(); return f ? ui('av_' + f) : ''; }, album:album, avatarNew:avatarNew, count:avCount, total:AV.length, list:AV, name:avName,
     drawStop:drawStop, drawSoon:drawSoon, drawPill:drawPill, soon:soon, sub:function(){ return T('friendsSub').replace('{a}', avCount()).replace('{b}', AV.length); }, title:function(){ return T('friends'); },
-    firstFriend:firstFriend, __cur:function(){ return cur; }, __wx:function(){ return {kind:wx.kind, gold:wx.gold, n:wx.parts.length, on:!!wx.raf}; }
+    firstFriend:firstFriend, frameNew:frameNew, frame:frame, frames:FRAMES, frCount:frCount, avatar:avatar, drawPin:drawPin, privacy:privacy, privRow:function(){ return [T('privRow'), T('privSub')]; }, __cur:function(){ return cur; }, __wx:function(){ return {kind:wx.kind, gold:wx.gold, n:wx.parts.length, on:!!wx.raf}; }
   };
 })();
 </script>
@@ -24852,7 +24984,7 @@ window.RestoreStory = {
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 119;
+  var APP_VERSION = 120;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -25430,7 +25562,7 @@ window.RestoreStory = {
     var num = chapterNow(); if((C.save.chSeen || 0) >= num || navigator.webdriver || reduceMotion) return;
     setTimeout(function(){
       if(screen !== 'map' || !ov.hidden || (window.DetourTale && DetourTale.playing())) return;
-      C.save.chSeen = num; C.persist(); if(C.sfx.star) C.sfx.star(2); chapterCard(num, function(){ if(window.Fresh) window.Fresh.avatarNew(function(){ window.Fresh.firstFriend(); }); });
+      C.save.chSeen = num; C.persist(); if(C.sfx.star) C.sfx.star(2); chapterCard(num, function(){ if(window.Fresh) window.Fresh.avatarNew(function(){ window.Fresh.frameNew(function(){ window.Fresh.firstFriend(); }); }); });
     }, 900);
   }
   /* (v119) a player who has not chosen a travel friend yet is asked on the map, once (after the chapter card when there is one) */
@@ -26931,7 +27063,8 @@ window.RestoreStory = {
     map.keeper = {x:kx, y:ky - h/2, r:Math.max(34, h*0.55)};
   }
   /* You are here: a pin with your colour and initial, hovering over the stop to play. */
-  function drawToken(c, x, y, R){
+  function drawToken(c, x, y, R, walking){
+    if(window.Fresh && window.Fresh.drawPin && window.Fresh.drawPin(c, x, y, R, map.time, !!walking)) return;      // (v120) the player's friend stands here instead of the letter pin
     var bob = Math.sin(map.time*3)*4, tip = y - R - 6 + bob, cy = tip - 25;
     var col = C.AVATARS[C.save.avatar] || C.AVATARS[0];
     var nm0 = String(C.save.name || '').trim();
@@ -27182,7 +27315,7 @@ window.RestoreStory = {
       }
     }
     if(soonPos) window.Fresh.drawSoon(c, soonPos.x, soonPos.y, stopRadius(soonAt), map.time);            // (v119) the next new thing waits over its stop
-    if(map.walk && map.walk.t < 0.9){ var wp = walkPos(); drawToken(c, wp.x, wp.y, stopRadius(cur)); }
+    if(map.walk && map.walk.t < 0.9){ var wp = walkPos(); drawToken(c, wp.x, wp.y, stopRadius(cur), true); }
     else if(curPos) drawToken(c, curPos.x, curPos.y, stopRadius(cur));
     if(curPos && !(map.walk && map.walk.t < 0.9)) drawKeeper(c, curPos.x, curPos.y); else map.keeper = null;
     drawBurst(c);
@@ -27268,11 +27401,17 @@ window.RestoreStory = {
   function cloudsPart(){                                 // a screen opens: Don's clay clouds slide away to both sides
     var now = performance.now(); if(now - cloudBusy < 900) return; cloudBusy = now;
     var d = document.createElement('div'); d.className = 'fx-clouds';
-    d.innerHTML = fxImg('l', 'sky_cloud2', 'top:-8%') + fxImg('r', 'sky_cloud4', 'top:12%') + fxImg('l', 'sky_cloud1', 'top:36%') +
-                  fxImg('r', 'sky_cloud2', 'top:50%') + fxImg('l', 'sky_cloud4', 'top:70%') + fxImg('r', 'sky_cloud1', 'top:84%');
+    // (v120) behind the clouds the sun comes out: a warm bloom and turning rays, a gull crosses, and a few sparkles are left where the clouds were.
+    // Each cloud leaves at its own moment and speed (the near ones faster), with a small pull back first.
+    var sp = '', SPK = [[18, 22], [74, 16], [50, 40], [30, 58], [80, 52], [14, 78], [62, 74], [44, 88]];
+    SPK.forEach(function(q, k){ sp += '<img alt="" class="sp" src="assets/ui/' + (k % 3 ? 'pt_spark' : 'pt_star') + '.webp" style="left:' + q[0] + '%;top:' + q[1] + '%;width:' + (16 + (k*7) % 14) + 'px;animation-delay:' + (300 + k*55) + 'ms">'; });
+    d.innerHTML = '<u class="rays"></u><u class="sun"></u>' + sp +
+                  fxImg('l', 'sky_cloud2', 'top:-8%;--d:0ms;--k:1.1') + fxImg('r', 'sky_cloud4', 'top:12%;--d:70ms;--k:.92') + fxImg('l', 'sky_cloud1', 'top:36%;--d:130ms;--k:1') +
+                  fxImg('r', 'sky_cloud2', 'top:50%;--d:40ms;--k:1.12') + fxImg('l', 'sky_cloud4', 'top:70%;--d:160ms;--k:.9') + fxImg('r', 'sky_cloud1', 'top:84%;--d:100ms;--k:1.04') +
+                  '<img alt="" class="gull" src="assets/ui/sky_gull.webp">';
     fxLayer().appendChild(d);
     // the new screen is built and drawn under the clouds first; they part once it is really on screen
-    requestAnimationFrame(function(){ requestAnimationFrame(function(){ d.classList.add('go'); setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 950); }); });
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ d.classList.add('go'); if(C.snd) C.snd('ui_whoosh', .12, 1.3); setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 1400); }); });
     setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 4000);
   }
   ['sky_cloud1', 'sky_cloud2', 'sky_cloud4'].forEach(function(n){ var im = new Image(); im.src = 'assets/ui/' + n + '.webp'; });
@@ -27281,17 +27420,24 @@ window.RestoreStory = {
   function barrierWipe(){
     var now = performance.now(); if(now - cloudBusy < 900) return; cloudBusy = now;
     var d = document.createElement('div'); d.className = 'fx-bars';
-    for(var i = 0; i < 5; i++) d.innerHTML += '<i class="' + (i % 2 ? 'r' : 'l') + '" style="top:' + (i*20 - 1) + '%;animation-delay:' + (i*28) + 'ms"><b style="animation-delay:' + (150 + i*45) + 'ms"></b></i>';
+    // (v120) each barrier carries two amber work lamps that blink in turn; the slam flashes, shakes the screen a touch and kicks up dust at the joints
+    var bh = '';
+    for(var i = 0; i < 5; i++) bh += '<i class="' + (i % 2 ? 'r' : 'l') + '" style="top:' + (i*20 - 1) + '%;animation-delay:' + (i*28) + 'ms"><b style="animation-delay:' + (150 + i*45) + 'ms"></b><u class="lp a"></u><u class="lp b"></u></i>';
+    for(var pj = 1; pj < 5; pj++) bh += '<s class="pf" style="top:' + (pj*20) + '%;left:' + (pj % 2 ? 9 : 91) + '%;animation-delay:' + (90 + pj*28) + 'ms"></s><s class="pf" style="top:' + (pj*20) + '%;left:' + (pj % 2 ? 62 : 38) + '%;animation-delay:' + (120 + pj*28) + 'ms"></s>';
+    d.innerHTML = bh;
     fxLayer().appendChild(d);
     if(C.snd) C.snd('ui_whoosh', .34, .62); if(C.sfx.bump) setTimeout(function(){ C.sfx.bump(); }, 110); C.haptic && C.haptic([18, 30, 26]);
-    requestAnimationFrame(function(){ requestAnimationFrame(function(){ setTimeout(function(){ d.classList.add('go'); }, 210); setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 1250); }); });
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ setTimeout(function(){ d.classList.add('go'); }, 260); setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 1480); }); });
     setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 4000);
   }
   /* The iris: the picture closes to a dot on one point (Ti-Cône, when leaving the home street), as in old cartoons. */
   function irisClose(x, y, ms){
     var d = document.createElement('div'); d.className = 'fx-iris'; d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.animationDuration = (ms || 380) + 'ms';
     fxLayer().appendChild(d); if(C.snd) C.snd('ui_whoosh', .22, 1.5);
-    setTimeout(function(){ d.classList.add('out'); setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 420); }, (ms || 380) + 160);
+    // (v120) the closing circle has a clay rim, and where it shuts a star pops
+    var st = document.createElement('img'); st.className = 'fx-iris-st'; st.alt = ''; st.src = 'assets/ui/pt_star.webp'; st.style.left = x + 'px'; st.style.top = y + 'px';
+    setTimeout(function(){ fxLayer().appendChild(st); if(C.sfx.star) C.sfx.star(0); }, Math.max(0, (ms || 380) - 60));
+    setTimeout(function(){ d.classList.add('out'); setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); if(st.parentNode) st.parentNode.removeChild(st); }, 420); }, (ms || 380) + 160);
   }
   /* The share card: a picture of the result on Don's sunrise street, handed to the phone's own share sheet. */
   function canShare(){ return !!(Native && Native.shareImage) || !!(navigator.canShare && window.File && navigator.share); }
@@ -28137,6 +28283,7 @@ window.RestoreStory = {
       '<div class="hm-vtop"></div><div class="hm-tc"><i></i>' +
       poses.map(function(p){ return '<img data-p="' + p + '" src="assets/ui/' + p + '.webp" alt="">'; }).join('') + '</div>';
     var v = box.querySelector('video'), tc = box.querySelector('.hm-tc'), imgs = {}, gone = false;
+    var palEl = document.createElement('div'), palNow = null; palEl.className = 'hm-pal'; palEl.style.display = 'none'; tc.parentNode.insertBefore(palEl, tc);      // (v120) the player's friend walks in behind Ti-Cône and stands at his side
     var nt = box.querySelector('.hm-nt'), nc = box.querySelector('.hm-nc'), still = new Image(), nightT = 99, nkNow = -1, vr = null;
     still.src = HOME_STILL;
     poses.forEach(function(p){ imgs[p] = tc.querySelector('img[data-p="' + p + '"]'); });
@@ -28151,6 +28298,12 @@ window.RestoreStory = {
     }
     var W = 1, H = 1, tx = 0.5, feet = 0.6, th = 0.12, t = 0, hop = -1, now = '', talk = 0, walk = !tcWalkedIn && !reduceMotion ? 0 : -1, WALK = 1.5;
     tcWalkedIn = true;
+    function palPose(k, px, py){
+      var pid = window.Fresh ? window.Fresh.face() : '';
+      if(pid !== palNow){ palNow = pid; palEl.style.display = pid ? '' : 'none'; if(pid) palEl.style.backgroundImage = 'url(assets/ui/pal_' + pid + '.webp)'; }
+      if(!pid) return;
+      palEl.style.backgroundPosition = (k*100/9) + '% 0'; palEl.style.transform = 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px)';
+    }
     function show(p){
       if(p === now) return; now = p;
       poses.forEach(function(k){ imgs[k].classList.toggle('on', k === p); });
@@ -28159,6 +28312,7 @@ window.RestoreStory = {
       var h = th*H, base = h*339/383;                  // his base plate's width in wave1
       tc.style.width = base + 'px'; tc.style.height = h + 'px';
       tc.style.left = (tx*W - base/2) + 'px'; tc.style.top = (feet*H - h) + 'px';
+      var pc = h*1.16; palEl.style.width = palEl.style.height = pc + 'px'; palEl.style.left = (tx*W - base*0.5 - pc*0.8) + 'px'; palEl.style.top = (feet*H - pc*238/240) + 'px';
       poses.forEach(function(p){
         var k = TC_POSE[p], sz = TC_SIZE[p], hh = h*k[0], ww = hh*sz[0]/sz[1];
         var s = imgs[p].style; s.height = hh + 'px'; s.width = ww + 'px'; s.left = (base*0.527 - k[1]*ww) + 'px';
@@ -28228,6 +28382,7 @@ window.RestoreStory = {
           x = -(1 - we)*0.62*W; show(Math.floor(walk/0.16) % 2 ? 'tc_walk2' : 'tc_walk1');
           var wy = -Math.abs(Math.sin(walk*Math.PI/0.16))*0.035*th*H;
           tc.style.transform = 'translate(' + x.toFixed(1) + 'px,' + wy.toFixed(1) + 'px)';
+          palPose(Math.floor((walk + 0.08)/0.16) % 2 ? 7 : 6, x*1.12, -Math.abs(Math.sin((walk + 0.08)*Math.PI/0.16))*0.03*th*H);
           if(wu >= 1){ walk = -1; hop = 0; }                 // and lands with a little hop
         } else {
           // a hop is a giggle: smile, eyes shut laughing, smile; while his bubble is up he talks
@@ -28235,6 +28390,8 @@ window.RestoreStory = {
           show(hop >= 0 ? (hop < 0.14 || hop > 0.44 ? 'tc_cheer_m' : 'tc_cheer_b') : talk > 0 ? (Math.floor(t*7.5) % 2 ? 'tc_wave1_m' : 'tc_wave1') : cyc < 1.6 ? ['tc_wave1', 'tc_wave2', 'tc_wave3', 'tc_wave2'][wf] : bl ? 'tc_wave1_b' : 'tc_wave1');
           var y = hop >= 0 ? -Math.sin(Math.PI*hop/0.6)*0.25*th*H : 0, sq = hop >= 0 && hop < 0.08 ? 0.92 : talk > 0 && hop < 0 ? 1 + 0.012*Math.sin(t*15) : 1;
           tc.style.transform = 'translateY(' + y.toFixed(1) + 'px) scaleY(' + sq.toFixed(3) + ')';
+          var hp = hop >= 0.12 ? hop - 0.12 : -1;                                  // the friend joins in a beat later: cheers on a hop, waves when he waves
+          palPose(hp >= 0 ? 2 : cyc > 0.5 && cyc < 2.1 ? 1 : 0, 0, hp >= 0 ? -Math.sin(Math.PI*Math.min(1, hp/0.48))*0.2*th*H : reduceMotion ? 0 : Math.sin(t*2.3)*0.8);
         }
         if(v.paused && !reduceMotion && v.src && t > 0.5 && (t % 2) < dt) play();       // started again if the phone paused it
         nightT += dt; if(nightT > 0.1){ nightT = 0; paintNight(t); }
@@ -28497,8 +28654,8 @@ window.RestoreStory = {
   function initial(n){ var ch = Array.from(String(n || '').trim())[0] || '?'; return ch.toLocaleUpperCase(); }
   function avatarHTML(big, col, name){
     var c = C.AVATARS[col == null ? C.save.avatar : col] || C.AVATARS[0];
-    var fsrc = window.Fresh ? window.Fresh.faceSrc() : '';                    // (v119) a friend stands in for the letter once one is chosen
-    return '<span class="pav' + (big ? ' big' : '') + (fsrc ? ' face' : '') + '" style="background:' + c + '" aria-hidden="true">' + (fsrc ? '<img alt="" src="' + fsrc + '">' : esc(initial(name == null ? C.save.name : name))) + '</span>';
+    if(window.Fresh && window.Fresh.avatar) return window.Fresh.avatar(big ? 'big' : '', c, initial(name == null ? C.save.name : name));     // (v120) a friend's face, and a frame, once earned
+    return '<span class="pav' + (big ? ' big' : '') + '" style="background:' + c + '" aria-hidden="true">' + esc(initial(name == null ? C.save.name : name)) + '</span>';
   }
   function playTime(sec){
     var m = Math.floor((sec || 0)/60);
@@ -28841,6 +28998,7 @@ window.RestoreStory = {
         linkRow('sHow', 'book', T('howTo'), T('howToSub')) +
         (window.School && screen !== 'game' ? linkRow('sClass', 'user', T('classRow'), T('classSub')) : '') +
         (window.DetourTale && screen !== 'game' ? linkRow('sTale', 'book', T('taleRow'), T('taleSub')) : '') +
+        (window.Fresh && window.Fresh.privacy ? linkRow('sPriv', 'save', window.Fresh.privRow()[0], window.Fresh.privRow()[1]) : '') +
         (window.DetourFilm && screen !== 'game' ? linkRow('sAlbum', 'dish', T('album'), T('albumSub')) : '') +
         (window.DetourNative && !waiting ? linkRow('sUpd', 'restart', T('updCheck'), T('updSub')) : '') +
         (window.DetourNative && window.DetourNative.canPinWidget && window.DetourNative.canPinWidget() ? linkRow('sWidget', 'flag', T('widgetRow'), T('widgetSub')) : '') +
@@ -28910,6 +29068,7 @@ window.RestoreStory = {
     on('sLvl', function(){ setUI.sub = 'level'; renderPane(); });
     on('sAlbum', function(){ closeOverlay(); if(window.DetourFilm) DetourFilm.album(C.save.dishes); });
     on('sClass', function(){ closeOverlay(); window.School.report(function(){ if(!homeEl.hidden) showHome(); }); });
+    on('sPriv', function(){ window.Fresh.privacy(function(){ if(!homeEl.hidden) showHome(); }); });
     on('sTale', function(){ closeOverlay(); DetourTale.play(window.Restore && Restore.allDone && Restore.allDone() ? 'all' : 'open'); });
     on('sReset', function(){ setUI.sub = 'reset'; renderPane(); });
     on('sProf', function(){ showProfile(); });
@@ -29499,7 +29658,7 @@ window.RestoreStory = {
     confetti:function(){ if(reduceMotion) return; var d = document.createElement('div'); d.innerHTML = confettiHTML(); while(d.firstChild) ov.appendChild(d.firstChild); }}, totalStars);
   if(window.Fresh) window.Fresh.init({open:openOverlay, close:closeOverlay, addCoins:addCoins, toast:toast, fxLayer:fxLayer, refresh:function(){ refresh(); },
     screen:function(){ return screen; }, busy:function(){ return !ov.hidden; }, playing:function(){ return screen === 'game' && !!game && game.status === 'play' && !game.isEndless && !game.isDaily; },
-    gameFor:gameFor, levelNum:levelNumFor, isFinale:isFinale, newAt:newAt, place:function(s){ return Places.forStop(s); }, initial:function(){ return initial(C.save.name); },
+    gameFor:gameFor, levelNum:levelNumFor, isFinale:isFinale, newAt:newAt, colour:function(){ return C.AVATARS[C.save.avatar] || C.AVATARS[0]; }, statsLabel:function(){ return [C.t('tabGame'), C.t('statsRow')]; }, place:function(s){ return Places.forStop(s); }, initial:function(){ return initial(C.save.name); },
     homeRefresh:function(){ if(!homeEl.hidden) showHome(); }, confetti:function(){ if(reduceMotion) return; var d = document.createElement('div'); d.innerHTML = confettiHTML(); while(d.firstChild) ov.appendChild(d.firstChild); }});
   if(window.School) window.School.init({open:openOverlay, close:closeOverlay, addCoins:addCoins, toast:toast,
     confetti:function(){ if(reduceMotion) return; var d = document.createElement('div'); d.innerHTML = confettiHTML(); while(d.firstChild) ov.appendChild(d.firstChild); }});
