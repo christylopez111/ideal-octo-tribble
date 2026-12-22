@@ -1,0 +1,4423 @@
+{
+ "version": 115,
+ "api": 1,
+ "built": "2026-12-22T11:45:09.672Z",
+ "files": {
+  "assets/app/icon-180.png": {
+   "sha": "f6a827ef984846211779d3b11b05749a52f2718bdef8fedd8ba50cf3f2464e55",
+   "size": 48110
+  },
+  "assets/app/icon-192.png": {
+   "sha": "50bb8188e5a67a6f3c46679355957b9a0c2ca74bbde0ddca1570183530179e2c",
+   "size": 53776
+  },
+  "assets/app/icon-512.png": {
+   "sha": "857577df973b187a819f5be39c8feca4fe4357f5b758b1e779d5dd9551049d18",
+   "size": 322865
+  },
+  "assets/app/manifest.webmanifest": {
+   "sha": "08a6c2d4f09732b4e20e9426629baa569ccfcde43d45f59f2e4c410c666f71ea",
+   "size": 424
+  },
+  "assets/cars/Textures/colormap.png": {
+   "sha": "f3622a03a20c6696065cae9cbe391351be873508af190c2ebd1d420c055787a5",
+   "size": 12371
+  },
+  "assets/cars/ambulance.glb": {
+   "sha": "9e429e2b6202c0d78d0c38b2adbaae6b77716bb2a0f6fbb2811556e1fb31edba",
+   "size": 233612
+  },
+  "assets/cars/cone.glb": {
+   "sha": "d6659fc365de47c5d056b14f3d3fb3e191d3a5b869c43171753621dcf14b76bd",
+   "size": 16696
+  },
+  "assets/cars/delivery.glb": {
+   "sha": "426a3e3a2c242c05c889b1445ba02ef95b2c8b7cd6f597e1275ef736a826014b",
+   "size": 240264
+  },
+  "assets/cars/firetruck.glb": {
+   "sha": "c0c0a22809316536468da7e9c7f57b8ec1a8e387ec3a1cde032976c6d8a6c7a4",
+   "size": 232448
+  },
+  "assets/cars/garbage-truck.glb": {
+   "sha": "6f2943e0ba4c6d86eb69a9243224259d6e0f169f474228439cda0579d49d3509",
+   "size": 268224
+  },
+  "assets/cars/hatchback-sports.glb": {
+   "sha": "bd5c9d4c3b4bdd254a66b8426563a68b1487ae7a5076df3a2488e6ffed7be64f",
+   "size": 197804
+  },
+  "assets/cars/heroes/hero-71.glb": {
+   "sha": "9619956c6d64ea6f32905fb81d8711904ec21e425fbc2ed3f3b3c0d7e459b69c",
+   "size": 97804
+  },
+  "assets/cars/heroes/hero-72.glb": {
+   "sha": "80d1c137e3668a66b256e75c662be95e5acb701ad520db26f5157b94781f41ec",
+   "size": 192048
+  },
+  "assets/cars/heroes/hero-74.glb": {
+   "sha": "d8433a689581c910ea7a95f944d3f6d85553bd87e2780317afe6da193e45f706",
+   "size": 129844
+  },
+  "assets/cars/models.js": {
+   "sha": "e89cb84b5cb323a840b93da3d6317cebf1d086b19c76fa201adc1957802f6122",
+   "size": 3589109
+  },
+  "assets/cars/police.glb": {
+   "sha": "a617b880594f56239b7ac4cf6fd4d74ebdae3ba6c5d842e77c76a5906eff352a",
+   "size": 195336
+  },
+  "assets/cars/sedan-sports.glb": {
+   "sha": "2889c428ca1dd9c975c3ff760eb8757883490410555ab60b818f712f583826d6",
+   "size": 177676
+  },
+  "assets/cars/sedan.glb": {
+   "sha": "b532ea7d2c59f7f6b22b138cf1955218a2c1898f1cea932af4d3fd563c3959b7",
+   "size": 172216
+  },
+  "assets/cars/suv-luxury.glb": {
+   "sha": "9e2a79dc050189d4555a88d2e9da0f30ff946ba74f1d43b5b3bda3c193d1f7d7",
+   "size": 175908
+  },
+  "assets/cars/suv.glb": {
+   "sha": "9df31f6e89e927a8176fc792aa125f0b19dc1ba29d2025bfef7c4f4d6ab1778a",
+   "size": 207572
+  },
+  "assets/cars/taxi.glb": {
+   "sha": "3803539718ffd3b84b515dbce8ed6b489f1ff5be58edb1903d2c5db5c584bdc7",
+   "size": 175608
+  },
+  "assets/cars/tractor-shovel.glb": {
+   "sha": "1bc67bcc36dc563baf7b5060e2a790f67a5a0b42fbdf17c18ab933fcc8a4aa53",
+   "size": 222584
+  },
+  "assets/cars/truck.glb": {
+   "sha": "5e1bc66c343501dd7d5734b57e672dd949bf95d7abdce680c6508cef99d374f8",
+   "size": 176360
+  },
+  "assets/cars/van.glb": {
+   "sha": "ed4ed56e8e5ed98db050af09ed2062b3b6bb7b93eab1e563cb6774b387b233a1",
+   "size": 175664
+  },
+  "assets/city/Textures/colormap.png": {
+   "sha": "106cf02e0d6dccded6d9f90c2ae6a51eb94c6301645fea159e834c44ed4708a3",
+   "size": 10108
+  },
+  "assets/city/building-garage.glb": {
+   "sha": "7373b558fc9b1e27e60b60ca1ce53000af7e132d7304eeb6d49b47528a3b6806",
+   "size": 19204
+  },
+  "assets/city/building-small-a.glb": {
+   "sha": "22ce989013bd16b1732e81798e343cf85f947e92b6c93825b18131feded48e07",
+   "size": 39660
+  },
+  "assets/city/building-small-b.glb": {
+   "sha": "0bc8459045975158524753d6b648ff77e5f91fe8c033bc4886930b6d55543a2b",
+   "size": 49764
+  },
+  "assets/city/building-small-c.glb": {
+   "sha": "3ea0f46fbed4e0acba7fda365cd968b3f23a6e02b9fee79dd54c99c42ffadf2f",
+   "size": 70088
+  },
+  "assets/city/building-small-d.glb": {
+   "sha": "0ab476fbd7956cea52e590a8e68e351ce2f6fc04df158aa3f5a76b7744bf37a0",
+   "size": 39348
+  },
+  "assets/city/grass-trees-tall.glb": {
+   "sha": "d23e3b722453236bf6f4f8922b7bf64f81a7f3f804848a89c4b100ccbf13abef",
+   "size": 47016
+  },
+  "assets/city/grass-trees.glb": {
+   "sha": "cb06d03cc1c64ca7e7692c0aef3628d8e7cd4afee69093025f9ddd668653a4ce",
+   "size": 38160
+  },
+  "assets/city/grass.glb": {
+   "sha": "3e3ec91132ad8519967aa2e4c0bedbab2aeed39b5714d66068bb75648ae73a52",
+   "size": 4604
+  },
+  "assets/city/pavement-fountain.glb": {
+   "sha": "ea2996089e90a79ba13d764106d374486bb8137666cf1cdbaebd1927ef365185",
+   "size": 14076
+  },
+  "assets/city/pavement.glb": {
+   "sha": "60152776325d436761a13eb0c2ec9368b393bc82cf754b63cab810d79639ade9",
+   "size": 3620
+  },
+  "assets/fonts/OFL-Fredoka.txt": {
+   "sha": "9bbd4f5f107895d5a213579b73821fadd05105241cf4360e86050199fcfd6034",
+   "size": 4387
+  },
+  "assets/fonts/OFL-Poppins.txt": {
+   "sha": "5c4a92c8f8ce0ab211f4c72889d82383c9644546115d9ba39a4f2d5b8f37014b",
+   "size": 6175
+  },
+  "assets/fonts/fredoka-700.woff2": {
+   "sha": "ee61b48acab42fcfee4e1c398b03bbae7e09d1be8471779c440a97dc85118c16",
+   "size": 15900
+  },
+  "assets/fonts/poppins-500.woff2": {
+   "sha": "cd36de204aca2d5fa263a731f7c20009b5e3d754ba1f1e03c33e93a48f3e7446",
+   "size": 7748
+  },
+  "assets/fonts/poppins-600.woff2": {
+   "sha": "f4e80d9dfd374d02989b87a27b5ed4cb78fbb177c27f1478e9a8b0afb7513149",
+   "size": 8000
+  },
+  "assets/fonts/poppins-700.woff2": {
+   "sha": "9338e65fc077355c7a87ae0d64cc101e23b9bf8ad78ae65f0f319c857311b526",
+   "size": 7816
+  },
+  "assets/fonts/poppins-800.woff2": {
+   "sha": "60bf0aba6526436f3930c58c12047687fbb6bff4dd180cce4613458ed3439ea2",
+   "size": 7824
+  },
+  "assets/jx/jx01-bottom.webp": {
+   "sha": "75d54b1fd356c345c63a647c2a65aa2618c735126dc0d4b3627de7b7333d9aca",
+   "size": 6084
+  },
+  "assets/jx/jx01-left.webp": {
+   "sha": "f36122e91ff880006c4ce1624c19be9022b37dd7cd9f782d8f60ca1bc22d727d",
+   "size": 11586
+  },
+  "assets/jx/jx01-right.webp": {
+   "sha": "466ea85dcb363e27c1a62d99969202da1cd739ab047f8e76308a98a467ab4245",
+   "size": 5822
+  },
+  "assets/jx/jx01.webp": {
+   "sha": "85eb7e747bd642924b2bb1032073f548f46836ec63f879d6a1e29a8c76357fdb",
+   "size": 64994
+  },
+  "assets/jx/jx02-bottom.webp": {
+   "sha": "c85365ba44a100a29e994ecfc9cc8234f3e95548c70b5be17b1f3cd27ff2c826",
+   "size": 890
+  },
+  "assets/jx/jx02-left.webp": {
+   "sha": "d75f3e9df1f620d74f2d7562952877c743e91f8dba75d86a5180ac456fc2bbb3",
+   "size": 8578
+  },
+  "assets/jx/jx02-right.webp": {
+   "sha": "7b1309857a32484ebe8db2e7047064df63c1803c2b15a74321586de3224dfa76",
+   "size": 924
+  },
+  "assets/jx/jx02.webp": {
+   "sha": "929bef8eee0823d3742f2955798ce7aefc90df03d277fbb4c7db1fa098b1263a",
+   "size": 60246
+  },
+  "assets/jx/jx03-bottom.webp": {
+   "sha": "d2befa66acbcbb147154d9fc70701788a4339c6ce35030ab205df1a5ce37edf1",
+   "size": 8480
+  },
+  "assets/jx/jx03-left.webp": {
+   "sha": "0ef237052a73ea8a9036ae46eaa02fe547b64563e8f3f04852a12d62fe17c6c1",
+   "size": 8308
+  },
+  "assets/jx/jx03-right.webp": {
+   "sha": "aa51b78d3d353fa4c6a585fef9b50ea1ed9f38e1209c2765fd5503133f67e7cf",
+   "size": 6762
+  },
+  "assets/jx/jx03.webp": {
+   "sha": "37bb64ec193ccbaa884d6ecb01653355714edb7b3d8405021e4293e38a4e14ad",
+   "size": 61920
+  },
+  "assets/jx/jx04-bottom.webp": {
+   "sha": "b57349f7826f34b984767a3b62959d98d1d4a9ec71ffd9fafbf3bdfa2c0b9715",
+   "size": 39380
+  },
+  "assets/jx/jx04-left.webp": {
+   "sha": "6ac95a007a4044d32abdf46d352db4c19cc9a61bacad0117e8f4db360922dd83",
+   "size": 22366
+  },
+  "assets/jx/jx04-right.webp": {
+   "sha": "31ffe18a2a6c44ec2ad7f9e86891016ca745fe81943bb0cae84eaa6a0d5091e3",
+   "size": 20442
+  },
+  "assets/jx/jx04.webp": {
+   "sha": "99c6b7be6dd6d77a68d71fad6a783213fa0f0872476c3234c16204a76fa1435f",
+   "size": 92424
+  },
+  "assets/jx/jx05-bottom.webp": {
+   "sha": "2bc9721a567b2955bb9c48591b45d84c6078e62068682302f8a5984351846749",
+   "size": 4310
+  },
+  "assets/jx/jx05-left.webp": {
+   "sha": "7a0c3968084b87343417ee94a42ad1affa2dde66e101233f662d5c29709f85ce",
+   "size": 5650
+  },
+  "assets/jx/jx05-right.webp": {
+   "sha": "449c495b76b8d5d00b425e131ce603ca7bfdf30ebe7ab7ca7d6acef88ac622cb",
+   "size": 4216
+  },
+  "assets/jx/jx05.webp": {
+   "sha": "c95e1cba3c81542a5b732c80da1e92da18f12a0bfea9a4482b1bbd47fc017ada",
+   "size": 69618
+  },
+  "assets/jx/jx06-bottom.webp": {
+   "sha": "20247745b5e33f1cb3e0fbe5cc450a1771ff4a517479fb681a76d376c51f9a1a",
+   "size": 11058
+  },
+  "assets/jx/jx06-left.webp": {
+   "sha": "b94232de43bd5ab08464fccd6c379163347667cb28519520c44c618d2c952b4f",
+   "size": 7562
+  },
+  "assets/jx/jx06-right.webp": {
+   "sha": "c0cdd0647e935d00d0c66b73636f744ac70c3d22ee99e3fbb8724b2a8671fd47",
+   "size": 4754
+  },
+  "assets/jx/jx06.webp": {
+   "sha": "67871845d9ad866accced56f4d5a68a76c408965ce7600c8c5dc7b5dab22d326",
+   "size": 67056
+  },
+  "assets/jx/jx07-bottom.webp": {
+   "sha": "db90c2b66d2d79c31aa2b85cace042854cc8c33a272ceae5d8290f294cf93e5d",
+   "size": 842
+  },
+  "assets/jx/jx07-left.webp": {
+   "sha": "616f091109f955182e0fdb6343555e0b674dbf3bb9ff0b73a2882d2f76178817",
+   "size": 14022
+  },
+  "assets/jx/jx07-right.webp": {
+   "sha": "d9257d4bf2cf4d5cf1a3c3275a004a7cf47e7901e5f6f1adc5d03198c2ecf913",
+   "size": 3514
+  },
+  "assets/jx/jx07.webp": {
+   "sha": "aea0c5e3cbac95c7d91ffa01643ca3ddf5bc64f19051d00f9382aec59bb68fa4",
+   "size": 68750
+  },
+  "assets/jx/jx08-bottom.webp": {
+   "sha": "de0eed642d826c7145789bd3a890d65170752fc607cec002e76f853ed02609ff",
+   "size": 6732
+  },
+  "assets/jx/jx08-left.webp": {
+   "sha": "a25b0e15ed98dc842d41214be8404f5f7375b063cdb6f61cb4dfa1fd7460ce56",
+   "size": 7774
+  },
+  "assets/jx/jx08-right.webp": {
+   "sha": "225e856d80bdf53ef22afd0e99e6b6467ec57593f856ade788c85ef425b8942e",
+   "size": 6744
+  },
+  "assets/jx/jx08.webp": {
+   "sha": "2390467b4684f84cdfbf34166c71a86b568987aed0fd4ef76346f05d98ec3f67",
+   "size": 60444
+  },
+  "assets/jx/jx09-bottom.webp": {
+   "sha": "0c1066ec56f63a30a96a286f63959bb1454cf93548d2cca461a4e5cc2acd3189",
+   "size": 350
+  },
+  "assets/jx/jx09-left.webp": {
+   "sha": "14899217f46c333654994f66db21a11b913d7caa074bc81c38bbe4fc4ab9f345",
+   "size": 3644
+  },
+  "assets/jx/jx09-right.webp": {
+   "sha": "96b08cb1334c81f510515880d4e9380322b41b13fbb51c99d028719225a26924",
+   "size": 1358
+  },
+  "assets/jx/jx09.webp": {
+   "sha": "62fece74921ed1a8f75fb7bc6b941a5e2c300d27db18e2ace51407d8f426fc34",
+   "size": 49956
+  },
+  "assets/jx/jx10-bottom.webp": {
+   "sha": "838b8546585bc430c700a690ecf0d62daf4cde92d19824cd009c121b8951ae03",
+   "size": 560
+  },
+  "assets/jx/jx10-left.webp": {
+   "sha": "9af78926271f5ee8eebc37c223901cd4609d7e15636b49557298c83e0f7ab81b",
+   "size": 8422
+  },
+  "assets/jx/jx10-right.webp": {
+   "sha": "7969b2c9aa765aaaf3e842b891b0bf033336ba8e32aa945ecc50a4ab173b6b79",
+   "size": 9800
+  },
+  "assets/jx/jx10.webp": {
+   "sha": "3a2f4293cb0e54605464e48b1cdd977e0b134d4534a48515f32cb57c8d3e828d",
+   "size": 110540
+  },
+  "assets/jx/jx11-bottom.webp": {
+   "sha": "c729e325fc7066a20ba1f603ff08ad04b3aa8fdfcf3fae91e411bb38d6060805",
+   "size": 11452
+  },
+  "assets/jx/jx11-left.webp": {
+   "sha": "b6e1166a394eccba799d5d1cee6ed197cb3e632215f5acf4b60b9c3d90b55b98",
+   "size": 1324
+  },
+  "assets/jx/jx11-right.webp": {
+   "sha": "d1b1c044e8acfd1da9adce748253af9bb0def80b87fd37201fd397b6d166a939",
+   "size": 8594
+  },
+  "assets/jx/jx11.webp": {
+   "sha": "acaa581bf58e0a351981812dfd56cee65bf9eba05a6332567a2835a6c219b945",
+   "size": 193736
+  },
+  "assets/jx/jx12-bottom.webp": {
+   "sha": "6bdace0583ab3abef2c5e4e38e060e7b2afd9e339a6ac3a663621060aa28cd83",
+   "size": 7298
+  },
+  "assets/jx/jx12-left.webp": {
+   "sha": "5f176cf9d1beff2f19f014cd691be5f8d29dde4a008d4bf570a623ee09fe087f",
+   "size": 12570
+  },
+  "assets/jx/jx12-right.webp": {
+   "sha": "62c854516dfdf517f24ea78eb04eeb3d1378b985ad20617ca71028e203e9690c",
+   "size": 9150
+  },
+  "assets/jx/jx12.webp": {
+   "sha": "3a49f8615fdfe6881f86c3aeb5a53c3d9269563d58a6dee2347d925148bac9c4",
+   "size": 186100
+  },
+  "assets/jx/jx13-bottom.webp": {
+   "sha": "b6944e1491ceb9732b0c58220f84c8bc76c3077cb7720404fa6a43565b80ab14",
+   "size": 12234
+  },
+  "assets/jx/jx13-left.webp": {
+   "sha": "3e25d9bb081b2ae081d3fe1208eeac769fb30fba880361d18b508cc2d1e91c5e",
+   "size": 1790
+  },
+  "assets/jx/jx13-right.webp": {
+   "sha": "43a5aee98bc3af8469d6eeb62366c2ab16ce7ccc559f934c5a23549d092f64e3",
+   "size": 7244
+  },
+  "assets/jx/jx13.webp": {
+   "sha": "590c4759da0b4c5f9f9e994c6254804546282fb0868d3b949058500e5cdc0513",
+   "size": 201000
+  },
+  "assets/music/m_calm.ogg": {
+   "sha": "c9dc0f3c452122dc7caa1bbb8c5332f756d38f92b7c11c97b3c2081adede0219",
+   "size": 1273711
+  },
+  "assets/music/m_canal.ogg": {
+   "sha": "8b840267f887bed3d9b2a5d0dce351e02ade5dfef5bc429c955e979cb89e9aeb",
+   "size": 802590
+  },
+  "assets/music/m_fest.ogg": {
+   "sha": "44e08b3ffd43ca5657afce9c996cdaec0488fb724060166f0d5b4ec9709aabe0",
+   "size": 692714
+  },
+  "assets/music/m_home.ogg": {
+   "sha": "255995a433ee7ecce881166e67ce37953b61cd499ccd0a17e73e07573f74a630",
+   "size": 1248379
+  },
+  "assets/music/m_map.ogg": {
+   "sha": "e2d38668dc65b8a022322299556c253d1fea15d7e50482014572ced37372892c",
+   "size": 1209368
+  },
+  "assets/music/m_mileend.ogg": {
+   "sha": "23e5e24f51b39674c785436af8f424fc8d20d60f5bd836a2b211a21587e83a0e",
+   "size": 882474
+  },
+  "assets/music/m_oldmtl.ogg": {
+   "sha": "a807e19d7ef94839b78947885a6606a1812eed8f58f4839932106d6e92f06f9e",
+   "size": 641570
+  },
+  "assets/music/m_plateau.ogg": {
+   "sha": "be93e0ca2970eec1cac2c9bdacaf6b9420a041c226545ea83d77e57d89681776",
+   "size": 816104
+  },
+  "assets/music/m_port.ogg": {
+   "sha": "4fd884d0320805906862abdf6c55c52a1f7f9ef47db45cf1de2179b6f7526abf",
+   "size": 769268
+  },
+  "assets/music/m_snow1.ogg": {
+   "sha": "358c9d2ed0d4ad6bb3f5606edb393c49f6d4ba68649ccb79401227a238ebd79e",
+   "size": 781888
+  },
+  "assets/music/m_snow2.ogg": {
+   "sha": "5232efdcf34396eec99af3df1d6e4fc81d4d17063c7b81e980fbddf3b9586581",
+   "size": 834222
+  },
+  "assets/music/m_swing.ogg": {
+   "sha": "0d83ce0a68f9e6cbefb57a719f6b1779806134001164f27d71e4b79597d6bc28",
+   "size": 876840
+  },
+  "assets/music/m_xmas.ogg": {
+   "sha": "4ada67e981e0f3d178ecde3eb1a0d2c64ea6fc8eabf365ab4a40fe1cca806450",
+   "size": 978408
+  },
+  "assets/roads/Textures/colormap.png": {
+   "sha": "a48e2962661ae44368ffddf3054f80ed8491d082b757dcc3011184cd9a98b185",
+   "size": 11428
+  },
+  "assets/roads/construction-barrier.glb": {
+   "sha": "906f73a6d62d8de58a4c5a19e76ff95b460c42b37e5fa37478b8612f06793f26",
+   "size": 7052
+  },
+  "assets/roads/construction-cone.glb": {
+   "sha": "50ceae45cd1d71f738a8f7c40f8b6b46f360063c2754bf717aae54013d6f2ee4",
+   "size": 7056
+  },
+  "assets/roads/dumpster.glb": {
+   "sha": "d87d4a812567d0e8b91c545387d758aa18f7652eb8fc0aed2513a83abb988dd6",
+   "size": 24400
+  },
+  "assets/roads/light-curved.glb": {
+   "sha": "154dcce9d58ec2cd165e26c91a89c97bdd2838cf06d255099b3570df84f82ec6",
+   "size": 9492
+  },
+  "assets/roads/light-square.glb": {
+   "sha": "6230d136c8883d7f9bc1b86f0309077e452e26e5e1e587ef1b77abef3c5f047c",
+   "size": 6996
+  },
+  "assets/roads/road-crossroad.glb": {
+   "sha": "2dc52a28cf89ec88025a047c0f6fff4c643f16b0f50f0e9a1140f16230c28b12",
+   "size": 10084
+  },
+  "assets/roads/road-side.glb": {
+   "sha": "f5482c921a40719f89b1e7c0f6cc9d662b1f3a6149060e9b6bb543390fbdff66",
+   "size": 5272
+  },
+  "assets/roads/road-sign-stop.glb": {
+   "sha": "0991181f37171daf8d2501e436a688e46ea2bcebb5e27aa451640fcbaab107ef",
+   "size": 10720
+  },
+  "assets/roads/road-square.glb": {
+   "sha": "97ee7a325fd53087388c317fdee2620a61fc8a9f5e467bbe1a0a80f0b52a98c0",
+   "size": 4436
+  },
+  "assets/roads/road-straight.glb": {
+   "sha": "f8f744fb6fc96dedd5ad1f763b550166f2624a3757bf36b4b39969d2e7cacac5",
+   "size": 5248
+  },
+  "assets/roads/traffic-light.glb": {
+   "sha": "6c9ee253b7370e1043168493b2e662b349484a0cdd02100cff04d9d8d1bd9abb",
+   "size": 20344
+  },
+  "assets/sfx/ambience.mp3": {
+   "sha": "636a180b3e41ef26d0adf92dfe7342fb9733a13d28af4e02009257380c103df4",
+   "size": 966500
+  },
+  "assets/sfx/placement-a.mp3": {
+   "sha": "bf45849669769d452b2d33a979454594ba4a1c5b2ecde9fda5937f2584456ec2",
+   "size": 2443
+  },
+  "assets/sfx/placement-b.mp3": {
+   "sha": "41089147273b544cb38cec4a960155a1b9dbac4b793507b1309f170081192c2f",
+   "size": 2704
+  },
+  "assets/sfx/placement-c.mp3": {
+   "sha": "9f61ecf33ec479743b909daf2ac8dc4f6b7a4f9da09210a8d3cc4e0878a65fda",
+   "size": 2497
+  },
+  "assets/sfx/placement-d.mp3": {
+   "sha": "cf8eac1122371caac8f49984777ef5e80f0586f8ecc7997a114a0c719a033420",
+   "size": 2704
+  },
+  "assets/sfx/removal-a.mp3": {
+   "sha": "b14ff553828d88e9f22a5a99874414563a6bfce02a9e04dc3fbe23758edc48f5",
+   "size": 3664
+  },
+  "assets/sfx/rotate.mp3": {
+   "sha": "d5773fa5fc1ce0615a836630f07f8288e7f95ff8ba170a695490a7db0ed38f6e",
+   "size": 1244
+  },
+  "assets/sfx/toggle.mp3": {
+   "sha": "83765b0e03ae1a118ee24b136a3bbd86a41f697205840fc5caeb86e25d5cd627",
+   "size": 1166
+  },
+  "assets/sfx2/amb_bakery.mp3": {
+   "sha": "d83f647583219dd26ff659cce92444047497c4dd50c0e9b8f8c87e957bdb6ed4",
+   "size": 160698
+  },
+  "assets/sfx2/amb_fest.mp3": {
+   "sha": "d9b37bfdd1bd3b8fbcfb91bbb86b298e51aab509ddeecaaf7d5afae17e0b59d9",
+   "size": 144621
+  },
+  "assets/sfx2/amb_fire.mp3": {
+   "sha": "b3b89dea37453fd3e76d1555117004f628f83911e130e273c96fb491a200aa35",
+   "size": 160698
+  },
+  "assets/sfx2/amb_park.mp3": {
+   "sha": "30679ba8ff8594f3fd3b7121281da36f07cf56102ac6eb1323c07e5ebd751a4d",
+   "size": 144621
+  },
+  "assets/sfx2/amb_rink.mp3": {
+   "sha": "1d59aa667c7f745fd8a33d3120145c90ae114cd6259d62d7811e24d6f5b477ee",
+   "size": 180812
+  },
+  "assets/sfx2/amb_shack.mp3": {
+   "sha": "19be7876b005f446fa9880ea4b63415b4eec2788d78d6a881bc5892ad7a181fc",
+   "size": 180812
+  },
+  "assets/sfx2/amb_shop.mp3": {
+   "sha": "5a0545c6d2053c71ec18846576e9842601cf8e5957909615a236c6d91846eedc",
+   "size": 160698
+  },
+  "assets/sfx2/amb_street.mp3": {
+   "sha": "beededc56d5a73fb158d8c26ab5ebecf362201d51cd06a1eb3b0ae87b3421fb1",
+   "size": 200665
+  },
+  "assets/sfx2/amb_water.mp3": {
+   "sha": "271e7cdd4d71c85b337e1fd44440eb07cbc7f2ab9d49c6e152b944f53e65788b",
+   "size": 144621
+  },
+  "assets/sfx2/basket.mp3": {
+   "sha": "dcd07c72d8731a753eccfc9925b17885aa09890447dbf3d70bf2bc4401a0e323",
+   "size": 4014
+  },
+  "assets/sfx2/bin.mp3": {
+   "sha": "d70b5359ce03c1c1e66c6bd0f5f7cc446767d9b05dda0c3857daba22ba9e9ffe",
+   "size": 5268
+  },
+  "assets/sfx2/board_fall.mp3": {
+   "sha": "2b86a717a20176fb5e3e2879192b632a1f2032c6eeb31a5f7ee516d108ec49f7",
+   "size": 10075
+  },
+  "assets/sfx2/boil.mp3": {
+   "sha": "8734475c06cf461caa945f91cea01985eb9cfdde6f3ab2695edee1e6fd9d0a31",
+   "size": 13418
+  },
+  "assets/sfx2/clay_drop.mp3": {
+   "sha": "eced4b9972ddbf60f28a218272fcd1f4b4cc6206f4247715a259c1cff6a36f19",
+   "size": 4223
+  },
+  "assets/sfx2/clay_pick.mp3": {
+   "sha": "a3caece7a0eedb0b087427122f3c3e621198aad6f47060b5cc5c75f0b3f45f47",
+   "size": 1506
+  },
+  "assets/sfx2/clink0.mp3": {
+   "sha": "a80497cb2c9411884c8a35235ffc92b26581b463ebcae30ccd74bb1e71a4618a",
+   "size": 5686
+  },
+  "assets/sfx2/clink1.mp3": {
+   "sha": "e7ccaa1441da018006de84a9922c7aa07137862ec88397517ee412a070b612a6",
+   "size": 5686
+  },
+  "assets/sfx2/clink2.mp3": {
+   "sha": "07ba9c9f83460344e5f75d49258a2c3b3eb775f7fec6ea3cd37669d3f74002d3",
+   "size": 5686
+  },
+  "assets/sfx2/coin0.mp3": {
+   "sha": "d5baf1a980a66a9a58daeede1b66380f8f2eec2c9376952674921323cc27f642",
+   "size": 6940
+  },
+  "assets/sfx2/coin1.mp3": {
+   "sha": "c261760b87f55b112c936526e8a5ee95a9d910da0e867a91f0b020d2861d6bc6",
+   "size": 6940
+  },
+  "assets/sfx2/coin2.mp3": {
+   "sha": "cc95167dd2e2bc5b9c149ba701730bb50bdaeb8f007beb4dbfe8081cceb3c50b",
+   "size": 6940
+  },
+  "assets/sfx2/crate_done.mp3": {
+   "sha": "b1b668b3262f4fc85ce4c2fdf3334dd5037ce5248643da0f69c1969ff401deda",
+   "size": 13418
+  },
+  "assets/sfx2/crunch.mp3": {
+   "sha": "17ed110e1f9c3b7cbb0c30de5c27e9efab1ccf12e9b4d2a14f83e9b8c6e493fc",
+   "size": 3805
+  },
+  "assets/sfx2/ding.mp3": {
+   "sha": "bfba886ffae1ad5826a1db7ff427141104264a5a74081b5699094ba8898377a8",
+   "size": 14881
+  },
+  "assets/sfx2/dough.mp3": {
+   "sha": "040c53cbb49aaec6feae1fced4634b45b3ed1a04039ae79231110fe3964998f2",
+   "size": 4223
+  },
+  "assets/sfx2/found.mp3": {
+   "sha": "875e453ed4726ed45c84dc8985f74e6dbe5b65bf817edfc4ca178d10cc4a1ba2",
+   "size": 12582
+  },
+  "assets/sfx2/grumble.mp3": {
+   "sha": "a967e2083f8ceeeec9eca12c4d002d4cc9ef9876b7c687a421b25fbf76eb537a",
+   "size": 8612
+  },
+  "assets/sfx2/happy.mp3": {
+   "sha": "5f0e152a015d839a768d19ab740a8cc160e74df3c0165881bab770d39404273f",
+   "size": 11746
+  },
+  "assets/sfx2/lose.mp3": {
+   "sha": "d082339a31c242fdd5dbb3b9a521fa1b7c2b67ffc7c49366d0bd9b9a99a57860",
+   "size": 47085
+  },
+  "assets/sfx2/oven_in.mp3": {
+   "sha": "23f0a26fd444b3d6ccc6db204a23a1d5893c5bc98be2a283dc92055cea8a29e8",
+   "size": 6940
+  },
+  "assets/sfx2/pack.mp3": {
+   "sha": "b8a994427d67e1193c6e7258a71432925209fdc6e39ed1f7bf3b0c7f673f120a",
+   "size": 5477
+  },
+  "assets/sfx2/pick0.mp3": {
+   "sha": "0e1f1ddcc2798f390fa3d40d4fe5162d4c0bef2f158cb378283b29c53056ea90",
+   "size": 1088
+  },
+  "assets/sfx2/pick1.mp3": {
+   "sha": "c1a28279a59db54394fdd85bf172d274f6435469bf94a3c356cbe1018d9118cc",
+   "size": 1088
+  },
+  "assets/sfx2/pick2.mp3": {
+   "sha": "cde5bd90d0a8bc717403e7450d098afd7c3b46f63fc60e906779e13c0b7c0c21",
+   "size": 1088
+  },
+  "assets/sfx2/pop.mp3": {
+   "sha": "b0aed182bcd44ace006413b3b6f22c2aeb30e9abe0e271f0d49668eb29911041",
+   "size": 5059
+  },
+  "assets/sfx2/pour.mp3": {
+   "sha": "3a2c36a0cdd80ae81ff0de7c1787acb94f6888d6bb07a7fa092f84bc500b25be",
+   "size": 11328
+  },
+  "assets/sfx2/ratchet.mp3": {
+   "sha": "8d3a6b2181109403efa59c57a24664b83d8d0998c36e3959b0e92e908ef2b011",
+   "size": 3178
+  },
+  "assets/sfx2/register.mp3": {
+   "sha": "947cbe11d7f271a03803fa3245d599d6be2917b4e0a43dc1638c9e2d07ec558a",
+   "size": 13418
+  },
+  "assets/sfx2/scrape.mp3": {
+   "sha": "344469e6bffdfac8cc17bf7f4d52cbb216fb7862c7032514ea5e493f25bc19d4",
+   "size": 2760
+  },
+  "assets/sfx2/seeds.mp3": {
+   "sha": "80013df36c07add9b69f5b83321e3d3d12eb365d8e53f217ca67d836664422ef",
+   "size": 3387
+  },
+  "assets/sfx2/shop_bell.mp3": {
+   "sha": "a494c78226306e2dd04afa5d134804cda38f70a7a29a8f2b3ed43b67a73b9855",
+   "size": 18225
+  },
+  "assets/sfx2/sizzle.mp3": {
+   "sha": "18918f48f355857d99395d32651d135a3d85b0d55ca477418618c5edb65f2a94",
+   "size": 7776
+  },
+  "assets/sfx2/splash.mp3": {
+   "sha": "b8836965f04f22ba4bbfb123e080162b660785a5b93eefb76ef35569ca1dc07f",
+   "size": 5686
+  },
+  "assets/sfx2/squish.mp3": {
+   "sha": "a4765cae2faeae2fb56be1a274130774cb9feb1f02ecfaf904dfc420f6dc3e93",
+   "size": 2133
+  },
+  "assets/sfx2/star0.mp3": {
+   "sha": "9afaf4bd932623a2f34f5f4ec204261e64b87f6b54cc5b4f80dbc6782766548f",
+   "size": 15717
+  },
+  "assets/sfx2/star1.mp3": {
+   "sha": "8449e4d3a00cf3f8f4b1f1ab5161b6273b943ba4dff1636924dee3b283207e59",
+   "size": 15717
+  },
+  "assets/sfx2/star2.mp3": {
+   "sha": "313532df3f9cd0014b49a20329c4f223b5ddd146927f2ad308e6b31af7e43fdb",
+   "size": 15717
+  },
+  "assets/sfx2/thud.mp3": {
+   "sha": "dcac782c8f2e4e473e1604f66f7956d6e9303b66cc5dd8a4d003bc8004ec7156",
+   "size": 6104
+  },
+  "assets/sfx2/thud_heavy.mp3": {
+   "sha": "4a102003162ff123611410fdd9a24d0a8322aa187572892b0c752145b4fbbc45",
+   "size": 8194
+  },
+  "assets/sfx2/tin0.mp3": {
+   "sha": "f075181ebbda93b1b716e7bd0d4ee6fd083a025973daa6c1cff65e660ca3db10",
+   "size": 7776
+  },
+  "assets/sfx2/tin1.mp3": {
+   "sha": "829bde776c8692c8a5ec821ca2e97dd2c6d5bd494eec4550ff8ef4a383957630",
+   "size": 7776
+  },
+  "assets/sfx2/tin2.mp3": {
+   "sha": "253bdbaa29917906bb1801250d182580cad4874e179a4c832b0cb020409e65f0",
+   "size": 7776
+  },
+  "assets/sfx2/truck.mp3": {
+   "sha": "74cf239d30e6e8c549dc29b993e0437a7a56e0c1e8a208e3f576c779481368af",
+   "size": 25330
+  },
+  "assets/sfx2/turn.mp3": {
+   "sha": "2cb68a37e657b39316d4aea3924015ceba4e8cfdba102fb64cfaecef8eef12ff",
+   "size": 3805
+  },
+  "assets/sfx2/ui_pop.mp3": {
+   "sha": "140f78d90aee086f518258e4a86ee6e28aa66d7b0f585f2cede0eb7c7ffd149e",
+   "size": 1297
+  },
+  "assets/sfx2/ui_tap.mp3": {
+   "sha": "882d20199bb2261eccddee1eafa6645db53b50ca875601e8d13433803ee1cdbd",
+   "size": 2969
+  },
+  "assets/sfx2/ui_whoosh.mp3": {
+   "sha": "560b8d06c9a01b459e99a7db42a4eaf9f749ca7158fa4dc354f2bfbc4653e65d",
+   "size": 3596
+  },
+  "assets/sfx2/win.mp3": {
+   "sha": "51c12a8c95ad6d81211f177f9a5c92780310b74fb8ca64b3368f4174930baac0",
+   "size": 65325
+  },
+  "assets/ui/backrow.webp": {
+   "sha": "ccb4b800f4106a14204ace35fd1c3965da84892f73d7f43665451c4e12705b6f",
+   "size": 326988
+  },
+  "assets/ui/backrow2.webp": {
+   "sha": "5fcb1a12e4f0cd55c83f9cdef3e0292986ee5d82ef7e1116b5934ce771c9392e",
+   "size": 252672
+  },
+  "assets/ui/bc_cone.webp": {
+   "sha": "0a0929e8264d5a91323812e883e5096b180ab3b1abf0917e24dee9c8aefeaa81",
+   "size": 7230
+  },
+  "assets/ui/bc_lock.webp": {
+   "sha": "fb6b12b4b050047671c6c8e304d050eed2df645eb4af6a1310f63e2a1b7446dd",
+   "size": 4722
+  },
+  "assets/ui/bc_plaque.webp": {
+   "sha": "cbef77649d1ecc84c1c5c704bcc621c1eeb4c988e0f98ffb17bcb51244e5946d",
+   "size": 8774
+  },
+  "assets/ui/bc_sign.webp": {
+   "sha": "6c7c60d5438d33183115df1fd5e83f33df39c6468cf8eea8ca9524409bfddfbc",
+   "size": 8340
+  },
+  "assets/ui/bc_snow.webp": {
+   "sha": "3a16ee7df922be7c272eae9d959fa064e6ec8d80d6a61270dc5173d40ba6e4dd",
+   "size": 8836
+  },
+  "assets/ui/bg_hard.webp": {
+   "sha": "7b938383316fb5ec68fa8c1f206b998b76410f1afccac6109c550ef44fbd0e9e",
+   "size": 33354
+  },
+  "assets/ui/bg_win.webp": {
+   "sha": "f88d132b005062be69f594203d4c7176a8f45aaf345903139ee0334626eb5379",
+   "size": 31982
+  },
+  "assets/ui/bk_bag.webp": {
+   "sha": "9784f86f84ca1215a5e2099b6a01e52afc3fa2ee4075571f35b87aa1b4f81ad6",
+   "size": 6562
+  },
+  "assets/ui/bk_bag_new.webp": {
+   "sha": "5019816223312d7aa524a5b0389484f02bb7a8b9760a8f78913e31eb5f30acca",
+   "size": 12558
+  },
+  "assets/ui/bk_bagempty.webp": {
+   "sha": "e14a36838a6576327b2c34fa8eef21663f7b4c8d16a8fcfb5f89cdf83f7207c0",
+   "size": 6840
+  },
+  "assets/ui/bk_basket.webp": {
+   "sha": "18257ce25f3655f0d4ce75b6e5ae08ecfe71c50fc6762a21f3e39e94c06cf55b",
+   "size": 20614
+  },
+  "assets/ui/bk_basket_art.webp": {
+   "sha": "5863d09b59c5c613fa8d0a6ac75aff47dbb756e885d5253db1f3418bdc2fa401",
+   "size": 25168
+  },
+  "assets/ui/bk_basket_empty.webp": {
+   "sha": "673e15a9467695619d40ce09524a96dfa84e0063b265725b522d61116937ebb3",
+   "size": 14426
+  },
+  "assets/ui/bk_bg.webp": {
+   "sha": "ffe5a3846fcf3e91b7745e7301a90dd5d0d0c34caaa77dc1c4e8b2cb3fcf6bb2",
+   "size": 130720
+  },
+  "assets/ui/bk_bg_cafe.webp": {
+   "sha": "e8b3045168277a6137d702ba10b35b2258c315b0bb315571254caf697d7f102e",
+   "size": 121400
+  },
+  "assets/ui/bk_bg_fall.webp": {
+   "sha": "a3766e085cd47fe068aa3bb60019ca52bd61300e11ad97f552d0f71034c7f54f",
+   "size": 215306
+  },
+  "assets/ui/bk_bg_festival.webp": {
+   "sha": "d84fec64bdc9b879d2ce9f0e2f82295c95fec5e3252709f2d4a65350f85eb1ff",
+   "size": 134006
+  },
+  "assets/ui/bk_bg_market.webp": {
+   "sha": "01a581813d53f10ef4b9f0209b4ebbb7766da0cb9525667a967f3c04a24a7921",
+   "size": 83820
+  },
+  "assets/ui/bk_bg_night.webp": {
+   "sha": "4ab15769afd2ddf19a80e4e1b27829fc6b42311d5c7c569b60fb88edb71cd4b3",
+   "size": 194550
+  },
+  "assets/ui/bk_bg_summer.webp": {
+   "sha": "ac57b2b007969909d53b520f26f504e72b15b71132d6341c3830460e346d0fbd",
+   "size": 132678
+  },
+  "assets/ui/bk_bg_truck.webp": {
+   "sha": "07f798625406b31f80c81f5fede1b2be44df15d1e7079b8af7d076132dec5345",
+   "size": 111008
+  },
+  "assets/ui/bk_board.webp": {
+   "sha": "18e5d9005b669816c5d55535f93fbdccedd8c785e4a19cf67ac68f9508ccfa4c",
+   "size": 20364
+  },
+  "assets/ui/bk_boiled.webp": {
+   "sha": "a12faa43ab7f8844983133aee8d0a7a0b7d760922de27bd3895be660a5065085",
+   "size": 7658
+  },
+  "assets/ui/bk_burnt.webp": {
+   "sha": "68755dd5faf279921af09dcdc53df435193ff9c4b32dae8c5684ece9bc2ca095",
+   "size": 10922
+  },
+  "assets/ui/bk_butter.webp": {
+   "sha": "ef88912706df449f15080a43db80deb5b03852dacad5ce0b36a603c3ee1e4544",
+   "size": 11726
+  },
+  "assets/ui/bk_crate.webp": {
+   "sha": "019619efb40d1f65d81ad395bd87041578e1c70e30c8a142a2611ff1e922759b",
+   "size": 18146
+  },
+  "assets/ui/bk_dough.webp": {
+   "sha": "7137bc37a8d6f486e97938908970067bfb0feb11a4a9122a841d381b52705802",
+   "size": 6790
+  },
+  "assets/ui/bk_ev.webp": {
+   "sha": "5162258c47f7aec05958461c06b44735301532cee2e15419a869a6764cfc6a94",
+   "size": 16524
+  },
+  "assets/ui/bk_evraw.webp": {
+   "sha": "df36ae909e0ccc2f3e0155ffcf2350479085c1a1d97ed1df86fbf2234787a0c6",
+   "size": 14886
+  },
+  "assets/ui/bk_flour.webp": {
+   "sha": "873ec1d508fd17506d811327c80275e9c09f5a610264dabc5fc155c65ac17abc",
+   "size": 22200
+  },
+  "assets/ui/bk_flourspill.webp": {
+   "sha": "e19f30ff7d241a71fa8d01088bb94f645e57bb7233c28e7c8eb64714db1c1be9",
+   "size": 22904
+  },
+  "assets/ui/bk_frozen.webp": {
+   "sha": "5dea86b11ac59f36dd44493aaef0afa54235d08f2d85a5809a68c13d14da0a8b",
+   "size": 16494
+  },
+  "assets/ui/bk_half_cream.webp": {
+   "sha": "853000ebece1da0972f1387cd2b3e7ec4306a4b74b1c3166bd525f477f739d0b",
+   "size": 20104
+  },
+  "assets/ui/bk_half_salmon.webp": {
+   "sha": "9f9fe62df7625ff9c88173c557ead9125dd5e49a313f67076163beb75a52a4fe",
+   "size": 20660
+  },
+  "assets/ui/bk_jam.webp": {
+   "sha": "cffa48c3b9f556ef2237d3304e1398171bf6eb8df1a38bff781aa3e52ddc8f4d",
+   "size": 17534
+  },
+  "assets/ui/bk_oven.webp": {
+   "sha": "c14c305f9f2044027ca2b12d6262fa578a09ee5c832253bc44760331a495faf6",
+   "size": 29210
+  },
+  "assets/ui/bk_paddle.webp": {
+   "sha": "233e9ca1b16667cf7dadff06d709aed46d1c8099678f115fff4b35ebaa23832f",
+   "size": 7332
+  },
+  "assets/ui/bk_plain.webp": {
+   "sha": "63a986b5892de5305fa5d935c4b52bc8fd0bbb159f914d2103761573bcde4e79",
+   "size": 15836
+  },
+  "assets/ui/bk_pop.webp": {
+   "sha": "8c4137d07462ff916a2513c1d23498e67a4620a4bbd67ec0f2fc6b6f2e41c6e2",
+   "size": 16154
+  },
+  "assets/ui/bk_popraw.webp": {
+   "sha": "d00655e900971778861e08deea91820b17b5beb2bd6d7e5ef9b9614a6e5fc71e",
+   "size": 15688
+  },
+  "assets/ui/bk_pot.webp": {
+   "sha": "a5938116635dd9b1ad980169dc68fa78ae727b3a4ac92cec1a5c89fd35623be3",
+   "size": 20086
+  },
+  "assets/ui/bk_raisin.webp": {
+   "sha": "ab6bb54446dbf6dd0e2828fa845fedcbe7287da1997650d8cbc85e177a882bcf",
+   "size": 20454
+  },
+  "assets/ui/bk_ring.webp": {
+   "sha": "4941534c18254535aebca56c6ad8c38d24909df027bc1566799a906ba27cbb10",
+   "size": 7790
+  },
+  "assets/ui/bk_ses.webp": {
+   "sha": "05cd827a3b6922a9c871896cbd0036078ec586316b5cf2e60a2b2e77bb69ee88",
+   "size": 15240
+  },
+  "assets/ui/bk_sesraw.webp": {
+   "sha": "cb87cb75aba94eadef17fb1ac6c4f12e89d90dc1fd21ad65f09eab4bb463235e",
+   "size": 12432
+  },
+  "assets/ui/bk_tray.webp": {
+   "sha": "a2f29b1e24309fcbed288ceba06ccb07f6cdf9bd7a77de06c895a593d44e59f9",
+   "size": 56914
+  },
+  "assets/ui/bk_trayev.webp": {
+   "sha": "e2d0a3bf5cd302a99bbd3f81edbd56e1486da8c2f56e6789b483af3cc82ac00b",
+   "size": 25182
+  },
+  "assets/ui/bk_traypop.webp": {
+   "sha": "5cf9c7eeab226f9f557b2eb17ef690b1d33b60456792a6b9624497f792cd72b4",
+   "size": 24358
+  },
+  "assets/ui/bk_trayses.webp": {
+   "sha": "350318042567a6700c4db83b5110fd36890c5f3816346688d2eee10396fd9101",
+   "size": 22484
+  },
+  "assets/ui/bk_tub_cream.webp": {
+   "sha": "8b1a9afb33c049fcc48d372860081d94a64db423c5b45bbe334bb15881982d0f",
+   "size": 15468
+  },
+  "assets/ui/bk_tub_salmon.webp": {
+   "sha": "cceed5447aa33bbc36b0d76b45099b5d83c5c048b7e39da43f593e3daf61d9f7",
+   "size": 15710
+  },
+  "assets/ui/bk_tubempty.webp": {
+   "sha": "ab785d4eadf5c0dec297e658bcd9168b9f1686a84ba4b8f6e09e7c9f9e35ee3c",
+   "size": 19838
+  },
+  "assets/ui/bo_allstop.webp": {
+   "sha": "d3a83bc3f16541107480ea5c37f8f77749ce57fbc6ebe92a144773c5fcfb5712",
+   "size": 5924
+  },
+  "assets/ui/bo_blade.webp": {
+   "sha": "c7bf7e8c53fdfa2969ccfc78b7f606f7fab37ffff05f3eb18ea3d2823b0759dc",
+   "size": 6290
+  },
+  "assets/ui/bo_bubble.webp": {
+   "sha": "4e7c53b44a996a7a6ef16dd0dd4f71ca8425bc7119bef80023ac4e06d5894ecd",
+   "size": 5784
+  },
+  "assets/ui/bo_busmagnet.webp": {
+   "sha": "d95a82f1a02b821687bd134bed2eeb4cf129f98d3310fab95821a36189571438",
+   "size": 4668
+  },
+  "assets/ui/bo_coffee.webp": {
+   "sha": "8b39cf22b75bebc48314dee274e30c59e6692340aaee76725e7d97810da38fab",
+   "size": 5290
+  },
+  "assets/ui/bo_hat.webp": {
+   "sha": "d574edaa0bb727639fd6145bb7c24c01f1f9bde2cbb8a0db84405bde882a4067",
+   "size": 5280
+  },
+  "assets/ui/bo_hint.webp": {
+   "sha": "55ba1e5dc6b00a6dff4a8d6550f6988e9d4c45044fcd3fd4ac702f628109dfd7",
+   "size": 3836
+  },
+  "assets/ui/bo_magnet.webp": {
+   "sha": "6d0d7cc90ea36767617c8d2bedc3da584c261aa6000a7d96f9cb61a9fbbf7747",
+   "size": 5874
+  },
+  "assets/ui/bo_mitt.webp": {
+   "sha": "59b3e99f0c8e96c98dda49e220e13c80fc1f39da25ac75f46865acf17d955a61",
+   "size": 5540
+  },
+  "assets/ui/bo_officer.webp": {
+   "sha": "d1c19a90312b36a60723387643e17b641e6642ce73133ec16f481adfa770acd6",
+   "size": 6764
+  },
+  "assets/ui/bo_pin.webp": {
+   "sha": "54b5f9370a09fd52f663c63e0903913caccabf5868f35c324efd84b8044ed50d",
+   "size": 3256
+  },
+  "assets/ui/bo_plowtow.webp": {
+   "sha": "adca030073c454ab885cf87a7bc1b5d058405a8c93bf6772d9cce97bb7ee3350",
+   "size": 5236
+  },
+  "assets/ui/bo_restart.webp": {
+   "sha": "a428057862854af93f161d206e1c9d8e35aff53f59cb9301b57071562e85055d",
+   "size": 6696
+  },
+  "assets/ui/bo_salt.webp": {
+   "sha": "7a734949d608907167eee7906943dd31209d110e33b631e0f841ca6934f8d735",
+   "size": 6236
+  },
+  "assets/ui/bo_shuffle.webp": {
+   "sha": "2727644cb944c723bdcc1f255e6de9c2bfb12e3137bea48f1ef750c4e70adf68",
+   "size": 7094
+  },
+  "assets/ui/bo_slowmo.webp": {
+   "sha": "2c0182fce096d061390f4cb2c0a03c7c0033fbbe0b1f78b480ecc85e7284c3f0",
+   "size": 7886
+  },
+  "assets/ui/bo_stop.webp": {
+   "sha": "72160e03c0f6f6a64f0dfbcf93a33a2a09da76f9927deba5080f6771b353d987",
+   "size": 3364
+  },
+  "assets/ui/bo_tape.webp": {
+   "sha": "723f61ab812c7df121c24c40b8248683e090db0747792a616b996f511a1587d8",
+   "size": 7062
+  },
+  "assets/ui/bo_tow.webp": {
+   "sha": "8a2c7a94ada1b189b791e2b299bdf5e26ee3b13425a9b98bcf15c3321e5217ca",
+   "size": 7620
+  },
+  "assets/ui/bo_undo.webp": {
+   "sha": "75a760f2181a3e8786cc07bdc89f32f1fbf5b1599205e450c13bad95eac2d124",
+   "size": 5404
+  },
+  "assets/ui/bo_zoom.webp": {
+   "sha": "176fddd63d16200d28e6cb8688b55e7497b376e38dd4c05526b5b1595c183fb4",
+   "size": 5158
+  },
+  "assets/ui/bs_barrier.webp": {
+   "sha": "0c89e0b80e5204d5171e4acbcaa6a17a3669cc37d66a6cf63aafaab7dc50fa8d",
+   "size": 13812
+  },
+  "assets/ui/bs_ice.webp": {
+   "sha": "bc2a28069b376432e2f56c05d3ebc9e1484830a17360d3145a98bc7efd13261a",
+   "size": 14676
+  },
+  "assets/ui/bs_key.webp": {
+   "sha": "066819c4983c2ce79cca73c5ae0c3040333c53e72d96953ddc3bbfafb9d09f01",
+   "size": 16074
+  },
+  "assets/ui/bs_lock.webp": {
+   "sha": "c38cf1fdeccf00447bf9e7494a6662bca1849eddfa61d341eccfc462c80f5bb7",
+   "size": 5730
+  },
+  "assets/ui/bs_lockcar.webp": {
+   "sha": "c8f4e9da695160ba9199835549ad5ac8ed4ca5d02f9b6495de287193d990bf98",
+   "size": 16682
+  },
+  "assets/ui/bs_sleepcar.webp": {
+   "sha": "a7e7f692305e28c4a8904c2d966ff501a0947f3a9846330456d276bc9caf30ad",
+   "size": 15216
+  },
+  "assets/ui/bs_zz.webp": {
+   "sha": "82ceb18c0fa6ec99ef2f526da147425627da5ec8ed0508122c8d75d607e37fbc",
+   "size": 4948
+  },
+  "assets/ui/bt_coral.webp": {
+   "sha": "ff666ed14ad99b4e2aa9218de1404a3fd1042d89a38e0d8770580eb2f41ae8f7",
+   "size": 15614
+  },
+  "assets/ui/bt_lilac.webp": {
+   "sha": "ac0a8a98eb183e296f01ceba3df0b1d502fa96df056ff806cf764ed112005d7b",
+   "size": 14852
+  },
+  "assets/ui/bt_mint.webp": {
+   "sha": "4fe2bb3f7b915ba077b645362af07226393b1a90140c1df0eed3e1949ead5dc7",
+   "size": 14796
+  },
+  "assets/ui/bt_stars.webp": {
+   "sha": "4575aa5b7c1de0f802eb6c323236672502cb9534434cdd901bcc05674bc4f17d",
+   "size": 15658
+  },
+  "assets/ui/bt_stone.webp": {
+   "sha": "c5210132ed9f1a965ff31a9c0068919cd8577b5c26cb457df01530460f4ce74e",
+   "size": 17038
+  },
+  "assets/ui/bt_tag.webp": {
+   "sha": "28146cfb0e06ef87f1b7c09e4b03096de5185921aa373f6934eb0cc21299afaa",
+   "size": 9316
+  },
+  "assets/ui/bt_yellow.webp": {
+   "sha": "f3389c334cd550761812d5da12604ce1ece24d234bde2067d77b77b4ef6c4e8b",
+   "size": 14380
+  },
+  "assets/ui/btn_blue.webp": {
+   "sha": "1fdf88acfb7fe2d080748cd568436d578ef50024e65654a1c625134dd063665d",
+   "size": 9896
+  },
+  "assets/ui/btn_coral.webp": {
+   "sha": "8b8191e4b3f76ad8d9063da6f77fa002a4f6511dffcd70037d8232727e94b582",
+   "size": 10184
+  },
+  "assets/ui/btn_crown.webp": {
+   "sha": "668ee4f4fc8ff80fbeba9979e86b7eb3aa6b017f84be1e6e5725dce25d7dd2d7",
+   "size": 12878
+  },
+  "assets/ui/btn_gold.webp": {
+   "sha": "0d29ad3d80bada39bac37e76201514f7c845012c6599c59402735feb96285cf2",
+   "size": 9700
+  },
+  "assets/ui/btn_purple.webp": {
+   "sha": "297d01e7177814e1d755346f3bb1f4990b538abfd0f47b2ec37ab32b1c07effd",
+   "size": 12114
+  },
+  "assets/ui/btn_stone.webp": {
+   "sha": "3b21232a97fbf03fd0c8a09594eb4200fa307f2911cb6dc082c0c03cf8525a03",
+   "size": 16394
+  },
+  "assets/ui/busback.webp": {
+   "sha": "8fb6f77e7742e52101388f20371675f4fe52c1fc0b7b7e79bfe526e7ee760980",
+   "size": 56302
+  },
+  "assets/ui/busside.webp": {
+   "sha": "074e453030bc638664a7beb6bc8365346e167afb50d1c18ef1a805696a7b9c5e",
+   "size": 48892
+  },
+  "assets/ui/cars.webp": {
+   "sha": "62b8a43381198a7da7a15e292c47d1446fb96491e46273ec61a5e5045fe90a6f",
+   "size": 34970
+  },
+  "assets/ui/cl_disc.webp": {
+   "sha": "a23586e86de107816cde5af0d4ccb1be4bda8fc8012c476a792a09633c8b17b8",
+   "size": 9910
+  },
+  "assets/ui/cl_pill.webp": {
+   "sha": "aa5275d70a2114dc2c074a72859f012db7404491d9b25c47b026a893f656c5c4",
+   "size": 12816
+  },
+  "assets/ui/cl_pin.webp": {
+   "sha": "e861e88ac7c10c96fc289df9218ee1bd1c2f21ebc54cce876e318f88dccf7df1",
+   "size": 11108
+  },
+  "assets/ui/cl_pin_orange.webp": {
+   "sha": "3b8efb45198f526030ea478761dd1b7a79bdebe894e2dd3a2c83141795d96559",
+   "size": 4382
+  },
+  "assets/ui/day_coins_1.webp": {
+   "sha": "707006ce78f78494cac19180a6aa7b2602cea1b3dbf20ea62cae62c025c20ef7",
+   "size": 12284
+  },
+  "assets/ui/day_coins_2.webp": {
+   "sha": "d0c920ef29139bc282eae19e50efbd5daaef0d08399dd0aa915edf7fe188a99d",
+   "size": 14378
+  },
+  "assets/ui/day_coins_3.webp": {
+   "sha": "c139504ef0ba436419b229fca54102e4350da15d1bcdcd5be588ccebf314867f",
+   "size": 15080
+  },
+  "assets/ui/deco_fall.webp": {
+   "sha": "0109f69854d52a6f3e47f2da3b8e0e7cfcd2f8f508db593a4662fd352d0ae7ed",
+   "size": 16252
+  },
+  "assets/ui/deco_spring.webp": {
+   "sha": "74a0a7c5dd6702e81e063c9ccf529f0789274f7d4ee67a79ab1e6fa211eec526",
+   "size": 18706
+  },
+  "assets/ui/deco_summer.webp": {
+   "sha": "3abb0c2277195763b47e8af4c5abc57568cceaeacf208633da71d5f540801f29",
+   "size": 19468
+  },
+  "assets/ui/deco_winter.webp": {
+   "sha": "b75f1812c4184d56300f8c98d9523d40d207c2ba2783c6251ea897fcdc6d2144",
+   "size": 22286
+  },
+  "assets/ui/dp_apples.webp": {
+   "sha": "d776b13c2e01f4dd1e772407e1475f8ead134c53def7d70e56a65caac30f0401",
+   "size": 12228
+  },
+  "assets/ui/dp_bananas.webp": {
+   "sha": "579610433ee1684ff7dd665a37d8ee875aba35347fc1f8f1357d90ee93d4bacf",
+   "size": 9836
+  },
+  "assets/ui/dp_batt.webp": {
+   "sha": "999c74e6ff9f346992f3c68782c21315856c6300df79b2af79a3b4c2deb0ac86",
+   "size": 9658
+  },
+  "assets/ui/dp_bell.webp": {
+   "sha": "8bf3a421e1a79489a1815ab7564c4fd530b63f2022608f3466e9c4898c2ca14f",
+   "size": 6046
+  },
+  "assets/ui/dp_bg.webp": {
+   "sha": "e155ff39c90d1409840a90f62c67d6cd976ac5242c9bbdc7a89afbe762fb601f",
+   "size": 113812
+  },
+  "assets/ui/dp_bg_chinatown.webp": {
+   "sha": "b8488f3ac39403acf1aa1c8743bde3bd151f9f2a402b36f04f6d50c0342913e7",
+   "size": 117548
+  },
+  "assets/ui/dp_bg_italy.webp": {
+   "sha": "4de1ef9be6f62987e9114cba37645e7fe52dec6d2656b36b8ba2439cf7f27f82",
+   "size": 128342
+  },
+  "assets/ui/dp_bg_mileend.webp": {
+   "sha": "17c30dd3301b4687537e638b797de6e38c339bbf869e48947cd3e17348cb2fc7",
+   "size": 188798
+  },
+  "assets/ui/dp_bg_night.webp": {
+   "sha": "366733b3e9006cfc74dc6d3eeb6926d1a8602894c5c609746430f366c1dd16b3",
+   "size": 92228
+  },
+  "assets/ui/dp_bg_oldmtl.webp": {
+   "sha": "3e001b60f900afaf01e21a73c2e23b7cbc0441e724eca0c5056feeef6eb946bc",
+   "size": 213560
+  },
+  "assets/ui/dp_bg_plateau.webp": {
+   "sha": "a805ce181b72b8315e881ae6f8b1052fa52c6958b49e39c1c46cc466df3b9205",
+   "size": 205064
+  },
+  "assets/ui/dp_bg_storm.webp": {
+   "sha": "6b87caa34bed64976a1549eae134bf81bea3546903d6105dd8a67bdfe4badf0f",
+   "size": 108864
+  },
+  "assets/ui/dp_box.webp": {
+   "sha": "4f1c914dbc17db6672e5f82d956524828d3670483e25dd78cb2bba26771580c3",
+   "size": 9072
+  },
+  "assets/ui/dp_boxopen.webp": {
+   "sha": "0a948985433488e69d3af6c90a01bed937e637b6b4cf870a9f93577eb7bb9c6a",
+   "size": 7950
+  },
+  "assets/ui/dp_bread.webp": {
+   "sha": "411fe6ad58e7b94e56b448f8fbf3912666aa1982a1fcaeacccd8d550e1d0c84e",
+   "size": 9244
+  },
+  "assets/ui/dp_bulb.webp": {
+   "sha": "12b6812acc7f3480a2fad207f93f7dbf5fa7f0f8d8954df6ab49d597652435d0",
+   "size": 7736
+  },
+  "assets/ui/dp_cake.webp": {
+   "sha": "052f5b41c9a4922758447f4234deeef0f6b578d41c51baea2438bb83e91d43a4",
+   "size": 13140
+  },
+  "assets/ui/dp_candle.webp": {
+   "sha": "22fca4e40dc19fccdf7ffadf08a5ebef894664b6c391f4d80aa19fc827b441cb",
+   "size": 9218
+  },
+  "assets/ui/dp_cards.webp": {
+   "sha": "8d2825c6a3d3777ef6facb03da943ef051760e09e8eaab22063d3275bd4b5dae",
+   "size": 7534
+  },
+  "assets/ui/dp_catfood.webp": {
+   "sha": "319dbb2decf27596446be703039474f692b8c7ceceef62a33626b6a484c7a2f8",
+   "size": 10918
+  },
+  "assets/ui/dp_cereal.webp": {
+   "sha": "4df2d41d1aaeecfef7098990c615acd72582310cd54e486b4bd84732ef9e6cc1",
+   "size": 8942
+  },
+  "assets/ui/dp_cheese.webp": {
+   "sha": "dec8cd9864ab7cd366e49769ae840d1cdc13985c58e557e207cfba23d66e04dd",
+   "size": 9404
+  },
+  "assets/ui/dp_cocoa.webp": {
+   "sha": "a0901b746e7380b4ed1c59fb51613a33f6a2db684c646ae61f9ec2f72e879cbe",
+   "size": 10338
+  },
+  "assets/ui/dp_coffee.webp": {
+   "sha": "5b7fc4c7fd8f3eff856c8d9fd8f78041e7b560f730423a8228f6d38eebec96e2",
+   "size": 9746
+  },
+  "assets/ui/dp_cookies.webp": {
+   "sha": "269bf782d78918e5ca4205470c519e41d528aed5c0302dac8027009fb2730421",
+   "size": 17034
+  },
+  "assets/ui/dp_curds.webp": {
+   "sha": "1e56aa1a71992bc6754532cc3a191851354cbbe2ef20fc72d947211b85e8bb18",
+   "size": 12500
+  },
+  "assets/ui/dp_dogbone.webp": {
+   "sha": "beaa9be5a9b1c10727d8c9c2af60ee9c84ad1a0926e0d098034961ce638debfa",
+   "size": 9574
+  },
+  "assets/ui/dp_eggs.webp": {
+   "sha": "1bb9cf135325d4a415195891f2d7b702abef916d2aed93ad31c051bb3978be08",
+   "size": 12582
+  },
+  "assets/ui/dp_flowers.webp": {
+   "sha": "473cef0aa39e6f65fea7377f30db09964e52de3b8b3d38ab00415e21f4cf35e1",
+   "size": 14050
+  },
+  "assets/ui/dp_hockeytape.webp": {
+   "sha": "f1d3ab4f665380de26daf7eb5a55fb65b8e84a93451fa44ff88927642d93bcda",
+   "size": 12716
+  },
+  "assets/ui/dp_honey.webp": {
+   "sha": "aa67b5c14494d9d981532ec575a50ad20180a83b347de1dc109ccf61eae2cfab",
+   "size": 11972
+  },
+  "assets/ui/dp_icebag.webp": {
+   "sha": "e5890d51836726b2cd6af0fda071c7d6154d3b73ba3f274c49d372558546ce66",
+   "size": 12068
+  },
+  "assets/ui/dp_icecream.webp": {
+   "sha": "67d7233e51fe0da54dce3f1be5bb118204ea443b918e510ddf17cd6b2af6588c",
+   "size": 9768
+  },
+  "assets/ui/dp_jam.webp": {
+   "sha": "8aa63e8285c879f353abb706da39e562ac3caea03e9763fa9cb63ae4a3c7d102",
+   "size": 13412
+  },
+  "assets/ui/dp_lemonade.webp": {
+   "sha": "3d0625d2afe4a398db83d5ab85c8a080d0c6f2ada662561f3f159a85a23ccd6d",
+   "size": 8494
+  },
+  "assets/ui/dp_milk.webp": {
+   "sha": "88ef29d04e1bb930915e85657a023e24a2d3e813229ef9c19836e611f752a278",
+   "size": 8740
+  },
+  "assets/ui/dp_milkbag.webp": {
+   "sha": "c4897f0e3e63633b24b82910507697b7db1e7e715e224b60f2cc23ec30c8e8be",
+   "size": 10692
+  },
+  "assets/ui/dp_mittens.webp": {
+   "sha": "6bcfc98ebc7ec5d1bc4c5d988e9d6db77924e541fa3979c3174e802bdebebd55",
+   "size": 13580
+  },
+  "assets/ui/dp_pickles.webp": {
+   "sha": "40ef1bea4becb0b36c996c942773456ff06f9710ca0e7474d66b0129f0eef5df",
+   "size": 11334
+  },
+  "assets/ui/dp_plant.webp": {
+   "sha": "1f4507cf83badb7fd6847c989b2c6e33578c91d948a5273bae8b53f32da69b64",
+   "size": 14468
+  },
+  "assets/ui/dp_popsicle.webp": {
+   "sha": "5ab4dfc70780751fbe1c1f0cf83d326296c4f1c1eda1eb8d3e02370490c07630",
+   "size": 8756
+  },
+  "assets/ui/dp_poutine.webp": {
+   "sha": "ac3a04d6ab47519a57d490edd89ddf9b58e6f664f126b9ce74dd59a6daeefc94",
+   "size": 14248
+  },
+  "assets/ui/dp_register.webp": {
+   "sha": "f2d61429790a10e9329af7d9f43418c96f89edc4aabf81bb35e660a16ede3147",
+   "size": 15018
+  },
+  "assets/ui/dp_scraper.webp": {
+   "sha": "9c8261a107c0b4ca4e381dbe406ea33e1f07f6f401b128da5960e692e8f80b61",
+   "size": 9592
+  },
+  "assets/ui/dp_soup.webp": {
+   "sha": "b488b0cb1998a288727b5f137bf8616bceb1b8c5a11160e3ecea01663b818e78",
+   "size": 10152
+  },
+  "assets/ui/dp_sponge.webp": {
+   "sha": "6bbfff128b40cdb540528450f78e7d4b9aeb48c5d48bca86b0c9a06c17e997ca",
+   "size": 13442
+  },
+  "assets/ui/dp_sunglasses.webp": {
+   "sha": "0e997ea2d8ad0c8082d9f58ee02ee81d13bae4202d81d90f91b2bd2015a11a43",
+   "size": 9766
+  },
+  "assets/ui/dp_sunscreen.webp": {
+   "sha": "8e0d9d8b7e35123b673f15e4bcca02f5115d4b54ffb8d06ae5733538db7651d1",
+   "size": 7760
+  },
+  "assets/ui/dp_syruptin.webp": {
+   "sha": "8bd4286c925a027cde9a46fbaca3a0596298bf7a4775dd5093f4ef5534b429c1",
+   "size": 11620
+  },
+  "assets/ui/dp_tile.webp": {
+   "sha": "30e67703988fa6e9e4238e9fb0d0623f1a9e58f83c0d2212942f25b44f881f1f",
+   "size": 4686
+  },
+  "assets/ui/dp_toothpaste.webp": {
+   "sha": "b4e035cfe16373cd95417ca2a6d8c38038c7d782b1d46c56eab3edcf5a8a365b",
+   "size": 9006
+  },
+  "assets/ui/dp_toque.webp": {
+   "sha": "5a952820d9654fc227b5513c4eff91fe26a4df64c5a34098a2c507bd8faf5d70",
+   "size": 17246
+  },
+  "assets/ui/dp_toycar.webp": {
+   "sha": "933d4ca2447db69e941d7386f0f317b95c36acfacdf9dccb1fe63c565ce43164",
+   "size": 10920
+  },
+  "assets/ui/dp_tp.webp": {
+   "sha": "fc806a246902642992c71ca135c3aca34e1b1da318359f2423136e1af89a4e92",
+   "size": 11648
+  },
+  "assets/ui/dp_tray.webp": {
+   "sha": "dc986833b7654c6bdd339daeec105991566f19da41c985465ec1e311163d14e0",
+   "size": 10816
+  },
+  "assets/ui/dp_umbrella.webp": {
+   "sha": "2592334fed0bac38037d2853753a93b6d62c030ece68970d68f382141954fe13",
+   "size": 12262
+  },
+  "assets/ui/ev_apple.webp": {
+   "sha": "7a1627129c11e3839773a048559980c459b9d330153d3973b993f56bafbd804c",
+   "size": 9476
+  },
+  "assets/ui/ev_bn_fire.webp": {
+   "sha": "924bd63a94e63831290a9c73d24cd1c0d9ce7ffd61cc76489aaee6b3275b7891",
+   "size": 85174
+  },
+  "assets/ui/ev_bn_maple.webp": {
+   "sha": "d56a4f8545bf50e3ec8fa65eb25b16ee7dded8fd26584972580eee2b80ddbf9b",
+   "size": 105140
+  },
+  "assets/ui/ev_bn_market.webp": {
+   "sha": "a7548b6a0b78ba2030c40eac4a5f1602ffbbf5d6d14ae5e8bc551ca573914271",
+   "size": 81540
+  },
+  "assets/ui/ev_bn_snow.webp": {
+   "sha": "77a0354c36fbbb04e280ce6775ec33571545b639cc0b4faefee813550dd5dd66",
+   "size": 63728
+  },
+  "assets/ui/ev_fire.webp": {
+   "sha": "5b2533254ef55a506a82ad8168313a4d50ac9dc5765ac8b74a5b60014ffe73d7",
+   "size": 11712
+  },
+  "assets/ui/ev_maple.webp": {
+   "sha": "18b18887ab929b21012fcb6dbf749787e9ec9425d4879d8786247af4a2b10671",
+   "size": 11332
+  },
+  "assets/ui/ev_snow.webp": {
+   "sha": "c4164ff900c5d5102748ffb3eb831f39e54c9fc24bf82b36bac1a08ac2a0a4ae",
+   "size": 12428
+  },
+  "assets/ui/fd_awn0.webp": {
+   "sha": "cb65a064f481b607686fadf7d619da926b62e57381d9b5c9311767d7653f692e",
+   "size": 10764
+  },
+  "assets/ui/fd_awn1.webp": {
+   "sha": "872a86f5bacf0c8f9211be14426b4fc33618f7b9e3f198cab6d167b0f23c6b85",
+   "size": 10308
+  },
+  "assets/ui/fd_awn2.webp": {
+   "sha": "a0914606c89e800f94833ab4d59828491f070e709ad9be429ec48045ccf695ee",
+   "size": 10722
+  },
+  "assets/ui/fd_awn3.webp": {
+   "sha": "975c61d00ceae0ea27bd68b61807f6b395f75555d23dd95a7481d343a151d7c3",
+   "size": 10448
+  },
+  "assets/ui/fd_bench.webp": {
+   "sha": "77d6e08c07eb88ee89fc6a59a125d079b4e645a5131c4969f4e0fcac324de9f9",
+   "size": 12316
+  },
+  "assets/ui/fd_bg_s.webp": {
+   "sha": "a4d213bd4f9749f05bb6603835155d5bae7c7ad27eeaf754c477e9d98bdc6f6c",
+   "size": 45252
+  },
+  "assets/ui/fd_bg_w.webp": {
+   "sha": "394027cf5181834948390998cbca36aeb1e5f7ecb8f9dbfd49762c2b34d40459",
+   "size": 66188
+  },
+  "assets/ui/fd_bike.webp": {
+   "sha": "347117d53034b2e1782722ccef76408b4508dd5db2bca9f405c225402d3fd580",
+   "size": 28704
+  },
+  "assets/ui/fd_bin.webp": {
+   "sha": "5ade7b9b7e54452362b17c4d922ca58c28a95f297d909b562c29288e959f6c0b",
+   "size": 7372
+  },
+  "assets/ui/fd_car0.webp": {
+   "sha": "083cbd8ce2a342bf7b0f71890ed823c686a0c8d4fdaca8df9796c4b114730360",
+   "size": 14000
+  },
+  "assets/ui/fd_car1.webp": {
+   "sha": "f92f2ec1bfef5ee63ecff1029a618b4009a4752171fa8bbc7ee2cde4f7fa6fdb",
+   "size": 14072
+  },
+  "assets/ui/fd_car2.webp": {
+   "sha": "6f732a506ff49ff4d63b8f6e9719d0fda19a6d5fc60ef3528508c4876c75440b",
+   "size": 12210
+  },
+  "assets/ui/fd_car3.webp": {
+   "sha": "3f4b0adc310b6401ee5afa90f01c4c30c02e284a704f92c5581157f0b8209083",
+   "size": 12516
+  },
+  "assets/ui/fd_car4.webp": {
+   "sha": "98c0f96a4f035cd18d3eecba5022ca9d69cdd06c9d8ebc04c4c48bb01a19d419",
+   "size": 12172
+  },
+  "assets/ui/fd_car5.webp": {
+   "sha": "11a7163a8a4cc8bfac29ec1c19dad16271413b1ac045c234edf003d75817008e",
+   "size": 14268
+  },
+  "assets/ui/fd_cat.webp": {
+   "sha": "1f628c4681d189edc8cb8f47c1d1814bc4fb118aaed4741d370c85f5e15a6143",
+   "size": 7822
+  },
+  "assets/ui/fd_dish.webp": {
+   "sha": "0bca5f071ca454fe33fe4f6d7de1df5d3a1ec37af5ca498cb22c79c6662a1156",
+   "size": 4114
+  },
+  "assets/ui/fd_dog.webp": {
+   "sha": "6b5525c31114f8f18045cdf412d2a079c90d4bc4c63f79122388963aed905b5e",
+   "size": 9892
+  },
+  "assets/ui/fd_door.webp": {
+   "sha": "8bb4a5e173bef034b4f1a5e0e977706bf17c3704e4e2467191ddb8250d441739",
+   "size": 2324
+  },
+  "assets/ui/fd_fbox0.webp": {
+   "sha": "9f7bcacd08f7b7147429a846ce46e8b456ba08475b8072e29f09aea4443c7715",
+   "size": 12734
+  },
+  "assets/ui/fd_fbox1.webp": {
+   "sha": "4c2749283de4e19a31c8ce07fb78682b77455a7990dae72ac8069a56e20bdb65",
+   "size": 14524
+  },
+  "assets/ui/fd_house0.webp": {
+   "sha": "c42116331c3f19b06aa63dce545fbb6756ef442897d245d9edbd8a584ac33da9",
+   "size": 40720
+  },
+  "assets/ui/fd_house1.webp": {
+   "sha": "80090f9bfc3160371147c70be133e04ec760ff6ee29216e9615eeb409267e1d5",
+   "size": 31958
+  },
+  "assets/ui/fd_house2.webp": {
+   "sha": "8fab937aec94d4cdb85c1cf4e10b10ed3a370d36124901140eae50812908ee51",
+   "size": 36780
+  },
+  "assets/ui/fd_house3.webp": {
+   "sha": "b4544b832149169954d29b674cc04fac74a2953dea6071c6ef3edc0b8529091f",
+   "size": 29484
+  },
+  "assets/ui/fd_hydrant.webp": {
+   "sha": "5367d0c11cefe33fc64f2d8457d81f64aff83ea878bff1ef7ecf20c27cae22eb",
+   "size": 8662
+  },
+  "assets/ui/fd_lamp.webp": {
+   "sha": "c9c60e9fc34a036dcd4a99cf612eca5e6a09a8e8fff0b2f3a176a1735fd88f35",
+   "size": 4854
+  },
+  "assets/ui/fd_mailbox.webp": {
+   "sha": "d27d150b0b1de6d2e17d9d74612f46e6ef44b1eea48a90bb90d9f2ee04286e5c",
+   "size": 6008
+  },
+  "assets/ui/fd_meter.webp": {
+   "sha": "ca5d981aefb613e5e0933c818c6d0b838596d986d09471eab83c6eb7aaf661a2",
+   "size": 4078
+  },
+  "assets/ui/fd_news.webp": {
+   "sha": "0878a23f1b029c26f1ab6e2abe1e3b7a7491acc74d3e37d41f97449453603a5c",
+   "size": 6072
+  },
+  "assets/ui/fd_p0.webp": {
+   "sha": "f2477a75cb64f4a36b977695f9b7dc34ec691f0cfbdf116ba1dd5d4c2337e62d",
+   "size": 13606
+  },
+  "assets/ui/fd_p1.webp": {
+   "sha": "b580f0a9565c530610db0f9500dcbc84a8c7f27454a4302df9d4017629d49979",
+   "size": 12152
+  },
+  "assets/ui/fd_p2.webp": {
+   "sha": "3a062f39dbd6b2d38df643fd3a554a93a094a3eade2b077463404cf94a64860b",
+   "size": 13546
+  },
+  "assets/ui/fd_p3.webp": {
+   "sha": "25d0e448da0d3d7f283b7138934177554ce2e58ff47c9ab8ea1d2594e3eb01f3",
+   "size": 12552
+  },
+  "assets/ui/fd_p4.webp": {
+   "sha": "ef0ced8e8c26a52b21fa4d19db90a15f42049023541ed8b936ac84a347db9f0c",
+   "size": 18338
+  },
+  "assets/ui/fd_p5.webp": {
+   "sha": "bfb7247b87ad4378e8fe6c7805a87ba0a8e59a931d8c9ac8cc8578dfabb90944",
+   "size": 20126
+  },
+  "assets/ui/fd_p6.webp": {
+   "sha": "f7cd9f4cc00ac38e1e57e478c807d0f8ee003cf5cc848301d27de6eeb74150d3",
+   "size": 13452
+  },
+  "assets/ui/fd_p7.webp": {
+   "sha": "faeb5fe8f946785f88325435aa7eb59dfe55540ef5abb69dc62633fde3a6a159",
+   "size": 14188
+  },
+  "assets/ui/fd_pigeon.webp": {
+   "sha": "4b69fb8bfc00abaf40971541570f01d1d370607dc3999f60433c1f4d3d420026",
+   "size": 7048
+  },
+  "assets/ui/fd_pine.webp": {
+   "sha": "c1f2c30106a0887326e5f1e876ae3b3ca8060c6630c785eb6ad8cab0f1049e2d",
+   "size": 12926
+  },
+  "assets/ui/fd_pine_snow.webp": {
+   "sha": "7950dc89b4e6fdd420f465ff80faa4f1020e048665abf678ae893492373e7c1d",
+   "size": 12592
+  },
+  "assets/ui/fd_planter.webp": {
+   "sha": "39a2fa3c8ea9e2a500758c2acaf574ffc1899b962fd4da7d2e33312d50fd38d6",
+   "size": 13844
+  },
+  "assets/ui/fd_pumpkins.webp": {
+   "sha": "a8953b436f198872faa93a6abdd8e7f36a8ed1f70902685eb83724d97c2dcdd9",
+   "size": 9630
+  },
+  "assets/ui/fd_rbin.webp": {
+   "sha": "0d8db6026d4f8019108df024ef1aca01b9534218b35ca41deb748d7fee73600d",
+   "size": 8260
+  },
+  "assets/ui/fd_scooter.webp": {
+   "sha": "f2fd3914450f8ce735260ab3cabd90a7e0e057e2689cf1d3882638b49301f100",
+   "size": 9632
+  },
+  "assets/ui/fd_shop0.webp": {
+   "sha": "cad398b2d1e0444ea3125749028158383244f914f4bfed36295f4ef0929968ad",
+   "size": 35804
+  },
+  "assets/ui/fd_shop1.webp": {
+   "sha": "09ddfc0eb1941611a2da967de3d213e2053b292c0a1455797b326d5edac15bd4",
+   "size": 36828
+  },
+  "assets/ui/fd_shrub.webp": {
+   "sha": "e1f29b27c62bb4d7fb1fb7bfd632ceb0c4c70d8aba2dc293dd706eef23cf2f9f",
+   "size": 14380
+  },
+  "assets/ui/fd_sign.webp": {
+   "sha": "7f97a593fb7ea7ae9b7cb191468dcb912cfb2053c951cf1463c03144af8bb229",
+   "size": 2624
+  },
+  "assets/ui/fd_snowman.webp": {
+   "sha": "11655e5e9aab15957319a8c8b3baae793f03da02e2b6359898bc2cdb973c4a92",
+   "size": 10250
+  },
+  "assets/ui/fd_st_pine.webp": {
+   "sha": "dbecf6bf35f90f8abb84ed0d22eb4151e5e0165b30afca192e4d0badd2521079",
+   "size": 8790
+  },
+  "assets/ui/fd_st_pine_snow.webp": {
+   "sha": "55cf7da191a2e339c57f3f7414ef79bb951b3749e175bbf93c8c881a7cffb0aa",
+   "size": 8614
+  },
+  "assets/ui/fd_st_tree_fa.webp": {
+   "sha": "06d21fce6f2710d57abfadfa6d853dcb453fd9e04ea7a2ae55230d1a4eeba0b7",
+   "size": 15136
+  },
+  "assets/ui/fd_st_tree_sp.webp": {
+   "sha": "97a5afb9e15b86ae53b9f6403a9cecdcd7a13fb0c4e9ce1f4763456589a2fb54",
+   "size": 15598
+  },
+  "assets/ui/fd_st_tree_su.webp": {
+   "sha": "08304f22ffb6e736edb8024f95d3f977831ed0f223bab3aefff888755bc5e4c3",
+   "size": 13946
+  },
+  "assets/ui/fd_st_tree_wi.webp": {
+   "sha": "45f261dca8431fa3fcb45a3be1556441e47a85bce0042fb7355e98942d3b6405",
+   "size": 17024
+  },
+  "assets/ui/fd_tree_fa.webp": {
+   "sha": "dfb990c9da007111b499742610ffea6d62feb621a82b543a5ae8487241d55d3f",
+   "size": 21338
+  },
+  "assets/ui/fd_tree_sp.webp": {
+   "sha": "17d3fa732781c4e7ad05b208b140c6ca0401952a7fc674306d57c3f988f2850a",
+   "size": 22176
+  },
+  "assets/ui/fd_tree_su.webp": {
+   "sha": "0d02dd9737da5f98f9974d0c99f9ff00442bc047d504ec1529dcd9267f9242fc",
+   "size": 19674
+  },
+  "assets/ui/fd_tree_wi.webp": {
+   "sha": "6b1cfd994e3d4f2697b6b07032f184c83579a148c79bf5d5fd0d86fbf132a2a9",
+   "size": 22718
+  },
+  "assets/ui/film_1.webp": {
+   "sha": "2e69c708f3bd2c43ccd73573eb9aea8eb5b61d03c4fed6378c1497def2390830",
+   "size": 181792
+  },
+  "assets/ui/film_2.webp": {
+   "sha": "416f49e50a97f88009e1f9cc4760b5e3a2fb60701cd988972b13a4153d5fc441",
+   "size": 164496
+  },
+  "assets/ui/film_3.webp": {
+   "sha": "023e2e533dddb1878b21551ffa405be593af5ca3938104aed0e50cad8c76b717",
+   "size": 154340
+  },
+  "assets/ui/film_4.webp": {
+   "sha": "27165f89360f34b8c8382814dd4603c9205344712c65485747c611f9f9cc437d",
+   "size": 171094
+  },
+  "assets/ui/film_5.webp": {
+   "sha": "8810d7ed0066f2237e41d316048c5b4bd22b551197226807bb2248e375f339bd",
+   "size": 195062
+  },
+  "assets/ui/film_6.webp": {
+   "sha": "1816a77a7a91485c83ad036fd70446a6494a68f71d5fb7ec709a5be6f81f7f17",
+   "size": 115196
+  },
+  "assets/ui/folk.webp": {
+   "sha": "a01938bd0ecabdca738f13918544d2399704c6e7ce3238fa6aafb6510b44954d",
+   "size": 173272
+  },
+  "assets/ui/folk_clay.webp": {
+   "sha": "90e797673c58eac40abc292218a3bf76d1123d5d1d84fd815f1ca3ccb7e32e72",
+   "size": 50654
+  },
+  "assets/ui/fronts.webp": {
+   "sha": "ff8edd0bd4fd4099892935ce5d84dd809756695c3a18001cb0a6fbf92bc9c1bb",
+   "size": 326534
+  },
+  "assets/ui/fronts_clay.webp": {
+   "sha": "c0948949a090b77d76a48c912ee07e704daaac2b603ac5a47a3477b02f335c52",
+   "size": 103656
+  },
+  "assets/ui/fw_blue.webp": {
+   "sha": "e1677a76a9f34f011ee7b5017f4d369ae8252482207b5fc082d56887684ec25a",
+   "size": 34452
+  },
+  "assets/ui/fw_gold.webp": {
+   "sha": "bde36bec8c813bcda3cdb5b93b847c1dc0423f847f55c3195fd0b14b3b8c49fc",
+   "size": 32544
+  },
+  "assets/ui/fw_green.webp": {
+   "sha": "1aa63b8c5baf3b1195a30129e66e6312bfd130763721ae505ee1557eb4ff4616",
+   "size": 34052
+  },
+  "assets/ui/fw_red.webp": {
+   "sha": "5fd91bd53624b5a6e1e9a5598d8f2354931e9724228dcbf7f79d5828d63ef4cf",
+   "size": 33968
+  },
+  "assets/ui/fx_ball1.webp": {
+   "sha": "8075663e0ba9016e455132fb13863848a127c0f63752ebc2c733e9a4ab8cb892",
+   "size": 4278
+  },
+  "assets/ui/fx_ball2.webp": {
+   "sha": "5510f7764edb0c67cd791a2b389fba4d7c371b455b3153f856d1f48c527a47c7",
+   "size": 4256
+  },
+  "assets/ui/fx_blossom.webp": {
+   "sha": "52dc1afddf98050276cd83af8fa3244c249c910909fdf7b4257109b85dab62bb",
+   "size": 3788
+  },
+  "assets/ui/fx_bravo.webp": {
+   "sha": "a2245f14c9fd93e55490af39147e5aaa8920ea15a77b9c54e10f2e8fb1ffcfc8",
+   "size": 36144
+  },
+  "assets/ui/fx_cf1.webp": {
+   "sha": "d6f811a8ce0806e2768d466543fd9269c8e78390a4e7fef9fa533719749968f9",
+   "size": 4020
+  },
+  "assets/ui/fx_cf2.webp": {
+   "sha": "ee9b0786cad0bfa6f0920fa65f09a6e494b611f7ec7438242d7b5034baf24da6",
+   "size": 4014
+  },
+  "assets/ui/fx_cf3.webp": {
+   "sha": "6ee45c36e8ab5c5cfda1cb935444aab76391a7d1e1908ee7f2cf15e5881db283",
+   "size": 4096
+  },
+  "assets/ui/fx_cf4.webp": {
+   "sha": "641fbf5c662c350b5c0da775732646895286b746a8eeb44f76faf7463a24a03a",
+   "size": 3996
+  },
+  "assets/ui/fx_cf5.webp": {
+   "sha": "d4018de8fb0f5061fb6b47e85bc202a8512c509b46bce449382c6a5164d830df",
+   "size": 3926
+  },
+  "assets/ui/fx_cf6.webp": {
+   "sha": "9f51b8ea699b032a9de65729071e1aa46f8e704ea8106eb5da05e62115a237e5",
+   "size": 3934
+  },
+  "assets/ui/fx_dot1.webp": {
+   "sha": "e727544f5b0924747ceab263f8cf72ea7ea85781c1e671652a33b88f145ecee2",
+   "size": 4300
+  },
+  "assets/ui/fx_dot2.webp": {
+   "sha": "fa82e0eec9e68610842134365d560ed69023d3444258212e72f33ef92684e2d0",
+   "size": 4088
+  },
+  "assets/ui/fx_dot3.webp": {
+   "sha": "0765ce50c7f16917fd2a9a685afd2f0d7d97b809ccbb8c43296beb2b5e8b6121",
+   "size": 4006
+  },
+  "assets/ui/fx_dot4.webp": {
+   "sha": "e177c6a50f6740899e88c8707fff9566ec59e768a04c22c04e515b70251bb965",
+   "size": 4312
+  },
+  "assets/ui/fx_flake1.webp": {
+   "sha": "43eb76cdf778d43c8ab3210dc82b2f667549703245ed88dd715abd1e2b124363",
+   "size": 6174
+  },
+  "assets/ui/fx_flake2.webp": {
+   "sha": "b1f372ae3ee3abde98f633c136ae404731186317364e902758be2da60d086cd4",
+   "size": 6216
+  },
+  "assets/ui/fx_flake3.webp": {
+   "sha": "7443686b069e89dc0ae0080844fc3558281209b61072182a70df5067575510ce",
+   "size": 5708
+  },
+  "assets/ui/fx_fluff1.webp": {
+   "sha": "90cb82c99c508a8f914fc2d2b521c0911dbfae61907d0e68d2ceba87c670589e",
+   "size": 3706
+  },
+  "assets/ui/fx_fluff2.webp": {
+   "sha": "b6d980dbd84e33ee4a5e60c0a1e3196cef3dd05f2cf248820eb7ee01329296d2",
+   "size": 3776
+  },
+  "assets/ui/fx_fly_blue.webp": {
+   "sha": "1a82b949d6b6a92131c4aa1b7f3ffe9632400064dd1361ee55374d82fd3a9104",
+   "size": 4014
+  },
+  "assets/ui/fx_fly_yellow.webp": {
+   "sha": "a4c5b7f18cadc3028c61e9404cc2a13a7b49cd4fb41157ed2bc85b967de583ca",
+   "size": 3996
+  },
+  "assets/ui/fx_ht1.webp": {
+   "sha": "d70002b696b1dc2324223108e9831c889a35edff74cae0461a62962cf37c4a0b",
+   "size": 4150
+  },
+  "assets/ui/fx_ht2.webp": {
+   "sha": "bcbe6ea45a3a051e8889b29d0930a698df60b004f9b24aadd456b600c707b637",
+   "size": 4222
+  },
+  "assets/ui/fx_leaf_brown.webp": {
+   "sha": "fece0ec9a338a79de8562a1aff69b0eb9594ebbfaa9000a390c5e20c232050ac",
+   "size": 3530
+  },
+  "assets/ui/fx_leaf_gold.webp": {
+   "sha": "bca51c116bb2f6cca8847a2b8618be1263837c2c33553f29f9741f0eef0c2575",
+   "size": 3682
+  },
+  "assets/ui/fx_leaf_orange.webp": {
+   "sha": "993e5a434ae420821a7f0e71dd68f53979f8b06788bcd7be9a3a1bfa834578a5",
+   "size": 3598
+  },
+  "assets/ui/fx_leaf_red.webp": {
+   "sha": "dc720b9f66a664343f15d8a0937b5e234ac77619f6e056f1505aadf0db33d32c",
+   "size": 3774
+  },
+  "assets/ui/fx_petal_pink.webp": {
+   "sha": "08c23b31a53b0e3f67fe2bd911d1ade863f7351c03ab5844f3e4f85f49df0406",
+   "size": 3052
+  },
+  "assets/ui/fx_petal_pink2.webp": {
+   "sha": "6b9bfc15bdda90fb8e61cb8c61bfc75738686455f59464f50ad7b9abad4794d2",
+   "size": 3084
+  },
+  "assets/ui/fx_petal_white.webp": {
+   "sha": "4a13f0816a92d1735b6f8a63f5c1b7ddfbc5acb7cec206be37bf9564548fc794",
+   "size": 3050
+  },
+  "assets/ui/fx_snowball.webp": {
+   "sha": "f4aba1ea343f2b1f857e57072d57207a8657ebef4a9eadf57c398752866272ac",
+   "size": 2988
+  },
+  "assets/ui/fx_sp1.webp": {
+   "sha": "12b09962efa8289b1e112640b02f12965477455a0598cdb755feba7589bdf673",
+   "size": 3858
+  },
+  "assets/ui/fx_sp2.webp": {
+   "sha": "81b2049fa178ce481a0bb9f8003827972577cc1637c4cef9f77cc53f91b79a8d",
+   "size": 3862
+  },
+  "assets/ui/fx_st1.webp": {
+   "sha": "2a1d5b1862942468fc2de086fadcee2dde9cdc8c27043547b31bf60372e11ddf",
+   "size": 4166
+  },
+  "assets/ui/fx_st2.webp": {
+   "sha": "61167b3f599de49da7c659efe7ea59466c42799a5bc033bd5c3e7374ca27a155",
+   "size": 4134
+  },
+  "assets/ui/fx_st3.webp": {
+   "sha": "c7908367d5a3e3ad327e9fbbe2ea9d756ecea00e24f6b03576fc86a9121fdf28",
+   "size": 4270
+  },
+  "assets/ui/fx_st4.webp": {
+   "sha": "47e9db4ec1de7157cb2c90d1a9afaa98618e37ccf235a15a84003fb7c97f3616",
+   "size": 4112
+  },
+  "assets/ui/fx_super.webp": {
+   "sha": "5e9199378189b0d73dad75e5cf7d0ea42023829368f973e8a65720885677a20e",
+   "size": 36670
+  },
+  "assets/ui/fx_wow.webp": {
+   "sha": "c6ed9517ae4207b96b09b9a763cbfaa1cd193c5b8c9c8c92c06f32233085c2ec",
+   "size": 39362
+  },
+  "assets/ui/fx_yum.webp": {
+   "sha": "d698854fea78abd53da2c3e35137273f72b1be81249afbaffd604bbdd9995338",
+   "size": 38254
+  },
+  "assets/ui/g_park.webp": {
+   "sha": "647f39a1816cc6e91be02bffbb9e0e2c64432d45d20062fc68d71ad606fd3bde",
+   "size": 115714
+  },
+  "assets/ui/g_pave.webp": {
+   "sha": "a8144ce732cec37871d5f37e2ec4ee5a5eb0557d5827912d46e10a6f95f8dfda",
+   "size": 33192
+  },
+  "assets/ui/g_plaza.webp": {
+   "sha": "97c567236ad3fc9f70520fbb79a41a9ac9ca96c39dafea76ac27fd12f4fbc64b",
+   "size": 32510
+  },
+  "assets/ui/g_river.webp": {
+   "sha": "647f39a1816cc6e91be02bffbb9e0e2c64432d45d20062fc68d71ad606fd3bde",
+   "size": 115714
+  },
+  "assets/ui/g_road.webp": {
+   "sha": "72e94175d4bef8aad6befcc3e70718bdb052d97a7539bf66f68cb2fa2def4c25",
+   "size": 36836
+  },
+  "assets/ui/g_snow.webp": {
+   "sha": "a1fa605bd69c35be34404cfd0b13d30cce5c14ab8784dce7dfe2b1ee5f5c407e",
+   "size": 14098
+  },
+  "assets/ui/g_water.webp": {
+   "sha": "e78814f3ed2fcab47881692351eeeaeaa8cf82915a99d28aa5b915069541726e",
+   "size": 25700
+  },
+  "assets/ui/gr_b1.webp": {
+   "sha": "edb7ddc645150ce30bb4502a5653892a6ce546f6c8bbd96eb4c47b090e18a6ef",
+   "size": 10218
+  },
+  "assets/ui/gr_b2.webp": {
+   "sha": "fc1d746ddf6d19eacc1f4c5ff4a713c7cb15264313197d378dfacfb1f252f22b",
+   "size": 10534
+  },
+  "assets/ui/gr_b3.webp": {
+   "sha": "b00bf0de671bc8565c1997da3738e86dcbca58965242b09d11f0ced95ec70a4a",
+   "size": 10536
+  },
+  "assets/ui/gr_b4.webp": {
+   "sha": "87fb694cb8b218e76426ad441a0fc02fe20e39c7a02f89eb5490229f007b9450",
+   "size": 10104
+  },
+  "assets/ui/gr_b5.webp": {
+   "sha": "f75054684c7f5ac6778619741ec8ef507f0f400d6832beb20c850cc61018f00a",
+   "size": 10238
+  },
+  "assets/ui/gr_b6.webp": {
+   "sha": "30f3652aec67c270e418275e6b0ca661322e3b2ace9dd62f79ff6b5cddc78d75",
+   "size": 10570
+  },
+  "assets/ui/gr_b7.webp": {
+   "sha": "2faf948a7d99884da1dd770dfe77d36327c0bb4cb881e7ec139e3aec6bab236c",
+   "size": 10438
+  },
+  "assets/ui/gr_b8.webp": {
+   "sha": "073a88e5daf09bc11072af02bf8a945a2d8e69f844c349725768e3045ac2ba29",
+   "size": 11048
+  },
+  "assets/ui/gr_b9.webp": {
+   "sha": "86536393b91bae69b26331ae7bd106c75aef060e1f84ea31e4646e16d5f2542e",
+   "size": 13206
+  },
+  "assets/ui/gr_book.webp": {
+   "sha": "510df802a5113bd7dd42e95d1d4872ade0c06785b7a2385b29e741c2c648dbc0",
+   "size": 11272
+  },
+  "assets/ui/gr_cap.webp": {
+   "sha": "10b1991c6799fe9babddb8b393bdd8fc0697d491924bc50c71c9aef994af6453",
+   "size": 11532
+  },
+  "assets/ui/gr_diploma.webp": {
+   "sha": "06f0c574980e5e09de033fad65d30944fc9d83de03dacf0302de64d8cfb15a1f",
+   "size": 12996
+  },
+  "assets/ui/gr_exam.webp": {
+   "sha": "7bc384a520aaa565eec62c40252645831a304814b7a3706f7c10bb917caed256",
+   "size": 11652
+  },
+  "assets/ui/home_street.mp4": {
+   "sha": "6b40216890e2249bc7fe9dba1637e403593ed055cc9e40b66f0b581e6b368ca0",
+   "size": 493899
+  },
+  "assets/ui/home_street.webp": {
+   "sha": "bbf4083425efda5211d353a9251bfd9bce5799c67b1c2c80dea5c477f23e7357",
+   "size": 65168
+  },
+  "assets/ui/houses34.webp": {
+   "sha": "d1d2945a6f1d50877230fc0c847a8e0ac44142005297109c44ae4b58d208fbc8",
+   "size": 163980
+  },
+  "assets/ui/ic_back.webp": {
+   "sha": "ab351ed91dec008971d45bae517871e4090f849fc6f52f93b879de2fcbefe6a0",
+   "size": 5166
+  },
+  "assets/ui/ic_bagel.webp": {
+   "sha": "cc5aa717ddb2dc85869efe507e1b333f3e21eb374329d07572a44e0a347929f7",
+   "size": 15758
+  },
+  "assets/ui/ic_bus.webp": {
+   "sha": "b6b79f3b3dcc8085af0f24817c66b4a792671bb3ae8acc670f7209efe3207ceb",
+   "size": 15936
+  },
+  "assets/ui/ic_close.webp": {
+   "sha": "0aceaf0f96cdf9cc9b4792aa4d7220a14bb14b1971ed43c68c4db394d1bd5239",
+   "size": 5750
+  },
+  "assets/ui/ic_daily.webp": {
+   "sha": "473e13cb7df5bf8424397f202969f931385280f4a2f668a1fa5b331740401671",
+   "size": 13730
+  },
+  "assets/ui/ic_dep.webp": {
+   "sha": "4402b4bb524e6c34e243d4188cd8f53dfefd70759374b789fdec736f345ad472",
+   "size": 15678
+  },
+  "assets/ui/ic_find.webp": {
+   "sha": "cc5a79fe0bd0153383fbffb563dd70df5062018d065e5bc73a2d60c411e4ebd9",
+   "size": 12880
+  },
+  "assets/ui/ic_gear.webp": {
+   "sha": "d5dfde224cf63e263be3122f47a918db03f63fa949698dd215614af922788b5d",
+   "size": 6088
+  },
+  "assets/ui/ic_goals.webp": {
+   "sha": "1e2b201fd444408eb5bc736f98db7b9d9f40a8888ed1cd1c8430fac4cf828236",
+   "size": 13420
+  },
+  "assets/ui/ic_home.webp": {
+   "sha": "c4f1e2780e466e0ac67a0917c5631cc10b4e05401d6acfb7eec947a48de686f0",
+   "size": 6042
+  },
+  "assets/ui/ic_map.webp": {
+   "sha": "e1c7d335f8c8165199334011855930ef280b144ab5518e7294d86949c889e2f9",
+   "size": 14834
+  },
+  "assets/ui/ic_metro.webp": {
+   "sha": "6b4689e1a060d40dd2b5a1eeddc34319005524eff0826aeeab1acc3b652b022d",
+   "size": 14834
+  },
+  "assets/ui/ic_move.webp": {
+   "sha": "e01b0a45a36bd4b88ac25d1e702a712a9a1c6f6e1b33df312d17fb9a59709702",
+   "size": 12230
+  },
+  "assets/ui/ic_pause.webp": {
+   "sha": "f6149c76468c9ba69f006489f41d17b05aeaa1d2a23f227b20c3ef993975f995",
+   "size": 4988
+  },
+  "assets/ui/ic_plow.webp": {
+   "sha": "a7abf11836db209c7796dc8400395edce42bc4fb4d5404b8620d53639d6ea22d",
+   "size": 14972
+  },
+  "assets/ui/ic_restart.webp": {
+   "sha": "3878a131ba035beed01abb3bc2fe4b12458bed5199a8b46f5a092de08cbb7c14",
+   "size": 5972
+  },
+  "assets/ui/ic_rink.webp": {
+   "sha": "27bfdf7e65658b9b905df526fc22e9499e35066922c7afa9b41c0cc702a208ef",
+   "size": 13460
+  },
+  "assets/ui/ic_run.webp": {
+   "sha": "154a6511162f2ab8a09e75185439d72567f90b87c99966e7e88b2ccc9c272212",
+   "size": 15294
+  },
+  "assets/ui/ic_signs.webp": {
+   "sha": "096a243007ef0dd8c6f0e792b97c2c81af80985c7a9252d6260c657998651a7f",
+   "size": 13374
+  },
+  "assets/ui/ic_syrup.webp": {
+   "sha": "05dcddd1210f4d7b8f6f173b7fc69adb1ad49586fd20529c7bb8f4afb5eefd38",
+   "size": 14282
+  },
+  "assets/ui/ic_traffic.webp": {
+   "sha": "4a608836089dffa6420ad94c0fee3880a2bb7ed7c0b663e06f5a7cc0ae098bfd",
+   "size": 13862
+  },
+  "assets/ui/icon_check.webp": {
+   "sha": "1bbbdd513c498cf5dd1845e7c873dea65b707a44d704831be5a905c9c3e4aa5c",
+   "size": 5360
+  },
+  "assets/ui/icon_clock.webp": {
+   "sha": "a0584cbb26e95cfa804160c0ef7f2bbf2a14498f68c3c7664ea2e88f110ec0f8",
+   "size": 10728
+  },
+  "assets/ui/icon_coin.webp": {
+   "sha": "ed90b1c1a99349bc46565b4b55d30ce406b3e0b8e2643ce20d2b5c3f803f889d",
+   "size": 8872
+  },
+  "assets/ui/icon_star.webp": {
+   "sha": "a4e94b4e9cc6aa58cdf67f3e487fb85e9630ebd48daa2d70bcce59841445f15d",
+   "size": 3528
+  },
+  "assets/ui/lm_artnouveau.webp": {
+   "sha": "db389f46bfb6d8eccca8ba8b7a4b34c8667e737ea534c3c2376c37542b814bbc",
+   "size": 38080
+  },
+  "assets/ui/lm_atwater.webp": {
+   "sha": "103a3259a91ffc67cbe207ab666f2c1748efb13af20b46ce36bbc9024fc4d4e5",
+   "size": 26618
+  },
+  "assets/ui/lm_atwater_0.webp": {
+   "sha": "69814cf2e3ac83cb14ab4119a04773c52cea311efa82c622259d5f9378904528",
+   "size": 104080
+  },
+  "assets/ui/lm_atwater_1.webp": {
+   "sha": "0b14ada055b62610dff35fc844fdfb43d7ebd663500d0a9019ac614fc65ad0b0",
+   "size": 103308
+  },
+  "assets/ui/lm_atwater_st1.webp": {
+   "sha": "478c772b00005b00cfd172943c4237c0f8df3e3c5ccf0a77c9066d96fd265645",
+   "size": 96040
+  },
+  "assets/ui/lm_atwater_st2.webp": {
+   "sha": "c35fb31eb553a23f29996b5dec226bb6fc60fcb97bfb43fdc24dadb648c77478",
+   "size": 89870
+  },
+  "assets/ui/lm_atwater_st3.webp": {
+   "sha": "22a4bbea3bc615d21c5568033433c837f7a827edf4e4f408ae6394fd573a166d",
+   "size": 96670
+  },
+  "assets/ui/lm_atwater_st4.webp": {
+   "sha": "564355fddec26ff5907d3a97bbb0eb3ae7d8e814be935dde9159e5e0a397ccfa",
+   "size": 101348
+  },
+  "assets/ui/lm_atwater_st5.webp": {
+   "sha": "0b14ada055b62610dff35fc844fdfb43d7ebd663500d0a9019ac614fc65ad0b0",
+   "size": 103308
+  },
+  "assets/ui/lm_bakery_0.webp": {
+   "sha": "89545c77a660b3e78751b450e4af82d9a3a03b061cb68105fdd8200797fabbde",
+   "size": 196476
+  },
+  "assets/ui/lm_bakery_1.webp": {
+   "sha": "29a14ea6d81af49279f257191c0382684eb59948fc5426e565023c56e4978eea",
+   "size": 104464
+  },
+  "assets/ui/lm_bakery_st1.webp": {
+   "sha": "fed3c9ba5b3f2f168d4fd3b47d2e7238af3ea8b9008d23edfdad20a56989f321",
+   "size": 104004
+  },
+  "assets/ui/lm_bakery_st2.webp": {
+   "sha": "85f7c8ff5d398bd09c7c220e3073e2f9a0524e63ae3ce002abc1eb9d6870d359",
+   "size": 83180
+  },
+  "assets/ui/lm_bakery_st3.webp": {
+   "sha": "83181946b89bbf00b9e482c7b0b50056da87659d245b4a26183f888c2ea40323",
+   "size": 87794
+  },
+  "assets/ui/lm_bakery_st4.webp": {
+   "sha": "17d4278fa6a0f22362173c596844a6c739f1567d1e9118bde5825a3c3b1a0d64",
+   "size": 98134
+  },
+  "assets/ui/lm_bakery_st5.webp": {
+   "sha": "29a14ea6d81af49279f257191c0382684eb59948fc5426e565023c56e4978eea",
+   "size": 104464
+  },
+  "assets/ui/lm_basilica.webp": {
+   "sha": "b530f32c1246b140d25b43b1c20158f3892bba6d897df55d3cb84e3fd949408c",
+   "size": 34976
+  },
+  "assets/ui/lm_belltower.webp": {
+   "sha": "f869f57ebe0dd657db76238fc1d3bbe383f9a7e9c2c4964d0ee160e76a4e12f3",
+   "size": 23768
+  },
+  "assets/ui/lm_biosphere.webp": {
+   "sha": "0c38babaa6dddcaae0f748cb9c969e9ee1a4a2cd43637e32eb25ab6444887457",
+   "size": 60392
+  },
+  "assets/ui/lm_biosphere_0.webp": {
+   "sha": "6667e45ecc7791bd3be9f8acbb56d04ed64eaf19f7132f01a1472a7b8f59c3a8",
+   "size": 217412
+  },
+  "assets/ui/lm_biosphere_1.webp": {
+   "sha": "839accc14e567568addaaaa11fc0550ae2829cb70932427ac1d93597c243f0b6",
+   "size": 176300
+  },
+  "assets/ui/lm_biosphere_st1.webp": {
+   "sha": "7c5603098a0d47890aef45bd8cd9777d4279a0f9570d361fefd61387e7fef1f2",
+   "size": 177724
+  },
+  "assets/ui/lm_biosphere_st2.webp": {
+   "sha": "f7f1d0fc549f4e12a8e8155ae5f6ec6172183edb4b00c1fe1317336eb3d129cd",
+   "size": 157158
+  },
+  "assets/ui/lm_biosphere_st3.webp": {
+   "sha": "7206e36f59db7dfded1d446e2940cf41e7f4b01cb8f8fe578b32d6a5e95ed97d",
+   "size": 155712
+  },
+  "assets/ui/lm_biosphere_st4.webp": {
+   "sha": "a8bc9870f31fa8ce543a39559f0534923c150d8dc7d504d1e6205724d5e3be74",
+   "size": 167856
+  },
+  "assets/ui/lm_biosphere_st5.webp": {
+   "sha": "839accc14e567568addaaaa11fc0550ae2829cb70932427ac1d93597c243f0b6",
+   "size": 176300
+  },
+  "assets/ui/lm_bonsecours_0.webp": {
+   "sha": "20a50976772fa4af140754c5bf91fb27e927dc9e379fd10e3a3f30a56ee19672",
+   "size": 98392
+  },
+  "assets/ui/lm_bonsecours_1.webp": {
+   "sha": "ef0dc5b541091301f389696b95756555c190546ecb3e9380ff9b8b1d7c387d06",
+   "size": 95806
+  },
+  "assets/ui/lm_bonsecours_st1.webp": {
+   "sha": "9cda77947b87d68bc3d0c31103406ff95408f31e37f1cad78abfecef93b49290",
+   "size": 92294
+  },
+  "assets/ui/lm_bonsecours_st2.webp": {
+   "sha": "ce81e3c20a96336718f3ef38e92ab79a2d6384d0ea860f07aca402e53a993160",
+   "size": 90398
+  },
+  "assets/ui/lm_bonsecours_st3.webp": {
+   "sha": "0543097383f1853ae6e6ab961e3a371768a0fc64541fcd64e9940fd7cf196605",
+   "size": 90828
+  },
+  "assets/ui/lm_bonsecours_st4.webp": {
+   "sha": "170c20afb9d189e575a1bc3b6400b8fa23107600034c83b2604d7f2df61c8519",
+   "size": 93930
+  },
+  "assets/ui/lm_bonsecours_st5.webp": {
+   "sha": "ef0dc5b541091301f389696b95756555c190546ecb3e9380ff9b8b1d7c387d06",
+   "size": 95806
+  },
+  "assets/ui/lm_botanic.webp": {
+   "sha": "79f3d46b4e3e7a3a53b47d240a4828844e658d87987d4ebe1df96d2d122428bc",
+   "size": 30210
+  },
+  "assets/ui/lm_bridge.webp": {
+   "sha": "4172bc4703e78edc323957bfb04deb02967bb0b1be85dc37f2dd58061ee5bc1e",
+   "size": 33932
+  },
+  "assets/ui/lm_campanile.webp": {
+   "sha": "87b5e4cbbc2585b12b2f213b6175e4856262f1d8d3b4307633d2e5745c8dc6d1",
+   "size": 34874
+  },
+  "assets/ui/lm_campus.webp": {
+   "sha": "a8a2075fa0f91aa8b7a85057658448b0900bcfaf992c485f8208cbc5e3ac0f12",
+   "size": 38154
+  },
+  "assets/ui/lm_champlain.webp": {
+   "sha": "18f9a6c0771b9efebfbad7d36c38dbecdff8afef8cc76f77dcf9265471d715fe",
+   "size": 34104
+  },
+  "assets/ui/lm_church.webp": {
+   "sha": "01fa343e1f6790d89cdc72bdbe897ce329e46b56e14e3fa86877dd4706bfd9c2",
+   "size": 31906
+  },
+  "assets/ui/lm_cityhall.webp": {
+   "sha": "b5bade3706b1b1e1bafb6ceb40ca02f42896a44d8c0226de9efc741aeb59f208",
+   "size": 37390
+  },
+  "assets/ui/lm_clock_0.webp": {
+   "sha": "aadafa7f9bb180b85f196e91f68a1beb5a7477ddf74eb9673a6d77d1c156b5b2",
+   "size": 126120
+  },
+  "assets/ui/lm_clock_1.webp": {
+   "sha": "eaeb431263fd4e31c6ce59e8b3b85178b9b52541c7a2b11cb8053202cca05a04",
+   "size": 88686
+  },
+  "assets/ui/lm_clock_st1.webp": {
+   "sha": "2dcec7b7134fc491ea584a42bc4c5b9851fa5f33f7a74d3d84412486c900cfb3",
+   "size": 76130
+  },
+  "assets/ui/lm_clock_st2.webp": {
+   "sha": "e886e4df37623e77219671104383b0cc3755fa277459c062b0ceed40082a65cf",
+   "size": 66396
+  },
+  "assets/ui/lm_clock_st3.webp": {
+   "sha": "49fde6d035bd4e3411f581968af97650af67f014ff21392affed715b2a461032",
+   "size": 72086
+  },
+  "assets/ui/lm_clock_st4.webp": {
+   "sha": "d439f8fe18fc980e1c556652265116a0788101634c7113eac0bb7b00f002f3fc",
+   "size": 86216
+  },
+  "assets/ui/lm_clock_st5.webp": {
+   "sha": "eaeb431263fd4e31c6ce59e8b3b85178b9b52541c7a2b11cb8053202cca05a04",
+   "size": 88686
+  },
+  "assets/ui/lm_clocktower.webp": {
+   "sha": "1e30be78ac645384d053e50e361d68d9a0410da157ae575f5f57bfb6d6e688aa",
+   "size": 22242
+  },
+  "assets/ui/lm_cross.webp": {
+   "sha": "d79c3239ae59d1b97a12a53a5356786015cd404bf738e3e150fb6c82c71aa814",
+   "size": 28900
+  },
+  "assets/ui/lm_cross_0.webp": {
+   "sha": "0be8a8f01d338965cbaf208ef2450d2333893245bdeb6d2d1a68470f17425d0c",
+   "size": 152746
+  },
+  "assets/ui/lm_cross_1.webp": {
+   "sha": "e4c2c3bbd02b1bd3719f4de8c78e16dbb2c20bf0b0a54b6d179c5ca22167fdbf",
+   "size": 145868
+  },
+  "assets/ui/lm_cross_st1.webp": {
+   "sha": "7427c9ffaeff4ebb47404df30c61d5072c95125959078815cce27b3beb25b122",
+   "size": 140576
+  },
+  "assets/ui/lm_cross_st2.webp": {
+   "sha": "9e50d8711b36fdd0dcb651e399f2810d37160c1b39c11c776de6cc920d29e071",
+   "size": 133818
+  },
+  "assets/ui/lm_cross_st3.webp": {
+   "sha": "f77c2aee725d2782a7f397595a38ae534c15d52cab3769a6ccbcc91ec1d2746c",
+   "size": 135716
+  },
+  "assets/ui/lm_cross_st4.webp": {
+   "sha": "6d4a2f86599a07b5b2804027476abac6854a1f83e5ed3814e79bb2cb52ff94aa",
+   "size": 144626
+  },
+  "assets/ui/lm_cross_st5.webp": {
+   "sha": "e4c2c3bbd02b1bd3719f4de8c78e16dbb2c20bf0b0a54b6d179c5ca22167fdbf",
+   "size": 145868
+  },
+  "assets/ui/lm_dome.webp": {
+   "sha": "42ccf660b78f64aa24380a89c65770e2c425a6753f453a26c8addd976d28b47c",
+   "size": 33194
+  },
+  "assets/ui/lm_festival.webp": {
+   "sha": "9502f7f9b558b55f1e67cb0eb210851ed02ac0214804837f6db53612f949f86d",
+   "size": 32124
+  },
+  "assets/ui/lm_fountain.webp": {
+   "sha": "7fac6220cd4d60d6c4a76e08cb207f109e41733982e24b9de1b79e04469c6e5f",
+   "size": 41662
+  },
+  "assets/ui/lm_gate.webp": {
+   "sha": "dfde8b16383ca4a90b1ce7c1329a183f43c815406c5654161a09221024927fd8",
+   "size": 38640
+  },
+  "assets/ui/lm_habitat.webp": {
+   "sha": "a319c2ae4376e74143dc49b9fcb085692fe716736bfdae3944e48edd4c2f9903",
+   "size": 33672
+  },
+  "assets/ui/lm_habitat_0.webp": {
+   "sha": "a4f96ee3a3a6811448863c18d8aec95be9d99f4c62b3b62e7d895c6cff725712",
+   "size": 182474
+  },
+  "assets/ui/lm_habitat_1.webp": {
+   "sha": "c4efaf87b515c74d29f3460c099fc8dbbf1ed88a2cd25a89b9e50bd6f408b15e",
+   "size": 129172
+  },
+  "assets/ui/lm_habitat_st1.webp": {
+   "sha": "6f1b62638fca8e539d2af2a630ed6fe78b648a62f905bc4f999d0780ee11db1e",
+   "size": 124486
+  },
+  "assets/ui/lm_habitat_st2.webp": {
+   "sha": "f559c95c26cbae8abc4f1de64c76ea5c0f699823e603be5aad1ec033449e2d65",
+   "size": 108180
+  },
+  "assets/ui/lm_habitat_st3.webp": {
+   "sha": "932391c3f0a4fb757ff61925506dd424d1aaa6843ccbe5b9a54ba48a6bff61cf",
+   "size": 101232
+  },
+  "assets/ui/lm_habitat_st4.webp": {
+   "sha": "4fd2ab84751d51f832934fa4f18c5637433e55cf9a36fa70e274ebf431aad88d",
+   "size": 131158
+  },
+  "assets/ui/lm_habitat_st5.webp": {
+   "sha": "c4efaf87b515c74d29f3460c099fc8dbbf1ed88a2cd25a89b9e50bd6f408b15e",
+   "size": 129172
+  },
+  "assets/ui/lm_lachine_0.webp": {
+   "sha": "cb7e8fe253f5e2472dda39f582068d80ba1b76ed3b1c1855cc27abeec512609c",
+   "size": 148776
+  },
+  "assets/ui/lm_lachine_1.webp": {
+   "sha": "a33dd53dd3d4bf220e1887aa7c1d596ef1d28c6925d180215117700badcdad2d",
+   "size": 108734
+  },
+  "assets/ui/lm_lachine_st1.webp": {
+   "sha": "4dcd1a03836779e3c3e5dbef2b806a4ef7b049a93b08b6efffd4bd2f017bf1ca",
+   "size": 82298
+  },
+  "assets/ui/lm_lachine_st2.webp": {
+   "sha": "e0f437a8a17e72519db9bdbe5203d6ccfeeb4010fc666a7d9095bff332e54fc6",
+   "size": 86566
+  },
+  "assets/ui/lm_lachine_st3.webp": {
+   "sha": "1ae36ac3465865adb545f1c2bc30239fbf40f92873d39be77d0cd1b67a8bd32a",
+   "size": 85146
+  },
+  "assets/ui/lm_lachine_st4.webp": {
+   "sha": "50f42e9c19505a9da145c56d20add8a21e92c5ed87e356871ab24984cac742db",
+   "size": 104528
+  },
+  "assets/ui/lm_lachine_st5.webp": {
+   "sha": "a33dd53dd3d4bf220e1887aa7c1d596ef1d28c6925d180215117700badcdad2d",
+   "size": 108734
+  },
+  "assets/ui/lm_market.webp": {
+   "sha": "364313edc187e8064a40cc2b9c5e5c9dd0f1b9a412e3ba6bc4ba8f6fb6c10ae0",
+   "size": 35204
+  },
+  "assets/ui/lm_market_0.webp": {
+   "sha": "edc9b6126aff333ecf3fe9d48c059c64cead1a4cb1bbb1c7c12408f12e60f3b0",
+   "size": 141184
+  },
+  "assets/ui/lm_market_1.webp": {
+   "sha": "81af72b04d79ef61272ed58bba5879cafa6b7d5482e6ced207e36e517e00885d",
+   "size": 93894
+  },
+  "assets/ui/lm_market_st1.webp": {
+   "sha": "d737562d293080ccdacce493ceb703fcfaef11adc8665f6005b3bcd6ebe6dc85",
+   "size": 89442
+  },
+  "assets/ui/lm_market_st2.webp": {
+   "sha": "eef088052ea6d18e58e8a023a6baf8869c196ca9fc002dd9a6e040b4ca9f4ce5",
+   "size": 92216
+  },
+  "assets/ui/lm_market_st3.webp": {
+   "sha": "0c7750e7ab19fe089f51cf1ea54132ed31db110c4bb6e54c0185a71f5ebfe90d",
+   "size": 76816
+  },
+  "assets/ui/lm_market_st4.webp": {
+   "sha": "5534f242e24a94f7d4e3d1b7744aff75a0753ed9086a0f6fbabc5070cf171a54",
+   "size": 88036
+  },
+  "assets/ui/lm_market_st5.webp": {
+   "sha": "81af72b04d79ef61272ed58bba5879cafa6b7d5482e6ced207e36e517e00885d",
+   "size": 93894
+  },
+  "assets/ui/lm_notredame_0.webp": {
+   "sha": "238abc64a3d81d5ffa9b49dcf66b3974aef88adc781456c39aa446854c058c6d",
+   "size": 177548
+  },
+  "assets/ui/lm_notredame_1.webp": {
+   "sha": "5f06da1df1810860114b5df3acd5b3551cb652bdd7b9817b31dcba3bdefa1ab2",
+   "size": 118724
+  },
+  "assets/ui/lm_notredame_st1.webp": {
+   "sha": "2450033a32c4e4340d77e348ee799a416190de95d44aa2b6225c3de31da522ed",
+   "size": 107008
+  },
+  "assets/ui/lm_notredame_st2.webp": {
+   "sha": "90ad2b06310e6cab7f10b12c17b493e9c6aea58f8a680ecc6816d42e1b6d3105",
+   "size": 98240
+  },
+  "assets/ui/lm_notredame_st3.webp": {
+   "sha": "eb8829267c4b8a79241995ca92879e59266fcceccdcfefeb3ec5f3d9c6831ef0",
+   "size": 104362
+  },
+  "assets/ui/lm_notredame_st4.webp": {
+   "sha": "f5d70a69ca1509e6d7d6a2865d2e5d81aa696f4eb74d9eed6364bbae19dd1320",
+   "size": 111476
+  },
+  "assets/ui/lm_notredame_st5.webp": {
+   "sha": "5f06da1df1810860114b5df3acd5b3551cb652bdd7b9817b31dcba3bdefa1ab2",
+   "size": 118724
+  },
+  "assets/ui/lm_olympic.webp": {
+   "sha": "d99919a80f4d4c881be898f6333b8c16f7ffd43378f5ea8c4d5ff06163c763bb",
+   "size": 24864
+  },
+  "assets/ui/lm_oratory.webp": {
+   "sha": "597bfbf225359223798d156add76de2d5ad780b094e60ffe51f4a17396d7b7bd",
+   "size": 28808
+  },
+  "assets/ui/lm_oratory_0.webp": {
+   "sha": "ffb8d5fce00bfd1677aeffef62c40efe9b67e30bed0acde2af3a997f6e660c23",
+   "size": 96526
+  },
+  "assets/ui/lm_oratory_1.webp": {
+   "sha": "ad7122be28d76c8e70442f730cce8414b6d8785f028e4b62a28248d10c842568",
+   "size": 99790
+  },
+  "assets/ui/lm_oratory_st1.webp": {
+   "sha": "d93cf7c101c2e374fdbda3ecc6436f98751a5fa73442be00da30853de2661292",
+   "size": 87676
+  },
+  "assets/ui/lm_oratory_st2.webp": {
+   "sha": "593d372de08765d81a55f4adfa78be13d31409f3aed4834c223db973e78d7a32",
+   "size": 87392
+  },
+  "assets/ui/lm_oratory_st3.webp": {
+   "sha": "49c17f48ef4e4452965a31ffbfbd508e9aef8797397d41d247dd4f419576efc3",
+   "size": 87356
+  },
+  "assets/ui/lm_oratory_st4.webp": {
+   "sha": "0a0bbfdc47f16a3aee03d0fba3c7cd5a176cfb6f7864d8cdb42395a213589b06",
+   "size": 94336
+  },
+  "assets/ui/lm_oratory_st5.webp": {
+   "sha": "ad7122be28d76c8e70442f730cce8414b6d8785f028e4b62a28248d10c842568",
+   "size": 99790
+  },
+  "assets/ui/lm_plateau_0.webp": {
+   "sha": "96b4ae11da481093a82b0c18b2e1bacd70b605aafdbfe47e4c23eaa0ee4d0868",
+   "size": 169294
+  },
+  "assets/ui/lm_plateau_1.webp": {
+   "sha": "8d430c0e7f677a00589002b24c782a0f2cfd6ac53943678de9502c80bcfc283f",
+   "size": 128428
+  },
+  "assets/ui/lm_plateau_st1.webp": {
+   "sha": "a85a7032fc3c6a967edc82f13509d10e4d3d411374adaa6da6fce115ab23be54",
+   "size": 140260
+  },
+  "assets/ui/lm_plateau_st2.webp": {
+   "sha": "bf42af38aaf075916ea11031077b60cf30921107a87a1d61f661c2dbc05b22dc",
+   "size": 133594
+  },
+  "assets/ui/lm_plateau_st3.webp": {
+   "sha": "d96e64862cac1ef8beb80cbf8b0df75d7a667caa223e1ecc531ec06905680491",
+   "size": 101394
+  },
+  "assets/ui/lm_plateau_st4.webp": {
+   "sha": "297164130c436d6382ced976be5238149c7f30e4e9d4685f932af02b6afee934",
+   "size": 114934
+  },
+  "assets/ui/lm_plateau_st5.webp": {
+   "sha": "8d430c0e7f677a00589002b24c782a0f2cfd6ac53943678de9502c80bcfc283f",
+   "size": 128428
+  },
+  "assets/ui/lm_pvm.webp": {
+   "sha": "298f3bffac5dd10b8d35edea5eca87a5c232c6d1e88c8da141e011031a9839ea",
+   "size": 29664
+  },
+  "assets/ui/lm_ramezay_0.webp": {
+   "sha": "d7ddbda3288a05f7fc683be40759159668f78ca31d94932ca40ec69dc3d5ab8b",
+   "size": 115718
+  },
+  "assets/ui/lm_ramezay_1.webp": {
+   "sha": "6aba55cee6a1b61e3384a005bdf409c54f50661a2bfd4a588abaf5ddf2cf8093",
+   "size": 100322
+  },
+  "assets/ui/lm_ramezay_st1.webp": {
+   "sha": "238c5498bcc07f30af34abf8ddb91e593b7d0b5fa444937248f04f912c4ccc6b",
+   "size": 105662
+  },
+  "assets/ui/lm_ramezay_st2.webp": {
+   "sha": "4ddf4f4f12c2a456801cafda365deada73369dea4559dadfa9abf2d448472d0e",
+   "size": 101502
+  },
+  "assets/ui/lm_ramezay_st3.webp": {
+   "sha": "ef7add8d0c03e2cffdef5894971935919fd2ec5cb0803370d46f55dabd5cfea2",
+   "size": 92478
+  },
+  "assets/ui/lm_ramezay_st4.webp": {
+   "sha": "4c0c70e0c07cf0cff3486e2b361ee8f2b29d835924e03c077d2b06a9cd793837",
+   "size": 97392
+  },
+  "assets/ui/lm_ramezay_st5.webp": {
+   "sha": "6aba55cee6a1b61e3384a005bdf409c54f50661a2bfd4a588abaf5ddf2cf8093",
+   "size": 100322
+  },
+  "assets/ui/lm_rink.webp": {
+   "sha": "d2fd620d66973201d0c63e019127472635862e14bbbb7644052c9e45dcc85f88",
+   "size": 28344
+  },
+  "assets/ui/lm_stadium_0.webp": {
+   "sha": "f55eac4da5df4cede47a469b4a74a88377fc9ce66882c18ce75fc73dd9f2bde5",
+   "size": 161890
+  },
+  "assets/ui/lm_stadium_1.webp": {
+   "sha": "346e480e7fefb637f7093397b57ad314014f19ee9ca0544712ebbbaa358324f5",
+   "size": 94296
+  },
+  "assets/ui/lm_stadium_st1.webp": {
+   "sha": "af29cf343c34f575988b5bf6232c2e0cbd960760eb80515400efa3a5a1cc1dac",
+   "size": 96778
+  },
+  "assets/ui/lm_stadium_st2.webp": {
+   "sha": "9b013dea5bda23b5a1c59daf002e501b4089a45fae47a66192a210ecfae522b6",
+   "size": 78842
+  },
+  "assets/ui/lm_stadium_st3.webp": {
+   "sha": "812deaaf0eff4206b9d248f7c06134e4484d18b8b15651ea3602eeb2dc3745cf",
+   "size": 77650
+  },
+  "assets/ui/lm_stadium_st4.webp": {
+   "sha": "e90e41b68075238f36e82601900257428486e9f5f684d087756dfe928d8f3007",
+   "size": 88302
+  },
+  "assets/ui/lm_stadium_st5.webp": {
+   "sha": "346e480e7fefb637f7093397b57ad314014f19ee9ca0544712ebbbaa358324f5",
+   "size": 94296
+  },
+  "assets/ui/logo.webp": {
+   "sha": "de5affb65c26190c926b5d79a16b8d40c9679cd27841c55b73a5b41b85b38655",
+   "size": 65038
+  },
+  "assets/ui/map_boat.webp": {
+   "sha": "86dccd75431a8e1a9616fd43dffe27c21a9cb411f4d67fa43829d1556f006808",
+   "size": 29022
+  },
+  "assets/ui/map_bridge.webp": {
+   "sha": "554815098a7f30ca07fbff2558d7f395edc2773166480c7b87a627ddbd207c92",
+   "size": 35436
+  },
+  "assets/ui/map_bush.webp": {
+   "sha": "9a5f764199f4e845cd0b41458f61b6f4fc7a8e8dd4e21c9afdc5fb5e51b250bd",
+   "size": 19306
+  },
+  "assets/ui/map_bush_fall.webp": {
+   "sha": "6178361932552822869c2dc685bd8f1123b8c7a0ff4986e9969875de8366812a",
+   "size": 19148
+  },
+  "assets/ui/map_ch_fest.webp": {
+   "sha": "24e6b39ca107169e9a2e90439e68549034f40aa6831f1e1f00ec3376f9bc4967",
+   "size": 62860
+  },
+  "assets/ui/map_ch_islands.webp": {
+   "sha": "34dc5a6145d2e581b3d021da73deea453d6451ae8b0c3be9274c5c38507ecdf3",
+   "size": 88276
+  },
+  "assets/ui/map_ch_lachine.webp": {
+   "sha": "83001292aa81f2f74b3ca9957cba8ba08484f3477c7905a4b900bcdbd8f264c3",
+   "size": 93284
+  },
+  "assets/ui/map_ch_market.webp": {
+   "sha": "306fa124b282420dffd8d54ced93c57dd7d5b0ed7f4ecad95eb5192fc0304357",
+   "size": 120582
+  },
+  "assets/ui/map_ch_mileend.webp": {
+   "sha": "c77957d3fe01333984a9089ee7b1322414af6636cd3fa111e3df43b3259d47e1",
+   "size": 177260
+  },
+  "assets/ui/map_ch_oldmtl.webp": {
+   "sha": "0ec733c6d4cb02a3fd6e4a38be02c74d59e34016d2e8067996f4a12f7e4a0b92",
+   "size": 247544
+  },
+  "assets/ui/map_ch_plateau.webp": {
+   "sha": "c3f3aab3990d826d9da66c6b33125addca86635c34f232b2df2868da1d38ebe4",
+   "size": 111952
+  },
+  "assets/ui/map_ch_port.webp": {
+   "sha": "e96e93fbe97e9ebd1c6da205f577545379a3c5d041a0f8e6868f484225d1e031",
+   "size": 122094
+  },
+  "assets/ui/map_ch_royal.webp": {
+   "sha": "7dc269d82a23053602594e08b1ead34938307be60c4418d581bc61529bdae684",
+   "size": 125062
+  },
+  "assets/ui/map_ch_xmas.webp": {
+   "sha": "515e5fe7fb6adc3ed21f36a734233f56b19e67c237a5f3bcff4c7b714255d816",
+   "size": 95544
+  },
+  "assets/ui/map_island.webp": {
+   "sha": "63e4e617b8d4f1ed86e4a7c635fff4601613556f4d08690b98dfbe70763d7cff",
+   "size": 40942
+  },
+  "assets/ui/map_lamp.webp": {
+   "sha": "8c82f2bab6674f6adc372c2f2c5b8bc0cf00156d2bd3cce7d931ca3435408a6c",
+   "size": 17420
+  },
+  "assets/ui/map_lights.webp": {
+   "sha": "0d4b2ac4d36c7605bb52e6b37f4b0712969fbf912ade5a122774033f7964ca78",
+   "size": 43968
+  },
+  "assets/ui/map_pine.webp": {
+   "sha": "dc920e0d0f3679ec08b0ebc35353b20eb7810b2132c6994745f9a20a7df22032",
+   "size": 14564
+  },
+  "assets/ui/map_pine_snow.webp": {
+   "sha": "3821d9cf423a292b34c273d4411ea5f95089927c5b7880ca0b538ffe4888a74e",
+   "size": 14188
+  },
+  "assets/ui/map_pond.webp": {
+   "sha": "b4f44ed900e0aef4e86c890bc14b6cdf51d84f38d21f147302ac3a79f7629a48",
+   "size": 40918
+  },
+  "assets/ui/map_pumpkins.webp": {
+   "sha": "c952c331f6a3e14b473af80613ef857a21e73232739f98a987cff67f210e73b0",
+   "size": 17422
+  },
+  "assets/ui/map_rink.webp": {
+   "sha": "20e5033c1f28322e4a3a656124544eb1b31ffc2457acb306576e6aee19493e29",
+   "size": 33436
+  },
+  "assets/ui/map_shop.webp": {
+   "sha": "1b41863c00dca3e2b4ac81debeb8841e3fefae6d02a3465428df8b2d85e695f1",
+   "size": 44804
+  },
+  "assets/ui/map_snowman.webp": {
+   "sha": "b0ecfac1d1f1e165f02573a8742b9216e804e09a32b62bb9990546d2c2e8ee66",
+   "size": 15458
+  },
+  "assets/ui/map_stand.webp": {
+   "sha": "ce20991ba1d672869e0a99b816a4da8894b281262f59ab5f6a8ce9d453f6751e",
+   "size": 41878
+  },
+  "assets/ui/map_stonehouse.webp": {
+   "sha": "64ba604426838f04c61db4d9e1969c72574993e850c757376d39b3f3fc1443c2",
+   "size": 39040
+  },
+  "assets/ui/map_tent.webp": {
+   "sha": "a92bbb6e05e69b23aecde64d675be8ab37d37975c1894d4d6ece0172b40d07ab",
+   "size": 39896
+  },
+  "assets/ui/map_tree.webp": {
+   "sha": "65113dca5b7714ff6937b935a2576c78417dad676180c77c8063e27db3c6c1bb",
+   "size": 22400
+  },
+  "assets/ui/map_tree_fall.webp": {
+   "sha": "ea3a682503ac0e46a7e7e80bf1d7f4a9e89533e10ea9eb825465f6fdad124441",
+   "size": 24764
+  },
+  "assets/ui/map_tree_spring.webp": {
+   "sha": "a6d0110c8b0e8ae8457197c6649a1f1be6ba7ce787167e446b7404e322951ed2",
+   "size": 25614
+  },
+  "assets/ui/map_tree_winter.webp": {
+   "sha": "c4bbadeb7113a7f480867e79286ddb9dd0c45abe6901e98d9926cbc2c33ba354",
+   "size": 25704
+  },
+  "assets/ui/map_triplex.webp": {
+   "sha": "7a1ec364ddf4e45fbeda459c810e1f0677ee1e5087bba9f6ad8ae0fb2bb1f73e",
+   "size": 40644
+  },
+  "assets/ui/mapfx_fest.webp": {
+   "sha": "1e9e94c0359969aab5b2a1d02c7ceda3cf9ef8f84b44ab8cd345d4a9a348b6b6",
+   "size": 12648
+  },
+  "assets/ui/mapfx_islands.webp": {
+   "sha": "78a1b40c0171d43039a470a0f195f21a67abe715394d544c9d5a62b142f71cdb",
+   "size": 42420
+  },
+  "assets/ui/mapfx_lachine.webp": {
+   "sha": "7d4486d93d5a5968136ff4e9cc62f469a137c680cc0e664dd6490adf6095c964",
+   "size": 54982
+  },
+  "assets/ui/mapfx_mileend.webp": {
+   "sha": "453def34750cf70ccba4cfde8ff672b2c7a5011ed62749606f515361bf5d76c1",
+   "size": 64550
+  },
+  "assets/ui/mapfx_oldmtl.webp": {
+   "sha": "48cca5a6579f0356a45b6ea342f9e419f46d7321438853ea2127f268ffb23cb7",
+   "size": 27618
+  },
+  "assets/ui/mapfx_plateau.webp": {
+   "sha": "42f4609f1b7bc02da2a837c3d314c8a03b00e2497f006c8360a7febcaec05cf0",
+   "size": 36542
+  },
+  "assets/ui/mapfx_port.webp": {
+   "sha": "dddf7b2c2234b53c1fd952c5d35e6180a7557957d8d5c3b6cad72364706af234",
+   "size": 25762
+  },
+  "assets/ui/mapfx_royal.webp": {
+   "sha": "9203d1ec8b0b13bd3f463a7b935dfe3f6e5f19e9ff9cf4f78e90cc92800ab8c1",
+   "size": 43568
+  },
+  "assets/ui/mapfx_xmas.webp": {
+   "sha": "28f8811d2484f2dbec5263d9bfe66a2048eda971e41c2c5ec226e83d01965a97",
+   "size": 14610
+  },
+  "assets/ui/md_bronze.webp": {
+   "sha": "1e708ec9d655b0ec05a6b7279d264294f432b01a2557f12251a28689f754aaf8",
+   "size": 14652
+  },
+  "assets/ui/md_gold.webp": {
+   "sha": "c415965d6cda4c6a2a25487331490846a9d513695b8afe4589f3b3013983648a",
+   "size": 14216
+  },
+  "assets/ui/md_silver.webp": {
+   "sha": "42fecc07fe92037756f5f52bd50f42774210b89fa912726573cb6349b27db866",
+   "size": 14274
+  },
+  "assets/ui/metro_0.webp": {
+   "sha": "11a364527b2360c273bab632e1784b1c1a11393c7004c3a66422d9dae9a7a868",
+   "size": 10690
+  },
+  "assets/ui/metro_1.webp": {
+   "sha": "847f06f123fafa1fa114e9cdd636b414291145e74242bb20a58f16fa39b55d3b",
+   "size": 10858
+  },
+  "assets/ui/metro_2.webp": {
+   "sha": "75d2ea8d3f8911a4fde8e2d1b5d2ec323f9e9c5747510597fcff41ee2ca4ce0a",
+   "size": 10146
+  },
+  "assets/ui/metro_3.webp": {
+   "sha": "d75cc3c6731eee141a808899b491158317f2462e2e0cacd53200a720952d8124",
+   "size": 10868
+  },
+  "assets/ui/metro_4.webp": {
+   "sha": "29ca42391a513ce28e1a808f0396e64e4b3398ab423c0b82765e6436c107349e",
+   "size": 10944
+  },
+  "assets/ui/metro_5.webp": {
+   "sha": "bd590c462dff6b98ae38a742932f3adbd25221be028579d3057c5e3059571ce5",
+   "size": 10764
+  },
+  "assets/ui/metro_6.webp": {
+   "sha": "c4a445e0aa0b2d84b76ccc54c11d4031528f64c66981bf86eab25fa43d84262d",
+   "size": 10724
+  },
+  "assets/ui/metro_7.webp": {
+   "sha": "c9366fd0d2a50dcd41f1c7aac93b64a6d89b7cda34453c326bb2c2ce35eda930",
+   "size": 11010
+  },
+  "assets/ui/mv_aquarium.webp": {
+   "sha": "1d6621cf14b9fb59452c0a236769e6165068c1e69f99bcce83d6690d93d0e906",
+   "size": 17616
+  },
+  "assets/ui/mv_armchair.webp": {
+   "sha": "d55e1e6fd62f5e75132692d302bd9bc90528d0e7f643ad0263f33ea92d04354d",
+   "size": 7974
+  },
+  "assets/ui/mv_bbq.webp": {
+   "sha": "4ce30887250add0f79ae966c1e624ce1e11f2a3954a4545f54ef06a2d3e23b9d",
+   "size": 18980
+  },
+  "assets/ui/mv_bench.webp": {
+   "sha": "699a160e0417e36df29d0461f6b95caaff81b2804ad95af0b339867c7a167855",
+   "size": 14702
+  },
+  "assets/ui/mv_bg.webp": {
+   "sha": "414c19bf33b94ef5938001254b83742fe6a2c1d88f858b1a6f321c89f253f462",
+   "size": 128648
+  },
+  "assets/ui/mv_bike.webp": {
+   "sha": "23b1203f8da07216cade08bed32edd9f49fa08ea5e988a76c8e3e96371eaa6c4",
+   "size": 28630
+  },
+  "assets/ui/mv_bookcase.webp": {
+   "sha": "5380bdf8770bc4ab3c8dc1e70a0597d093f364f88c45e5526e239bd0a774117a",
+   "size": 6670
+  },
+  "assets/ui/mv_books.webp": {
+   "sha": "9b6e24f8e5eccbb0e04f94f3ab18632387e6d7204265643ef55bad9693c8a57b",
+   "size": 23002
+  },
+  "assets/ui/mv_box.webp": {
+   "sha": "b10ded199a928464cf4fd3fdbd6d33829d267eef59c22f394bf645300415c4b1",
+   "size": 5902
+  },
+  "assets/ui/mv_box2.webp": {
+   "sha": "e649211ca26fbe634440eebad7449f775a44dead47fc1e95682c6110dce09207",
+   "size": 6578
+  },
+  "assets/ui/mv_boxstack.webp": {
+   "sha": "756e8274cf01fdba6ad9964513a4934900b5a0217b3816fc3ea160944a2dcf40",
+   "size": 21414
+  },
+  "assets/ui/mv_cab.webp": {
+   "sha": "9002114b28dde5cccdd33c081cbd127c8fd2b07b72a35565d6c2d99fde30a8c4",
+   "size": 16744
+  },
+  "assets/ui/mv_carpet.webp": {
+   "sha": "c4045745a8bf6831820ba77d93208a0c155fd68d4223c33306e8fd6f720ea5d3",
+   "size": 7544
+  },
+  "assets/ui/mv_cat.webp": {
+   "sha": "2f59a33da03109b25e8653a12ad2d0708ce8fe172d1860becc0081b2f1d2fbe0",
+   "size": 19178
+  },
+  "assets/ui/mv_cattree.webp": {
+   "sha": "0efec925fb01eecabb8bc7862243f57ae0ac91bb2a103c485b8395cc9980452e",
+   "size": 32074
+  },
+  "assets/ui/mv_chair.webp": {
+   "sha": "0173e5966895c22337472a5f573084988474a56122297071e5a86ff7844a1ad9",
+   "size": 7684
+  },
+  "assets/ui/mv_coatrack.webp": {
+   "sha": "6de58d1e36a61ddfd5ecea7ef2f3e480a2f1fc4ef42b2a1d82a1318b5730e6e0",
+   "size": 23316
+  },
+  "assets/ui/mv_couch.webp": {
+   "sha": "f357c0c75e9541fe73fd06a77c62d15dfa87707aaf0bc1b1b9c5a8642e1d66bd",
+   "size": 8788
+  },
+  "assets/ui/mv_crib.webp": {
+   "sha": "ea176545e9450f26bdcd6c85fcfefd24cd1852303f52ce584e761a9617322ee2",
+   "size": 25440
+  },
+  "assets/ui/mv_desk.webp": {
+   "sha": "56b57c120a0cfa094e46d45efa2b259d5329116c090f736c1c9a84d959b356bd",
+   "size": 6298
+  },
+  "assets/ui/mv_dolly.webp": {
+   "sha": "d7a120e0fe5a4b2a05cd7d140375d1396eb3cb3030ef898072704b9f0caeb404",
+   "size": 10728
+  },
+  "assets/ui/mv_door_l.webp": {
+   "sha": "4539098fc16a0844f14c5fb59413a37456433e711366b8672e3ff5bb47a8673a",
+   "size": 5222
+  },
+  "assets/ui/mv_door_r.webp": {
+   "sha": "078025ba8a70b59ab5fa4e14b779afeed9ae43ee2e47a60011225f017c43404a",
+   "size": 5186
+  },
+  "assets/ui/mv_dresser.webp": {
+   "sha": "e661f30f84c59fea7afe57b7e2175d0712f537ec656c76cdc9adeaab913e09ca",
+   "size": 6194
+  },
+  "assets/ui/mv_fern.webp": {
+   "sha": "77d2b39b072cd8f7095f1b2c1efa2d8c528a62400adbf59a78c00ce2e749d9c4",
+   "size": 36748
+  },
+  "assets/ui/mv_floorlamp.webp": {
+   "sha": "b4215f5ea4e6ba322a89fcbf80d58eaec2fad44349eb7ab2970362b0491322b7",
+   "size": 8418
+  },
+  "assets/ui/mv_foldmattress.webp": {
+   "sha": "e4530c34c853c22276e6221cf236121b215fafd480730e131932a65f54e57a75",
+   "size": 16678
+  },
+  "assets/ui/mv_fragile.webp": {
+   "sha": "7c08e69396a6bc3dc8ae125e99afbd3b8f8ca53719b8362b1dbebc0af8b39ba6",
+   "size": 17770
+  },
+  "assets/ui/mv_fridge.webp": {
+   "sha": "0ac4806c84196e1f6038a6f3f10f1d3af453aaf06c31053d0d95493b6928a686",
+   "size": 5820
+  },
+  "assets/ui/mv_guitar.webp": {
+   "sha": "cacd6b6075c6eda6439e31fca7c45db1cfb9fdc887e070fe0844e847a72d8cb6",
+   "size": 14520
+  },
+  "assets/ui/mv_hockey.webp": {
+   "sha": "31cd6bbbbe74aeeb23eebc5ec259fa2f51e5694ca7b71ae2daab785d832722e8",
+   "size": 22852
+  },
+  "assets/ui/mv_ironing.webp": {
+   "sha": "e2733e316620c1cf2a930b52c0c1faad70ef4553c4d4868dfce534f9918d5832",
+   "size": 20340
+  },
+  "assets/ui/mv_key.webp": {
+   "sha": "f3159f3f1c65507266fd3503726123f9409bd2cde4c1bf68a46690f016157ba8",
+   "size": 16332
+  },
+  "assets/ui/mv_lamp.webp": {
+   "sha": "46b01cf00d71817c972e45b346175999be049a9e659a356b5a4bb2a79ed95357",
+   "size": 9378
+  },
+  "assets/ui/mv_laundry.webp": {
+   "sha": "8e72501d2ce54d9fd3e4e0592a297af127341f3516d6e8fbf42673def642036c",
+   "size": 36404
+  },
+  "assets/ui/mv_mattress.webp": {
+   "sha": "169492e92fa46d04603cf15f8e047414b082daebed9034d3f5c65c2c1089183c",
+   "size": 11394
+  },
+  "assets/ui/mv_microwave.webp": {
+   "sha": "e236177eef7aae5aa49509a4e1aa8f803d8c652a67ba07043157d61d1810ecc7",
+   "size": 13026
+  },
+  "assets/ui/mv_mirror.webp": {
+   "sha": "af9cc0fddaa8f025e17cd73cde78f2c6c5f0159cdae7d819e6e7fa3305ed9ed0",
+   "size": 10460
+  },
+  "assets/ui/mv_nightstand.webp": {
+   "sha": "d81150075088954d39a76777bdd902faca7e2e04fa51ea3fd29a61e9493e30f5",
+   "size": 16176
+  },
+  "assets/ui/mv_officechair.webp": {
+   "sha": "dfb9d1d36d1390985d6eae6fe47fd864029ea18afd31fb37f1255e84d8c52593",
+   "size": 22860
+  },
+  "assets/ui/mv_piano.webp": {
+   "sha": "c517f7f2f8c28bd25c84c1502fcd7240b1336355ef4e8918ea45a8a4a423f175",
+   "size": 10778
+  },
+  "assets/ui/mv_plant.webp": {
+   "sha": "b16f194b3e92f2fd93f15e1e8c346ae780d8828f97049175f0971115b5374363",
+   "size": 21564
+  },
+  "assets/ui/mv_record.webp": {
+   "sha": "55d55f3f247e76ac83293387d73b907a7a6aa5396b837d721dbf1e36dd4f2eb5",
+   "size": 18370
+  },
+  "assets/ui/mv_rocker.webp": {
+   "sha": "a6eeffdee7d19a5524173cc4d0bb4d660ca72640949791ab531252e972523315",
+   "size": 22646
+  },
+  "assets/ui/mv_stairs.webp": {
+   "sha": "0cdcc6df5bfb3b77c997eedf77d275f444df4beecaad3de87a876c746a1a5220",
+   "size": 21144
+  },
+  "assets/ui/mv_stove.webp": {
+   "sha": "54694d3afbd8e73b478901f57f7ebb3c2a2de8057cb6899984b45fe04c909154",
+   "size": 10046
+  },
+  "assets/ui/mv_stroller.webp": {
+   "sha": "5ba0fc651106ce1a7fabe16272a8ff95c58768ca6777c77d1ddb6a5aaca641c3",
+   "size": 23940
+  },
+  "assets/ui/mv_table.webp": {
+   "sha": "b4c5563a622d2c929a6dd1fd4b5506f147c6d2992663a84dd101dec448ce35e4",
+   "size": 5968
+  },
+  "assets/ui/mv_tk_dl.webp": {
+   "sha": "d14d7b1af2b58555e13a3fbf2a21229b4dfaa68f1e2b391dd987e95ca27842e2",
+   "size": 16476
+  },
+  "assets/ui/mv_tk_dr.webp": {
+   "sha": "4d3983777120f5f0c7510785f6d75305487cebc2ddd0682512a17d151bf0d689",
+   "size": 16046
+  },
+  "assets/ui/mv_tk_open.webp": {
+   "sha": "334849478479773bf4f9bbb813f1618ac229cff667aab85f8a3d5ab5a4bbc4f6",
+   "size": 145796
+  },
+  "assets/ui/mv_tk_sdl.webp": {
+   "sha": "331a081551d6c50c290b674aa9135c11da7294e884b5097f9a98c4440a4361c5",
+   "size": 9206
+  },
+  "assets/ui/mv_tk_sdr.webp": {
+   "sha": "e5839a6047288383d9c5f20781268965f8a4cf545752c7e5ee1c11842ada2eae",
+   "size": 10490
+  },
+  "assets/ui/mv_toolbox.webp": {
+   "sha": "88a48c9054712f76541357dd8d7801e850e186a234604ce9069a2cf00b822eef",
+   "size": 15122
+  },
+  "assets/ui/mv_trailer.webp": {
+   "sha": "43381a70f7ce240705898c85cd1643aa516239f6c1149794b56b89af2225b2b2",
+   "size": 10208
+  },
+  "assets/ui/mv_truck.webp": {
+   "sha": "1745ff57514a0d0840a91266f4c06d99832d9afa3000899bc2ba817ec912a5fd",
+   "size": 41170
+  },
+  "assets/ui/mv_truck_body.webp": {
+   "sha": "502dbf94481fd47bbcd629fe59d118c8820067324ead6cdf6ee4e6b091e6e2d7",
+   "size": 29374
+  },
+  "assets/ui/mv_truck_cover.webp": {
+   "sha": "dec4fc3aba22ecf580f41d3f1488d99174c2e5d82d148f88b35297df7d5e2647",
+   "size": 144074
+  },
+  "assets/ui/mv_truck_open.webp": {
+   "sha": "b548e4c506f734fdec46b97fef2bbc9b07b4433cb5624c911510d05f414d6e2a",
+   "size": 173620
+  },
+  "assets/ui/mv_truck_shut.webp": {
+   "sha": "c2324a27ca6ece24c9b8a7e628ee944538dfd5775f2334a238a206f28ae149f8",
+   "size": 160308
+  },
+  "assets/ui/mv_trunk.webp": {
+   "sha": "3fcb3d691ed2cc72ee44a0d99b409b294ec91005283d329eb7e35381e04f0b86",
+   "size": 21732
+  },
+  "assets/ui/mv_tvstand.webp": {
+   "sha": "54307f5bf99a525328eef2d2e61d1e5186db7b565eeaf29098fe7f657aefe904",
+   "size": 15010
+  },
+  "assets/ui/mv_washer.webp": {
+   "sha": "146601a2dc07aabb5640b614d54f5ba60bb4cbdae7aa46fb4cd4e6dd13ce8dec",
+   "size": 6034
+  },
+  "assets/ui/mv_wheelwell.webp": {
+   "sha": "01a97fb197cf1cbdae4f845cc7d2de9f4b99ee0d7fb041456171f2d158be88ec",
+   "size": 19854
+  },
+  "assets/ui/mv_xmasbox.webp": {
+   "sha": "9c9de8973560d28a8477e9c2810f9c34c27f6e284124beb1c38798987e0468d6",
+   "size": 20688
+  },
+  "assets/ui/nb_baker.webp": {
+   "sha": "cdba46a780c262193d4ca6dbdf5ddcea40c203166e0563aee08181e72545e4f2",
+   "size": 13724
+  },
+  "assets/ui/nb_berries.webp": {
+   "sha": "96e9ceab00bda320cd4d5895a80198cd724526beffd4118ba2aa8aeda7ac0767",
+   "size": 21184
+  },
+  "assets/ui/nb_boy.webp": {
+   "sha": "11828ccc682403c5eec877ad635b8fdfd1d0f501a349bffb6c6f3760ab27d1d3",
+   "size": 15756
+  },
+  "assets/ui/nb_cap.webp": {
+   "sha": "2ce442f155382ea230e01d9ef7df36018d5f53a07c87caa4ba589e5c38a0f404",
+   "size": 15516
+  },
+  "assets/ui/nb_chef.webp": {
+   "sha": "21f4efae8e75a411a5d8f4bd7587bce404f1207f5a7717779cfc219bb69d7bd8",
+   "size": 13110
+  },
+  "assets/ui/nb_cyclist.webp": {
+   "sha": "fb07789a9070b0b329c90f1e9f846bf95fa8dda63813baf31aa9fe77fb55602f",
+   "size": 16558
+  },
+  "assets/ui/nb_dad.webp": {
+   "sha": "67f4fca4a4bc927d99b5499cc1cd1b368414d69ab56d8d0c1bc7e2528ec632a8",
+   "size": 14390
+  },
+  "assets/ui/nb_dog.webp": {
+   "sha": "627aefede3a0f91bed1cc06de848ed57ee3518df46c53b86b97891da0e9dcec0",
+   "size": 17280
+  },
+  "assets/ui/nb_gran.webp": {
+   "sha": "bbc1bf6d6647b4b6deb0d1332cecfc4687cf92a68fbbf987fbffc01482a0d8f1",
+   "size": 16714
+  },
+  "assets/ui/nb_grandpa.webp": {
+   "sha": "16b013e880b9750f7f825220b67f968495a3eaa78694ef53095b0855231e3cbc",
+   "size": 20662
+  },
+  "assets/ui/nb_host.webp": {
+   "sha": "7b159a471f128052df79b74ce2fd697a5200376f1265e2a6492b868765d7c0e5",
+   "size": 15842
+  },
+  "assets/ui/nb_kid.webp": {
+   "sha": "cbfbe430fa4332e123850bca9936cdcc3fb8fdd2a81b3c11121da1c31220c96a",
+   "size": 15284
+  },
+  "assets/ui/nb_lady.webp": {
+   "sha": "9eee420040edb8b7dd4f96f19dfa250f12788c4a979dbe5671e564047473d173",
+   "size": 15102
+  },
+  "assets/ui/nb_mail.webp": {
+   "sha": "df88b5cbd0d507e7ff1d22726e7215fd3f35a05621eeaf19c724bbf1e6ef0a6d",
+   "size": 15934
+  },
+  "assets/ui/nb_musician.webp": {
+   "sha": "70fccfd779b4d0dd1d5a37f0eee86ef7c86f62d42cff98b672c3958075e0f592",
+   "size": 17578
+  },
+  "assets/ui/nb_nurse.webp": {
+   "sha": "0ddc13e631d19359bb6b27ed9f9a6d4869c6dd2bee9b7d11932d58fda56d68d2",
+   "size": 13590
+  },
+  "assets/ui/nb_owner.webp": {
+   "sha": "ce22bc869782b22c175fe1bb197686285f3ee467da3276b31a9dd68a58bcc1d9",
+   "size": 19188
+  },
+  "assets/ui/nb_painter.webp": {
+   "sha": "39f680aa4be2d686fe29392db8ba248edaa4648a905404dcb567b76236f624f6",
+   "size": 17302
+  },
+  "assets/ui/nb_plaid.webp": {
+   "sha": "e06321a6be19d2125556881c45de3c0b540c87e3188664b64c7e15d49c8bfdd2",
+   "size": 22038
+  },
+  "assets/ui/nb_rain.webp": {
+   "sha": "5b451dbb23e587ea3ae5cd4c43f361152c3addd6391265f0aec82a2313b84dc1",
+   "size": 14426
+  },
+  "assets/ui/nb_rink.webp": {
+   "sha": "9c6edb5ca5062f5f674e01be3e441f796a23066bbbd01cc778e64a10bc3e4f5a",
+   "size": 16464
+  },
+  "assets/ui/nb_scarf.webp": {
+   "sha": "be496f3398b1cc0f3d7ad94dad4361374046ab7ccda85846e01a1701142aec1e",
+   "size": 18550
+  },
+  "assets/ui/nb_student.webp": {
+   "sha": "5128bf2d38cfffa0f817ccff1a8d4f1cae50d355f0ad5892fed9927a58f82651",
+   "size": 20630
+  },
+  "assets/ui/nb_teen.webp": {
+   "sha": "26df6b71d416e5a8b4bee42d06a0d5d14045927850199cbb938abd575aa2212d",
+   "size": 15250
+  },
+  "assets/ui/night_lachine.webp": {
+   "sha": "b1c20589cd70c9ba2f5fc3c788dafb864c52b694054b8962f6ada68d5c5169ef",
+   "size": 518
+  },
+  "assets/ui/night_mileend.webp": {
+   "sha": "4d21a0cf369a60d04d1bc4c1b28ba157bc7f51b2a551c5dff945126b4c6e79d7",
+   "size": 4256
+  },
+  "assets/ui/night_oldmtl.webp": {
+   "sha": "42d71fc0a5aa6cff6a4a423ec27799cd31c591a3307b1111cb030a71c10c4807",
+   "size": 6258
+  },
+  "assets/ui/night_plateau.webp": {
+   "sha": "bcb01b91560d88a4a70d0ac1db23470cbd0721d46a763f021c12865a6eddefc4",
+   "size": 3854
+  },
+  "assets/ui/night_port.webp": {
+   "sha": "265c158eaf8423ab8db88cb49270e2a467916b98d29359a8616f5a01dc55b8c7",
+   "size": 2552
+  },
+  "assets/ui/night_xmas.webp": {
+   "sha": "63a565161289b2cadbf778add938e9b087610c640364bec5bacca782263f1a9d",
+   "size": 4310
+  },
+  "assets/ui/obst.webp": {
+   "sha": "61f059d2ff5cf6fe14817aa7653136c94f0b41043beafe88f69d800d0edc1288",
+   "size": 82586
+  },
+  "assets/ui/pc_downtown.webp": {
+   "sha": "fedbc3aaf288d5bc8627e423c755e51183204d99ad94e72d3eee734cde5088d2",
+   "size": 79576
+  },
+  "assets/ui/people.webp": {
+   "sha": "34ea952c4f3a6502cf564a7310ef2cd65ed99f55aff0eb4c42b0a2846d631d88",
+   "size": 108118
+  },
+  "assets/ui/pill_coral.webp": {
+   "sha": "9a7238d75060678590462fa626b121415cfff9b0c26a5a45c45e7cabb9b81a2b",
+   "size": 12508
+  },
+  "assets/ui/pill_cream.webp": {
+   "sha": "c672930b5fd5db6c7209f14c34e17775a4900e06844a3285069c56050e30b834",
+   "size": 12010
+  },
+  "assets/ui/pill_mint.webp": {
+   "sha": "0107c9e0d41140b411f647144bd6fa6d146199a88310c69e456b668646fd8dfe",
+   "size": 11990
+  },
+  "assets/ui/pill_orange.webp": {
+   "sha": "76b81654d8611132945eafc88cb69f2fdb39aeb00ccd54e04ef4f2533e809374",
+   "size": 12260
+  },
+  "assets/ui/pill_white.webp": {
+   "sha": "d5fd0d3a0131b0223a3b2f22e11e4c39ebf21cad7da25ca34fa2421744438191",
+   "size": 11810
+  },
+  "assets/ui/pill_yellow.webp": {
+   "sha": "139f3e2b532e3b94f2a8bd6162352c3552e4384a9f826ab8b4fd426969daef40",
+   "size": 12600
+  },
+  "assets/ui/pin.webp": {
+   "sha": "8f3a925b59ed24a406c9ebd5c80227b4c0386161c30ac3ea9280e6fd6a0853ad",
+   "size": 10880
+  },
+  "assets/ui/pl_buried.webp": {
+   "sha": "31e0f2ff016b2ecb3a1f22b0426f3f7b3774c17351691f43e41a9a6de1a6a8da",
+   "size": 18916
+  },
+  "assets/ui/pl_drift.webp": {
+   "sha": "714fc5f451469ac51aae48d316616589f4ba699ffb394af129bcac4e1a7200b5",
+   "size": 15998
+  },
+  "assets/ui/pl_fronts.webp": {
+   "sha": "eca209f29bba4ed95a811537cf5d6f2685dcf75b6d7f013ea49dc8e5886a7a63",
+   "size": 142998
+  },
+  "assets/ui/pl_houses.webp": {
+   "sha": "bf8b8e2d76b0550d18f50783abcd336ccb454cae08321aeb0bcf670359998ce2",
+   "size": 132308
+  },
+  "assets/ui/pl_hydrant.webp": {
+   "sha": "7a917b5181b7a63e8e34a74e64946c1547653e419ff66810ba885df7272d5124",
+   "size": 18216
+  },
+  "assets/ui/pl_ice.webp": {
+   "sha": "86036195aa92d0c6df22a52da8d976058c681daf075e387fdc3ea7e5468d5cfd",
+   "size": 22972
+  },
+  "assets/ui/pl_road.webp": {
+   "sha": "1edc0d0e2bcdf7bf0214f6815c0fe8de2990b33a9a3bafcc90959ac72a2f11c8",
+   "size": 5988
+  },
+  "assets/ui/pl_road0.webp": {
+   "sha": "e46a024db90ec8a00b4da45e2cc9c7362f4782506e2950cf7cd16d5defb9881b",
+   "size": 4730
+  },
+  "assets/ui/pl_roofs.webp": {
+   "sha": "ed4c0d53b4737cc8652e215b0b628bc0c0bae11cf1d63cbf3cdcd6ee2c682b44",
+   "size": 72530
+  },
+  "assets/ui/pl_snow.webp": {
+   "sha": "d9bbe6b22b88a46b5626eadc46f9d89f0286380c742cbd1ec694d78bf71fc37d",
+   "size": 5556
+  },
+  "assets/ui/pl_snowman.webp": {
+   "sha": "531e484eef7cd6467e7e1fe56b066008d50692bd4cc248d7f1915759b6ccf7f1",
+   "size": 20192
+  },
+  "assets/ui/plaque_stars.webp": {
+   "sha": "e6d20d20bde0bfe70e5b3fb9019d31f1bb20f9c235240a1e3d6524e426d97cb6",
+   "size": 11990
+  },
+  "assets/ui/plow.webp": {
+   "sha": "be6b9a43a84e7abaa2af480e23c37035b58c982aa9e285aacbc80f7d74136c36",
+   "size": 11664
+  },
+  "assets/ui/props.webp": {
+   "sha": "2620b0990e2e7ec0ceb2589adf3d25b2aee7792a70fe8789d0e67e9ae6301446",
+   "size": 233886
+  },
+  "assets/ui/pt_bal_r.webp": {
+   "sha": "bd23c7e38a900db97dc096e38b6d3a2ca47dc93d5ed19fb30038c39facb3fecf",
+   "size": 5178
+  },
+  "assets/ui/pt_bal_t.webp": {
+   "sha": "81e1bf624c4698dd1cb2e93b6d1d517d3a6f0c865841a2ae99bcc517c6e1d16a",
+   "size": 4938
+  },
+  "assets/ui/pt_bal_y.webp": {
+   "sha": "6826faa6745349d765128b429ba66df78f0410ce345b1597ef5a44cedd1cc32c",
+   "size": 5012
+  },
+  "assets/ui/pt_confetti.webp": {
+   "sha": "3405e071af48e57035345546f156d50e08ca36b5d8f7b6a4ca5408c67b59ee40",
+   "size": 12246
+  },
+  "assets/ui/pt_popper.webp": {
+   "sha": "1a3f1dc9c5ec875fcc6479feef45942aa597039b471417a6391151a92adca155",
+   "size": 10574
+  },
+  "assets/ui/pt_spark.webp": {
+   "sha": "2a2c07f68ffeae3e6d6384cc662eaa4d82f757087183225919511405dd2dbbd8",
+   "size": 6236
+  },
+  "assets/ui/pt_star.webp": {
+   "sha": "5afbe9df49007a15cd0e35bd22a58c410fdfbc79aeecdb87d125404709381b19",
+   "size": 7182
+  },
+  "assets/ui/pt_stream_r.webp": {
+   "sha": "c91857f3ed1a2d5ab517bd30c9e8432d1b8fd76bb7426c118f61bed16afd36d6",
+   "size": 6498
+  },
+  "assets/ui/pt_stream_t.webp": {
+   "sha": "e7431ad22ed038ca87a349952945f2dd170d7676c476b663b0dead46ec55e7b7",
+   "size": 6090
+  },
+  "assets/ui/pw_blade.webp": {
+   "sha": "1b2464bf809d619498700ec38f34522c374891d4332abe7e4ab9e894900d484f",
+   "size": 18672
+  },
+  "assets/ui/pw_bubble.webp": {
+   "sha": "fdc353ee00aa50582b22e5157c8cccb07c87c55badda9266404736613eff705c",
+   "size": 19610
+  },
+  "assets/ui/pw_coffee.webp": {
+   "sha": "392c9d3b401edf8a4f3e1e2d3b0d2c7e2c4bbd7de5b550ed1d543743d6451526",
+   "size": 15878
+  },
+  "assets/ui/pw_magnet.webp": {
+   "sha": "ad8f755c167375d1540a03057d8d202d58be70abd236cf6b7207bb132c109051",
+   "size": 13130
+  },
+  "assets/ui/pw_mitt.webp": {
+   "sha": "ac2fc840f45bf2a1d37ffe63c870850d3bec492ce8bcbf04ef1118bcd24e63dc",
+   "size": 16862
+  },
+  "assets/ui/pw_officer.webp": {
+   "sha": "546256cf6c06e93eeb1edd1c770ce6ac2f96cfdaee75d4d3e4913695e9136198",
+   "size": 20596
+  },
+  "assets/ui/pw_pin.webp": {
+   "sha": "4ce5c6f7792a287aad76a90553add9a0cea1a11cee3753954de59d3eaf105110",
+   "size": 8676
+  },
+  "assets/ui/pw_salt.webp": {
+   "sha": "a08493388e9bc69c2010f64556b1504a04876e614e725d6b8ceb8e6e24720186",
+   "size": 24510
+  },
+  "assets/ui/pw_shuffle.webp": {
+   "sha": "5be23a10c81b13df39817842da864b10a01bdb4377c110d61e2fc622d826c8da",
+   "size": 19408
+  },
+  "assets/ui/pw_tape.webp": {
+   "sha": "7c3f252f502576e610eefb5b4858f059c8c788da1a0dced0b17d507b8c6e4b99",
+   "size": 22392
+  },
+  "assets/ui/pw_tow.webp": {
+   "sha": "0ddef320d6e251ce48e88546ad7b89f4934fc287a12c757e3a4d1d6e0bd87193",
+   "size": 15454
+  },
+  "assets/ui/r0.webp": {
+   "sha": "3973b6091d7851348ef960d4b2582666a0c2a7811c0b944c2e86f00144d0193a",
+   "size": 22952
+  },
+  "assets/ui/r1.webp": {
+   "sha": "0e8050979fcf2feac3fb16df4eede921d8d677b2c1e515a6d02b3af8bf869512",
+   "size": 32228
+  },
+  "assets/ui/r2.webp": {
+   "sha": "322866b1d6de35dd4caf8293334df72baaf1e2a41d90d6a4d1655e044dd6c0f6",
+   "size": 23598
+  },
+  "assets/ui/r3.webp": {
+   "sha": "71395217f9c4f09f7a89416955254e49e9452403ba7bf3de2f85a161293cd7ef",
+   "size": 24162
+  },
+  "assets/ui/reward_chest_closed.webp": {
+   "sha": "586bb4a65930a9c78a452268e8aebcc7fbbe89ae651ffb957c8903fbe4e3a44f",
+   "size": 19126
+  },
+  "assets/ui/reward_chest_open.webp": {
+   "sha": "d39ede7aa269e8efe398fbaf933b0fba6bb407b8e596380eb67f7fcf629c6e43",
+   "size": 20872
+  },
+  "assets/ui/reward_coins_big.webp": {
+   "sha": "9060373eb73ab76e4002a3b40b3c8358273f109c39fc1481b0ce7482dcfeae71",
+   "size": 20654
+  },
+  "assets/ui/reward_coins_small.webp": {
+   "sha": "d0c920ef29139bc282eae19e50efbd5daaef0d08399dd0aa915edf7fe188a99d",
+   "size": 14378
+  },
+  "assets/ui/reward_gift.webp": {
+   "sha": "8bd4d160878416d80596a7fbc9cd59658b97df62e53a83701de414c46791b4ab",
+   "size": 13300
+  },
+  "assets/ui/reward_stars.webp": {
+   "sha": "04ad504bbf262b165496f7868d6ab5a6f533a472120caf26499c82347e839256",
+   "size": 12124
+  },
+  "assets/ui/ribbon_blue.webp": {
+   "sha": "5130902449ad1cc990822bc39df6ea8b36c5f92cd28a74cdea7ca58fe8e79f66",
+   "size": 24734
+  },
+  "assets/ui/ribbon_green.webp": {
+   "sha": "d6fba6b0ea6af09a419e15a7e5b7a06600588038f600af2064ec5af340efd3da",
+   "size": 23396
+  },
+  "assets/ui/ribbon_red.webp": {
+   "sha": "1a1702c31a290db9b3bb9ec099ce30feeab23857b3061a0f232a12193f0814d6",
+   "size": 23896
+  },
+  "assets/ui/rider.webp": {
+   "sha": "6bc603429b380eb1fe251769cf5ac00f7d5aceedc3d3fdfe5183ab81a4a86392",
+   "size": 195470
+  },
+  "assets/ui/rk_bg.webp": {
+   "sha": "8d13c510198c5b296c21f655d847e619ec7a4ec89ae879c7ada1f6d9b845960b",
+   "size": 155332
+  },
+  "assets/ui/rk_bg_dusk.webp": {
+   "sha": "ae388ce8ce63f73b34aea77ccea9057fdabc92bc00f148b4676a9ff735e33003",
+   "size": 180704
+  },
+  "assets/ui/rk_bg_oldport.webp": {
+   "sha": "418ecf308cfd5504034eb94c457aa26041d4784fdae886d2650f0556d5adcac9",
+   "size": 202162
+  },
+  "assets/ui/rk_bg_royal.webp": {
+   "sha": "517a97b66524b6672790aec0564381e6f40516ce6ca7b86bc0f922f6431ce437",
+   "size": 267322
+  },
+  "assets/ui/rk_board.webp": {
+   "sha": "b3e1c1c44083694184953f412700a5fad80ebc782210c0a80fe8444d9f069fde",
+   "size": 9746
+  },
+  "assets/ui/rk_board2.webp": {
+   "sha": "1bcd86c552cef20d3da5de04ec7e3766f128acef0e1e6962765e0a512faa58b1",
+   "size": 7296
+  },
+  "assets/ui/rk_crate.webp": {
+   "sha": "4779bde3da2b3ace1b616173e86628746d71b115e4098917296c83ec86900987",
+   "size": 11646
+  },
+  "assets/ui/rk_dome.webp": {
+   "sha": "1b4cb849d31a0e3bd73fbd04a259e61c473f870587bedb9052ea7b59d56b17ff",
+   "size": 8202
+  },
+  "assets/ui/rk_fence.webp": {
+   "sha": "0bf109e6346d29912434521d8698bee9a9f1bf3a9797105f6b6c6c91743b5cab",
+   "size": 106844
+  },
+  "assets/ui/rk_gate.webp": {
+   "sha": "c15358a2a44e14de3909596419b7e22079da74a43263be8578fb612dc97ef116",
+   "size": 25162
+  },
+  "assets/ui/rk_hex.webp": {
+   "sha": "31f365ba7d5fc63b70228655c2d4f926209a07ff097c88b2bc6be6f8ad85a975",
+   "size": 8002
+  },
+  "assets/ui/rk_mitten.webp": {
+   "sha": "3a7dcdea45639a94c11cda2cfdec2ad6515def664ff569a844df19291459e9ae",
+   "size": 10840
+  },
+  "assets/ui/rk_plank.webp": {
+   "sha": "e81ac874f09ae42e712471bcd6e075a7c2ef4e7080264c0ca6f6960c648874d3",
+   "size": 7104
+  },
+  "assets/ui/rk_ply.webp": {
+   "sha": "51735134367442e926beaca8bc5f120548def1d571013095286e89efd373614b",
+   "size": 10838
+  },
+  "assets/ui/rk_puck.webp": {
+   "sha": "861b9c960812f8d76f1d704a0ccef6f92408fce48d50a889797342c837f3fca7",
+   "size": 4666
+  },
+  "assets/ui/rk_snow.webp": {
+   "sha": "0ede0e45c4708172c0f7c2f14423fd390655afc3b60e98a308f3ada0a1ca583c",
+   "size": 9922
+  },
+  "assets/ui/rk_square.webp": {
+   "sha": "17e02031b0ed3866f04ae3edffc2763a50026381a7a408595b95afa4751fa844",
+   "size": 7558
+  },
+  "assets/ui/rk_star.webp": {
+   "sha": "79b67da560bab007aa9f433183e53e6dd31eb8cbbb57350b03bf02653f03b77a",
+   "size": 7268
+  },
+  "assets/ui/rk_stick.webp": {
+   "sha": "f1af35a5b25be5d90ed3a8db2d526c4c76a567299932909f6e843dbec00617f4",
+   "size": 5854
+  },
+  "assets/ui/rk_toque.webp": {
+   "sha": "5ab90fb24d46167f7a5dca2d1f4fd7a8b3fb4f81cf42a5bdffb100a72c3efc41",
+   "size": 11688
+  },
+  "assets/ui/rk_tray.webp": {
+   "sha": "9985a0aef0f5a5438d46334de3eed510fd3bde28a9547d46a3eca4d02f68ef4c",
+   "size": 12088
+  },
+  "assets/ui/rk_wing.webp": {
+   "sha": "23d722a1854f09e10917ee418053d7185f1478768297f59edb01e4dc27f1c861",
+   "size": 6156
+  },
+  "assets/ui/roofs.webp": {
+   "sha": "6cd60527f65f9eeb4958f93aeceded751d6fe592268edecd7b59c0fe73615a5d",
+   "size": 105300
+  },
+  "assets/ui/rowfx.webp": {
+   "sha": "d2f6465a42a9fee5ca3057f65bd5be6d8a02a4a4070d369a885d93bfa689e4cd",
+   "size": 223874
+  },
+  "assets/ui/rowfx2.webp": {
+   "sha": "9ec86d22a21f58474f056bae574e4df8092399d917ee9e2f0de1b8e5e0a375b7",
+   "size": 188258
+  },
+  "assets/ui/rows.webp": {
+   "sha": "e6e75a292a647d2a0fad81e1ce6ce1b74982a507818e2e9f9bdfdd30e65bf5bb",
+   "size": 565184
+  },
+  "assets/ui/rows2.webp": {
+   "sha": "f5d348cfba8a5c45a8153bdf037e6f0afb51600d83ff552719e18e3d52799479",
+   "size": 362380
+  },
+  "assets/ui/rw_bolt.webp": {
+   "sha": "029f067ba3688da41d7c5463e69f1c2dfa9a7ef75004e667d4f3b624f71265bb",
+   "size": 8178
+  },
+  "assets/ui/rw_crown.webp": {
+   "sha": "2702321c47d795aa2c94fc3f171604b2d4267b46c6650b3ce29433958ddc16dc",
+   "size": 12528
+  },
+  "assets/ui/rw_flame.webp": {
+   "sha": "33434ec4b1a876eb7a686748314aa37737bb99c0fe75925dcfffe6d772994c60",
+   "size": 11410
+  },
+  "assets/ui/rw_trophy.webp": {
+   "sha": "9363df8205aeaeab037e85632b093e20375b58ecc78bd248e5c84d1ccf76aa9b",
+   "size": 13928
+  },
+  "assets/ui/sc_card.webp": {
+   "sha": "03027e9ecfbd75616413638f60f95ce906ddf5c349db3213bc7c753100e1365e",
+   "size": 21284
+  },
+  "assets/ui/sc_coin.webp": {
+   "sha": "9a547a5c14c03addaa5f13d6df05d4296a293a537d0a44609914824b03e86d53",
+   "size": 41790
+  },
+  "assets/ui/sc_curls.webp": {
+   "sha": "044866cd87da67e3cf19faadb488d1587e396bab68068448e8d2a6a2c3e11d3b",
+   "size": 64062
+  },
+  "assets/ui/sc_foil.webp": {
+   "sha": "e41ea370672bc311c7a342d227b0ad33b8f640955348dda1ba28ad0023a2d90b",
+   "size": 85812
+  },
+  "assets/ui/sg_bg_brick.webp": {
+   "sha": "c54797fa0a36825e386d9863b2b1e63a275a1cca99aaaf76fd24d2b0bb13a0dd",
+   "size": 101666
+  },
+  "assets/ui/sg_bg_fa.webp": {
+   "sha": "b41ee7fc94e07a02820636c20780aa2402269ea33c5299649d330563aa4b0a4e",
+   "size": 114208
+  },
+  "assets/ui/sg_bg_fall.webp": {
+   "sha": "e6324270b4d73af5e5d93efa0d707c5dcf66e0f3dae5f8f68ecd3f14f4138932",
+   "size": 158768
+  },
+  "assets/ui/sg_bg_grey.webp": {
+   "sha": "2c9dbb8e7391ebef4262a04fafd327f656bb2470c600e2338d85a6934c6af3ff",
+   "size": 101908
+  },
+  "assets/ui/sg_bg_ivy.webp": {
+   "sha": "21d4a70ed91b44d974116171f9f4f678c1ccae1c4b903068966c8a331fdceaf4",
+   "size": 148850
+  },
+  "assets/ui/sg_bg_old.webp": {
+   "sha": "2ff6b3e3a8eae9f48203828b7b7f50b0f890de8ec08d2c6c3e27800b379a88de",
+   "size": 92860
+  },
+  "assets/ui/sg_bg_plateau.webp": {
+   "sha": "98a99691ab2d404b054c243c65fe784cc9687e14da0a2fe3ccddcff41df38631",
+   "size": 104024
+  },
+  "assets/ui/sg_bg_sp.webp": {
+   "sha": "30c77de6d3e8e296770fb8c5f837eafa849521a6169e36b7e4c1bb3fe92cb221",
+   "size": 91784
+  },
+  "assets/ui/sg_bg_su.webp": {
+   "sha": "09ee06d604d0012063f42a69ceb7ca51bc064552f8b2f48f3b9265cd27c6b6ec",
+   "size": 98564
+  },
+  "assets/ui/sg_bg_tree.webp": {
+   "sha": "ea37e189f5bbf78f57b59b77ecd088a89cf2c8ae0b55e557d8e6e389f55fb02c",
+   "size": 139492
+  },
+  "assets/ui/sg_bg_w.webp": {
+   "sha": "dffaefa59ebf5b8c39a19bc5914c1a1ed0e2c35e60554335145fee17aa95011e",
+   "size": 98332
+  },
+  "assets/ui/shops34.webp": {
+   "sha": "4cd0eff19ea250bdc4415601a589d95a21db72a817db751818d69126e4acba61",
+   "size": 157226
+  },
+  "assets/ui/si_book.webp": {
+   "sha": "60f7229bce25ffe01f67959870e948377c06b206b8b9e369113fd32f18040b07",
+   "size": 5442
+  },
+  "assets/ui/si_chat.webp": {
+   "sha": "20484bf10ff1bb04deb8e42bf3546ea8e6d6c52c8e934bca9d0bd5d0ad476d33",
+   "size": 5688
+  },
+  "assets/ui/si_city.webp": {
+   "sha": "e33fc745f0f4a0e085006fc60b512244efd97d4699771b29fa4f9ab5927aa6b7",
+   "size": 6254
+  },
+  "assets/ui/si_dish.webp": {
+   "sha": "7bc5db6402f6040e7f5b98bc39600b0f7142b66a2bc7e396441e2283d3b090f1",
+   "size": 7956
+  },
+  "assets/ui/si_flag.webp": {
+   "sha": "6417d9e945d8fa1301dc6eb798d5cf596fdec129f13e4dfcb82f6f94c4025000",
+   "size": 4476
+  },
+  "assets/ui/si_game.webp": {
+   "sha": "e73f2ab69ac278fdaf464918286f0e8618c9aa61bc42c862f649cabab66f992c",
+   "size": 6486
+  },
+  "assets/ui/si_globe.webp": {
+   "sha": "b9bc31d569d7229243be81a4d2833f739230ee117e7ab8614c6f61fede351896",
+   "size": 7854
+  },
+  "assets/ui/si_info.webp": {
+   "sha": "1b7e977002b40d39434fe4b88306934a47c9f62338588aba90efddfe85aa8c2b",
+   "size": 6718
+  },
+  "assets/ui/si_music.webp": {
+   "sha": "5b22c1604db7d2740e8b49ea45eabcc825d795527a6cb37aec20a1fd6861e031",
+   "size": 6820
+  },
+  "assets/ui/si_person.webp": {
+   "sha": "9e529ed77f73fc39777f0de20ce6f58d5132b22b6fb65d40078143e8cbdf6498",
+   "size": 5744
+  },
+  "assets/ui/si_restart.webp": {
+   "sha": "3fd27929410138a1a203b835c88c2bf2f53c18efb244b6ff930e392585acae9f",
+   "size": 8324
+  },
+  "assets/ui/si_save.webp": {
+   "sha": "699bd4571739073766c67f15c87a17f461a23d26bc234e07cee18edcc6187b13",
+   "size": 5958
+  },
+  "assets/ui/si_screen.webp": {
+   "sha": "07596e15794a22c3ea0ae98622bcdf1b0350d58c57ecef404e70a0c7df6d2841",
+   "size": 4014
+  },
+  "assets/ui/si_sound.webp": {
+   "sha": "4ebe48f96549305b528e5cc5de021112eb5e1d3d9a742a2840503729bfeaf9c1",
+   "size": 8070
+  },
+  "assets/ui/si_trash.webp": {
+   "sha": "aee50d79697d22b6372590b26ed5ccb7d70ec75726cd90c1666a5e30ab93ec57",
+   "size": 5568
+  },
+  "assets/ui/si_vibe.webp": {
+   "sha": "59f9fd54a9fbd156ea8de7c77b1a3dfd3b00ba2937ee57a973cfff9bbc1a2025",
+   "size": 8010
+  },
+  "assets/ui/sign_arret.webp": {
+   "sha": "0c3015f43f62b1c0efb3ab7c7812792026309de8a2b8ee23c0a059e7b4929196",
+   "size": 10746
+  },
+  "assets/ui/sign_cross.webp": {
+   "sha": "b4a8a500f431dcbf21299ab90de3874ea34432205f9d6d83b234a4c3af70f886",
+   "size": 10644
+  },
+  "assets/ui/sign_detour.webp": {
+   "sha": "8fe9144792d40a7aaaaf397727bb0c7a12c337779da5454616f0756db206d5f1",
+   "size": 11036
+  },
+  "assets/ui/sign_nopark.webp": {
+   "sha": "862f1b00ff48f75daa185b5d6dedcf9c267b6d33e99a545dbff777c36c9ad0bc",
+   "size": 14352
+  },
+  "assets/ui/sign_oneway.webp": {
+   "sha": "2ba4554df5258c632fbb4547f9b8770ad794c1c0dd07abda2b7ec47ab49733d0",
+   "size": 8162
+  },
+  "assets/ui/sign_park.webp": {
+   "sha": "c4f59d8670857ae50f6c4e1ae24a74931611fa7c5cdaaf6a0580ae2ac98a1dfa",
+   "size": 8896
+  },
+  "assets/ui/sign_speed.webp": {
+   "sha": "9d85077d77103a83efb080ec461d7977455b2454825fb0e7de5f0ce4e4333440",
+   "size": 13432
+  },
+  "assets/ui/sign_tow.webp": {
+   "sha": "8b0a310e936872637c21453eda925d69a073f14d91df7722c2ad4fa28b62324c",
+   "size": 11926
+  },
+  "assets/ui/signpost.webp": {
+   "sha": "6fb1a35b9c567b37b6b218b6f541a65f58a9ed25edbc1dfded99cf35a0bf0da9",
+   "size": 8852
+  },
+  "assets/ui/signs.webp": {
+   "sha": "cd107075fc23eb8bac7d2ce2a6ea3233d3e0f4bda6ff426305ddaa8cc47b04ff",
+   "size": 77274
+  },
+  "assets/ui/sky_balloon.webp": {
+   "sha": "daf5aed246395f02f02d5eecc877fb02e339fd47ca7202c1c95cdad5c6d09b9b",
+   "size": 10786
+  },
+  "assets/ui/sky_cloud1.webp": {
+   "sha": "a0dca8d6cb3d83e4e876b5e5f3f5d41215e260c3be8b624e30b862319d180dbd",
+   "size": 10096
+  },
+  "assets/ui/sky_cloud2.webp": {
+   "sha": "69db6019137faf0dbd83ab851830f00bb2f8d78a48c5cd6782a9c200159b5922",
+   "size": 14568
+  },
+  "assets/ui/sky_cloud3.webp": {
+   "sha": "62bc51e2695aaf8441ca3a7776a67be6eaf57976db1a1b6f0abd8dc9580df1c9",
+   "size": 15568
+  },
+  "assets/ui/sky_cloud4.webp": {
+   "sha": "f35f63cbf7ffa9052e8fc4bdcb2c09e3c41ee9fd50dd74f099beecb86aea3219",
+   "size": 12370
+  },
+  "assets/ui/sky_gull.webp": {
+   "sha": "8ea9f7cc5d7467885a592b787373434b6b3a230dec5fc1206db31458b5a7b528",
+   "size": 12016
+  },
+  "assets/ui/sky_kite.webp": {
+   "sha": "37c4a93535c8c05bb33834c014f134507e6ad401d1795facf96a04871afb3aa8",
+   "size": 11284
+  },
+  "assets/ui/sky_plane.webp": {
+   "sha": "07c6d64bdf8599e33c473b691ecca040918f2f784343a6f395b0522097dcae7a",
+   "size": 10766
+  },
+  "assets/ui/skyday.webp": {
+   "sha": "0d50ad72af7ea11f73240cc5161b14323584a340cc1494e430b3558a2fcfa8d1",
+   "size": 131282
+  },
+  "assets/ui/skyline.webp": {
+   "sha": "e4a9b111dfd792bf6af6f3fb78b9815ddd321ec0825c826fa5024ce906a56cfc",
+   "size": 108160
+  },
+  "assets/ui/sp_street.webp": {
+   "sha": "732d811598fa15e97b8b9da0575b7ecaebf98b2abd453d3f344a33ba68829c7d",
+   "size": 68756
+  },
+  "assets/ui/sy_bg.webp": {
+   "sha": "e47f3d01e9883a46eecbd833e44ce8060937ade23ebe20ecd64b36e569a6d051",
+   "size": 163988
+  },
+  "assets/ui/sy_bg_bush.webp": {
+   "sha": "7f18b2851f1db7207d7ce6e7f0ce7a6d787eb00157e6f12916f20cb6bb079b0c",
+   "size": 150072
+  },
+  "assets/ui/sy_bg_cabin.webp": {
+   "sha": "76cac386ec4c6a19a78ac507de4698a94c0d3d70c0beb59496ac5780cb96bf64",
+   "size": 122412
+  },
+  "assets/ui/sy_bg_cafe.webp": {
+   "sha": "3851c495b8427c0591ec2681b8341bb6339a15a656019d267624493208da6955",
+   "size": 156686
+  },
+  "assets/ui/sy_bg_downtown.webp": {
+   "sha": "099b08b793f445bdefe9ea8681056281083b34b6f00f935707e841183bd439e5",
+   "size": 124488
+  },
+  "assets/ui/sy_bg_hall.webp": {
+   "sha": "ac02369bf63a672f4b73bcf5717901ddacf7ded09fc300ea30af5df0e13df488",
+   "size": 117058
+  },
+  "assets/ui/sy_bg_market.webp": {
+   "sha": "8e710864661c4e2a9b13ba4ea3c964ba08663cb5b8380d9ef5ca7ff4535db33a",
+   "size": 184374
+  },
+  "assets/ui/sy_bg_old.webp": {
+   "sha": "9d1e2a8bc18192b397da9e970eb5deba02769738c96a29e6e65535f0bbeade94",
+   "size": 191640
+  },
+  "assets/ui/sy_bg_porch.webp": {
+   "sha": "f498720c294787dcae01312e72295ec2a253eb9d3bf5a6c8b67e1114d189b718",
+   "size": 181352
+  },
+  "assets/ui/sy_bg_xmas.webp": {
+   "sha": "dc9d2308bf936a0bea726ac2de842d5798c717a11cfbb63c662dc073971d552e",
+   "size": 180144
+  },
+  "assets/ui/sy_bottle.webp": {
+   "sha": "44fac53dd1dc2775bb4321775f831d8351534acff1e6bd047581ad322964a556",
+   "size": 9562
+  },
+  "assets/ui/sy_bucket.webp": {
+   "sha": "6c50823574cdb0368da4a6ced560ccff22e25fae858924c5af508ab1ea16c7c4",
+   "size": 11662
+  },
+  "assets/ui/sy_drop.webp": {
+   "sha": "4161125252e2daef230eb30a1f076e73a82e50dad3f1b63e1fe1804d9a72f1d6",
+   "size": 4810
+  },
+  "assets/ui/sy_evap.webp": {
+   "sha": "864a5e866c35d22572a83e28178b91c29d6cf982cf1a142121d68aa90dca9be6",
+   "size": 26252
+  },
+  "assets/ui/sy_frost.webp": {
+   "sha": "715ad0e081b035ae0ccbfa6067a926d18686d2f32b668f498e968ab54d13f548",
+   "size": 7082
+  },
+  "assets/ui/sy_jug.webp": {
+   "sha": "104cb2681d15065b41024dcc86c181227741d681a544bad54c99f38cc0630857",
+   "size": 14798
+  },
+  "assets/ui/sy_jug_body.webp": {
+   "sha": "02e79f2bde25af9df6641fb0040bf3fcc3e3aaa88fcfc101262254484507ed22",
+   "size": 11368
+  },
+  "assets/ui/sy_jug_handle.webp": {
+   "sha": "3afc347f19e355a9f8a2970a5593ba62889f0ab35984064742fbedff89bcc036",
+   "size": 6064
+  },
+  "assets/ui/sy_leaf.webp": {
+   "sha": "e020558332db9635c3e22147bef546d485dbc13c955a292ed11fb597ad19ac03",
+   "size": 5232
+  },
+  "assets/ui/sy_logs.webp": {
+   "sha": "28ecba4652250c0a554689683c03a6b462f166a17fe0b7179d97df17a4c74d56",
+   "size": 14484
+  },
+  "assets/ui/sy_moon.webp": {
+   "sha": "b070391587c9097a817a7a4cb365637e6f78d1ea5ebdbce0cd50a81eb8de890f",
+   "size": 4340
+  },
+  "assets/ui/sy_pland0.webp": {
+   "sha": "18b0f494c88e271f96d9e467efd3b4202aeda0ff8406e52a8ee7dd20fbdaf4d8",
+   "size": 10208
+  },
+  "assets/ui/sy_pland1.webp": {
+   "sha": "f933b07ed93e40dc82ee9ce2c1189fc4cc1a18ed1d3cd17024f930e1682996f2",
+   "size": 9892
+  },
+  "assets/ui/sy_pland2.webp": {
+   "sha": "ba75b2bd44bf0f44731db0d55674bc11bfa656f61cfcaf6eaa1ed4ec966907d7",
+   "size": 8404
+  },
+  "assets/ui/sy_pland3.webp": {
+   "sha": "deefe8b9e5e0b3c1f93de54cee034d7fce710eee41e6373d74c3322743226ca8",
+   "size": 7016
+  },
+  "assets/ui/sy_pland4.webp": {
+   "sha": "382d0458da08a6322ad120dce59060b53500f2c7520058b482112df35fca90f6",
+   "size": 8228
+  },
+  "assets/ui/sy_ploop0.webp": {
+   "sha": "d085790b5c4a50ea6ca6d716d094bd6f9978c0df14b115426fecb9abd2b068ae",
+   "size": 4698
+  },
+  "assets/ui/sy_ploop1.webp": {
+   "sha": "37584389fc95f6b887150a687d8a391db685e5592c60f69a080eb0fc804a4cd9",
+   "size": 4214
+  },
+  "assets/ui/sy_ploop2.webp": {
+   "sha": "0066b7b102554e1b9dbb97efcf64b669660470cb9d18476dfddd1529b0b64b7a",
+   "size": 3338
+  },
+  "assets/ui/sy_ploop3.webp": {
+   "sha": "562d7831b86240ee1997c89f58f3d791fbff791f2ef3aeb2a67f3a4f0072e076",
+   "size": 2578
+  },
+  "assets/ui/sy_ploop4.webp": {
+   "sha": "4d7b192fe5411f5895c08a842d7b186cc9b34d160225d089b95c7775704a72c2",
+   "size": 4554
+  },
+  "assets/ui/sy_pround0.webp": {
+   "sha": "c108a525065c13352d728d3e67029cf5c181610b6465cf40d7760f2385b13094",
+   "size": 4210
+  },
+  "assets/ui/sy_pround1.webp": {
+   "sha": "317f76c78ef3f4c88f6fbb6ce7c24c8b643f6ebea98c985e811a200818fb5db7",
+   "size": 4048
+  },
+  "assets/ui/sy_pround2.webp": {
+   "sha": "5cea3217f5576085d1ec3ab3ed28c0f0dbe258fd35987338c4cb398aea37f115",
+   "size": 3518
+  },
+  "assets/ui/sy_pround3.webp": {
+   "sha": "af2108c3f5c91a3f8302b37729c13b1d25d22b19084e1fcd0ceafee4e9c7028f",
+   "size": 2814
+  },
+  "assets/ui/sy_pround4.webp": {
+   "sha": "9f2885e8c79cade77306ffafe72e7ea33048a2e49ef024979d3af3a9c2f5563a",
+   "size": 3604
+  },
+  "assets/ui/sy_ptear0.webp": {
+   "sha": "72fe3cd50f69433ab2a301a8190de810ef724623bfa5bd4f282a0a88623ed6b6",
+   "size": 5120
+  },
+  "assets/ui/sy_ptear1.webp": {
+   "sha": "f28e0157c145b718ba98408a024361e5aabb3eeabea79e8dba6e643d7b8264ce",
+   "size": 5002
+  },
+  "assets/ui/sy_ptear2.webp": {
+   "sha": "1f9166a6163fa9630729976b0204e55ebd1ca4b7d1869a1fb2d2806304cddb3e",
+   "size": 4350
+  },
+  "assets/ui/sy_ptear3.webp": {
+   "sha": "2208c3e7d952a55c6ccdda1a32574a9d6359b287d853c8dabe6f8cecbe9a989c",
+   "size": 3648
+  },
+  "assets/ui/sy_ptear4.webp": {
+   "sha": "c92057b7808b3d95cebc73398719d8e527f42d33dae59b44322e038de206d27b",
+   "size": 4486
+  },
+  "assets/ui/sy_ptop0.webp": {
+   "sha": "d700f7f09c28d0cbe5c6b0a77b1326df94a5ce0dafbbf4718f7d7779e9f36fff",
+   "size": 11464
+  },
+  "assets/ui/sy_ptop1.webp": {
+   "sha": "3c7b7abade7a918ac90795cce775fa1e9d8355c24fb13a5538eba88170d9b2cf",
+   "size": 10416
+  },
+  "assets/ui/sy_ptop2.webp": {
+   "sha": "dbfdbfdefe9e071c4e889baa3b4b0437fff1bf75306853d87db11926ba275732",
+   "size": 8242
+  },
+  "assets/ui/sy_ptop3.webp": {
+   "sha": "a1ace48a936bacab3d188ea5faa0c397feb130023f441bbb80d682ac1c2c997b",
+   "size": 6506
+  },
+  "assets/ui/sy_ptop4.webp": {
+   "sha": "555e4970a975342da8e2d892fcf9d555b964d804610304f83807ed027fdae896",
+   "size": 10000
+  },
+  "assets/ui/sy_shelf.webp": {
+   "sha": "c64f93704536475dd5a75a967da413abe5e87c6b14e61da42df6b3224612f8dc",
+   "size": 9984
+  },
+  "assets/ui/sy_snowtray.webp": {
+   "sha": "873377fde27d8faf7da0e2e09f5e8e266f63b546ccf49680d33f7b1d510b650d",
+   "size": 10338
+  },
+  "assets/ui/sy_stick.webp": {
+   "sha": "c8ea27b75b4d0ad34b733c5bb9ef41886a5370286d2fbfca6b8ffc4a32776696",
+   "size": 13472
+  },
+  "assets/ui/sy_sun.webp": {
+   "sha": "d157a58ea19b5def75dad492bfcec1a3775fc08e00167a8204be4fd4fb3bf267",
+   "size": 4940
+  },
+  "assets/ui/sy_swing.webp": {
+   "sha": "fb9e9385f3fee4fe0783b87367bfb4a05987348b18a9b9b0b749b0675ae77277",
+   "size": 10348
+  },
+  "assets/ui/sy_taffy.webp": {
+   "sha": "1125cb88a5e8af6c08981eedd6de711b14a8c0386c59616e7fbad9f4924904c1",
+   "size": 14806
+  },
+  "assets/ui/sy_tree.webp": {
+   "sha": "57d938f03c287a644393f096dc1cd77ccb17610a7796d4951931357e50ed66d8",
+   "size": 4606
+  },
+  "assets/ui/tc_cheer.webp": {
+   "sha": "b1a39037278c84378bd257f1b1a2efbf1549d00407ac896fa21f2ac0eb4fb8b3",
+   "size": 18094
+  },
+  "assets/ui/tc_exam.webp": {
+   "sha": "82535c927b6bd9de2302690abf8913203ad2eb7d8e1e5ace1f7462bc80907c75",
+   "size": 20754
+  },
+  "assets/ui/tc_grad.webp": {
+   "sha": "b83a7423bbbfc800e082c736fa1adc845ba0ce6e5552dc4002ca8a4286d79604",
+   "size": 26266
+  },
+  "assets/ui/tc_hard.webp": {
+   "sha": "757a3987103ebd59a91eda91b69964db01ff3bb9420da1647b460a464bdd6952",
+   "size": 22328
+  },
+  "assets/ui/tc_jump.webp": {
+   "sha": "c7841c91295eef293ac4b558382788d7bda3417a0290081d873fb5aad92cb58a",
+   "size": 25012
+  },
+  "assets/ui/tc_party.webp": {
+   "sha": "71b836179bfca58656a675655443dad5ef4c47577b207bee63f597f2355e766d",
+   "size": 28992
+  },
+  "assets/ui/tc_point.webp": {
+   "sha": "cf42ec765bd932ad8a6a95b06192efa4c5838c75143bda010f4f5b00d263edd8",
+   "size": 16198
+  },
+  "assets/ui/tc_read.webp": {
+   "sha": "d4b820c9b0658d235b6fe758f1b31baae2bf91f6746afe1dd85a3ac26d787d33",
+   "size": 18888
+  },
+  "assets/ui/tc_run.webp": {
+   "sha": "880b797f4c1209d99665a2f2909d5638665516a26cbf310822df621b3cd1ad3e",
+   "size": 22298
+  },
+  "assets/ui/tc_sad.webp": {
+   "sha": "8b7970a299cc39397b3eac3b435a7953c21d0258420543c868919285f363d5c2",
+   "size": 14238
+  },
+  "assets/ui/tc_sleep.webp": {
+   "sha": "d0e2588e4b85e0bd44c4e6237e62d63093dc9654007bd7512e0add73e71ddb49",
+   "size": 18960
+  },
+  "assets/ui/tc_teach.webp": {
+   "sha": "8bfb435e57bc4f7f3064f37dc26f190bf947d1d50d43af287dee7fbdb4c680c8",
+   "size": 21980
+  },
+  "assets/ui/tc_think.webp": {
+   "sha": "d82f89a3307b93602afdec968d669a437c98ec817f04e097b495f1f351465a1b",
+   "size": 16090
+  },
+  "assets/ui/tc_thumb.webp": {
+   "sha": "acf04c885a8b59dd345eeab7f1fecee2e1e6abf9abe0bb4c855bc18c690aea00",
+   "size": 21784
+  },
+  "assets/ui/tc_trophy.webp": {
+   "sha": "87c41944ea4c24808c2f1389572be3086714b267701c4d11fab91ec120940a2a",
+   "size": 22616
+  },
+  "assets/ui/tc_wave.webp": {
+   "sha": "c8562b07bee03cf696b66475c38e90d4bd7b189c0bf1bab319bbe9c349b31ec3",
+   "size": 16030
+  },
+  "assets/ui/tc_wave1.webp": {
+   "sha": "530c28d55aeb295b3698ab97327fe23269deb982e55f090fbb3ce60efaf2a653",
+   "size": 27490
+  },
+  "assets/ui/tc_wave2.webp": {
+   "sha": "fd4178a553f220114ef0fb318a8698d72559b0ac021bd1309a700893f705ef1e",
+   "size": 27516
+  },
+  "assets/ui/tc_wave3.webp": {
+   "sha": "0b803aa451fd6e02b9a44780594c16963bda6e320ca7822bbf23ab3bb61e8c24",
+   "size": 26850
+  },
+  "assets/ui/tc_wink.webp": {
+   "sha": "8910cafe32770e73cc817b6deac1382936a3544b079c4501f89465feeb8fcce9",
+   "size": 16168
+  },
+  "assets/ui/tc_wow.webp": {
+   "sha": "676d27048b10fb59ef2facdc79387de54e55bbfc751d75d90c3fd1b6ff63eba3",
+   "size": 18658
+  },
+  "assets/ui/tg_easy.webp": {
+   "sha": "2e7b29769dddb94e7779c484e71ddb16dcdc486f649dae0af018549c57f9f0d9",
+   "size": 9144
+  },
+  "assets/ui/tg_hard.webp": {
+   "sha": "efdc772a954f9fd8108744ccdeb7fd46e3ab1ecd3aa8c61e20a22128176c0eff",
+   "size": 9378
+  },
+  "assets/ui/tg_med.webp": {
+   "sha": "0f34283f6226b83e2426394b384efd1a9771ccb42ee63790ac8136068e30184a",
+   "size": 9266
+  },
+  "assets/ui/tg_wall.webp": {
+   "sha": "4f4181859bbf6bae72b82cd7a87658ef2b2d919c17d29b130750706a54d7e98a",
+   "size": 14336
+  },
+  "assets/ui/tw_amb.webp": {
+   "sha": "7ea470d2bb6a8e2a8fdb87679e7614edbd9996af7d078eceae67002d2d133d4d",
+   "size": 10328
+  },
+  "assets/ui/tx_asphalt.webp": {
+   "sha": "b9ae107f85b82d1e5c3f605a99593dcb7db313304eb2e773e24d3038552024ea",
+   "size": 49430
+  },
+  "assets/ui/tx_bay.webp": {
+   "sha": "f4fe19f88b04f1e5f182c7a3057c813dee7ec0d34a16d0a58a5ad67eb783dc90",
+   "size": 7106
+  },
+  "assets/ui/tx_grass.webp": {
+   "sha": "52435abcba2bd73a8f992ca83aac85789f21a00d23b2dee62be5135be2e8ea1d",
+   "size": 74988
+  },
+  "assets/ui/tx_paving.webp": {
+   "sha": "e68377e347258a91d631127f9204627731c0df7dc17b7cd3f8a84abb943fc01b",
+   "size": 6894
+  },
+  "assets/ui/tx_snow.webp": {
+   "sha": "046428387b9d4f431af3661c21b8cd9c9ed35fe5782818dea497a6ece7c30e6f",
+   "size": 8450
+  },
+  "assets/ui/ui_badge.webp": {
+   "sha": "cbef6e11b8877a009ba4f6712369c53789995837a10914a2ec502785fb2b5315",
+   "size": 5396
+  },
+  "assets/ui/ui_badge_orange.webp": {
+   "sha": "3d2dcfdb667c5520140f3a2dd7957ccf55ea484575907634a315fe524f330f89",
+   "size": 5440
+  },
+  "assets/ui/ui_card.webp": {
+   "sha": "b07b7774e21a403bf6a51d171ae8d3e34f64cbafed1a38760f0744b23ef3c5fd",
+   "size": 26588
+  },
+  "assets/ui/ui_card_mint.webp": {
+   "sha": "74e311bf2dbbe9a4ba0fcca82609aa96e44b3dc1c1dfb54f96dc74c1bc764fb9",
+   "size": 17390
+  },
+  "assets/ui/ui_tile.webp": {
+   "sha": "30145f4db0292d51e59b4f63589d0a7441b6356aacfdc82d9a3e347c7384b833",
+   "size": 11510
+  },
+  "assets/ui/veh.webp": {
+   "sha": "df3741e3338c60175c65f1e3136e04aa97e0156c620d0f049ac8a315fcf5b70b",
+   "size": 71758
+  },
+  "assets/ui/veh_iso.webp": {
+   "sha": "ab61e7fac4ddf825fa279e346de8bf38d0ecbe7735fa9a16d361058f5ba17a4a",
+   "size": 212926
+  },
+  "assets/ui/walk_dad.webp": {
+   "sha": "c67450fe7ab31e327196021b3f05e43679703bd24108bbb103b20d764b4bd30d",
+   "size": 67836
+  },
+  "assets/ui/walk_dogwalker.webp": {
+   "sha": "e88f6b0ec9660a968a94059769f033d441f578ecbc69b21203b86de09dfc30b0",
+   "size": 68528
+  },
+  "assets/ui/walk_jogger.webp": {
+   "sha": "0b54df5ea16075b295e1bb3b9958552d571162f9d7eaf249d008d0b4372ee5aa",
+   "size": 61476
+  },
+  "assets/ui/walk_oldman.webp": {
+   "sha": "f575e7025048aa42989401223762898e116258e5320ef3aff277f56b6f10905c",
+   "size": 53384
+  },
+  "assets/ui/walk_shopper.webp": {
+   "sha": "9e8b273fbc216d8cd152d58406f0ea29f109c31ba51bdbd4c1555b670fffed10",
+   "size": 46684
+  },
+  "assets/ui/walk_student.webp": {
+   "sha": "db324bc33e85487397f1046a8dfa398dd4f2aba3d8ad0506782c280fcaa536c8",
+   "size": 52548
+  },
+  "index.html": {
+   "sha": "87cfd9e7a78c9a4b0965a795c139a8bc637ea179da86a4e88bc73e5f838064e6",
+   "size": 1838967
+  },
+  "lib/GLTFLoader.js": {
+   "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
+   "size": 96550
+  },
+  "lib/three.min.js": {
+   "sha": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+   "size": 603445
+  },
+  "photos/berri-band.jpg": {
+   "sha": "df39bbde4d4d9d468319fe28aa5082dad3d504f86b8c67b2bdea51c68a6b740b",
+   "size": 178777
+  },
+  "photos/berri.jpg": {
+   "sha": "9825c111c0daf48a6592092d736997e7db15e4cca9ef93e35db33a70e4e8964c",
+   "size": 162570
+  },
+  "photos/bonsecours-band.jpg": {
+   "sha": "62de8031128bd65ef561e19374386c853811f67dfd339120fd4d9745dad1c018",
+   "size": 210719
+  },
+  "photos/bonsecours.jpg": {
+   "sha": "d39179874fbf16179b5539c0f1bcaf355f759e1cd801871e2bd3ad78df77a034",
+   "size": 210557
+  },
+  "photos/callieres-band.jpg": {
+   "sha": "b90bbd343fcaf0d0d4fc2446427842b2bdfc7090462596ceb9181423c5c02d3c",
+   "size": 130789
+  },
+  "photos/callieres.jpg": {
+   "sha": "1fb093103c4b910732e3f29cdc8e0f859dec2c9c000bd43c02c9fd3be3ffab79",
+   "size": 125303
+  },
+  "photos/carrestlouis-band.jpg": {
+   "sha": "695deb2ec10b3f631162f0ce9482e881d654022ef0657728e97fd0b4c58f224c",
+   "size": 201091
+  },
+  "photos/carrestlouis.jpg": {
+   "sha": "23f2ff9641c806122ac4cfb39179d4191501d86832d3f860c91e3f37133e1b8e",
+   "size": 177761
+  },
+  "photos/champdemars-band.jpg": {
+   "sha": "d18faa984b48df0acc577977b1f59c04e366520bb64b183cd5137fb84ad5a1a1",
+   "size": 143522
+  },
+  "photos/champdemars.jpg": {
+   "sha": "23ba38de0e3ea0c5590884bb7d55c7f021afe809e9df1892ac38bf26f9ddf8b4",
+   "size": 134926
+  },
+  "photos/chinatown-band.jpg": {
+   "sha": "f0ae8cfde602866b804f1942ad1b44db53c1a2dbbd07671671741265290507a9",
+   "size": 142663
+  },
+  "photos/chinatown.jpg": {
+   "sha": "b1fbdcab3acf8e42043eebb0d1b561722913d7871fb7817b8e07f772ad3a2ea7",
+   "size": 150055
+  },
+  "photos/dorchester-band.jpg": {
+   "sha": "d4b60790d4eb1e9026cba551e972fadc53c4814d67b63d7b2cd154e4dcd50c2b",
+   "size": 253942
+  },
+  "photos/dorchester.jpg": {
+   "sha": "be7af736aeb2bbfe0dcf9916681a01e132f7de4a98da6b36d42f86cd816cd7e8",
+   "size": 221642
+  },
+  "photos/habitat-band.jpg": {
+   "sha": "b06abc377784cf839bf7f5292a73697d2cc5e6dccdf52fd44060ad7703df2bd9",
+   "size": 131338
+  },
+  "photos/habitat.jpg": {
+   "sha": "a91ad167aed72b21c1af0f47301f62fb7c53d531427d71985b7c41487b3d45ad",
+   "size": 132125
+  },
+  "photos/horloge-band.jpg": {
+   "sha": "d281a3ec6a57b3b9cf01b35cd4d12dbc47315aaf32b6c314af1641f76b7457ef",
+   "size": 185946
+  },
+  "photos/horloge.jpg": {
+   "sha": "52f9f9a3bac47dde0f55662f28f7fe54d06812279a20dae0fdfed340c92f01e1",
+   "size": 177716
+  },
+  "photos/jacquescartier-band.jpg": {
+   "sha": "ba289db2b367fcc8b9a2466b330d6805ac0e630d4d768f6e1556967b479ee02c",
+   "size": 111542
+  },
+  "photos/jacquescartier.jpg": {
+   "sha": "ef95ce74c9e4f0355531ba66586ba3ff6fea2f78319d98929a8852abd8456c01",
+   "size": 109577
+  },
+  "photos/jacquescartierpl-band.jpg": {
+   "sha": "5e690a7f9789ffc68776b2dc3da8324d4d20672a7e856b6ac9c9261adcc0ce0d",
+   "size": 201103
+  },
+  "photos/jacquescartierpl.jpg": {
+   "sha": "64c3c03b02670fe53469e114429c9ac312e7734852ce40189e72f4e83050014b",
+   "size": 198936
+  },
+  "photos/jeandrapeau-band.jpg": {
+   "sha": "576fae632ab066b0f8d52a54d2548f1d5f515cef32d0944d2abd4084c9ff14d5",
+   "size": 138942
+  },
+  "photos/jeandrapeau.jpg": {
+   "sha": "6ff2e6f600e98fb1a87404db6454afd8508c7740ebc25c01de0b9394d21bccef",
+   "size": 132783
+  },
+  "photos/jeantalon-band.jpg": {
+   "sha": "8bc86d06bab2734160bd1c964f0050e387883d4cd1ea6e8c36fc9520f25ee65b",
+   "size": 251227
+  },
+  "photos/jeantalon.jpg": {
+   "sha": "e857644f73dda5591cefeb2111d1019735b8d4f75a23c06730a1a1f2adaea259",
+   "size": 234622
+  },
+  "photos/kingedward-band.jpg": {
+   "sha": "453a3d4c5d2f6a202a91fe421c1c620c4ad35d702936a88679438442cb181904",
+   "size": 215961
+  },
+  "photos/kingedward.jpg": {
+   "sha": "8f42a4c6a3bd4198479c21e6fbe744a9e870e1b12c31d8513ce0450e30cf8a2e",
+   "size": 192172
+  },
+  "photos/lafontaine-band.jpg": {
+   "sha": "ab65032275d357d6d4920b832ef22bad380e2b88414d9fd2e1ffef05465113cf",
+   "size": 136971
+  },
+  "photos/lafontaine.jpg": {
+   "sha": "d7c7b747ac9a11ca1ac3fd09ca8acc745991e08477ba732ec23e745a5534ee92",
+   "size": 123898
+  },
+  "photos/lionelgroulx-band.jpg": {
+   "sha": "ca944023e46bfc88f9b0dc8d89108044a4c22015ba7e86ba8179b082694f6de3",
+   "size": 179247
+  },
+  "photos/lionelgroulx.jpg": {
+   "sha": "0bea90d6a40a5fb6fa316023040c4fe1c06791e271eaa95a9f274902808d98a6",
+   "size": 158199
+  },
+  "photos/mcgill-band.jpg": {
+   "sha": "60c4b6fa01a3576c269ed7dd9cb66e12f6dfa9b45a6ffd8fa21ff64ed88fd7c6",
+   "size": 160352
+  },
+  "photos/mcgill.jpg": {
+   "sha": "6953eb7693a3def21fc45296fa4d22321811884285c7b6517fffbac53906809b",
+   "size": 151058
+  },
+  "photos/mileend-band.jpg": {
+   "sha": "1ead4fccec6e5b67c247992924c53856bbb0d2616b9d76f936f1917e2a401f78",
+   "size": 196641
+  },
+  "photos/mileend.jpg": {
+   "sha": "cce777eee7750bd0dc57c5e9db794b713bfe14d2fbbfd0fbe3759b242f8bf758",
+   "size": 183398
+  },
+  "photos/montroyal-band.jpg": {
+   "sha": "5d9337c900baa49adce26b36ebed3bc4518180fa65a083c81ab29f9e08b66806",
+   "size": 216224
+  },
+  "photos/montroyal.jpg": {
+   "sha": "93e4198d10265a01e1a3e8c893fc6821f58bbd9bd9c561f24aa4b18903a48120",
+   "size": 197748
+  },
+  "photos/olympic-band.jpg": {
+   "sha": "21eba450b69c4ca43bcad461a13523a83b02671dc07ef4286660b9e2c6f1a19d",
+   "size": 99294
+  },
+  "photos/olympic.jpg": {
+   "sha": "10caf84acabdf57a6755595fb352cc93b49fea2b435a6c422f9f5e8d30d361d6",
+   "size": 104172
+  },
+  "photos/oratory-band.jpg": {
+   "sha": "e65748bb837d6a5d675c2f8ddbfad477106cbddd88d3ef36f35caa188c8d4760",
+   "size": 119437
+  },
+  "photos/oratory.jpg": {
+   "sha": "55525deb54eb7e4b2409da0ced0b526a3ace3a2f0e675473225a6fe79ebf6ad5",
+   "size": 142283
+  },
+  "photos/peelbasin-band.jpg": {
+   "sha": "23e50ef0f0d2bf9c693b4f9865516a26558f7b26dfefae0d446d317c53b02748",
+   "size": 207771
+  },
+  "photos/peelbasin.jpg": {
+   "sha": "c10a042226e54971815081d397e1c8dd07e4aa53dff50b5ffc71e25aa9c2b319",
+   "size": 180526
+  },
+  "photos/petiteitalie-band.jpg": {
+   "sha": "4de098c885c8b130c0161ecbc8c0bde189fb72ade20e645f1a57d0a14aa8bc07",
+   "size": 131057
+  },
+  "photos/petiteitalie.jpg": {
+   "sha": "dc9a066acf631a385b9311342e3fda84029cfeb59baaf0a2af930e8734b9ea87",
+   "size": 109910
+  },
+  "photos/placedarmes-band.jpg": {
+   "sha": "dd51a8f7eb62dc886046cb79e90fb7b5f27a7635bf6b785f660c2fcac99ebcf2",
+   "size": 214359
+  },
+  "photos/placedarmes.jpg": {
+   "sha": "9e095758bdcc9b331dba466c2a2307f8fd89535008a12f4e622cbc5033e9e4a8",
+   "size": 218886
+  },
+  "photos/placedesarts-band.jpg": {
+   "sha": "6da3bf8b6f1cf31ed68d9d3449715ae2a471807901a69a18cd6678cb93c5c692",
+   "size": 194097
+  },
+  "photos/placedesarts.jpg": {
+   "sha": "7a009590f9c4d31f00abe5b12c8cbf2e289101532e9da5212089a2f66d7964d7",
+   "size": 177195
+  },
+  "photos/quaijc-band.jpg": {
+   "sha": "eabf5262f467beda5fdc224a8f98f3b46c701d4ff81bcf661e5abfcee325cf9a",
+   "size": 214056
+  },
+  "photos/quaijc.jpg": {
+   "sha": "801e0117998f4e92f9eaacbebf38399311e0cca75887e75767e8f4d35c0dbd91",
+   "size": 193331
+  },
+  "photos/ramezay-band.jpg": {
+   "sha": "3a319e1899ea32d88a940389d3aa3d238d639862604639f0f0bc90483d09f5da",
+   "size": 122828
+  },
+  "photos/ramezay.jpg": {
+   "sha": "d3aa9678a5c8b03d9c009e1688f4c0fa78ae0d487b5cacec700993d47941ba57",
+   "size": 125067
+  },
+  "photos/rosemont-band.jpg": {
+   "sha": "652848d2b2923cd26285deee59d190f910eaed27213875686df508c82aded586",
+   "size": 220289
+  },
+  "photos/rosemont.jpg": {
+   "sha": "aa93dce799396345b3f1353c4cf0a76cf6f7b37be35820406bad53ca19fc6ff2",
+   "size": 218219
+  },
+  "photos/silo5-band.jpg": {
+   "sha": "f1f5c7d42ad0d085f6b64a871bad88f7f3bf4022e6245f5e7bf825d71ffb7984",
+   "size": 194848
+  },
+  "photos/silo5.jpg": {
+   "sha": "ee21577bb490c5abf9dc8e11eabf600d7fb4400bd46ed447d0040e7ebe5b9281",
+   "size": 176655
+  },
+  "photos/squarevictoria-band.jpg": {
+   "sha": "3c93ceb52a676abe594425dec9236e60b2e85af05d62ee51e223423fb704045f",
+   "size": 162169
+  },
+  "photos/squarevictoria.jpg": {
+   "sha": "2f67a5e45ef8947cda5e52576f8f98fdd6597711cfff72c556479f82689aec16",
+   "size": 154641
+  },
+  "photos/stdenis-band.jpg": {
+   "sha": "f12d00852d594ff1c0efe1381db666c68b60753d504b735325df1bd80f2ea882",
+   "size": 211207
+  },
+  "photos/stdenis.jpg": {
+   "sha": "a5f05a1a906a395cff67e158ea71adf7f50cf7ed87b27dc17f0b5a53a9740adc",
+   "size": 176593
+  },
+  "photos/stecatherine-band.jpg": {
+   "sha": "69ac67954e7c0db8d5f63fe0c8c758156dbe804816b9deddbc75f42c14f76102",
+   "size": 146370
+  },
+  "photos/stecatherine.jpg": {
+   "sha": "19c86616d1f666d56b1b158f7301251cc1cab78128f21d77393f395f8601661d",
+   "size": 138169
+  },
+  "photos/stpaul-band.jpg": {
+   "sha": "84b826f106bf19b59b5a02065d21b7556b164ce03e99e2cd5beec35fa55881af",
+   "size": 265332
+  },
+  "photos/stpaul.jpg": {
+   "sha": "199c6228ba399ea3cb437e0bca8fafa0c7a78980ac60270c5569484cc16a6751",
+   "size": 254726
+  },
+  "photos/verdun-band.jpg": {
+   "sha": "580d893966fc623d7c9c1d2e42ac61f5de2aa5d746f14b928a72ec2757db7d9e",
+   "size": 126118
+  },
+  "photos/verdun.jpg": {
+   "sha": "8c605432498aabeb5a3dabebd29131033b66ba4da89de89409495c4b736eff6f",
+   "size": 127199
+  },
+  "photos/vieuxport-band.jpg": {
+   "sha": "2ceebaf29356a82144bb990b43230ee83a772082345fae88f1aa14167d47fece",
+   "size": 186082
+  },
+  "photos/vieuxport.jpg": {
+   "sha": "ef3923c6b8f019f5410f9235e3b697c955be7d5ee487e48d7940c99b25cabd78",
+   "size": 171712
+  },
+  "photos/village-band.jpg": {
+   "sha": "6255878bab2ef4813460a7fe9a0e34121b4b4074a480060c2db827818ad0812d",
+   "size": 241438
+  },
+  "photos/village.jpg": {
+   "sha": "43d0518b13ad6a372c8ba3cc22430ca6af505272a684c53a7f7d93026ff0c555",
+   "size": 226820
+  }
+ }
+}
