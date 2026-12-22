@@ -1407,6 +1407,7 @@ html{ background:var(--grain), var(--clay-band); }
 #tale{ position:fixed; inset:0; z-index:81; display:flex; align-items:center; justify-content:center; opacity:1; transition:opacity .4s;
   background:var(--grain), radial-gradient(120% 80% at 50% 0%, #fff7ea, #f3e3cc 70%, #ead5b8); touch-action:manipulation; animation:tlIn .45s ease-out both; }
 #tale.gone{ opacity:0; pointer-events:none; }
+#tale .tl-clouds{ z-index:6; pointer-events:none; overflow:hidden; }
 @keyframes tlIn{ from{ opacity:0; } to{ opacity:1; } }
 #tale .tl-col{ width:min(100vw, 480px, calc((100vh - 196px)*0.75 + 28px)); max-height:100vh; padding:calc(max(env(safe-area-inset-top,0px), var(--cut-top,0px)) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 12px); box-sizing:border-box;
   display:flex; flex-direction:column; align-items:stretch; }
@@ -1673,6 +1674,24 @@ html{ background:var(--grain), var(--clay-band); }
 .fx-hard b{ font:400 42px "Fredoka","Poppins Text",sans-serif; letter-spacing:1px; text-transform:uppercase; color:#fff7ea; text-align:center; padding:0 18px; line-height:1.05;
   -webkit-text-stroke:2px #b5532a; text-shadow:0 4px 0 #b5532a, 0 9px 14px rgba(20,30,50,.45); animation:fxHardPop .5s .36s cubic-bezier(.2,1.6,.4,1) both; }
 .fx-hard small{ font:800 15px "Poppins Text",sans-serif; color:#fff; text-shadow:0 2px 4px rgba(20,30,50,.6); animation:fxHardPop .5s .5s both; }
+/* (v117) the work-site wipe: five striped clay barriers */
+.fx-bars{ position:absolute; inset:0; background:#f3e3cc; animation:fxBarsBg .3s .25s ease-out both; }
+@keyframes fxBarsBg{ from{ background:#f3e3cc; } to{ background:rgba(243,227,204,0); } }
+.fx-bars i{ position:absolute; left:-6%; width:112%; height:22%; border-radius:26px 22px 28px 20px / 22px 28px 20px 26px; overflow:hidden;
+  background:var(--grain), repeating-linear-gradient(-58deg, #f08a3c 0 46px, #fff6e6 46px 92px);
+  box-shadow:inset 0 10px 12px rgba(255,255,255,.5), inset 0 -12px 16px rgba(140,60,10,.28), 0 8px 14px rgba(60,30,10,.35);
+  animation:fxBarSlam .2s cubic-bezier(.2,1.6,.4,1) both; }
+.fx-bars i b{ position:absolute; top:0; bottom:0; left:-30%; width:22%; background:linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0)); animation:fxBarShine .5s ease-out both; }
+@keyframes fxBarSlam{ from{ transform:scale(1.25) translateY(-6%); opacity:0; } to{ transform:none; opacity:1; } }
+@keyframes fxBarShine{ from{ left:-30%; } to{ left:120%; } }
+.fx-bars.go i.l{ animation:fxBarL .62s cubic-bezier(.6,0,.9,.4) both !important; }
+.fx-bars.go i.r{ animation:fxBarR .62s cubic-bezier(.6,0,.9,.4) both !important; }
+@keyframes fxBarL{ from{ transform:none; } 18%{ transform:translateX(3%) rotate(.6deg); } to{ transform:translateX(-125%) rotate(-7deg); } }
+@keyframes fxBarR{ from{ transform:none; } 18%{ transform:translateX(-3%) rotate(-.6deg); } to{ transform:translateX(125%) rotate(7deg); } }
+/* the iris: a hole that closes on one point */
+.fx-iris{ position:absolute; width:0; height:0; border-radius:50%; transform:translate(-50%,-50%); box-shadow:0 0 0 250vmax #2a2238; animation:fxIris .38s cubic-bezier(.5,0,.8,.5) both; }
+@keyframes fxIris{ from{ width:260vmax; height:260vmax; } to{ width:0; height:0; } }
+.fx-iris.out{ transition:opacity .4s; opacity:0; }
 .fx-clouds{ position:absolute; inset:0; }
 .fx-clouds::before{ content:""; position:absolute; inset:0; background:#eef4fa; }
 .fx-clouds.go::before{ animation:fxCloudFade .4s .05s ease-out both; }
@@ -1711,13 +1730,13 @@ html{ background:var(--grain), var(--clay-band); }
 .sc-every{ opacity:.8; }
 #scOk[hidden], #scShow[hidden]{ display:none !important; }
 /* (v116) the keeper's bubble on the Restore card, and the story pages at the end of a landmark */
-.rs-say{ display:flex; align-items:center; gap:8px; text-align:left; margin:2px 0 6px; padding:5px 10px 5px 5px; min-height:50px; background:rgba(255,255,255,.62); border-radius:16px; box-shadow:0 1px 0 rgba(120,90,50,.18) inset, 0 2px 0 rgba(120,90,50,.12); }
-.rs-face{ flex:none; width:42px; height:42px; border-radius:50%; background:#ffe9c9 center 20%/auto 150% no-repeat; box-shadow:0 0 0 2px #fff, 0 2px 4px rgba(90,60,20,.25); }
-.rs-say.cone .rs-face, .rs-face[style*="tc_"]{ background-size:auto 118%; background-position:center 8%; }
+.rs-say{ display:flex; align-items:center; gap:9px; text-align:left; margin:2px 0 6px; padding:5px 10px 5px 6px; min-height:50px; background:rgba(255,255,255,.62); border-radius:16px; box-shadow:0 1px 0 rgba(120,90,50,.18) inset, 0 2px 0 rgba(120,90,50,.12); }
+.rs-face{ flex:none; width:44px; height:52px; border-radius:11px 10px 12px 9px; background:#ffe9c9 center bottom/auto 92% no-repeat; box-shadow:0 0 0 2px #fff, 0 2px 4px rgba(90,60,20,.25); }
+.rs-say.cone .rs-face, .rs-face[style*="tc_"]{ background-size:auto 94%; background-position:center 60%; }
 .rs-say p{ margin:0; font:600 11.5px/1.32 "Poppins Text",sans-serif; color:var(--pp-ink, #4a3b5c); }
 .rs-say p b{ display:block; font:700 10px/1.3 "Poppins Text",sans-serif; letter-spacing:.2px; color:#a0702f; text-transform:none; }
-.rs-big{ width:150px; height:150px; margin:6px auto 4px; border-radius:50%; background:#ffe9c9 center 15%/auto 135% no-repeat; box-shadow:0 0 0 4px #fff, 0 6px 14px rgba(90,60,20,.25); }
-.rs-big[style*="tc_"]{ background-size:auto 105%; background-position:center 30%; }
+.rs-big{ width:140px; height:164px; margin:6px auto 4px; border-radius:30px 26px 32px 24px; background:#ffe9c9 center bottom/auto 92% no-repeat; box-shadow:0 0 0 4px #fff, 0 6px 14px rgba(90,60,20,.25); }
+.rs-big[style*="tc_"]{ background-size:auto 90%; background-position:center 55%; }
 .rs-who{ margin:6px 0 2px; font:700 12px/1.3 "Poppins Text",sans-serif; color:#a0702f; }
 .rs-line{ margin:0 6px 12px; font:600 15px/1.4 "Poppins Text",sans-serif; color:var(--pp-ink, #4a3b5c); min-height:64px; }
 @media (max-height:720px){ .rs-strip{ display:none; } }
@@ -1727,7 +1746,7 @@ html{ background:var(--grain), var(--clay-band); }
 .rs-chipb b{ position:absolute; top:-3px; right:-3px; width:9px; height:9px; border-radius:50%; background:#ef6a4a; box-shadow:0 0 0 2px #fff; }
 .rs-th.done{ cursor:pointer; }
 .rs-th.full{ outline:2px solid #e9b83a; outline-offset:1px; }
-.rs-big.keep{ border-radius:24px; background-size:74% auto; background-position:center; background-color:#fff6e0; }
+.rs-big.keep{ width:150px; height:150px; border-radius:24px; background-size:74% auto; background-position:center; background-color:#fff6e0; }
 /* (v116) small life on the Restore screens: the keeper breathes, the bubble and the choices pop in, a keepsake rocks and shines */
 @keyframes rsBob{ 0%,100%{ transform:translateY(0) rotate(-1.5deg); } 50%{ transform:translateY(-1.5px) rotate(1.5deg); } }
 @keyframes rsPopIn{ from{ transform:scale(.6); opacity:0; } to{ transform:none; opacity:1; } }
@@ -1738,6 +1757,73 @@ html{ background:var(--grain), var(--clay-band); }
 @keyframes rsRing{ 0%,100%{ box-shadow:0 0 0 3px #f5a04a, 0 2px 0 #d9c7a2; } 50%{ box-shadow:0 0 0 5px rgba(245,160,74,.55), 0 2px 0 #d9c7a2; } }
 .rs-say{ animation:rsUp .32s ease-out both; }
 .rs-face{ animation:rsBob 3.4s ease-in-out infinite; }
+/* (v117) School: the class card */
+.sk{ text-align:center; }
+#overlay .card .sk p.sk-sub{ margin:-2px 0 6px; font:700 11px/1.2 "Poppins Text",sans-serif; color:#a0702f; letter-spacing:.4px; text-transform:uppercase; }
+#overlay .card .sk p.sk-h{ margin:4px 0 6px; font:700 12px/1.2 "Poppins Text",sans-serif; color:#a0702f; text-transform:uppercase; letter-spacing:.6px; }
+#overlay .card .sk p.sk-tag{ margin:2px 0 0; font:700 10.5px/1.2 "Poppins Text",sans-serif; color:#8a7a9a; text-transform:uppercase; letter-spacing:.8px; }
+#overlay .card .sk p.sk-word{ margin:0 0 8px; font:26px/1.15 "Fredoka","Poppins Text",sans-serif; color:var(--pp-ink,#3b3550); animation:rsPopIn .35s cubic-bezier(.3,1.5,.5,1) both; }
+.sk-pic{ width:118px; height:118px; margin:4px auto 10px; border-radius:22px; background:#fff6e0 center/78% auto no-repeat; box-shadow:0 0 0 3px #fff, 0 4px 10px rgba(90,60,20,.2); animation:rsPopIn .35s cubic-bezier(.3,1.5,.5,1) both; }
+.sk-pic.wide{ width:150px; height:132px; background-size:92% auto; }
+.sk-opts{ display:flex; justify-content:center; gap:9px; margin:2px 0 10px; }
+.sk-opt{ position:relative; width:94px; border:0; padding:6px 4px 5px; border-radius:18px; background:#fffaf0; box-shadow:0 3px 0 #dcc9a4, 0 0 0 1px rgba(160,120,40,.15) inset; cursor:pointer; animation:rsPopIn .3s cubic-bezier(.3,1.5,.5,1) both; }
+.sk-opt:nth-child(2), .sk-txt:nth-child(2){ animation-delay:70ms; } .sk-opt:nth-child(3), .sk-txt:nth-child(3){ animation-delay:140ms; }
+.sk-opt i{ display:block; width:100%; height:74px; background:center/contain no-repeat; }
+.sk-opt small{ display:block; min-height:24px; margin-top:3px; font:700 10px/1.15 "Poppins Text",sans-serif; color:#6b5a7c; }
+.sk-txts{ display:flex; flex-direction:column; gap:7px; margin:0 6px 10px; }
+.sk-txt{ border:0; padding:11px 10px; border-radius:16px; background:#fffaf0; box-shadow:0 3px 0 #dcc9a4, 0 0 0 1px rgba(160,120,40,.15) inset; font:700 15px/1.2 "Poppins Text",sans-serif; color:var(--pp-ink,#3b3550); cursor:pointer; animation:rsPopIn .3s cubic-bezier(.3,1.5,.5,1) both; }
+.sk-opt:active, .sk-txt:active{ transform:translateY(2px); }
+@keyframes skYes{ 0%{ transform:scale(1); } 35%{ transform:scale(1.12); } 60%{ transform:scale(.97); } 100%{ transform:scale(1.04); } }
+@keyframes skNo{ 0%,100%{ transform:translateX(0); } 20%{ transform:translateX(-6px); } 40%{ transform:translateX(6px); } 60%{ transform:translateX(-4px); } 80%{ transform:translateX(3px); } }
+.sk-opt.right, .sk-txt.right{ background:#e8f8ee; box-shadow:0 0 0 3px #62b98a, 0 3px 0 #a9d7b9; animation:skYes .5s ease-out both; }
+.sk-opt.wrong, .sk-txt.wrong{ background:#fdeceb; box-shadow:0 0 0 3px #ef8a7a, 0 3px 0 #e6b3ab; animation:skNo .4s ease-out both; }
+.sk-dots{ display:flex; justify-content:center; gap:6px; margin:0 0 2px; }
+.sk-dots i{ width:9px; height:9px; border-radius:50%; background:#e2d4b8; transition:transform .3s, background .3s; }
+.sk-dots i.now{ background:var(--cone,#f08a3c); transform:scale(1.3); } .sk-dots i.ok{ background:#62b98a; } .sk-dots i.miss{ background:#ef8a7a; }
+.sk-teach{ display:flex; justify-content:center; gap:8px; margin:0 0 12px; }
+.sk-new{ flex:1 1 0; min-width:0; max-width:112px; padding:8px 4px 9px; border-radius:20px; background:#fffaf0; box-shadow:0 3px 0 #dcc9a4, 0 0 0 1px rgba(160,120,40,.15) inset; animation:rsPopIn .4s cubic-bezier(.3,1.5,.5,1) both; }
+.sk-new:nth-child(2){ animation-delay:140ms; } .sk-new:nth-child(3){ animation-delay:280ms; }
+.sk-new i{ display:block; height:84px; background:center/contain no-repeat; animation:rsFloat 3s ease-in-out infinite; }
+.sk-new b{ display:block; margin-top:5px; font:15px/1.12 "Fredoka","Poppins Text",sans-serif; color:var(--pp-ink,#3b3550); overflow-wrap:anywhere; }
+.sk-new small{ display:block; font:600 11.5px/1.2 "Poppins Text",sans-serif; color:#8a7a9a; }
+.sk-stars{ display:flex; justify-content:center; gap:6px; margin:4px 0 2px; }
+.sk-stars img{ width:46px; height:46px; filter:grayscale(1) opacity(.3); }
+.sk-stars img.on{ filter:none; animation:rsPopIn .45s cubic-bezier(.3,1.6,.5,1) both; } .sk-stars img.on:nth-child(2){ animation-delay:.18s; } .sk-stars img.on:nth-child(3){ animation-delay:.36s; }
+#overlay .card .sk p.sk-big{ margin:2px 0 0; font:24px/1.15 "Fredoka","Poppins Text",sans-serif; color:var(--pp-ink,#3b3550); }
+#overlay .card .sk p.sk-score{ margin:0 0 8px; font:600 13px/1.3 "Poppins Text",sans-serif; color:#7a6a8a; }
+.sk .earn{ margin:2px 0 8px; }
+#overlay .card .sk p.sk-num{ margin:0 auto 10px; width:104px; height:104px; border-radius:26px; background:#fff6e0; box-shadow:0 0 0 3px #fff, 0 4px 10px rgba(90,60,20,.2); font:64px/104px "Fredoka","Poppins Text",sans-serif; color:var(--cone,#f08a3c); animation:rsPopIn .35s cubic-bezier(.3,1.5,.5,1) both; }
+.sk-pic.sk-swatch{ border-radius:50%; width:104px; height:104px; box-shadow:0 0 0 4px #fff, 0 4px 10px rgba(90,60,20,.25), inset 0 -10px 16px rgba(0,0,0,.14), inset 0 8px 10px rgba(255,255,255,.35); }
+#overlay .card .sk p.sk-phrase{ font-size:21px; margin:2px 6px 12px; }
+/* the school card: every grade, its four classes and its test */
+.sc-list{ max-height:calc(100vh - 330px); min-height:150px; overflow-y:auto; -webkit-overflow-scrolling:touch; text-align:left; margin:0 -4px 6px; padding:2px 4px; }
+.sc-gr{ padding:8px 8px 9px; border-radius:16px; background:rgba(255,255,255,.6); margin-bottom:8px; box-shadow:0 1px 0 rgba(120,90,50,.16) inset, 0 2px 0 rgba(120,90,50,.1); animation:rsUp .3s ease-out both; }
+.sc-gr.far{ opacity:.5; }
+.sc-gh{ display:flex; align-items:center; gap:6px; margin-bottom:7px; }
+.sc-gh .gb{ flex:none; margin:0 2px 0 0; vertical-align:0; }
+.sc-gh span b{ display:block; font:15px/1.1 "Fredoka","Poppins Text",sans-serif; color:var(--pp-ink,#3b3550); }
+.sc-gh span small{ display:block; font:600 11px/1.2 "Poppins Text",sans-serif; color:#8a7a9a; }
+.sc-chs{ display:grid; grid-template-columns:repeat(5, 1fr); gap:5px; }
+.sc-ch{ border:0; border-radius:12px; padding:6px 2px 4px; min-height:50px; background:#efe3cb; display:flex; flex-direction:column; align-items:center; justify-content:space-between; }
+.sc-ch b{ font:700 8.8px/1.12 "Poppins Text",sans-serif; color:#6b5a7c; overflow-wrap:anywhere; }
+.sc-ch i{ font-style:normal; font-size:11px; line-height:1; letter-spacing:1px; color:#e9a81c; min-height:11px; }
+.sc-ch.got{ background:#fff3d0; box-shadow:0 2px 0 #e2c88c; cursor:pointer; } .sc-ch.open{ background:#fffaf0; box-shadow:0 2px 0 #dcc9a4; cursor:pointer; }
+.sc-ch.lock{ opacity:.55; } .sc-ch.test{ background:#e9e2f6; } .sc-ch.test.got{ background:#efe6ff; box-shadow:0 2px 0 #cdbfe8; }
+.sc-ch:not([disabled]):active{ transform:translateY(2px); }
+#overlay .card .sc p.sc-tip{ margin:0 0 8px; color:#8a7a9a; text-shadow:none; }
+.hm-count{ cursor:pointer; }
+@media (max-height:700px){ #overlay .card .sk p.sk-word{ font-size:23px; } .sk-pic{ width:96px; height:96px; } .sk-pic.wide{ width:128px; height:110px; } .sk-opt i{ height:64px; } .sk-new i{ height:70px; } .sk-txt{ padding:9px 10px; font-size:14px; } }
+.sk-tc{ display:block; height:76px; margin:0 auto -4px; animation:rsPopIn .45s cubic-bezier(.3,1.6,.5,1) both, rsJoy 1.3s .5s ease-in-out infinite; }
+@media (max-height:700px){ .sk-tc{ height:60px; } }
+.rs-ham{ position:absolute; z-index:5; width:86px; pointer-events:none; transform-origin:60% 90%; animation:rsPopIn .25s ease-out both, rsHam .34s .25s ease-in-out infinite; }
+@keyframes rsHam{ 0%,100%{ transform:rotate(-9deg) translateY(0); } 50%{ transform:rotate(9deg) translateY(-3px); } }
+/* (v117) the face moves with the mood: a worried keeper shakes the head slowly and sinks a little, a delighted one bounces */
+@keyframes rsWorry{ 0%,100%{ transform:translateY(1px) rotate(-4deg); } 50%{ transform:translateY(1.5px) rotate(4deg); } }
+@keyframes rsJoy{ 0%,100%{ transform:translateY(0) scale(1); } 30%{ transform:translateY(-3px) scale(1.05); } 55%{ transform:translateY(0) scale(.98); } 70%{ transform:translateY(-1px) scale(1.01); } }
+.rs-say.m-w .rs-face{ animation:rsPopIn .3s cubic-bezier(.3,1.5,.5,1) both, rsWorry 2.6s .3s ease-in-out infinite; }
+.rs-say.m-h .rs-face{ animation:rsPopIn .3s cubic-bezier(.3,1.5,.5,1) both, rsJoy 1.5s .3s ease-in-out infinite; }
+.rs-say.m-w{ background:rgba(236,240,250,.7); }
+.rs-say.m-h{ background:rgba(255,246,214,.85); }
 .rs-story .rs-big{ animation:rsPopIn .45s cubic-bezier(.3,1.5,.5,1) both, rsFloat 3.2s .5s ease-in-out infinite; }
 .rs-story .rs-big.keep{ animation:rsPopIn .5s cubic-bezier(.3,1.6,.5,1) both, rsRock 2.8s .5s ease-in-out infinite; }
 .rs-story .rs-who{ animation:rsUp .35s .15s ease-out both; }
@@ -3683,7 +3769,7 @@ window.Core = (function(){
   /* ---------- language ---------- */
   var STR = {
     en:{
-      profile:'Profile', yourProfile:'Your profile', nameQ:'What should we call you?',
+      profile:'Profile', yourProfile:'Your profile', nameQ:'What should we call you?', nameHiN:'Nice to meet you, {name}!', hiAm:'Good morning!', hiAmN:'Good morning, {name}!', hiPm:'Good afternoon!', hiPmN:'Good afternoon, {name}!', hiEve:'Good evening!', hiEveN:'Good evening, {name}!', hiBack:'Welcome back!', hiBackN:'Welcome back, {name}!', remindHi:'Détour!', remindHiN:'Hi {name}!',
       nameTxt:'Your name shows on your profile. Change it any time.', namePh:'Your name', roll:'Another idea', colourLbl:'Colour',
       saveName:'Let’s go!', saveBtn:'Save', skipNow:'Skip for now', editName:'Edit name', since:'Playing since {d}',
       stLevels:'Levels', stStars:'Stars', stCoins:'Coins', stBmx:'Best BMX', stTime:'Play time', stStreak:'Day streak',
@@ -3839,9 +3925,9 @@ window.Core = (function(){
       symbolsSub:'Adds a shape to every colour, for colour blindness',
       howTo:'How to play', howToSub:'The seven games, in a few words',
       film:'Watch the opening film', filmSub:'Montréal’s best food, in clay',
-      taleRow:'The story', taleSub:'How Ti‑Cône came to reopen Montréal', album:'Taste of Montréal', albumSub:'The dishes you have earned, one per chapter',
+      kpReady:'We can build!', kpNeed:'{n} ★ to go', classRow:'School', classSub:'Your grades, classes and stars', taleRow:'The story', taleSub:'How Ti‑Cône came to reopen Montréal', album:'Taste of Montréal', albumSub:'The dishes you have earned, one per chapter',
       dishNew:'A new dish for your album!', dishChapter:'Finish chapter {n} to taste it', dishGo:'Yum, continue', albumDone:'Done',
-      feedback:'Send feedback', feedbackSub:'Tell us what to fix or add', hardSplashSub:'Take your time. You can do it!', wall:'Wall level', wallShort:'Wall', exam:'Exam', examShort:'Exam', easyShort:'Easy', medShort:'Medium', gradeN:'Grade {n}', gradeDone:'{g} done!', gradeNote:'Welcome to {g}!', gradAll:'You graduated!', gradAllNote:'All eight grades done. Montréal is proud of you!', scTitle:'Surprise card', scRub:'Rub the silver to find your prize', scEvery:'Every card wins 30 to 200 coins.', scReveal:'Show me', scCollect:'Collect', scWon:'You won {n} coins!', scEarned:'You earned a surprise card!', shareBtn:'Share my 3 stars', shareDare:'Can you beat me?', shareText:'I got 3 stars on level {n} of Détour!, a Montréal puzzle game. Can you beat me?', shareNo:'Sharing is not available here', wDone:'Nice playing today!', wGift:'Your daily gift is ready!', wLate:'Save your {n}-day streak. Play one level!', wLateS:'Play one level before the day ends!', wSleep:'Ti-Cône fell asleep. Wake him up!', widgetRow:'Home screen widget', widgetSub:'Ti-Cône, your streak and your stars on your home screen', remindStreak:'Your {n}-day streak is waiting. Play one level to keep it!', fbAsk:'What is it about?', fbBug:'Something is broken', fbIdea:'I have an idea', fbHard:'A level is too hard', fbLove:'I love this!', fbHint:'Write a few words here…', fbSend:'Send', fbEmpty:'Write a few words first', fbThanks:'Thank you!', fbThanksSub:'Your message is on its way. We read every one.', remindMedal:'A medal is waiting for you at the {f}!', remindClose:'Only {n} more wins to your next {f} medal!', remindEnds:'The {f} ends on Sunday. Come and grab a medal!',
+      feedback:'Send feedback', feedbackSub:'Tell us what to fix or add', hardSplashSub:'Take your time. You can do it!', hardSplashSubN:'Take your time, {name}. You can do it!', wall:'Wall level', wallShort:'Wall', exam:'Exam', examShort:'Exam', easyShort:'Easy', medShort:'Medium', gradeN:'Grade {n}', gradeDone:'{g} done!', gradeNote:'Welcome to {g}!', gradeNoteN:'Bravo, {name}! Welcome to {g}!', gradAll:'You graduated!', gradAllNote:'All eight grades done. Montréal is proud of you!', gradAllNoteN:'All eight grades done. Montréal is proud of you, {name}!', scTitle:'Surprise card', scRub:'Rub the silver to find your prize', scEvery:'Every card wins 30 to 200 coins.', scReveal:'Show me', scCollect:'Collect', scWon:'You won {n} coins!', scEarned:'You earned a surprise card!', shareBtn:'Share my 3 stars', shareDare:'Can you beat me?', shareText:'I got 3 stars on level {n} of Détour!, a Montréal puzzle game. Can you beat me?', shareNo:'Sharing is not available here', wDone:'Nice playing today!', wDoneN:'Nice playing today, {name}!', wGiftN:'{name}, your daily gift is ready!', wSleepN:'Ti-Cône fell asleep. Wake him up, {name}!', wGift:'Your daily gift is ready!', wLate:'Save your {n}-day streak. Play one level!', wLateS:'Play one level before the day ends!', wSleep:'Ti-Cône fell asleep. Wake him up!', widgetRow:'Home screen widget', widgetSub:'Ti-Cône, your streak and your stars on your home screen', remindStreak:'Your {n}-day streak is waiting. Play one level to keep it!', fbAsk:'What is it about?', fbBug:'Something is broken', fbIdea:'I have an idea', fbHard:'A level is too hard', fbLove:'I love this!', fbHint:'Write a few words here…', fbSend:'Send', fbEmpty:'Write a few words first', fbThanks:'Thank you!', fbThanksSub:'Your message is on its way. We read every one.', remindMedal:'A medal is waiting for you at the {f}!', remindClose:'Only {n} more wins to your next {f} medal!', remindEnds:'The {f} ends on Sunday. Come and grab a medal!',
       levelSel:'Level select', levelSelSub:'Jump to any level to try it',
       progress:'Progress', resetSub:'Start again from the first level',
       resetQ:'Reset all progress?', resetTxt:'This clears your stars, coins, postcards and streak on this device. It cannot be undone.',
@@ -3855,7 +3941,7 @@ window.Core = (function(){
       htRun:'Swipe left or right to change lanes, up to jump the barriers and down to skid under the signs. Grab coins and reach the finish line.'
     },
     fr:{
-      profile:'Profil', yourProfile:'Ton profil', nameQ:'Comment on t’appelle?',
+      profile:'Profil', yourProfile:'Ton profil', nameQ:'Comment on t’appelle?', nameHiN:'Enchanté, {name}!', hiAm:'Bon matin!', hiAmN:'Bon matin, {name}!', hiPm:'Bon après-midi!', hiPmN:'Bon après-midi, {name}!', hiEve:'Bonsoir!', hiEveN:'Bonsoir, {name}!', hiBack:'Bon retour!', hiBackN:'Bon retour, {name}!', remindHi:'Détour!', remindHiN:'Salut {name}!',
       nameTxt:'Ton nom s’affiche sur ton profil. Change-le quand tu veux.', namePh:'Ton nom', roll:'Autre idée', colourLbl:'Couleur',
       saveName:'C’est parti!', saveBtn:'Enregistrer', skipNow:'Plus tard', editName:'Changer le nom', since:'Joue depuis le {d}',
       stLevels:'Niveaux', stStars:'Étoiles', stCoins:'Pièces', stBmx:'Record BMX', stTime:'Temps de jeu', stStreak:'Série de jours',
@@ -4011,9 +4097,9 @@ window.Core = (function(){
       symbolsSub:'Ajoute une forme à chaque couleur, pour les daltoniens',
       howTo:'Comment jouer', howToSub:'Les sept jeux, en quelques mots',
       film:'Revoir le film d’ouverture', filmSub:'Le meilleur de la bouffe de Montréal, en pâte à modeler',
-      taleRow:'L’histoire', taleSub:'Comment Ti‑Cône a rouvert Montréal', album:'Saveurs de Montréal', albumSub:'Les plats que tu as gagnés, un par chapitre',
+      kpReady:'On peut bâtir!', kpNeed:'Encore {n} ★', classRow:'École', classSub:'Tes années, tes classes et tes étoiles', taleRow:'L’histoire', taleSub:'Comment Ti‑Cône a rouvert Montréal', album:'Saveurs de Montréal', albumSub:'Les plats que tu as gagnés, un par chapitre',
       dishNew:'Un nouveau plat pour ton album!', dishChapter:'Termine le chapitre {n} pour y goûter', dishGo:'Miam, on continue', albumDone:'Terminé',
-      feedback:'Envoyer un commentaire', feedbackSub:'Dis-nous quoi corriger ou ajouter', hardSplashSub:'Prends ton temps. Tu es capable!', wall:'Niveau mur', wallShort:'Mur', exam:'Examen', examShort:'Examen', easyShort:'Facile', medShort:'Moyen', gradeN:'{n}e année', gradeDone:'{g} réussie!', gradeNote:'Bienvenue en {g}!', gradAll:'Diplôme obtenu!', gradAllNote:'Les huit années sont réussies. Montréal est fière de toi!', scTitle:'Carte-surprise', scRub:'Frotte l’argent pour trouver ton prix', scEvery:'Chaque carte gagne de 30 à 200 pièces.', scReveal:'Montre-moi', scCollect:'Récupérer', scWon:'Tu as gagné {n} pièces!', scEarned:'Tu as gagné une carte-surprise!', shareBtn:'Partager mes 3 étoiles', shareDare:'Peux-tu me battre?', shareText:'J’ai eu 3 étoiles au niveau {n} de Détour!, un casse-tête montréalais. Peux-tu me battre?', shareNo:'Le partage n’est pas disponible ici', wDone:'Belle partie aujourd’hui!', wGift:'Ton cadeau du jour est prêt!', wLate:'Sauve ta série de {n} jours. Joue un niveau!', wLateS:'Joue un niveau avant la fin de la journée!', wSleep:'Ti-Cône s’est endormi. Réveille-le!', widgetRow:'Widget d’écran d’accueil', widgetSub:'Ti-Cône, ta série et tes étoiles sur ton écran d’accueil', remindStreak:'Ta série de {n} jours t’attend. Joue un niveau pour la garder!', fbAsk:'C’est à propos de quoi?', fbBug:'Quelque chose est brisé', fbIdea:'J’ai une idée', fbHard:'Un niveau est trop dur', fbLove:'J’adore!', fbHint:'Écris quelques mots ici…', fbSend:'Envoyer', fbEmpty:'Écris d’abord quelques mots', fbThanks:'Merci!', fbThanksSub:'Ton message est en route. On les lit tous.', remindMedal:'Une médaille t’attend : {f}!', remindClose:'Encore {n} victoires pour ta prochaine médaille ({f})!', remindEnds:'{f} : ça finit dimanche. Viens chercher une médaille!',
+      feedback:'Envoyer un commentaire', feedbackSub:'Dis-nous quoi corriger ou ajouter', hardSplashSub:'Prends ton temps. Tu es capable!', hardSplashSubN:'Prends ton temps, {name}. Tu es capable!', wall:'Niveau mur', wallShort:'Mur', exam:'Examen', examShort:'Examen', easyShort:'Facile', medShort:'Moyen', gradeN:'{n}e année', gradeDone:'{g} réussie!', gradeNote:'Bienvenue en {g}!', gradeNoteN:'Bravo, {name}! Bienvenue en {g}!', gradAll:'Diplôme obtenu!', gradAllNote:'Les huit années sont réussies. Montréal est fière de toi!', gradAllNoteN:'Les huit années sont réussies. Montréal est fière de toi, {name}!', scTitle:'Carte-surprise', scRub:'Frotte l’argent pour trouver ton prix', scEvery:'Chaque carte gagne de 30 à 200 pièces.', scReveal:'Montre-moi', scCollect:'Récupérer', scWon:'Tu as gagné {n} pièces!', scEarned:'Tu as gagné une carte-surprise!', shareBtn:'Partager mes 3 étoiles', shareDare:'Peux-tu me battre?', shareText:'J’ai eu 3 étoiles au niveau {n} de Détour!, un casse-tête montréalais. Peux-tu me battre?', shareNo:'Le partage n’est pas disponible ici', wDone:'Belle partie aujourd’hui!', wDoneN:'Belle partie aujourd’hui, {name}!', wGiftN:'{name}, ton cadeau du jour est prêt!', wSleepN:'Ti-Cône s’est endormi. Réveille-le, {name}!', wGift:'Ton cadeau du jour est prêt!', wLate:'Sauve ta série de {n} jours. Joue un niveau!', wLateS:'Joue un niveau avant la fin de la journée!', wSleep:'Ti-Cône s’est endormi. Réveille-le!', widgetRow:'Widget d’écran d’accueil', widgetSub:'Ti-Cône, ta série et tes étoiles sur ton écran d’accueil', remindStreak:'Ta série de {n} jours t’attend. Joue un niveau pour la garder!', fbAsk:'C’est à propos de quoi?', fbBug:'Quelque chose est brisé', fbIdea:'J’ai une idée', fbHard:'Un niveau est trop dur', fbLove:'J’adore!', fbHint:'Écris quelques mots ici…', fbSend:'Envoyer', fbEmpty:'Écris d’abord quelques mots', fbThanks:'Merci!', fbThanksSub:'Ton message est en route. On les lit tous.', remindMedal:'Une médaille t’attend : {f}!', remindClose:'Encore {n} victoires pour ta prochaine médaille ({f})!', remindEnds:'{f} : ça finit dimanche. Viens chercher une médaille!',
       levelSel:'Choisir un niveau', levelSelSub:'Saute à n’importe quel niveau pour l’essayer',
       progress:'Progression', resetSub:'Recommencer au premier niveau',
       resetQ:'Tout recommencer?', resetTxt:'Ceci efface tes étoiles, tes pièces, tes cartes postales et ta série sur cet appareil. Impossible d’annuler.',
@@ -4145,6 +4231,11 @@ window.Core = (function(){
     persist(); return true;
   }
   function t(key){ return (STR[save.lang] && STR[save.lang][key]) || STR.en[key] || key; }
+  /* (v117) the player's own name, once they have chosen it (not the fun one the game suggested), and a text that greets
+     them by it: tn('key') reads 'keyN' with {name} filled in when there is a name, and plain 'key' when there is none.
+     max: names longer than this keep the plain text (tight places such as the widget). */
+  function who(){ var n = String(save.name || '').replace(/\s+/g, ' ').trim(); return save.named === 2 && n ? n : ''; }
+  function tn(key, max){ var n = who(), L = STR[save.lang] || STR.en, withN = L[key + 'N'] || STR.en[key + 'N']; return n && withN && (!max || n.length <= max) ? withN.replace('{name}', n) : t(key); }
 
   /* ---------- audio and haptics ----------
      Three channels, each with its own volume in Settings: music, sound
@@ -4338,6 +4429,7 @@ window.Core = (function(){
      puzzles, two winter tunes and a summer swing. They stream from an <audio> element into the music channel, so only the
      part playing is in memory, and fade across when the place changes. The drawn tunes above stay as a fallback. */
   var MFAIL = {}, MSYNTH = {home:'calm', swing:'calm', oldmtl:'calm', port:'calm', plateau:'calm', mileend:'calm', canal:'calm', fest:'calm', xmas:'snow'};
+  /* (v117) the 13 files are the tracks Don made in Gemini, trimmed, looped and levelled to -19 LUFS (work/music/loop.py). */
   var MFILES = {home:['m_home'], map:['m_map'], calm:['m_calm'], snow:['m_snow1', 'm_snow2'], swing:['m_swing'], run:['m_swing']};
   /* (v115) one tune per part of town: the shell picks the key from the place */
   MFILES.oldmtl = ['m_oldmtl']; MFILES.port = ['m_port']; MFILES.plateau = ['m_plateau']; MFILES.mileend = ['m_mileend']; MFILES.canal = ['m_canal']; MFILES.fest = ['m_fest']; MFILES.xmas = ['m_xmas'];
@@ -5584,7 +5676,7 @@ window.Core = (function(){
 
   return {
     COLORS:COLORS, SKINS:SKINS, COST:COST, STR:STR, SIGNS:SIGNS,
-    save:save, persist:persist, t:t,
+    save:save, persist:persist, t:t, tn:tn, who:who,
     ensureAudio:ensureAudio, applyAudio:applyAudio, setMusic:setMusic, __music:function(n){ if(n && !music.bufs[n]) renderTrack(n); return n ? music.bufs[n] : music; },
     appHidden:function(h){ if(!AC) return; try{ if(h) AC.suspend(); else AC.resume(); }catch(e){}
       var el = music.cur && music.cur.el; if(el){ try{ if(h) el.pause(); else { var p = el.play(); if(p && p.catch) p.catch(function(){}); } }catch(e){} } }, musicBuf:function(n){ return music.bufs[n] || null; }, renderMusic:function(n){ if(AC) renderTrack(n); }, musicState:function(){ return {want:music.want, playing:music.cur ? music.cur.name : null, ready:Object.keys(music.bufs), ctx:AC ? AC.state : null}; },
@@ -23151,7 +23243,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
     if(!root) return;
     var r = root, d = onDone; root = null; onDone = null;
     if(kind === 'open' || kind === 'all') mark('open'); if(kind === 'end') mark('end');
-    cancelAnimationFrame(fxRaf); r.classList.add('gone'); setTimeout(function(){ if(r.parentNode) r.parentNode.removeChild(r); }, 420);
+    cancelAnimationFrame(fxRaf); if(window.__fx && window.__fx.clouds && !still()) window.__fx.clouds(); r.classList.add('gone'); setTimeout(function(){ if(r.parentNode) r.parentNode.removeChild(r); }, 420);
     if(d) d();
   }
   function page(first){
@@ -23184,6 +23276,12 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
     root.innerHTML = '<div class="tl-col"><div class="tl-frame"></div><div class="tl-panel"><p class="tl-cap" aria-live="polite"></p><div class="tl-dots" aria-hidden="true"></div>' +
       '<button class="btn tl-next" type="button"></button></div></div><button class="tl-skip" type="button">' + TX[lang()].skip + '</button>';
     document.body.appendChild(root);
+    if(!still()){                                                        // the story opens as the clay clouds part (its own set: it sits above the game's effects layer)
+      var cl = document.createElement('div'); cl.className = 'fx-clouds tl-clouds';
+      cl.innerHTML = [['l', 'sky_cloud2', -8], ['r', 'sky_cloud4', 12], ['l', 'sky_cloud1', 36], ['r', 'sky_cloud2', 50], ['l', 'sky_cloud4', 70], ['r', 'sky_cloud1', 84]].map(function(q){ return '<img class="' + q[0] + '" alt="" src="' + src(q[1]) + '" style="top:' + q[2] + '%">'; }).join('');
+      root.appendChild(cl);
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ cl.classList.add('go'); setTimeout(function(){ if(cl.parentNode) cl.parentNode.removeChild(cl); }, 1000); }); });
+    }
     root.querySelector('.tl-next').addEventListener('click', next);
     root.querySelector('.tl-frame').addEventListener('click', next);
     root.querySelector('.tl-skip').addEventListener('click', function(e){ e.stopPropagation(); if(C.sfx.tap) C.sfx.tap(); finish(); });
@@ -23338,10 +23436,10 @@ window.RestoreStory = {
   var STEPS = 5;
   var TXT = {
     en:{title:'Restore Montréal', step:['Clear the rubble', 'Repair', 'Paint', 'Decorate', 'Bring it to life'], go:'Restore', need:'{n} more ★ needed. Win levels to earn stars!',
-        have:'You have {n} ★', done:'Restored!', allDone:'Montréal is fully restored. Thank you!', back:'Done', chip:'Restore', chipReady:'Ready!',
+        have:'You have {n} ★', done:'Restored!', allDone:'Montréal is fully restored. Thank you!', allDoneN:'Montréal is fully restored. Thank you, {name}!', back:'Done', chip:'Restore', chipReady:'Ready!',
         newBit:'{x} is back!', lockedL:'Coming up next'},
     fr:{title:'Rénove Montréal', step:['Dégager les débris', 'Réparer', 'Peindre', 'Décorer', 'Lui redonner vie'], go:'Rénover', need:'Encore {n} ★. Gagne des niveaux pour en obtenir!',
-        have:'Tu as {n} ★', done:'Rénové!', allDone:'Montréal est entièrement rénovée. Merci!', back:'Terminé', chip:'Rénover', chipReady:'Prêt!',
+        have:'Tu as {n} ★', done:'Rénové!', allDone:'Montréal est entièrement rénovée. Merci!', allDoneN:'Montréal est entièrement rénovée. Merci, {name}!', back:'Terminé', chip:'Rénover', chipReady:'Prêt!',
         newBit:'{x} est de retour!', lockedL:'À venir'}
   };
   function tx(k){ var L = TXT[C.save.lang === 'fr' ? 'fr' : 'en']; return L[k]; }
@@ -23440,19 +23538,29 @@ window.RestoreStory = {
   function esc(t){ return String(t).replace(/[&<>"]/g, function(ch){ return {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[ch]; }); }
   var TI = 'Ti\u2011Cône';
   /* the bubble: the keeper's face when it exists, Ti-Cône otherwise (he then passes the message on) */
-  function sayHTML(l, who, text, cone){
+  /* (v117) three faces for each keeper: worried while their place is run down (ch_<id>_w), calm once work has begun (ch_<id>),
+     delighted when it is nearly done, finished or freshly decorated (ch_<id>_h). A keeper without the extra faces keeps the calm one. */
+  var MOOD = {};
+  function moodsOf(id, cb){
+    if(MOOD[id] !== undefined){ if(cb && MOOD[id] !== 0) cb(); return; }
+    MOOD[id] = 0; var left = 2, ok = true, end = function(){ if(--left === 0){ MOOD[id] = ok ? 2 : 1; if(cb) cb(); } };
+    ['w', 'h'].forEach(function(m){ var im = new Image(); im.onload = end; im.onerror = function(){ ok = false; end(); }; im.src = img('ch_' + id + '_' + m); });
+  }
+  function faceImg(id, mood){ return img('ch_' + id + (mood && MOOD[id] === 2 ? '_' + mood : '')); }
+  function moodAt(s){ return s === 0 ? 'w' : s >= 4 ? 'h' : ''; }                       // by the steps already done on this landmark
+  function sayHTML(l, who, text, cone, mood){
     var has = !cone && FACE[l.id] === true;
-    return '<div class="rs-say' + (cone ? ' cone' : '') + '"><i class="rs-face" style="background-image:url(' + img(has ? 'ch_' + l.id : cone ? 'tc_thumb' : 'tc_point') + ')"></i>' +
+    return '<div class="rs-say' + (cone ? ' cone' : '') + (has && mood ? ' m-' + mood : '') + '"' + (has ? ' data-mood="' + (mood || '') + '"' : '') + '><i class="rs-face" style="background-image:url(' + (has ? faceImg(l.id, mood) : img(cone ? 'tc_thumb' : 'tc_point')) + ')"></i>' +
       '<p><b>' + esc(cone ? TI : who) + '</b>' + esc(text) + '</p></div>';
   }
   /* the end of a landmark: the keeper's last word, then Ti-Cône's */
   function finale(l, after){
     var S = story(l); if(!S){ after(); return; }
-    var pages = [[false, S.who, S.r[4]], [true, TI, S.ti], ['keep', dtx('gives').replace('{who}', S.who.split(',')[0]), keepName(l)]], k = 0;
+    var pages = [[false, S.who, S.r[4]], [true, TI, S.ti], ['keep', (C.who() ? dtx('givesN').replace('{name}', C.who()) : dtx('gives')).replace('{who}', S.who.split(',')[0]), keepName(l)]], k = 0;
     (function page(){
       var pg = pages[k], has = !pg[0] && FACE[l.id] === true; if(pg[0] === 'keep' && C.sfx.star) C.sfx.star(3);
       UI.open('<div class="rs rs-story"><h2>' + esc(nameOf(l)) + '</h2>' +
-        '<div class="rs-big' + (pg[0] === 'keep' ? ' keep' : '') + '" style="background-image:url(' + img(pg[0] === 'keep' ? 'ks_' + l.id : has ? 'ch_' + l.id : pg[0] ? 'tc_party' : 'tc_cheer') + ')"></div>' +
+        '<div class="rs-big' + (pg[0] === 'keep' ? ' keep' : '') + (has ? ' m-h' : '') + '" style="background-image:url(' + (pg[0] === 'keep' ? img('ks_' + l.id) : has ? faceImg(l.id, 'h') : img(pg[0] ? 'tc_amazed' : 'tc_cheer')) + ')"></div>' +
         '<p class="rs-who">' + esc(pg[1]) + '</p><p class="rs-line">' + esc(pg[2]) + '</p>' +
         '<div class="stack"><button class="btn" id="rsNext">' + (k < pages.length - 1 ? (C.save.lang === 'fr' ? 'Suivant' : 'Next') : C.t('continueBtn')) + '</button></div></div>');
       var card = document.querySelector('#overlay .card'); if(card) card.classList.add('rscard', 'rs-again');
@@ -23472,7 +23580,7 @@ window.RestoreStory = {
                atwater:['stall', 'bike', 'planter', 'extra', 'sign'], oratory:['lamp', 'planter', 'tree', 'fountain', 'statue']};
   var NSPOT = 5;
   var DTX = {
-    en:{title:'Decorate', add:'Add', pick:'Pick one of the three', full:'Fully decorated!', chip:'Decorate', keeps:'Keepsakes', gives:'{who} gives you a keepsake:', need:'{n} more ★ needed',
+    en:{title:'Decorate', add:'Add', pick:'Pick one of the three', full:'Fully decorated!', chip:'Decorate', keeps:'Keepsakes', gives:'{who} gives you a keepsake:', givesN:'{who} has a keepsake for you, {name}:', allN:'It has never looked this good. Thank you, {name}.', need:'{n} more ★ needed',
         ask:{lamp:'It gets dark early here. Which lamp do you like?', bench:'People will want to sit and look. Pick a bench.', planter:'A little colour by the door? Choose the flowers.',
              tree:'Some shade would be nice. Which tree?', fountain:'I have always wanted a fountain here. Which one?', stall:'A stall would bring people. What should it sell?',
              flags:'Something to flutter in the wind. Your pick.', bike:'People will come by bike. Which one parks here?', sign:'Visitors need to find us. Choose a sign.',
@@ -23481,7 +23589,7 @@ window.RestoreStory = {
         all:'It has never looked this good. Thank you, truly.',
         keep:{clock:'the clock key', notredame:'a bronze bell', plateau:'a paintbrush', bakery:'a sesame bagel', market:'a ripe tomato', cross:'a pine cone', stadium:'a whistle',
               biosphere:'a leaf under glass', habitat:'rolled plans', lachine:'a toy boat', bonsecours:'a thimble and thread', ramezay:'a trowel', atwater:'a red tulip', oratory:'a hand bell'}},
-    fr:{title:'Décorer', add:'Ajouter', pick:'Choisis un des trois', full:'Entièrement décoré!', chip:'Décorer', keeps:'Souvenirs', gives:'{who} t’offre un souvenir :', need:'Encore {n} ★',
+    fr:{title:'Décorer', add:'Ajouter', pick:'Choisis un des trois', full:'Entièrement décoré!', chip:'Décorer', keeps:'Souvenirs', gives:'{who} t’offre un souvenir :', givesN:'{who} a un souvenir pour toi, {name} :', allN:'Ça n’a jamais été aussi beau. Merci, {name}.', need:'Encore {n} ★',
         ask:{lamp:'Il fait noir tôt, ici. Quel lampadaire préfères-tu?', bench:'Les gens voudront s’asseoir et regarder. Choisis un banc.', planter:'Un peu de couleur près de la porte? Choisis les fleurs.',
              tree:'Un peu d’ombre ferait du bien. Quel arbre?', fountain:'J’ai toujours voulu une fontaine ici. Laquelle?', stall:'Un kiosque attirerait du monde. Qu’est-ce qu’on y vend?',
              flags:'Quelque chose qui flotte au vent. À toi de choisir.', bike:'Les gens viendront à vélo. Lequel se stationne ici?', sign:'Les visiteurs doivent nous trouver. Choisis un panneau.',
@@ -23511,10 +23619,16 @@ window.RestoreStory = {
     }
     var cx = W/2, cy = H*0.835, rx = W*0.485, ry = H*0.125;
     c.save();
+    var kp = dimg('kp_' + id);
     c.fillStyle = 'rgba(60,40,40,.16)'; c.beginPath(); c.ellipse(cx, cy + 20, rx*0.98, ry*0.95, 0, 0, 6.283); c.fill();
     c.fillStyle = '#b79f84'; c.beginPath(); c.ellipse(cx, cy + 12, rx, ry, 0, 0, 6.283); c.fill();          // the clay rim
     var g = c.createRadialGradient(cx - rx*0.3, cy - ry*0.6, 10, cx, cy, rx); g.addColorStop(0, '#f1e6d2'); g.addColorStop(1, '#dccbb0');
     c.fillStyle = g; c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, 6.283); c.fill();
+    if(kp.complete && kp.naturalWidth){                       // (v117) the keeper stands at the back of their terrace
+      var kh = H*0.27, kw = kh*kp.naturalWidth/kp.naturalHeight, kx = W*0.905, ky = H*0.80 + Math.sin((T || 0)*2)*1.5;
+      c.fillStyle = 'rgba(60,40,40,.2)'; c.beginPath(); c.ellipse(kx, H*0.80, kw*0.4, 7, 0, 0, 6.283); c.fill();
+      c.drawImage(kp, kx - kw/2, ky - kh, kw, kh);
+    }
     c.strokeStyle = 'rgba(150,125,95,.28)'; c.lineWidth = 1.5;                                               // a few paving joints
     c.beginPath(); c.ellipse(cx, cy, rx*0.72, ry*0.66, 0, 0, 6.283); c.stroke(); c.beginPath(); c.ellipse(cx, cy, rx*0.42, ry*0.34, 0, 0, 6.283); c.stroke();
     c.restore();
@@ -23550,8 +23664,8 @@ window.RestoreStory = {
     var l = LM[j], id = l.id, a = decOf(id), types = SPOTS[id], S = story(l), need = decCost(j);
     var next = a.indexOf(-1), sel = keepSel || {slot:next >= 0 ? next : 0, style:next >= 0 ? -1 : a[0]}, pops = [], said = null;
     function bubble(){
-      var txt = said || (next < 0 ? dtx('all') : dtx('ask')[types[sel.slot]] || dtx('pick'));
-      return S ? sayHTML(l, S.who, txt, false) : '';
+      var txt = said || (next < 0 ? (C.who() ? dtx('allN').replace('{name}', C.who()) : dtx('all')) : dtx('ask')[types[sel.slot]] || dtx('pick'));
+      return S ? sayHTML(l, S.who, txt, false, said || next < 0 ? 'h' : '') : '';
     }
     for(var s = 0; s < NSPOT; s++) for(var v = 0; v < 3; v++) dimg('dc_' + types[s] + (v + 1));
     function html(){
@@ -23593,7 +23707,7 @@ window.RestoreStory = {
         var r = st(); r.spent += need; a[sel.slot] = sel.style; C.persist();
         if(C.sfx.star) C.sfx.star(2); if(C.haptic) C.haptic([10, 30, 10]);
         pops.push({slot:sel.slot, t0:(performance.now() - T0)/1000});
-        next = a.indexOf(-1); said = next < 0 ? dtx('all') : dtx('thanks')[(j + sel.slot) % 4];
+        next = a.indexOf(-1); said = next < 0 ? (C.who() ? dtx('allN').replace('{name}', C.who()) : dtx('all')) : dtx('thanks')[(j + sel.slot) % 4];
         if(next < 0){ if(C.sfx.win) C.sfx.win(); if(UI.confetti) UI.confetti(); if(UI.toast) UI.toast(dtx('full')); sel = {slot:sel.slot, style:a[sel.slot]}; }
         else sel = {slot:next, style:-1};
         var keepSaid = said; paint(); said = keepSaid;
@@ -23604,7 +23718,7 @@ window.RestoreStory = {
       if(nx) nx.onclick = function(){ alive = false; if(C.sfx.tap) C.sfx.tap(); showDecor((j + 1) % n, after); };
     }
     lm.src = finalImg(l); stages(l, function(){ lm.src = finalImg(l); });
-    faceOf(id, function(){ paint(true); });
+    faceOf(id, function(){ paint(true); }); moodsOf(id, function(){ paint(true); });
   }
   /* the keepsakes: one from every keeper, given when their landmark is alive again */
   function showKeeps(after){
@@ -23630,14 +23744,16 @@ window.RestoreStory = {
     var stepDots = '';
     for(var s = 0; s < STEPS; s++) stepDots += '<b class="' + (!c || s < c.s ? 'on' : s === c.s ? 'now' : '') + '"></b>';
     var need = c ? cost(c.i, c.s) : 0, ok = c && have() >= need;
-    var S = story(l), say = !S ? '' : !c ? sayHTML(l, '', S.ti, true) : sayHTML(l, S.who, c.s === 0 ? S.ask : S.r[c.s - 1], false);
-    if(FACE[l.id] === undefined) faceOf(l.id, function(yes){ if(yes){ var f = document.querySelector('#overlay .rs-say:not(.cone) .rs-face'); if(f) f.style.backgroundImage = 'url(' + img('ch_' + l.id) + ')'; } });
+    var S = story(l), say = !S ? '' : !c ? sayHTML(l, '', S.ti, true) : sayHTML(l, S.who, c.s === 0 ? (C.who() ? C.who() + '! ' : '') + S.ask : S.r[c.s - 1], false, moodAt(c.s));
+    var fix = function(){ var bx = document.querySelector('#overlay .rs:not(.rs-dec):not(.rs-story) .rs-say:not(.cone)'), f = bx && bx.querySelector('.rs-face'); if(!f || !c || FACE[l.id] !== true) return;
+      var m = moodAt(c.s); f.style.backgroundImage = 'url(' + faceImg(l.id, m) + ')'; bx.classList.toggle('m-w', m === 'w' && MOOD[l.id] === 2); bx.classList.toggle('m-h', m === 'h' && MOOD[l.id] === 2); };
+    if(FACE[l.id] === undefined) faceOf(l.id, fix); if(MOOD[l.id] !== 2) moodsOf(l.id, fix);
     UI.open('<div class="rs">' +
       '<h2>' + tx('title') + '</h2>' +
       '<p class="rs-name">' + nameOf(l) + ' <span>' + (i + 1) + '/' + LM.length + '</span></p>' +
       '<canvas class="rs-cv" width="640" height="560"></canvas>' +
       '<div class="rs-steps">' + stepDots + '</div>' +
-      (c ? '<p class="rs-task">' + tx('step')[c.s] + '</p>' : '<p class="rs-task">' + tx('allDone') + '</p>') + say +
+      (c ? '<p class="rs-task">' + tx('step')[c.s] + '</p>' : '<p class="rs-task">' + esc(C.who() ? tx('allDoneN').replace('{name}', C.who()) : tx('allDone')) + '</p>') + say +
       '<div class="rs-chips"><span class="rs-have">' + tx('have').replace('{n}', have()) + '</span>' +
         (restored() > 0 ? '<button class="rs-chipb" id="rsDec">' + dtx('chip') + (decTodo() >= 0 ? '<b></b>' : '') + '</button><button class="rs-chipb" id="rsKeeps">' + dtx('keeps') + ' ' + restored() + '/' + LM.length + '</button>' : '') + '</div>' +
       '<div class="rs-strip">' + thumbs + '</div>' +
@@ -23667,7 +23783,12 @@ window.RestoreStory = {
       var hv = document.querySelector('#overlay .rs-have'); if(hv) hv.textContent = tx('have').replace('{n}', have());
       if(C.sfx.star) C.sfx.star(c.s); C.haptic([10, 30, 10]);
       var p1 = staged ? 1 : (c.s + 1)/STEPS, last = c.s + 1 >= STEPS;
+      var cardEl = document.querySelector('#overlay .card'), ham = null;
+      if(cardEl && !C.save.calm){ var cr = cardEl.getBoundingClientRect(), vr2 = cv.getBoundingClientRect(), zk = cr.width/(cardEl.offsetWidth || cr.width);
+        ham = document.createElement('img'); ham.className = 'rs-ham'; ham.alt = ''; ham.src = img('tc_hammer');
+        ham.style.left = ((vr2.right - cr.left)/zk - 78) + 'px'; ham.style.top = ((vr2.bottom - cr.top)/zk - 92) + 'px'; cardEl.appendChild(ham); }
       startReveal(cv, a, b, staged ? 0 : p, p1, function(){
+        if(ham && ham.parentNode) ham.parentNode.removeChild(ham);
         if(last){
           if(C.sfx.win) C.sfx.win(); C.haptic([20, 40, 30]);
           if(UI.toast) UI.toast(tx('newBit').replace('{x}', nameOf(l)));
@@ -23686,8 +23807,268 @@ window.RestoreStory = {
   window.Restore = {
     init:function(ui, stars){ UI = ui; if(stars) starsFn = stars; st(); },
     show:show, chip:chip, have:have, allDone:function(){ return !cur(); },
-    preload:function(){ var c = cur(); if(!c) return; var im = new Image(); im.src = img('lm_' + LM[c.i].id + '_0'); stages(LM[c.i], function(){}); },
+    now:function(){ var c = cur(); if(!c) return null; var n = cost(c.i, c.s); return {id:LM[c.i].id, need:n, have:have(), ready:have() >= n}; }, list:function(){ return LM.map(function(l){ return {id:l.id, name:nameOf(l), img:img('lm_' + l.id + '_1')}; }); },
+    preload:function(){ var c = cur(); if(!c) return; faceOf(LM[c.i].id); moodsOf(LM[c.i].id); var im = new Image(); im.src = img('lm_' + LM[c.i].id + '_0'); stages(LM[c.i], function(){}); },
     __state:function(){ return {st:st(), have:have(), cur:cur()}; }, __finale:function(i){ finale(LM[i], function(){ show(); }); }, __decor:function(j){ showDecor(j); }, __keeps:function(){ showKeeps(); }
+  };
+})();
+</script>
+<script>
+/* School (v117): a one-minute class after every 25th stop, and a longer grade test after every 125th, so that a grade
+   means something was learned. Three subjects that work for adults and children alike, all with art already in the game:
+     words in the other language (an English player learns the French word, a French player the English one), taught by Pia;
+     street signs that follow real conventions (red octagon, orange for road work...), taught by Coach Nadia;
+     Montréal's landmarks, taught by Armand.
+   Taught, then asked: the class opens on the day's two new words. Nobody fails: a wrong answer shows the right one and
+   the question comes back once at the end. Coins for answers that are right the first time. It can be skipped.
+
+   window.School.show(stop, {practice:true|false}, done) */
+(function(){
+  'use strict';
+  var C = window.Core, UI = null;
+  function L(){ return C.save.lang === 'fr' ? 'fr' : 'en'; }
+  function img(n){ return 'assets/ui/' + n + '.webp'; }
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(ch){ return {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[ch]; }); }
+
+  /* The syllabus: eight grades, each with a theme, four lessons of three new words, and one extra subject of its own.
+     A word is [picture, English, French as said in Québec]. An English player learns the French, a French player the English. */
+  var GR = [
+    {t:['First words', 'Premiers mots'], x:'num1', L:[
+      {t:['Animals', 'Les animaux'], w:[['fd_cat', 'cat', 'le chat'], ['fd_dog', 'dog', 'le chien'], ['fd_pigeon', 'pigeon', 'le pigeon']]},
+      {t:['Fruit', 'Les fruits'], w:[['dp_apples', 'apples', 'les pommes'], ['dp_bananas', 'bananas', 'les bananes'], ['fd_pumpkins', 'pumpkins', 'les citrouilles']]},
+      {t:['Breakfast', 'Le déjeuner'], w:[['dp_bread', 'bread', 'le pain'], ['dp_milk', 'milk', 'le lait'], ['dp_eggs', 'eggs', 'les œufs']]},
+      {t:['Sweet things', 'Les douceurs'], w:[['dp_cake', 'cake', 'le gâteau'], ['dp_cookies', 'cookies', 'les biscuits'], ['dp_honey', 'honey', 'le miel']]}]},
+    {t:['At the corner store', 'Au dépanneur'], x:'num2', L:[
+      {t:['In the fridge', 'Au frigo'], w:[['dp_cheese', 'cheese', 'le fromage'], ['dp_jam', 'jam', 'la confiture'], ['bk_butter', 'butter', 'le beurre']]},
+      {t:['Something to drink', 'Quelque chose à boire'], w:[['dp_coffee', 'coffee', 'le café'], ['dp_lemonade', 'lemonade', 'la limonade'], ['dp_soup', 'soup', 'la soupe']]},
+      {t:['On the shelf', 'Sur la tablette'], w:[['dp_cereal', 'cereal', 'les céréales'], ['dp_pickles', 'pickles', 'les cornichons'], ['dp_icecream', 'ice cream', 'la crème glacée']]},
+      {t:['For the house', 'Pour la maison'], w:[['dp_candle', 'candle', 'la chandelle'], ['dp_sponge', 'sponge', 'l’éponge'], ['dp_toothpaste', 'toothpaste', 'le dentifrice']]}]},
+    {t:['Winter', 'L’hiver'], x:'col', L:[
+      {t:['Dressing warm', 'S’habiller chaudement'], w:[['dp_toque', 'toque', 'la tuque'], ['dp_mittens', 'mittens', 'les mitaines'], ['fd_snowman', 'snowman', 'le bonhomme de neige']]},
+      {t:['Snow and rain', 'Neige et pluie'], w:[['fd_pine', 'fir tree', 'le sapin'], ['dp_scraper', 'ice scraper', 'le grattoir'], ['dp_umbrella', 'umbrella', 'le parapluie']]},
+      {t:['Hockey', 'Le hockey'], w:[['rk_puck', 'puck', 'la rondelle'], ['rk_stick', 'hockey stick', 'le bâton de hockey'], ['ks_stadium', 'whistle', 'le sifflet']]},
+      {t:['Sugar shack', 'La cabane à sucre'], w:[['sy_bucket', 'bucket', 'le seau'], ['sy_logs', 'logs', 'les bûches'], ['dp_syruptin', 'maple syrup', 'le sirop d’érable']]}]},
+    {t:['On the street', 'Dans la rue'], x:'sign', L:[
+      {t:['Getting around', 'Se déplacer'], w:[['fd_bike', 'bicycle', 'le vélo'], ['fd_scooter', 'scooter', 'la trottinette'], ['fd_bench', 'bench', 'le banc']]},
+      {t:['On the sidewalk', 'Sur le trottoir'], w:[['fd_mailbox', 'mailbox', 'la boîte aux lettres'], ['fd_lamp', 'street lamp', 'le lampadaire'], ['fd_hydrant', 'fire hydrant', 'la borne-fontaine']]},
+      {t:['Keeping it clean', 'Garder ça propre'], w:[['fd_bin', 'garbage can', 'la poubelle'], ['fd_rbin', 'recycling bin', 'le bac de recyclage'], ['fd_meter', 'parking meter', 'le parcomètre']]},
+      {t:['In front of the house', 'Devant la maison'], w:[['fd_door', 'door', 'la porte'], ['fd_tree_su', 'tree', 'l’arbre'], ['dp_flowers', 'flowers', 'les fleurs']]}]},
+    {t:['People', 'Les gens'], x:'hi', L:[
+      {t:['At work', 'Au travail'], w:[['nb_baker', 'baker', 'le boulanger'], ['nb_chef', 'cook', 'le cuisinier'], ['nb_mail', 'mail carrier', 'le facteur']]},
+      {t:['More jobs', 'D’autres métiers'], w:[['nb_nurse', 'nurse', 'l’infirmière'], ['nb_painter', 'painter', 'la peintre'], ['nb_musician', 'musician', 'le musicien']]},
+      {t:['Out and about', 'En ville'], w:[['nb_cyclist', 'cyclist', 'le cycliste'], ['nb_student', 'student', 'l’étudiante'], ['nb_kid', 'child', 'l’enfant']]},
+      {t:['The family', 'La famille'], w:[['nb_gran', 'grandmother', 'la grand-mère'], ['nb_grandpa', 'grandfather', 'le grand-père'], ['nb_dad', 'father', 'le père']]}]},
+    {t:['At home', 'À la maison'], x:'place', L:[
+      {t:['The living room', 'Le salon'], w:[['mv_chair', 'chair', 'la chaise'], ['mv_bookcase', 'bookcase', 'la bibliothèque'], ['mv_mirror', 'mirror', 'le miroir']]},
+      {t:['Big machines', 'Les gros appareils'], w:[['mv_stove', 'stove', 'la cuisinière'], ['mv_washer', 'washing machine', 'la laveuse'], ['mv_toolbox', 'toolbox', 'le coffre à outils']]},
+      {t:['Small things', 'Les petites choses'], w:[['mv_key', 'key', 'la clé'], ['mv_books', 'books', 'les livres'], ['dp_plant', 'plant', 'la plante']]},
+      {t:['Moving day', 'Le déménagement'], w:[['mv_record', 'record player', 'le tourne-disque'], ['mv_stroller', 'stroller', 'la poussette'], ['mv_rocker', 'rocking chair', 'la chaise berçante']]}]},
+    {t:['Bakery and market', 'Boulangerie et marché'], x:'say', L:[
+      {t:['At the bakery', 'À la boulangerie'], w:[['bk_plain', 'bagel', 'le bagel'], ['bk_oven', 'oven', 'le four'], ['bk_flour', 'flour', 'la farine']]},
+      {t:['In the kitchen', 'Dans la cuisine'], w:[['bk_basket_empty', 'basket', 'le panier'], ['bk_pot', 'pot', 'le chaudron'], ['ks_market', 'tomato', 'la tomate']]},
+      {t:['At the market', 'Au marché'], w:[['ks_atwater', 'tulip', 'la tulipe'], ['ks_plateau', 'paintbrush', 'le pinceau'], ['ks_feather', 'feather', 'la plume']]},
+      {t:['Odds and ends', 'Un peu de tout'], w:[['dp_bell', 'bell', 'la cloche'], ['dp_sunglasses', 'sunglasses', 'les lunettes de soleil'], ['dp_toycar', 'toy car', 'la petite auto']]}]},
+    {t:['The city', 'La ville'], x:'mix', L:[
+      {t:['By the water', 'Au bord de l’eau'], w:[['map_bridge', 'bridge', 'le pont'], ['map_boat', 'sailboat', 'le voilier'], ['map_pond', 'pond', 'l’étang']]},
+      {t:['Around town', 'Dans le quartier'], w:[['map_stonehouse', 'house', 'la maison'], ['map_shop', 'shop', 'le magasin'], ['map_rink', 'skating rink', 'la patinoire']]},
+      {t:['A party', 'Une fête'], w:[['pt_bal_r', 'balloon', 'le ballon'], ['pt_star', 'star', 'l’étoile'], ['rw_crown', 'crown', 'la couronne']]},
+      {t:['The big finish', 'La grande finale'], w:[['rw_trophy', 'trophy', 'le trophée'], ['bs_lock', 'padlock', 'le cadenas'], ['rw_bolt', 'lightning', 'l’éclair']]}]}
+  ];
+  var W = []; GR.forEach(function(g){ g.L.forEach(function(l){ l.w.forEach(function(w){ W.push(w); }); }); });
+  /* only signs whose shape and colour mean the same on a real street */
+  var SG = [
+    ['sign_arret', 'Stop', 'Arrêt'], ['sign_cross', 'People crossing', 'Passage pour piétons'], ['sign_detour', 'Detour: road work', 'Détour : travaux'],
+    ['sign_oneway', 'One way', 'Sens unique'], ['sign_nopark', 'Not allowed', 'Interdit']
+  ];
+  /* the extra subjects, shown as text: [what is shown, English, French]. A colour is shown as a swatch. */
+  var NUM = [['1', 'one', 'un'], ['2', 'two', 'deux'], ['3', 'three', 'trois'], ['4', 'four', 'quatre'], ['5', 'five', 'cinq'],
+             ['6', 'six', 'six'], ['7', 'seven', 'sept'], ['8', 'eight', 'huit'], ['9', 'nine', 'neuf'], ['10', 'ten', 'dix']];
+  var COL = [['#e2564b', 'red', 'rouge'], ['#4a8fd8', 'blue', 'bleu'], ['#5fb06a', 'green', 'vert'], ['#f2cf4a', 'yellow', 'jaune'],
+             ['#fdfaf2', 'white', 'blanc'], ['#2c2a33', 'black', 'noir'], ['#f29ac0', 'pink', 'rose'], ['#9a6a44', 'brown', 'brun']];
+  var HI = [['', 'hello', 'bonjour'], ['', 'thank you', 'merci'], ['', 'please', 's’il vous plaît'], ['', 'goodbye', 'au revoir'], ['', 'welcome', 'bienvenue'],
+            ['', 'excuse me', 'excusez-moi'], ['', 'yes', 'oui'], ['', 'no', 'non'], ['', 'good evening', 'bonsoir'], ['', 'see you tomorrow', 'à demain']];
+  var SAY = [['', 'Where is the métro?', 'Où est le métro?'], ['', 'How much is it?', 'C’est combien?'], ['', 'I am hungry.', 'J’ai faim.'], ['', 'It is cold.', 'Il fait froid.'],
+             ['', 'Have a good day!', 'Bonne journée!'], ['', 'I do not understand.', 'Je ne comprends pas.'], ['', 'My name is Ti-Cône.', 'Je m’appelle Ti-Cône.'], ['', 'I love Montréal.', 'J’aime Montréal.']];
+  var XP = {num1:NUM.slice(0, 5), num2:NUM.slice(5), col:COL, hi:HI, say:SAY};
+  var XKIND = {num1:'n', num2:'n', col:'c', hi:'p', say:'p'};
+  var TEACH = {w:'market', s:'stadium', l:'ramezay', n:'bakery', c:'plateau', p:'oratory'};
+  var TX = {
+    en:{klass:'Class', test:'Grade test', grade:'Grade {n}', words:'Today’s words', teach:'Three new words today. Look closely, then I will ask you.', start:'Start', skip:'Skip the class',
+        inOther:'In French', w1:'Tap “{w}”', w2:'How do you say this in French?', s1:'What does this sign mean?', s2:'Tap the sign that means: {w}', l1:'Tap: {w}', l2:'Which place is this?',
+        n:'How do you say this number in French?', c:'What colour is this, in French?', p:'What does this mean?',
+        yes:['Yes!', 'Exactly.', 'Well done!', 'That is it!'], yesN:'Well done, {name}!', no:'Not quite. Look: {a}.', again:'One more time, this one.',
+        done:'Class done!', testDone:'Test passed!', score:'{n} of {m} right the first time', practice:'Practice: no coins this time.', cont:'Continue',
+        end:['Good work. See you at the next class.', 'You learn fast!', 'Every right answer, first time. Bravo!'], endN:'Bravo, {name}! Every answer right the first time.',
+        card:'School', cardSub:'A class every 25 levels, a test at the end of each grade', next:'Next class after level {n}', allDone:'Every class done. Bravo!', tap:'Tap a finished class to practise it.', back:'Done', testShort:'Test'},
+    fr:{klass:'Classe', test:'Test de fin d’année', grade:'{n} année', words:'Les mots du jour', teach:'Trois nouveaux mots aujourd’hui. Regarde bien, je te pose la question après.', start:'Commencer', skip:'Passer la classe',
+        inOther:'En anglais', w1:'Touche « {w} »', w2:'Comment dit-on ceci en anglais?', s1:'Que veut dire ce panneau?', s2:'Touche le panneau qui veut dire : {w}', l1:'Touche : {w}', l2:'Quel est cet endroit?',
+        n:'Comment dit-on ce nombre en anglais?', c:'Quelle est cette couleur, en anglais?', p:'Qu’est-ce que ça veut dire?',
+        yes:['Oui!', 'Exactement.', 'Bravo!', 'C’est ça!'], yesN:'Bravo, {name}!', no:'Pas tout à fait. Regarde : {a}.', again:'Encore une fois, celle-ci.',
+        done:'Classe terminée!', testDone:'Test réussi!', score:'{n} sur {m} du premier coup', practice:'Pratique : pas de pièces cette fois.', cont:'Continuer',
+        end:['Beau travail. On se revoit à la prochaine classe.', 'Tu apprends vite!', 'Tout bon du premier coup. Bravo!'], endN:'Bravo, {name}! Tout bon du premier coup.',
+        card:'École', cardSub:'Une classe tous les 25 niveaux, un test à la fin de chaque année', next:'Prochaine classe après le niveau {n}', allDone:'Toutes les classes sont faites. Bravo!', tap:'Touche une classe terminée pour la pratiquer.', back:'Terminé', testShort:'Test'}
+  };
+  function tx(k){ return TX[L()][k]; }
+  function gradeLabel(g){ return L() === 'fr' ? tx('grade').replace('{n}', g === 1 ? '1re' : g + 'e') : tx('grade').replace('{n}', g); }
+  function mine(w){ return L() === 'fr' ? w[2] : w[1]; }                  // the word in the player's language
+  function theirs(w){ return L() === 'fr' ? w[1] : w[2]; }                // and in the one being learned
+  function lt(t){ return t[L() === 'fr' ? 1 : 0]; }
+  function rng(seed){ var a = seed >>> 0; return function(){ a = (a + 0x6D2B79F5) >>> 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0)/4294967296; }; }
+  function pick3(r, n, right, lo, hi){                                      // the right one and two others from [lo, hi), shuffled
+    var o = [right], guard = 0; lo = Math.max(0, lo); hi = Math.min(n, hi); if(hi - lo < 3){ lo = 0; hi = n; }
+    while(o.length < 3 && guard++ < 200){ var c = lo + Math.floor(r()*(hi - lo)); if(o.indexOf(c) < 0) o.push(c); }
+    for(var i = o.length - 1; i > 0; i--){ var j = Math.floor(r()*(i + 1)), t = o[i]; o[i] = o[j]; o[j] = t; }
+    return o;
+  }
+  function places(){ return window.Restore && window.Restore.list ? window.Restore.list() : []; }
+
+  /* The class after `stop`. A lesson: its three new words (taught first), one word from before, one question from the
+     grade's extra subject. A grade test: four of the grade's twelve words, three from its extra subject, one landmark. */
+  function build(stop){
+    var k = Math.max(1, Math.min(40, Math.round(stop/25))), test = k % 5 === 0, g = Math.ceil(k/5), G = GR[g - 1], r = rng(stop*7919 + 13), N = W.length, P = places(), qs = [], fresh = [];
+    var li = test ? 3 : (k - 1) % 5, n = (g - 1)*4 + li + 1, base = (n - 1)*3;                     // lesson in the grade, lesson overall, its first word
+    function word(i, hard){ qs.push({sub:'w', form:hard ? 'w2' : 'w1', a:i, o:pick3(r, N, i, i - 9, i + 10)}); }
+    function sign(i, hard){ qs.push({sub:'s', form:hard ? 's2' : 's1', a:i, o:pick3(r, SG.length, i, 0, SG.length)}); }
+    function place(i, hard){ if(P.length >= 3) qs.push({sub:'l', form:hard ? 'l2' : 'l1', a:i % P.length, o:pick3(r, P.length, i % P.length, 0, P.length)}); else sign(i % SG.length, hard); }
+    function extra(kind, j){
+      if(kind === 'mix') kind = ['hi', 'say', 'place', 'sign', 'col', 'num2'][j % 6];
+      if(kind === 'sign') return sign(j % SG.length, j % 2 === 1);
+      if(kind === 'place') return place(j, j % 2 === 1);
+      var pool = XP[kind], i = j % pool.length; qs.push({sub:XKIND[kind], form:'x', pool:kind, a:i, o:pick3(r, pool.length, i, 0, pool.length)});
+    }
+    if(test){
+      var g0 = (g - 1)*12, seen = [];
+      for(var q = 0; q < 4; q++){ var wi = g0 + Math.floor(r()*12); while(seen.indexOf(wi) >= 0) wi = g0 + (wi - g0 + 1) % 12; seen.push(wi); word(wi, q % 2 === 1); }
+      var e0 = Math.floor(r()*40); extra(G.x, e0); extra(G.x, e0 + 1); extra(G.x, e0 + 3); place(g + Math.floor(r()*14), g > 3);
+    } else {
+      fresh = [base, base + 1, base + 2];
+      word(base, g > 5); word(base + 1, false); word(base + 2, g > 2);                           // later grades ask more of them the hard way
+      if(n > 1){ var back = Math.floor(r()*base); word(back, true); }
+      extra(G.x, li + (g - 1)*3 + Math.floor(r()*2));
+    }
+    return {k:k, test:test, grade:g, lesson:test ? -1 : li, title:test ? '' : lt(G.L[li].t), theme:lt(G.t), qs:qs, fresh:fresh};
+  }
+
+  function who(sub){ var id = TEACH[sub], S = window.RestoreStory && window.RestoreStory[id]; return {id:id, name:S ? S.who[L()] : ''}; }
+  function say(sub, text, mood){
+    var t = who(sub);
+    return '<div class="rs-say' + (mood ? ' m-' + mood : '') + '"><i class="rs-face" style="background-image:url(' + img('ch_' + t.id + (mood ? '_' + mood : '')) + ')"></i><p><b>' + esc(t.name) + '</b><span id="skLine">' + esc(text) + '</span></p></div>';
+  }
+  function setSay(sub, text, mood){
+    var b = document.querySelector('#overlay .sk .rs-say'); if(!b) return;
+    b.className = 'rs-say' + (mood ? ' m-' + mood : ''); b.querySelector('.rs-face').style.backgroundImage = 'url(' + img('ch_' + who(sub).id + (mood ? '_' + mood : '')) + ')';
+    var s = document.getElementById('skLine'); if(s) s.textContent = text;
+  }
+  function head(S){ return '<h2>' + esc(S.test ? tx('test') : tx('klass')) + '</h2><p class="sk-sub">' + esc(gradeLabel(S.grade) + ' · ' + (S.test ? S.theme : S.title)) + '</p>'; }
+  function card(){ var c = document.querySelector('#overlay .card'); if(c) c.classList.add('rscard', 'skcard'); }
+  function label(q){ var P = places(), i = q.a; if(q.form === 'x'){ var it = XP[q.pool][i]; return (q.sub === 'n' ? it[0] + ' = ' : '') + theirs(it) + (q.sub === 'n' ? '' : ' · ' + mine(it)); }
+    return q.sub === 'w' ? theirs(W[i]) + ' · ' + mine(W[i]) : q.sub === 's' ? SG[i][L() === 'fr' ? 2 : 1] : P[i].name; }
+  function pic(sub, i){ var P = places(); return sub === 'w' ? img(W[i][0]) : sub === 's' ? img(SG[i][0]) : P[i].img; }
+
+  var cur = null;
+  function show(stop, opt, done){
+    if(!UI){ if(done) done(); return; }
+    opt = opt || {};
+    var S = build(stop); S.i = 0; S.right = 0; S.total = S.qs.length; S.practice = !!opt.practice; S.done = done; S.stop = stop; cur = S;
+    S.qs.forEach(function(q){ if(q.form !== 'x') q.o.forEach(function(i){ var im = new Image(); im.src = pic(q.sub, i); }); });
+    if(S.fresh.length) teach(S); else ask(S);
+  }
+  function finish(S, skipped){ cur = null; UI.close(); if(S.done) S.done(skipped ? null : {right:S.right, total:S.total}); }
+
+  function teach(S){
+    UI.open('<div class="sk">' + head(S) + say('w', tx('teach'), '') + '<p class="sk-h">' + esc(tx('words')) + '</p><div class="sk-teach">' +
+      S.fresh.map(function(i){ return '<div class="sk-new"><i style="background-image:url(' + img(W[i][0]) + ')"></i><b>' + esc(theirs(W[i])) + '</b><small>' + esc(mine(W[i])) + '</small></div>'; }).join('') +
+      '</div><div class="stack"><button class="btn" id="skGo">' + esc(tx('start')) + '</button><button class="linkbtn" id="skSkip">' + esc(tx('skip')) + '</button></div></div>');
+    card();
+    document.getElementById('skGo').onclick = function(){ if(C.sfx.tap) C.sfx.tap(); ask(S); };
+    document.getElementById('skSkip').onclick = function(){ if(C.sfx.tap) C.sfx.tap(); finish(S, true); };
+  }
+
+  function ask(S){
+    var q = S.qs[S.i]; if(!q){ end(S); return; }
+    var f = q.form, textOpts = f === 'w2' || f === 's1' || f === 'l2' || f === 'x', P = places(), X = f === 'x' ? XP[q.pool] : null;
+    var prompt = f === 'x' ? tx(q.sub) : f === 'w1' ? tx('w1').replace('{w}', theirs(W[q.a])) : f === 'w2' ? tx('w2') : f === 's1' ? tx('s1') : f === 's2' ? tx('s2').replace('{w}', SG[q.a][L() === 'fr' ? 2 : 1]) : f === 'l1' ? tx('l1').replace('{w}', P[q.a].name) : tx('l2');
+    var opts = q.o.map(function(i, n){
+      return textOpts ? '<button class="sk-txt" data-n="' + n + '">' + esc(f === 'x' ? (q.sub === 'p' ? mine(X[i]) : theirs(X[i])) : f === 'w2' ? theirs(W[i]) : f === 's1' ? SG[i][L() === 'fr' ? 2 : 1] : P[i].name) + '</button>'
+                      : '<button class="sk-opt' + (q.sub === 'l' ? ' wide' : '') + '" data-n="' + n + '"><i style="background-image:url(' + pic(q.sub, i) + ')"></i><small></small></button>';
+    }).join('');
+    UI.open('<div class="sk">' + head(S) + say(q.sub, q.again ? tx('again') : prompt, '') +
+      (f === 'w1' ? '<p class="sk-tag">' + esc(tx('inOther')) + '</p><p class="sk-word">' + esc(theirs(W[q.a])) + '</p>' : '') +
+      (f === 'x' ? (q.sub === 'c' ? '<div class="sk-pic sk-swatch" style="background:' + X[q.a][0] + '"></div>' : q.sub === 'n' ? '<p class="sk-num">' + esc(X[q.a][0]) + '</p>' : '<p class="sk-tag">' + esc(tx('inOther')) + '</p><p class="sk-word sk-phrase">' + esc(theirs(X[q.a])) + '</p>')
+        : textOpts ? '<div class="sk-pic' + (q.sub === 'l' ? ' wide' : '') + '" style="background-image:url(' + pic(q.sub, q.a) + ')"></div>' : '') +
+      '<div class="' + (textOpts ? 'sk-txts' : 'sk-opts') + '">' + opts + '</div>' +
+      '<div class="sk-dots">' + S.qs.map(function(x, n){ return '<i class="' + (n < S.i ? (x.miss ? 'miss' : 'ok') : n === S.i ? 'now' : '') + '"></i>'; }).join('') + '</div></div>');
+    card();
+    var locked = false, btns = document.querySelectorAll('#overlay .sk [data-n]');
+    Array.prototype.forEach.call(btns, function(b){
+      b.onclick = function(){
+        if(locked) return; locked = true;
+        var n = +b.dataset.n, ok = q.o[n] === q.a, rightBtn = btns[q.o.indexOf(q.a)];
+        rightBtn.classList.add('right'); if(!ok) b.classList.add('wrong');
+        if(!textOpts) Array.prototype.forEach.call(btns, function(x, m){ x.querySelector('small').textContent = q.sub === 'w' ? theirs(W[q.o[m]]) : q.sub === 's' ? SG[q.o[m]][L() === 'fr' ? 2 : 1] : ''; });
+        if(ok){
+          if(!q.again && !q.miss) S.right++;
+          S.run = (S.run || 0) + 1;
+          if(S.run % 3 === 0 && !C.save.calm){ var ovl = document.getElementById('overlay'); if(ovl){ var pw = document.createElement('img'); pw.className = 'praise'; pw.alt = ''; pw.src = img(['fx_bravo', 'fx_super', 'fx_wow'][(S.run/3 - 1) % 3]); ovl.appendChild(pw); setTimeout(function(){ if(pw.parentNode) pw.parentNode.removeChild(pw); }, 1500); } }
+          if(C.sfx.star) C.sfx.star(Math.min(3, S.right)); if(C.haptic) C.haptic(12);
+          var nm = C.who && C.who(), y = tx('yes');
+          setSay(q.sub, nm && S.right > 0 && S.right % 3 === 0 ? tx('yesN').replace('{name}', nm) : y[(S.i + S.stop) % y.length], 'h');
+        } else {
+          q.miss = true; S.run = 0; if(C.sfx.bump) C.sfx.bump(); if(C.haptic) C.haptic(30);
+          setSay(q.sub, tx('no').replace('{a}', label(q)), 'w');
+          if(!q.again) S.qs.push({sub:q.sub, form:q.form, pool:q.pool, a:q.a, o:q.o, again:true, miss:true});          // it comes back once, at the end
+        }
+        setTimeout(function(){ if(cur !== S) return; S.i++; ask(S); }, ok ? 1050 : 2300);
+      };
+    });
+  }
+
+  function end(S){
+    var first = S.right, stars = first >= S.total ? 3 : first >= Math.ceil(S.total*0.6) ? 2 : 1, coins = S.practice ? 0 : first*(S.test ? 15 : 10), nm = C.who && C.who();
+    if(!S.practice){
+      var sv = C.save.school = C.save.school && typeof C.save.school === 'object' ? C.save.school : {}; sv[S.stop] = Math.max(sv[S.stop] || 0, stars);
+      if(coins && UI.addCoins) UI.addCoins(coins, true); C.persist();
+    }
+    if(C.sfx.win) C.sfx.win(); if(C.haptic) C.haptic([20, 40, 30]);
+    var line = stars === 3 ? (nm ? tx('endN').replace('{name}', nm) : tx('end')[2]) : tx('end')[stars - 1];
+    UI.open('<div class="sk sk-end">' + head(S) + '<img class="sk-tc" alt="" src="' + img(stars === 3 ? 'tc_clap' : stars === 2 ? 'tc_talk' : 'tc_shrug') + '"><div class="sk-stars">' + [1, 2, 3].map(function(n){ return '<img alt="" class="' + (n <= stars ? 'on' : '') + '" src="' + img('icon_star') + '">'; }).join('') + '</div>' +
+      '<p class="sk-big">' + esc(S.test ? tx('testDone') : tx('done')) + '</p><p class="sk-score">' + esc(tx('score').replace('{n}', first).replace('{m}', S.total)) + '</p>' +
+      say('w', line, stars >= 2 ? 'h' : '') +
+      (coins ? '<div class="earn"><i class="coin"></i>+' + coins + '</div>' : S.practice ? '<p class="small">' + esc(tx('practice')) + '</p>' : '') +
+      '<div class="stack"><button class="btn" id="skEnd">' + esc(tx('cont')) + '</button></div></div>');
+    card(); if(stars === 3 && UI.confetti) UI.confetti();
+    document.getElementById('skEnd').onclick = function(){ if(C.sfx.tap) C.sfx.tap(); finish(S, false); };
+  }
+
+  function report(after){
+    if(!UI){ if(after) after(); return; }
+    var sv = C.save.school && typeof C.save.school === 'object' ? C.save.school : {}, reached = C.save.reached || 1, nextStop = 0, rows = '';
+    for(var st = 25; st <= 1000 && !nextStop; st += 25) if(reached <= st) nextStop = st;
+    GR.forEach(function(G, gi){
+      var chips = '';
+      for(var j = 0; j < 5; j++){
+        var stop = gi*125 + (j + 1)*25, got = sv[stop] || 0, open = reached > stop, test = j === 4;
+        chips += '<button class="sc-ch' + (test ? ' test' : '') + (got ? ' got' : open ? ' open' : ' lock') + '" data-stop="' + stop + '"' + (open ? '' : ' disabled') + '>' +
+          '<b>' + esc(test ? tx('testShort') : lt(G.L[j].t)) + '</b><i>' + (got ? '★★★'.slice(0, got) : open ? '·' : '') + '</i></button>';
+      }
+      rows += '<div class="sc-gr' + (reached > gi*125 ? '' : ' far') + '"><div class="sc-gh"><i class="gb" style="background-image:url(' + img('gr_b' + (gi + 1)) + ')"><b>' + (gi + 1) + '</b></i><span><b>' + esc(gradeLabel(gi + 1)) + '</b><small>' + esc(lt(G.t)) + '</small></span></div><div class="sc-chs">' + chips + '</div></div>';
+    });
+    UI.open('<div class="sk sc"><h2>' + esc(tx('card')) + '</h2><p class="sk-sub">' + esc(nextStop ? tx('next').replace('{n}', nextStop) : tx('allDone')) + '</p>' +
+      '<div class="sc-list">' + rows + '</div><p class="small sc-tip">' + esc(tx('tap')) + '</p><div class="stack"><button class="btn alt" id="scBack">' + esc(tx('back')) + '</button></div></div>');
+    card();
+    var list = document.querySelector('#overlay .sc-list'), cur0 = document.querySelector('#overlay .sc-gr:not(.far):last-of-type'), act = document.querySelectorAll('#overlay .sc-gr:not(.far)');
+    if(list && act.length) list.scrollTop = Math.max(0, act[act.length - 1].offsetTop - list.offsetTop - 8);
+    Array.prototype.forEach.call(document.querySelectorAll('#overlay .sc-ch:not([disabled])'), function(b){
+      b.onclick = function(){ if(C.sfx.tap) C.sfx.tap(); show(+b.dataset.stop, {practice:true}, function(){ report(after); }); };
+    });
+    document.getElementById('scBack').onclick = function(){ if(C.sfx.tap) C.sfx.tap(); UI.close(); if(after) after(); };
+  }
+
+  window.School = {
+    init:function(ui){ UI = ui; }, show:show, build:build, report:report, grades:GR.length,
+    latest:function(reached){ return Math.max(25, Math.floor((Math.max(1, reached) - 1)/25)*25); },
+    __state:function(){ return cur ? {i:cur.i, total:cur.total, right:cur.right, q:cur.qs[cur.i] ? {form:cur.qs[cur.i].form, ok:cur.qs[cur.i].o.indexOf(cur.qs[cur.i].a), again:!!cur.qs[cur.i].again} : null, n:cur.qs.length} : null; },
+    words:W.length, signs:SG.length
   };
 })();
 </script>
@@ -23928,7 +24309,7 @@ window.RestoreStory = {
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 116;
+  var APP_VERSION = 117;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -24432,7 +24813,7 @@ window.RestoreStory = {
   function widgetPush(){
     var N = window.DetourNative; if(!N || !N.widget) return;
     try {
-      var ds = C.save.dstreak || {day:'', n:0}, wk = window.Rewards && window.Rewards.weekChip ? window.Rewards.weekChip() : null, cl = function(k){ return C.t(k).replace(/\u2060/g, ''); };
+      var ds = C.save.dstreak || {day:'', n:0}, wk = window.Rewards && window.Rewards.weekChip ? window.Rewards.weekChip() : null, cl = function(k){ return C.tn(k, 9).replace(/\u2060/g, ''); };
       N.widget(JSON.stringify({day:ds.day, streak:ds.n, stars:totalStars(), fest:wk ? wk.title + ' · ' + wk.n + '/' + wk.goal : '',
         t:{done:cl('wDone'), gift:cl('wGift'), late:cl('wLate'), lateS:cl('wLateS'), sleep:cl('wSleep')}}));
     } catch(e){}
@@ -25961,6 +26342,28 @@ window.RestoreStory = {
       for(var s = 0; s < 3; s++) starShape(c, x + (s - 1)*17, py + 10 + (s === 1 ? -2 : 1), 6.8, s < stars);
     }
   }
+  /* (v117) The keeper whose landmark is being restored stands beside your stop on the map: the story is there even if
+     Restore is never opened. A small plate over their head says how many stars are still needed, or that it is time to build. */
+  var KPI = {};
+  function drawKeeper(c, x, y){
+    var R0 = window.Restore && window.Restore.now ? window.Restore.now() : null; map.keeper = null;
+    if(!R0) return;
+    var im = KPI[R0.id]; if(!im){ im = KPI[R0.id] = new Image(); im.src = 'assets/ui/kp_' + R0.id + '.webp'; }
+    if(!im.complete || !im.naturalWidth) return;
+    var side = x > G.W/2 ? 1 : -1, kx = C.clamp(x + side*66, 30, G.W - 30), ky = y + 34, h = 74, w = h*im.naturalWidth/im.naturalHeight;
+    var calmK = C.save.calm || reduceMotion, bob = calmK ? 0 : Math.sin(map.time*2.2)*1.6, hopK = R0.ready && !calmK ? Math.abs(Math.sin(map.time*3.4))*5 : 0;
+    c.save();
+    c.fillStyle = 'rgba(30,36,48,.24)'; c.beginPath(); c.ellipse(kx, ky - 1, w*0.42 - hopK*0.5, 5 - hopK*0.3, 0, 0, TAU); c.fill();
+    c.drawImage(im, kx - w/2, ky - h - hopK + bob*0.3, w, h);
+    var txt = R0.ready ? C.t('kpReady') : C.t('kpNeed').replace('{n}', R0.need - R0.have);
+    c.font = '11.5px "Fredoka", "Poppins Text", sans-serif'; var tw = Math.min(118, c.measureText(txt).width) + 16, bx = C.clamp(kx - tw/2, 6, G.W - tw - 6), by = ky - h - hopK - 26 + bob;
+    c.fillStyle = 'rgba(30,36,48,.18)'; C.rrect(c, bx, by + 2, tw, 20, 10); c.fill();
+    c.fillStyle = R0.ready ? '#fff3c4' : '#fffaf0'; C.rrect(c, bx, by, tw, 20, 10); c.fill();
+    c.beginPath(); c.moveTo(kx - 5, by + 19); c.lineTo(kx + 5, by + 19); c.lineTo(kx, by + 25); c.closePath(); c.fill();
+    c.fillStyle = '#3a4556'; c.textAlign = 'center'; c.textBaseline = 'middle'; C.fitText(c, txt, bx + tw/2, by + 10.5, tw - 12, false);
+    c.restore();
+    map.keeper = {x:kx, y:ky - h/2, r:Math.max(34, h*0.55)};
+  }
   /* You are here: a pin with your colour and initial, hovering over the stop to play. */
   function drawToken(c, x, y, R){
     var bob = Math.sin(map.time*3)*4, tip = y - R - 6 + bob, cy = tip - 25;
@@ -26213,6 +26616,7 @@ window.RestoreStory = {
     }
     if(map.walk && map.walk.t < 0.9){ var wp = walkPos(); drawToken(c, wp.x, wp.y, stopRadius(cur)); }
     else if(curPos) drawToken(c, curPos.x, curPos.y, stopRadius(cur));
+    if(curPos && !(map.walk && map.walk.t < 0.9)) drawKeeper(c, curPos.x, curPos.y); else map.keeper = null;
     drawBurst(c);
     drawSkyLife(c);
     drawHeader(c);
@@ -26282,7 +26686,7 @@ window.RestoreStory = {
   function hardSplash(label){                                 // the warning page slams down, Ti-Cône puts on his hard hat, and it lifts again
     if(reduceMotion || C.save.calm) return;
     var d = document.createElement('div'); d.className = 'fx-hard';
-    d.innerHTML = '<img alt="" src="assets/ui/tc_hard.webp"><b>' + esc(typeof label === 'string' && label ? label : C.t('hard')) + '</b><small>' + esc(C.t('hardSplashSub')) + '</small>';
+    d.innerHTML = '<img alt="" src="assets/ui/tc_hard.webp"><b>' + esc(typeof label === 'string' && label ? label : C.t('hard')) + '</b><small>' + esc(C.tn('hardSplashSub')) + '</small>';
     fxLayer().appendChild(d);
     if(C.snd) C.snd('ui_whoosh', .3, .7); C.haptic && C.haptic([30, 50, 30]);
     requestAnimationFrame(function(){ requestAnimationFrame(function(){                // counted from when it is really on screen
@@ -26302,6 +26706,23 @@ window.RestoreStory = {
     setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 4000);
   }
   ['sky_cloud1', 'sky_cloud2', 'sky_cloud4'].forEach(function(n){ var im = new Image(); im.src = 'assets/ui/' + n + '.webp'; });
+  /* (v117) A level opens like a work site: five striped clay barriers slam shut over the screen with a thud, then swing away
+     to both sides while the level pops in behind them. The clouds stay for travelling (map, home); this one is for work. */
+  function barrierWipe(){
+    var now = performance.now(); if(now - cloudBusy < 900) return; cloudBusy = now;
+    var d = document.createElement('div'); d.className = 'fx-bars';
+    for(var i = 0; i < 5; i++) d.innerHTML += '<i class="' + (i % 2 ? 'r' : 'l') + '" style="top:' + (i*20 - 1) + '%;animation-delay:' + (i*28) + 'ms"><b style="animation-delay:' + (150 + i*45) + 'ms"></b></i>';
+    fxLayer().appendChild(d);
+    if(C.snd) C.snd('ui_whoosh', .34, .62); if(C.sfx.bump) setTimeout(function(){ C.sfx.bump(); }, 110); C.haptic && C.haptic([18, 30, 26]);
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ setTimeout(function(){ d.classList.add('go'); }, 210); setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 1250); }); });
+    setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 4000);
+  }
+  /* The iris: the picture closes to a dot on one point (Ti-Cône, when leaving the home street), as in old cartoons. */
+  function irisClose(x, y, ms){
+    var d = document.createElement('div'); d.className = 'fx-iris'; d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.animationDuration = (ms || 380) + 'ms';
+    fxLayer().appendChild(d); if(C.snd) C.snd('ui_whoosh', .22, 1.5);
+    setTimeout(function(){ d.classList.add('out'); setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 420); }, (ms || 380) + 160);
+  }
   /* The share card: a picture of the result on Don's sunrise street, handed to the phone's own share sheet. */
   function canShare(){ return !!(Native && Native.shareImage) || !!(navigator.canShare && window.File && navigator.share); }
   function shareCard(stop, stars, tries){
@@ -26338,7 +26759,7 @@ window.RestoreStory = {
       logPlay('share');
     } catch(e){ toast(C.t('shareNo')); }
   }
-  window.__fx = {music:function(n){ return musicFor(Places.forStop(n)); }, scratch:function(a){ showScratch(a || function(){}); }, diploma:function(g, a){ showDiploma(g, a || function(){}); }, tag:function(n){ return tagOf(n); }, party:function(){ partyBurst(); }, hard:hardSplash, clouds:cloudsPart, share:shareCard, canShare:canShare, tale:function(w, a){ if(window.DetourTale) DetourTale.play(w || 'open', a); }};
+  window.__fx = {music:function(n){ return musicFor(Places.forStop(n)); }, scratch:function(a){ showScratch(a || function(){}); }, diploma:function(g, a){ showDiploma(g, a || function(){}); }, tag:function(n){ return tagOf(n); }, party:function(){ partyBurst(); }, hard:hardSplash, clouds:cloudsPart, share:shareCard, canShare:canShare, bars:barrierWipe, iris:irisClose, hello:function(){ mascotSays(0); }, school:function(){ window.School.report(); }, klass:function(stop, practice, cb){ window.School.show(stop, {practice:!!practice}, cb || function(){}); }, afterWin:function(cb){ afterWin(cb || function(){}); }, remindTitle:function(){ return C.tn('remindHi', 14); }, tale:function(w, a){ if(window.DetourTale) DetourTale.play(w || 'open', a); }};
   var skySlow = 0, skyOff = false;
   function drawSkyLife(c){
     if(reduceMotion || skyOff) return;
@@ -26606,7 +27027,7 @@ window.RestoreStory = {
   var popT0 = 0, wipeEl = null;
   function screenIn(){
     if(reduceMotion || C.save.calm) return;
-    cloudsPart();
+    if(screen === 'game') barrierWipe(); else cloudsPart();
     popT0 = performance.now();
     if(!wipeEl){ wipeEl = document.createElement('div'); wipeEl.id = 'wipe'; document.body.appendChild(wipeEl); }
     wipeEl.classList.remove('off'); wipeEl.classList.add('on'); void wipeEl.offsetWidth;
@@ -26720,7 +27141,7 @@ window.RestoreStory = {
     if(win && (html.match(/class="wst on"/g) || []).length === 3){
       partyBurst(ov);
       var pose = ov.querySelector('.card img.ticone');
-      if(pose) pose.src = 'assets/ui/' + (game && game.isHard ? 'tc_trophy' : ['tc_jump', 'tc_party', 'tc_thumb'][Math.floor(Math.random()*3)]) + '.webp';
+      if(pose) pose.src = 'assets/ui/' + (game && game.isHard ? 'tc_trophy' : ['tc_jump', 'tc_party', 'tc_thumb', 'tc_star'][Math.floor(Math.random()*4)]) + '.webp';
       var stk = ov.querySelector('.card .stack');
       if(stk && canShare() && gameStop){
         C.uiImg('sp_street'); C.uiImg('logo'); C.uiImg('tc_party');
@@ -26898,6 +27319,7 @@ window.RestoreStory = {
   }
   function showHome(){
     if(!homeEl) return;
+    if(homeEl.hidden && performance.now() > 6000 && !reduceMotion && !C.save.calm) cloudsPart();      // (v117) coming back to the home street: the clouds part here too
     screen = 'home'; C.setMusic('home'); if(C.setAmbience) C.setAmbience(null);
     Places.leave(); hidePlace(); [60, 500, 1600].forEach(function(ms){ setTimeout(fitHomeTitle, ms); });
     var d = DISTRICTS[0], next = Math.max(1, C.save.reached), i;
@@ -26911,6 +27333,7 @@ window.RestoreStory = {
     // the player's level only: how long the tour is stays a surprise
     var gNow = gradeOf(next);                                   // (v115) the grade badge sits beside the level number
     $('#hmCount').innerHTML = '<i class="gb" title="' + esc(gradeName(gNow)) + '" style="background-image:url(assets/ui/gr_b' + gNow + '.webp)"><b>' + gNow + '</b></i><small>' + C.t('level') + ' </small><b>' + next + '</b>';
+    $('#hmCount').onclick = function(e){ if(!window.School || !ov.hidden) return; e.stopPropagation(); C.sfx.tap(); cloudsPart(); window.School.report(function(){ if(!homeEl.hidden) showHome(); }); };    // (v117) the grade badge opens the school card
     warmTraffic(next);
     $('#hmCount').setAttribute('aria-label', C.t('level') + ' ' + next);
     // top left, opposite the coins: the player (their colour and initial) and their stars; opens the profile
@@ -26967,7 +27390,11 @@ window.RestoreStory = {
     homeTimer = setInterval(function(){
       if(screen === 'home' && !homeEl.hidden) updateDailyTile(); else clearInterval(homeTimer);
     }, 30000);
-    if(!greeted){ greeted = true; setTimeout(function(){ if(screen === 'home' && !homeEl.hidden) mascotSays(0); }, 1400); }
+    if(!greeted){ greeted = true; (function hello(tries){ setTimeout(function(){
+      if(screen !== 'home' || homeEl.hidden) return;
+      if((window.DetourTale && DetourTale.playing()) || !ov.hidden || document.getElementById('splash') || (homeArt && homeArt.walking && homeArt.walking())){ if(tries < 40) hello(tries + 1); return; }   // after the story and any card, not under them
+      if(homeArt && homeArt.poke) homeArt.poke(); mascotSays(0);
+    }, tries ? 900 : 1400); })(0); }
   }
   /* The stage (between the logo and the panel in portrait, beside the panel
      in landscape) is where the street goes: Ti-Cône stands in its middle. */
@@ -26989,16 +27416,21 @@ window.RestoreStory = {
         'Touche Jouer, je retiens le trafic.', 'J’adore la poutine. Chut!', 'Hop! Hop!', 'Prochain arrêt : toi!']
   };
   var greeted = false, lineIx = 1, bubbleT = 0;
+  function helloLine(){
+    var h = new Date().getHours(), last = +C.save.seenAt || 0, away = last && Date.now() - last > 20*3600e3;
+    C.save.seenAt = Date.now(); C.persist();
+    return C.tn(away ? 'hiBack' : h >= 5 && h < 12 ? 'hiAm' : h >= 12 && h < 18 ? 'hiPm' : 'hiEve');
+  }
   function mascotSays(ix){
     if(!homeArt || !homeArt.mascot) return;
     var art = document.getElementById('hmArt'), b = document.getElementById('hmBubble'), m = homeArt.mascot();
     var r = {width:art.offsetWidth, height:art.offsetHeight};            // (v77) layout size, right on tablets too (the screen is scaled there)
     var lines = MASCOT_LINES[C.save.lang] || MASCOT_LINES.en;
-    b.textContent = lines[ix % lines.length];
+    b.textContent = ix === 0 ? helloLine() : lines[ix % lines.length];
     var x = C.clamp(m.x*r.width, 120, r.width - 120);
     b.style.left = x + 'px'; b.style.top = Math.max(70, m.top*r.height - 14) + 'px';
-    b.classList.add('show');
-    clearTimeout(bubbleT); bubbleT = setTimeout(function(){ b.classList.remove('show'); }, 2400);
+    b.classList.add('show'); if(homeArt.talk) homeArt.talk(ix === 0 ? 3.4 : 2.2);
+    clearTimeout(bubbleT); bubbleT = setTimeout(function(){ b.classList.remove('show'); }, ix === 0 ? 3600 : 2400);
   }
   document.getElementById('hmArt').addEventListener('pointerdown', function(e){
     if(!homeArt || !homeArt.mascot) return;
@@ -27079,7 +27511,11 @@ window.RestoreStory = {
     C.ensureAudio(); C.sfx.coin();
     homeEl.classList.add('leaving');
     document.getElementById('hmBubble').classList.remove('show');
-    setTimeout(function(){ homeEl.hidden = true; homeEl.classList.remove('leaving'); stopHomeArt(); paused = false; go(); }, 320);
+    var dramatic = !reduceMotion && !C.save.calm && homeArt && homeArt.mascot;
+    if(dramatic){ var art = document.getElementById('hmArt'), ar = art.getBoundingClientRect(), pr = fxLayer().getBoundingClientRect(), mm = homeArt.mascot(), zk = pr.width/(fxLayer().offsetWidth || pr.width);
+      if(homeArt.poke) homeArt.poke();
+      irisClose((ar.left - pr.left + mm.x*ar.width)/zk, (ar.top - pr.top + (mm.top + mm.bottom)/2*ar.height)/zk, 400); }
+    setTimeout(function(){ homeEl.hidden = true; homeEl.classList.remove('leaving'); stopHomeArt(); paused = false; go(); }, dramatic ? 430 : 320);
   }
   /* The home scene: a live 3D Montréal street when the device can draw it,
      the illustrated postcard when it cannot. */
@@ -27090,8 +27526,11 @@ window.RestoreStory = {
      played from there (the app's file server does not know video files); until it plays, its
      first frame is shown. */
   var HOME_FILM = 'assets/ui/home_street.mp4', HOME_STILL = 'assets/ui/home_street.webp', filmURL = null, filmBad = false;
-  var TC_POSE = {tc_wave1:[1, 0.527], tc_wave2:[1, 0.528], tc_wave3:[1, 0.525], tc_cheer:[263/234, 0.488]};
-  var TC_SIZE = {tc_wave1:[339, 383], tc_wave2:[339, 383], tc_wave3:[339, 383], tc_cheer:[320, 383]};
+  var TC_POSE = {tc_wave1:[1, 0.527], tc_wave2:[1, 0.528], tc_wave3:[1, 0.525], tc_cheer:[263/234, 0.488],
+                 tc_cheer_m:[263/234, 0.488], tc_cheer_b:[263/234, 0.488], tc_walk1:[1.088, 0.496], tc_walk2:[1.109, 0.499], tc_talk:[1.122, 0.547], tc_laugh:[1.118, 0.499]};   // (v117) Don's new poses
+  var TC_SIZE = {tc_wave1:[339, 383], tc_wave2:[339, 383], tc_wave3:[339, 383], tc_cheer:[320, 383], tc_cheer_m:[320, 383], tc_cheer_b:[320, 383],
+                 tc_walk1:[352, 420], tc_walk2:[347, 420], tc_talk:[359, 420], tc_laugh:[351, 420]};
+  var tcWalkedIn = false;
   /* Don's call: the film keeps its own café people and car; no extra walkers on top. */
   /* Where the film sits: the line of the film (a fraction of its height) that meets the top of the
      menu card, and where Ti-Cône's feet stand. Don's Gemini street (v61): the sky stays clear for the
@@ -27117,7 +27556,8 @@ window.RestoreStory = {
         if(!gone){ v.src = filmURL; play(); }
       }).catch(function(){ filmBad = true; });
     }
-    var W = 1, H = 1, tx = 0.5, feet = 0.6, th = 0.12, t = 0, hop = -1, now = '';
+    var W = 1, H = 1, tx = 0.5, feet = 0.6, th = 0.12, t = 0, hop = -1, now = '', talk = 0, walk = !tcWalkedIn && !reduceMotion ? 0 : -1, WALK = 1.5;
+    tcWalkedIn = true;
     function show(p){
       if(p === now) return; now = p;
       poses.forEach(function(k){ imgs[k].classList.toggle('on', k === p); });
@@ -27188,16 +27628,26 @@ window.RestoreStory = {
       draw:function(dt){
         t += dt;
         if(hop >= 0){ hop += dt; if(hop > 0.6) hop = -1; }
-        var cyc = t % 7, wf = Math.floor(cyc/0.2) % 4;
-        show(hop >= 0 ? 'tc_cheer' : cyc < 1.6 ? ['tc_wave1', 'tc_wave2', 'tc_wave3', 'tc_wave2'][wf] : 'tc_wave1');
-        var y = hop >= 0 ? -Math.sin(Math.PI*hop/0.6)*0.25*th*H : 0, sq = hop >= 0 && hop < 0.08 ? 0.92 : 1;
-        tc.style.transform = 'translateY(' + y.toFixed(1) + 'px) scaleY(' + sq + ')';
+        if(talk > 0) talk -= dt;
+        var cyc = t % 7, wf = Math.floor(cyc/0.2) % 4, x = 0;
+        if(walk >= 0){                                       // (v117) the first time the home street shows, he walks in from the left
+          walk += dt; var wu = Math.min(1, walk/WALK), we = 1 - Math.pow(1 - wu, 2);
+          x = -(1 - we)*0.62*W; show(Math.floor(walk/0.16) % 2 ? 'tc_walk2' : 'tc_walk1');
+          var wy = -Math.abs(Math.sin(walk*Math.PI/0.16))*0.035*th*H;
+          tc.style.transform = 'translate(' + x.toFixed(1) + 'px,' + wy.toFixed(1) + 'px)';
+          if(wu >= 1){ walk = -1; hop = 0; }                 // and lands with a little hop
+        } else {
+          // a hop is a giggle: smile, eyes shut laughing, smile; while his bubble is up he talks
+          show(hop >= 0 ? (hop < 0.14 || hop > 0.44 ? 'tc_cheer_m' : 'tc_cheer_b') : talk > 0 ? 'tc_talk' : cyc < 1.6 ? ['tc_wave1', 'tc_wave2', 'tc_wave3', 'tc_wave2'][wf] : 'tc_wave1');
+          var y = hop >= 0 ? -Math.sin(Math.PI*hop/0.6)*0.25*th*H : 0, sq = hop >= 0 && hop < 0.08 ? 0.92 : talk > 0 && hop < 0 ? 1 + 0.028*Math.sin(t*24) : 1;
+          tc.style.transform = 'translateY(' + y.toFixed(1) + 'px) scaleY(' + sq.toFixed(3) + ')';
+        }
         if(v.paused && !reduceMotion && v.src && t > 0.5 && (t % 2) < dt) play();       // started again if the phone paused it
         nightT += dt; if(nightT > 0.1){ nightT = 0; paintNight(t); }
         return true;
       },
       mascot:function(){ var h = th, top = feet - h; return {x:tx, top:top, bottom:feet}; },
-      poke:function(){ hop = 0; },
+      poke:function(){ if(walk < 0) hop = 0; }, talk:function(sec){ talk = sec || 2; }, walking:function(){ return walk >= 0; },
       pause:function(){ try { v.pause(); } catch(e){} },
       resume:function(){ play(); },
       dispose:function(){ gone = true; try { v.pause(); v.removeAttribute('src'); v.load(); } catch(e){} box.innerHTML = ''; box.classList.remove('isvid'); }
@@ -27325,7 +27775,8 @@ window.RestoreStory = {
     if(fresh) C.save.streak = (C.save.streak || 0) + 1;
     var gotCard = fresh && (game.isWall || game.isFinale);          // (v115) a Wall or Exam won for the first time earns a surprise card
     if(gotCard) C.save.scratch = (C.save.scratch || 0) + 1;
-    if(fresh && gameStop % 125 === 0) C.save.dipl = gradeOf(gameStop);   // the end of a grade: the diploma waits behind the win card
+    if(fresh && gameStop % 125 === 0) C.save.dipl = gradeOf(gameStop);
+    if(fresh && gameStop % 25 === 0 && window.School) C.save.klass = gameStop;   // the end of a grade: the diploma waits behind the win card
     var streak = C.save.streak || 0, streakOn = fresh && streak >= 3;
     if(streakOn) bonus *= 2;
     if(window.Rewards) bonus = Math.round(bonus*window.Rewards.bonusRate());      // every rank adds 10%
@@ -27365,7 +27816,8 @@ window.RestoreStory = {
   }
   /* (v115) What waits behind a win card: a grade's diploma, then any surprise cards. */
   function afterWin(cb){
-    if(C.save.dipl){ var g = C.save.dipl; delete C.save.dipl; C.persist(); showDiploma(g, function(){ afterWin(cb); }); }
+    if(C.save.klass && window.School){ var ks = C.save.klass; delete C.save.klass; C.persist(); window.School.show(ks, {}, function(){ afterWin(cb); }); }   // (v117) a class every 25 stops, a grade test before the diploma
+    else if(C.save.dipl){ var g = C.save.dipl; delete C.save.dipl; C.persist(); showDiploma(g, function(){ afterWin(cb); }); }
     else if(C.save.scratch > 0) showScratch(function(){ afterWin(cb); });
     else cb();
   }
@@ -27373,7 +27825,7 @@ window.RestoreStory = {
     var last = g >= 8, coins = 100 + 25*g;
     addCoins(coins, true); C.persist(); if(C.sfx.clear) C.sfx.clear(); if(C.haptic) C.haptic([20, 40, 30]);
     var o = {title:last ? C.t('gradAll') : C.t('gradeDone').replace('{g}', gradeName(g)), coins:coins, img:'assets/ui/tc_grad.webp', tone:'green',
-             note:last ? C.t('gradAllNote') : C.t('gradeNote').replace('{g}', gradeName(g + 1))};
+             note:(last ? C.tn('gradAllNote') : C.tn('gradeNote').replace('{g}', gradeName(g + 1))).replace(C.who() || '\u0000', esc(C.who()))};
     if(window.Rewards && window.Rewards.showReward){
       window.Rewards.showReward(o, function(){ closeOverlay(); after(); });
       var sh = document.querySelector('#overlay .rwc .show');
@@ -27504,8 +27956,9 @@ window.RestoreStory = {
       };
     });
     $('#nmOk').onclick = function(){
-      C.save.name = current(); C.save.avatar = pick; C.save.named = 2; C.persist();
+      var was = C.who(); C.save.name = current(); C.save.avatar = pick; C.save.named = 2; C.persist();
       C.sfx.coin(); closeOverlay(); if(then) then(); else if(!homeEl.hidden) showHome();
+      if(C.who() && C.who() !== was) setTimeout(function(){ toast(C.tn('nameHiN')); remindPlan(); widgetPush(); }, 350);     // (v117) and from now on the game calls them by it
     };
     $('#nmSkip').onclick = function(){
       if(first && !C.save.named){ C.save.named = 1; C.persist(); }
@@ -27777,6 +28230,7 @@ window.RestoreStory = {
         linkRow('sProf', 'user', T('profile'), T('profileSub')) +
         linkRow('sBak', 'save', T('backup'), T('backupSub')) +
         linkRow('sHow', 'book', T('howTo'), T('howToSub')) +
+        (window.School && screen !== 'game' ? linkRow('sClass', 'user', T('classRow'), T('classSub')) : '') +
         (window.DetourTale && screen !== 'game' ? linkRow('sTale', 'book', T('taleRow'), T('taleSub')) : '') +
         (window.DetourFilm && screen !== 'game' ? linkRow('sAlbum', 'dish', T('album'), T('albumSub')) : '') +
         (window.DetourNative && !waiting ? linkRow('sUpd', 'restart', T('updCheck'), T('updSub')) : '') +
@@ -27846,6 +28300,7 @@ window.RestoreStory = {
     on('sHow', function(){ setUI.sub = 'howto'; renderPane(); });
     on('sLvl', function(){ setUI.sub = 'level'; renderPane(); });
     on('sAlbum', function(){ closeOverlay(); if(window.DetourFilm) DetourFilm.album(C.save.dishes); });
+    on('sClass', function(){ closeOverlay(); window.School.report(function(){ if(!homeEl.hidden) showHome(); }); });
     on('sTale', function(){ closeOverlay(); DetourTale.play(window.Restore && Restore.allDone && Restore.allDone() ? 'all' : 'open'); });
     on('sReset', function(){ setUI.sub = 'reset'; renderPane(); });
     on('sProf', function(){ showProfile(); });
@@ -27974,7 +28429,7 @@ window.RestoreStory = {
         else if(!wk.got && left > 0 && left <= 3) line = C.t('remindClose').replace('{n}', left).replace('{f}', wk.title);
         else if(!wk.got && (dow === 0 || dow === 6)) line = C.t('remindEnds').replace('{f}', wk.title);
       }
-      RM.remind(String(d.getTime()), 'Détour!', line.replace(/\u2060/g, ''), C.t('remindChan'));
+      RM.remind(String(d.getTime()), C.tn('remindHi', 14), line.replace(/\u2060/g, ''), C.t('remindChan'));
     } catch(e){}
   }
   function remindOn(on){
@@ -28346,6 +28801,7 @@ window.RestoreStory = {
           var ch = map.chests[ci];
           if(Math.hypot(ch.x - p.x, ch.y + map.scroll - 8 - p.y) < 34){ tapChest(ch); return; }
         }
+        if(map.keeper && window.Restore && Math.hypot(map.keeper.x - p.x, map.keeper.y - p.y) < map.keeper.r){ C.sfx.tap(); C.haptic(10); cloudsPart(); window.Restore.show(); return; }   // (v117) the keeper on the map
         var curS = Math.min(C.save.reached, DISTRICTS[0].stops), cp = stopPos(curS);
         if(Math.hypot(cp.x - p.x, cp.y - stopRadius(curS) - (MK_OK ? 38 : 31) - p.y) < (MK_OK ? 26 : 22)){ C.sfx.tap(); startStop(curS); return; }
         for(var i = 1; i <= DISTRICTS[0].stops; i++){
@@ -28428,9 +28884,11 @@ window.RestoreStory = {
   hmCoinsEl.setAttribute('role', 'button'); hmCoinsEl.tabIndex = 0;
   (function(){ var ev = document.getElementById('hmEvent'); if(ev) ev.onclick = function(){ C.ensureAudio(); C.sfx.tap(); if(window.Rewards) window.Rewards.showWeek(); }; })();
   hmCoinsEl.onclick = function(){ C.ensureAudio(); C.sfx.tap(); if(window.Rewards) window.Rewards.showGoals(totalStars()); };   // v63: goals (the BMX garage is gone)
-  (function(){ var rs = document.getElementById('hmRestore'); if(rs) rs.onclick = function(){ C.ensureAudio(); C.sfx.tap(); if(window.Restore) window.Restore.show(); }; })();
+  (function(){ var rs = document.getElementById('hmRestore'); if(rs) rs.onclick = function(){ C.ensureAudio(); C.sfx.tap(); if(window.Restore){ if(!reduceMotion && !C.save.calm) cloudsPart(); window.Restore.show(); } }; })();
   if(window.Restore) window.Restore.init({open:openOverlay, close:closeOverlay, toast:toast, refresh:function(){ if(screen === 'home') showHome(); },
     confetti:function(){ if(reduceMotion) return; var d = document.createElement('div'); d.innerHTML = confettiHTML(); while(d.firstChild) ov.appendChild(d.firstChild); }}, totalStars);
+  if(window.School) window.School.init({open:openOverlay, close:closeOverlay, addCoins:addCoins, toast:toast,
+    confetti:function(){ if(reduceMotion) return; var d = document.createElement('div'); d.innerHTML = confettiHTML(); while(d.firstChild) ov.appendChild(d.firstChild); }});
   if(window.Rewards) window.Rewards.init({open:openOverlay, close:closeOverlay, addCoins:addCoins, spend:spend, toast:toast,
     dailyDone:function(){ return dailyDone(); }, refresh:function(){ if(screen === 'home') showHome(); }});
 
