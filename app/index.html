@@ -22963,6 +22963,7 @@ window.SyrupLogic = (function(){
           if(u >= 1) landed(p);
         }
       });
+      if(!S.tipGone && inst.tip){ S.tipT = (S.tipT || 0) + dt; if(S.tipT > 3.5) tipOff(); }
       if(S.hint){ S.hint.t -= dt; if(S.hint.t <= 0 || S.hint.p.st === 'placed'){ S.hint = null; api.refresh(); } }
       if(S.frameT > 0) S.frameT -= dt;
       if(S.winT >= 0){
@@ -22984,8 +22985,11 @@ window.SyrupLogic = (function(){
       var col = Math.floor((px - t.x - 18 + S.tx)/G.ws), row = py < t.y + 13 + G.hs ? 0 : 1, k = col*2 + row;
       return {k:k, p:k >= 0 && k < S.order.length ? S.pieces[S.order[k]] : null};
     }
+    /* (v123) the first-time message sits over the board, so it leaves at the first touch, or by itself after a few seconds */
+    function tipOff(){ if(inst.tip && !S.tipGone){ S.tipGone = true; api.tip(null); } }
     function pointer(kind, px, py){
       if(S.phase !== 'play' || S.winT >= 0) return;
+      if(kind === 'down') tipOff();
       if(kind === 'down'){
         S.press = null; var h = trayHit(px, py);
         if(!h) return;
@@ -25689,7 +25693,7 @@ window.RestoreStory = {
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 122;
+  var APP_VERSION = 123;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
