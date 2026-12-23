@@ -1,7 +1,7 @@
 {
- "version": 121,
+ "version": 122,
  "api": 1,
- "built": "2026-12-22T21:38:47.335Z",
+ "built": "2026-12-23T17:06:35.393Z",
  "files": {
   "assets/app/icon-180.png": {
    "sha": "f6a827ef984846211779d3b11b05749a52f2718bdef8fedd8ba50cf3f2464e55",
@@ -394,6 +394,10 @@
   "assets/music/m_home.ogg": {
    "sha": "c1a73c9d4c6a31159776ebf950a45847eb7a5a2bbc2f8be243aac7b701c2fe8c",
    "size": 1043189
+  },
+  "assets/music/m_jigsaw.ogg": {
+   "sha": "aab9efba83b23577473fd7a43903c78165ceac7cda5f044bfe04773f28787bab",
+   "size": 1799318
   },
   "assets/music/m_map.ogg": {
    "sha": "75eac4f87a919f5fe94f89a3e62ffeda012624dd9cd242eddfe02b1c5cee1d0c",
@@ -2255,6 +2259,14 @@
    "sha": "52dc1afddf98050276cd83af8fa3244c249c910909fdf7b4257109b85dab62bb",
    "size": 3788
   },
+  "assets/ui/fx_box_b.webp": {
+   "sha": "1ca65ffbe3dc080a88a4e592ac48fba3674d7b1d0b3ebdc8920b4ad38682ca16",
+   "size": 73180
+  },
+  "assets/ui/fx_box_t.webp": {
+   "sha": "993d8e255c43c362130232fb4bab953f4ee9391e2c895cbb7e87084ec75d0e29",
+   "size": 70988
+  },
   "assets/ui/fx_bravo.webp": {
    "sha": "a2245f14c9fd93e55490af39147e5aaa8920ea15a77b9c54e10f2e8fb1ffcfc8",
    "size": 36144
@@ -2282,6 +2294,10 @@
   "assets/ui/fx_cf6.webp": {
    "sha": "9f51b8ea699b032a9de65729071e1aa46f8e704ea8106eb5da05e62115a237e5",
    "size": 3934
+  },
+  "assets/ui/fx_cloth.webp": {
+   "sha": "361c2d1f948d0e8086553aa4a353ff99cc0638c6209f8a208079306e5ca25ef2",
+   "size": 86356
   },
   "assets/ui/fx_door_l.webp": {
    "sha": "fc65e31c53c5c959fca3c614fee5d61809e7e946678a28df40a304df080f6f84",
@@ -2343,6 +2359,10 @@
    "sha": "bcbe6ea45a3a051e8889b29d0930a698df60b004f9b24aadd456b600c707b637",
    "size": 4222
   },
+  "assets/ui/fx_ice.webp": {
+   "sha": "df818de7d4bb9658d92e749ce238f7a0a0463b22a6f3c5dbec8e57da163d8b4f",
+   "size": 93148
+  },
   "assets/ui/fx_leaf_brown.webp": {
    "sha": "fece0ec9a338a79de8562a1aff69b0eb9594ebbfaa9000a390c5e20c232050ac",
    "size": 3530
@@ -2359,6 +2379,10 @@
    "sha": "dc720b9f66a664343f15d8a0937b5e234ac77619f6e056f1505aadf0db33d32c",
    "size": 3774
   },
+  "assets/ui/fx_lens.webp": {
+   "sha": "9fa62c5da76683ebda07a25a46b9dc0dc3319c77a08acbe7add93759a8781403",
+   "size": 111832
+  },
   "assets/ui/fx_petal_pink.webp": {
    "sha": "08c23b31a53b0e3f67fe2bd911d1ade863f7351c03ab5844f3e4f85f49df0406",
    "size": 3052
@@ -2370,6 +2394,14 @@
   "assets/ui/fx_petal_white.webp": {
    "sha": "4a13f0816a92d1735b6f8a63f5c1b7ddfbc5acb7cec206be37bf9564548fc794",
    "size": 3050
+  },
+  "assets/ui/fx_shutter.webp": {
+   "sha": "bfaf096eee490fa7423a4f8502069179765856ab4277da4696fff5809cb66965",
+   "size": 93814
+  },
+  "assets/ui/fx_snow.webp": {
+   "sha": "e1191120e82990f7dba84ad5377e99410301f1b9fac32ed3d1b7e1c0d00ea654",
+   "size": 119850
   },
   "assets/ui/fx_snowball.webp": {
    "sha": "f4aba1ea343f2b1f857e57072d57207a8657ebef4a9eadf57c398752866272ac",
@@ -2547,6 +2579,10 @@
    "sha": "c4f1e2780e466e0ac67a0917c5631cc10b4e05401d6acfb7eec947a48de686f0",
    "size": 6042
   },
+  "assets/ui/ic_jigsaw.webp": {
+   "sha": "160bde0d1c3f9ada0812aa09dcc281f0eb4c85ac9a9ceac3090622e79ec57045",
+   "size": 9642
+  },
   "assets/ui/ic_map.webp": {
    "sha": "e1c7d335f8c8165199334011855930ef280b144ab5518e7294d86949c889e2f9",
    "size": 14834
@@ -2606,6 +2642,186 @@
   "assets/ui/icon_star.webp": {
    "sha": "a4e94b4e9cc6aa58cdf67f3e487fb85e9630ebd48daa2d70bcce59841445f15d",
    "size": 3528
+  },
+  "assets/ui/jg_bagel.webp": {
+   "sha": "cf34470a748dc9954694f3d7ffec287a40e0a258d9db920a4cb6dd426b2c924e",
+   "size": 17886
+  },
+  "assets/ui/jg_cafe.webp": {
+   "sha": "3a8a12bd33dcc86c01393cba6c3cfb8f2f36dcc1d53ab04b837dea75f04f988a",
+   "size": 14314
+  },
+  "assets/ui/jg_canalsummer.webp": {
+   "sha": "dc05115bb3d634f4b03a640ba37ccadf2a02306c0052fcfbcb186f863cb95f72",
+   "size": 34210
+  },
+  "assets/ui/jg_dome.webp": {
+   "sha": "cf5201923668dbf68e8d67bf9363f12257e1a5e8723de7b9afccfe8d25e6d879",
+   "size": 39810
+  },
+  "assets/ui/jg_fest.webp": {
+   "sha": "2dd514d337dc82c8b1ea569c159f93c05ce5539ef6edac00274789d31eabb842",
+   "size": 19530
+  },
+  "assets/ui/jg_fireworks.webp": {
+   "sha": "9803a4806e971fcd5844006ba7497ab2128f5899d0a3963a6731f20d184f7760",
+   "size": 32130
+  },
+  "assets/ui/jg_islands.webp": {
+   "sha": "d09f9fc07262b8941009ac8e712af5b7cba67f95f31f28a36137bf764ce50773",
+   "size": 24648
+  },
+  "assets/ui/jg_lachine.webp": {
+   "sha": "07eb4835e2666f062bfc59d6838b199c2abb2ce9cf8f049c45add8c6311426f4",
+   "size": 27656
+  },
+  "assets/ui/jg_lanterns.webp": {
+   "sha": "e799aa968b5e2ae8af6a21f8767df7dbd7d9c874f0790ceef6e8e421270100fd",
+   "size": 31336
+  },
+  "assets/ui/jg_lookout.webp": {
+   "sha": "02ffdba77b9da69c675df47f59e4e79907fad8fe00904cfcbe0309ce190c9744",
+   "size": 33668
+  },
+  "assets/ui/jg_market.webp": {
+   "sha": "1a8ea9e29ef669fe51b209330e15687d60b71623bc293753bfd542b3826b1a98",
+   "size": 27736
+  },
+  "assets/ui/jg_marketday.webp": {
+   "sha": "e0678f92f6c8b4bfbd5ba7f444e1a35fad386967ea953a065a6f2949161f2001",
+   "size": 37478
+  },
+  "assets/ui/jg_mileend.webp": {
+   "sha": "a756e91f49a35d6eaead98d11416ca87ecb6eafd6e25684c1d3d7e8989d5e7e5",
+   "size": 29846
+  },
+  "assets/ui/jg_oldmtl.webp": {
+   "sha": "49bec471028e7583742fdd005d8054398385af69fd9e77dace2cf6bb7140ca07",
+   "size": 32834
+  },
+  "assets/ui/jg_parkmusic.webp": {
+   "sha": "4e294e29a6bd6617f9fc91d4f6bec36f1d3dd2de37d7356241bafe3f825f9e34",
+   "size": 36796
+  },
+  "assets/ui/jg_plateau.webp": {
+   "sha": "f7008f8facccd791852f91fe741e52560e34c279d442e6c762b78edc06db1d83",
+   "size": 32804
+  },
+  "assets/ui/jg_port.webp": {
+   "sha": "51f99103662bf2e331452cbb3d34bdb9c443f9a1ade3d05880822c23dee291cb",
+   "size": 21656
+  },
+  "assets/ui/jg_poutine.webp": {
+   "sha": "b191bbb63639890600d461eef253520f34ac2d61eb190cf62997809b195d4192",
+   "size": 16408
+  },
+  "assets/ui/jg_royal.webp": {
+   "sha": "35dada35e41b8d2fc38069e3ef022eae3db5d519bdc4fb90ddb0e30949ca1c44",
+   "size": 28686
+  },
+  "assets/ui/jg_shack.webp": {
+   "sha": "226b83e28ed192cf62d355b99f8d6b6bcac22b6aa74014dee4cb27862bc147be",
+   "size": 19352
+  },
+  "assets/ui/jg_skating.webp": {
+   "sha": "ba58cd6543b4f9d6a331c6dad3b9012b1b9bcbf8d4949ffaa632c7d925f28cf7",
+   "size": 28876
+  },
+  "assets/ui/jg_smoked.webp": {
+   "sha": "5529f90900ecff4ba83f2e1ffd07cd4e91fcf46a89bd2f3ac5c67a2221dafe47",
+   "size": 18340
+  },
+  "assets/ui/jg_snowday.webp": {
+   "sha": "1b5dedcb3725eb3ae1336792fbff8df3ba38943250cb02ec65f0c4050ddc4173",
+   "size": 33496
+  },
+  "assets/ui/jg_stacked.webp": {
+   "sha": "04433fa2ccfb11c64980cbac61db2c0cf08327b5f0c04c3929cbd875671cd619",
+   "size": 33552
+  },
+  "assets/ui/jg_stairs.webp": {
+   "sha": "3b1255644e4355c9299f46b93161f19888eb196eb781faa21283c5572bfc263f",
+   "size": 37582
+  },
+  "assets/ui/jg_sugarwoods.webp": {
+   "sha": "ccb43aa157a5ef2200fa1b43ce0388f9e1fe1b95e7e386043d80a68cd707887f",
+   "size": 35334
+  },
+  "assets/ui/jg_taffy.webp": {
+   "sha": "72d2f30a8277374c28c19f037837bb5d9726e91e6e7e28ba3003fd921bba9cea",
+   "size": 18776
+  },
+  "assets/ui/jg_tale1.webp": {
+   "sha": "2fcf397b48b9ded95b89fb5ef7ee1ab5e37ab8030901a7707d90e86ec620172f",
+   "size": 21616
+  },
+  "assets/ui/jg_tale2.webp": {
+   "sha": "fa66cd87c5804d771e507212b1557968b088045389e3fa97b640f0cc16306735",
+   "size": 15130
+  },
+  "assets/ui/jg_tale3.webp": {
+   "sha": "2ebafb575b08e558a16dec412a3bcffd2ff796279930c484dc227fb3f01ddc99",
+   "size": 20914
+  },
+  "assets/ui/jg_tale4.webp": {
+   "sha": "df97b945276145d4d4dfe8565ac260e1442f47afdd874c576639883d4e469b46",
+   "size": 19872
+  },
+  "assets/ui/jg_tray.webp": {
+   "sha": "9a33a63009255217fb024bd2866091a1d435307bffe62e856947f25ec069c6dc",
+   "size": 84234
+  },
+  "assets/ui/jg_xmas.webp": {
+   "sha": "89f94bbc060e20833a008f988ad9997d3715d73d33e3f4977609b83c1b284b50",
+   "size": 27926
+  },
+  "assets/ui/jgs_canalsummer.webp": {
+   "sha": "d5f5632467983aebb6976d6afb2871f07b0e7b2c3760bea1a408a27e8b676480",
+   "size": 325778
+  },
+  "assets/ui/jgs_dome.webp": {
+   "sha": "4efd114df60dc078f78f9dc407bd4462ca822c9c2aeb91a50b25250e9619ed62",
+   "size": 355068
+  },
+  "assets/ui/jgs_fireworks.webp": {
+   "sha": "748ea3741afd216d98e974f73843fbccdf7e60d01cd61b80bdf6a65d7826dd95",
+   "size": 237436
+  },
+  "assets/ui/jgs_lanterns.webp": {
+   "sha": "0ef9e7b3d83e57e7f73f38edab60e648029427ea56a156279aa465678a8a0251",
+   "size": 241864
+  },
+  "assets/ui/jgs_lookout.webp": {
+   "sha": "7330359f6f4e615a146bcbea6f34fc74c7fdf7b2d5bb583197c7ecfe58912a71",
+   "size": 287042
+  },
+  "assets/ui/jgs_marketday.webp": {
+   "sha": "bf33943a73ec0ec147b174ac23f509125d7e714f7d4cca4c1003729effe5e97f",
+   "size": 247574
+  },
+  "assets/ui/jgs_parkmusic.webp": {
+   "sha": "ca44720560dc1929d5e7db25492ded10ec6feb4d8aa41714caf0d50f76f941b2",
+   "size": 294492
+  },
+  "assets/ui/jgs_skating.webp": {
+   "sha": "9c0e6e63e18eba201c5ad991e7ddee7620a36e320e890b6318d2e19e4c9b6365",
+   "size": 205638
+  },
+  "assets/ui/jgs_snowday.webp": {
+   "sha": "de1574831ab91ac7ae6603b1977acc89fd7cb87f05a4d1c05c91840acecb8490",
+   "size": 235294
+  },
+  "assets/ui/jgs_stacked.webp": {
+   "sha": "75e95e36e2cfb8f077244d40aa58d13bec75831b537b1ac5e78eb7c45aa2d601",
+   "size": 281070
+  },
+  "assets/ui/jgs_stairs.webp": {
+   "sha": "1bf74ca351573a21d281e8fcf307c46b3b22d85e471bbdbd1ad728f9aab78c56",
+   "size": 311248
+  },
+  "assets/ui/jgs_sugarwoods.webp": {
+   "sha": "e952cd750294041d436878356f7f85cddf3d77fe5465e03526d05079d5c778d6",
+   "size": 243508
   },
   "assets/ui/kp_atwater.webp": {
    "sha": "8dc59988aefbf5358e64e3aa6eefeac6e38fc87eabfeaffc23092ab349bc3572",
@@ -4480,20 +4696,20 @@
    "size": 10786
   },
   "assets/ui/sky_cloud1.webp": {
-   "sha": "a0dca8d6cb3d83e4e876b5e5f3f5d41215e260c3be8b624e30b862319d180dbd",
-   "size": 10096
+   "sha": "bc0617cd166ba1e87fad1bec46c43f09d51b00b9d82ba02e808f18190001d4ae",
+   "size": 23960
   },
   "assets/ui/sky_cloud2.webp": {
-   "sha": "69db6019137faf0dbd83ab851830f00bb2f8d78a48c5cd6782a9c200159b5922",
-   "size": 14568
+   "sha": "d2ab35f7b05998d01a9fec1b045eb5632b67f7899642e5e95dfc880e11f03511",
+   "size": 34590
   },
   "assets/ui/sky_cloud3.webp": {
    "sha": "62bc51e2695aaf8441ca3a7776a67be6eaf57976db1a1b6f0abd8dc9580df1c9",
    "size": 15568
   },
   "assets/ui/sky_cloud4.webp": {
-   "sha": "f35f63cbf7ffa9052e8fc4bdcb2c09e3c41ee9fd50dd74f099beecb86aea3219",
-   "size": 12370
+   "sha": "c58dc31d99c885080a4b01c336b928aae341c2e35cbdfe180e3f74c6e7e6d754",
+   "size": 23854
   },
   "assets/ui/sky_gull.webp": {
    "sha": "8ea9f7cc5d7467885a592b787373434b6b3a230dec5fc1206db31458b5a7b528",
@@ -4988,8 +5204,8 @@
    "size": 52548
   },
   "index.html": {
-   "sha": "40f5213f2dd79a07305d20a3f45cbe94f1b58ba9a1bf2bc2bb12c98cfe73a6c4",
-   "size": 2057200
+   "sha": "10b06cdcaacee3e1f05492bb794f189b36448de975b072229c98c89c3908ea40",
+   "size": 2108248
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
