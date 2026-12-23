@@ -4186,7 +4186,7 @@ window.Core = (function(){
       gameRink:'Park rink', wonRink:'Rink packed away!',
       introRink:'Spring is here, so the rink comes down! Tap a bolt that no board covers. It goes into the crate with the same shape, and a crate holds three. No crate for it? It waits in the tray, which holds five. A board falls when its last bolt is out.',
       htRink:'Tap a bolt that no board covers. It goes into the crate with the same shape. With no crate for it, it waits in the tray (five spaces). A board falls when its last bolt is out.',
-      coRink:'Tap this bolt', rkRustTip:'A rusty bolt: the first tap breaks the rust, the second takes the bolt.', rkIceTip:'An iced bolt: the spring sun melts it in a few seconds once nothing covers it.', stuckRink:'The tray is full', stuckRinkSub:'No crate wants this bolt and the tray has no room. Undo a tap or restart.',
+      sgNew:'A new sign on the poles today:', coRink:'Tap this bolt', rkRustTip:'A rusty bolt: the first tap breaks the rust, the second takes the bolt.', rkIceTip:'An iced bolt: the spring sun melts it in a few seconds once nothing covers it.', stuckRink:'The tray is full', stuckRinkSub:'No crate wants this bolt and the tray has no room. Undo a tap or restart.',
       rkLeft:'bolts left', rkFound:'Found!',
       gameBagel:'Bagel bakery', wonBagel:'Everyone is fed!',
       introBagel:'Montréal bagels are rolled by hand, boiled in honey water, rolled in seeds and baked in a wood oven. Tap the dough to roll a bagel. Tap it to boil it. Drag it onto the seeds the customer wants. Tap it when it is golden to serve. Don’t let it burn!',
@@ -4359,7 +4359,7 @@ window.Core = (function(){
       gameRink:'La patinoire', wonRink:'Patinoire rangée!',
       introRink:'Le printemps est là, on démonte la patinoire! Touche un boulon qu’aucune planche ne couvre. Il va dans la caisse de la même forme, et une caisse en tient trois. Pas de caisse pour lui? Il attend dans le plateau, qui en tient cinq. Une planche tombe quand son dernier boulon est enlevé.',
       htRink:'Touche un boulon qu’aucune planche ne couvre. Il va dans la caisse de la même forme. Sans caisse pour lui, il attend dans le plateau (cinq places). Une planche tombe quand son dernier boulon est enlevé.',
-      coRink:'Touche ce boulon', rkRustTip:'Un boulon rouillé : un premier coup casse la rouille, le deuxième enlève le boulon.', rkIceTip:'Un boulon gelé : le soleil du printemps le fait fondre en quelques secondes dès que rien ne le couvre.', stuckRink:'Le plateau est plein', stuckRinkSub:'Aucune caisse ne veut ce boulon et le plateau est plein. Annule un coup ou recommence.',
+      sgNew:'Un nouveau panneau sur les poteaux aujourd’hui :', coRink:'Touche ce boulon', rkRustTip:'Un boulon rouillé : un premier coup casse la rouille, le deuxième enlève le boulon.', rkIceTip:'Un boulon gelé : le soleil du printemps le fait fondre en quelques secondes dès que rien ne le couvre.', stuckRink:'Le plateau est plein', stuckRinkSub:'Aucune caisse ne veut ce boulon et le plateau est plein. Annule un coup ou recommence.',
       rkLeft:'boulons', rkFound:'Trouvé!',
       gameBagel:'La bagelerie', wonBagel:'Tout le monde a mangé!',
       introBagel:'Les bagels de Montréal sont roulés à la main, bouillis dans l’eau au miel, roulés dans les graines et cuits au four à bois. Touche la pâte pour rouler un bagel. Touche-le pour le faire bouillir. Glisse-le sur les graines que veut le client. Touche-le quand il est doré pour le servir. Ne le laisse pas brûler!',
@@ -5490,7 +5490,17 @@ window.Core = (function(){
     {id:'speed',  name:{en:'Speed 30',    fr:'Vitesse 30'}},
     {id:'oneway', name:{en:'One way',     fr:'Sens unique'}},
     {id:'cross',  name:{en:'Crossing',    fr:'Passage piéton'}},
-    {id:'tow',    name:{en:'Tow zone',    fr:'Remorquage'}}
+    {id:'tow',    name:{en:'Tow zone',    fr:'Remorquage'}},
+    /* (v127) nine more plates for the later Signs levels (types 8 to 16) */
+    {id:'moose',   name:{en:'Moose crossing', fr:'Traverse d’orignaux'}},
+    {id:'snow',    name:{en:'Snow route',     fr:'Route de déneigement'}},
+    {id:'bike',    name:{en:'Bike path',      fr:'Piste cyclable'}},
+    {id:'walk',    name:{en:'Walkway',        fr:'Voie piétonne'}},
+    {id:'towaway', name:{en:'Tow-away zone',  fr:'Zone de remorquage'}},
+    {id:'school',  name:{en:'School zone',    fr:'Zone scolaire'}},
+    {id:'digger',  name:{en:'Road work',      fr:'Travaux'}},
+    {id:'round',   name:{en:'Roundabout',     fr:'Carrefour giratoire'}},
+    {id:'bump',    name:{en:'Speed bump',     fr:'Dos d’âne'}}
   ];
   /* Each sign is drawn inside a box of width w, height h, centred on x,y.
      Shapes differ as well as colours, so the game reads without colour. */
@@ -5569,8 +5579,15 @@ window.Core = (function(){
   }
   /* Just the plate outline, used to give each sign a visible thickness. With
      a painted plate, which has its own edge, only the soft shadow is kept. */
+  var SIGN_SIL = [];
+  function signSil(type){ if(SIGN_SIL[type]) return SIGN_SIL[type]; var art = SIGN_ART[type]; if(!art) return null; var cv = document.createElement('canvas'); cv.width = art.width; cv.height = art.height; var x = cv.getContext('2d'); x.drawImage(art, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#16202c'; x.fillRect(0, 0, cv.width, cv.height); SIGN_SIL[type] = cv; return cv; }
   function drawSignEdge(c, type, x, y, w, h, fill){
     if(SIGN_ART[type]){ var al = /,\s*([\d.]+)\)\s*$/.exec(fill || ''); if(al && +al[1] >= 0.6) return; }
+    if(type >= 8){                                   /* (v127) the newer plates have many shapes: their soft shadow is the plate's own outline */
+      var sl = signSil(type); if(!sl) return;
+      var r0 = Math.min(w,h)/2, k0 = r0*2.08/Math.max(sl.width, sl.height), a0 = /,\s*([\d.]+)\)\s*$/.exec(fill || '');
+      c.save(); c.globalAlpha *= a0 ? +a0[1] : 0.4; c.drawImage(sl, x - sl.width*k0/2, y - sl.height*k0/2, sl.width*k0, sl.height*k0); c.restore(); return;
+    }
     var r = Math.min(w,h)/2;
     shapePath(c, SIGN_SHAPE[type] || 'square', x, y, r);
     c.fillStyle = fill; c.fill();
@@ -7594,6 +7611,23 @@ window.SignLogic = (function(){
     return poles;
   }
 
+  /* (v127) Which plates a level shows. The rules deal types 0..types-1; this says which of the 17 plates each type wears.
+     Nine new plates come in one by one from Signs level 13, a new one every 6 levels, and the newest is always on the poles
+     for its first two levels. Plates that look alike (two pedestrians, two tow trucks, two orange or yellow diamonds,
+     two blue discs) never share a level. Returns {list, fresh} (fresh = the plate seen for the first time, or -1). */
+  var NEW_FACES = [10, 8, 9, 13, 11, 15, 14, 16, 12], FACE_AT = 13, FACE_EVERY = 6;
+  var ALIKE = [[6, 11], [1, 14], [7, 12], [8, 16], [9, 15], [6, 13]];
+  function facesFor(n, types){
+    var r = mulberry32(n*40503 + 211), pool = [0, 1, 2, 3, 4, 5, 6, 7], list = [], fresh = -1, i;
+    for(i = 0; i < NEW_FACES.length; i++){ var at = FACE_AT + i*FACE_EVERY; if(n >= at){ pool.push(NEW_FACES[i]); if(n - at < 2){ list.push(NEW_FACES[i]); if(n === at) fresh = NEW_FACES[i]; } } }
+    if(n < FACE_AT){ for(i = 0; i < types; i++) list.push(i); return {list:list, fresh:-1}; }
+    var clash = function(f){ return list.indexOf(f) >= 0 || ALIKE.some(function(q){ return (q[0] === f && list.indexOf(q[1]) >= 0) || (q[1] === f && list.indexOf(q[0]) >= 0); }); };
+    var guard = 0;
+    while(list.length < types && guard++ < 400){ var f = pool[Math.floor(r()*pool.length)]; if(!clash(f)) list.push(f); }
+    for(i = 0; list.length < types && i < 17; i++) if(list.indexOf(i) < 0) list.push(i);
+    for(i = list.length - 1; i > 0; i--){ var j = Math.floor(r()*(i + 1)), t = list[i]; list[i] = list[j]; list[j] = t; }
+    return {list:list, fresh:fresh};
+  }
   function generate(n){
     var P = params(n), rng = mulberry32(n*2654435761 + 97);
     var poles = null, ref = null, attempt;
@@ -7623,7 +7657,7 @@ window.SignLogic = (function(){
     var hidden = [], spots = [];
     poles.forEach(function(p, pi){ for(var si = 0; si < p.length - 1; si++){ var k = pi + ':' + si; if(frozen.indexOf(k) < 0) spots.push(k); } });
     for(var h = 0; h < P.mystery && spots.length; h++) hidden.push(spots.splice(Math.floor(rng()*spots.length), 1)[0]);
-    return {P:P, poles:poles, frozen:frozen, hidden:hidden, cap:P.cap, ref:ref, optimal:null};
+    return {P:P, poles:poles, frozen:frozen, hidden:hidden, cap:P.cap, ref:ref, optimal:null, faces:facesFor(n, P.types)};
   }
 
   return {CAP:CAP, params:params, generate:generate, solve:solve, greedy:greedy,
@@ -10492,11 +10526,16 @@ window.SyrupLogic = (function(){
     (level.hidden || []).forEach(function(id){ S.hidden[id] = 1; });
 
     var G = null, flakes = C.makeSnow(30);
+    /* (v127) the plate each type wears on this level */
+    var FACES = level.faces && level.faces.list ? level.faces.list : null;
+    function face(t){ return FACES && FACES[t] != null ? FACES[t] : t; }
     var inst = {
       status:'play', result:null, lose:null, tip:null,
       boosters:['undo','hint'], subtitle:null, showHud:true,
       twist:(level.hidden || []).length ? 'mystery' : null
     };
+    /* a plate the player has never had on the poles is named once */
+    (FACES || []).some(function(f){ if(f < 8 || C.save.seenTut['sg_' + f] || !C.SIGNS[f]) return false; C.save.seenTut['sg_' + f] = 1; C.persist(); if(!api.firstTime) inst.tip = C.t('sgNew') + ' ' + (C.SIGNS[f].name[C.save.lang] || C.SIGNS[f].name.en) + '.'; return true; });
 
     /* ---------- rules ---------- */
     function canDrop(i, type){
@@ -10787,9 +10826,9 @@ window.SyrupLogic = (function(){
           c.restore();
           continue;
         }
-        C.drawSignEdge(c, list[j], pos.x, yy + Math.max(2, sh*.085), sw, sh, 'rgba(22,30,42,.45)');
-        C.drawSignEdge(c, list[j], pos.x, yy + Math.max(1, sh*.045), sw, sh, 'rgba(40,52,68,.7)');
-        C.drawSign(c, list[j], pos.x, yy, sw, sh);
+        C.drawSignEdge(c, face(list[j]), pos.x, yy + Math.max(2, sh*.085), sw, sh, 'rgba(22,30,42,.45)');
+        C.drawSignEdge(c, face(list[j]), pos.x, yy + Math.max(1, sh*.045), sw, sh, 'rgba(40,52,68,.7)');
+        C.drawSign(c, face(list[j]), pos.x, yy, sw, sh);
         if(S.frozen[key]){
           c.save();
           C.shapePath(c, 'circle', pos.x, yy, sw*.52);
@@ -10833,16 +10872,16 @@ window.SyrupLogic = (function(){
         var bob = S.drag && S.drag.on ? 0 : Math.sin(S.time*6)*2;
         c.save();
         c.globalAlpha = .25;
-        C.drawSign(c, S.held.type, lp.x + 3, lp.y + 6 + bob, G.signW, G.slot*.92);
+        C.drawSign(c, face(S.held.type), lp.x + 3, lp.y + 6 + bob, G.signW, G.slot*.92);
         c.restore();
-        C.drawSignEdge(c, S.held.type, lp.x, lp.y + bob + 5, G.signW*1.06, G.slot*.98, 'rgba(22,30,42,.45)');
-        C.drawSign(c, S.held.type, lp.x, lp.y + bob, G.signW*1.06, G.slot*.98);
+        C.drawSignEdge(c, face(S.held.type), lp.x, lp.y + bob + 5, G.signW*1.06, G.slot*.98, 'rgba(22,30,42,.45)');
+        C.drawSign(c, face(S.held.type), lp.x, lp.y + bob, G.signW*1.06, G.slot*.98);
       }
       if(S.anim){
         var a = S.anim, u = C.easeInOut(Math.min(1, a.t/a.T));
         var x = a.x0 + (a.x1 - a.x0)*u, y = a.y0 + (a.y1 - a.y0)*u - (a.back ? 10 : 26)*Math.sin(Math.PI*u);
-        C.drawSignEdge(c, a.type, x, y + 4, G.signW, G.slot*.92, 'rgba(22,30,42,.4)');
-        C.drawSign(c, a.type, x, y, G.signW, G.slot*.92);
+        C.drawSignEdge(c, face(a.type), x, y + 4, G.signW, G.slot*.92, 'rgba(22,30,42,.4)');
+        C.drawSign(c, face(a.type), x, y, G.signW, G.slot*.92);
       }
       S.parts.forEach(function(p){
         c.save(); c.globalAlpha = C.clamp(1 - p.life/p.T, 0, 1);
@@ -22553,23 +22592,40 @@ window.SyrupLogic = (function(){
         c.strokeStyle = 'rgba(120,80,40,.2)'; c.lineWidth = 2; c.stroke();
         var bk8 = S.bsel >= 0 ? S.basket[S.bsel] : null;                     // (v95) a picked basket bagel: who can take it glows
         if(bk8 != null && wantsLeft(s, bk8) > 0){ c.strokeStyle = 'rgba(255,200,40,' + (.6 + .4*Math.sin(S.time*8)) + ')'; c.lineWidth = 4; C.rrect(c, cr.x - 2, cr.y - 2, cr.w + 4, cr.h + 4, 18); c.stroke(); }
-        var face = img(who(oi)), fs = Math.min(cr.h - 14, cr.w*0.42);
+        var face = img(who(oi)), fs = Math.min(cr.h - 30, cr.w*0.31);       /* (v127) a smaller portrait leaves room for the order in words */
         if(face){ c.save(); C.rrect(c, cr.x + 6, cr.y + 6, fs, fs, 12); c.clip(); var fk = fs/Math.min(face.width, face.height)*1.15;
           var br = Math.sin(S.time*1.9 + s*2)*0.018, impatient = o.state === 'here' && o.t > o.pat*0.7 ? Math.sin(S.time*14)*1.5 : 0;   // breathing; fidgeting when tired of waiting
           c.translate(cr.x + 6 + fs/2 + impatient, cr.y + 6 + fs); c.scale(1 - br*0.5, 1 + br); c.translate(-(cr.x + 6 + fs/2), -(cr.y + 6 + fs));
           c.drawImage(face, cr.x + 6 + fs/2 - face.width*fk/2, cr.y + 6 - face.height*fk*0.04, face.width*fk, face.height*fk); c.restore(); }
-        // what they want, ticked off as it arrives
-        var n2 = o.want.length, is = Math.min((cr.w - fs - 18)/Math.max(1.6, n2), 46, cr.h - 26), gx = cr.x + fs + 12, gotLeft = o.got.slice();
+        /* (v127) The order in words as well as pictures: each bagel has its kind's name and, when it has one, its spread ("+ Honey").
+           A bagel that has been served is ticked and fades, so what is still missing is what stays bold. */
+        var n2 = o.want.length, gx = cr.x + fs + 11, colW = cr.x + cr.w - 6 - gx, ay = cr.y + 5, ah2 = cr.h - 5 - 17, gotLeft = o.got.slice();
+        var words = function(txt, x, y, px, col, maxW, bold){ c.font = (bold ? '700 ' : '600 ') + px + 'px "Fredoka", "Poppins Text", sans-serif'; var tw = c.measureText(txt).width; if(tw > maxW){ px = Math.max(7.5, px*maxW/tw); c.font = (bold ? '700 ' : '600 ') + px.toFixed(1) + 'px "Fredoka", "Poppins Text", sans-serif'; } c.fillStyle = col; c.fillText(txt, x, y); };
         o.want.forEach(function(k3, j){
-          var x = gx + is*(j + 0.5), y = cr.y + (cr.h - 22)/2 + 4, gi = gotLeft.indexOf(k3), has = gi >= 0; if(has) gotLeft.splice(gi, 1);
-          if(P.kinds > 1){ c.save(); c.globalAlpha = has ? 0.35 : 1; C.clayBall(c, x, y, is*0.52, KCOL[k3 % 3]); c.restore(); }   // the kind's colour round it
-          bagelPic(c, k3, x, y, P.kinds > 1 ? is*0.74 : is*0.9, has ? 0.35 : 1);
-          if(has){ c.save(); c.fillStyle = '#3aa565'; c.font = '700 ' + Math.round(is*0.6) + 'px "Fredoka", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('✓', x, y + 1); c.restore(); }
+          var gi = gotLeft.indexOf(k3), has = gi >= 0; if(has) gotLeft.splice(gi, 1);
+          var kd = k3 % 3, tp = topOf(k3), TQ2 = tp ? TOPS_ON[tp] : null, l1 = kname(kd), l2 = TQ2 ? '+ ' + (FR ? TQ2.sfr : TQ2.sen) : '', px0, py0, ps;
+          c.save(); c.textBaseline = 'middle';
+          if(n2 === 1){                                                   /* one bagel: its picture, with the words under it */
+            ps = Math.min(34, ah2 - (l2 ? 25 : 14)); px0 = gx + colW/2; py0 = ay + ps/2 + 1;
+            if(P.kinds > 1){ c.save(); c.globalAlpha = has ? 0.35 : 1; C.clayBall(c, px0, py0, ps*0.52, KCOL[kd]); c.restore(); }
+            bagelPic(c, k3, px0, py0, P.kinds > 1 ? ps*0.74 : ps*0.9, has ? 0.35 : 1);
+            c.globalAlpha = has ? 0.4 : 1; c.textAlign = 'center';
+            words(l1, px0, ay + ps + 8, 11.5, '#4a2f1c', colW, true); if(l2) words(l2, px0, ay + ps + 20, 10.5, TQ2.col, colW, true);
+          } else {                                                        /* two or three: a list, picture then words */
+            var rowH = ah2/n2; ps = Math.min(rowH - 2, 25); px0 = gx + ps/2; py0 = ay + rowH*(j + 0.5);
+            if(P.kinds > 1){ c.save(); c.globalAlpha = has ? 0.35 : 1; C.clayBall(c, px0, py0, ps*0.52, KCOL[kd]); c.restore(); }
+            bagelPic(c, k3, px0, py0, P.kinds > 1 ? ps*0.74 : ps*0.9, has ? 0.35 : 1);
+            c.globalAlpha = has ? 0.4 : 1; c.textAlign = 'left'; var tx = gx + ps + 4, tw2 = colW - ps - 4;
+            if(l2){ words(l1, tx, py0 - 5, n2 === 2 ? 10.5 : 9.5, '#4a2f1c', tw2, true); words(l2, tx, py0 + 5.5, n2 === 2 ? 9.5 : 8.8, TQ2.col, tw2, true); }
+            else words(l1, tx, py0, n2 === 2 ? 11 : 10, '#4a2f1c', tw2, true);
+          }
+          c.restore();
+          if(has){ c.save(); c.fillStyle = '#2f9a58'; c.font = '700 ' + Math.round(ps*0.8) + 'px "Fredoka", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('✓', px0, py0 + 1); c.restore(); }
         });
-        // patience
-        var u = 1 - o.t/o.pat, bw = cr.w - fs - 22, by = cr.y + cr.h - 16;
-        c.fillStyle = 'rgba(120,80,40,.15)'; C.rrect(c, gx, by, bw, 8, 4); c.fill();
-        c.fillStyle = u > 0.5 ? '#5bc06e' : u > 0.25 ? '#f0a030' : '#e8413c'; C.rrect(c, gx, by, Math.max(4, bw*C.clamp(u, 0, 1)), 8, 4); c.fill();
+        // patience, the full width of the card
+        var u = 1 - o.t/o.pat, bw = cr.w - 16, by = cr.y + cr.h - 13;
+        c.fillStyle = 'rgba(120,80,40,.15)'; C.rrect(c, cr.x + 8, by, bw, 7, 3.5); c.fill();
+        c.fillStyle = u > 0.5 ? '#5bc06e' : u > 0.25 ? '#f0a030' : '#e8413c'; C.rrect(c, cr.x + 8, by, Math.max(4, bw*C.clamp(u, 0, 1)), 7, 3.5); c.fill();
         if(o.state === 'leaving' && o.mood > 0) spr(c, 'bk_bag', cr.x + cr.w - 18, cr.y + 18, 26);
         if(o.cup > 0) spr(c, 'pw_coffee', cr.x + fs*0.85, cr.y + fs*0.82, Math.min(30, fs*0.5), Math.min(1, o.cup*2), Math.sin(S.time*4)*0.08);
         if(o.mood < 0){ C.clayBall(c, cr.x + fs, cr.y + 12, 9, '#e8413c'); c.save(); c.strokeStyle = '#fff'; c.lineWidth = 2.2; c.lineCap = 'round';
@@ -25753,7 +25809,7 @@ window.RestoreStory = {
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 126;
+  var APP_VERSION = 127;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
