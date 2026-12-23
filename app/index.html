@@ -2008,8 +2008,8 @@ html{ background:var(--grain), var(--clay-band); }
 .fx-clouds img.sp{ width:20px; height:auto; margin:-10px; opacity:0; filter:none; }
 .fx-clouds.go img.sp{ animation:fxSpark .75s ease-out both; }
 @keyframes fxSpark{ 0%{ opacity:0; transform:scale(.2) rotate(0deg); } 40%{ opacity:1; transform:scale(1.2) rotate(45deg); } 100%{ opacity:0; transform:scale(.4) rotate(110deg); } }
-.fx-clouds img.gull{ width:58px; left:-80px; top:24%; opacity:0; filter:drop-shadow(0 6px 5px rgba(60,80,120,.2)); }
-.fx-clouds.go img.gull{ animation:fxGull 1.05s .16s linear both; }
+.fx-clouds .gull{ position:absolute; width:64px; height:auto; left:-80px; top:24%; opacity:0; filter:drop-shadow(0 6px 5px rgba(60,80,120,.2)); }
+.fx-clouds.go .gull{ animation:fxGull 1.05s .16s linear both; }
 @keyframes fxGull{ 0%{ opacity:0; transform:translate(0, 0) rotate(-4deg); } 12%{ opacity:1; } 50%{ transform:translate(calc(50vw + 80px), -7vh) rotate(2deg); } 88%{ opacity:1; } 100%{ opacity:0; transform:translate(calc(100vw + 170px), -3vh) rotate(-3deg); } }
 #wShare{ margin-top:8px; display:inline-flex; align-items:center; gap:6px; }
 /* (v115) school ladder: clay tag plates on the route, the grade badge, the diploma; the surprise card */
@@ -4186,14 +4186,14 @@ window.Core = (function(){
       gameRink:'Park rink', wonRink:'Rink packed away!',
       introRink:'Spring is here, so the rink comes down! Tap a bolt that no board covers. It goes into the crate with the same shape, and a crate holds three. No crate for it? It waits in the tray, which holds five. A board falls when its last bolt is out.',
       htRink:'Tap a bolt that no board covers. It goes into the crate with the same shape. With no crate for it, it waits in the tray (five spaces). A board falls when its last bolt is out.',
-      coRink:'Tap this bolt', stuckRink:'The tray is full', stuckRinkSub:'No crate wants this bolt and the tray has no room. Undo a tap or restart.',
+      coRink:'Tap this bolt', rkRustTip:'A rusty bolt: the first tap breaks the rust, the second takes the bolt.', rkIceTip:'An iced bolt: the spring sun melts it in a few seconds once nothing covers it.', stuckRink:'The tray is full', stuckRinkSub:'No crate wants this bolt and the tray has no room. Undo a tap or restart.',
       rkLeft:'bolts left', rkFound:'Found!',
       gameBagel:'Bagel bakery', wonBagel:'Everyone is fed!',
       introBagel:'Montréal bagels are rolled by hand, boiled in honey water, rolled in seeds and baked in a wood oven. Tap the dough to roll a bagel. Tap it to boil it. Drag it onto the seeds the customer wants. Tap it when it is golden to serve. Don’t let it burn!',
       htBagel:'Tap the dough to roll a bagel, tap the bagel to boil it, then drag it onto a seed tray to put it in the oven. Tap it when it is golden to serve the customer who wants it. Burnt bagels and customers who leave cost stars.',
       coBagelDough:'Press and hold the dough to roll a bagel', bkHold:'Hold the dough to roll a ring', coBagelBoil:'Tap it to boil it in honey water', coBagelSeed:'Drag it onto the seeds', coBagelServe:'Golden! Tap to serve',
       coBagelSpread:'They want a spread: drag it onto the tub', bkSpreadFirst:'This one wants a spread: drag the bagel onto the tub', bkNoSpread:'Nobody is waiting for that one yet', bkNothingGolden:'No golden bagel yet',
-      bkCream:'Cream', bkSalmon:'Salmon', bkS1:'Roll', bkS2:'Boil', bkS3:'Seeds', bkS4:'Bake', bkS5:'Spread', bkS6:'Serve',
+      bkCream:'Cream', bkSalmon:'Salmon', bkNew:'New at the bakery today:', bkS1:'Roll', bkS2:'Boil', bkS3:'Seeds', bkS3b:'Topping', bkS4:'Bake', bkS5:'Spread', bkS6:'Serve',
       bkDidRoll:'Rolled!', bkDidBoil:'Into the pot!', bkDidSeed:'Seeded! Into the oven', bkDidServe:'Served!', bkDidSpread:'Spread!',
       bkPickWho:'Now tap the customer who gets it.', bkNotTheirs:'That is not what they ordered.', bkNobodyYet:'Nobody wants that one yet. It stays warm in the basket.', bkBoardFull:'The board is full. Boil a bagel first.', bkPotFull:'The pot is full', bkOvenFull:'The oven is full. Serve a bagel first.', bkBasketFull:'The basket is full', bkNotThis:'This customer wants another kind',
       bkBurnt:'Burnt!', bkLeft:'Too slow!', bkWaiting:'{n} more in line', bkLeftHud:'customers',
@@ -4359,14 +4359,14 @@ window.Core = (function(){
       gameRink:'La patinoire', wonRink:'Patinoire rangée!',
       introRink:'Le printemps est là, on démonte la patinoire! Touche un boulon qu’aucune planche ne couvre. Il va dans la caisse de la même forme, et une caisse en tient trois. Pas de caisse pour lui? Il attend dans le plateau, qui en tient cinq. Une planche tombe quand son dernier boulon est enlevé.',
       htRink:'Touche un boulon qu’aucune planche ne couvre. Il va dans la caisse de la même forme. Sans caisse pour lui, il attend dans le plateau (cinq places). Une planche tombe quand son dernier boulon est enlevé.',
-      coRink:'Touche ce boulon', stuckRink:'Le plateau est plein', stuckRinkSub:'Aucune caisse ne veut ce boulon et le plateau est plein. Annule un coup ou recommence.',
+      coRink:'Touche ce boulon', rkRustTip:'Un boulon rouillé : un premier coup casse la rouille, le deuxième enlève le boulon.', rkIceTip:'Un boulon gelé : le soleil du printemps le fait fondre en quelques secondes dès que rien ne le couvre.', stuckRink:'Le plateau est plein', stuckRinkSub:'Aucune caisse ne veut ce boulon et le plateau est plein. Annule un coup ou recommence.',
       rkLeft:'boulons', rkFound:'Trouvé!',
       gameBagel:'La bagelerie', wonBagel:'Tout le monde a mangé!',
       introBagel:'Les bagels de Montréal sont roulés à la main, bouillis dans l’eau au miel, roulés dans les graines et cuits au four à bois. Touche la pâte pour rouler un bagel. Touche-le pour le faire bouillir. Glisse-le sur les graines que veut le client. Touche-le quand il est doré pour le servir. Ne le laisse pas brûler!',
       htBagel:'Touche la pâte pour rouler un bagel, touche le bagel pour le faire bouillir, puis glisse-le sur un plateau de graines pour l’enfourner. Touche-le quand il est doré pour servir le client qui le veut. Les bagels brûlés et les clients qui partent coûtent des étoiles.',
       coBagelDough:'Garde le doigt sur la pâte pour rouler un bagel', bkHold:'Garde le doigt sur la pâte pour rouler un anneau', coBagelBoil:'Touche-le pour le faire bouillir', coBagelSeed:'Glisse-le sur les graines', coBagelServe:'Doré! Touche pour servir',
       coBagelSpread:'Il veut une garniture : glisse-le sur le pot', bkSpreadFirst:'Celui-ci veut une garniture : glisse le bagel sur le pot', bkNoSpread:'Personne n’attend celui-là pour l’instant', bkNothingGolden:'Aucun bagel doré pour l’instant',
-      bkCream:'Fromage', bkSalmon:'Saumon', bkS1:'Rouler', bkS2:'Bouillir', bkS3:'Graines', bkS4:'Cuire', bkS5:'Garnir', bkS6:'Servir',
+      bkCream:'Fromage', bkSalmon:'Saumon', bkNew:'Nouveau à la boulangerie aujourd’hui :', bkS1:'Rouler', bkS2:'Bouillir', bkS3:'Graines', bkS3b:'Enrober', bkS4:'Cuire', bkS5:'Garnir', bkS6:'Servir',
       bkDidRoll:'Roulé!', bkDidBoil:'Dans le chaudron!', bkDidSeed:'Graines! Au four', bkDidServe:'Servi!', bkDidSpread:'Garni!',
       bkPickWho:'Touche maintenant le client qui le reçoit.', bkNotTheirs:'Ce n’est pas ce qu’il a commandé.', bkNobodyYet:'Personne n’en veut encore. Il reste au chaud dans le panier.', bkBoardFull:'La planche est pleine. Fais bouillir un bagel.', bkPotFull:'Le chaudron est plein', bkOvenFull:'Le four est plein. Sers un bagel d’abord.', bkBasketFull:'Le panier est plein', bkNotThis:'Ce client veut une autre sorte',
       bkBurnt:'Brûlé!', bkLeft:'Trop lent!', bkWaiting:'{n} en file', bkLeftHud:'clients',
@@ -21312,7 +21312,8 @@ window.SyrupLogic = (function(){
 (function(){
   'use strict';
   var C = window.Core;
-  var KINDS = ['rk_hex', 'rk_wing', 'rk_square', 'rk_dome', 'rk_star'];
+  var KINDS = ['rk_hex', 'rk_wing', 'rk_square', 'rk_dome', 'rk_star', 'rk_tri', 'rk_cross', 'rk_gear'];      /* (v125) three more shapes come in later levels */
+  var ICE_T = 5;                                    /* seconds of spring sun an iced bolt needs once nothing covers it */
   var BOARDS = {                                  // picture, width as a share of the play area, how many bolts it can take
     rk_board:{w:0.6, ar:720/231, rot:1, holes:[[0.08,0.5],[0.92,0.5],[0.5,0.5]]},
     rk_board2:{w:0.44, ar:448/293, rot:1, holes:[[0.14,0.2],[0.86,0.8],[0.86,0.2],[0.14,0.8]]},
@@ -21324,7 +21325,7 @@ window.SyrupLogic = (function(){
   var LOST = ['rk_mitten', 'rk_puck', 'rk_toque', 'rk_stick'];
   var TRAY = 5, SHOWN = 2;
   function img(n){ return C.uiImg(n); }
-  function preload(){ ['rk_bg', 'rk_bg_dusk', 'rk_bg_royal', 'rk_bg_oldport', 'rk_crate', 'rk_tray', 'rk_snow'].concat(KINDS, Object.keys(BOARDS), LOST).forEach(img); }
+  function preload(){ ['rk_bg', 'rk_bg_dusk', 'rk_bg_royal', 'rk_bg_oldport', 'rk_crate', 'rk_tray', 'rk_snow', 'rk_rust', 'rk_iceblock'].concat(KINDS, Object.keys(BOARDS), LOST).forEach(img); }
   // v65: the game's own sounds (C.snd plays from Détour's sound pack); the old tone if it has not arrived yet
   function sound(n, v, r, fb){ if(!(C.snd && C.snd(n, v, r)) && fb) fb(); }
   function mulberry32(a){
@@ -21335,7 +21336,10 @@ window.SyrupLogic = (function(){
      level 4 shapes dealt across three crates at once, so some bolts must wait in the tray (how many
      at most grows with the level; every level is still checked to clear with the tray as it is). */
   function params(n){
-    return {n:n, kinds:n <= 2 ? 2 : n <= 4 ? 3 : n <= 7 ? 4 : 5,
+    /* (v125) new things as the rink levels go on: a sixth, seventh and eighth bolt shape (from rink level 14, 27, 40),
+       rusty bolts that need a first tap to break the rust (from 20), and iced bolts the sun must melt (from 33) */
+    return {n:n, kinds:n <= 2 ? 2 : n <= 4 ? 3 : n <= 7 ? 4 : n < 14 ? 5 : n < 27 ? 6 : n < 40 ? 7 : 8,
+            rust:n < 20 ? 0 : Math.min(7, 2 + Math.floor((n - 20)/7)), ice:n < 33 ? 0 : Math.min(5, 1 + Math.floor((n - 33)/9)),
             crates:n <= 1 ? 3 : n <= 3 ? 4 : n <= 6 ? 6 : n <= 10 ? 7 : n <= 14 ? 8 : Math.min(12, 9 + Math.floor((n - 14)/5)),
             lost:n <= 3 ? 0 : n <= 11 ? 1 : 2,
             mix:n <= 3 ? 0 : n <= 8 ? 0.35 : n <= 16 ? 0.6 : 0.85,          // the share of crates dealt three at a time
@@ -21452,7 +21456,7 @@ window.SyrupLogic = (function(){
   }
   function newState(level){
     var st = {boards:level.boards.map(function(b){ return {t:b.t, x:b.x, y:b.y, w:b.w, h:b.h, a:b.a, gone:false}; }),
-              bolts:level.bolts.map(function(f){ return {x:f.x, y:f.y, b:f.b, k:f.k, gone:false}; }),
+              bolts:level.bolts.map(function(f){ return {x:f.x, y:f.y, b:f.b, k:f.k, gone:false, rust:f.rust || 0, ice:f.ice || 0}; }),
               queue:level.queue.slice(), next:0, crates:[], tray:[]};
     for(var s = 0; s < SHOWN; s++) st.crates.push(st.next < st.queue.length ? {k:st.queue[st.next++], n:0} : null);
     return st;
@@ -21491,6 +21495,12 @@ window.SyrupLogic = (function(){
       o2.tries = ((o && o.tries) || 0) + 1; o2.crates = P.crates - 1;
       return generate(n, o2);
     }
+    /* (v125) rust and ice go on bolts picked at random, never both on one. They change how a bolt is taken, not whether it can be:
+       rust costs one more tap and ice only time, so the level clears exactly as it was dealt. */
+    if(best && (P.rust || P.ice)){
+      var pick = best.bolts.map(function(f, i){ return i; }), want = Math.min(pick.length - 1, P.rust + P.ice);
+      for(var w = 0; w < want; w++){ var at = w + Math.floor(rng()*(pick.length - w)), tmp = pick[w]; pick[w] = pick[at]; pick[at] = tmp; if(w < P.rust) best.bolts[pick[w]].rust = 1; else best.bolts[pick[w]].ice = ICE_T; }
+    }
     // the lost things: under a board, found when it comes off
     var lost = [];
     for(var j = 0; j < P.lost && best; j++){
@@ -21512,6 +21522,9 @@ window.SyrupLogic = (function(){
       found:level.lost.map(function(){ return false; }), hint:-1, hintT:0, tut:api.firstTime ? 1 : 0, earned:0, pull:[]};
     var G = null, inst = {status:'play', result:null, lose:null, tip:null, boosters:['undo', 'hint'], subtitle:null, showHud:true, clayLight:true};
     S.intro = 0; S.crBump = [0, 0, 0]; S.trBump = 0; S.flakes = []; S.glints = [];
+    /* (v125) the first rusty level and the first iced level say what is new */
+    if(level.bolts.some(function(f){ return f.rust; }) && !C.save.seenTut.rkRust) inst.tip = C.t('rkRustTip');
+    else if(level.bolts.some(function(f){ return f.ice; }) && !C.save.seenTut.rkIce){ inst.tip = C.t('rkIceTip'); C.save.seenTut.rkIce = 1; C.persist(); S.tipT = 0; }
     for(var fi = 0; fi < 26; fi++) S.flakes.push({x:Math.random(), y:Math.random(), vy:0.02 + Math.random()*0.035, r:1 + Math.random()*1.8, a:(0.5 + Math.random()*0.4).toFixed(2), w:0.5 + Math.random(), ph:Math.random()*6});
     for(fi = 0; fi < 7; fi++) S.glints.push({x:0.05 + Math.random()*0.9, y:0.05 + Math.random()*level.ah*0.9, ph:Math.random()*20});
 
@@ -21538,6 +21551,16 @@ window.SyrupLogic = (function(){
       if(S.over || i < 0) return;
       var f = ST.bolts[i];
       if(!freeBolt(ST, f)) return;
+      if(f.ice > 0){                                                   /* still iced: the sun is working on it */
+        S.shake = {i:i, t:0.25}; sound('ui_tick', .5, 1.5, C.sfx.tap); C.haptic(4);
+        if(!S.iceSaid){ S.iceSaid = true; api.toast(C.t('rkIceTip')); }
+        return;
+      }
+      if(f.rust){                                                      /* the first tap breaks the rust off */
+        f.rust = 0; burst(px(f.x), py(f.y), '#c8702e', 12); sound('ratchet', .5, .72, C.sfx.bumpSoft); C.haptic(8); S.tut = 0;
+        if(!C.save.seenTut.rkRust){ C.save.seenTut.rkRust = 1; C.persist(); api.tip(null); }
+        return;
+      }
       remember();
       var from = {x:px(f.x), y:py(f.y)}, b = ST.boards[f.b];
       var r = take(ST, i);
@@ -21661,6 +21684,8 @@ window.SyrupLogic = (function(){
           var sh = S.shake && S.shake.i === i ? Math.sin(S.shake.t*50)*4 : 0;
           var pk = k < 1 ? 0 : C.clamp((S.intro - 0.25 - l*0.09)/0.3, 0, 1), pop = pk < 1 ? C.easeOutBack(pk) : 1;   // then screwed in
           drawBolt(c, f.k, px(f.x) + sh, py(f.y), G.R*pop, (1 - pop)*4);
+          if(f.rust && pop > 0.5){ var rim = img('rk_rust'), rr = G.R*1.34*pop; if(rim) c.drawImage(rim, px(f.x) + sh - rr, py(f.y) - rr*rim.height/rim.width, rr*2, rr*2*rim.height/rim.width); }
+          if(f.ice > 0 && pop > 0.5){ var iim = img('rk_iceblock'), ik = f.ice/ICE_T, ir = G.R*(0.95 + 0.5*ik)*pop; if(iim){ c.save(); c.globalAlpha = 0.55 + 0.4*ik; c.drawImage(iim, px(f.x) + sh - ir, py(f.y) - ir*iim.height/iim.width, ir*2, ir*2*iim.height/iim.width); c.restore(); } }
           if(S.hintT > 0 && S.hint === i){ c.save(); c.strokeStyle = 'rgba(255,214,64,' + (.6 + .4*Math.sin(S.time*8)) + ')'; c.lineWidth = 4; c.beginPath(); c.arc(px(f.x), py(f.y), G.R*1.35, 0, 6.283); c.stroke(); c.restore(); }
         });
         c.restore();
@@ -21726,6 +21751,8 @@ window.SyrupLogic = (function(){
     }
     function float(x, y, text, col, size){ S.floats.push({x:x, y:y, text:text, color:col, size:size, t:0, T:1.1}); }
     function update(dt){
+      /* (v125) ice melts in the sun, but only on a bolt that nothing covers */
+      if(!S.over && S.winT < 0 && S.intro > 1) ST.bolts.forEach(function(f){ if(f.ice > 0 && freeBolt(ST, f)){ f.ice -= dt; if(Math.random() < dt*5) S.parts.push({x:px(f.x) + (Math.random() - 0.5)*G.R, y:py(f.y) + G.R*0.6, vx:(Math.random() - 0.5)*16, vy:-40, rot:0, vr:0, life:0, T:0.5, c:'#bfe6f7'}); if(f.ice <= 0){ f.ice = 0; burst(px(f.x), py(f.y), '#bfe6f7', 10); sound('ui_pop', .45, 1.3, C.sfx.tap); } } });
       S.time += dt; S.intro += dt;
       S.crBump.forEach(function(v, j){ if(v > 0) S.crBump[j] = v - dt; }); if(S.trBump > 0) S.trBump -= dt;
       S.flakes.forEach(function(f){ f.y += f.vy*dt; f.x += Math.sin(S.time*f.w + f.ph)*0.01*dt; if(f.y > 1.02){ f.y = -0.02; f.x = Math.random(); } });
@@ -21756,6 +21783,7 @@ window.SyrupLogic = (function(){
     inst.layout = layoutG; inst.paintStatic = paintStatic; inst.update = update; inst.draw = draw; inst.down = down;
     inst.busy = function(){ return S.fly.length > 0 || S.swap.some(function(s){ return s.t < 0.3; }); };
     inst.booster = function(id){ return id === 'undo' ? undo() : id === 'hint' ? hint() : false; };
+    inst.dbg = function(){ return ST; }; inst.tapI = function(i){ tap(i); return ST.bolts[i]; };
     inst.boosterState = function(id){
       if(id === 'undo') return {disabled:S.winT > -1 || !S.history.length, on:false, cost:C.COST.undo};
       if(id === 'hint') return {disabled:S.over, on:S.hintT > 0, cost:C.COST.hint};
@@ -21795,6 +21823,30 @@ window.SyrupLogic = (function(){
   'use strict';
   var C = window.Core;
   var RAW = ['bk_sesraw', 'bk_popraw', 'bk_evraw'], BAKED = ['bk_ses', 'bk_pop', 'bk_ev'], TRAYS = ['bk_trayses', 'bk_traypop', 'bk_trayev'];
+  /* (v126) The menu changes as the bakery levels go on. The counter still holds three kinds and two spreads at a time, but which ones
+     is the level's menu: each of the three places has a classic and a newcomer (sesame or cheese, poppy or blueberry, everything or
+     cinnamon), so the three colours stay easy to tell apart, and the two spreads are picked from five. */
+  var KIND = [{raw:'bk_sesraw', baked:'bk_ses', tray:'bk_trayses', col:'#e9b949', en:'Sesame', fr:'Sésame'},
+              {raw:'bk_popraw', baked:'bk_pop', tray:'bk_traypop', col:'#4f5a78', en:'Poppy', fr:'Pavot'},
+              {raw:'bk_evraw', baked:'bk_ev', tray:'bk_trayev', col:'#d0743c', en:'Everything', fr:'Tout garni'},
+              {raw:'bk_cheeseraw', baked:'bk_cheese', tray:'bk_traycheese', col:'#f0a02a', en:'Cheese', fr:'Fromage'},
+              {raw:'bk_blueraw', baked:'bk_blue', tray:'bk_trayblue', col:'#5868c8', en:'Blueberry', fr:'Bleuet'},
+              {raw:'bk_cinraw', baked:'bk_cin', tray:'bk_traycin', col:'#a8572e', en:'Cinnamon', fr:'Cannelle'}];
+  var TOP = [null, {tub:'bk_tub_cream', half:'bk_half_cream', col:'#7fb8d8', en:'Cream cheese', fr:'Fromage à la crème', sen:'Cream', sfr:'Fromage'},
+             {tub:'bk_tub_salmon', half:'bk_half_salmon', col:'#e48d72', en:'Smoked salmon', fr:'Saumon fumé', sen:'Salmon', sfr:'Saumon'},
+             {tub:'bk_tub_maple', half:'bk_half_maple', col:'#c98a3c', en:'Maple butter', fr:'Beurre d’érable', sen:'Maple', sfr:'Érable'},
+             {tub:'bk_tub_honey', half:'bk_half_honey', col:'#dba21c', en:'Honey', fr:'Miel', sen:'Honey', sfr:'Miel'},
+             {tub:'bk_tub_straw', half:'bk_half_straw', col:'#d2485a', en:'Strawberry jam', fr:'Confiture de fraises', sen:'Jam', sfr:'Confiture'}];
+  /* when each newcomer first comes to the counter (bakery level): cinnamon, maple butter, blueberry, honey, cheese, strawberry jam */
+  var MENU_AT = {k:[[22, 2, 5], [34, 1, 4], [46, 0, 3]], t:[[28, 3], [40, 4], [52, 5]]};
+  function menuFor(n){
+    var r = C.pieceRng(n*4409 + 17), k = [0, 1, 2], t = [1, 2], fresh = null;
+    MENU_AT.k.forEach(function(q){ var roll = r(); if(n >= q[0] && (n - q[0] < 3 || roll < 0.5)) k[q[1]] = q[2]; if(n === q[0]) fresh = {k:q[1]}; });
+    var have = [1, 2]; MENU_AT.t.forEach(function(q){ if(n >= q[0]) have.push(q[1]); });
+    if(have.length > 2){ var a = have[Math.floor(r()*have.length)], b; do { b = have[Math.floor(r()*have.length)]; } while(b === a); t = [Math.min(a, b), Math.max(a, b)]; }
+    MENU_AT.t.forEach(function(q){ if(n >= q[0] && n - q[0] < 3 && t.indexOf(q[1]) < 0) t[1] = q[1]; if(n === q[0]) fresh = {t:t.indexOf(q[1]) + 1}; });
+    return {k:k, t:t, fresh:fresh};
+  }
   var PEOPLE = ['nb_owner', 'nb_baker', 'nb_host', 'nb_rink', 'nb_gran', 'nb_teen', 'nb_dad', 'nb_rain', 'nb_cap', 'nb_kid', 'nb_nurse', 'nb_student',
                 'nb_cyclist', 'nb_grandpa', 'nb_lady', 'nb_boy', 'nb_musician', 'nb_berries', 'nb_chef', 'nb_scarf', 'nb_painter', 'nb_mail', 'nb_dog', 'nb_plaid'];
   var BOIL = 1.5, RINGS = 3, POT = 3, BASKET = 4;
@@ -21811,6 +21863,7 @@ window.SyrupLogic = (function(){
   function topOf(code){ return Math.floor(code/3); }
   function img(n){ return C.uiImg(n); }
   function preload(){ ['bk_tray', 'pill_cream', 'pill_orange', 'pill_white', 'bk_bg', 'bk_bg_summer', 'bk_bg_fall', 'bk_bg_night', 'bk_dough', 'bk_ring', 'bk_boiled', 'bk_burnt', 'bk_board', 'bk_pot', 'bk_basket_art', 'bk_basket_empty', 'bk_bag', 'bk_tub_cream', 'bk_tub_salmon', 'bk_half_cream', 'bk_half_salmon', 'bk_frozen', 'bk_flour', 'bk_flourspill', 'bk_tubempty', 'bk_crate', 'pw_mitt', 'pw_coffee'].concat(RAW, BAKED, TRAYS).forEach(img); }
+  function preloadMenu(m){ m.k.forEach(function(i){ img(KIND[i].raw); img(KIND[i].baked); img(KIND[i].tray); }); m.t.forEach(function(i){ img(TOP[i].tub); img(TOP[i].half); }); }
   // v65: the game's own sounds (C.snd plays from Détour's sound pack); the old tone if it has not arrived yet
   function sound(n, v, r, fb){ if(!(C.snd && C.snd(n, v, r)) && fb) fb(); }
   function mulberry32(a){
@@ -21851,12 +21904,18 @@ window.SyrupLogic = (function(){
       used.push(who); if(used.length > 6) used.shift();
       orders.push({who:who, want:want});
     }
-    return {P:P, orders:orders};
+    return {P:P, orders:orders, menu:menuFor(n)};
   }
 
   function create(level, n, api){
     preload();
     var P = level.P;
+    /* (v126) this level's menu: the names below are the three kinds and two spreads on the counter today */
+    var MENU = level.menu || {k:[0, 1, 2], t:[1, 2]}; preloadMenu(MENU);
+    var RAW = MENU.k.map(function(i){ return KIND[i].raw; }), BAKED = MENU.k.map(function(i){ return KIND[i].baked; }), TRAYS = MENU.k.map(function(i){ return KIND[i].tray; }), KCOL = MENU.k.map(function(i){ return KIND[i].col; });
+    var FR = C.save.lang === 'fr', TOPS_ON = [null].concat(MENU.t.map(function(i){ return TOP[i]; }));
+    function kname(k){ var q = KIND[MENU.k[k]]; return FR ? q.fr : q.en; }
+    function tname(t){ var q = TOPS_ON[t]; return q ? (FR ? q.fr : q.en) : ''; }
     var S = {rings:0, pot:[], oven:[], basket:[], counter:[], orders:level.orders.map(function(o){ return {who:o.who, want:o.want.slice(), got:[], t:0, state:'wait', hop:0, mood:0, x:0}; }),
       next:0, arriveT:0.6, fly:[], parts:[], floats:[], time:0, over:false, winT:-1, mistakes:0, served:0, earned:0, sel:-1, bsel:-1, drag:null,
       hint:null, hintT:0, tut:api.firstTime ? 1 : 0, doughHop:0, msg:null, intro:0, embers:[], flour:[], wisp:[{dx:-0.15, ph:0}, {dx:0.05, ph:0.33}, {dx:0.2, ph:0.66}],
@@ -21866,6 +21925,7 @@ window.SyrupLogic = (function(){
     for(i = 0; i < P.oven; i++) S.oven.push(null);
     for(i = 0; i < P.counter; i++) S.counter.push(-1);
     var G = null, inst = {status:'play', result:null, lose:null, tip:null, boosters:['hint'].concat(C.pw.open(n, BK_PW)), subtitle:null, showHud:true, clayLight:true};
+    if(MENU.fresh && !api.firstTime) inst.tip = C.t('bkNew') + ' ' + (MENU.fresh.k != null ? kname(MENU.fresh.k) : tname(MENU.fresh.t)) + '.';
     // (v91) what is new in this level, said once
     (function(){ var said = false;
       [['frozen', 'newBkFrozen'], ['flour', 'newBkFlour'], ['seeds', 'newBkSeeds'], ['crate', 'newBkCrate']].forEach(function(q){ if(!said && P[q[0]]) said = C.newTip(inst, api, 'bk_' + q[0], q[1]); });
@@ -22238,7 +22298,7 @@ window.SyrupLogic = (function(){
           C.claySnake(c, q[4], r*0.3); }); }
       c.restore();
     }
-    var HALF = ['', 'bk_half_cream', 'bk_half_salmon'];
+    var HALF = [''].concat(MENU.t.map(function(i){ return TOP[i].half; }));
     function bagelPic(c, code, x, y, w, alpha, rot){
       var t = topOf(code);
       if(t && img(HALF[t])){ spr(c, HALF[t], x, y, w*1.08, alpha, rot); return; }          // the cut bagel with its spread (sheet 64)
@@ -22248,11 +22308,11 @@ window.SyrupLogic = (function(){
       for(var t = 1; t <= P.tops; t++){
         var p = tubPos(t), R2 = G.tubR, hp = tubHop[t] > 0 ? Math.sin(tubHop[t]/0.3*Math.PI)*0.08 : 0;
         var over = S.drag && S.drag.kind === 'baked' && S.drag.moved && hit(p, S.drag.x, S.drag.y, R2*1.35);
-        var sc = 1 + hp + (over ? 0.1 : 0), tim = img(t === 1 ? 'bk_tub_cream' : 'bk_tub_salmon');
+        var sc = 1 + hp + (over ? 0.1 : 0), TQ = TOPS_ON[t], tim = img(TQ.tub);
         if(tim){                                                          // Don's tub and plate (sheet 64), with the name under it
-          obj(c, t === 1 ? 'bk_tub_cream' : 'bk_tub_salmon', p.x, p.y - R2*0.15, R2*2.1, {scale:sc, lift:over ? 10 : 5});
-          c.save(); c.font = '700 ' + Math.round(Math.max(10, R2*0.32)) + 'px "Fredoka", sans-serif'; var nm2 = t === 1 ? C.t('bkCream') : C.t('bkSalmon'), nw2 = c.measureText(nm2).width + 14;
-          C.claySlab(c, p.x - nw2/2, p.y + R2*0.62, nw2, 17, 8.5, t === 1 ? '#7fb8d8' : '#e48d72', {lift:2, k:0.5, rim:0.35, pill:1});
+          obj(c, TQ.tub, p.x, p.y - R2*0.15, R2*2.1, {scale:sc, lift:over ? 10 : 5});
+          c.save(); c.font = '700 ' + Math.round(Math.max(10, R2*0.32)) + 'px "Fredoka", sans-serif'; var nm2 = FR ? TQ.sfr : TQ.sen, nw2 = c.measureText(nm2).width + 14;
+          C.claySlab(c, p.x - nw2/2, p.y + R2*0.62, nw2, 17, 8.5, TQ.col, {lift:2, k:0.5, rim:0.35, pill:1});
           c.fillStyle = '#fffaf0'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(nm2, p.x, p.y + R2*0.62 + 9); c.restore();
         } else {
         c.save(); c.translate(p.x, p.y); c.scale(sc, sc);
@@ -22277,7 +22337,7 @@ window.SyrupLogic = (function(){
     /* (v75) The recipe, step by step, across the top: the next thing to do lights up, so it is always
        clear what comes next and that the last tap worked. */
     function drawSteps(c){
-      var keys = ['bkS1', 'bkS2', 'bkS3', 'bkS4'].concat(P.tops ? ['bkS5'] : []).concat(['bkS6']);
+      var keys = ['bkS1', 'bkS2', MENU.k.some(function(i){ return i > 2; }) ? 'bkS3b' : 'bkS3', 'bkS4'].concat(P.tops ? ['bkS5'] : []).concat(['bkS6']);
       var mv = inst.nextMove(), act = !mv ? (S.oven.some(function(b){ return b && b.t < P.bake; }) ? 3 : -1)
         : mv.a === 'dough' ? 0 : mv.a === 'boil' ? 1 : mv.a === 'seed' ? 2 : mv.a === 'top' ? 4 : 5;
       if(!P.tops && act === 5) act = 4; else if(!P.tops && act > 4) act = 4;
@@ -22531,7 +22591,7 @@ window.SyrupLogic = (function(){
       });
       if(S.drag && S.drag.moved){
         var dk = S.drag.kind;
-        if(dk === 'tub') obj(c, S.drag.t === 1 ? 'bk_tub_cream' : 'bk_tub_salmon', S.drag.x, S.drag.y - 14, G.tubR*2.1, {lift:18});
+        if(dk === 'tub') obj(c, TOPS_ON[S.drag.t].tub, S.drag.x, S.drag.y - 14, G.tubR*2.1, {lift:18});
         else if(dk === 'tray'){ var tpi = trayPos(S.drag.k); c.save(); c.globalAlpha = 0.9; obj(c, TRAYS[S.drag.k], S.drag.x, S.drag.y - 12, G.trW*0.7, {lift:18}); c.restore(); }
         else obj(c, dk === 'ring' || dk === 'dough' ? 'bk_ring' : dk === 'baked' || dk === 'bk' ? BAKED[S.drag.k] : 'bk_boiled', S.drag.x, S.drag.y - 10, G.B*1.05, {lift:18});
       }
@@ -25693,7 +25753,7 @@ window.RestoreStory = {
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 123;
+  var APP_VERSION = 126;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -25883,7 +25943,14 @@ window.RestoreStory = {
     clearTimeout(toastTimer); toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, Math.max(1300, String(msg).length*60));
   }
   // a game's tip comes from Ti-Cône, pointing at what to do
-  function tip(msg){ if(msg){ tipEl.innerHTML = C.conePose('point', 'tippose') + '<span>' + esc(msg) + '</span>'; tipEl.classList.add('show'); } else tipEl.classList.remove('show'); }
+  /* (v125) A first-time message never stays over the board: it leaves at the first touch, or by itself after a few seconds
+     (longer for longer words; the clock waits while a place card, a window or a pause is in front of it). */
+  var tipTimer = 0, tipAt = 0;
+  function tipArm(ms){ clearTimeout(tipTimer); tipTimer = setTimeout(function(){
+      if(!tipEl.classList.contains('show')) return;
+      if((typeof placeTag !== 'undefined' && placeTag && placeTag.classList.contains('show')) || (typeof ov !== 'undefined' && ov && !ov.hidden) || (typeof paused !== 'undefined' && paused)){ tipAt = performance.now(); tipArm(1500); return; }
+      tipEl.classList.remove('show'); }, ms); }
+  function tip(msg){ if(msg){ tipEl.innerHTML = C.conePose('point', 'tippose') + '<span>' + esc(msg) + '</span>'; tipEl.classList.add('show'); tipAt = performance.now(); tipArm(Math.max(3200, Math.min(6000, 2400 + String(msg).length*40))); } else { clearTimeout(tipTimer); tipEl.classList.remove('show'); } }
 
   /* The booster buttons show the player's clay objects (assets/ui/bo_<id>.webp); if one fails
      to load, its drawn line icon takes its place. */
@@ -26311,7 +26378,7 @@ window.RestoreStory = {
   Places.onPhoto(function(){ bgDirty = true; });     // a stop's photo arrived: repaint its scenery
   if(C.onUiImg) C.onUiImg(function(){ bgDirty = true; });   // a clay piece arrived: repaint the background that draws it
   // the banner steps aside as soon as the player starts
-  stage.addEventListener('pointerdown', function(){ stuck.t = 0; if(placeTag.classList.contains('show')) hidePlace(); }, true);
+  stage.addEventListener('pointerdown', function(){ stuck.t = 0; if(placeTag.classList.contains('show')) hidePlace(); else if(tipEl.classList.contains('show') && performance.now() - tipAt > 700){ clearTimeout(tipTimer); tipEl.classList.remove('show'); } }, true);
   function showPlace(p){
     clearTimeout(placeTimer); placeTag.classList.remove('show');
     if(!p) return;
@@ -28062,8 +28129,9 @@ window.RestoreStory = {
     try {
       var W = im.width, H = im.height, mk = function(fn){ var cv = document.createElement('canvas'); cv.width = W; cv.height = H; var x = cv.getContext('2d'); x.save(); x.beginPath(); fn(x); x.clip(); x.drawImage(im, 0, 0); x.restore(); return cv; };
       var cx = W*0.53, cy = H*0.52, an = -0.29, rx = W*0.47, ry = H*0.135, ax = function(X){ return cy + (X - cx)*Math.tan(an); };   // the body line: tail to beak, tilted up toward the head
-      var upP = function(x){ x.moveTo(-60, ax(-60)); x.lineTo(W*0.62, ax(W*0.62)); x.lineTo(W*0.62, -60); x.lineTo(-60, -60); x.closePath(); };            // the far wing: above the body, behind the head
-      var dnP = function(x){ x.moveTo(W*0.53, ax(W*0.53)); x.lineTo(W + 60, ax(W + 60)); x.lineTo(W + 60, H + 60); x.lineTo(W*0.53, H + 60); x.closePath(); };   // the near wing: below the body, ahead of the tail
+      /* (v124) each wing's own shape only: the far wing stops above the tail, the near wing stops below the head, so neither carries a piece of the body with it */
+      var upP = function(x){ x.moveTo(-60, -60); x.lineTo(W*0.62, -60); x.lineTo(W*0.62, ax(W*0.62)); x.lineTo(W*0.36, ax(W*0.36)); x.lineTo(W*0.36, H*0.5); x.lineTo(-60, H*0.5); x.closePath(); };
+      var dnP = function(x){ x.moveTo(W*0.53, ax(W*0.53)); x.lineTo(W*0.7, ax(W*0.7)); x.lineTo(W*0.7, H*0.56); x.lineTo(W + 60, H*0.56); x.lineTo(W + 60, H + 60); x.lineTo(W*0.53, H + 60); x.closePath(); };
       GULL.up = mk(upP); GULL.dn = mk(dnP);
       var bc = document.createElement('canvas'); bc.width = W; bc.height = H; var bx = bc.getContext('2d');                        // the body: everything else (head, tail, feet), plus the middle
       bx.drawImage(im, 0, 0); bx.globalCompositeOperation = 'destination-out'; bx.beginPath(); upP(bx); bx.fill(); bx.beginPath(); dnP(bx); bx.fill();
@@ -28073,15 +28141,32 @@ window.RestoreStory = {
     } catch(e){ GULL.ok = false; }
     return GULL.ok;
   }
-  function drawGull(c, im, tw, th, t){
-    var calmG = C.save.calm || reduceMotion, cyc = (t % 5.2)/5.2, env = calmG ? 0 : cyc < 0.62 ? Math.sin(Math.PI*cyc/0.62) : 0;      // beat, then glide
-    env = Math.min(1, env*1.6); var beat = Math.sin(t*9.5), a = beat*0.2*env + (1 - env)*-0.05, s = tw/GULL.W;
-    c.translate(0, -beat*1.6*env + Math.sin(t*1.1)*1.2); c.rotate(Math.sin(t*1.4)*0.035);
-    c.scale(s, s); c.translate(-GULL.W/2, -GULL.H/2);
-    c.save(); c.translate(GULL.pd[0], GULL.pd[1]); c.rotate(a); c.scale(1, 1 - 0.07*beat*env); c.translate(-GULL.pd[0], -GULL.pd[1]); c.drawImage(GULL.dn, 0, 0); c.restore();
-    c.drawImage(GULL.body, 0, 0);
-    c.save(); c.translate(GULL.pu[0], GULL.pu[1]); c.rotate(-a); c.scale(1, 1 + 0.07*beat*env); c.translate(-GULL.pu[0], -GULL.pu[1]); c.drawImage(GULL.up, 0, 0); c.restore();
+  /* (v124) A real wingbeat from the one picture. Each wing is drawn in nine strips along its span, from the shoulder to the tip:
+     every strip turns a little more than the one before and a little later, so the wing bends and its tip trails, as feathers do.
+     The wing also shortens as it swings toward the body line and lengthens as it opens. The downstroke is quicker than the
+     upstroke, the body lifts on the downstroke and sinks on the upstroke, and after a few beats the gull glides on raised wings. */
+  function gullWing(c, cv, px, py, tx, ty, turnAt, len){
+    var dx = tx - px, dy = ty - py, L = Math.sqrt(dx*dx + dy*dy), ang = Math.atan2(dy, dx), N = 9, i, x, d0, d1;
+    for(i = 0; i < N; i++){
+      x = (i + 0.5)/N; d0 = i ? L*i/N - 2 : -L; d1 = i === N - 1 ? L*2 : L*(i + 1)/N;
+      c.save(); c.translate(px, py); c.rotate(turnAt(x) + ang); c.scale(len, 1);
+      c.beginPath(); c.rect(d0, -L*2, d1 - d0, L*4); c.clip();
+      c.rotate(-ang); c.translate(-px, -py); c.drawImage(cv, 0, 0); c.restore();
+    }
   }
+  function gullBeat(p){ return Math.sin(p + 0.45*Math.sin(p)); }                 /* quick down, slower up; +1 = wings up */
+  function drawGull(c, im, tw, th, t, hz){
+    var calmG = C.save.calm || reduceMotion, W = GULL.W, H = GULL.H, s = tw/W, f = hz || 2.3, ph = t*f*6.2832;
+    var cyc = (t*f) % 10, env = calmG ? 0 : hz ? 1 : cyc < 6 ? Math.min(1, cyc*2, (6 - cyc)*1.4) : 0;      /* six beats, then a glide (the short crossing beats all the way) */
+    var w = gullBeat(ph)*env + (1 - env)*0.3;
+    c.translate(0, (w*2.6 - (1 - env)*1.5)*s*W/60 + Math.sin(t*1.1)*1.2); c.rotate(Math.sin(t*1.4)*0.03 - w*0.02*env);
+    c.scale(s, s); c.translate(-W/2, -H/2);
+    var lag = function(x){ return gullBeat(ph - 0.8*x)*env + (1 - env)*0.3; };
+    gullWing(c, GULL.up, W*0.56, H*0.42, W*0.04, H*0.07, function(x){ return 0.42*lag(x)*(0.22 + 0.78*Math.pow(x, 1.4)); }, 1 + 0.06*w);          /* the far wing: up and behind */
+    gullWing(c, GULL.dn, W*0.62, H*0.63, W*0.95, H*0.95, function(x){ return -0.42*lag(x)*(0.25 + 0.75*Math.pow(x, 1.25)); }, 1 - 0.13*w);          /* the near wing: below, toward us */
+    c.drawImage(GULL.body, 0, 0);
+  }
+  window.__gullTest = function(t, hz){ var im = C.uiImg('sky_gull'); if(!im || !gullParts(im)) return null; var cv = document.createElement('canvas'); cv.width = 340; cv.height = 360; var x = cv.getContext('2d'); x.fillStyle = '#a9cdea'; x.fillRect(0, 0, 340, 360); x.translate(170, 180); drawGull(x, im, 242, 260, t, hz); return cv.toDataURL('image/png'); };
   var skyCloud = null, skyBirds = null, skyNextBirds = 4, skyTrav = null, skyNextTrav = 9;
   function cloudSprite(){
     var cv = document.createElement('canvas'), w = 300, h = 170, g = cv.getContext('2d');
@@ -28146,8 +28231,13 @@ window.RestoreStory = {
     d.innerHTML = '<u class="rays"></u><u class="sun"></u>' + sp +
                   fxImg('l', 'sky_cloud2', 'top:-8%;--d:0ms;--k:1.1') + fxImg('r', 'sky_cloud4', 'top:12%;--d:70ms;--k:.92') + fxImg('l', 'sky_cloud1', 'top:36%;--d:130ms;--k:1') +
                   fxImg('r', 'sky_cloud2', 'top:50%;--d:40ms;--k:1.12') + fxImg('l', 'sky_cloud4', 'top:70%;--d:160ms;--k:.9') + fxImg('r', 'sky_cloud1', 'top:84%;--d:100ms;--k:1.04') +
-                  '<img alt="" class="gull" src="assets/ui/sky_gull.webp">';
+                  '<canvas class="gull" width="232" height="250"></canvas>';
     fxLayer().appendChild(d);
+    /* (v124) the crossing gull beats its wings all the way over */
+    (function(){ var cvG = d.querySelector('canvas.gull'), t0 = performance.now();
+      (function fly(){ if(!d.parentNode) return; var im = C.uiImg('sky_gull'), x = cvG.getContext('2d');
+        if(im && gullParts(im)){ x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, 232, 250); x.translate(116, 125); drawGull(x, im, 176, 190, (performance.now() - t0)/1000 + 0.2, 3.1); }
+        requestAnimationFrame(fly); })(); })();
     // the new screen is built and drawn under the clouds first; they part once it is really on screen
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ d.classList.add('go'); if(C.snd) C.snd('ui_whoosh', .12, 1.3); setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 1400); }); });
     setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 4000);
