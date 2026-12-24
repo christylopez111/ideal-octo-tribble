@@ -1988,9 +1988,14 @@ html{ background:var(--grain), var(--clay-band); }
 .fx-lv.lens.go i{ animation:fxLensOpen2 .7s cubic-bezier(.4,0,.6,1) both; }
 @keyframes fxLensOpen2{ from{ --lr:0px; transform:rotate(0deg) scale(1); width:100%; height:100%; } to{ --lr:130vmax; transform:rotate(16deg) scale(1.2); width:100%; height:100%; } }
 /* (v121) the friend can be tapped: a small area over its head, the rest of the box lets touches through */
-.fr-pal b.hit{ position:absolute; right:22px; bottom:0; width:68px; height:54px; pointer-events:auto; cursor:pointer; border-radius:16px 16px 0 0; }
+/* (v132) only while it offers help (.ask, a "?" over its head); at any other moment its whole corner lets touches through to the game */
+.fr-pal b.hit{ position:absolute; right:22px; bottom:0; width:68px; height:54px; pointer-events:none; cursor:pointer; border-radius:16px 16px 0 0; }
+.fr-pal.ask b.hit{ pointer-events:auto; height:96px; }
 .fr-pal.off b.hit, .fr-pal.in b.hit{ pointer-events:none; }
-.fr-pal.up b.hit{ height:84px; }
+.fr-pal u.q{ display:none; position:absolute; right:38px; top:6px; width:34px; height:34px; border-radius:50%; background:#fffaf0; box-shadow:0 2px 0 #dcc9a4, 0 0 0 2px #f5b84a inset; color:#a0702f; font:700 22px/34px "Fredoka",sans-serif; text-align:center; text-decoration:none; }
+.fr-pal.ask u.q{ display:block; animation:frAsk 1.1s ease-in-out infinite; }
+.fr-pal.off u.q, .fr-pal.in u.q{ display:none; }
+@keyframes frAsk{ 0%, 100%{ transform:translateY(0) scale(1); } 50%{ transform:translateY(-4px) scale(1.08); } }
 /* the keeper on the request splash: shown at a size its picture can carry sharply, in a round clay frame */
 .fx-hard.fr-sp.ask img{ height:86px; width:86px; object-fit:cover; object-position:50% 10%; border-radius:50%; background:#fff3d9; box-shadow:0 0 0 4px #fff, 0 0 0 8px #7fc8ab, 0 7px 0 8px #4f9e84; margin-bottom:6px; }
 /* (v121) three lighter ways for a screen to arrive (the clouds are kept for journeys) */
@@ -4211,7 +4216,7 @@ window.Core = (function(){
       gameRink:'Park rink', wonRink:'Rink packed away!',
       introRink:'Spring is here, so the rink comes down! Tap a bolt that no board covers. It goes into the crate with the same shape, and a crate holds three. No crate for it? It waits in the tray, which holds five. A board falls when its last bolt is out.',
       htRink:'Tap a bolt that no board covers. It goes into the crate with the same shape. With no crate for it, it waits in the tray (five spaces). A board falls when its last bolt is out.',
-      sgNew:'A new sign on the poles today:', coRink:'Tap this bolt', rkRustTip:'A rusty bolt: the first tap breaks the rust, the second takes the bolt.', rkIceTip:'An iced bolt: the spring sun melts it in a few seconds once nothing covers it.', stuckRink:'The tray is full', stuckRinkSub:'No crate wants this bolt and the tray has no room. Undo a tap or restart.',
+      sgNew:'A new sign on the poles today:', coRink:'Tap this bolt', dpCatTip:'The shop cat is napping on an item. Tap the cat and it moves.', dpCoolTip:'The cooler gives one item at a time, the bottom one first. Tap the cooler.', dpStarTip:'The special of the day wears a star. Pack all three for a tip!', rkRustTip:'A rusty bolt: the first tap breaks the rust, the second takes the bolt.', rkIceTip:'An iced bolt: the spring sun melts it in a few seconds once nothing covers it.', stuckRink:'The tray is full', stuckRinkSub:'No crate wants this bolt and the tray has no room. Undo a tap or restart.',
       rkLeft:'bolts left', rkFound:'Found!',
       gameBagel:'Bagel bakery', wonBagel:'Everyone is fed!',
       introBagel:'Montréal bagels are rolled by hand, boiled in honey water, rolled in seeds and baked in a wood oven. Tap the dough to roll a bagel. Tap it to boil it. Drag it onto the seeds the customer wants. Tap it when it is golden to serve. Don’t let it burn!',
@@ -4384,7 +4389,7 @@ window.Core = (function(){
       gameRink:'La patinoire', wonRink:'Patinoire rangée!',
       introRink:'Le printemps est là, on démonte la patinoire! Touche un boulon qu’aucune planche ne couvre. Il va dans la caisse de la même forme, et une caisse en tient trois. Pas de caisse pour lui? Il attend dans le plateau, qui en tient cinq. Une planche tombe quand son dernier boulon est enlevé.',
       htRink:'Touche un boulon qu’aucune planche ne couvre. Il va dans la caisse de la même forme. Sans caisse pour lui, il attend dans le plateau (cinq places). Une planche tombe quand son dernier boulon est enlevé.',
-      sgNew:'Un nouveau panneau sur les poteaux aujourd’hui :', coRink:'Touche ce boulon', rkRustTip:'Un boulon rouillé : un premier coup casse la rouille, le deuxième enlève le boulon.', rkIceTip:'Un boulon gelé : le soleil du printemps le fait fondre en quelques secondes dès que rien ne le couvre.', stuckRink:'Le plateau est plein', stuckRinkSub:'Aucune caisse ne veut ce boulon et le plateau est plein. Annule un coup ou recommence.',
+      sgNew:'Un nouveau panneau sur les poteaux aujourd’hui :', coRink:'Touche ce boulon', dpCatTip:'Le chat du dép dort sur un article. Touche le chat et il change de place.', dpCoolTip:'Le frigo donne un article à la fois, celui du bas en premier. Touche le frigo.', dpStarTip:'Le spécial du jour porte une étoile. Emballe les trois pour un pourboire!', rkRustTip:'Un boulon rouillé : un premier coup casse la rouille, le deuxième enlève le boulon.', rkIceTip:'Un boulon gelé : le soleil du printemps le fait fondre en quelques secondes dès que rien ne le couvre.', stuckRink:'Le plateau est plein', stuckRinkSub:'Aucune caisse ne veut ce boulon et le plateau est plein. Annule un coup ou recommence.',
       rkLeft:'boulons', rkFound:'Trouvé!',
       gameBagel:'La bagelerie', wonBagel:'Tout le monde a mangé!',
       introBagel:'Les bagels de Montréal sont roulés à la main, bouillis dans l’eau au miel, roulés dans les graines et cuits au four à bois. Touche la pâte pour rouler un bagel. Touche-le pour le faire bouillir. Glisse-le sur les graines que veut le client. Touche-le quand il est doré pour le servir. Ne le laisse pas brûler!',
@@ -6209,6 +6214,13 @@ Object.defineProperty(window.Core, 'cutTop', {get:function(){
     newPwOfficer:'Nouveau bonus: l’agent retire les barrières et réveille les chauffeurs. Le premier est gratuit!',
     newPwMagnet:'Nouveau bonus: l’aimant fait avancer tous les passagers d’un véhicule d’un coup. Le premier est gratuit!'
   });
+})();
+(function(){
+  /* (v132) Don's nine Québec groceries */
+  window.Core.addStrings({ newDp_bagelbag:'New on the shelf: a bag of bagels!', newDp_carrots:'New on the shelf: a bunch of carrots!', newDp_chips:'New on the shelf: a bag of chips!', newDp_firewood:'New on the shelf: firewood!', newDp_maplecandy:'New on the shelf: maple candy!',
+      newDp_meatpie:'New on the shelf: a tourtière!', newDp_shovel:'New on the shelf: a snow shovel!', newDp_sprucebeer:'New on the shelf: spruce beer!', newDp_sugarpie:'New on the shelf: a sugar pie!' },
+    { newDp_bagelbag:'Nouveau sur les tablettes: un sac de bagels!', newDp_carrots:'Nouveau sur les tablettes: une botte de carottes!', newDp_chips:'Nouveau sur les tablettes: un sac de croustilles!', newDp_firewood:'Nouveau sur les tablettes: du bois de chauffage!', newDp_maplecandy:'Nouveau sur les tablettes: des bonbons à l’érable!',
+      newDp_meatpie:'Nouveau sur les tablettes: une tourtière!', newDp_shovel:'Nouveau sur les tablettes: une pelle à neige!', newDp_sprucebeer:'Nouveau sur les tablettes: de la bière d’épinette!', newDp_sugarpie:'Nouveau sur les tablettes: une tarte au sucre!' });
 })();
 (function(){
   window.Core.addStrings({ newDp_poutine:'New on the shelf: a poutine!', newDp_curds:'New on the shelf: cheese curds!', newDp_syruptin:'New on the shelf: a tin of maple syrup!', newDp_hockeytape:'New on the shelf: hockey tape!', newDp_milkbag:'New on the shelf: a bag of milk!', newDp_cards:'New on the shelf: a deck of cards!', newDp_pickles:'New on the shelf: a jar of pickles!', newDp_toycar:'New on the shelf: a toy car!', newDp_honey:'New on the shelf: a pot of honey!', newDp_sponge:'New on the shelf: a sponge!', newDp_cake:'New on the shelf: a slice of birthday cake!', newDp_dogbone:'New on the shelf: a dog treat!', newDp_cocoa:'New on the shelf: hot chocolate!', newDp_toothpaste:'New on the shelf: toothpaste!', newDp_lemonade:'New on the shelf: lemonade!', newDp_candle:'New on the shelf: a candle!', newDp_icebag:'New on the shelf: a bag of ice!', newDp_sunglasses:'New on the shelf: sunglasses!' },
@@ -18607,6 +18619,7 @@ window.SyrupLogic = (function(){
     inst.booster = booster; inst.boosterState = boosterState; inst.hud = hud;
     inst.state = S; inst.__level = level; inst.__cell = function(k){ return cxy(k); };
     inst.__plow = plowXY;
+    inst.focus = function(){ return S && !S.over ? plowXY() : null; };       /* (v132) the friend in the corner keeps clear of the plow */
     /* The coach: a swipe from the plow to where that slide will stop. */
     var cache = {key:null, d:-1};
     inst.coachNow = function(){ return S.tut === 1 && !S.over; };
@@ -20191,9 +20204,11 @@ window.SyrupLogic = (function(){
                'dp_catfood', 'dp_scraper', 'dp_flowers', 'dp_popsicle',
                // (v94) Don's two new grocery sheets: one more joins the shelves every 3 levels from level 22 (DP_NEW)
                'dp_poutine', 'dp_curds', 'dp_syruptin', 'dp_hockeytape', 'dp_milkbag', 'dp_cards', 'dp_pickles', 'dp_toycar', 'dp_honey',
-               'dp_sponge', 'dp_cake', 'dp_dogbone', 'dp_cocoa', 'dp_toothpaste', 'dp_lemonade', 'dp_candle', 'dp_icebag', 'dp_sunglasses'];
-  var DP_NEW = {}; ITEMS.slice(24).forEach(function(nm, i){ DP_NEW[nm] = 22 + i*3; });
-  var WINTER = ['dp_mittens', 'dp_toque', 'dp_scraper', 'dp_cocoa'], SUMMER = ['dp_sunscreen', 'dp_popsicle', 'dp_flowers', 'dp_icebag', 'dp_sunglasses', 'dp_lemonade'];
+               'dp_sponge', 'dp_cake', 'dp_dogbone', 'dp_cocoa', 'dp_toothpaste', 'dp_lemonade', 'dp_candle', 'dp_icebag', 'dp_sunglasses',
+               /* (v132) Don's nine Québec groceries: with the eighteen above, one more joins the shelves every two or three levels from level 22 to 87 */
+               'dp_bagelbag', 'dp_carrots', 'dp_chips', 'dp_firewood', 'dp_maplecandy', 'dp_meatpie', 'dp_shovel', 'dp_sprucebeer', 'dp_sugarpie'];
+  var DP_NEW = {}; ITEMS.slice(24).forEach(function(nm, i){ DP_NEW[nm] = 22 + Math.round(i*2.5); });
+  var WINTER = ['dp_mittens', 'dp_toque', 'dp_scraper', 'dp_cocoa', 'dp_shovel', 'dp_firewood'], SUMMER = ['dp_sunscreen', 'dp_popsicle', 'dp_flowers', 'dp_icebag', 'dp_sunglasses', 'dp_lemonade'];
   // one clay colour per grocery (inner, outer), in ITEMS order
   var KCOL = [['#a9d4f5','#6aa8de'], ['#f7d29a','#e0a75a'], ['#f6a9a4','#e06c66'], ['#fff1a0','#f0cf4e'], ['#ffe0c2','#f0b27a'], ['#fff3b8','#f2d36b'],
               ['#e9c4a2','#c48a5c'], ['#d9b8a0','#a87656'], ['#f3a8c8','#d8679a'], ['#ffd59e','#f0a04a'], ['#f5b39a','#de7a58'], ['#f8c9e0','#e590b8'],
@@ -20201,11 +20216,13 @@ window.SyrupLogic = (function(){
               ['#b8d8f5','#6f9fd8'], ['#fff0a8','#f0b93e'], ['#e6d2b8','#b8936a'], ['#b8e8f0','#5cbcd0'], ['#f8c0d8','#e07aa8'], ['#ffd0b0','#f59a62'],
               ['#f7d9a0','#d9a55a'], ['#fff6d8','#e8d79a'], ['#e3c08a','#b9864a'], ['#cfd6de','#8e9aa8'], ['#dbeaf7','#9fbfdc'], ['#f7b0a8','#d9685e'],
               ['#cfe8b0','#8cbf5c'], ['#b8d4f0','#6f98cc'], ['#ffe0a0','#e8a83a'], ['#fff2a0','#d8c040'], ['#fde2c8','#e8b088'], ['#ecd5b5','#c49a68'],
-              ['#dcc0a8','#a4785a'], ['#d0ecf8','#78b8e0'], ['#fff4b0','#ecd250'], ['#fff0d0','#e8c890'], ['#d8f0fa','#88c8e8'], ['#f0d4b0','#c8945a']];
+              ['#dcc0a8','#a4785a'], ['#d0ecf8','#78b8e0'], ['#fff4b0','#ecd250'], ['#fff0d0','#e8c890'], ['#d8f0fa','#88c8e8'], ['#f0d4b0','#c8945a'],
+              ['#f3d9b0','#d0a468'], ['#ffd0a0','#f08a3c'], ['#ffe59a','#e8b93a'], ['#e0c4a0','#a87850'], ['#f7c890','#d98a3a'], ['#f0d2a0','#c89050'],
+              ['#c8dcf0','#7f9fc8'], ['#bfe0c0','#5fa878'], ['#f5d8a8','#d9a050']];
   var PEOPLE = ['nb_gran', 'nb_teen', 'nb_dad', 'nb_rain', 'nb_cap', 'nb_kid', 'nb_nurse', 'nb_student', 'nb_rink', 'nb_baker', 'nb_host',
                 'nb_cyclist', 'nb_grandpa', 'nb_lady', 'nb_boy', 'nb_musician', 'nb_berries', 'nb_chef', 'nb_scarf', 'nb_painter', 'nb_mail', 'nb_dog', 'nb_plaid'];
   function img(n){ return C.uiImg(n); }
-  function preload(){ ITEMS.concat(PEOPLE, ['dp_bg', 'dp_bg_plateau', 'dp_bg_oldmtl', 'dp_bg_mileend', 'dp_tile', 'dp_tray', 'dp_register', 'dp_bell', 'dp_box']).forEach(img); }
+  function preload(){ ITEMS.concat(PEOPLE, ['dp_bg', 'dp_bg_plateau', 'dp_bg_oldmtl', 'dp_bg_mileend', 'dp_tile', 'dp_tray', 'dp_register', 'dp_bell', 'dp_box', 'dp_cooler', 'dp_cat', 'dp_startag']).forEach(img); }
   // v65: the game's own sounds (C.snd plays from Détour's sound pack); the old tone if it has not arrived yet
   function sound(n, v, r, fb){ if(!(C.snd && C.snd(n, v, r)) && fb) fb(); }
   function motes(){ var o = []; for(var i = 0; i < 22; i++) o.push({x:Math.random(), y:0.12 + Math.random()*0.5, vx:(Math.random() - .5)*0.006, vy:-0.002 - Math.random()*0.004, r:0.8 + Math.random()*1.6, ph:Math.random()*6}); return o; }
@@ -20215,14 +20232,20 @@ window.SyrupLogic = (function(){
       t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0)/4294967296; };
   }
   function params(n){
-    return {n:n, triples:n <= 2 ? 4 : n <= 5 ? 6 : n <= 10 ? 9 : n <= 20 ? 12 : 15,
-            kinds:Math.min(14, 3 + Math.floor(n/2)), layers:n <= 2 ? 1 : n <= 5 ? 2 : n <= 12 ? 3 : 4,
-            orders:n <= 2 ? 1 : n <= 10 ? 2 : 3};
+    /* (v132) the game used to stop changing at level 22 of its own count (about level 260 on the map). Now something new
+       keeps arriving: the shop cat (26), a cooler (34), the special of the day (42), a taller cooler (50), a second
+       cooler (58), a second cat (66), and the pile grows a little at 40 and 65. cool = how many items each cooler holds. */
+    return {n:n, triples:n <= 2 ? 4 : n <= 5 ? 6 : n <= 10 ? 9 : n <= 20 ? 12 : n < 40 ? 15 : n < 65 ? 16 : 18,
+            kinds:Math.min(n < 40 ? 14 : n < 65 ? 15 : 16, 3 + Math.floor(n/2)), layers:n <= 2 ? 1 : n <= 5 ? 2 : n <= 12 ? 3 : 4,
+            orders:n <= 2 ? 1 : n <= 10 ? 2 : 3,
+            cats:n >= 66 ? 2 : n >= 26 ? 1 : 0, cool:n >= 58 ? [3, 3] : n >= 50 ? [4] : n >= 34 ? [3] : [], star:n >= 42};
   }
 
   /* ---------- the rules ---------- */
   // tiles: {k:item index, x, y (in half tiles), l:layer, gone}; a tile is free when no tile of a higher layer still overlaps it
-  function covers(a, b){ return a.l > b.l && Math.abs(a.x - b.x) < 2 && Math.abs(a.y - b.y) < 2; }
+  /* (v132) an item in a cooler (q = which cooler, qi = its place in line) waits behind the ones before it and touches nothing else */
+  function covers(a, b){ if(a.q || b.q) return a.q === b.q && a.qi < b.qi; return a.l > b.l && Math.abs(a.x - b.x) < 2 && Math.abs(a.y - b.y) < 2; }
+  function coolX(q){ return q === 1 ? 10 : 0; }
   function freeList(tiles){
     var out = [];
     for(var i = 0; i < tiles.length; i++){
@@ -20246,7 +20269,7 @@ window.SyrupLogic = (function(){
   }
   function pack(tray, k){ var n = 0; for(var i = tray.length - 1; i >= 0 && n < 3; i--) if(tray[i] === k){ tray.splice(i, 1); n++; } }
   function simulate(tiles0, rng, pick){                  // a greedy player: returns the taps, or null when the basket overflows
-    var tiles = tiles0.map(function(t){ return {k:t.k, x:t.x, y:t.y, l:t.l, gone:t.gone}; }), tray = [], path = [], left = tiles.filter(function(t){ return !t.gone; }).length;
+    var tiles = tiles0.map(function(t){ return {k:t.k, x:t.x, y:t.y, l:t.l, q:t.q, qi:t.qi, gone:t.gone}; }), tray = [], path = [], left = tiles.filter(function(t){ return !t.gone; }).length;
     while(left > 0){
       var fr = freeList(tiles); if(!fr.length) return null;
       var cnt = {}; tray.forEach(function(k){ cnt[k] = (cnt[k] || 0) + 1; });
@@ -20271,7 +20294,13 @@ window.SyrupLogic = (function(){
       var cols = C0 - l, rows = R0 - l;
       for(var j = 0; j < rows; j++) for(var i = 0; i < cols; i++) slots.push({x:2*i + l, y:2*j + l, l:l});
     }
-    var total = P.triples*3, chosen = [], perLayer = [];
+    /* (v132) a cooler stands at the end of the top shelf, two places tall: nothing is piled where it stands */
+    var cool = [];
+    (P.cool || []).forEach(function(cnt, ci){
+      for(var qi = 0; qi < cnt; qi++) cool.push({x:coolX(ci + 1), y:1, l:0, q:ci + 1, qi:qi});
+      slots = slots.filter(function(sl){ return !(Math.abs(sl.x - coolX(ci + 1)) < 2 && sl.y < 4); });
+    });
+    var total = P.triples*3 - cool.length, chosen = [], perLayer = [];
     var weights = [1, 0.7, 0.5, 0.35].slice(0, P.layers), ws = weights.reduce(function(a, b){ return a + b; }, 0);
     for(k = 0; k < P.layers; k++) perLayer.push(Math.round(total*weights[k]/ws));
     perLayer[0] += total - perLayer.reduce(function(a, b){ return a + b; }, 0);
@@ -20293,6 +20322,7 @@ window.SyrupLogic = (function(){
       chosen = chosen.concat(took);
       if(took.length < perLayer[k] && k + 1 < P.layers) perLayer[k + 1] += perLayer[k] - took.length;
     }
+    chosen = cool.concat(chosen);
     return chosen.slice(0, Math.floor(chosen.length/3)*3);
   }
   /* Dealing a level that can always be cleared: first a random order in which the places could be
@@ -20300,7 +20330,7 @@ window.SyrupLogic = (function(){
      triples at a time, so following it never fills the basket past four. The player does not see
      the order, so finding a way through is the puzzle. */
   function removalOrder(spots, rng){
-    var tiles = spots.map(function(s){ return {x:s.x, y:s.y, l:s.l, gone:false}; }), seq = [];
+    var tiles = spots.map(function(s){ return {x:s.x, y:s.y, l:s.l, q:s.q, qi:s.qi, gone:false}; }), seq = [];
     while(seq.length < tiles.length){
       var fr = freeList(tiles), i = fr[Math.floor(rng()*fr.length)];
       tiles[i].gone = true; seq.push(i);
@@ -20318,7 +20348,7 @@ window.SyrupLogic = (function(){
       var pat = pats[Math.floor(rng()*pats.length)];
       for(var c = 0; c < 6; c++) lay.push(pat[c] === 'A' ? ks[t] : ks[t + 1]);
     }
-    var tiles = spots.map(function(sp){ return {k:0, x:sp.x, y:sp.y, l:sp.l, gone:false}; });
+    var tiles = spots.map(function(sp){ return {k:0, x:sp.x, y:sp.y, l:sp.l, q:sp.q, qi:sp.qi, gone:false}; });
     seq.forEach(function(i, j){ tiles[i].k = lay[j]; });
     return {tiles:tiles, kinds:kinds, seq:seq};
   }
@@ -20347,17 +20377,34 @@ window.SyrupLogic = (function(){
       for(var m = 0; m < per && ki.length; m++) o2.push(ki.splice(Math.floor(rng()*ki.length), 1)[0]);
       ords.push(o2);
     }
-    return {P:P, tiles:best.tiles, orders:ords, wins:best.wins, seq:best.seq};
+    /* (v132) the special of the day: one grocery wears a star tag (not one that waits in a cooler, when there is a choice) */
+    var special = -1;
+    if(P.star){
+      var inCool = {}; best.tiles.forEach(function(t){ if(t.q) inCool[t.k] = 1; });
+      var cand = best.kinds.filter(function(k){ return !inCool[k]; }); if(!cand.length) cand = best.kinds;
+      special = cand[Math.floor(rng()*cand.length)];
+    }
+    return {P:P, tiles:best.tiles, orders:ords, wins:best.wins, seq:best.seq, special:special};
   }
 
   /* ---------- the level ---------- */
   function create(level, n, api){
     preload();
-    var S = {tiles:level.tiles.map(function(t){ return {k:t.k, x:t.x, y:t.y, l:t.l, gone:false}; }), tray:[], fly:[], pop:[], history:[],
+    var S = {tiles:level.tiles.map(function(t){ return {k:t.k, x:t.x, y:t.y, l:t.l, q:t.q, qi:t.qi, gone:false}; }), tray:[], fly:[], pop:[], history:[],
+             cats:[], catFx:[], coolT:{1:0, 2:0}, special:level.special != null ? level.special : -1, starDone:false,
              orders:level.orders.map(function(o){ return {want:o.slice(), got:[]}; }), oi:0, time:0, over:false, winT:-1, peak:0,
              parts:[], floats:[], shake:-1, winWait:0, intro:0, motes:motes(), hint:-1, hintT:0, cust:{hop:0, enter:0.5}, tut:api.firstTime ? 1 : 0, earned:0};
     var G = null, inst = {status:'play', result:null, lose:null, tip:null, boosters:['undo', 'hint'], subtitle:null, showHud:true, clayLight:true};
+    /* (v132) the shop cat naps on an item nothing covers */
+    (function(){
+      var fr = freeList(S.tiles).filter(function(i){ return !S.tiles[i].q; });
+      for(var c0 = 0; c0 < ((level.P && level.P.cats) || 0) && fr.length > 3; c0++){ var at = (n*3 + c0*7) % fr.length; S.cats.push(fr[at]); fr.splice(at, 1); }
+    })();
     (function(){ var said = false, has = {};                                            // (v94) Ti-Cone shows each new grocery once
+      /* (v132) first what a new thing does (the cat, the cooler, the star), each said once; a new grocery waits for the next level */
+      [['dp_cat', 'dpCatTip', S.cats.length > 0], ['dp_cool', 'dpCoolTip', S.tiles.some(function(t){ return t.q; })], ['dp_star', 'dpStarTip', S.special >= 0]].forEach(function(q){
+        if(!said && q[2]) said = C.newTip(inst, api, q[0], q[1]);
+      });
       level.tiles.forEach(function(t){ has[ITEMS[t.k]] = 1; });
       Object.keys(DP_NEW).forEach(function(nm){ if(!said && has[nm]) said = C.newTip(inst, api, 'dpn_' + nm, 'newDp_' + nm.slice(3)); });
     })();
@@ -20373,7 +20420,8 @@ window.SyrupLogic = (function(){
       G.card = {x:10, y:G.top + 4, w:W - 20, h:64};
       var bx0 = 10, by0 = G.card.y + G.card.h + 8, bw = W - 20, bh = G.counter - 14 - by0;
       // the pile as big as the space allows: measured from where this level's items actually sit
-      var xs = S.tiles.map(function(t){ return t.x; }), ys = S.tiles.map(function(t){ return t.y; });
+      var xs = S.tiles.map(function(t){ return t.x; }), ys = S.tiles.map(function(t){ return t.q ? 0 : t.y; });
+      if(S.tiles.some(function(t){ return t.q; })) ys.push(2);
       var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
       var spanX = (x1 - x0)/2 + 1, spanY = (y1 - y0)/2 + 1;
       G.T = Math.min(bw/(spanX + 0.3), bh/(spanY + 0.5), 92);
@@ -20381,13 +20429,19 @@ window.SyrupLogic = (function(){
       var tw = Math.min(W - 16, SLOTS*58 + 40); G.tray = {x:(W - tw)/2, y:G.counter + 8, w:tw, h:tw*172/685};
       G.slot = (tw - 34)/SLOTS;
     }
-    function tilePos(t){ return {x:G.ox + t.x*G.T/2 - t.l*G.T*0.04, y:G.oy + t.y*G.T/2 - t.l*G.T*0.1}; }
+    function coolRect(q){ var h = G.T*1.92, w = h*379/640; return {x:G.ox + coolX(q)*G.T/2 + (G.T - w)/2, y:G.oy + G.T*0.02, w:w, h:h}; }
+    function coolLeft(q){ var a = []; S.tiles.forEach(function(t, i){ if(t.q === q && !t.gone) a.push(i); }); return a.sort(function(x, y){ return S.tiles[x].qi - S.tiles[y].qi; }); }
+    function tilePos(t){
+      if(t.q){ var r = coolRect(t.q); return {x:r.x + r.w*0.40 - G.T/2, y:r.y + r.h*0.74 - G.T/2}; }
+      return {x:G.ox + t.x*G.T/2 - t.l*G.T*0.04, y:G.oy + t.y*G.T/2 - t.l*G.T*0.1};
+    }
     function slotPos(i){ return {x:G.tray.x + 17 + G.slot*(i + 0.5), y:G.tray.y + G.tray.h*0.46}; }
     function free(){ return freeList(S.tiles); }
     function hitTile(px, py){
       var fr = free(), best = -1, bl = -1;
       fr.forEach(function(i){
         var p = tilePos(S.tiles[i]);
+        if(S.tiles[i].q){ var r = coolRect(S.tiles[i].q); if(px >= r.x - 3 && px <= r.x + r.w + 3 && py >= r.y - 3 && py <= r.y + r.h + 3 && bl < 0){ bl = 0; best = i; } return; }
         if(px >= p.x - 3 && px <= p.x + G.T + 3 && py >= p.y - 3 && py <= p.y + G.T + 3 && S.tiles[i].l > bl){ bl = S.tiles[i].l; best = i; }
       });
       return best;
@@ -20395,9 +20449,16 @@ window.SyrupLogic = (function(){
 
     function tapTile(i){
       if(i < 0 || S.over) return;
+      var ci = S.cats.indexOf(i);
+      if(ci >= 0){ hopCat(ci); return; }
       var t = S.tiles[i];
-      S.history.push({tiles:S.tiles.map(function(x){ return x.gone; }), tray:S.tray.slice(), orders:JSON.stringify(S.orders), oi:S.oi, peak:S.peak});
+      S.history.push({tiles:S.tiles.map(function(x){ return x.gone; }), tray:S.tray.slice(), orders:JSON.stringify(S.orders), oi:S.oi, peak:S.peak, cats:S.cats.slice()});
       t.gone = true; S.tut = 0; S.hint = -1;
+      if(t.q) S.coolT[t.q] = 0.22;
+      if(S.cats.length && S.tiles.filter(function(x){ return !x.gone; }).length <= 9){                 /* nearly empty shelves: the cat has had its nap */
+        S.cats.forEach(function(ct){ var a = catAt(ct); S.catFx.push({x0:a.x, y0:a.y, x1:a.x + (a.x < G.W/2 ? -1 : 1)*G.T*1.5, y1:G.counter - G.T*0.3, t:0, T:0.5, leave:true, to:-1}); });
+        S.cats = [];
+      }
       var at = addToTray(S.tray, t.k), from = tilePos(t), to = slotPos(at);
       var fl = {k:t.k, x0:from.x + G.T/2, y0:from.y + G.T/2, tx:to.x, ty:to.y, at:at, t:0, packed:false};
       S.fly.push(fl);
@@ -20410,12 +20471,36 @@ window.SyrupLogic = (function(){
         pack(S.tray, tk); fl.packed = true;
         S.pop.push({k:tk, pts:pts, t:-0.22});
         served(tk);
+        if(tk === S.special && !S.starDone){                      // (v132) the special of the day is packed: a tip from the house
+          S.starDone = true; api.coins(12); S.earned += 12;
+          var mid = pts.reduce(function(a, q){ return a + q.x; }, 0)/pts.length;
+          float(mid, pts[0].y - 34, '+12', '#ffd34d', 22); burst(mid, pts[0].y - 10, '#fff2a8', 18);
+          if(C.sfx.star) C.sfx.star(2); if(api.stat) api.stat('dep_special');
+        }
         if(S.tiles.every(function(x){ return x.gone; }) && !S.tray.length){ S.over = true; S.winT = -0.5; S.winWait = 0.6; }
       } else if(S.tray.length >= SLOTS){
         S.over = true;
         setTimeout(function(){ if(S.over && inst.status === 'play' && S.tray.length >= SLOTS){ inst.status = 'lost'; inst.lose = {title:C.t('stuckDep'), sub:C.t('stuckDepSub'), extraStop:false, undo:true}; api.refresh(); } }, 500);
       }
       api.refresh();
+    }
+    /* (v132) the cat hops to another item nothing covers, as far from here as it can; with nowhere to go it jumps down and leaves */
+    function catAt(i){ var p = tilePos(S.tiles[i]); return {x:p.x + G.T*0.56, y:p.y + G.T*0.7}; }      /* low on the item, so what it sleeps on still shows above it */
+    function hopCat(ci){
+      var from = S.cats[ci], a = catAt(from), F = S.tiles[from];
+      var fr = free().filter(function(i){ return !S.tiles[i].q && i !== from && S.cats.indexOf(i) < 0; });
+      S.hint = -1; S.tut = 0;
+      if(!fr.length){
+        S.cats.splice(ci, 1);
+        S.catFx.push({x0:a.x, y0:a.y, x1:a.x + (a.x < G.W/2 ? -1 : 1)*G.T*1.5, y1:G.counter - G.T*0.3, t:0, T:0.5, leave:true, to:-1});
+      } else {
+        var inTray = {}; S.tray.forEach(function(k){ inTray[k] = 1; });
+        var calm = fr.filter(function(i){ return !inTray[S.tiles[i].k] && S.tiles[i].k !== F.k; }); if(calm.length) fr = calm;      /* not on an item the basket is waiting for */
+        fr.sort(function(p, q){ var P = S.tiles[p], Q = S.tiles[q]; return (Math.abs(Q.x - F.x) + Math.abs(Q.y - F.y)) - (Math.abs(P.x - F.x) + Math.abs(P.y - F.y)); });
+        var to = fr[Math.floor(Math.random()*Math.min(3, fr.length))], b = catAt(to);
+        S.cats[ci] = to; S.catFx.push({x0:a.x, y0:a.y, x1:b.x, y1:b.y, t:0, T:0.34, leave:false, to:to});
+      }
+      sound('ui_whoosh', .35, 1.5, C.sfx.liftTone); C.haptic(8); api.refresh();
     }
     function served(k){
       var o = S.orders[S.oi];
@@ -20434,6 +20519,7 @@ window.SyrupLogic = (function(){
       if(!api.spend(C.COST.undo)) return false;
       var h = S.history.pop();
       S.tiles.forEach(function(t, i){ t.gone = h.tiles[i]; }); S.tray = h.tray; S.orders = JSON.parse(h.orders); S.oi = h.oi;
+      if(h.cats){ S.cats = h.cats.slice(); S.catFx = []; }
       S.peak = h.peak; S.fly = []; S.pop = []; S.over = false; S.winT = -1; S.winWait = 0; inst.status = 'play'; inst.lose = null;
       sound('ui_whoosh', .4, 1.2, C.sfx.liftTone); api.refresh(); return true;
     }
@@ -20517,11 +20603,62 @@ window.SyrupLogic = (function(){
           c.moveTo(x + s*0.25, y + s*0.52); c.lineTo(x + s*0.45, y + s*0.72); c.lineTo(x + s*0.8, y + s*0.3); c.stroke(); c.restore(); }
       });
     }
+    /* ---------- (v132) the cooler, the star tag and the cat ---------- */
+    function drawItem(c, k, cx, cy, s, a){
+      var it = img(ITEMS[k]); if(!it || !it.width) return;
+      var iw = s, ih = iw*it.height/it.width; if(ih > s){ ih = s; iw = ih*it.width/it.height; }
+      c.save(); c.globalAlpha *= a; c.drawImage(it, cx - iw/2, cy - ih/2, iw, ih); c.restore();
+    }
+    function drawTag(c, x, y, s, seed){
+      var im = img('dp_startag'); if(!im || !im.width) return;
+      var g = 0.5 + 0.5*Math.sin(S.time*3 + seed);
+      c.save(); c.translate(x, y);
+      var gl = c.createRadialGradient(0, s*0.52, 0, 0, s*0.52, s*0.62); gl.addColorStop(0, 'rgba(255,214,90,' + (0.5 + 0.25*g).toFixed(3) + ')'); gl.addColorStop(1, 'rgba(255,214,90,0)');
+      c.fillStyle = gl; c.beginPath(); c.arc(0, s*0.52, s*0.62, 0, 6.283); c.fill();                       /* a warm glow so the white tag shows on a pale tile */
+      c.rotate(Math.sin(S.time*2.2 + seed)*0.14);
+      c.shadowColor = 'rgba(60,35,15,.45)'; c.shadowBlur = 3; c.shadowOffsetY = 2;
+      c.drawImage(im, -s*0.39, -s*0.06, s*0.78, s); c.restore();
+    }
+    function drawCoolers(c){
+      [1, 2].forEach(function(q){
+        if(!S.tiles.some(function(t){ return t.q === q; })) return;
+        var r = coolRect(q), im = img('dp_cooler'), left = coolLeft(q), k = C.clamp((S.intro - 0.25)/0.38, 0, 1);
+        c.save(); c.globalAlpha = Math.min(1, k*3); c.translate(0, (C.easeOutBack(k) - 1)*G.T*1.4);
+        if(im && im.width){ if(C.drawLit) C.drawLit(c, im, r.x + r.w/2, r.y + r.h/2, r.w, r.h, {lift:5, shade:0.8}); else c.drawImage(im, r.x, r.y, r.w, r.h); }
+        var gx = r.x + r.w*0.40, gy0 = r.y + r.h*0.14, gy1 = r.y + r.h*0.87, s = Math.min(G.T*0.6, (gy1 - gy0)/Math.max(3, left.length));
+        var slide = S.coolT[q] > 0 ? s*C.easeInOut(S.coolT[q]/0.22) : 0;
+        left.forEach(function(i, j){
+          var cy = gy1 - s*(j + 0.5) - slide, front = j === 0;
+          drawItem(c, S.tiles[i].k, gx, cy + (front && !S.over ? Math.sin(S.time*3)*1.2 : 0), s*(front ? 0.96 : 0.8), front ? 1 : 0.62);
+        });
+        c.fillStyle = 'rgba(222,242,252,.2)'; C.rrect(c, r.x + r.w*0.13, gy0 - r.h*0.03, r.w*0.55, gy1 - gy0 + r.h*0.06, r.w*0.06); c.fill();
+        if(left.length && S.hint === left[0]){ c.strokeStyle = '#ffd34d'; c.lineWidth = 3; c.globalAlpha = .6 + .4*Math.sin(S.time*6); C.rrect(c, r.x - 2, r.y - 2, r.w + 4, r.h + 4, 12); c.stroke(); }
+        c.restore();
+      });
+    }
+    function drawCat(c, x, y, sq, a){
+      var im = img('dp_cat'); if(!im || !im.width) return;
+      var w = G.T*0.86, h = w*385/608, br = 1 + 0.035*Math.sin(S.time*2.1);
+      c.save(); c.globalAlpha *= a; c.translate(x, y + h*0.5); c.scale(1 + sq*0.12, br*(1 - sq*0.18));
+      if(C.drawLit) C.drawLit(c, im, 0, -h*0.5, w, h, {lift:3, shade:0.75}); else c.drawImage(im, -w/2, -h, w, h);
+      c.restore();
+    }
+    function drawCats(c){
+      var a0 = C.clamp((S.intro - 0.8)/0.25, 0, 1);
+      S.cats.forEach(function(i){
+        if(a0 <= 0 || S.catFx.some(function(f){ return f.to === i; })) return;
+        var p = catAt(i); drawCat(c, p.x, p.y, 0, a0);
+      });
+      S.catFx.forEach(function(f){
+        var u = Math.min(1, f.t/f.T), e = C.easeInOut(u), x = f.x0 + (f.x1 - f.x0)*e, y = f.y0 + (f.y1 - f.y0)*e - Math.sin(u*Math.PI)*G.T*0.9;
+        drawCat(c, x, y, u > 0.85 ? (u - 0.85)/0.15 : 0, f.leave ? 1 - u*u : 1);
+      });
+    }
     function draw(c){
       // the pile: lower layers first; covered tiles a little darker
       var fr = free(), isFree = {};
       fr.forEach(function(i){ isFree[i] = 1; });
-      var order = S.tiles.map(function(t, i){ return i; }).filter(function(i){ return !S.tiles[i].gone; }).sort(function(a, b){
+      var order = S.tiles.map(function(t, i){ return i; }).filter(function(i){ return !S.tiles[i].gone && !S.tiles[i].q; }).sort(function(a, b){
         var A = S.tiles[a], B = S.tiles[b]; return A.l - B.l || A.y - B.y || A.x - B.x; });
       // sunlight dust drifting in front of the shelves
       S.motes.forEach(function(m){ var a = 0.18 + 0.16*Math.sin(S.time*1.3 + m.ph);
@@ -20531,8 +20668,10 @@ window.SyrupLogic = (function(){
         var k = C.clamp((S.intro - t.l*0.13 - (n % 9)*0.018)/0.38, 0, 1);              // the stock lands on the shelf at the start
         if(k < 1){ c.save(); c.globalAlpha = Math.min(1, k*3); drawTile(c, t.k, p.x + sh, p.y + (C.easeOutBack(k) - 1)*G.T*1.4, G.T, isFree[i] ? 0 : 0.38); c.restore(); return; }
         drawTile(c, t.k, p.x + sh, p.y, G.T, isFree[i] ? 0 : 0.38);
+        if(t.k === S.special && !S.starDone){ c.save(); if(!isFree[i]) c.globalAlpha = 0.8; drawTag(c, p.x + sh + G.T*0.8, p.y - G.T*0.1, G.T*0.56, i); c.restore(); }
         if(S.hint === i){ c.save(); c.strokeStyle = '#ffd34d'; c.lineWidth = 3; c.globalAlpha = .6 + .4*Math.sin(S.time*6); C.rrect(c, p.x - 3, p.y - 3, G.T + 6, G.T + 6, 12); c.stroke(); c.restore(); }
       });
+      drawCoolers(c); drawCats(c);
       // the basket and what is in it
       var tr = img('dp_tray');
       if(tr) c.drawImage(tr, G.tray.x, G.tray.y, G.tray.w, G.tray.h);
@@ -20569,6 +20708,8 @@ window.SyrupLogic = (function(){
       if(S.hintT > 0){ S.hintT -= dt; if(S.hintT <= 0) S.hint = -1; }
       S.intro += dt;
       S.motes.forEach(function(m){ m.x += m.vx*dt*3; m.y += m.vy*dt*3; if(m.y < 0.08){ m.y = 0.62; m.x = Math.random(); } if(m.x < 0) m.x += 1; if(m.x > 1) m.x -= 1; });
+      if(S.coolT[1] > 0) S.coolT[1] = Math.max(0, S.coolT[1] - dt); if(S.coolT[2] > 0) S.coolT[2] = Math.max(0, S.coolT[2] - dt);
+      for(var cf = S.catFx.length - 1; cf >= 0; cf--){ S.catFx[cf].t += dt; if(S.catFx[cf].t >= S.catFx[cf].T) S.catFx.splice(cf, 1); }
       if(S.cust.hop > 0) S.cust.hop -= dt;
       if(S.cust.enter > 0) S.cust.enter = Math.max(0, S.cust.enter - dt);
       for(var i = S.fly.length - 1; i >= 0; i--){ S.fly[i].t += dt; if(S.fly[i].t > 0.24){ S.fly.splice(i, 1); sound('basket', .55, 1.05, C.sfx.dropTone); } }
@@ -25325,7 +25466,7 @@ window.RestoreStory = {
     frames:['Frames', 'Cadres'], noFrame:['None', 'Aucun'], newFrame:['A new frame!', 'Un nouveau cadre!'], newFrameTxt:['The {n} frame, for travelling this far.', 'Le cadre {n}, pour avoir voyagé si loin.'], wearFrame:['Wear it', 'Le porter'],
     privRow:['Privacy', 'Confidentialité'], privSub:['What the game sends, and how to stop it', 'Ce que le jeu envoie, et comment l’arrêter'], privNum:['Your random number', 'Ton numéro au hasard'], privNone:['none yet', 'pas encore'],
     pickT:['Choose a travel friend', 'Choisis un ami de voyage'], pickTxt:['It comes along on some levels and cheers you on. More friends join as you travel.', 'Il t’accompagne dans certains niveaux et t’encourage. D’autres amis se joindront à toi en chemin.'],
-    pickBtn:['Choose a friend', 'Choisis un ami'], pickGo:['Travel with the {n}', 'Voyager avec {n}'], meet:['The {n} cheers you on. Tap it once for a hand!', '{N} t’encourage. Touche ton ami pour un coup de pouce!'], help:['The {n} gives you a hand!', '{N} te donne un coup de pouce!'],
+    pickBtn:['Choose a friend', 'Choisis un ami'], pickGo:['Travel with the {n}', 'Voyager avec {n}'], meet:['The {n} cheers you on. When it shows a ?, tap it for a hand!', '{N} t’encourage. Quand un ? apparaît, touche ton ami pour un coup de pouce!'], help:['The {n} gives you a hand!', '{N} te donne un coup de pouce!'],
     soonFriend:['New friend in {n}', 'Nouvel ami dans {n}'], soonNew:['Something new in {n}', 'Du nouveau dans {n}'], soonOne:['New friend next level', 'Nouvel ami au prochain niveau'], soonNewOne:['Something new next level', 'Du nouveau au prochain niveau'],
     m_snow:['Snowfall', 'Il neige'], m_flurry:['Blowing snow', 'Poudrerie'], m_leaves:['Falling leaves', 'Feuilles au vent'], m_rain:['Light rain', 'Petite pluie'],
     m_fog:['Misty morning', 'Matin brumeux'], m_petals:['Blossom time', 'Pétales au vent'], m_motes:['Sunny day', 'Grand soleil'], m_fire:['Firefly evening', 'Soirée de lucioles']
@@ -25574,15 +25715,27 @@ window.RestoreStory = {
      On some levels the player's friend walks in at the bottom right, waves, then settles down so only its head shows over the
      edge. It watches: it claps or cheers on a run of good moves, makes a small "oops" on a wrong one, scratches its chin when
      nothing has happened for a while, cheers on a win and runs off. It never talks, never covers a tap (touches pass through it)
-     and never moves while nothing is happening. One strip of ten poses per friend: assets/ui/pal_<id>.webp. */
+     and never moves while nothing is happening. One strip of ten poses per friend: assets/ui/pal_<id>.webp.
+     (v132) Don: on a snowplow level the friend was in the way of steering at the bottom of the board. Three changes:
+     1. it takes a tap only while it offers help (a "?" over its head, after the player has stopped for a while); at every
+        other moment the whole corner belongs to the game;
+     2. a touch or a drag that comes into its corner makes it duck out of sight for a few seconds;
+     3. it also ducks while the piece the player is steering (the plow) is in its corner. */
   var POSE = {stand:0, wave:1, cheer:2, clap:3, oops:4, think:5, walk1:6, walk2:7, run1:8, run2:9};
-  var pal = {box:null, mv:null, el:null, id:'', on:false, pose:'stand', up:false, busy:0, timers:[], iv:0, last:0, touch:0, mused:false};
+  var pal = {box:null, mv:null, el:null, id:'', on:false, pose:'stand', up:false, busy:0, timers:[], iv:0, last:0, touch:0, mused:false, cls:'off now', ask:false, askT:0, ducked:false, duck:0};
   function palClear(){ pal.timers.forEach(clearTimeout); pal.timers = []; if(pal.iv){ clearInterval(pal.iv); pal.iv = 0; } }
   function palLater(fn, ms){ pal.timers.push(setTimeout(fn, ms)); }
   function palPose(p){ pal.pose = p; if(pal.el) pal.el.style.backgroundPosition = (POSE[p]*100/9) + '% 0'; }
-  function palSet(cls){ if(pal.box) pal.box.className = 'fr-pal ' + cls; pal.up = /\bup\b/.test(cls); }
+  function palSet(cls){ pal.cls = cls; if(pal.box) pal.box.className = 'fr-pal ' + cls + (pal.ask ? ' ask' : ''); pal.up = /\bup\b/.test(cls); }
+  function palZone(x, y){ if(!pal.box) return false; var r = pal.box.getBoundingClientRect(); return r.width > 0 && x >= r.left - 18 && y >= r.top - 14; }
+  function palAsk(on){ pal.ask = !!on; pal.askT = on ? performance.now() + 7000 : 0; palSet(pal.cls); }
+  function palDuck(ms){
+    if(!pal.on || !pal.box || !api.playing()) return;
+    pal.duck = Math.max(pal.duck, performance.now() + ms);
+    if(!pal.ducked){ pal.ducked = true; pal.busy = 0; pal.ask = false; pal.askT = 0; palPose('stand'); palSet('off'); }
+  }
   function palHide(now){
-    palClear(); pal.on = false; pal.busy = 0;
+    palClear(); pal.on = false; pal.busy = 0; pal.ask = false; pal.askT = 0; pal.ducked = false; pal.duck = 0;
     if(pal.box){ palSet(now ? 'off now' : 'off'); }
   }
   function palCome(delay){
@@ -25590,7 +25743,14 @@ window.RestoreStory = {
     var id = face() || AV[avCount() - 1];
     if(!pal.box){
       pal.box = document.createElement('div'); pal.box.className = 'fr-pal off now'; pal.box.setAttribute('aria-hidden', 'true');
-      pal.box.innerHTML = '<span><i></i></span><b class="hit"></b>'; st.appendChild(pal.box); pal.mv = pal.box.firstChild; pal.el = pal.mv.firstChild;
+      pal.box.innerHTML = '<span><i></i></span><u class="q">?</u><b class="hit"></b>'; st.appendChild(pal.box); pal.mv = pal.box.firstChild; pal.el = pal.mv.firstChild;
+      /* (v132) a touch or a drag into the friend's corner: it ducks; any touch elsewhere ends its offer of help */
+      st.addEventListener('pointerdown', function(e){
+        if(!pal.on || e.target === pal.box.lastChild) return;
+        if(pal.ask) palAsk(false);
+        if(palZone(e.clientX, e.clientY)) palDuck(7000);
+      }, true);
+      st.addEventListener('pointermove', function(e){ if(pal.on && !pal.ducked && (e.buttons || e.pressure > 0) && palZone(e.clientX, e.clientY)) palDuck(7000); }, true);
       pal.box.lastChild.addEventListener('pointerdown', function(e){ e.preventDefault(); e.stopPropagation(); palHelp(); });      // (v121) it is a friend: a tap on it and it helps, once a level
     }
     if(pal.id !== id){ pal.id = id; pal.el.style.backgroundImage = 'url(' + ui('pal_' + id) + ')'; }
@@ -25598,7 +25758,7 @@ window.RestoreStory = {
     palLater(function come(){
       if(!cur || api.screen() !== 'game') return;
       if(api.busy && api.busy()){ palLater(come, 600); return; }               // a card is open (something new is being explained): it waits outside
-      pal.on = true; pal.touch = performance.now(); pal.mused = false;
+      pal.on = true; pal.touch = performance.now(); pal.mused = false; pal.ask = false; pal.askT = 0; pal.ducked = false; pal.duck = 0;
       if(calm()){ palPose('stand'); palSet('peek'); palWatch(); return; }
       var k = 0; palPose('walk1'); palSet('in');                                 // walks in from the right (mirrored: the strip faces right)
       void pal.box.offsetWidth; palSet('in go');
@@ -25611,11 +25771,18 @@ window.RestoreStory = {
     if(pal.iv) clearInterval(pal.iv);
     pal.iv = setInterval(function(){
       if(!pal.on || api.screen() !== 'game'){ palHide(true); return; }
-      if(!pal.mused && !pal.busy && api.playing() && performance.now() - pal.touch > 14000){ pal.mused = true; palReact('think', 2600); }
-    }, 1000);
+      var now = performance.now(), f = api.focus ? api.focus() : null;
+      if(f && palZone(f.x, f.y)) palDuck(2500);                                    /* the piece being steered is in its corner */
+      if(pal.ducked){ if(now > pal.duck && api.playing()){ pal.ducked = false; palPose('stand'); palSet('peek'); } return; }
+      if(pal.ask && now > pal.askT) palAsk(false);
+      if(!pal.mused && !pal.busy && api.playing() && now - pal.touch > 14000){
+        pal.mused = true; palReact('think', 2600);
+        if(cur && !cur.helped && api.freeHelp) palAsk(true);                       /* it offers its help: now, and only now, it can be tapped */
+      }
+    }, 300);
   }
   function palReact(pose, ms, hop){
-    if(!pal.on || !pal.box || api.screen() !== 'game') return;
+    if(!pal.on || !pal.box || api.screen() !== 'game' || pal.ducked) return;
     var now = performance.now();
     if(pose === 'oops'){ if(now - (pal.lastOops || 0) < 3500) return; pal.lastOops = now; }   // not at every slip
     if(pal.busy && now < pal.busy && pose !== 'cheer') return;                   // one thing at a time; a cheer may cut in
@@ -25626,6 +25793,7 @@ window.RestoreStory = {
   /* a tap on the friend: once a level it uses the level's helper for the player, free (a hint where the game has one) */
   function palHelp(){
     if(!pal.on || !cur || !api.playing()) return;
+    palAsk(false);
     if(cur.helped || !api.freeHelp){ palReact('think', 1300); if(C.haptic) C.haptic(6); return; }
     if(!api.freeHelp()){ palReact('think', 1300); return; }
     cur.helped = true; pal.busy = 0; palReact('wave', 1700);
@@ -25634,7 +25802,7 @@ window.RestoreStory = {
   }
   function palLeave(){                                                           // the level is won: a cheer, then it runs off to the right
     if(!pal.on) return;
-    palClear(); pal.busy = 0;
+    palClear(); pal.busy = 0; pal.ask = false; pal.askT = 0; pal.ducked = false; pal.duck = 0;
     if(calm()){ palPose('cheer'); palSet('peek'); pal.on = false; return; }
     palPose('cheer'); palSet('up hop');
     palLater(function(){ var k = 0; palPose('run1'); palSet('up out'); pal.iv = setInterval(function(){ palPose(++k % 2 ? 'run2' : 'run1'); }, 110); }, 1300);
@@ -25797,7 +25965,7 @@ window.RestoreStory = {
   window.Fresh = {
     init:function(a){ api = a; if(C.save.pal === undefined) C.save.pal = true;
       document.addEventListener('pointerdown', function(e){ pal.touch = performance.now(); pal.mused = false; if(cur && !cur.live && api.screen() === 'game' && e.target && e.target.closest && e.target.closest('#stage, #bar')) cur.live = true; }, true); },
-    praise:function(m){ if(m >= 5) palReact('cheer', 1500, true); else palReact('clap', 1300); }, __pal:function(){ return {on:pal.on, id:pal.id, pose:pal.pose, up:pal.up, busy:pal.busy}; }, palReact:function(p, ms, hop){ palReact(p, ms, hop); }, palHelp:function(){ palHelp(); }, plan:plan, levelStart:levelStart, levelWin:levelWin, levelEnd:levelEnd, miss:miss, used:used, mark:mark,
+    praise:function(m){ if(m >= 5) palReact('cheer', 1500, true); else palReact('clap', 1300); }, __pal:function(){ return {on:pal.on, id:pal.id, pose:pal.pose, up:pal.up, busy:pal.busy, ask:pal.ask, ducked:pal.ducked, cls:pal.cls}; }, __palIdle:function(){ pal.touch = performance.now() - 15000; pal.mused = false; pal.busy = 0; }, palReact:function(p, ms, hop){ palReact(p, ms, hop); }, palHelp:function(){ palHelp(); }, plan:plan, levelStart:levelStart, levelWin:levelWin, levelEnd:levelEnd, miss:miss, used:used, mark:mark,
     face:face, faceSrc:function(){ var f = face(); return f ? ui('av_' + f) : ''; }, album:album, avatarNew:avatarNew, count:avCount, total:AV.length, list:AV, name:avName,
     drawStop:drawStop, drawSoon:drawSoon, drawPill:drawPill, soon:soon, sub:function(){ return T('friendsSub').replace('{a}', avCount()).replace('{b}', AV.length); }, title:function(){ return T('friends'); },
     firstFriend:firstFriend, frameNew:frameNew, frame:frame, frames:FRAMES, frCount:frCount, avatar:avatar, drawPin:drawPin, privacy:privacy, privRow:function(){ return [T('privRow'), T('privSub')]; }, __cur:function(){ return cur; }, __wx:function(){ return {kind:wx.kind, gold:wx.gold, n:wx.parts.length, on:!!wx.raf}; }
@@ -26054,7 +26222,7 @@ window.RestoreStory = {
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 131;
+  var APP_VERSION = 132;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -30892,6 +31060,8 @@ window.RestoreStory = {
     free:function(){ leaveHome(startEndless); }, homeRefresh:function(){ updateRunTile(); }});
   if(window.Fresh) window.Fresh.init({open:openOverlay, close:closeOverlay, addCoins:addCoins, toast:toast, fxLayer:fxLayer, refresh:function(){ refresh(); },
     screen:function(){ return screen; }, busy:function(){ return !ov.hidden; },
+    /* (v132) where the piece the player is steering is on the screen (a game says so with inst.focus), so the friend can keep out of its way */
+    focus:function(){ var p = game && game.focus ? game.focus() : null; if(!p || !G || !G.W) return null; var r = cv.getBoundingClientRect(), k = r.width/G.W; return {x:r.left + p.x*k, y:r.top + p.y*k}; },
     freeHelp:function(){ return freeHelp(['hint', 'zoom', 'spare', 'shuffle', 'slowmo', 'allstop']); }, /* the friend's gift: the level's helper, used once, free */ playing:function(){ return screen === 'game' && !!game && game.status === 'play' && !game.isEndless && !game.isDaily; },
     gameFor:gameFor, levelNum:levelNumFor, isFinale:isFinale, newAt:newAt, colour:function(){ return C.AVATARS[C.save.avatar] || C.AVATARS[0]; }, statsLabel:function(){ return [C.t('tabGame'), C.t('statsRow')]; }, place:function(s){ return Places.forStop(s); }, initial:function(){ return initial(C.save.name); },
     homeRefresh:function(){ if(!homeEl.hidden) showHome(); }, confetti:function(){ if(reduceMotion) return; var d = document.createElement('div'); d.innerHTML = confettiHTML(); while(d.firstChild) ov.appendChild(d.firstChild); }});

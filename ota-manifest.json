@@ -1,7 +1,7 @@
 {
- "version": 131,
+ "version": 132,
  "api": 1,
- "built": "2026-12-24T13:18:47.896Z",
+ "built": "2026-12-24T14:34:15.472Z",
  "files": {
   "assets/app/icon-180.png": {
    "sha": "f6a827ef984846211779d3b11b05749a52f2718bdef8fedd8ba50cf3f2464e55",
@@ -1799,6 +1799,10 @@
    "sha": "d776b13c2e01f4dd1e772407e1475f8ead134c53def7d70e56a65caac30f0401",
    "size": 12228
   },
+  "assets/ui/dp_bagelbag.webp": {
+   "sha": "56f3c1b2bf3f3b2975acf18d2c1861b151c9897b2bd2d33d15c8572ffad7cf71",
+   "size": 12288
+  },
   "assets/ui/dp_bananas.webp": {
    "sha": "579610433ee1684ff7dd665a37d8ee875aba35347fc1f8f1357d90ee93d4bacf",
    "size": 9836
@@ -1871,6 +1875,14 @@
    "sha": "8d2825c6a3d3777ef6facb03da943ef051760e09e8eaab22063d3275bd4b5dae",
    "size": 7534
   },
+  "assets/ui/dp_carrots.webp": {
+   "sha": "a34110b90ceb93dda06d770acf6acca88217ea8ae72649150783a4a43815eca7",
+   "size": 18220
+  },
+  "assets/ui/dp_cat.webp": {
+   "sha": "1d74a176d3ec46d6a1b48fb6300c065c9ec10b90fee71073e4e7a8d52d1621a0",
+   "size": 25564
+  },
   "assets/ui/dp_catfood.webp": {
    "sha": "319dbb2decf27596446be703039474f692b8c7ceceef62a33626b6a484c7a2f8",
    "size": 10918
@@ -1882,6 +1894,10 @@
   "assets/ui/dp_cheese.webp": {
    "sha": "dec8cd9864ab7cd366e49769ae840d1cdc13985c58e557e207cfba23d66e04dd",
    "size": 9404
+  },
+  "assets/ui/dp_chips.webp": {
+   "sha": "93c0a19c52abf570ced25310e06985bf61a179b0b09564b71c35cc92a82e7431",
+   "size": 11722
   },
   "assets/ui/dp_cocoa.webp": {
    "sha": "a0901b746e7380b4ed1c59fb51613a33f6a2db684c646ae61f9ec2f72e879cbe",
@@ -1895,6 +1911,10 @@
    "sha": "269bf782d78918e5ca4205470c519e41d528aed5c0302dac8027009fb2730421",
    "size": 17034
   },
+  "assets/ui/dp_cooler.webp": {
+   "sha": "37c396a3c4dc3dac1011c7f6207fdee9c8ebd8dc069758657a48fc672e1bdbab",
+   "size": 17782
+  },
   "assets/ui/dp_curds.webp": {
    "sha": "1e56aa1a71992bc6754532cc3a191851354cbbe2ef20fc72d947211b85e8bb18",
    "size": 12500
@@ -1906,6 +1926,10 @@
   "assets/ui/dp_eggs.webp": {
    "sha": "1bb9cf135325d4a415195891f2d7b702abef916d2aed93ad31c051bb3978be08",
    "size": 12582
+  },
+  "assets/ui/dp_firewood.webp": {
+   "sha": "09d978f0e7868e9b383e63e11dbba3185f28f8c557314c65c830111f56f0c951",
+   "size": 17528
   },
   "assets/ui/dp_flowers.webp": {
    "sha": "473cef0aa39e6f65fea7377f30db09964e52de3b8b3d38ab00415e21f4cf35e1",
@@ -1934,6 +1958,14 @@
   "assets/ui/dp_lemonade.webp": {
    "sha": "3d0625d2afe4a398db83d5ab85c8a080d0c6f2ada662561f3f159a85a23ccd6d",
    "size": 8494
+  },
+  "assets/ui/dp_maplecandy.webp": {
+   "sha": "2ebf2da035d9c169c1446b8b9ba92acc792cbbcc010ecffda05e6dabca413388",
+   "size": 15560
+  },
+  "assets/ui/dp_meatpie.webp": {
+   "sha": "30bb8c22d02cf78c7faf8a2b482ca98b5c59ae8709ff9a37a69e63d9adf12a16",
+   "size": 14594
   },
   "assets/ui/dp_milk.webp": {
    "sha": "88ef29d04e1bb930915e85657a023e24a2d3e813229ef9c19836e611f752a278",
@@ -1971,6 +2003,10 @@
    "sha": "9c8261a107c0b4ca4e381dbe406ea33e1f07f6f401b128da5960e692e8f80b61",
    "size": 9592
   },
+  "assets/ui/dp_shovel.webp": {
+   "sha": "d40d6404f26f1ef33dc7bf3f5a819ba4e4ec5e718ebddc7bfe39802672b0b077",
+   "size": 10552
+  },
   "assets/ui/dp_soup.webp": {
    "sha": "b488b0cb1998a288727b5f137bf8616bceb1b8c5a11160e3ecea01663b818e78",
    "size": 10152
@@ -1978,6 +2014,18 @@
   "assets/ui/dp_sponge.webp": {
    "sha": "6bbfff128b40cdb540528450f78e7d4b9aeb48c5d48bca86b0c9a06c17e997ca",
    "size": 13442
+  },
+  "assets/ui/dp_sprucebeer.webp": {
+   "sha": "660011e8149d525f0463589fb75073021a31e17b66bd521816a41b1e672dd793",
+   "size": 7052
+  },
+  "assets/ui/dp_startag.webp": {
+   "sha": "1e0af03cd7bf2a6dafad83c8d95470d38f11df26212e563a7e924ab191cb89be",
+   "size": 10184
+  },
+  "assets/ui/dp_sugarpie.webp": {
+   "sha": "3dcca58e2bd78a3eb5f8a2967a020d1a063f9b3696387beeed3684f8762ee144",
+   "size": 18662
   },
   "assets/ui/dp_sunglasses.webp": {
    "sha": "0e997ea2d8ad0c8082d9f58ee02ee81d13bae4202d81d90f91b2bd2015a11a43",
@@ -5564,8 +5612,8 @@
    "size": 52548
   },
   "index.html": {
-   "sha": "fce1c3c229f71503a9011c2fe1bdb086166e7a4f6682ba4fe4180710f733150b",
-   "size": 2156513
+   "sha": "86f92caa5a47071f9f06dd6f12247357decd8892078e20146e9722036b68a0db",
+   "size": 2172125
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
