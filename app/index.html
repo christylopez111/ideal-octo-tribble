@@ -2075,11 +2075,13 @@ html{ background:var(--grain), var(--clay-band); }
 @media (max-height:720px){ .rs-strip{ display:none; } }
 .rs-chips{ display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px; margin:0 0 8px; }
 .rs-chips .rs-have{ margin:0 4px 0 0; }
+.rs-have i{ font-style:normal; }
+@media (max-width:380px){ .rs-have i{ display:none; } .rs-chips{ gap:5px; } }
 .rs-chipb{ position:relative; border:0; padding:5px 11px 6px; border-radius:14px; background:#fff3d6; color:#7a5a16; font:700 11px/1 "Poppins Text",sans-serif; box-shadow:0 2px 0 #e2c88c, 0 0 0 1px rgba(160,120,40,.18) inset; }
 .rs-chipb b{ position:absolute; top:-3px; right:-3px; width:9px; height:9px; border-radius:50%; background:#ef6a4a; box-shadow:0 0 0 2px #fff; }
 .rs-th.done{ cursor:pointer; }
 .rs-th.full{ outline:2px solid #e9b83a; outline-offset:1px; }
-.rs-big.keep{ width:150px; height:150px; border-radius:24px; background-size:74% auto; background-position:center; background-color:#fff6e0; }
+.rs-big.keep{ width:150px; height:150px; border-radius:24px; box-sizing:border-box; padding:22px; background-size:contain; background-origin:content-box; background-position:center; background-color:#fff6e0; }
 /* (v116) small life on the Restore screens: the keeper breathes, the bubble and the choices pop in, a keepsake rocks and shines */
 @keyframes rsBob{ 0%,100%{ transform:translateY(0) rotate(-1.5deg); } 50%{ transform:translateY(-1.5px) rotate(1.5deg); } }
 @keyframes rsPopIn{ from{ transform:scale(.6); opacity:0; } to{ transform:none; opacity:1; } }
@@ -2185,13 +2187,18 @@ html{ background:var(--grain), var(--clay-band); }
 /* (v131) twenty-two keepsakes: five to a row, tiles that shrink with the card, and the pop-in goes on to the last one */
 .ks-grid.many{ grid-template-columns:repeat(5, minmax(0, 1fr)); gap:6px 3px; }
 .ks-grid.many .ks{ min-width:0; }
-.ks-grid.many .ks i{ width:min(46px, 100%); height:auto; aspect-ratio:1; border-radius:14px; }
+.ks-grid.many .ks i{ width:min(46px, 100%); height:auto; aspect-ratio:1; border-radius:14px; padding:8px; }
 .ks-grid.many .ks small{ font-size:8px; min-height:18px; max-width:100%; overflow-wrap:anywhere; }
+/* (v137) On narrow phones a long French name (ACCORDÉON) was cut in the middle of the word: smaller letters there. */
+@media (max-width:380px){ .ks-grid.many .ks small{ font-size:7px; letter-spacing:0; } }
+@media (max-width:330px){ .ks-grid.many .ks small{ font-size:6.4px; } }
 .ks:nth-child(17){ animation-delay:676ms; } .ks:nth-child(18){ animation-delay:714ms; } .ks:nth-child(19){ animation-delay:752ms; } .ks:nth-child(20){ animation-delay:790ms; } .ks:nth-child(21){ animation-delay:828ms; } .ks:nth-child(22){ animation-delay:866ms; }
-@media (max-height:720px){ .ks-grid.many{ gap:4px 3px; margin:4px 0 8px; } .ks-grid.many .ks i{ width:min(40px, 100%); border-radius:12px; } .ks-grid.many .ks small{ min-height:16px; } }
-@media (max-height:600px){ .ks-grid.many .ks i{ width:min(34px, 100%); border-radius:10px; } .ks-grid.many .ks small{ font-size:7px; line-height:1.1; min-height:15px; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; } }
+@media (max-height:720px){ .ks-grid.many{ gap:4px 3px; margin:4px 0 8px; } .ks-grid.many .ks i{ width:min(40px, 100%); border-radius:12px; padding:7px; } .ks-grid.many .ks small{ min-height:16px; } }
+@media (max-height:600px){ .ks-grid.many .ks i{ width:min(34px, 100%); border-radius:10px; padding:6px; } .ks-grid.many .ks small{ font-size:7px; line-height:1.1; min-height:15px; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; } }
 .ks{ display:flex; flex-direction:column; align-items:center; gap:2px; }
-.ks i{ width:54px; height:54px; border-radius:16px; background:#f2e6cf center/72% auto no-repeat; filter:brightness(0) opacity(.16); }
+/* (v137) Every keepsake sits inside the same padded square, whatever its shape: a tall one (a bell, the lantern, the microphone) used to be drawn
+   by its width and came out far bigger than the wide ones. */
+.ks i{ width:54px; height:54px; border-radius:16px; box-sizing:border-box; padding:9px; background:#f2e6cf center/contain no-repeat; background-origin:content-box; filter:brightness(0) opacity(.16); }
 .ks.got i{ filter:none; background-color:#fff6e0; box-shadow:0 2px 0 #e2c88c; }
 .ks small{ font:600 9.5px/1.15 "Poppins Text",sans-serif; color:#7a6a8a; text-align:center; min-height:22px; }
 
@@ -4130,7 +4137,7 @@ window.Core = (function(){
       play:'Start', continueBtn:'Continue', home:'Home', postcards:'postcards', stopsDone:'stops', next:'Next level', retry:'Try again', done:'Done',
       level:'Level', hard:'Hard level', left:'left', moves:'moves', best:'Best',
       gameBus:'Bus rush', gameSigns:'Sign poles', gameTraffic:'Downtown rush', gameFind:'Spot the change',
-      allStop:'All stop', credits:'Cone model and sounds: Kenney (kenney.nl), CC0. Fonts: Fredoka (Milena Brandão) and Poppins (Indian Type Foundry), SIL Open Font License', zoomBtn:'Loupe', seasonLbl:'Season', seasonAuto:'Auto', gfxLbl:'Graphics', gfxAuto:'Auto', gfxBest:'Best', gfxGood:'Good', gfxFast:'Fast', through:'through', crashTitle:'Crash!', crashSub:'Three crashes ends the run. Brake earlier next time.',
+      allStop:'All stop', credits:'Cone model and sounds: Kenney (kenney.nl), CC0. Fonts: Fredoka (Milena Brandão) and Poppins (Indian Type Foundry), SIL Open Font License', zoomBtn:'Loupe', seasonLbl:'Season', seasonAuto:'Auto', gfxLbl:'Graphics', gfxAuto:'Auto', gfxBest:'Best', gfxGood:'Good', gfxFast:'Fast', through:'through', crashTitle:'Crash!', crashSub:'Three crashes end the run. Brake earlier next time.',
       tooLate:'Too late, it is already in the box', jxHonk:'Beep! It goes', stuckTraffic:'Traffic is waiting. Tap the car with the stop sign to let it go.', tutTraffic:'The lights are out! When a car flashes red, tap it to STOP it before it crashes. When it turns green, tap it again to let it GO.',
       pts:'pts', needPts:'Not enough points', needPtsSub:'You scored {s}. You need {n} to move on: keep them moving and avoid bumps.',
       tutFind:'The two photos are not quite the same. Tap each change, on either photo, before the clock runs out.', found:'found', missTitle:'Out of taps',
@@ -4145,8 +4152,8 @@ window.Core = (function(){
       stuckSigns:'No moves left', stuckSignsSub:'Every pole is full and nothing matches. Undo a move or restart.',
       full:'All stops are full', notEnough:'Not enough coins', noMoves:'No move from there',
       towHint:'Tap any vehicle to tow it to a free stop',
-      extraStop:'Open a 5th stop', adStop:'Watch an ad for a 5th stop',
-      adTitle:'Ad placeholder', adBody:'A rewarded video would play here in the app. In this prototype it’s free.',
+      extraStop:'Open a 5th stop', adStop:'A free 5th stop',
+      adTitle:'A gift from Ti-Cône!',
       stopOpened:'5th stop open', frozen:'Frozen! Tap again',
       tutBus1:'Tap a vehicle. It drives the way its arrow points.',
       tutBus2:'Commuters board the vehicle that matches their tuque.',
@@ -4174,7 +4181,7 @@ window.Core = (function(){
       introPlow:'Swipe to drive the snowplow. It slides until a snowbank stops it, clearing everything it passes. Clear every street in as few moves as you can.',
       twWork:'Construction season', twWorkTxt:'Road work blocks part of the lot. The number on the sign shows how many vehicles must leave before the crew packs up.',
       twMystery:'Snowed-in signs', twMysteryTxt:'Some signs are buried under snow. You only see them once they reach the top of their pole.',
-      twAmb:'Ambulance!', twAmbTxt:'Let ambulances through without braking them and earn a big siren bonus.',
+      twAmb:'Ambulance!', twAmbTxt:'Let ambulances through without stopping them and earn a big siren bonus.',
       twStations:'Stations', twStationsTxt:'Small stations sit on the map. Each one must be served by the line of its colour on the way.',
       finale:'Finale', finaleTxt:'The last stop of the district. A tougher level, double the reward, and the postcard at the end.',
       newTag:'New!', letsGo:'Let’s go!', roadOpen:'Road open!', workLeft:'Road work: {n} more to go', sirenBonus:'Siren bonus!',
@@ -4192,7 +4199,7 @@ window.Core = (function(){
       remindBlocked:'Turned off for Détour! in your phone’s settings', remindAskT:'A reminder tomorrow?',
       remindAsk:'Want a little note when tomorrow’s gift is ready? Only on days you have not played. You can turn it off in Settings.',
       remindYes:'Yes, remind me', remindNo:'No thanks', remindOnToast:'Reminder on. See you tomorrow!', remindChan:'Daily reminders',
-      remind1:'Your daily gift is ready. Come and open it!', remind2:'A new daily métro puzzle is waiting for you.', remind3:'Ti⁠-⁠Cône kept a gift for you. Tap to collect it!',
+      remind1:'Your daily gift is ready. Come and open it!', remind2:'A new daily Métro puzzle is waiting for you.', remind3:'Ti⁠-⁠Cône kept a gift for you. Tap to collect it!',
       dailyGift:'Daily gift', dailyGiftSub:'Come back every day: each day in a row pays more, and day 7 is a chest.',
       dayN:'Day {n}', collect:'Collect', dailyBack:'Come back tomorrow for {x}.', aChest:'a chest', coinsWord:'coins', tomorrow:'Tomorrow',
       garage:'Garage', slot_helmet:'Helmet', slot_shirt:'Shirt', slot_frame:'Bike', wearing:'Selected', wear:'Use',
@@ -4216,7 +4223,7 @@ window.Core = (function(){
       gameRink:'Park rink', wonRink:'Rink packed away!',
       introRink:'Spring is here, so the rink comes down! Tap a bolt that no board covers. It goes into the crate with the same shape, and a crate holds three. No crate for it? It waits in the tray, which holds five. A board falls when its last bolt is out.',
       htRink:'Tap a bolt that no board covers. It goes into the crate with the same shape. With no crate for it, it waits in the tray (five spaces). A board falls when its last bolt is out.',
-      sgNew:'A new sign on the poles today:', coRink:'Tap this bolt', dpCatTip:'The shop cat is napping on an item. Tap the cat and it moves.', dpCoolTip:'The cooler gives one item at a time, the bottom one first. Tap the cooler.', dpStarTip:'The special of the day wears a star. Pack all three for a tip!', rkRustTip:'A rusty bolt: the first tap breaks the rust, the second takes the bolt.', rkIceTip:'An iced bolt: the spring sun melts it in a few seconds once nothing covers it.', stuckRink:'The tray is full', stuckRinkSub:'No crate wants this bolt and the tray has no room. Undo a tap or restart.',
+      sgNew:'A new sign on the poles today:', sgTagTip:'New: a small plate over a pole shows which sign must finish there.', sgChainTip:'New: a bolted sign never leaves its pole. Stack its own kind on it.', sgChainSaid:'This sign is bolted to its pole. It cannot be moved.', sgTagWrong:'A full set, but on the wrong pole. Look at the small plates.', coRink:'Tap this bolt', dpCatTip:'The shop cat is napping on an item. Tap the cat and it moves.', dpCoolTip:'The cooler gives one item at a time, the bottom one first. Tap the cooler.', dpStarTip:'The special of the day wears a star. Pack all three for a tip!', rkRustTip:'A rusty bolt: the first tap breaks the rust, the second takes the bolt.', rkIceTip:'An iced bolt: the spring sun melts it in a few seconds once nothing covers it.', stuckRink:'The tray is full', stuckRinkSub:'No crate wants this bolt and the tray has no room. Undo a tap or restart.',
       rkLeft:'bolts left', rkFound:'Found!',
       gameBagel:'Bagel bakery', wonBagel:'Everyone is fed!',
       introBagel:'Montréal bagels are rolled by hand, boiled in honey water, rolled in seeds and baked in a wood oven. Tap the dough to roll a bagel. Tap it to boil it. Drag it onto the seeds the customer wants. Tap it when it is golden to serve. Don’t let it burn!',
@@ -4245,7 +4252,7 @@ window.Core = (function(){
       runHat:'Gold helmet!', runMagnet:'Magnet!', hatBtn:'Helmet', magnetBtn:'Magnet',
       trick360:'360!', trickTable:'Tabletop!', trickNoHands:'No hands!', trickSuperman:'Superman!', trickFlip:'Backflip!', trickWhip:'Tailwhip!',
       runOuch:'Ouch!', runOuchSub:'Out of hearts! Jump the low barriers, skid under the signs and change lanes for cars.',
-      revive:'Keep riding', adRevive:'Watch an ad to keep riding',
+      revive:'Keep riding', adRevive:'Keep riding, on the house',
       endless:'Sugar shack', endlessShort:'Maple', runBestLbl:'Best {d} m', runNoBest:'Ride!',
       runOver:'Ride over', runOverSub:'You rode {d} m and grabbed {c} coins. Best: {b} m.', runNewBest:'New best: {d} m! You grabbed {c} coins.',
       runNice:'Nice!', lessonN:'Lesson {n} of 3', rsRidden:'ridden', rsCoins:'coins', rsTricks:'tricks',
@@ -4265,7 +4272,7 @@ window.Core = (function(){
       calm:'Reduce motion', calmSub:'No confetti, bouncing or moving home screen',
       palRow:'Friend in the corner', palSub:'Your friend watches some levels and cheers you on',
       symbolsSub:'Adds a shape to every colour, for colour blindness',
-      howTo:'How to play', howToSub:'The seven games, in a few words',
+      howTo:'How to play', howToSub:'Every game, in a few words',
       film:'Watch the opening film', filmSub:'Montréal’s best food, in clay',
       kpReady:'We can build!', kpNeed:'{n} ★ to go', classRow:'School', classSub:'Your grades, classes and stars', taleRow:'The story', taleSub:'How Ti‑Cône came to reopen Montréal', album:'Taste of Montréal', albumSub:'The dishes you have earned, one per chapter',
       dishNew:'A new dish for your album!', dishChapter:'Finish chapter {n} to taste it', dishGo:'Yum, continue', albumDone:'Done',
@@ -4303,11 +4310,11 @@ window.Core = (function(){
       play:'Jouer', continueBtn:'Continuer', home:'Accueil', postcards:'cartes', stopsDone:'arrêts', next:'Niveau suivant', retry:'Réessayer', done:'Terminé',
       level:'Niveau', hard:'Niveau difficile', left:'restants', moves:'coups', best:'Record',
       gameBus:'Rush des bus', gameSigns:'Poteaux de panneaux', gameTraffic:'Rush du centre-ville', gameFind:'Trouve le changement',
-      allStop:'Arrêt général', credits:'Modèle de cône et sons : Kenney (kenney.nl), CC0. Polices : Fredoka (Milena Brandão) et Poppins (Indian Type Foundry), licence SIL Open Font License', zoomBtn:'Loupe', seasonLbl:'Saison', seasonAuto:'Auto', gfxLbl:'Graphismes', gfxAuto:'Auto', gfxBest:'Max', gfxGood:'Bon', gfxFast:'Rapide', through:'passés', crashTitle:'Collision!', crashSub:'Trois collisions et c\'est fini. Freine plus tôt.',
+      allStop:'Arrêt général', credits:'Modèle de cône et sons : Kenney (kenney.nl), CC0. Polices : Fredoka (Milena Brandão) et Poppins (Indian Type Foundry), licence SIL Open Font License', zoomBtn:'Loupe', seasonLbl:'Saison', seasonAuto:'Auto', gfxLbl:'Graphismes', gfxAuto:'Auto', gfxBest:'Max', gfxGood:'Bon', gfxFast:'Rapide', through:'passés', crashTitle:'Collision!', crashSub:'Trois collisions et c’est fini. Freine plus tôt.',
       tooLate:'Trop tard, il est déjà engagé', jxHonk:'Tut! Elle repart', stuckTraffic:'La circulation attend. Touche l’auto avec le panneau d’arrêt pour la laisser passer.', tutTraffic:'Les feux sont en panne! Quand une auto clignote en rouge, touche-la pour l’ARRÊTER avant l’accident. Quand elle devient verte, touche-la encore pour la laisser PARTIR.',
-      pts:'pts', needPts:'Pas assez de points', needPtsSub:'Tu as {s} points. Il en faut {n} pour avancer: garde le trafic en mouvement et évite les accrochages.',
-      tutFind:'Les deux photos ne sont pas tout à fait pareilles. Touche chaque changement, sur l’une ou l’autre, avant la fin du temps.', found:'trouvées', missTitle:'Plus d\'essais',
-      missSub:'Regarde mieux: compare les deux scènes morceau par morceau.', nothingThere:'Rien ici',
+      pts:'pts', needPts:'Pas assez de points', needPtsSub:'Tu as {s} points. Il en faut {n} pour avancer : garde le trafic en mouvement et évite les accrochages.',
+      tutFind:'Les deux photos ne sont pas tout à fait pareilles. Touche chaque changement, sur l’une ou l’autre, avant la fin du temps.', found:'trouvées', missTitle:'Plus d’essais',
+      missSub:'Regarde mieux : compare les deux scènes morceau par morceau.', nothingThere:'Rien ici',
       stopBtn:'+1 arrêt', tow:'Remorque', hint:'Indice', undo:'Annuler',
       restart:'Recommencer le niveau', settings:'Réglages', sound:'Son', haptics:'Vibration',
       symbols:'Symboles de couleur', lang:'Langue', testLevel:'Tester un niveau', playLevel:'Jouer ce niveau',
@@ -4318,8 +4325,8 @@ window.Core = (function(){
       stuckSigns:'Plus aucun coup', stuckSignsSub:'Tous les poteaux sont pleins et rien ne correspond. Annule un coup ou recommence.',
       full:'Tous les arrêts sont pleins', notEnough:'Pas assez de pièces', noMoves:'Aucun coup possible',
       towHint:'Touche un véhicule pour le remorquer à un arrêt libre',
-      extraStop:'Ouvrir un 5e arrêt', adStop:'Voir une pub pour un 5e arrêt',
-      adTitle:'Espace publicitaire', adBody:'Une vidéo récompensée jouerait ici dans l’application. Dans ce prototype, c’est gratuit.',
+      extraStop:'Ouvrir un 5e arrêt', adStop:'Un 5e arrêt gratuit',
+      adTitle:'Un cadeau de Ti-Cône!',
       stopOpened:'5e arrêt ouvert', frozen:'Gelé! Touche encore',
       tutBus1:'Touche un véhicule. Il avance dans le sens de sa flèche.',
       tutBus2:'Les passagers montent dans le véhicule de la couleur de leur tuque.',
@@ -4344,10 +4351,10 @@ window.Core = (function(){
       introMetro:'Relie chaque paire de stations de la même couleur. Les lignes ne se croisent pas et doivent couvrir toute la carte. Chaque ligne terminée reçoit son train! (Montréal n’a jamais construit de ligne 3 : les numéros la sautent.)',
       twSnake:'Zigzague pour remplir', twSnakeTxt:'Chaque case a besoin d’une ligne. Quand une ligne a de la place en trop, fais-la serpenter pour combler le vide.',
       metroFillLine:'Cases vides! La ligne {n} pourrait les traverser', free:'Gratuit',
-      introPlow:'Glisse pour conduire la déneigeuse. Elle avance jusqu’à un banc de neige et déblaie tout sur son passage. Déneige toutes les rues en le moins de coups possible.',
+      introPlow:'Glisse pour conduire la déneigeuse. Elle avance jusqu’à un banc de neige et déblaie tout sur son passage. Déneige toutes les rues avec le moins de coups possible.',
       twWork:'Saison des cônes', twWorkTxt:'Des travaux bloquent une partie du stationnement. Le chiffre indique combien de véhicules doivent partir avant que l’équipe plie bagage.',
       twMystery:'Panneaux enneigés', twMysteryTxt:'Certains panneaux sont ensevelis sous la neige. On ne les voit qu’une fois rendus en haut du poteau.',
-      twAmb:'Ambulance!', twAmbTxt:'Laisse passer les ambulances sans les freiner et gagne un gros bonus sirène.',
+      twAmb:'Ambulance!', twAmbTxt:'Laisse passer les ambulances sans les arrêter et gagne un gros bonus sirène.',
       twStations:'Stations', twStationsTxt:'De petites stations sont sur la carte. Chacune doit être desservie par la ligne de sa couleur.',
       finale:'Finale', finaleTxt:'Le dernier arrêt du quartier. Un niveau plus corsé, une récompense doublée et la carte postale au bout.',
       newTag:'Nouveau!', letsGo:'C’est parti!', roadOpen:'Rue rouverte!', workLeft:'Travaux : encore {n}', sirenBonus:'Bonus sirène!',
@@ -4365,7 +4372,7 @@ window.Core = (function(){
       remindBlocked:'Désactivé pour Détour! dans les réglages du téléphone', remindAskT:'Un rappel demain?',
       remindAsk:'Tu veux un petit mot quand le cadeau de demain sera prêt? Seulement les jours où tu n’as pas joué. Tu peux l’arrêter dans Réglages.',
       remindYes:'Oui, rappelle-moi', remindNo:'Non merci', remindOnToast:'Rappel activé. À demain!', remindChan:'Rappels du jour',
-      remind1:'Ton cadeau du jour est prêt. Viens l’ouvrir!', remind2:'Un nouveau casse-tête métro du jour t’attend.', remind3:'Ti⁠-⁠Cône t’a gardé un cadeau. Touche pour le récupérer!',
+      remind1:'Ton cadeau du jour est prêt. Viens l’ouvrir!', remind2:'Un nouveau casse-tête de métro t’attend aujourd’hui.', remind3:'Ti⁠-⁠Cône t’a gardé un cadeau. Touche pour le récupérer!',
       dailyGift:'Cadeau du jour', dailyGiftSub:'Reviens chaque jour : chaque jour de suite rapporte plus, et le jour 7 est un coffre.',
       dayN:'Jour {n}', collect:'Récupérer', dailyBack:'Reviens demain pour {x}.', aChest:'un coffre', coinsWord:'pièces', tomorrow:'Demain',
       garage:'Garage', slot_helmet:'Casque', slot_shirt:'Chandail', slot_frame:'Vélo', wearing:'Choisi', wear:'Choisir',
@@ -4377,19 +4384,19 @@ window.Core = (function(){
       replayNoCoins:'Pas de nouvelles pièces cette fois. Bats ton record ({n} ★) pour en gagner.', replayAll3:'Tu as déjà 3 étoiles ici. Rejouer, c’est juste pour le plaisir.',
       comboLbl:'Combo', newBest:'Nouveau record!', perfect:'Parfait!', hardShort:'Dur', streakLbl:'{n} victoires de suite : bonus ×2', copyLog:'Copier mon journal de jeu', logCopied:'Journal copié. Colle-le dans un message.', photoAlbum:'Images du parcours', photoLocked:'Réussis l’arrêt {n} pour la voir',
       gameDep:'Le dép du coin', wonDep:'Tablettes vidées!',
-      introDep:'Touche un article que rien ne couvre : il va dans le panier. Trois pareils sont emballés et partent. Le panier en tient sept, alors planifie! Emballe ce que veut le client en haut pour le servir.',
-      htDep:'Touche un article découvert pour le mettre dans le panier. Trois pareils sont emballés. Ne laisse pas le panier se remplir de sept. Les clients en haut veulent certains articles.',
+      introDep:'Touche un article que rien ne couvre : il va dans le panier. Trois pareils sont emballés et partent. Le panier en contient sept, alors planifie! Emballe ce que veut le client en haut pour le servir.',
+      htDep:'Touche un article découvert pour le mettre dans le panier. Trois pareils sont emballés. Ne laisse pas le panier se remplir : il n’a que sept places. Les clients en haut veulent certains articles.',
       coDep:'Touche celui-ci', stuckDep:'Le panier est plein', stuckDepSub:'Sept articles et pas trois pareils. Annule un coup ou recommence.',
       depWants:'Veut', depLeft:'articles', depAllServed:'Tout le monde est servi. Vide les tablettes!',
       gameMove:'Le 1er juillet', wonMove:'Camion rempli!',
-      introMove:'Le 1er juillet, on déménage! Glisse tout ce qui est sur le trottoir dans le camion. Touche un meuble pour le tourner. Le lourd (le frigo et la cuisinière) va près des portes. Remplis le camion sans rien ressortir pour trois étoiles.',
+      introMove:'Le 1er juillet, on déménage! Glisse tout ce qui est sur le trottoir dans le camion. Touche un meuble pour le tourner. Les objets lourds (le frigo et la cuisinière) vont près des portes. Remplis le camion sans rien ressortir pour trois étoiles.',
       htMove:'Glisse les meubles du trottoir dans le camion. Touche un meuble pour le tourner. Le frigo et la cuisinière vont dans la rangée du fond, près des portes. Touche un meuble dans le camion pour le ressortir.',
       coMove:'Glisse-le dans le camion', coMoveTurn:'Touche pour le tourner',
-      mvLeft:'à charger', mvHeavy:'Le lourd va près des portes', mvNoRoom:'Ça ne rentre pas là', mvHintTake:'Quelque chose bloque. Ressors-le.', mvHeavyTag:'lourd', mvFind:'bonus',
+      mvLeft:'à charger', mvHeavy:'Les objets lourds vont près des portes', mvNoRoom:'Ça ne rentre pas là', mvHintTake:'Quelque chose bloque. Ressors-le.', mvHeavyTag:'lourd', mvFind:'bonus',
       gameRink:'La patinoire', wonRink:'Patinoire rangée!',
-      introRink:'Le printemps est là, on démonte la patinoire! Touche un boulon qu’aucune planche ne couvre. Il va dans la caisse de la même forme, et une caisse en tient trois. Pas de caisse pour lui? Il attend dans le plateau, qui en tient cinq. Une planche tombe quand son dernier boulon est enlevé.',
+      introRink:'Le printemps est là, on démonte la patinoire! Touche un boulon qu’aucune planche ne couvre. Il va dans la caisse de la même forme, et une caisse en contient trois. Pas de caisse pour lui? Il attend dans le plateau, qui en contient cinq. Une planche tombe quand son dernier boulon est enlevé.',
       htRink:'Touche un boulon qu’aucune planche ne couvre. Il va dans la caisse de la même forme. Sans caisse pour lui, il attend dans le plateau (cinq places). Une planche tombe quand son dernier boulon est enlevé.',
-      sgNew:'Un nouveau panneau sur les poteaux aujourd’hui :', coRink:'Touche ce boulon', dpCatTip:'Le chat du dép dort sur un article. Touche le chat et il change de place.', dpCoolTip:'Le frigo donne un article à la fois, celui du bas en premier. Touche le frigo.', dpStarTip:'Le spécial du jour porte une étoile. Emballe les trois pour un pourboire!', rkRustTip:'Un boulon rouillé : un premier coup casse la rouille, le deuxième enlève le boulon.', rkIceTip:'Un boulon gelé : le soleil du printemps le fait fondre en quelques secondes dès que rien ne le couvre.', stuckRink:'Le plateau est plein', stuckRinkSub:'Aucune caisse ne veut ce boulon et le plateau est plein. Annule un coup ou recommence.',
+      sgNew:'Un nouveau panneau sur les poteaux aujourd’hui :', sgTagTip:'Nouveau : une petite plaque au-dessus d’un poteau montre quel panneau doit y finir.', sgChainTip:'Nouveau : un panneau boulonné ne quitte jamais son poteau. Empile les mêmes par-dessus.', sgChainSaid:'Ce panneau est boulonné à son poteau. Il ne peut pas bouger.', sgTagWrong:'Une série complète, mais sur le mauvais poteau. Regarde les petites plaques.', coRink:'Touche ce boulon', dpCatTip:'Le chat du dép dort sur un article. Touche le chat et il change de place.', dpCoolTip:'Le frigo donne un article à la fois, celui du bas en premier. Touche le frigo.', dpStarTip:'Le spécial du jour porte une étoile. Emballe les trois pour un pourboire!', rkRustTip:'Un boulon rouillé : un premier coup casse la rouille, le deuxième enlève le boulon.', rkIceTip:'Un boulon gelé : le soleil du printemps le fait fondre en quelques secondes dès que rien ne le couvre.', stuckRink:'Le plateau est plein', stuckRinkSub:'Aucune caisse ne veut ce boulon et le plateau est plein. Annule un coup ou recommence.',
       rkLeft:'boulons', rkFound:'Trouvé!',
       gameBagel:'La bagelerie', wonBagel:'Tout le monde a mangé!',
       introBagel:'Les bagels de Montréal sont roulés à la main, bouillis dans l’eau au miel, roulés dans les graines et cuits au four à bois. Touche la pâte pour rouler un bagel. Touche-le pour le faire bouillir. Glisse-le sur les graines que veut le client. Touche-le quand il est doré pour le servir. Ne le laisse pas brûler!',
@@ -4404,7 +4411,7 @@ window.Core = (function(){
       introSyrup:'Touche une bouteille, puis touche où la verser. Verse le sirop d’érable d’une bouteille à l’autre, puis remplis la grande cruche de chaque client dans l’ordre indiqué à côté, de bas en haut. Chaque catégorie a son symbole.',
       htSyrup:'Touche une bouteille, puis une autre bouteille, la cruche d’un client ou l’évaporateur. Le sirop se verse sur la même catégorie ou dans une bouteille vide. Chaque cruche prend les catégories dans l’ordre indiqué à côté, en commençant par le bas. L’eau d’érable va dans l’évaporateur : quatre couches donnent un sirop.',
       coSyrup:'Verse ici', coSyrupJug:'Verse dans la cruche', coSyrupPan:'L’eau d’érable va dans l’évaporateur',
-      stuckSyrup:'Plus rien à verser', stuckSyrupSub:'Rien ne peut aller nulle part. Annule un coup ou recommence.',
+      stuckSyrup:'Plus rien à verser', stuckSyrupSub:'Plus rien ne peut bouger. Annule un coup ou recommence.',
       syNotNext:'Cette cruche veut la catégorie indiquée à côté',
       twEvap:'L’évaporateur', twEvapTxt:'De l’eau d’érable! Verse quatre couches d’eau d’érable dans l’évaporateur : elles bouillent et donnent une couche de sirop, de la catégorie indiquée sur la casserole. Verse ensuite ce sirop là où il faut.',
       twSort:'Range l’étagère', twSortTxt:'Pas de clients cette fois : l’étagère est en désordre. Verse jusqu’à ce que chaque bouteille ne contienne qu’un seul sirop. Tu peux verser sur le même sirop ou dans une bouteille vide.', sySorted:'Rangé!',
@@ -4418,7 +4425,7 @@ window.Core = (function(){
       runHat:'Casque doré!', runMagnet:'Aimant!', hatBtn:'Casque', magnetBtn:'Aimant',
       trick360:'360!', trickTable:'Tabletop!', trickNoHands:'Sans les mains!', trickSuperman:'Superman!', trickFlip:'Salto arrière!', trickWhip:'Tailwhip!',
       runOuch:'Aïe!', runOuchSub:'Plus de cœurs! Saute les barrières basses, dérape sous les panneaux et change de voie devant les voitures.',
-      revive:'Continuer', adRevive:'Regarder une pub pour continuer',
+      revive:'Continuer', adRevive:'Continuer, c’est offert',
       endless:'Cabane à sucre', endlessShort:'Cabane', runBestLbl:'Record {d} m', runNoBest:'Roule!',
       runOver:'Balade terminée', runOverSub:'Tu as roulé {d} m et ramassé {c} pièces. Record : {b} m.', runNewBest:'Nouveau record : {d} m! Tu as ramassé {c} pièces.',
       runNice:'Bravo!', lessonN:'Leçon {n} sur 3', rsRidden:'parcourus', rsCoins:'pièces', rsTricks:'figures',
@@ -4438,11 +4445,11 @@ window.Core = (function(){
       calm:'Moins de mouvement', calmSub:'Sans confettis, rebonds ni écran d’accueil animé',
       palRow:'Ami dans le coin', palSub:'Ton ami regarde certains niveaux et t’encourage',
       symbolsSub:'Ajoute une forme à chaque couleur, pour les daltoniens',
-      howTo:'Comment jouer', howToSub:'Les sept jeux, en quelques mots',
+      howTo:'Comment jouer', howToSub:'Tous les jeux, en quelques mots',
       film:'Revoir le film d’ouverture', filmSub:'Le meilleur de la bouffe de Montréal, en pâte à modeler',
       kpReady:'On peut bâtir!', kpNeed:'Encore {n} ★', classRow:'École', classSub:'Tes années, tes classes et tes étoiles', taleRow:'L’histoire', taleSub:'Comment Ti‑Cône a rouvert Montréal', album:'Saveurs de Montréal', albumSub:'Les plats que tu as gagnés, un par chapitre',
       dishNew:'Un nouveau plat pour ton album!', dishChapter:'Termine le chapitre {n} pour y goûter', dishGo:'Miam, on continue', albumDone:'Terminé',
-      feedback:'Envoyer un commentaire', feedbackSub:'Dis-nous quoi corriger ou ajouter', hardSplashSub:'Prends ton temps. Tu es capable!', hardSplashSubN:'Prends ton temps, {name}. Tu es capable!', wall:'Niveau mur', wallShort:'Mur', exam:'Examen', examShort:'Examen', easyShort:'Facile', medShort:'Moyen', gradeN:'{n}e année', gradeDone:'{g} réussie!', gradeNote:'Bienvenue en {g}!', gradeNoteN:'Bravo, {name}! Bienvenue en {g}!', gradAll:'Diplôme obtenu!', gradAllNote:'Les huit années sont réussies. Montréal est fière de toi!', gradAllNoteN:'Les huit années sont réussies. Montréal est fière de toi, {name}!', scTitle:'Carte-surprise', scRub:'Frotte l’argent pour trouver ton prix', scEvery:'Chaque carte gagne de 30 à 200 pièces.', scReveal:'Montre-moi', scCollect:'Récupérer', scWon:'Tu as gagné {n} pièces!', scEarned:'Tu as gagné une carte-surprise!', shareBtn:'Partager mes 3 étoiles', shareDare:'Peux-tu me battre?', shareText:'J’ai eu 3 étoiles au niveau {n} de Détour!, un casse-tête montréalais. Peux-tu me battre?', shareNo:'Le partage n’est pas disponible ici', wDone:'Belle partie aujourd’hui!', wDoneN:'Belle partie aujourd’hui, {name}!', wGiftN:'{name}, ton cadeau du jour est prêt!', wSleepN:'Ti-Cône s’est endormi. Réveille-le, {name}!', wGift:'Ton cadeau du jour est prêt!', wLate:'Sauve ta série de {n} jours. Joue un niveau!', wLateS:'Joue un niveau avant la fin de la journée!', wSleep:'Ti-Cône s’est endormi. Réveille-le!', widgetRow:'Widget d’écran d’accueil', widgetSub:'Ti-Cône, ta série et tes étoiles sur ton écran d’accueil', remindStreak:'Ta série de {n} jours t’attend. Joue un niveau pour la garder!', fbAsk:'C’est à propos de quoi?', fbBug:'Quelque chose est brisé', fbIdea:'J’ai une idée', fbHard:'Un niveau est trop dur', fbLove:'J’adore!', fbHint:'Écris quelques mots ici…', fbSend:'Envoyer', fbEmpty:'Écris d’abord quelques mots', fbThanks:'Merci!', fbThanksSub:'Ton message est en route. On les lit tous.', remindMedal:'Une médaille t’attend : {f}!', remindClose:'Encore {n} victoires pour ta prochaine médaille ({f})!', remindEnds:'{f} : ça finit dimanche. Viens chercher une médaille!',
+      feedback:'Envoyer un commentaire', feedbackSub:'Dis-nous quoi corriger ou ajouter', hardSplashSub:'Prends ton temps. Tu es capable!', hardSplashSubN:'Prends ton temps, {name}. Tu es capable!', wall:'Niveau mur', wallShort:'Mur', exam:'Examen', examShort:'Examen', easyShort:'Facile', medShort:'Moyen', gradeN:'{n}e année', gradeDone:'{g} réussie!', gradeNote:'Bienvenue en {g}!', gradeNoteN:'Bravo, {name}! Bienvenue en {g}!', gradAll:'Diplôme obtenu!', gradAllNote:'Les huit années sont réussies. Montréal est fière de toi!', gradAllNoteN:'Les huit années sont réussies. Montréal est fière de toi, {name}!', scTitle:'Carte-surprise', scRub:'Gratte la bande argentée pour trouver ton prix', scEvery:'Chaque carte fait gagner de 30 à 200 pièces.', scReveal:'Montre-moi', scCollect:'Récupérer', scWon:'Tu as gagné {n} pièces!', scEarned:'Tu as gagné une carte-surprise!', shareBtn:'Partager mes 3 étoiles', shareDare:'Peux-tu me battre?', shareText:'J’ai eu 3 étoiles au niveau {n} de Détour!, un casse-tête montréalais. Peux-tu me battre?', shareNo:'Le partage n’est pas disponible ici', wDone:'Belle partie aujourd’hui!', wDoneN:'Belle partie aujourd’hui, {name}!', wGiftN:'{name}, ton cadeau du jour est prêt!', wSleepN:'Ti-Cône s’est endormi. Réveille-le, {name}!', wGift:'Ton cadeau du jour est prêt!', wLate:'Sauve ta série de {n} jours. Joue un niveau!', wLateS:'Joue un niveau avant la fin de la journée!', wSleep:'Ti-Cône s’est endormi. Réveille-le!', widgetRow:'Widget d’écran d’accueil', widgetSub:'Ti-Cône, ta série et tes étoiles sur ton écran d’accueil', remindStreak:'Ta série de {n} jours t’attend. Joue un niveau pour la garder!', fbAsk:'C’est à propos de quoi?', fbBug:'Quelque chose est brisé', fbIdea:'J’ai une idée', fbHard:'Un niveau est trop dur', fbLove:'J’adore!', fbHint:'Écris quelques mots ici…', fbSend:'Envoyer', fbEmpty:'Écris d’abord quelques mots', fbThanks:'Merci!', fbThanksSub:'Ton message est en route. On les lit tous.', remindMedal:'Une médaille t’attend : {f}!', remindClose:'Encore {n} victoires pour ta prochaine médaille ({f})!', remindEnds:'{f} : ça finit dimanche. Viens chercher une médaille!',
       levelSel:'Choisir un niveau', levelSelSub:'Saute à n’importe quel niveau pour l’essayer',
       progress:'Progression', resetSub:'Recommencer au premier niveau',
       resetQ:'Tout recommencer?', resetTxt:'Ceci efface tes étoiles, tes pièces, tes cartes postales et ta série sur cet appareil. Impossible d’annuler.',
@@ -4452,7 +4459,7 @@ window.Core = (function(){
       htTraffic:'Les autos roulent toutes seules et les feux sont en panne. Touche une auto pour l’arrêter avant qu’elle en heurte une autre, puis touche-la encore pour la laisser partir. Celles derrière ne freinent pas toutes seules : surveille toute la file. Aux premiers niveaux, un anneau rouge montre l’auto à arrêter et un vert celle qui peut partir.',
       htFind:'Les deux photos ne sont pas tout à fait pareilles. Touche chaque changement, sur l’une ou l’autre, avant la fin du temps.',
       htMetro:'Glisse d’une station à l’autre station de la même couleur. Les lignes ne se croisent pas et, ensemble, elles doivent remplir toute la carte.',
-      htPlow:'Glisse pour conduire la déneigeuse. Elle avance jusqu’à ce qu’un obstacle l’arrête et déblaie la neige sur son passage. Déneige toutes les rues en le moins de coups possible.',
+      htPlow:'Glisse pour conduire la déneigeuse. Elle avance jusqu’à ce qu’un obstacle l’arrête et déblaie la neige sur son passage. Déneige toutes les rues avec le moins de coups possible.',
       htRun:'Glisse à gauche ou à droite pour changer de voie, vers le haut pour sauter les barrières et vers le bas pour déraper sous les panneaux. Ramasse les pièces et rends-toi à l’arrivée.'
     }
   };
@@ -6119,17 +6126,17 @@ Object.defineProperty(window.Core, 'cutTop', {get:function(){
     dishShare:'Partager', dishShareText:'{d} : une saveur de Montréal dans Détour!', stuckHelp:'Coincé? Voici un indice', spareBtn:'Bouteille vide', newPwSpare:'Nouveau coup de pouce : une bouteille vide! Elle s’ajoute à la tablette quand tu manques de place. La première est gratuite.', sySpareFree:'Plus de coup : voici une bouteille vide!', sySpareAdded:'Une bouteille vide s’ajoute à la tablette', sySpareMax:'Il n’y a plus de place sur la tablette', bsAutoShuf:'Plus de coup : la file se mélange toute seule!',
     pinBtn:'Rouleau', mittBtn:'Mitaine', coffeeBtn:'Café', bubbleBtn:'Papier bulle', tapeBtn:'Ruban', saltBtn:'Sel', bladeBtn:'Grande lame',
     plowtowBtn:'Remorqueuse', officerBtn:'Agent', shuffleBtn:'Mélanger', busmagnetBtn:'Aimant', slowmoBtn:'Ralenti', newPwSlowmo:'Nouvelle aide : le ralenti! Dix secondes où toutes les voitures roulent deux fois moins vite. Le premier est gratuit.',
-    bkFrozen:'La pâte est gelée! Touche-la pour la dégeler', bkThawed:'Dégelée!', bkRefrozen:'La pâte a gelé encore!',
+    bkFrozen:'La pâte est gelée! Touche-la pour la dégeler', bkThawed:'Dégelée!', bkRefrozen:'La pâte a encore gelé!',
     bkFloured:'De la farine sur ce plateau! Touche-le pour souffler', bkNoSeeds:'Plus de graines! Touche le plateau pour le remplir', bkRefilled:'Rempli!', bkRefill:'Remplir',
-    bkCrateWay:'Une caisse bloque le four! Touche-la pour la ranger', bkCleared:'Rangée!', bkPinDone:'Roulés!', bkMittOn:'Rien ne brûle pour un moment!', bkCoffeeOn:'Café pour tout le monde!',
+    bkCrateWay:'Une caisse bloque le four! Touche-la pour la ranger', bkCleared:'Rangée!', bkPinDone:'Roulés!', bkMittOn:'Rien ne brûle pendant un moment!', bkCoffeeOn:'Café pour tout le monde!',
     coBagelThaw:'Touche la pâte gelée', coBagelFlour:'Touche la farine', coBagelRefill:'Touche pour remplir', coBagelCrate:'Touche la caisse',
-    newBkFrozen:'Nouveau: la pâte gelée! Touche-la quelques fois pour la dégeler avant de rouler.',
-    newBkFlour:'Nouveau: la farine renversée! Touche un plateau enfariné pour le nettoyer.',
-    newBkSeeds:'Nouveau: les plateaux manquent de graines! Touche un plateau vide pour le remplir.',
-    newBkCrate:'Nouveau: les caisses de livraison! Touche une caisse deux fois pour libérer le four.',
-    newPwPin:'Nouveau bonus: le rouleau roule trois anneaux d’un coup. Le premier est gratuit!',
-    newPwMitt:'Nouveau bonus: la mitaine empêche les bagels de brûler un moment. La première est gratuite!',
-    newPwCoffee:'Nouveau bonus: le café rend la patience à tous les clients. Le premier est gratuit!'
+    newBkFrozen:'Nouveau : la pâte gelée! Touche-la quelques fois pour la dégeler avant de rouler.',
+    newBkFlour:'Nouveau : la farine renversée! Touche un plateau enfariné pour le nettoyer.',
+    newBkSeeds:'Nouveau : les plateaux manquent de graines! Touche un plateau vide pour le remplir.',
+    newBkCrate:'Nouveau : les caisses de livraison! Touche une caisse deux fois pour libérer le four.',
+    newPwPin:'Nouveau bonus : le rouleau roule trois anneaux d’un coup. Le premier est gratuit!',
+    newPwMitt:'Nouveau bonus : la mitaine empêche les bagels de brûler un moment. La première est gratuite!',
+    newPwCoffee:'Nouveau bonus : le café redonne de la patience à tous les clients. Le premier est gratuit!'
   };
   C.addStrings = function(en, fr){ Object.keys(en).forEach(function(k){ C.STR.en[k] = en[k]; }); Object.keys(fr).forEach(function(k){ C.STR.fr[k] = fr[k]; }); };
   C.addStrings(EN, FR);
@@ -6137,9 +6144,9 @@ Object.defineProperty(window.Core, 'cutTop', {get:function(){
   C.addStrings({gameDog:'Dog run', dgRun:'to the ribbon', dgLostT:'Ouch, too many bumps!', dgLostS:'{m} of {g} m. Jump over things, duck under pigeons.',
     statsRow:'Share play stats', statsSub:'Anonymous: which levels are hard, so we can make them better', dgHome:'Home!', dgTapStart:'Tap to run', dgOuch:'Ouch!', dgTapJump:'Tap to jump', dgSwipeDuck:'Swipe down to duck', dgRunOver:'What a run!', dgDist:'{m} m', dgBest:'Your best: {b} m', dgRecord:'New record!',
     htDog:'Tap to jump over hydrants, bins and bikes; hold for a higher jump. Swipe down to duck under pigeons. Grab the bones!'},
-   {gameDog:'Course du chien', dgRun:'jusqu’au ruban', dgLostT:'Aïe, trop de bosses!', dgLostS:'{m} m sur {g}. Saute par-dessus, baisse-toi sous les pigeons.',
+   {gameDog:'Course du chien', dgRun:'jusqu’au ruban', dgLostT:'Aïe, trop de bosses!', dgLostS:'{m} m sur {g}. Saute par-dessus les obstacles, baisse-toi sous les pigeons.',
     statsRow:'Partager les stats de jeu', statsSub:'Anonyme : quels niveaux sont difficiles, pour les améliorer', dgHome:'Arrivé!', dgTapStart:'Touche pour courir', dgOuch:'Aïe!', dgTapJump:'Touche pour sauter', dgSwipeDuck:'Glisse vers le bas pour te baisser', dgRunOver:'Belle course!', dgDist:'{m} m', dgBest:'Ton record : {b} m', dgRecord:'Nouveau record!',
-    htDog:'Touche pour sauter par-dessus les bornes, les poubelles et les vélos; garde le doigt pour sauter plus haut. Glisse vers le bas pour passer sous les pigeons. Attrape les os!'});
+    htDog:'Touche pour sauter par-dessus les bornes-fontaines, les poubelles et les vélos; garde le doigt pour sauter plus haut. Glisse vers le bas pour passer sous les pigeons. Attrape les os!'});
 })();
 (function(){
   var C = window.Core;
@@ -6161,12 +6168,12 @@ Object.defineProperty(window.Core, 'cutTop', {get:function(){
     mvCat:'Un chat fait la sieste là! Touche-le pour le chasser', mvCatGone:'Ouste!', mvCatHop:'Il a sauté ailleurs!',
     mvLocked:'Verrouillé! Sa clé est sous un objet sur le trottoir', mvKeyFound:'Déverrouillé!', mvWrapped:'Emballé! Les boîtes fragiles vont partout', mvTaped:'Fixé au ruban!',
     coMoveCat:'Touche le chat', coMoveKey:'Touche la clé',
-    newMvPlant:'Nouveau: les plantes! Elles voyagent près des portes, comme le frigo.',
-    newMvFragile:'Nouveau: les boîtes fragiles! Garde-les loin du frigo et de la cuisinière.',
-    newMvCat:'Nouveau: un chat endormi! Touche-le deux fois pour le sortir du camion.',
-    newMvTrunk:'Nouveau: un coffre verrouillé! Sa clé est cachée sous un autre objet sur le trottoir.',
-    newPwBubble:'Nouveau bonus: le papier bulle laisse les boîtes fragiles aller partout. Le premier est gratuit!',
-    newPwTape:'Nouveau bonus: le ruban place un objet au bon endroit. Le premier est gratuit!'
+    newMvPlant:'Nouveau : les plantes! Elles voyagent près des portes, comme le frigo.',
+    newMvFragile:'Nouveau : les boîtes fragiles! Garde-les loin du frigo et de la cuisinière.',
+    newMvCat:'Nouveau : un chat endormi! Touche-le deux fois pour le sortir du camion.',
+    newMvTrunk:'Nouveau : un coffre verrouillé! Sa clé est cachée sous un autre objet sur le trottoir.',
+    newPwBubble:'Nouveau bonus : le papier bulle laisse les boîtes fragiles aller partout. Le premier est gratuit!',
+    newPwTape:'Nouveau bonus : le ruban place un objet au bon endroit. Le premier est gratuit!'
   });
 })();
 (function(){
@@ -6180,19 +6187,19 @@ Object.defineProperty(window.Core, 'cutTop', {get:function(){
     newPwSalt:'New power-up: salt melts every icy patch and deep drift. The first one is free!',
     newPwBlade:'New power-up: the wide blade clears the squares on both sides of your next run. The first one is free!'
   }, {
-    plDeep:'Neige profonde!', plIceGone:'Plus de glace!', plSalted:'Salé! La glace fond', plWide:'Grande lame prête: glisse!', plTowed:'Remorqué!',
-    newPlHydrant:'Nouveau: les bornes d’incendie! La déneigeuse s’arrête devant.',
-    newPlIce:'Nouveau: les plaques de glace! Il faut y passer deux fois.',
-    newPlSnowman:'Nouveau: un bonhomme de neige! La déneigeuse s’arrête devant lui.',
-    newPlDrift:'Nouveau: la neige profonde! La déneigeuse s’y enfonce et s’arrête.',
-    newPlBuried:'Nouveau: des autos enneigées! Elles bloquent la rue. La remorqueuse peut en sortir une.',
-    newPwSalt:'Nouveau bonus: le sel fait fondre la glace et la neige profonde. Le premier est gratuit!',
-    newPwBlade:'Nouveau bonus: la grande lame déneige les cases des deux côtés au prochain coup. La première est gratuite!'
+    plDeep:'Neige profonde!', plIceGone:'Plus de glace!', plSalted:'Salé! La glace fond', plWide:'Grande lame prête : glisse!', plTowed:'Remorqué!',
+    newPlHydrant:'Nouveau : les bornes-fontaines! La déneigeuse s’arrête devant.',
+    newPlIce:'Nouveau : les plaques de glace! Il faut y passer deux fois.',
+    newPlSnowman:'Nouveau : un bonhomme de neige! La déneigeuse s’arrête devant lui.',
+    newPlDrift:'Nouveau : la neige profonde! La déneigeuse s’y enfonce et s’arrête.',
+    newPlBuried:'Nouveau : des autos enneigées! Elles bloquent la rue. La remorqueuse peut en sortir une.',
+    newPwSalt:'Nouveau bonus : le sel fait fondre la glace et la neige profonde. Le premier est gratuit!',
+    newPwBlade:'Nouveau bonus : la grande lame déneige les cases des deux côtés au prochain coup. La première est gratuite!'
   });
 })();
 (function(){
   window.Core.addStrings({
-    bsAwake:'Awake!', bsUnlocked:'Unlocked!', bsAsleep:'The driver is asleep! A vehicle beside it leaving will wake it',
+    bsAwake:'Awake!', bsUnlocked:'Unlocked!', bsAsleep:'The driver is asleep! A vehicle leaving beside it wakes them up',
     bsLocked:'Locked! The vehicle with the key has to leave first', bsIceTap:'Ice! Only a bus, on its chains, can drive over it',
     bsBarTap:'A barrier. The officer can clear it', bsOfficer:'The officer clears the way!', bsShuffled:'The line is sorted!', bsMagnet:'Everyone for that vehicle, come forward!',
     newBsIce:'New: icy patches! Only a bus, on its chains, can drive over the ice.',
@@ -6206,25 +6213,25 @@ Object.defineProperty(window.Core, 'cutTop', {get:function(){
     bsAwake:'Réveillé!', bsUnlocked:'Déverrouillé!', bsAsleep:'Le chauffeur dort! Il se réveille quand un véhicule à côté part',
     bsLocked:'Verrouillé! Le véhicule qui a la clé doit partir d’abord', bsIceTap:'De la glace! Seul un autobus, avec ses chaînes, y passe',
     bsBarTap:'Une barrière. L’agent peut la retirer', bsOfficer:'L’agent dégage la voie!', bsShuffled:'La file est triée!', bsMagnet:'Tout le monde pour ce véhicule, avancez!',
-    newBsIce:'Nouveau: les plaques de glace! Seul un autobus, avec ses chaînes, peut y passer.',
-    newBsSleep:'Nouveau: les chauffeurs endormis! Un chauffeur se réveille quand un véhicule à côté part.',
-    newBsLock:'Nouveau: un véhicule verrouillé! Celui qui porte la clé doit partir d’abord.',
-    newBsBars:'Nouveau: les barrières! Elles restent en place, sauf si l’agent les retire.',
-    newPwShuffle:'Nouveau bonus: mélanger trie la file pour que les bons passagers avancent. Le premier est gratuit!',
-    newPwOfficer:'Nouveau bonus: l’agent retire les barrières et réveille les chauffeurs. Le premier est gratuit!',
-    newPwMagnet:'Nouveau bonus: l’aimant fait avancer tous les passagers d’un véhicule d’un coup. Le premier est gratuit!'
+    newBsIce:'Nouveau : les plaques de glace! Seul un autobus, avec ses chaînes, peut y passer.',
+    newBsSleep:'Nouveau : les chauffeurs endormis! Un chauffeur se réveille quand un véhicule à côté part.',
+    newBsLock:'Nouveau : un véhicule verrouillé! Celui qui porte la clé doit partir d’abord.',
+    newBsBars:'Nouveau : les barrières! Elles restent en place, sauf si l’agent les retire.',
+    newPwShuffle:'Nouveau bonus : mélanger trie la file pour que les bons passagers avancent. Le premier est gratuit!',
+    newPwOfficer:'Nouveau bonus : l’agent retire les barrières et réveille les chauffeurs. Le premier est gratuit!',
+    newPwMagnet:'Nouveau bonus : l’aimant fait avancer tous les passagers d’un véhicule d’un coup. Le premier est gratuit!'
   });
 })();
 (function(){
   /* (v132) Don's nine Québec groceries */
   window.Core.addStrings({ newDp_bagelbag:'New on the shelf: a bag of bagels!', newDp_carrots:'New on the shelf: a bunch of carrots!', newDp_chips:'New on the shelf: a bag of chips!', newDp_firewood:'New on the shelf: firewood!', newDp_maplecandy:'New on the shelf: maple candy!',
       newDp_meatpie:'New on the shelf: a tourtière!', newDp_shovel:'New on the shelf: a snow shovel!', newDp_sprucebeer:'New on the shelf: spruce beer!', newDp_sugarpie:'New on the shelf: a sugar pie!' },
-    { newDp_bagelbag:'Nouveau sur les tablettes: un sac de bagels!', newDp_carrots:'Nouveau sur les tablettes: une botte de carottes!', newDp_chips:'Nouveau sur les tablettes: un sac de croustilles!', newDp_firewood:'Nouveau sur les tablettes: du bois de chauffage!', newDp_maplecandy:'Nouveau sur les tablettes: des bonbons à l’érable!',
-      newDp_meatpie:'Nouveau sur les tablettes: une tourtière!', newDp_shovel:'Nouveau sur les tablettes: une pelle à neige!', newDp_sprucebeer:'Nouveau sur les tablettes: de la bière d’épinette!', newDp_sugarpie:'Nouveau sur les tablettes: une tarte au sucre!' });
+    { newDp_bagelbag:'Nouveau sur les tablettes : un sac de bagels!', newDp_carrots:'Nouveau sur les tablettes : une botte de carottes!', newDp_chips:'Nouveau sur les tablettes : un sac de croustilles!', newDp_firewood:'Nouveau sur les tablettes : du bois de chauffage!', newDp_maplecandy:'Nouveau sur les tablettes : des bonbons à l’érable!',
+      newDp_meatpie:'Nouveau sur les tablettes : une tourtière!', newDp_shovel:'Nouveau sur les tablettes : une pelle à neige!', newDp_sprucebeer:'Nouveau sur les tablettes : de la bière d’épinette!', newDp_sugarpie:'Nouveau sur les tablettes : une tarte au sucre!' });
 })();
 (function(){
   window.Core.addStrings({ newDp_poutine:'New on the shelf: a poutine!', newDp_curds:'New on the shelf: cheese curds!', newDp_syruptin:'New on the shelf: a tin of maple syrup!', newDp_hockeytape:'New on the shelf: hockey tape!', newDp_milkbag:'New on the shelf: a bag of milk!', newDp_cards:'New on the shelf: a deck of cards!', newDp_pickles:'New on the shelf: a jar of pickles!', newDp_toycar:'New on the shelf: a toy car!', newDp_honey:'New on the shelf: a pot of honey!', newDp_sponge:'New on the shelf: a sponge!', newDp_cake:'New on the shelf: a slice of birthday cake!', newDp_dogbone:'New on the shelf: a dog treat!', newDp_cocoa:'New on the shelf: hot chocolate!', newDp_toothpaste:'New on the shelf: toothpaste!', newDp_lemonade:'New on the shelf: lemonade!', newDp_candle:'New on the shelf: a candle!', newDp_icebag:'New on the shelf: a bag of ice!', newDp_sunglasses:'New on the shelf: sunglasses!' },
-  { newDp_poutine:'Nouveau sur les tablettes: une poutine!', newDp_curds:'Nouveau sur les tablettes: du fromage en grains!', newDp_syruptin:'Nouveau sur les tablettes: une canne de sirop d’érable!', newDp_hockeytape:'Nouveau sur les tablettes: du ruban de hockey!', newDp_milkbag:'Nouveau sur les tablettes: un sac de lait!', newDp_cards:'Nouveau sur les tablettes: un jeu de cartes!', newDp_pickles:'Nouveau sur les tablettes: un pot de cornichons!', newDp_toycar:'Nouveau sur les tablettes: une petite auto!', newDp_honey:'Nouveau sur les tablettes: un pot de miel!', newDp_sponge:'Nouveau sur les tablettes: une éponge!', newDp_cake:'Nouveau sur les tablettes: une part de gâteau de fête!', newDp_dogbone:'Nouveau sur les tablettes: une gâterie pour chien!', newDp_cocoa:'Nouveau sur les tablettes: du chocolat chaud!', newDp_toothpaste:'Nouveau sur les tablettes: du dentifrice!', newDp_lemonade:'Nouveau sur les tablettes: de la limonade!', newDp_candle:'Nouveau sur les tablettes: une chandelle!', newDp_icebag:'Nouveau sur les tablettes: un sac de glace!', newDp_sunglasses:'Nouveau sur les tablettes: des lunettes de soleil!' });
+  { newDp_poutine:'Nouveau sur les tablettes : une poutine!', newDp_curds:'Nouveau sur les tablettes : du fromage en grains!', newDp_syruptin:'Nouveau sur les tablettes : une canne de sirop d’érable!', newDp_hockeytape:'Nouveau sur les tablettes : du ruban de hockey!', newDp_milkbag:'Nouveau sur les tablettes : un sac de lait!', newDp_cards:'Nouveau sur les tablettes : un jeu de cartes!', newDp_pickles:'Nouveau sur les tablettes : un pot de cornichons!', newDp_toycar:'Nouveau sur les tablettes : une petite auto!', newDp_honey:'Nouveau sur les tablettes : un pot de miel!', newDp_sponge:'Nouveau sur les tablettes : une éponge!', newDp_cake:'Nouveau sur les tablettes : une part de gâteau de fête!', newDp_dogbone:'Nouveau sur les tablettes : une gâterie pour chien!', newDp_cocoa:'Nouveau sur les tablettes : du chocolat chaud!', newDp_toothpaste:'Nouveau sur les tablettes : du dentifrice!', newDp_lemonade:'Nouveau sur les tablettes : de la limonade!', newDp_candle:'Nouveau sur les tablettes : une chandelle!', newDp_icebag:'Nouveau sur les tablettes : un sac de glace!', newDp_sunglasses:'Nouveau sur les tablettes : des lunettes de soleil!' });
 })();
 (function(){
   window.Core.addStrings({                                   // (v93) moving day's new furniture
@@ -6238,15 +6245,15 @@ Object.defineProperty(window.Core, 'cutTop', {get:function(){
     newMvF_coatrack:'New: a coat rack! One space.', newMvF_boxstack:'New: a stack of boxes! One space.', newMvF_foldmattress:'New: a folded mattress! Two spaces.',
     newMvWell:'New: wheel wells! Nothing can sit on those humps in the truck floor, so pack around them.', newMvF_ironing:'New: an ironing board! Long and thin: three spaces in a row.'
   }, {
-    newMvF_piano:'Nouveau sur le trottoir: un piano! Il prend deux cases.', newMvF_hockey:'Nouveau: un sac de hockey, bâton compris! Deux cases.',
-    newMvF_crib:'Nouveau: un lit de bébé! Deux cases.', newMvF_aquarium:'Nouveau: un aquarium! Les poissons déménagent aussi. Deux cases.',
-    newMvF_guitar:'Nouveau: un étui de guitare! Tourne-le pour qu’il entre. Deux cases.', newMvF_xmasbox:'Nouveau: la boîte du sapin de Noël! Deux cases.',
-    newMvF_bbq:'Nouveau: un barbecue! Une case.', newMvF_laundry:'Nouveau: un panier à linge! Une case.', newMvF_officechair:'Nouveau: une chaise de bureau à roulettes! Une case.',
-    newMvF_mirror:'Nouveau: un grand miroir! Deux cases.', newMvF_tvstand:'Nouveau: un meuble télé! Deux cases.', newMvF_microwave:'Nouveau: un micro-ondes! Une case.',
-    newMvF_bench:'Nouveau: un banc de cuisine! Deux cases.', newMvF_toolbox:'Nouveau: un coffre à outils! Une case.', newMvF_cattree:'Nouveau: un arbre à chat, chat compris! Une case.',
-    newMvF_nightstand:'Nouveau: une table de chevet et sa lampe! Une case.', newMvF_stroller:'Nouveau: une poussette! Deux cases.',
-    newMvF_coatrack:'Nouveau: un portemanteau! Une case.', newMvF_boxstack:'Nouveau: une pile de boîtes! Une case.', newMvF_foldmattress:'Nouveau: un matelas plié! Deux cases.',
-    newMvWell:'Nouveau: les passages de roue! Rien ne tient sur ces bosses du plancher, alors range autour.', newMvF_ironing:'Nouveau: une planche à repasser! Longue et mince: trois cases en ligne.'
+    newMvF_piano:'Nouveau sur le trottoir : un piano! Il prend deux cases.', newMvF_hockey:'Nouveau : un sac de hockey, bâton compris! Deux cases.',
+    newMvF_crib:'Nouveau : un lit de bébé! Deux cases.', newMvF_aquarium:'Nouveau : un aquarium! Les poissons déménagent aussi. Deux cases.',
+    newMvF_guitar:'Nouveau : un étui de guitare! Tourne-le pour qu’il entre. Deux cases.', newMvF_xmasbox:'Nouveau : la boîte du sapin de Noël! Deux cases.',
+    newMvF_bbq:'Nouveau : un barbecue! Une case.', newMvF_laundry:'Nouveau : un panier à linge! Une case.', newMvF_officechair:'Nouveau : une chaise de bureau à roulettes! Une case.',
+    newMvF_mirror:'Nouveau : un grand miroir! Deux cases.', newMvF_tvstand:'Nouveau : un meuble télé! Deux cases.', newMvF_microwave:'Nouveau : un micro-ondes! Une case.',
+    newMvF_bench:'Nouveau : un banc de cuisine! Deux cases.', newMvF_toolbox:'Nouveau : un coffre à outils! Une case.', newMvF_cattree:'Nouveau : un arbre à chat, chat compris! Une case.',
+    newMvF_nightstand:'Nouveau : une table de chevet et sa lampe! Une case.', newMvF_stroller:'Nouveau : une poussette! Deux cases.',
+    newMvF_coatrack:'Nouveau : un portemanteau! Une case.', newMvF_boxstack:'Nouveau : une pile de boîtes! Une case.', newMvF_foldmattress:'Nouveau : un matelas plié! Deux cases.',
+    newMvWell:'Nouveau : les passages de roue! Rien ne tient sur ces bosses du plancher, alors range autour.', newMvF_ironing:'Nouveau : une planche à repasser! Longue et mince : trois cases en ligne.'
   });
 })();
 (function(){
@@ -6257,9 +6264,9 @@ Object.defineProperty(window.Core, 'cutTop', {get:function(){
     unl_run:'New: the Syrup run! Play as long as you like.'
   }, {
     unlockAt:'Niveau {n}', lockedToast:'Ceci s’ouvre au niveau {n}. Continue!',
-    unl_goals:'Nouveau: les Objectifs! Termine-les pour des pièces et des cadeaux.', unl_restore:'Nouveau: Rénover Montréal! Dépense tes étoiles pour reconstruire la ville.',
-    unl_daily:'Nouveau: le Défi du jour! Un nouveau casse-tête chaque jour.', unl_event:'Nouveau: la Semaine 3 étoiles! Gagne des étoiles pour un gros prix.',
-    unl_run:'Nouveau: la Course au sirop! Joue aussi longtemps que tu veux.'
+    unl_goals:'Nouveau : les Objectifs! Termine-les pour des pièces et des cadeaux.', unl_restore:'Nouveau : Rénover Montréal! Dépense tes étoiles pour reconstruire la ville.',
+    unl_daily:'Nouveau : le Défi du jour! Un nouveau casse-tête chaque jour.', unl_event:'Nouveau : la Semaine 3 étoiles! Gagne des étoiles pour un gros prix.',
+    unl_run:'Nouveau : la Course au sirop! Joue aussi longtemps que tu veux.'
   });
 })();
 </script>
@@ -6877,8 +6884,8 @@ Object.defineProperty(window.Core, 'cutTop', {get:function(){
      fact:{en:'At Vendôme, the métro meets commuter trains.',
            fr:'À Vendôme, le métro rejoint les trains de banlieue.'}},
     {id:'beaudry', name:'Beaudry', station:'Beaudry', area:{en:'Le Village', fr:'Le Village'}, season:'summer', mood:'dusk', style:'triplex', lm:'garland',
-     fact:{en:'The entrance of Beaudry station wears the rainbow colours of the Village.',
-           fr:'L’entrée de la station Beaudry arbore les couleurs arc-en-ciel du Village.'}},
+     fact:{en:'Beaudry station has a long moving walkway that carries riders up to the street.',
+           fr:'La station Beaudry a un long trottoir roulant qui monte les usagers jusqu’à la rue.'}},
     {id:'theatrestdenis', name:'Théâtre Saint-Denis', area:{en:'Latin Quarter', fr:'Quartier latin'}, season:'fall', mood:'night', style:'greystone', lm:'belltower',
      fact:{en:'Théâtre Saint-Denis has put on shows since 1916.',
            fr:'Le Théâtre Saint-Denis présente des spectacles depuis 1916.'}},
@@ -7450,8 +7457,14 @@ window.SignLogic = (function(){
     var spare = 2;                       // a random deal needs two free poles to be solvable
     var frozen = n < 3 ? 0 : Math.min(1 + Math.floor((n - 3) / 3), 5);
     var mystery = n < 3 ? 0 : Math.min(3 + n, 10);       // signs buried under snow until they reach the top
+    /* (v133) plates over poles (Don's idea, from a sorting game he saw): from level 20 of this game some poles carry a
+       small plate that says which sign must finish there. Two at first, then one more at levels 32, 46, 60, 76 and 92 (all seven). */
+    var tags = n < 20 ? 0 : n < 32 ? 2 : n < 46 ? 3 : n < 60 ? 4 : n < 76 ? 5 : n < 92 ? 6 : 7;
+    /* (v134) fixed signs (Don's idea): the bottom sign of a pole is bolted to it and never moves, so only its own
+       kind can be stacked on it and that pole can never be emptied. One from level 26 of this game, two from 50, three from 80. */
+    var chains = n < 26 ? 0 : n < 50 ? 1 : n < 80 ? 2 : 3;
     return {n:n, hard:hard, cap:cap, types:types, spare:spare,
-            poles:types + spare, frozen:frozen, mystery:mystery};
+            poles:types + spare, frozen:frozen, mystery:mystery, tags:tags, chains:chains};
   }
 
   function solvedState(P){
@@ -7489,12 +7502,20 @@ window.SignLogic = (function(){
     return true;
   }
 
+  /* (v133) tags[i] = the type that must finish on pole i, or -1. A full pole of one type is in place when it stands on
+     the pole that carries its plate, or, for a type with no plate, on a pole with no plate. With no tags: any pole. */
+  function tagHome(tags, t){ if(!tags) return -1; for(var i = 0; i < tags.length; i++) if(tags[i] === t) return i; return -1; }
+  function placed(poles, i, cap, tags){
+    var p = poles[i]; if(p.length !== cap) return false;
+    for(var j = 1; j < p.length; j++) if(p[j] !== p[0]) return false;
+    if(!tags) return true;
+    var home = tagHome(tags, p[0]);
+    return home < 0 ? !(tags[i] >= 0) : home === i;
+  }
   function isSolved(poles, P){
     for(var i = 0; i < poles.length; i++){
-      var p = poles[i];
-      if(!p.length) continue;
-      if(p.length !== P.cap) return false;
-      for(var j = 1; j < p.length; j++) if(p[j] !== p[0]) return false;
+      if(!poles[i].length) continue;
+      if(!placed(poles, i, P.cap, P.tags)) return false;
     }
     return true;
   }
@@ -7509,16 +7530,18 @@ window.SignLogic = (function(){
     for(a = 0; a < poles.length; a++){
       var pa = poles[a];
       if(!pa.length) continue;
+      if(pa.length === 1 && P.tags && P.tags.chain && P.tags.chain[a]) continue;      /* a chained sign stays on its pole */
       var x = pa[pa.length - 1];
       // nothing gained by moving a finished pole, or a pole that is all one type into empty
       var uniform = pa.every(function(v){ return v === x; });
-      if(uniform && pa.length === P.cap) continue;
+      if(uniform && pa.length === P.cap && placed(poles, a, P.cap, P.tags)) continue;
       for(b = 0; b < poles.length; b++){
         if(a === b) continue;
         var pb = poles[b];
         if(pb.length >= P.cap) continue;
         if(pb.length && pb[pb.length - 1] !== x) continue;
-        if(!pb.length && uniform) continue;   // pointless shuffle between empty poles
+        /* pointless shuffle between empty poles, unless a plate gives it a reason: going home, leaving another sign's pole, or moving a full set that stands in the wrong place */
+        if(!pb.length && uniform && !(P.tags && (P.tags[b] === x || (P.tags[a] >= 0 && P.tags[a] !== x) || pa.length === P.cap))) continue;
         out.push([a, b]);
       }
     }
@@ -7585,21 +7608,22 @@ window.SignLogic = (function(){
     for(var i = 1; i < p.length; i++) if(p[i] !== p[0]) return false;
     return true;
   }
-  function legalMove(poles, a, b, cap){
+  function legalMove(poles, a, b, cap, tags){
     if(a === b) return false;
     var pa = poles[a], pb = poles[b];
     if(!pa.length || pb.length >= cap) return false;
-    if(pa.length === cap && uniform(pa)) return false;
+    if(pa.length === 1 && tags && tags.chain && tags.chain[a]) return false;
+    if(placed(poles, a, cap, tags)) return false;
     return !pb.length || topOf(pb) === topOf(pa);
   }
-  function greedyOnce(poles0, cap, rng, maxSteps){
+  function greedyOnce(poles0, cap, rng, maxSteps, tags){
     var poles = clone(poles0), moves = [], last = null, step, a, b;
     for(step = 0; step < maxSteps; step++){
-      if(isSolved(poles, {cap:cap})) return moves;
+      if(isSolved(poles, {cap:cap, tags:tags})) return moves;
       var cand = [];
       for(a = 0; a < poles.length; a++){
         for(b = 0; b < poles.length; b++){
-          if(!legalMove(poles, a, b, cap)) continue;
+          if(!legalMove(poles, a, b, cap, tags)) continue;
           if(last && last[0] === b && last[1] === a) continue;
           var pa = poles[a], pb = poles[b], t = topOf(pa), run = 0, i;
           for(i = pa.length - 1; i >= 0 && pa[i] === t; i--) run++;
@@ -7614,6 +7638,7 @@ window.SignLogic = (function(){
             if(uniform(pa)) sc -= 40;
           }
           if(pa.length > run && pa[pa.length - run - 1] === t) sc += 10;
+          if(tags){ if(tags[b] === t) sc += 80; else if(tags[b] >= 0 && !pb.length) sc -= 30; }
           cand.push({a:a, b:b, sc:sc});
         }
       }
@@ -7625,12 +7650,12 @@ window.SignLogic = (function(){
       moves.push([pick.a, pick.b]);
       last = [pick.a, pick.b];
     }
-    return isSolved(poles, {cap:cap}) ? moves : null;
+    return isSolved(poles, {cap:cap, tags:tags}) ? moves : null;
   }
-  function greedy(poles, cap, rng, restarts){
+  function greedy(poles, cap, rng, restarts, tags){
     var best = null, r;
     for(r = 0; r < (restarts || 40); r++){
-      var m = greedyOnce(poles, cap, rng, 600);
+      var m = greedyOnce(poles, cap, rng, 600, tags);
       if(m && (!best || m.length < best.length)) best = m;
     }
     return best;
@@ -7667,18 +7692,18 @@ window.SignLogic = (function(){
   }
   function generate(n){
     var P = params(n), rng = mulberry32(n*2654435761 + 97);
-    var poles = null, ref = null, attempt;
+    var poles = null, ref = null, attempt, path = null;
     for(attempt = 0; attempt < 24; attempt++){
       var deal = dealRandom(P, rng);
       if(isSolved(deal, P)) continue;
       var sol = greedy(deal, P.cap, rng, 140);
-      if(sol && sol.length >= 8){ poles = deal; ref = sol.length; break; }
+      if(sol && sol.length >= 8){ poles = deal; ref = sol.length; path = sol; break; }
     }
     if(!poles){                       // never ship an unplayable level
       poles = solvedState(P);
       for(var i = 0; i < 160; i++) if(!backStep(poles, P, rng)) break;
       var fb = greedy(poles, P.cap, rng, 60);
-      ref = fb ? fb.length : 24;
+      ref = fb ? fb.length : 24; path = fb;
     }
     // frozen signs: need two taps to lift. Never a pole's bottom or top sign.
     var frozen = [], f = 0, guard = 0;
@@ -7694,11 +7719,37 @@ window.SignLogic = (function(){
     var hidden = [], spots = [];
     poles.forEach(function(p, pi){ for(var si = 0; si < p.length - 1; si++){ var k = pi + ':' + si; if(frozen.indexOf(k) < 0) spots.push(k); } });
     for(var h = 0; h < P.mystery && spots.length; h++) hidden.push(spots.splice(Math.floor(rng()*spots.length), 1)[0]);
-    return {P:P, poles:poles, frozen:frozen, hidden:hidden, cap:P.cap, ref:ref, optimal:null, faces:facesFor(n, P.types)};
+    /* (v133) the plates: taken from where the reference solution leaves each sign, so that solution still works and the par stays fair */
+    var tags = null;
+    if(P.tags && path){
+      var fin = clone(poles), where = {}, ts = [], t0, q;
+      path.forEach(function(m){ fin[m[1]].push(fin[m[0]].pop()); });
+      fin.forEach(function(pp, i2){ if(pp.length) where[pp[0]] = i2; });
+      for(t0 = 0; t0 < P.types; t0++) ts.push(t0);
+      for(t0 = ts.length - 1; t0 > 0; t0--){ q = Math.floor(rng()*(t0 + 1)); var sw = ts[t0]; ts[t0] = ts[q]; ts[q] = sw; }
+      tags = poles.map(function(){ return -1; });
+      ts.slice(0, P.tags).forEach(function(t){ if(where[t] != null) tags[where[t]] = t; });
+    }
+    /* (v134) chained signs: only a bottom sign that the reference solution never lifts can be chained, so that solution still works.
+       tags.chain[pole] = true; the pole is that sign's home, as if it carried its plate. A chained sign is never under the snow. */
+    if(P.chains && path){
+      var len = poles.map(function(pp){ return pp.length; }), still = poles.map(function(pp){ return pp.length > 0; }), cand = [], c0;
+      path.forEach(function(m){ len[m[0]]--; if(len[m[0]] === 0) still[m[0]] = false; len[m[1]]++; });
+      still.forEach(function(v, i3){ if(v) cand.push(i3); });
+      for(c0 = cand.length - 1; c0 > 0; c0--){ var q2 = Math.floor(rng()*(c0 + 1)), sw2 = cand[c0]; cand[c0] = cand[q2]; cand[q2] = sw2; }
+      cand = cand.slice(0, P.chains);
+      if(cand.length){
+        if(!tags) tags = poles.map(function(){ return -1; });
+        tags.chain = poles.map(function(){ return false; });
+        cand.forEach(function(i3){ tags.chain[i3] = true; tags[i3] = poles[i3][0]; });
+        hidden = hidden.filter(function(k){ var q3 = k.split(':'); return !(q3[1] === '0' && tags.chain[+q3[0]]); });
+      }
+    }
+    return {P:P, poles:poles, frozen:frozen, hidden:hidden, cap:P.cap, ref:ref, optimal:null, faces:facesFor(n, P.types), tags:tags, path:path};
   }
 
   return {CAP:CAP, params:params, generate:generate, solve:solve, greedy:greedy,
-          isSolved:isSolved, legalMoves:legalMoves, clone:clone, mulberry32:mulberry32};
+          isSolved:isSolved, legalMoves:legalMoves, clone:clone, mulberry32:mulberry32, placed:placed};
 })();
 </script>
 <script>
@@ -10566,13 +10617,22 @@ window.SyrupLogic = (function(){
     /* (v127) the plate each type wears on this level */
     var FACES = level.faces && level.faces.list ? level.faces.list : null;
     function face(t){ return FACES && FACES[t] != null ? FACES[t] : t; }
+    /* (v133) the plates over the poles: which sign must finish where */
+    var TAGS = level.tags && level.tags.some(function(t){ return t >= 0; }) ? level.tags : null;
+    /* (v134) fixed signs: the bottom sign of these poles never moves.
+       (v135) Don did not like the padlock and chain: the sign is bolted to its pole, one bolt at its top and one at its
+       bottom; a tap on it shakes it and says each time that it cannot be moved. */
+    var CHAIN = TAGS && TAGS.chain && TAGS.chain.some(function(v){ return v; }) ? TAGS.chain : null;
     var inst = {
       status:'play', result:null, lose:null, tip:null,
       boosters:['undo','hint'], subtitle:null, showHud:true,
       twist:(level.hidden || []).length ? 'mystery' : null
     };
     /* a plate the player has never had on the poles is named once */
-    (FACES || []).some(function(f){ if(f < 8 || C.save.seenTut['sg_' + f] || !C.SIGNS[f]) return false; C.save.seenTut['sg_' + f] = 1; C.persist(); if(!api.firstTime) inst.tip = C.t('sgNew') + ' ' + (C.SIGNS[f].name[C.save.lang] || C.SIGNS[f].name.en) + '.'; return true; });
+    /* (v133) the plates over the poles are explained once; a new sign's name then waits for the next level */
+    var tagSaid = !!(CHAIN && !api.firstTime && C.newTip(inst, api, 'sg_chain', 'sgChainTip'));
+    if(!tagSaid) tagSaid = !!(TAGS && !api.firstTime && C.newTip(inst, api, 'sg_tags', 'sgTagTip'));
+    if(!tagSaid) (FACES || []).some(function(f){ if(f < 8 || C.save.seenTut['sg_' + f] || !C.SIGNS[f]) return false; C.save.seenTut['sg_' + f] = 1; C.persist(); if(!api.firstTime) inst.tip = C.t('sgNew') + ' ' + (C.SIGNS[f].name[C.save.lang] || C.SIGNS[f].name.en) + '.'; return true; });
 
     /* ---------- rules ---------- */
     function canDrop(i, type){
@@ -10580,12 +10640,8 @@ window.SyrupLogic = (function(){
       if(p.length >= cap) return false;
       return !p.length || p[p.length-1] === type;
     }
-    function isDone(i){
-      var p = S.poles[i];
-      if(p.length !== cap) return false;
-      for(var j = 1; j < p.length; j++) if(p[j] !== p[0]) return false;
-      return true;
-    }
+    function isDone(i){ return SL.placed(S.poles, i, cap, TAGS); }
+    function fullSet(i){ var p = S.poles[i]; if(p.length !== cap) return false; for(var j = 1; j < p.length; j++) if(p[j] !== p[0]) return false; return true; }
     function frozenAt(i){
       var p = S.poles[i];
       if(!p.length) return 0;
@@ -10596,7 +10652,7 @@ window.SyrupLogic = (function(){
         for(var j = 0; j < S.poles.length; j++) if(j !== S.held.from && canDrop(j, S.held.type)) return true;
         return true;        // can always put it back
       }
-      return SL.legalMoves(S.poles, {cap:cap}).length > 0;
+      return SL.legalMoves(S.poles, {cap:cap, tags:TAGS}).length > 0;
     }
 
     /* ---------- geometry ---------- */
@@ -10659,6 +10715,11 @@ window.SyrupLogic = (function(){
       var p = S.poles[i];
       if(!p.length) return;
       if(isDone(i)){ S.shake[i] = .25; C.sfx.bumpTone(); return; }   // a finished pole stays put
+      if(CHAIN && CHAIN[i] && p.length === 1){                       /* the chained sign stays on its pole */
+        S.shake[i] = .34; S.boltT = .34; C.sfx.bumpTone(); if(C.haptic) C.haptic([14, 36, 14]);
+        var nowT = Date.now(); if(!S.chainSaid || nowT - S.chainSaid > 1600){ S.chainSaid = nowT; api.toast(C.t('sgChainSaid')); }
+        return;
+      }
       var key = i + ':' + (p.length-1);
       if(S.frozen[key]){
         S.frozen[key]--;
@@ -10701,6 +10762,11 @@ window.SyrupLogic = (function(){
       S.anim = null;
       S.bounce[a.to] = .26;
       if(a.back) return;
+      if(TAGS && fullSet(a.to) && !isDone(a.to)){                 /* a full set on the wrong pole: it can be lifted again; say why, once */
+        S.shake[a.to] = .3; C.sfx.bumpTone();
+        if(!S.wrongSaid){ S.wrongSaid = true; api.toast(C.t('sgTagWrong')); }
+      }
+      if(S.done[a.to] && !isDone(a.to)) S.done[a.to] = false;
       if(isDone(a.to) && !S.done[a.to]){
         S.done[a.to] = true; S.popT[a.to] = .45;
         C.sfx.clear(); C.haptic([10,30,10]);
@@ -10710,7 +10776,7 @@ window.SyrupLogic = (function(){
         S.earned = (S.earned || 0) + 6;
         float(pos.x, pos.y - G.pitch, '+6', '#ffd34d', 18);
       }
-      if(SL.isSolved(S.poles, {cap:cap})){
+      if(SL.isSolved(S.poles, {cap:cap, tags:TAGS})){
         S.over = true; S.winT = 0; api.refresh();
       } else if(!anyMove()){
         S.over = true; inst.status = 'lost';
@@ -10735,7 +10801,7 @@ window.SyrupLogic = (function(){
       if(S.anim || S.over) return false;
       if(!api.spend(C.COST.hint)) return false;
       if(S.held){ S.poles[S.held.from].push(S.held.type); S.held = null; }
-      var sol = SL.greedy(S.poles, cap, Math.random, 160);
+      var sol = SL.greedy(S.poles, cap, Math.random, 160, TAGS);
       if(!sol || !sol.length){ api.toast(C.t('noMoves')); return false; }
       S.hintMove = sol[0]; S.hintT = 4;
       C.sfx.coin();
@@ -10824,6 +10890,15 @@ window.SyrupLogic = (function(){
       c.fillStyle = grad; C.rrect(c, x - pw/2, topY, pw, baseY - topY, pw/2); c.fill();
       C.rrect(c, x - pw/2, topY, pw, baseY - topY, pw/2); C.clayShade(c, x - pw/2, topY, pw, baseY - topY, 0.35);
       C.clayBall(c, x, topY + 1, pw*0.72, '#c7bfc5');
+      if(TAGS && TAGS[i] >= 0 && !(CHAIN && CHAIN[i])){             /* (v133) the plate (a chained pole needs none: the padlock says it): a small copy of the sign that belongs here, on a cream tab over the cap */
+        var tw = G.signW*0.5, th = G.slot*0.46, ty = topY - th*0.62, ok = !!S.done[i], bobT = ok ? 0 : Math.sin(S.time*2.4 + i)*1.2;
+        c.save(); c.translate(0, bobT);
+        c.fillStyle = 'rgba(20,28,40,.2)'; C.rrect(c, x - tw*0.62 + 1.5, ty - th*0.62 + 2.5, tw*1.24, th*1.24, th*0.3); c.fill();
+        c.fillStyle = ok ? '#ffe9a3' : '#fff6e2'; C.rrect(c, x - tw*0.62, ty - th*0.62, tw*1.24, th*1.24, th*0.3); c.fill();
+        c.strokeStyle = ok ? '#e3b23c' : '#d9c7a2'; c.lineWidth = 1.5; C.rrect(c, x - tw*0.62, ty - th*0.62, tw*1.24, th*1.24, th*0.3); c.stroke();
+        C.drawSign(c, face(TAGS[i]), x, ty, tw, th);
+        c.restore();
+      }
       // finished pole gets a warm glow and a tick
       if(S.done[i]){
         c.save();
@@ -10866,6 +10941,17 @@ window.SyrupLogic = (function(){
         C.drawSignEdge(c, face(list[j]), pos.x, yy + Math.max(2, sh*.085), sw, sh, 'rgba(22,30,42,.45)');
         C.drawSignEdge(c, face(list[j]), pos.x, yy + Math.max(1, sh*.045), sw, sh, 'rgba(40,52,68,.7)');
         C.drawSign(c, face(list[j]), pos.x, yy, sw, sh);
+        if(CHAIN && CHAIN[i] && j === 0){                           /* two clay bolts hold it to the pole: one at the top, one at the bottom */
+          /* (v136) Don: the hexagon nut was too big and did not read as a bolt. Two small round screw heads with a cross slot, as on a real sign. */
+          var br = Math.max(4, sh*0.075);
+          [-0.38, 0.38].forEach(function(dy){
+            var bx = pos.x, by = yy + sh*dy;
+            c.fillStyle = 'rgba(20,28,40,.38)'; c.beginPath(); c.arc(bx + 0.7, by + 1.1, br, 0, 6.283); c.fill();
+            C.clayBall(c, bx, by, br, '#cdd0d6');
+            c.save(); c.strokeStyle = 'rgba(64,72,86,.9)'; c.lineWidth = Math.max(1, br*0.3); c.lineCap = 'round';
+            c.beginPath(); c.moveTo(bx - br*0.48, by); c.lineTo(bx + br*0.48, by); c.moveTo(bx, by - br*0.48); c.lineTo(bx, by + br*0.48); c.stroke(); c.restore();
+          });
+        }
         if(S.frozen[key]){
           c.save();
           C.shapePath(c, 'circle', pos.x, yy, sw*.52);
@@ -11064,7 +11150,7 @@ window.SyrupLogic = (function(){
       if(key !== cache.key){
         cache.key = key; cache.mv = null;
         var poles = SL.clone(S.poles); if(S.held) poles[S.held.from].push(S.held.type);
-        var sol = SL.greedy(poles, cap, Math.random, 240);
+        var sol = SL.greedy(poles, cap, Math.random, 240, TAGS);
         if(sol && sol.length) cache.mv = sol[0];
       }
       if(S.held){                                              // a sign is up: show where it can go
@@ -24775,7 +24861,7 @@ window.RestoreStory = {
   ];
   /* (v131) Don's third set: eight more landmarks, staged art only (st:1). Each one opens at a level (at), so the
      neighbours keep arriving all the way up the map and the festival stage comes last, after the page at level 750.
-     They stay out of the game until their keepers' pictures are in: tests switch them on with ?lm22=1. */
+     (v137) Their keepers' pictures arrived on 24 December (portraits, two moods, standing figures, keepsakes): they are in the game. */
   var MORE = [
     {id:'bridge',     en:'Jacques-Cartier Bridge', fr:'Pont Jacques-Cartier', st:1, at:251},
     {id:'chalet',     en:'Mount Royal Chalet',     fr:'Chalet du Mont-Royal', st:1, at:330},
@@ -24786,7 +24872,7 @@ window.RestoreStory = {
     {id:'levis',      en:'Lévis Tower',            fr:'Tour de Lévis',        st:1, at:751},
     {id:'stage',      en:'Festival stage',         fr:'Scène des festivals',  st:1, at:850}
   ];
-  if(/[?&]lm22=1/.test(location.search)) LM = LM.concat(MORE);
+  LM = LM.concat(MORE);
   var STEPS = 5;
   var TXT = {
     en:{title:'Restore Montréal', step:['Clear the rubble', 'Repair', 'Paint', 'Decorate', 'Bring it to life'], go:'Restore', need:'{n} more ★ needed.<span> Win levels to earn stars!</span>',
@@ -24949,7 +25035,7 @@ window.RestoreStory = {
         all:'It has never looked this good. Thank you, truly.',
         keep:{clock:'the clock key', notredame:'a bronze bell', plateau:'a paintbrush', bakery:'a sesame bagel', market:'a ripe tomato', cross:'a pine cone', stadium:'a whistle',
               biosphere:'a leaf under glass', habitat:'rolled plans', lachine:'a toy boat', bonsecours:'a thimble and thread', ramezay:'a trowel', atwater:'a red tulip', oratory:'a hand bell',
-              bridge:'a green rivet', chalet:'binoculars', beaver:'a little oar', garden:'a seedling', lafontaine:'a tiny accordion', windsor:'a red lantern', levis:'a spyglass', stage:'a microphone'}},
+              bridge:'three green rivets', chalet:'binoculars', beaver:'a little oar', garden:'a seedling', lafontaine:'a tiny accordion', windsor:'a red lantern', levis:'a spyglass', stage:'a stage mic'}},
     fr:{title:'Décorer', add:'Ajouter', pick:'Choisis un des trois', full:'Entièrement décoré!', chip:'Décorer', keeps:'Souvenirs', gives:'{who} t’offre un souvenir :', givesN:'{who} a un souvenir pour toi, {name} :', allN:'Ça n’a jamais été aussi beau. Merci, {name}.', need:'Encore {n} ★',
         ask:{lamp:'Il fait noir tôt, ici. Quel lampadaire préfères-tu?', bench:'Les gens voudront s’asseoir et regarder. Choisis un banc.', planter:'Un peu de couleur près de la porte? Choisis les fleurs.',
              tree:'Un peu d’ombre ferait du bien. Quel arbre?', fountain:'J’ai toujours voulu une fontaine ici. Laquelle?', stall:'Un kiosque attirerait du monde. Qu’est-ce qu’on y vend?',
@@ -24958,8 +25044,8 @@ window.RestoreStory = {
         thanks:['Parfait. Je ne changerais rien.', 'Regarde-moi ça. On se sent chez soi.', 'Bon œil! Tout le monde va le remarquer.', 'Oui! C’est celui que j’espérais.'],
         all:'Ça n’a jamais été aussi beau. Merci, vraiment.',
         keep:{clock:'la clé de l’horloge', notredame:'une cloche de bronze', plateau:'un pinceau', bakery:'un bagel au sésame', market:'une tomate mûre', cross:'une cocotte de pin', stadium:'un sifflet',
-              biosphere:'une feuille sous la loupe', habitat:'des plans roulés', lachine:'un petit bateau', bonsecours:'un dé et du fil', ramezay:'un transplantoir', atwater:'une tulipe rouge', oratory:'une clochette',
-              bridge:'un rivet vert', chalet:'des jumelles', beaver:'une petite rame', garden:'une pousse', lafontaine:'un accordéon', windsor:'une lanterne', levis:'une longue-vue', stage:'un micro'}}
+              biosphere:'une feuille sous la loupe', habitat:'des plans roulés', lachine:'un petit bateau', bonsecours:'un dé et du fil', ramezay:'une petite pelle', atwater:'une tulipe rouge', oratory:'une clochette',
+              bridge:'trois rivets verts', chalet:'des jumelles', beaver:'une petite rame', garden:'une pousse', lafontaine:'un accordéon', windsor:'une lanterne', levis:'une longue-vue', stage:'un micro'}}
   };
   function dtx(k){ return DTX[C.save.lang === 'fr' ? 'fr' : 'en'][k]; }
   function dname(t){ return DC[t][C.save.lang === 'fr' ? 1 : 0]; }
@@ -25096,6 +25182,10 @@ window.RestoreStory = {
   }
 
   /* ---------- the card ---------- */
+  /* (v137) "You have 12 ★": the words sit in their own tag so a narrow phone can show the number alone and keep the
+     stars, Decorate and Keepsakes on one line. In English that row used to wrap at 360 px and push the card past the screen. */
+  function haveHtml(){ var t = tx('have'), k = t.indexOf('{n}'); return '<i>' + t.slice(0, k) + '</i>' + have() + t.slice(k + 3); }
+
   function show(after, again){
     var c = cur(), r = st(), i = c ? c.i : LM.length - 1, l = LM[i];
     var thumbs = LM.map(function(x, j){
@@ -25116,7 +25206,7 @@ window.RestoreStory = {
       '<canvas class="rs-cv" width="640" height="560"></canvas>' +
       '<div class="rs-steps">' + stepDots + '</div>' +
       (c ? '<p class="rs-task">' + tx('step')[c.s] + '</p>' : '<p class="rs-task">' + esc(C.who() ? tx('allDoneN').replace('{name}', C.who()) : tx('allDone')) + '</p>') + say +
-      '<div class="rs-chips"><span class="rs-have">' + tx('have').replace('{n}', have()) + '</span>' +
+      '<div class="rs-chips"><span class="rs-have">' + haveHtml() + '</span>' +
         (restored() > 0 ? '<button class="rs-chipb" id="rsDec">' + dtx('chip') + (decTodo() >= 0 ? '<b></b>' : '') + '</button><button class="rs-chipb" id="rsKeeps">' + dtx('keeps') + ' ' + restored() + '/' + LM.length + '</button>' : '') + '</div>' +
       '<div class="rs-strip' + (LM.length > 14 ? ' many' : '') + '">' + thumbs + '</div>' +
       '<div class="stack">' +
@@ -25142,7 +25232,7 @@ window.RestoreStory = {
       if(gate || have() < need || go.disabled) return;
       go.disabled = true;
       r.spent += need; r.done += 1; C.persist();
-      var hv = document.querySelector('#overlay .rs-have'); if(hv) hv.textContent = tx('have').replace('{n}', have());
+      var hv = document.querySelector('#overlay .rs-have'); if(hv) hv.innerHTML = haveHtml();
       if(C.sfx.star) C.sfx.star(c.s); C.haptic([10, 30, 10]);
       var p1 = staged ? 1 : (c.s + 1)/STEPS, last = c.s + 1 >= STEPS;
       var cardEl = document.querySelector('#overlay .card'), ham = null;
@@ -26222,7 +26312,7 @@ window.RestoreStory = {
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 132;
+  var APP_VERSION = 137;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -30178,11 +30268,9 @@ window.RestoreStory = {
       if(!game.booster('undo')){ showLose(); }
       refresh();
     };
-    if(la) la.onclick = function(){
-      openOverlay('<h2>' + C.t('adTitle') + '</h2><p>' + C.t('adBody') + '</p><div class="adbar"><i id="adFill"></i></div>');
-      requestAnimationFrame(function(){ requestAnimationFrame(function(){ var f = $('#adFill'); if(f) f.style.width = '100%'; }); });
-      setTimeout(function(){ closeOverlay(); game.continueAfterLoss(); }, reduceMotion ? 600 : 2700);
-    };
+    /* (v137) The game has no ads. A player short of coins gets the extra stop or the second chance as a gift, said plainly:
+       this used to open a stand-in "ad" card left over from the first prototype. */
+    if(la) la.onclick = function(){ closeOverlay(); game.continueAfterLoss(); refresh(); toast(C.t('adTitle')); };
     $('#lRetry').onclick = function(){ closeOverlay(); restartCurrent(); };
     $('#lMap').onclick = function(){
       closeOverlay();
@@ -31176,6 +31264,7 @@ window.RestoreStory = {
     home:showHome,
     state:function(){ return game ? game.state : null; },
     inst:function(){ return game; },
+    refresh:function(){ refresh(); },                 // for tests: the bar and the win or lose card catch up with the game now
     mapScroll:function(){ return map.target != null ? map.target : map.scroll; },
     mapScrollTo:function(v){ map.target = null; map.scroll = C.clamp(v, 0, map.maxScroll || 0); },     // for tests: look at one part of the map
     mapInfo:function(){
