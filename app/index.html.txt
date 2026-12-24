@@ -1094,12 +1094,12 @@ button:focus-visible{ outline-color:var(--pp-lav-ink); }
 .hm-pal{ position:absolute; pointer-events:none; background-repeat:no-repeat; background-size:1000% 100%; filter:drop-shadow(0 3px 3px rgba(30,30,40,.25)); will-change:transform; }
 .isvid.night .hm-pal{ filter:brightness(.78) saturate(.92) drop-shadow(0 3px 3px rgba(30,30,40,.25)); }
 /* (v120) the privacy notice */
-#overlay .pvcard .pv-txt{ max-height:52vh; overflow-y:auto; text-align:left; padding:2px 4px; margin:0 -4px 8px; -webkit-overflow-scrolling:touch; }
+#overlay .pvcard .pv-txt{ max-height:52vh; max-height:52cqh; overflow-y:auto; text-align:left; padding:2px 4px; margin:0 -4px 8px; -webkit-overflow-scrolling:touch; }
 #overlay .card .pv-txt p{ font:500 13px/1.45 "Poppins Text","Poppins",sans-serif; color:#4a3428; margin:0 0 9px; text-align:left; overflow-wrap:anywhere; }
 #overlay .card .pv-txt p.pv-id{ margin-top:4px; padding:7px 10px; border-radius:12px; background:#fff3d9; }
 #overlay .card .pv-txt p.pv-id b{ font:15px/1 "Fredoka","Poppins Text",sans-serif; letter-spacing:.5px; }
 #overlay .avcard .av-p{ margin:2px 0 10px; }
-.av-g{ display:grid; grid-template-columns:repeat(4, 1fr); gap:9px; max-height:46vh; overflow-y:auto; padding:6px 4px 8px; margin:0 -4px; -webkit-overflow-scrolling:touch; }
+.av-g{ display:grid; grid-template-columns:repeat(4, 1fr); gap:9px; max-height:46vh; max-height:46cqh; overflow-y:auto; padding:6px 4px 8px; margin:0 -4px; -webkit-overflow-scrolling:touch; }
 .av-t{ position:relative; aspect-ratio:1; border:0; border-radius:50%; background:#fff3d9; padding:0; overflow:hidden; cursor:pointer;
   box-shadow:inset 0 3px 2px rgba(255,255,255,.7), inset 0 -4px 6px rgba(120,80,40,.14), 0 3px 0 #e2c9a0; transition:transform .15s; }
 .av-t img{ position:absolute; left:50%; bottom:-3%; height:88%; width:auto; transform:translateX(-50%); pointer-events:none; }
@@ -1191,6 +1191,13 @@ html.calm .fr-pal i{ animation:none !important; } html.calm .fr-pal span{ transi
 .pf-stats .rs b{ font-size:21px; }
 .pf-stats .rs b small{ font:800 12px "Poppins Text",sans-serif; color:var(--pp-ink2); text-transform:none; letter-spacing:0; }
 .pfcard .lrow{ margin-bottom:12px; }
+/* (v128) the smallest phones (568 px tall and under): the profile card ran 33 px past the screen and hid its Done button */
+@media (max-height:600px){
+  .pfcard .pf-head{ margin-bottom:8px; }
+  .pfcard .pf-stats{ margin-bottom:8px; }
+  .pfcard .pf-stats .rs{ padding-top:6px; padding-bottom:5px; }
+  .pfcard .lrow{ margin-bottom:7px; padding-top:8px; padding-bottom:8px; }
+}
 .nm-av{ display:flex; justify-content:center; margin:2px 0 10px; }
 .nmcard p.small{ margin:0 0 12px; text-align:center; font-size:13.5px; }
 .nm-row{ display:flex; gap:8px; margin:0 0 12px; }
@@ -1700,7 +1707,7 @@ html{ background:var(--grain), var(--clay-band); }
 .rs h2{ margin-bottom:2px; }
 .rs-name{ margin:2px 0 0; text-align:center; font:600 18px "Fredoka","Poppins Text",sans-serif; color:var(--pp-ink, #3a2a4a); }
 .rs-name span{ font:700 12px "Poppins Text",sans-serif; color:#9a8a7a; margin-left:4px; }
-.rs-cv{ display:block; width:auto; max-width:100%; height:auto; max-height:calc(100vh - 512px); min-height:120px; aspect-ratio:640/560; margin:2px auto 0; }
+.rs-cv{ display:block; width:auto; max-width:100%; height:auto; max-height:calc(100vh - 512px); max-height:calc(100cqh - 512px); min-height:120px; aspect-ratio:640/560; margin:2px auto 0; }
 .rs-steps{ display:flex; justify-content:center; gap:8px; margin:2px 0 4px; }
 .rs-steps b{ width:34px; height:10px; border-radius:6px; background:#e6dccd; box-shadow:inset 0 2px 2px rgba(90,60,30,.18); }
 .rs-steps b.on{ background:linear-gradient(#9fe39a, #5cbf58); box-shadow:0 1px 0 #3f8f3c; }
@@ -1864,10 +1871,14 @@ html{ background:var(--grain), var(--clay-band); }
 .fx-iris{ position:absolute; width:0; height:0; border-radius:50%; transform:translate(-50%,-50%); box-shadow:0 0 0 7px #ffb04a, 0 0 0 16px #fff3d9, 0 0 0 250vmax #2a2238; animation:fxIris .38s cubic-bezier(.5,0,.8,.5) both; }
 @keyframes fxIris{ from{ width:260vmax; height:260vmax; } to{ width:0; height:0; } }
 .fx-iris.out{ transition:opacity .4s; opacity:0; }
+/* (v128) a card taller than the screen scrolls inside itself (set by fitCard), and the smallest phones get tighter cards */
+#overlay > .card.tall{ max-height:calc(100vh - 36px); max-height:calc(100cqh - 36px); overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; touch-action:pan-y; scrollbar-width:none; }
+#overlay > .card.tall::-webkit-scrollbar{ display:none; }
+#overlay > .card.snug .wphoto{ max-width:170px; margin-bottom:6px; } #overlay > .card.snug{ padding-top:16px; padding-bottom:14px; } #overlay > .card.snug .btn{ margin-top:7px; }
 /* (v122) jigsaw: the collection, the size card, the finished picture */
 #overlay > .card.jgcard{ width:min(100%, 400px); box-sizing:border-box; }
 .jg-sub{ margin:-2px 0 8px; }
-.jg-g{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; max-height:52vh; overflow-y:auto; overflow-x:hidden; padding:6px 5px 10px; margin:0 -5px 10px;
+.jg-g{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; max-height:52vh; max-height:52cqh; overflow-y:auto; overflow-x:hidden; padding:6px 5px 10px; margin:0 -5px 10px;
   -webkit-overflow-scrolling:touch; touch-action:pan-y; overscroll-behavior:contain; }
 .jg-t{ position:relative; border:0; padding:5px 5px 0; margin:0; min-width:0; cursor:pointer; border-radius:15px 13px 16px 12px / 13px 16px 12px 15px; background:var(--grain), linear-gradient(#fff8ea, #f0dcbd);
   box-shadow:0 4px 0 #cba77c, 0 8px 12px rgba(60,35,20,.22), inset 0 2px 0 rgba(255,255,255,.8); animation:rowIn .34s cubic-bezier(.3,1.3,.5,1) backwards; }
@@ -1897,7 +1908,8 @@ html{ background:var(--grain), var(--clay-band); }
 .jg-pay{ flex:0 0 auto; min-width:44px; display:flex; align-items:center; justify-content:flex-end; gap:4px; font:600 14px "Fredoka","Poppins Text",sans-serif; }
 .jg-name{ margin:0 0 4px; display:flex; flex-direction:column; align-items:center; gap:1px; } .jg-name b{ font:600 17px "Fredoka","Poppins Text",sans-serif; color:#4a3428; text-align:center; }
 @media (max-height:780px){ .jg-pic.done{ width:min(36vw, 132px, 19vh); } }
-@media (max-height:700px){ .jg-g{ max-height:46vh; } .jg-pic{ width:min(34vw, 122px, 19vh); margin-bottom:8px; } .jg-turn{ padding-top:2px; padding-bottom:2px; } .jg-pic.done{ width:min(28vw, 100px, 15vh); padding:6px; margin-bottom:4px; } .jgcard .jg-name b{ font-size:15px; } }
+@media (max-height:700px){ .jg-g{ max-height:46vh; max-height:46cqh; } .jg-pic{ width:min(34vw, 122px, 19vh); margin-bottom:8px; } .jg-turn{ padding-top:2px; padding-bottom:2px; } .jg-pic.done{ width:min(28vw, 100px, 15vh); padding:6px; margin-bottom:4px; } .jgcard .jg-name b{ font-size:15px; } }
+@media (max-height:600px){ .av-g{ max-height:36vh; max-height:36cqh; } .jg-pic{ width:min(24vw, 84px, 13vh); margin-bottom:6px; } .jg-pic.done{ width:min(20vw, 70px, 10vh); } .jg-sizes .jg-sz{ min-height:50px; } }
 /* (v121) every mini-game opens its own way */
 .fx-lv{ position:absolute; inset:0; overflow:hidden; }
 .fx-lv::before{ content:""; position:absolute; inset:0; background:#f6ead6; }
@@ -2107,7 +2119,7 @@ html{ background:var(--grain), var(--clay-band); }
 .sk-pic.sk-swatch{ border-radius:50%; width:104px; height:104px; box-shadow:0 0 0 4px #fff, 0 4px 10px rgba(90,60,20,.25), inset 0 -10px 16px rgba(0,0,0,.14), inset 0 8px 10px rgba(255,255,255,.35); }
 #overlay .card .sk p.sk-phrase{ font-size:21px; margin:2px 6px 12px; }
 /* the school card: every grade, its four classes and its test */
-.sc-list{ max-height:calc(100vh - 330px); min-height:150px; overflow-y:auto; -webkit-overflow-scrolling:touch; text-align:left; margin:0 -4px 6px; padding:2px 4px; }
+.sc-list{ max-height:calc(100vh - 330px); max-height:calc(100cqh - 330px); min-height:150px; overflow-y:auto; -webkit-overflow-scrolling:touch; text-align:left; margin:0 -4px 6px; padding:2px 4px; }
 .sc-gr{ padding:8px 8px 9px; border-radius:16px; background:rgba(255,255,255,.6); margin-bottom:8px; box-shadow:0 1px 0 rgba(120,90,50,.16) inset, 0 2px 0 rgba(120,90,50,.1); animation:rsUp .3s ease-out both; }
 .sc-gr.far{ opacity:.5; }
 .sc-gh{ display:flex; align-items:center; gap:6px; margin-bottom:7px; }
@@ -2157,7 +2169,7 @@ html{ background:var(--grain), var(--clay-band); }
 .dc-opts{ display:flex; justify-content:center; gap:10px; margin:0 0 10px; }
 .dc-opt{ width:72px; height:72px; border-radius:18px; border:0; padding:0; background:#fffaf0; box-shadow:0 3px 0 #dcc9a4, 0 0 0 1px rgba(160,120,40,.15) inset; }
 .dc-opt.on{ box-shadow:0 0 0 3px #62b98a, 0 3px 0 #dcc9a4; background:#eefaf1; }
-.rs-dec .rs-cv{ max-height:calc(100vh - 560px); }
+.rs-dec .rs-cv{ max-height:calc(100vh - 560px); max-height:calc(100cqh - 560px); }
 @media (max-height:720px){ .dc-what{ display:none; } .dc-opt{ width:56px; height:56px; border-radius:14px; } .dc-spot{ width:34px; height:34px; } .rs-dec .rs-cv{ max-height:calc(100vh - 500px); min-height:110px; } .dc-opts{ margin-bottom:6px; } }
 .ks-grid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:8px 6px; margin:6px 0 12px; }
 .ks{ display:flex; flex-direction:column; align-items:center; gap:2px; }
@@ -14565,6 +14577,16 @@ window.SyrupLogic = (function(){
     var floor = shadowFloor(W*2.4, H*2.4, 0.3); floor.position.set(W/2, 0, H/2); scene.add(floor);
     var items = {};
     function noCull(o){ o.traverse(function(m){ m.frustumCulled = false; }); return o; }
+    var keep = null, kept = false, sig = NaN, age = 0;
+    function stamp(){
+      var t = 0, n = 0, k, o;
+      for(k in items){
+        o = items[k]; n++;
+        if(!o.visible){ t += n*0.731; continue; }
+        t += (o.position.x*1.37 + o.position.y*2.11 + o.position.z*3.73 + o.rotation.x*5.1 + o.rotation.y*7.7 + o.rotation.z*11.3 + o.scale.x*13.9)*(1 + n*0.013);
+      }
+      return t + n*1000003;
+    }
     return {
       kx:KX, ky:KY,
       add:function(id, obj){ items[id] = noCull(obj); scene.add(obj); return obj; },
@@ -14575,8 +14597,24 @@ window.SyrupLogic = (function(){
       cone:function(id, size){ var c = cone(false); c.scale.setScalar(size); return this.add(id, c); },
       // the player's clay cone seen from above (assets/ui/bc_cone.webp), lying flat and lifted a little so it casts a shadow
       paintedCone:function(id, size){ var p = paintedCone(size); return p ? this.add(id, p) : null; },
-      drawTo:function(c){ c.drawImage(render(scene, cam, px.w, px.h, true), 0, 0, W, H); },
-      dispose:function(){ disposeScene(scene); }
+      /* (v128) A lot where nothing moves is not drawn again: most of a Bus rush level is the player thinking, and
+         rendering the same 3D picture sixty times a second only warms the phone. The lot is "stamped" from where every
+         piece stands; a still lot is rendered once into a kept picture and that picture is shown until a piece moves.
+         It is still redrawn about once a second, so a painting that arrives late is never missed. */
+      drawTo:function(c){
+        var st = stamp();
+        if(st !== sig){ sig = st; kept = false; c.drawImage(render(scene, cam, px.w, px.h, true), 0, 0, W, H); return; }
+        if(!kept || ++age >= 45){
+          var gl = render(scene, cam, px.w, px.h, true);
+          if(!keep) keep = document.createElement('canvas');
+          if(keep.width !== px.w || keep.height !== px.h){ keep.width = px.w; keep.height = px.h; }
+          var kc = keep.getContext('2d'); kc.clearRect(0, 0, px.w, px.h); kc.drawImage(gl, 0, 0);
+          kept = true; age = 0;
+        }
+        c.drawImage(keep, 0, 0, W, H);
+      },
+      __rest:function(){ return kept; },
+      dispose:function(){ keep = null; kept = false; disposeScene(scene); }
     };
   }
 
@@ -17639,6 +17677,14 @@ window.SyrupLogic = (function(){
       c.fillStyle = '#fbf6ee'; C.rrect(c, G.bx - 10, G.by - 10, G.bw + 20, G.bw + 20, 18); c.fill();
       c.restore();
       C.claySlab(c, G.bx - 10, G.by - 10, G.bw + 20, G.bw + 20, 18, '#fbf6ee', {lift:0, k:0.5, rim:0.5});   // a slab of pale clay
+      /* (v128) the map is a tray of pressed clay tiles, not a blank sheet: each square is a little raised pad with a soft
+         shadow under its lower edge, in two close tones like a checkerboard */
+      for(var ti2 = 0; ti2 < W; ti2++) for(var tj2 = 0; tj2 < W; tj2++){
+        var tx2 = G.bx + ti2*G.cell + 2.5, ty2 = G.by + tj2*G.cell + 2.5, ts2 = G.cell - 5, tr2 = Math.max(4, G.cell*0.16);
+        c.fillStyle = 'rgba(128,96,58,.13)'; C.rrect(c, tx2 + 0.6, ty2 + 1.8, ts2, ts2, tr2); c.fill();
+        c.fillStyle = (ti2 + tj2) % 2 ? '#fdf9f2' : '#f8f1e4'; C.rrect(c, tx2, ty2, ts2, ts2, tr2); c.fill();
+        c.fillStyle = 'rgba(255,255,255,.55)'; C.rrect(c, tx2 + 2, ty2 + 1.5, ts2 - 4, Math.max(2, ts2*0.16), tr2*0.6); c.fill();
+      }
       // the grid, as faint dots where streets meet
       c.fillStyle = 'rgba(40,60,90,.16)';
       for(var i = 0; i <= W; i++) for(var j = 0; j <= W; j++){
@@ -24238,10 +24284,77 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
     if(k >= list.length - 1){ finish(); return; }
     k++; page(false);
   }
+  /* (v129) The tour passes through each part of town four times in a thousand levels, and it used to say the very same
+     line each time. Now the story moves with the player: the second visit shows the place waking up, the third has the
+     neighbours joining in, and the fourth is the last stretch before the big night of the ending. Three more lines a
+     place, for chapters 11 to 20, 21 to 30 and 31 to 40. */
+  var CHAP_MORE = {
+    oldmtl:{en:['Back in Old Montréal. The shutters are open now and the café chairs are out. Keep going!',
+                'Word has spread: the little cone is back. Baptiste rings the bells to say hello.',
+                'The last stretch starts where it all began. Only a few barriers are left in the whole city.'],
+            fr:['De retour dans le Vieux-Montréal. Les volets sont ouverts et les terrasses sont sorties. On continue!',
+                'La nouvelle a fait le tour : le petit cône est de retour. Baptiste sonne les cloches pour te saluer.',
+                'La dernière ligne droite commence là où tout a commencé. Il ne reste que quelques barrières dans toute la ville.']},
+    plateau:{en:['The Plateau is waking up: laundry on the lines, music at a window, children on the stairs.',
+                 'Rosalie painted a staircase orange in your honour. The whole street came to see.',
+                 'The balconies are hung with lanterns. Everyone is getting ready for the big night.'],
+             fr:['Le Plateau se réveille : du linge sur les cordes, de la musique aux fenêtres, des enfants dans les escaliers.',
+                 'Rosalie a peint un escalier en orange en ton honneur. Toute la rue est venue voir.',
+                 'Les balcons sont décorés de lanternes. Tout le monde se prépare pour le grand soir.']},
+    royal:{en:['The paths on the mountain are open again. The joggers wave as you go by.',
+               'Théo counted: almost every trail is open. The mountain is nearly itself again.',
+               'From the top, you can count the barriers that are left on your fingers.'],
+           fr:['Les sentiers de la montagne sont rouverts. Les joggeurs te saluent au passage.',
+               'Théo a compté : presque tous les sentiers sont rouverts. La montagne redevient elle-même.',
+               'Du sommet, on compte sur ses doigts les barrières qui restent.']},
+    port:{en:['The first boats are back at the quay. Captain Émile tips his cap to you.',
+              'The Clock Tower is on time and the gulls are loud. Only a few quays left to clear.',
+              'Captain Émile is loading the fireworks barge. “Not a word to anyone,” he says.'],
+          fr:['Les premiers bateaux sont revenus au quai. Le capitaine Émile te lève sa casquette.',
+              'La tour de l’Horloge est à l’heure et les goélands sont bruyants. Encore quelques quais à dégager.',
+              'Le capitaine Émile charge la barge des feux d’artifice. « Pas un mot à personne », dit-il.']},
+    market:{en:['The stalls are filling up. Pia has a whole crate of tomatoes with your name on it.',
+                'The market is so busy you can hardly get through. That is the good kind of traffic.',
+                'Pia is cooking for the whole city. She needs every street open to deliver it.'],
+            fr:['Les étals se remplissent. Pia a mis de côté une caisse de tomates à ton nom.',
+                'Il y a tellement de monde au marché qu’on avance à peine. Ça, c’est du beau trafic.',
+                'Pia cuisine pour toute la ville. Il lui faut toutes les rues ouvertes pour livrer.']},
+    islands:{en:['The bridge to the islands is clear. Picnic blankets are spreading on the grass.',
+                 'Professor Kim says the sphere shines brighter with people around it.',
+                 'The islands will have the best view of all on the big night. Clear the way!'],
+             fr:['Le pont vers les îles est dégagé. Les nappes de pique-nique s’étalent sur le gazon.',
+                 'La professeure Kim dit que la sphère brille plus fort quand il y a du monde autour.',
+                 'Les îles auront la plus belle vue pour le grand soir. Dégage le chemin!']},
+    fest:{en:['A stage is going up in the square. Someone is already tuning a guitar.',
+              'Rehearsals every evening now. Something big is being planned, and it is a secret.',
+              'The stage is ready and so is the band. They are only waiting for you.'],
+          fr:['On monte une scène sur la place. Quelqu’un accorde déjà sa guitare.',
+              'Des répétitions tous les soirs. Il se prépare quelque chose de gros, et c’est un secret.',
+              'La scène est prête, les musiciens aussi. On n’attend plus que toi.']},
+    lachine:{en:['Kayaks on the canal, bikes on the path. Gustave opens the lock just for you.',
+                 'The old factories have lights in their windows again. The canal has never been so lively.',
+                 'The last lock, the last bridge, the last detour sign on the canal.'],
+             fr:['Des kayaks sur le canal, des vélos sur la piste. Gustave ouvre l’écluse juste pour toi.',
+                 'Les vieilles usines ont de la lumière aux fenêtres. Le canal n’a jamais été aussi animé.',
+                 'La dernière écluse, le dernier pont, le dernier panneau de détour du canal.']},
+    mileend:{en:['The ovens are lit again. Sami says the first bagel of the day is yours.',
+                 'A new painted wall in Mile End: one small orange cone, three storeys high.',
+                 'Sami baked a thousand bagels for tonight. Almost there!'],
+             fr:['Les fours sont rallumés. Sami dit que le premier bagel de la journée est pour toi.',
+                 'Une nouvelle murale dans le Mile End : un petit cône orange, haut de trois étages.',
+                 'Sami a cuit mille bagels pour ce soir. On y est presque!']},
+    xmas:{en:['First snow, first lights. The big tree is waiting for its star.',
+              'The huts are open and the cocoa is hot. One more winter of work, and then...',
+              'The last part of town, ' + TI + '. Bring down the final barrier.'],
+          fr:['Première neige, premières lumières. Le grand sapin attend son étoile.',
+              'Les cabanes sont ouvertes et le chocolat est chaud. Encore un hiver de travail, et puis...',
+              'Le dernier coin de la ville, ' + TI + '. Fais tomber la dernière barrière.']}
+  };
   var chapList = null;
   function chapter(key, num, name, done){
     var c = CHAP[key]; if(!c){ if(done) done(); return; }
-    chapList = [{img:'chap_' + key, at:c.at, fx:c.fx, en:c.en, fr:c.fr, title:[num, name]}];
+    var n = parseInt(String(num).replace(/\D/g, ''), 10) || 1, lap = Math.min(3, Math.floor((n - 1)/10)), m = lap > 0 ? CHAP_MORE[key] : null;
+    chapList = [{img:'chap_' + key, at:c.at, fx:c.fx, en:m ? m.en[lap - 1] : c.en, fr:m ? m.fr[lap - 1] : c.fr, title:[num, name]}];
     var im = new Image(); im.src = src('chap_' + key); play('chapter', done);
   }
   function play(which, done){
@@ -25809,7 +25922,7 @@ window.RestoreStory = {
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 127;
+  var APP_VERSION = 129;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -28830,11 +28943,22 @@ window.RestoreStory = {
     winStars = 0;
     return '<div class="confetti" aria-hidden="true">' + out + '</div>' + (word ? '<img class="praise" alt="" src="assets/ui/fx_' + word + '.webp">' : '');
   }
+  /* (v128) Safety net for small phones, large text settings and tablets: a card that would be taller than the screen is held
+     to the screen's height and scrolls inside, so its buttons can always be reached. Cards that fit are left exactly as they were. */
+  function fitCard(){
+    var c = ov.querySelector('.card'); if(!c || ov.hidden) return;
+    var room = ov.clientHeight - 36;
+    if(c.classList.contains('tall')){ if(c.scrollHeight <= room + 1) c.classList.remove('tall'); return; }
+    if(c.offsetHeight > room + 1 && !c.classList.contains('snug')) c.classList.add('snug');      /* first a tighter card (smaller picture, closer rows) */
+    if(c.offsetHeight > room + 1) c.classList.add('tall');                                       /* and only if that is not enough, a card that scrolls */
+  }
+  window.addEventListener('resize', function(){ setTimeout(fitCard, 60); });
   function openOverlay(html, celebrate){
     var win = !!celebrate && html.indexOf('class="starrow"') >= 0;          // (v108) a win: warm rays and a shine on the ribbon
     if(win) html = html.replace('<h2>', '<h2><i class="shine" aria-hidden="true"><b></b></i>');
     ov.innerHTML = (celebrate ? confettiHTML() : '') +
       '<div class="card' + (win ? ' cele' : '') + '" role="dialog" aria-modal="true">' + (win ? '<div class="wrays" aria-hidden="true"><i></i></div>' : '') + html + '</div>';
+    fitCard(); setTimeout(fitCard, 350); setTimeout(fitCard, 1200);       /* (v128) a card can never be taller than the screen */
     if(win && (html.match(/class="wst on"/g) || []).length === 3){
       partyBurst(ov);
       var pose = ov.querySelector('.card img.ticone');
