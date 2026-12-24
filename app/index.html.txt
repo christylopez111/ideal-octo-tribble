@@ -2091,7 +2091,12 @@ html{ background:var(--grain), var(--clay-band); }
 @keyframes rsDot{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.35); } }
 @keyframes rsRing{ 0%,100%{ box-shadow:0 0 0 3px #f5a04a, 0 2px 0 #d9c7a2; } 50%{ box-shadow:0 0 0 5px rgba(245,160,74,.55), 0 2px 0 #d9c7a2; } }
 .rs-say{ animation:rsUp .32s ease-out both; }
-.rs-face{ animation:rsBob 3.4s ease-in-out infinite; }
+/* (v138) The keepers are alive inside their frames: the face nods as its line arrives, then the person breathes (the picture
+   grows a little from the shoulders up, the frame stays still) while the frame keeps its slow bob. */
+@keyframes rsNod{ 0%{ transform:translateY(0) scale(1); } 18%{ transform:translateY(-4px) scale(1.06,1.08); } 36%{ transform:translateY(0) scale(1.03,.97); } 54%{ transform:translateY(-2.5px) scale(1.03,1.05); } 72%{ transform:translateY(0) scale(1.01,.99); } 86%{ transform:translateY(-1px); } 100%{ transform:none; } }
+@keyframes rsBreath{ 0%,100%{ background-size:auto 92%; } 50%{ background-size:auto 95.5%; } }
+.rs-face{ animation:rsNod .8s ease-out .28s 1, rsBob 3.4s ease-in-out 1.1s infinite; }
+.rs-say:not(.cone) .rs-face:not([style*="tc_"]){ animation:rsNod .8s ease-out .28s 1, rsBob 3.4s ease-in-out 1.1s infinite, rsBreath 2.9s ease-in-out infinite; }
 /* (v117) School: the class card */
 .sk{ text-align:center; }
 #overlay .card .sk p.sk-sub{ margin:-2px 0 6px; font:700 11px/1.2 "Poppins Text",sans-serif; color:#a0702f; letter-spacing:.4px; text-transform:uppercase; }
@@ -2160,6 +2165,7 @@ html{ background:var(--grain), var(--clay-band); }
 .rs-say.m-w{ background:rgba(236,240,250,.7); }
 .rs-say.m-h{ background:rgba(255,246,214,.85); }
 .rs-story .rs-big{ animation:rsPopIn .45s cubic-bezier(.3,1.5,.5,1) both, rsFloat 3.2s .5s ease-in-out infinite; }
+.rs-story .rs-big:not(.keep){ animation:rsPopIn .45s cubic-bezier(.3,1.5,.5,1) both, rsFloat 3.2s .5s ease-in-out infinite, rsBreath 2.9s ease-in-out infinite; }
 .rs-story .rs-big.keep{ animation:rsPopIn .5s cubic-bezier(.3,1.6,.5,1) both, rsRock 2.8s .5s ease-in-out infinite; }
 .rs-story .rs-who{ animation:rsUp .35s .15s ease-out both; }
 .rs-story .rs-line{ animation:rsUp .4s .25s ease-out both; }
@@ -4240,6 +4246,10 @@ window.Core = (function(){
       coSyrup:'Pour it here', coSyrupJug:'Pour into the jug', coSyrupPan:'Sap goes in the evaporator',
       stuckSyrup:'No pours left', stuckSyrupSub:'Nothing can go anywhere. Undo a pour or restart.',
       syNotNext:'This jug needs the grade shown next to it',
+      syFunTip:'New: a funnel bottle! It takes any syrup, whatever is on top.', sySmallTip:'New: a small bottle! It only holds three layers.',
+      syTallTip:'New: a tall bottle! It holds five layers.',
+      syWaxTipS:'New: a sealed bottle! The wax breaks when you finish your first bottle.', syWaxTipO:'New: a sealed bottle! The wax breaks when you fill your first jug.',
+      sySealedS:'Sealed with wax. Finish one bottle to open it.', sySealedO:'Sealed with wax. Fill one jug to open it.', syOpen:'Open!',
       twEvap:'The evaporator', twEvapTxt:'Sap! Pour four layers of sap into the evaporator and they boil down to one layer of syrup, the grade shown on the pan. Then pour that syrup where it is needed.',
       twSort:'Sort the shelf', twSortTxt:'No customers this time: the shelf is a mess. Pour until every bottle holds one syrup only. You can pour onto the same syrup or into an empty bottle.', sySorted:'Sorted!',
       twFrost:'Frosty bottles', twFrostTxt:'Some layers are covered in frost. You will see what they are when they reach the top of their bottle.',
@@ -4413,6 +4423,10 @@ window.Core = (function(){
       coSyrup:'Verse ici', coSyrupJug:'Verse dans la cruche', coSyrupPan:'L’eau d’érable va dans l’évaporateur',
       stuckSyrup:'Plus rien à verser', stuckSyrupSub:'Plus rien ne peut bouger. Annule un coup ou recommence.',
       syNotNext:'Cette cruche veut la catégorie indiquée à côté',
+      syFunTip:'Nouveau : une bouteille à entonnoir! Elle accepte n’importe quel sirop, peu importe ce qu’il y a dessus.', sySmallTip:'Nouveau : une petite bouteille! Elle ne contient que trois couches.',
+      syTallTip:'Nouveau : une grande bouteille! Elle contient cinq couches.',
+      syWaxTipS:'Nouveau : une bouteille scellée! La cire casse quand tu termines ta première bouteille.', syWaxTipO:'Nouveau : une bouteille scellée! La cire casse quand tu remplis ta première cruche.',
+      sySealedS:'Scellée à la cire. Termine une bouteille pour l’ouvrir.', sySealedO:'Scellée à la cire. Remplis une cruche pour l’ouvrir.', syOpen:'Ouverte!',
       twEvap:'L’évaporateur', twEvapTxt:'De l’eau d’érable! Verse quatre couches d’eau d’érable dans l’évaporateur : elles bouillent et donnent une couche de sirop, de la catégorie indiquée sur la casserole. Verse ensuite ce sirop là où il faut.',
       twSort:'Range l’étagère', twSortTxt:'Pas de clients cette fois : l’étagère est en désordre. Verse jusqu’à ce que chaque bouteille ne contienne qu’un seul sirop. Tu peux verser sur le même sirop ou dans une bouteille vide.', sySorted:'Rangé!',
       twFrost:'Bouteilles givrées', twFrostTxt:'Certaines couches sont couvertes de givre. Tu verras ce qu’elles sont quand elles arriveront en haut de leur bouteille.',
@@ -6096,6 +6110,21 @@ Object.defineProperty(window.Core, 'cutTop', {get:function(){
     setTimeout(function(){ if(inst.tip === text){ inst.tip = null; try { api.tip(null); } catch(e){} } }, 7500);
     return true;
   };
+  /* (v138) A standing clay figure that is alive, not a picture: it breathes from the feet up, sways a little, and every
+     few seconds gives a small hop that squashes as it lands. mode 'excited' hops all the time (something is ready),
+     'still' stands still (reduced motion). Returns how to draw it this instant: dy lift off the ground, sx/sy stretch
+     about the feet, rot lean. C.alive draws a picture that way, its feet at (x, y). */
+  C.aliveAt = function(t, mode, h, seed){
+    if(mode === 'still') return {dy:0, sx:1, sy:1, rot:0};
+    var br = Math.sin(t*2.1 + (seed || 0)), o = {dy:0, sx:1 - 0.012*br, sy:1 + 0.022*br, rot:0.022*Math.sin(t*0.9 + (seed || 0)*2)};
+    var period = mode === 'excited' ? 0.95 : 5.6, air = mode === 'excited' ? 0.5 : 0.42, ph = (t + (seed || 0)*1.7) % period, top = h*(mode === 'excited' ? 0.09 : 0.06);
+    if(ph < air){ var u = ph/air; o.dy = Math.sin(u*Math.PI)*top; o.sy *= 1 + 0.05*Math.sin(u*Math.PI); o.sx *= 1 - 0.03*Math.sin(u*Math.PI); if(mode === 'excited') o.rot = 0.05*Math.sin(t*6.6); }
+    else if(ph < air + 0.14){ var v = (ph - air)/0.14; o.sy *= 1 - 0.07*Math.sin(v*Math.PI); o.sx *= 1 + 0.05*Math.sin(v*Math.PI); }      // the landing
+    return o;
+  };
+  C.alive = function(c, im, x, y, w, h, o){
+    c.save(); c.translate(x, y - o.dy); c.rotate(o.rot); c.scale(o.sx, o.sy); c.drawImage(im, -w/2, -h, w, h); c.restore();
+  };
   /* a seeded random for choosing which levels carry which pieces */
   C.pieceRng = function(a){
     return function(){ a |= 0; a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a);
@@ -6183,6 +6212,11 @@ Object.defineProperty(window.Core, 'cutTop', {get:function(){
     newPlIce:'New: icy patches! They need two passes of the plow.',
     newPlSnowman:'New: a snowman! The plow stops in front of it, so plan around it.',
     newPlDrift:'New: deep drifts! The plow gets stuck in one until it is cleared.',
+    plOneWay:'One way!', plRunUp:'Take a run-up!', plHome:'All clear! Back to the depot.',
+    newPlOneway:'New: one-way streets! The plow can only go the way the arrow points.',
+    newPlRound:'New: a roundabout! The plow turns right there and keeps going.',
+    newPlPacked:'New: packed snow! The plow needs a run-up of two squares to break through.',
+    newPlDepot:'New: the depot! Clear every street, then park the plow there.',
     newPlBuried:'New: snowed-in cars! They block the street. The tow truck can pull one out.',
     newPwSalt:'New power-up: salt melts every icy patch and deep drift. The first one is free!',
     newPwBlade:'New power-up: the wide blade clears the squares on both sides of your next run. The first one is free!'
@@ -6192,6 +6226,11 @@ Object.defineProperty(window.Core, 'cutTop', {get:function(){
     newPlIce:'Nouveau : les plaques de glace! Il faut y passer deux fois.',
     newPlSnowman:'Nouveau : un bonhomme de neige! La déneigeuse s’arrête devant lui.',
     newPlDrift:'Nouveau : la neige profonde! La déneigeuse s’y enfonce et s’arrête.',
+    plOneWay:'Sens unique!', plRunUp:'Prends de l’élan!', plHome:'Tout est déneigé! Retour au garage.',
+    newPlOneway:'Nouveau : les sens uniques! La déneigeuse ne passe que dans le sens de la flèche.',
+    newPlRound:'Nouveau : un rond-point! La déneigeuse y tourne à droite et continue.',
+    newPlPacked:'Nouveau : la neige durcie! Il faut deux cases d’élan pour passer au travers.',
+    newPlDepot:'Nouveau : le garage! Déneige toutes les rues, puis stationne la déneigeuse au garage.',
     newPlBuried:'Nouveau : des autos enneigées! Elles bloquent la rue. La remorqueuse peut en sortir une.',
     newPwSalt:'Nouveau bonus : le sel fait fondre la glace et la neige profonde. Le premier est gratuit!',
     newPwBlade:'Nouveau bonus : la grande lame déneige les cases des deux côtés au prochain coup. La première est gratuite!'
@@ -8682,6 +8721,28 @@ window.SignLogic = (function(){
     }
     return y*W + x;
   }
+  /* (v138) One move of the plow, with every piece: it slides from p in direction d and returns where it stops, each square
+     it passes (the first is p) and the direction it was going on each. isCleared(cell) tells what the plow has done so far.
+       5  a deep drift: the plow stops in it until it is cleared
+       6  a one-way street: closed to a plow coming against its arrow (level.dir[cell])
+       7  a roundabout: the plow turns right there and keeps going
+       8  packed snow: the plow breaks through only with a run-up of two squares; cleared, it is a street like any other
+     why: what held the plow when it could not move on (6 or 8), for the game's little message. */
+  function run(level, p, d, isCleared){
+    var W = level.W, H = level.H, road = level.road, kind = level.kind, dir = level.dir;
+    var x = p % W, y = (p - x)/W, cells = [p], ds = [d], steps = 0, seen = {}, why = 0;
+    while(true){
+      var nx = x + DX[d], ny = y + DY[d], c = ny*W + nx;
+      if(nx < 0 || ny < 0 || nx >= W || ny >= H || !road[c]) break;
+      var k = kind ? kind[c] : 0;
+      if(k === 6 && dir && dir[c] !== d){ why = 6; break; }
+      if(k === 8 && steps < 2 && !(isCleared && isCleared(c))){ why = 8; break; }
+      x = nx; y = ny; steps++; cells.push(c); ds.push(d);
+      if(k === 5 && !(isCleared && isCleared(c))) break;
+      if(k === 7){ var key = c*4 + d; if(seen[key]) break; seen[key] = 1; d = (d + 1) % 4; }
+    }
+    return {end:y*W + x, cells:cells, ds:ds, why:why};
+  }
   function cellsBetween(W, a, b){
     var ax = a % W, ay = (a - ax)/W, bx = b % W, by = (b - bx)/W, out = [];
     var sx = Math.sign(bx - ax), sy = Math.sign(by - ay), x = ax, y = ay;
@@ -8697,8 +8758,8 @@ window.SignLogic = (function(){
   function solve(level, pos, cleared, budget, icePass){
     var W = level.W, H = level.H, road = level.road, kind = level.kind, idx = new Int16Array(W*H).fill(-1), idx2 = new Int16Array(W*H).fill(-1), nRoad = 0, i;
     for(i = 0; i < W*H; i++) if(road[i]) idx[i] = nRoad++;
-    var hasDrift = false;
-    if(kind) for(i = 0; i < W*H; i++){ if(road[i] && kind[i] === 4) idx2[i] = nRoad++; if(road[i] && kind[i] === 5) hasDrift = true; }
+    var hasDrift = false, useRun = false, depot = level.depot == null ? -1 : level.depot;
+    if(kind) for(i = 0; i < W*H; i++){ if(road[i] && kind[i] === 4) idx2[i] = nRoad++; if(road[i] && (kind[i] === 5 || kind[i] === 8)) hasDrift = true; if(road[i] && kind[i] >= 6) useRun = true; }
     if(nRoad > 120) return null;
     var full = [0, 0, 0, 0];
     for(i = 0; i < nRoad; i++) full[(i/30)|0] |= 1 << (i % 30);
@@ -8713,10 +8774,17 @@ window.SignLogic = (function(){
     }
     if(idx2[pos] < 0) set(m0, pos);
     function done(m){ return m[0] === full[0] && m[1] === full[1] && m[2] === full[2] && m[3] === full[3]; }
-    if(done(m0)) return [];
+    function goal(m, p){ return done(m) && (depot < 0 || p === depot); }      // (v138) with a depot, the plow must end parked in it
+    if(goal(m0, pos)) return [];
     // each move's slide is the same from a given square, so work them out once (while no deep drift is in the way)
     var slides = {};
     function slideFrom(p, d, m){
+      if(useRun){                                                  // (v138) a level with one-way streets, a roundabout or packed snow
+        if(hasDrift){ var rd = run(level, p, d, function(c){ return !!bit(m, idx[c]); }); return rd.cells.length < 2 ? null : {end:rd.end, cells:rd.cells}; }
+        var kr = p*4 + d;
+        if(slides[kr] === undefined){ var rs = run(level, p, d, null); slides[kr] = rs.cells.length < 2 ? null : {end:rs.end, cells:rs.cells}; }
+        return slides[kr];
+      }
       if(hasDrift){
         var e2 = slide2(road, W, H, p, d, function(c){ return kind[c] === 5 && !bit(m, idx[c]); });
         return e2 === p ? null : {end:e2, cells:cellsBetween(W, p, e2)};
@@ -8742,7 +8810,7 @@ window.SignLogic = (function(){
         if(seen.has(key2)) continue;
         seen.add(key2);
         var node = {p:sl.end, m:m, prev:st, d:d};
-        if(done(m)){ var path = []; for(var t = node; t.prev; t = t.prev) path.unshift(t.d); return path; }
+        if(goal(m, sl.end)){ var path = []; for(var t = node; t.prev; t = t.prev) path.unshift(t.d); return path; }
         q.push(node);
       }
     }
@@ -8813,10 +8881,59 @@ window.SignLogic = (function(){
       }
       if(placed) level[['', 'hydrant', 'snowman', 'buried', 'ice', 'drift'][kd]] = placed;
     });
+    if(n >= PL_NEW2.oneway) addMore(level, n, R);
     return level;
   }
+  /* (v138) Four more, from Don's sheet of 23 December, so the streets keep changing up to the last level: one-way streets,
+     a roundabout, packed snow and the depot (the plow must end its round parked there). They take their random numbers
+     after the first five pieces, so every earlier level is dealt exactly as before. Each is kept only where the level can
+     still be cleared, and the fewest moves are counted again. */
+  var PL_NEW2 = {oneway:30, round:38, packed:47, depot:56};
+  function addMore(level, n, R){
+    var W = level.W, H = level.H, road = level.road, r = [R(), R(), R(), R()], late = n >= 72 ? 0.15 : 0;
+    level.dir = new Uint8Array(W*H);
+    function isRoad(x, y){ return x >= 0 && y >= 0 && x < W && y < H && !!road[y*W + x]; }
+    function shuffled(list){ for(var t = list.length - 1; t > 0; t--){ var q = Math.floor(R()*(t + 1)), tmp = list[t]; list[t] = list[q]; list[q] = tmp; } return list; }
+    function free(i){ return road[i] && i !== level.start && !level.kind[i]; }
+    function keep(){ var sol = solve(level, level.start, new Uint8Array(W*H), 90000); if(sol && sol.length >= 2){ level.sol = sol; level.opt = sol.length; return true; } return false; }
+    function place(kd, count, pick){
+      var cand = [], i, placed = 0, tries = 0;
+      for(i = 0; i < W*H; i++){ if(!free(i)) continue; var x = i % W, y = (i - x)/W, v = pick(x, y); if(v != null) cand.push([i, v]); }
+      shuffled(cand);
+      for(i = 0; i < cand.length && placed < count && tries < 12; i++){
+        var cell = cand[i][0]; if(level.kind[cell]) continue; tries++;
+        level.kind[cell] = kd; level.dir[cell] = cand[i][1];
+        if(keep()) placed++; else { level.kind[cell] = 0; level.dir[cell] = 0; }
+      }
+      return placed;
+    }
+    var got;
+    if(n === PL_NEW2.oneway || (n > PL_NEW2.oneway && r[0] < 0.5 + late)){      // on a straight stretch, along it
+      got = place(6, n < 70 ? 1 : 2, function(x, y){
+        var h = isRoad(x - 1, y) && isRoad(x + 1, y), v = isRoad(x, y - 1) && isRoad(x, y + 1);
+        if(h === v) return null; return h ? (R() < 0.5 ? 1 : 3) : (R() < 0.5 ? 0 : 2); });
+      if(got) level.oneway = got;
+    }
+    if(n === PL_NEW2.round || (n > PL_NEW2.round && r[1] < 0.45 + late)){      // where streets meet, or at a corner
+      got = place(7, 1, function(x, y){
+        var u = isRoad(x, y - 1), rt = isRoad(x + 1, y), dn = isRoad(x, y + 1), lf = isRoad(x - 1, y), nb = u + rt + dn + lf;
+        return nb >= 3 || (nb === 2 && !(u && dn) && !(lf && rt)) ? 0 : null; });
+      if(got) level.round = got;
+    }
+    if(n === PL_NEW2.packed || (n > PL_NEW2.packed && r[2] < 0.5 + late)){
+      got = place(8, n < 80 ? 1 : 2, function(x, y){ return isRoad(x, y - 1) + isRoad(x + 1, y) + isRoad(x, y + 1) + isRoad(x - 1, y) >= 2 ? 0 : null; });
+      if(got) level.packed = got;
+    }
+    if(n === PL_NEW2.depot || (n > PL_NEW2.depot && r[3] < 0.5 + late)){       // a dead end first, else any square where the plow can stop
+      var ends = [], i2;
+      for(i2 = 0; i2 < W*H; i2++){ if(!free(i2)) continue; var x2 = i2 % W, y2 = (i2 - x2)/W, nb2 = isRoad(x2, y2 - 1) + isRoad(x2 + 1, y2) + isRoad(x2, y2 + 1) + isRoad(x2 - 1, y2); if(nb2 <= 2) ends.push([i2, nb2]); }
+      shuffled(ends).sort(function(a, b){ return a[1] - b[1]; });
+      for(i2 = 0; i2 < ends.length && i2 < 10 && level.depot == null; i2++){ level.depot = ends[i2][0]; if(!keep()) level.depot = null; }
+      if(level.depot != null) level.hasDepot = 1;
+    }
+  }
 
-  window.PlowLogic = {generate:generate, solve:solve, slide:slide, slide2:slide2, PL_NEW:PL_NEW, cellsBetween:cellsBetween, DX:DX, DY:DY, params:params};
+  window.PlowLogic = {run:run, PL_NEW2:PL_NEW2, generate:generate, solve:solve, slide:slide, slide2:slide2, PL_NEW:PL_NEW, cellsBetween:cellsBetween, DX:DX, DY:DY, params:params};
 })();
 </script>
 <script>
@@ -9232,6 +9349,26 @@ window.SyrupLogic = (function(){
   'use strict';
   var CAP = 4, SAP = 4, HID = 16;         // grades 0..3, sap 4, the fruit syrups of the sorting levels 5..12; a hidden layer adds 16 (v75)
   var FLAVOURS = [0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12];   // the kinds a sorting level can use (never sap)
+  /* (v138) Four kinds of bottle beside the plain one, so the shelf keeps changing up to the last level:
+       small   holds three layers, so it can never hold a finished syrup;
+       tall    holds five;
+       funnel  takes any syrup, whatever is on top of it;
+       wax     sealed: nothing goes in or out until the first bottle is finished (sorting) or the first jug is filled (the shop).
+     A state carries t (one type per bottle, never changed) and w (the sealed bottle, or -1). Levels below TW_FROM have
+     neither, and are dealt exactly as before. */
+  var T_SMALL = 1, T_TALL = 2, T_FUN = 3, T_WAX = 4, CAPS = [CAP, 3, 5, CAP, CAP];
+  var TW = [['fun', 24], ['small', 30], ['tall', 38], ['wax', 46]], TW_FROM = 24;
+  function twists(n){
+    var out = {}, known = TW.filter(function(x){ return n >= x[1]; }).map(function(x){ return x[0]; });
+    if(!known.length) return out;
+    var newest = TW[known.length - 1];
+    if(n - newest[1] < 2){ out[newest[0]] = 1; return out; }                  // a new bottle has its first two levels to itself
+    out[known[n % known.length]] = 1;
+    if(n >= 56 && known.length > 1) out[known[(n*3 + 1) % known.length]] = 1;   // then two at a time, and from 76 up to three
+    if(n >= 76) out[known[(n*5 + 2) % known.length]] = 1;
+    return out;
+  }
+  function capOf(s, i){ return s.t ? CAPS[s.t[i] || 0] : CAP; }
 
   /* (v75) Two kinds of level. The shop (customers' jugs, the evaporator) and, from level 2, two levels
      in three are "sort the shelf", the classic way: end with every bottle holding one syrup only.
@@ -9239,7 +9376,7 @@ window.SyrupLogic = (function(){
   function sortParams(n){
     var K = Math.min(12, 3 + Math.floor(n/3));
     return {n:n, sort:true, cap:CAP, kinds:K, spare:2, hard:n >= 5 && n % 5 === 0,
-            hidden:n < 9 ? 0 : Math.min(K*2, Math.floor((n - 6)*0.7)), grades:0, orders:0, visible:0, boils:0, mixed:false};
+            hidden:n < 9 ? 0 : Math.min(K*2, Math.floor((n - 6)*0.7)), grades:0, orders:0, visible:0, boils:0, mixed:false, tw:twists(n)};
   }
   function isSort(n){ return n >= 2 && n % 3 !== 1; }
   function params(n){
@@ -9252,7 +9389,7 @@ window.SyrupLogic = (function(){
       boils:n < 11 ? 0 : n < 16 ? 1 : 2,
       hidden:n < 21 ? 0 : Math.min(2 + Math.floor((n - 21)/2), 6),
       spare:n <= 2 ? 1 : hard && n >= 10 ? 1 : 2,
-      mixed:n >= 16};
+      mixed:n >= 16, tw:twists(n)};
   }
 
   function mulberry32(a){
@@ -9269,8 +9406,10 @@ window.SyrupLogic = (function(){
       counter slot, -1 when the slot is free], f:[layers filled per slot], next:next
       order to come, pan:null or {g:grade printed, sap:0..4, syrup:-1 or the grade boiled}} */
   function clone(s){
-    return {b:s.b.map(function(x){ return x.slice(); }), q:s.q, at:s.at.slice(), f:s.f.slice(), next:s.next, sort:!!s.sort,
+    var o = {b:s.b.map(function(x){ return x.slice(); }), q:s.q, at:s.at.slice(), f:s.f.slice(), next:s.next, sort:!!s.sort,
             pan:s.pan ? {g:s.pan.g, sap:s.pan.sap, syrup:s.pan.syrup} : null};
+    if(s.t){ o.t = s.t; o.w = s.w; }
+    return o;
   }
   function kindOf(v){ return v & 15; }
   function topRun(arr){                   // [kind, how many in a row from the top], hidden layers excluded
@@ -9295,7 +9434,9 @@ window.SyrupLogic = (function(){
   // sources: 'b<i>' bottle, 'p' the pan's boiled syrup; targets: 'b<i>', 'o<slot>', 'p'
   function source(s, from){
     if(from === 'p') return s.pan && s.pan.syrup >= 0 ? [s.pan.syrup, 1] : null;
-    return topRun(s.b[+from.slice(1)]);
+    var fi = +from.slice(1);
+    if(s.t && s.w === fi) return null;                              // sealed with wax
+    return topRun(s.b[fi]);
   }
   function amount(s, from, to){
     if(from === to) return 0;
@@ -9312,11 +9453,12 @@ window.SyrupLogic = (function(){
       while(f + n < CAP && ord[f + n] === k && n < r) n++;
       return n;
     }
-    var dst = s.b[+to.slice(1)];
-    if(dst.length >= CAP) return 0;
-    if(dst.length){ var t = dst[dst.length - 1]; if(t !== k) return 0; }
-    else if(from !== 'p' && s.b[+from.slice(1)].length === r) return 0;      // a whole bottle into an empty one changes nothing
-    return Math.min(r, CAP - dst.length);
+    var ti = +to.slice(1), dst = s.b[ti], cap = capOf(s, ti);
+    if(s.t && s.w === ti) return 0;                                 // sealed with wax
+    if(dst.length >= cap) return 0;
+    if(dst.length){ var t = dst[dst.length - 1]; if(t !== k && !(s.t && s.t[ti] === T_FUN)) return 0; }
+    else if(from !== 'p' && s.b[+from.slice(1)].length === r && (!s.t || s.t[+from.slice(1)] === s.t[ti])) return 0;      // a whole bottle into an empty one of its kind changes nothing
+    return Math.min(r, cap - dst.length);
   }
   function apply(s, from, to){             // returns how many layers moved; s is changed in place
     var n = amount(s, from, to); if(!n) return 0;
@@ -9331,8 +9473,10 @@ window.SyrupLogic = (function(){
       s.f[slot] += n;
       if(s.f[slot] >= CAP){                   // the order is filled: the next customer steps up
         if(s.next < s.q.length){ s.at[slot] = s.next++; s.f[slot] = 0; } else s.at[slot] = -1;
+        if(s.t) s.w = -1;                      // and the wax seal breaks
       }
-    } else { var d = s.b[+to.slice(1)]; for(i = 0; i < n; i++) d.push(k); }
+    } else { var d = s.b[+to.slice(1)]; for(i = 0; i < n; i++) d.push(k);
+      if(s.t && s.w >= 0 && s.sort && uniformFull(d) && !(d[0] & HID)) s.w = -1; }
     return n;
   }
   function places(s){
@@ -9351,7 +9495,7 @@ window.SyrupLogic = (function(){
     return out;
   }
   function key(s){
-    return s.b.map(function(x){ return x.join(''); }).sort().join('|') + '#' + s.at.join(',') + ':' + s.f.join(',') + ':' + s.next +
+    return s.b.map(function(x, i){ return x.join('') + (s.t ? '.' + s.t[i] + (s.w === i ? 'w' : '') : ''); }).sort().join('|') + '#' + s.at.join(',') + ':' + s.f.join(',') + ':' + s.next +
       (s.pan ? '#' + s.pan.sap + ',' + s.pan.syrup : '');
   }
 
@@ -9364,7 +9508,8 @@ window.SyrupLogic = (function(){
     } else if(to === 'p'){ sc = 150 + n*20; if(s.pan.sap + n >= CAP) sc += 60; }
     else {
       var d = s.b[+to.slice(1)];
-      if(d.length){ sc = 60 + n*8; if(d.length + n === CAP) sc += 30; }
+      if(d.length && d[d.length - 1] !== src[0]) sc = 3;            // into a funnel, onto another syrup: a place to park, no more
+      else if(d.length){ sc = 60 + n*8; if(d.length + n === CAP) sc += 30; }
       else sc = 6;
       if(from !== 'p'){
         var a = s.b[+from.slice(1)];
@@ -9395,7 +9540,8 @@ window.SyrupLogic = (function(){
   }
   function sortScore(s, m){
     var a = s.b[+m[0].slice(1)], d = s.b[+m[1].slice(1)], run = m[2], sc = 0;
-    if(d.length){ sc = 50 + run*5; if(d.length + run === CAP) sc += 40; } else sc = 5;
+    if(d.length && d[d.length - 1] !== a[a.length - 1]) sc = 3;
+    else if(d.length){ sc = 50 + run*5; if(d.length + run === CAP) sc += 40; } else sc = 5;
     if(a.length === run) sc += 20;                                 // empties a bottle
     if(a.length > run && (a[a.length - run - 1] & HID)) sc += 15;
     return sc;
@@ -9465,7 +9611,20 @@ window.SyrupLogic = (function(){
       var sp = spots.splice(Math.floor(rng()*spots.length), 1)[0];
       b[sp[0]][sp[1]] |= HID;
     }
+    dress(s, P, rng);
     return s;
+  }
+  /* (v138) which bottles are special on this level: the first empty one gets the funnel, the last empty one is the
+     small one, and among the full ones one is tall and another sealed */
+  function dress(s, P, rng){
+    var tw = P.tw || {}; if(!tw.fun && !tw.small && !tw.tall && !tw.wax) return;
+    var t = s.b.map(function(){ return 0; }), full = [], empty = [], i;
+    for(i = 0; i < s.b.length; i++) (s.b[i].length ? full : empty).push(i);
+    s.t = t; s.w = -1;
+    if(tw.fun && empty.length) t[empty.shift()] = T_FUN;
+    if(tw.small && empty.length) t[empty.pop()] = T_SMALL;
+    if(tw.tall && full.length) t[full.splice(Math.floor(rng()*full.length), 1)[0]] = T_TALL;
+    if(tw.wax && full.length > 1){ var wi = full.splice(Math.floor(rng()*full.length), 1)[0]; t[wi] = T_WAX; s.w = wi; }
   }
   function dealSort(P, rng){
     var kinds = FLAVOURS.slice(0, 4).concat(FLAVOURS.slice(4).sort(function(){ return rng() - 0.5; })).slice(0, P.kinds), bag = [], i;
@@ -9480,7 +9639,9 @@ window.SyrupLogic = (function(){
     var spots = [];
     b.forEach(function(x, bi){ for(var li = 0; li < x.length - 1; li++) spots.push([bi, li]); });
     for(i = 0; i < P.hidden && spots.length; i++){ var sp = spots.splice(Math.floor(rng()*spots.length), 1)[0]; b[sp[0]][sp[1]] |= HID; }
-    return {b:b, q:[], at:[], f:[], next:0, pan:null, sort:true};
+    var st = {b:b, q:[], at:[], f:[], next:0, pan:null, sort:true};
+    dress(st, P, rng);
+    return st;
   }
   function sortTooEasy(s){                                          // a bottle already sorted, or two layers of one kind side by side too often
     var pairs = 0;
@@ -9501,6 +9662,9 @@ window.SyrupLogic = (function(){
         if(sol2){ s = d2; ref = sol2.length; }
       }
       if(!s){ P.spare = 3; s = dealSort(P, rng); var fb2 = solveSort(s, rng, 30000); ref = fb2 ? fb2.length : P.kinds*3; }
+      /* (v138) with a funnel on the shelf the solver's own way can wander for hundreds of pours: the three-star mark stays
+         what a careful player needs */
+      if(s.t) ref = Math.min(ref, P.kinds*6 + 8);
       return {P:P, state:s, cap:CAP, ref:ref};
     }
     for(tries = 0; tries < 40; tries++){
@@ -9514,7 +9678,7 @@ window.SyrupLogic = (function(){
     return {P:P, state:s, cap:CAP, ref:ref};
   }
 
-  return {CAP:CAP, SAP:SAP, HID:HID, params:params, generate:generate, isSort:isSort, key:key, clone:clone, amount:amount, apply:apply,
+  return {CAPS:CAPS, capOf:capOf, source:source, twists:twists, TW:TW, CAP:CAP, SAP:SAP, HID:HID, params:params, generate:generate, isSort:isSort, key:key, clone:clone, amount:amount, apply:apply,
           moves:moves, done:done, solve:solve, topRun:topRun, kindOf:kindOf, uniformFull:uniformFull, mulberry32:mulberry32};
 })();
 </script>
@@ -18124,9 +18288,9 @@ window.SyrupLogic = (function(){
 
   function create(level, n, api){
     var W = level.W, H = level.H, road = level.road.slice(), kind = level.kind ? level.kind.slice() : new Uint8Array(W*H);
-    var LV = {W:W, H:H, road:road, kind:kind, start:level.start};      // (v91) this play's own copy: the tow truck changes the streets
-    var TILE = ['', 'pl_hydrant', 'pl_snowman', 'pl_buried', 'pl_ice', 'pl_drift'];
-    TILE.forEach(function(nm){ if(nm) C.uiImg(nm); }); C.uiImg('pw_salt'); C.uiImg('pw_blade'); C.uiImg('pw_tow');
+    var LV = {W:W, H:H, road:road, kind:kind, start:level.start, dir:level.dir || null, depot:level.depot == null ? null : level.depot};      // (v91) this play's own copy: the tow truck changes the streets
+    var TILE = ['', 'pl_hydrant', 'pl_snowman', 'pl_buried', 'pl_ice', 'pl_drift', 'pl_oneway', 'pl_round', 'pl_deep'];   // (v138) 6 one-way, 7 roundabout, 8 packed snow
+    TILE.forEach(function(nm){ if(nm) C.uiImg(nm); }); if(LV.depot != null) C.uiImg('pl_depot'); C.uiImg('pw_salt'); C.uiImg('pw_blade'); C.uiImg('pw_tow');
     var S = {
       pos:level.start, cleared:new Uint8Array(W*H), dirOf:new Int8Array(W*H).fill(-1),
       moves:0, hist:[], anim:null, queue:null, time:0, over:false, winT:-1,
@@ -18147,11 +18311,13 @@ window.SyrupLogic = (function(){
     var inst = {status:'play', result:null, lose:null, tip:null, subtitle:null, showHud:true,
       boosters:['undo','hint'].concat(C.pw.open(n, PW).filter(function(id){ return id !== 'plowtow' || level.buried; }))};
     (function(){ var said = false;
-      [['hydrant', 'newPlHydrant'], ['ice', 'newPlIce'], ['snowman', 'newPlSnowman'], ['drift', 'newPlDrift'], ['buried', 'newPlBuried']].forEach(function(q){ if(!said && level[q[0]]) said = C.newTip(inst, api, 'pl_' + q[0], q[1]); });
+      [['hydrant', 'newPlHydrant'], ['ice', 'newPlIce'], ['snowman', 'newPlSnowman'], ['drift', 'newPlDrift'], ['buried', 'newPlBuried'], ['oneway', 'newPlOneway'], ['round', 'newPlRound'], ['packed', 'newPlPacked'], ['hasDepot', 'newPlDepot']].forEach(function(q){ if(!said && level[q[0]]) said = C.newTip(inst, api, 'pl_' + q[0], q[1]); });
       [['salt', 'newPwSalt'], ['blade', 'newPwBlade']].forEach(function(q){ if(!said && n >= PW[q[0]]) said = C.newTip(inst, api, 'pw_' + q[0], q[1]); });
     })();
-    function stopAt(cell){ return kind[cell] === 5 && !S.cleared[cell]; }
-    function slideNow(d){ return PL.slide2(road, W, H, S.pos, d, stopAt); }
+    function clr(cell){ return !!S.cleared[cell]; }
+    function runNow(d){ return PL.run(LV, S.pos, d, clr); }             // (v138) one move, with every piece on the streets
+    function home(){ return LV.depot == null || S.pos === LV.depot; }
+    function slideNow(d){ var r = runNow(d), k = 0; while(k + 1 < r.cells.length && r.ds[k + 1] === d) k++; return r.cells[k]; }   // where its first straight stretch ends (for the pointing hand)
 
     // buildings: neighbouring wall squares form one block with one colour; some blocks are parks
     (function(){
@@ -18192,14 +18358,16 @@ window.SyrupLogic = (function(){
     function go(d){
       if(S.over) return;
       if(S.anim){ S.queue = d; return; }
-      var end = slideNow(d);
+      var rn = runNow(d), end = rn.end;
       S.face = d;
-      if(end === S.pos){ S.shake = 0.25; C.sfx.bump(); C.haptic(14); return; }
+      if(rn.cells.length < 2){ S.shake = 0.25; C.sfx.bump(); C.haptic(14);
+        if(rn.why){ var wp = plowXY(); float(wp.x, wp.y - G.cell*0.7, C.t(rn.why === 6 ? 'plOneWay' : 'plRunUp'), '#ffffff', 16); }   // what held it: a one-way street, or packed snow
+        return; }
       S.hist.push({pos:S.pos, cleared:S.cleared.slice(), dirOf:S.dirOf.slice(), moves:S.moves, trail:S.trail.slice(), icePass:S.icePass.slice()});
       S.moves++;
       S.trail.push(end);
-      var cells = PL.cellsBetween(W, S.pos, end);
-      S.anim = {cells:cells, d:d, t:0, T:(cells.length - 1)/SPEED + 0.1, from:S.pos, to:end, hit:{}, wide:S.wide};
+      var cells = rn.cells;
+      S.anim = {cells:cells, ds:rn.ds, d:d, t:0, T:(cells.length - 1)/SPEED + 0.1, from:S.pos, to:end, hit:{}, wide:S.wide};
       if(S.wide){ S.wide = false; api.refresh(); }
       if(kind[end] === 5 && !S.cleared[end]) S.anim.drift = end;
       S.hintDir = -1; S.hintT = 0;
@@ -18211,30 +18379,34 @@ window.SyrupLogic = (function(){
       var a = S.anim;
       a.t += dt;
       var u = Math.min(1, a.t/Math.max(a.T, 0.05)), e = C.trapez(a.t, a.T, 0.06, 0.14), reach = Math.floor(e*(a.cells.length - 1) + 0.5);
+      S.face = a.ds[Math.min(a.cells.length - 1, Math.floor(e*(a.cells.length - 1)) + 1)];     // (v138) it turns with the street at a roundabout
       for(var k = 0; k <= reach; k++){
-        var c = a.cells[k];
+        var c = a.cells[k], dk = a.ds[k];
         if(!a.hit[c]){ a.hit[c] = 1;                                       // (v91) each square once a move: ice cracks, then clears; the wide blade takes the sides too
-          if(kind[c] === 4 && !S.cleared[c]){ S.icePass[c]++; crack(c, S.icePass[c] >= 2); if(S.icePass[c] < 2){ S.dirOf[c] = a.d; continue; } }
-          if(a.wide) [1, -1].forEach(function(sd){ var sx = (c % W) + PL.DY[a.d]*sd, sy = Math.floor(c/W) - PL.DX[a.d]*sd, sc = sy*W + sx;
-            if(sx < 0 || sy < 0 || sx >= W || sy >= H || !road[sc] || S.cleared[sc]) return; S.cleared[sc] = 1; S.icePass[sc] = 2; S.dirOf[sc] = a.d; puffAt(sc); });
+          if(kind[c] === 4 && !S.cleared[c]){ S.icePass[c]++; crack(c, S.icePass[c] >= 2); if(S.icePass[c] < 2){ S.dirOf[c] = dk; continue; } }
+          if(a.wide) [1, -1].forEach(function(sd){ var sx = (c % W) + PL.DY[dk]*sd, sy = Math.floor(c/W) - PL.DX[dk]*sd, sc = sy*W + sx;
+            if(sx < 0 || sy < 0 || sx >= W || sy >= H || !road[sc] || S.cleared[sc]) return; S.cleared[sc] = 1; S.icePass[sc] = 2; S.dirOf[sc] = dk; puffAt(sc); });
           if(kind[c] === 5 && !S.cleared[c]){ S.shake = 0.2; C.haptic(12); puffAt(c); puffAt(c); }
         }
         if(kind[c] === 4 && !S.cleared[c] && S.icePass[c] < 2) continue;
         if(!S.cleared[c]){
-          S.cleared[c] = 1; S.dirOf[c] = a.d;
+          S.cleared[c] = 1; S.dirOf[c] = dk;
           var p = cxy(c);
           for(var j = 0; j < 4; j++){                                 // snow thrown off the blade, to the side
-            var side = j % 2 ? 1 : -1, px = PL.DY[a.d]*side, py = -PL.DX[a.d]*side;
-            S.parts.push({x:p.x, y:p.y, vx:px*(70 + Math.random()*80) + PL.DX[a.d]*40, vy:py*(70 + Math.random()*80) + PL.DY[a.d]*40 - 30,
+            var side = j % 2 ? 1 : -1, px = PL.DY[dk]*side, py = -PL.DX[dk]*side;
+            S.parts.push({x:p.x, y:p.y, vx:px*(70 + Math.random()*80) + PL.DX[dk]*40, vy:py*(70 + Math.random()*80) + PL.DY[dk]*40 - 30,
                           life:0, T:.45 + Math.random()*.3, r:2 + Math.random()*2.5});
           }
           if(S.time - (S.lastTick || 0) > 0.03){ S.lastTick = S.time; C.sfx.board(Math.min(14, clearedCount()/2)); }
-        } else S.dirOf[c] = S.dirOf[c] < 0 ? a.d : S.dirOf[c];
+        } else S.dirOf[c] = S.dirOf[c] < 0 ? dk : S.dirOf[c];
       }
       if(u >= 1){
-        S.pos = a.to; S.anim = null; C.haptic(6); S.settle = {t:0, d:a.d};          // a small lurch as it stops
+        S.pos = a.to; S.anim = null; C.haptic(6); S.face = a.ds[a.ds.length - 1]; S.settle = {t:0, d:S.face};          // a small lurch as it stops
         if(a.drift != null){ var dp = cxy(a.drift); float(dp.x, dp.y - G.cell*0.5, C.t('plDeep'), '#ffffff', 16); }
-        if(clearedCount() >= nRoad){ S.over = true; S.winT = 0; winBurst(); return; }
+        if(clearedCount() >= nRoad){
+          if(home()){ S.over = true; S.winT = 0; winBurst(); return; }
+          if(!S.homeSaid){ S.homeSaid = 1; var hp = cxy(LV.depot); float(hp.x, hp.y - G.cell*0.65, C.t('plHome'), '#ffd34d', 15); C.sfx.coin(); }   // (v138) every street is clear: now park it
+        }
         if(S.queue != null){ var q = S.queue; S.queue = null; go(q); }
       }
     }
@@ -18251,7 +18423,7 @@ window.SyrupLogic = (function(){
       if(!any || !C.pw.pay(api, 'salt')) return false;
       for(i3 = 0; i3 < W*H; i3++) if(road[i3] && (kind[i3] === 4 || kind[i3] === 5) && !S.cleared[i3]){ S.cleared[i3] = 1; S.icePass[i3] = 2; puffAt(i3); }
       var pp = plowXY(); float(pp.x, pp.y - G.cell*0.7, C.t('plSalted'), '#ffffff', 17); C.sfx.lift(); C.haptic([8, 20, 8]);
-      if(clearedCount() >= nRoad){ S.over = true; S.winT = 0; } return true;
+      if(clearedCount() >= nRoad && home()){ S.over = true; S.winT = 0; } return true;
     }
     function blade(){ if(S.wide || !C.pw.pay(api, 'blade')) return false; S.wide = true; var pp = plowXY(); float(pp.x, pp.y - G.cell*0.7, C.t('plWide'), '#ffffff', 17); C.sfx.lift(); return true; }
     function tow(){                                                      // the tow truck pulls out the snowed-in car nearest the plow
@@ -18266,8 +18438,9 @@ window.SyrupLogic = (function(){
     }
     function plowXY(){
       if(!S.anim) return cxy(S.pos);
-      var a = S.anim, u = C.trapez(a.t, a.T, 0.06, 0.14), p0 = cxy(a.from), p1 = cxy(a.to);
-      return {x:p0.x + (p1.x - p0.x)*u, y:p0.y + (p1.y - p0.y)*u};
+      var a = S.anim, u = C.trapez(a.t, a.T, 0.06, 0.14), f = u*(a.cells.length - 1), i0 = Math.max(0, Math.min(a.cells.length - 2, Math.floor(f))), t = f - i0;
+      var p0 = cxy(a.cells[i0]), p1 = cxy(a.cells[i0 + 1]);                 // along its squares: a roundabout bends the way
+      return {x:p0.x + (p1.x - p0.x)*t, y:p0.y + (p1.y - p0.y)*t};
     }
 
     /* ---------- painting ---------- */
@@ -18549,9 +18722,19 @@ window.SyrupLogic = (function(){
         });
         c.restore();
       }
-      // (v91) icy patches (cracked after one pass) and deep drifts, still waiting for the plow
+      // (v138) the depot, and the plates of one-way streets and roundabouts: always in view, over the snow too
+      if(LV.depot != null){ var dim = C.uiImg('pl_depot'), dq = cxy(LV.depot); if(dim){ var dz = cs*0.98, dgo = clearedCount() >= nRoad && !S.over ? 1 + 0.06*Math.sin(S.time*7) : 1;
+        c.drawImage(dim, dq.x - dz*dgo/2, dq.y - dz*dgo/2, dz*dgo, dz*dgo); } }
       for(k = 0; k < W*H; k++){
-        if(!road[k] || S.cleared[k] || (kind[k] !== 4 && kind[k] !== 5)) continue;
+        if(!road[k] || (kind[k] !== 6 && kind[k] !== 7)) continue;
+        var pim = C.uiImg(TILE[kind[k]]); if(!pim) continue; var pq = cxy(k), pz = cs*0.7;
+        c.save(); c.translate(pq.x, pq.y); c.rotate(kind[k] === 6 ? LV.dir[k]*Math.PI/2 : 0);
+        c.shadowColor = 'rgba(20,28,40,.35)'; c.shadowBlur = cs*0.12; c.shadowOffsetY = cs*0.04;
+        c.drawImage(pim, -pz/2, -pz/2, pz, pz); c.restore();
+      }
+      // (v91) icy patches (cracked after one pass) and deep drifts, still waiting for the plow; (v138) packed snow too
+      for(k = 0; k < W*H; k++){
+        if(!road[k] || S.cleared[k] || (kind[k] !== 4 && kind[k] !== 5 && kind[k] !== 8)) continue;
         var tim2 = C.uiImg(TILE[kind[k]]); if(!tim2) continue; p = cxy(k);
         var big = kind[k] === 5 ? 1.12 : 1.0;
         c.drawImage(tim2, p.x - cs*big/2, p.y - cs*big/2, cs*big, cs*big);
@@ -19460,7 +19643,15 @@ window.SyrupLogic = (function(){
     c.restore();
   }
   var VES = {bottle:{img:'sy_bottle', w:173, h:360, body:[0.05, 0.415, 0.86, 0.935], mouth:[0.40, 0.03]},
-             jug:{img:'sy_jug_body', w:225, h:400, body:[0.05, 0.33, 0.95, 0.915], mouth:[0.5, 0.2]}};   // the handle is its own picture (v66)
+             jug:{img:'sy_jug_body', w:225, h:400, body:[0.05, 0.33, 0.95, 0.915], mouth:[0.5, 0.2]},   // the handle is its own picture (v66)
+             /* (v138) four more bottles (Don's sheet of 23 December). cap: layers it holds; sc: its height beside the plain bottle,
+                chosen so a layer is as thick in every bottle; cork: where its cork is in the picture (none on the funnel).
+                The sealed bottle is a plain bottle wearing the red wax cap cut from Don's picture: when the seal breaks the
+                cap bursts and the plain bottle is left. WAXCAP: the cap's size and place, as parts of the bottle's height. */
+             small:{img:'sy_small', w:261, h:619, body:[0.04, 0.42, 0.96, 0.95], mouth:[0.5, 0.02], cap:3, sc:0.72, cork:[0.264, 0, 0.739, 0.113]},
+             tall:{img:'sy_tall', w:216, h:640, body:[0.03, 0.415, 0.97, 0.955], mouth:[0.5, 0.02], cap:5, sc:1.08, cork:[0.315, 0, 0.685, 0.078]},
+             funnel:{img:'sy_funnel', w:224, h:640, body:[0.04, 0.495, 0.96, 0.955], mouth:[0.5, 0.02], cap:4, sc:1.08, cork:null}};
+  var TYPES = ['bottle', 'small', 'tall', 'funnel', 'bottle'], WAXCAP = {w:0.222, h:0.361};
   /* The shop behind the counter, by the kind of place: the sugar shack in the parks (and anywhere
      until the others are made), a maple shop in old stone streets, a market stall or a café among
      brick homes, a café counter among triplexes, a food hall downtown, a Christmas market chalet in
@@ -19494,7 +19685,7 @@ window.SyrupLogic = (function(){
   }
   var PEOPLE = ['nb_gran', 'nb_teen', 'nb_dad', 'nb_rain', 'nb_cap', 'nb_kid', 'nb_nurse', 'nb_student', 'nb_rink', 'nb_owner', 'nb_baker',
                 'nb_cyclist', 'nb_grandpa', 'nb_lady', 'nb_boy', 'nb_musician', 'nb_berries', 'nb_chef', 'nb_scarf', 'nb_painter', 'nb_mail', 'nb_dog', 'nb_plaid'];
-  var PRE = ['sy_bg', 'sy_bottle', 'sy_jug', 'sy_jug_body', 'sy_jug_handle', 'sy_shelf', 'sy_evap', 'sy_frost', 'sy_snowtray', 'sy_taffy', 'sy_stick', 'sy_logs', 'sy_bucket',
+  var PRE = ['sy_bg', 'sy_bottle', 'sy_small', 'sy_tall', 'sy_funnel', 'sy_waxcap', 'sy_jug', 'sy_jug_body', 'sy_jug_handle', 'sy_shelf', 'sy_evap', 'sy_frost', 'sy_snowtray', 'sy_taffy', 'sy_stick', 'sy_logs', 'sy_bucket',
              'sy_sun', 'sy_leaf', 'sy_tree', 'sy_moon', 'sy_drop'].concat(PEOPLE);
   function img(n){ return C.uiImg(n); }
   function preload(){ PRE.forEach(img); }
@@ -19506,7 +19697,7 @@ window.SyrupLogic = (function(){
      so it keeps the clay's dents and fingerprints, and a thin light line marks each layer's top. */
   var CACHE = {}, CN = 0;
   /* The bottle's cork (the top of Don's bottle picture): taken off to pour, put back after (v65). */
-  var CORK = [0.255, 0, 0.675, 0.106];
+  var CORK = [0.255, 0, 0.675, 0.106], CORK0 = CORK;
   var corkCv = null;
   function corkPic(){
     if(corkCv) return corkCv; var sp = img('sy_bottle'); if(!sp) return null;
@@ -19534,7 +19725,8 @@ window.SyrupLogic = (function(){
     var dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.max(8, Math.round(w*dpr)), H = Math.max(8, Math.round(h*dpr));
     var key = v + W + 'x' + H + ':' + layers.join(',') + (part ? '+' + part.k + '@' + part.u.toFixed(2) : '') + (want ? '/' + want.join('') : '') + (nocork ? '-c' : '');
     if(CACHE[key]) return CACHE[key];
-    var b = VES[v].body, bx0 = b[0]*W, bx1 = b[2]*W, by0 = b[1]*H, by1 = b[3]*H, band = (by1 - by0)/CAP;
+    var b = VES[v].body, bx0 = b[0]*W, bx1 = b[2]*W, by0 = b[1]*H, by1 = b[3]*H, band = (by1 - by0)/(VES[v].cap || CAP);
+    var CK = VES[v].cork === undefined ? CORK : VES[v].cork; if(!CK) nocork = false;
     var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     var c = cv.getContext('2d'); c.drawImage(sp, 0, 0, W, H);
     if(want){                                    // a customer's jug: what it still wants, faint, each with its symbol
@@ -19553,8 +19745,8 @@ window.SyrupLogic = (function(){
       }
     }
     if(nocork){                                  // the cork is out: clear it, and show the open mouth
-      c.clearRect(CORK[0]*W - 2, 0, (CORK[2] - CORK[0])*W + 4, CORK[3]*H - 1);
-      c.fillStyle = 'rgba(70,40,20,.85)'; c.beginPath(); c.ellipse((CORK[0] + CORK[2])/2*W, CORK[3]*H + H*0.006, (CORK[2] - CORK[0])*W*0.36, H*0.012, 0, 0, 6.283); c.fill();
+      c.clearRect(CK[0]*W - 2, 0, (CK[2] - CK[0])*W + 4, CK[3]*H - 1);
+      c.fillStyle = 'rgba(70,40,20,.85)'; c.beginPath(); c.ellipse((CK[0] + CK[2])/2*W, CK[3]*H + H*0.006, (CK[2] - CK[0])*W*0.36, H*0.012, 0, 0, 6.283); c.fill();
     }
     var all = layers.map(function(x){ return {k:x & 15, hid:!!(x & HID), u:1}; });
     if(part) all.push({k:part.k, hid:false, u:part.u});
@@ -19613,9 +19805,22 @@ window.SyrupLogic = (function(){
     var SPARE_MAX = 2;                                             // (v121) spare bottles a level can take
     var G = null, inst = {status:'play', result:null, lose:null, tip:null, boosters:['undo', 'hint'].concat(C.pw.open(n, {spare:3})), subtitle:null, showHud:true, clayLight:true,
                           twist:level.state.sort ? (level.P.hidden ? 'frost' : 'sort') : level.state.pan && n <= 12 ? 'evap' : (level.P.hidden && n <= 22) ? 'frost' : null};
-    if(inst.boosters.indexOf('spare') >= 0) C.newTip(inst, api, 'pw_spare', 'newPwSpare');
-    inst.dbg = function(){ return S; };                              // for the tests
     var SORT = !!level.state.sort, capped = {};
+    if(S.s.t) S.s.t = S.s.t.slice();                                 // this game's own list: a spare bottle adds to it
+    var said = inst.boosters.indexOf('spare') >= 0 && C.newTip(inst, api, 'pw_spare', 'newPwSpare');
+    /* (v138) the first time a new kind of bottle is on the shelf, Ti-Cône says what it does */
+    [['fun', 'syFunTip'], ['small', 'sySmallTip'], ['tall', 'syTallTip'], ['wax', SORT ? 'syWaxTipS' : 'syWaxTipO']].forEach(function(q){
+      if(!said && level.P.tw && level.P.tw[q[0]] && S.s.t) said = C.newTip(inst, api, 'sy_' + q[0], q[1]);
+    });
+    inst.dbg = function(){ return S; };                              // for the tests
+    function vt(id, st){ var t = (st || S.s).t; return TYPES[t ? t[+id.slice(1)] || 0 : 0]; }
+    function sealed(id, st){ st = st || S.s; return !!st.t && st.w === +id.slice(1); }
+    function loose(ty){ return ty !== 'funnel'; }                      // a cork that comes out and goes back in
+    function waxCap(c, box){                                           // over the cork and the neck of a sealed bottle
+      var wc = img('sy_waxcap'); if(!wc) return;
+      var h = box.h*WAXCAP.h, w = box.h*WAXCAP.w, x = box.x + box.w*(CORK0[0] + CORK0[2])/2 - w/2, y = box.y - box.h*0.012;
+      c.drawImage(wc, x, y, w, h);
+    }
     function person(qi){ return PEOPLE[(qi + n*3) % PEOPLE.length]; }
 
     /* ---------- where things stand ---------- */
@@ -19662,13 +19867,13 @@ window.SyrupLogic = (function(){
     function vesselBox(id){
       if(id === 'p') return G.pan ? {x:G.pan.x - G.pw/2, y:G.pan.y - G.ph, w:G.pw, h:G.ph} : null;
       if(id[0] === 'o'){ var sl = G.slot[+id.slice(1)]; return {x:sl.x + G.jw*0.2 - G.jw/2, y:sl.y - G.jh, w:G.jw, h:G.jh}; }
-      var p = G.pos[+id.slice(1)], lift = S.sel === id ? G.bh*0.1 : 0;
-      return {x:p.x - G.bw/2, y:p.y - G.bh - lift, w:G.bw, h:G.bh};
+      var p = G.pos[+id.slice(1)], lift = S.sel === id ? G.bh*0.1 : 0, vv = VES[vt(id)], vh = G.bh*(vv.sc || 1), vw = vh*vv.w/vv.h;
+      return {x:p.x - vw/2, y:p.y - vh - lift, w:vw, h:vh};
     }
     function mouthXY(id){
       var bx = vesselBox(id);
       if(id === 'p') return {x:bx.x + bx.w*0.55, y:bx.y + bx.h*0.4};
-      var v = id[0] === 'o' ? VES.jug : VES.bottle;
+      var v = id[0] === 'o' ? VES.jug : VES[vt(id)];
       return {x:bx.x + bx.w*v.mouth[0], y:bx.y + bx.h*v.mouth[1]};
     }
     function hit(px, py, skip, pad){
@@ -19686,7 +19891,7 @@ window.SyrupLogic = (function(){
     }
 
     /* ---------- moves ---------- */
-    function canSource(id){ return id === 'p' ? !!(S.s.pan && S.s.pan.syrup >= 0) : id[0] === 'b' && !!SL.topRun(S.s.b[+id.slice(1)]); }
+    function canSource(id){ return id === 'p' ? !!(S.s.pan && S.s.pan.syrup >= 0) : id[0] === 'b' && !!SL.source(S.s, id); }
     function targets(from){
       var out = [], i;
       for(i = 0; i < S.s.b.length; i++) if(SL.amount(S.s, from, 'b' + i)) out.push('b' + i);
@@ -19698,6 +19903,9 @@ window.SyrupLogic = (function(){
       if(S.over) return;
       if(S.anim){ S.queued = id; return; }                         // (v75) kept, and played as soon as this pour ends
       S.hintMove = null;
+      if(id && id[0] === 'b' && sealed(id)){                        // (v138) under wax: it says how to open it
+        S.shake[id] = .3; C.sfx.bumpTone(); C.haptic(15); api.toast(C.t(SORT ? 'sySealedS' : 'sySealedO')); return;
+      }
       if(!S.sel){
         if(!id) return;
         if(canSource(id)){ S.sel = id; sound('clay_pick', .55, 1.1, C.sfx.liftTone); C.haptic(6); return; }
@@ -19732,6 +19940,11 @@ window.SyrupLogic = (function(){
       var slot = a.to[0] === 'o' ? +a.to.slice(1) : -1, wasQ = slot >= 0 ? S.s.at[slot] : -1;
       SL.apply(S.s, a.from, a.to);
       S.anim = null; S.bounce[a.to] = .28;
+      if(a.before.t && a.before.w >= 0 && S.s.w < 0){               // (v138) the wax seal breaks
+        var wid = 'b' + a.before.w, wm = mouthXY(wid);
+        burst(wm, '#c8372d', 18); float(wm.x, wm.y - 18, C.t('syOpen'), '#fffaf0', 15);
+        sound('pop', .75, 0.8); sound('ding', .45, 1.1); C.haptic([10, 25, 12]); S.bounce[wid] = .35;
+      }
       if(a.to[0] === 'o' && S.cust[+a.to.slice(1)]) S.cust[+a.to.slice(1)].hop = 0.45;      // their syrup: a happy hop
       sound('clay_drop', .3, 1.3);
       if(SORT && a.to[0] === 'b'){
@@ -19781,6 +19994,7 @@ window.SyrupLogic = (function(){
       if(!free && !C.pw.pay(api, 'spare')) return false;
       S.spares = (S.spares || 0) + 1;
       S.s.b.push([]); S.history.forEach(function(h){ if(h && h.b) h.b.push([]); });
+      if(S.s.t) S.s.t.push(0);                                       // one list for every state of this game
       S.sel = null; S.hintMove = null; S.hintT = 0; S.over = false; inst.status = 'play'; inst.lose = null;
       if(G) layout(G); if(api.repaint) api.repaint();
       S.bounce['b' + (S.s.b.length - 1)] = 0.4;
@@ -19938,22 +20152,23 @@ window.SyrupLogic = (function(){
           if(add > 0.02) prt = {k:a.k, u:add};
         }
         // (v72) a bottle being poured into opens too: its cork comes out, stands on the shelf at its foot, and goes back in
-        var tcork = !!(a && a.to === id && u >= 0.12 && u < 0.96);
-        drawVessel(c, 'bottle', layers, prt, box, 0, null, null, tcork);
-        if(tcork) drawShelfCork(c, box, u);
+        var ty = vt(id, st), tcork = !!(a && a.to === id && u >= 0.12 && u < 0.96) && loose(ty);
+        drawVessel(c, ty, layers, prt, box, 0, null, null, tcork);
+        if(tcork) drawShelfCork(c, box, u, ty);
+        if(sealed(id, st)) waxCap(c, box);
         if(S.sel === id) ring(c, box, '#ffd34d');
         else if(S.sel && SL.amount(S.s, S.sel, id)) ring(c, box, '#3ee07a');
         if(S.hintMove && (S.hintMove[0] === id || S.hintMove[1] === id)) ring(c, box, S.hintMove[0] === id ? '#ffd34d' : '#3ee07a');
       }
       if(S.snap){                                              // let go over nothing: it slides back to its shelf
         var hb = vesselBox(S.snap.id), ks = C.easeInOut(Math.min(1, S.snap.t/0.2));
-        drawVessel(c, 'bottle', st.b[+S.snap.id.slice(1)], null, {x:S.snap.x - hb.w/2 + (hb.x + hb.w/2 - S.snap.x)*ks, y:S.snap.y - hb.h/2 + (hb.y + hb.h/2 - S.snap.y)*ks, w:hb.w, h:hb.h}, 0);
+        drawVessel(c, vt(S.snap.id, st), st.b[+S.snap.id.slice(1)], null, {x:S.snap.x - hb.w/2 + (hb.x + hb.w/2 - S.snap.x)*ks, y:S.snap.y - hb.h/2 + (hb.y + hb.h/2 - S.snap.y)*ks, w:hb.w, h:hb.h}, 0);
       }
       if(S.drag && S.drag.moved){                              // in the player's hand, leaning toward where it can go
         var db = vesselBox(S.drag.id), over = S.drag.over, ok = over && SL.amount(S.s, S.drag.id, over);
         var dcx = S.drag.x + S.drag.ox, dcy = S.drag.y + S.drag.oy;
         if(ok){ var ob = vesselBox(over); ring(c, ob, '#3ee07a'); ring(c, {x:ob.x - 3, y:ob.y - 3, w:ob.w + 6, h:ob.h + 6}, '#3ee07a'); }
-        drawVessel(c, 'bottle', st.b[+S.drag.id.slice(1)], null, {x:dcx - db.w/2, y:dcy - db.h/2, w:db.w, h:db.h}, ok ? 0.35 : 0.06*Math.sin(S.time*6));
+        drawVessel(c, vt(S.drag.id, st), st.b[+S.drag.id.slice(1)], null, {x:dcx - db.w/2, y:dcy - db.h/2, w:db.w, h:db.h}, ok ? 0.35 : 0.06*Math.sin(S.time*6));
       }
       if(a && a.from !== 'p') drawPouring(c, a, u);
       else if(a && a.from === 'p') drawStream(c, mouthXY('p'), a, u);
@@ -19982,8 +20197,9 @@ window.SyrupLogic = (function(){
       c.save(); c.strokeStyle = col; c.globalAlpha = 0.55 + 0.35*Math.sin(S.time*5); c.lineWidth = 3; c.setLineDash([8, 6]); c.lineDashOffset = -S.time*30;
       C.rrect(c, b.x - 6, b.y - 6, b.w + 12, b.h + 12, 12); c.stroke(); c.restore();
     }
-    function drawShelfCork(c, box, u){
+    function drawShelfCork(c, box, u, ty){
       var cp = corkPic(); if(!cp) return;
+      var CORK = VES[ty || 'bottle'].cork || CORK0;
       var cw = (CORK[2] - CORK[0])*box.w, ch = CORK[3]*box.h;
       var top = {x:box.x + (CORK[0] + CORK[2])/2*box.w, y:box.y + CORK[3]/2*box.h, a:0, lift:2};
       var park = {x:box.x + box.w*0.86, y:box.y + box.h - ch*0.5 - 1, a:0, lift:3}, k;
@@ -19996,7 +20212,7 @@ window.SyrupLogic = (function(){
       else { c.save(); c.translate(p.x, p.y); c.rotate(p.a); c.drawImage(cp, -cw/2, -ch/2, cw, ch); c.restore(); }
     }
     function drawPouring(c, a, u){
-      var home = vesselBox(a.from), m = mouthXY(a.to), v = VES.bottle;
+      var home = vesselBox(a.from), m = mouthXY(a.to), fty = vt(a.from, a.before), v = VES[fty], CORK = v.cork || CORK0;
       var ang = 1.62, mxl = (v.mouth[0] - 0.5)*home.w, myl = (v.mouth[1] - 0.5)*home.h;     // tipped just past level, as a real pour needs (v66)
       var rmx = mxl*Math.cos(ang) - myl*Math.sin(ang), rmy = mxl*Math.sin(ang) + myl*Math.cos(ang);
       var px = m.x - 8 - rmx, py = m.y - Math.max(70, G.jh*0.85) - rmy;      // held up high: the syrup has room to fall, and the face stays in view
@@ -20018,13 +20234,14 @@ window.SyrupLogic = (function(){
       var park = {x:C.clamp(m.x - G.jw*0.55 - cw*0.6, cw, G.W - cw), y:G.counter + G.jh*0.12 - ch*0.5 - 1, a:0, lift:3};
       if(a.to[0] === 'b') park = {x:home.x + home.w*0.5, y:home.y + home.h - ch*0.5 - 1, a:0, lift:3};   // bottle to bottle: it waits on the shelf where its bottle stood
       var cork = null, nocork = u >= 0.16 && u < 0.96;
+      if(!loose(fty)) nocork = false;                              // a funnel: no cork to take out
       if(!nocork) cork = null;
       else if(u < 0.3){ var e1 = C.easeInOut((u - 0.16)/0.14), b0 = onBottle();
         cork = {x:b0.x + (park.x - b0.x)*e1, y:b0.y + (park.y - b0.y)*e1 - Math.sin(e1*Math.PI)*home.h*0.22, a:b0.a + (park.a - b0.a)*e1 + e1*6.283, lift:2 + Math.sin(e1*Math.PI)*18 + e1}; }
       else if(u < 0.82) cork = park;
       else { var e2 = C.easeInOut((u - 0.82)/0.14), b1 = onBottle();
         cork = {x:park.x + (b1.x - park.x)*e2, y:park.y + (b1.y - park.y)*e2 - Math.sin(e2*Math.PI)*home.h*0.16, a:park.a + (b1.a - park.a)*e2, lift:3 + Math.sin(e2*Math.PI)*16 - e2}; }
-      drawVessel(c, 'bottle', layers, prt, {x:cx - home.w/2, y:cy - home.h/2, w:home.w, h:home.h}, rot, null, null, nocork);
+      drawVessel(c, fty, layers, prt, {x:cx - home.w/2, y:cy - home.h/2, w:home.w, h:home.h}, rot, null, null, nocork);
       var cp = cork && corkPic();
       if(cp){ if(C.drawLit) C.drawLit(c, cp, cork.x, cork.y, cw, ch, {rot:cork.a, lift:cork.lift, shade:0.6});
         else { c.save(); c.translate(cork.x, cork.y); c.rotate(cork.a); c.drawImage(cp, -cw/2, -ch/2, cw, ch); c.restore(); } }
@@ -25073,9 +25290,12 @@ window.RestoreStory = {
     var g = c.createRadialGradient(cx - rx*0.3, cy - ry*0.6, 10, cx, cy, rx); g.addColorStop(0, '#f1e6d2'); g.addColorStop(1, '#dccbb0');
     c.fillStyle = g; c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, 6.283); c.fill();
     if(kp.complete && kp.naturalWidth){                       // (v117) the keeper stands at the back of their terrace
-      var kh = H*0.27, kw = kh*kp.naturalWidth/kp.naturalHeight, kx = W*0.905, ky = H*0.80 + Math.sin((T || 0)*2)*1.5;
-      c.fillStyle = 'rgba(60,40,40,.2)'; c.beginPath(); c.ellipse(kx, H*0.80, kw*0.4, 7, 0, 0, 6.283); c.fill();
-      c.drawImage(kp, kx - kw/2, ky - kh, kw, kh);
+      var kh = H*0.27, kw = kh*kp.naturalWidth/kp.naturalHeight, kx = W*0.905, ky = H*0.80;
+      var km = window.Core.aliveAt(T || 0, T == null || (window.Core.save && window.Core.save.calm) ? 'still' : 'idle', kh, 1.3);                 // (v138) breathing and a hop now and then
+      c.fillStyle = 'rgba(60,40,40,.2)'; c.beginPath(); c.ellipse(kx, H*0.80, Math.max(4, kw*0.4 - km.dy*0.4), 7, 0, 0, 6.283); c.fill();
+      var kpw = dimg('kpw_' + id), kwave = km.sx !== 1 && kpw.complete && kpw.naturalWidth > 0 && (((T || 0) + 1.2) % 6.4) < 1.7, kpic = kwave ? kpw : kp;   // (v138) a wave now and then
+      if(kwave) km.rot += 0.045*Math.sin((T || 0)*9);
+      window.Core.alive(c, kpic, kx, ky, kh*kpic.naturalWidth/kpic.naturalHeight, kh, km);
     }
     c.strokeStyle = 'rgba(150,125,95,.28)'; c.lineWidth = 1.5;                                               // a few paving joints
     c.beginPath(); c.ellipse(cx, cy, rx*0.72, ry*0.66, 0, 0, 6.283); c.stroke(); c.beginPath(); c.ellipse(cx, cy, rx*0.42, ry*0.34, 0, 0, 6.283); c.stroke();
@@ -26312,7 +26532,7 @@ window.RestoreStory = {
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 137;
+  var APP_VERSION = 138;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -27340,15 +27560,15 @@ window.RestoreStory = {
       }
       var lo = W*0.22 + 40, hi = W*0.78 - 40, best = null, bestBad = 1e9;   // (v77) as close to stop 1 as it fits
       [[s1x - s1side*74, y1 - 36], [s1x - s1side*78, y1 - 30], [s1x - s1side*78, y1 + 30], [s1x - s1side*82, y1 + 6], [s1x + s1side*78, y1 + 34], [s1x - s1side*92, y1 - 30], [s1x - s1side*106, y1 - 4], [s1x - s1side*86, y1 - 70], [W/2, y1 - 120]].forEach(function(cd){
-        var x = Math.max(lo, Math.min(hi, cd[0])), y = cd[1], b = [x - 48, y - 48, x + 48, y + 6], bad = 0;
+        var x = Math.max(lo, Math.min(hi, cd[0])), y = cd[1], b = [x - 48, y - 74, x + 48, y + 6], bad = 0;
         boxes.forEach(function(q){ var ox = Math.min(b[2], q[2]) - Math.max(b[0], q[0]), oy = Math.min(b[3], q[3]) - Math.max(b[1], q[1]); if(ox > 0 && oy > 0) bad += ox*oy; });
         for(var yy = b[1]; yy <= b[3]; yy += 8){ var d = Math.abs(pathXAt(yy) - x); if(d < 48 + 24) bad += (72 - d)*8; }
         if(bestBad > 160 && bad < bestBad){ bestBad = bad; best = {x:x, y:y}; }          // the first spot near stop 1 that is (nearly) clear
       });
-      map.startSign = best;
+      map.startSign = best; if(best) best.dir = s1x >= best.x ? 1 : -1;       // (v138) its arrow points toward the first stop
     })();
     var keepOut = map.chests.map(function(ch){ return {x:ch.x, y:ch.y}; });
-    keepOut.push({x:map.startSign.x, y:map.startSign.y - 22, r:52});
+    keepOut.push({x:map.startSign.x, y:map.startSign.y - 34, r:56});
     feat.ponds.forEach(function(p){ keepOut.push({x:p.x, y:p.y, r:70}); });
     items = items.filter(function(it){
       if(it.abs) return true;
@@ -27389,7 +27609,7 @@ window.RestoreStory = {
     }
     (map.marks || []).forEach(function(mk){ var x = mk.side ? W - 58 : 58; file(fixed, [x - 46, mk.y - 86, x + 46, mk.y + 32]); });
     (map.chests || []).forEach(function(ch){ file(fixed, [ch.x - 32, ch.y - 42, ch.x + 32, ch.y + 22]); });
-    if(map.startSign) file(fixed, [map.startSign.x - 48, map.startSign.y - 48, map.startSign.x + 48, map.startSign.y + 6]);
+    if(map.startSign) file(fixed, [map.startSign.x - 48, map.startSign.y - 74, map.startSign.x + 48, map.startSign.y + 6]);
     for(si = 0; si < map.zones.length - 1; si++){                 // each zone's ribbon across the path
       var rw0 = Math.min(W - 40, 300), ry0 = map.zones[si].top;
       file(fixed, [W/2 - rw0/2 - 4, ry0 - 26, W/2 + rw0/2 + 4, ry0 + 32]);
@@ -27706,15 +27926,15 @@ window.RestoreStory = {
   }
   function groundShadow(c, x, y, w){
     if(!SH_SOFT){ SH_SOFT = shadowBlob(.46, .24); SH_CORE = shadowBlob(.7, .38); }
-    c.drawImage(SH_SOFT, x - w*0.42, y - w*0.22, w*1.24, w*0.44);      // cast, back and to the right
+    c.drawImage(SH_SOFT, x - w*0.82, y - w*0.22, w*1.24, w*0.44);      // cast, back and to the left (v138: the sun is on the right in the map pictures; it was to the right)
     c.drawImage(SH_CORE, x - w*0.37, y - w*0.075, w*0.72, w*0.17);    // contact, under the foot
   }
   /* Under a painted landmark: its grass base is a thick round patch, so the shadow follows the
      whole patch and shows just past its lower right edge, as if the patch were sitting on the ground. */
   function baseShadow(c, x, yb, w){
     if(!SH_SOFT){ SH_SOFT = shadowBlob(.46, .24); SH_CORE = shadowBlob(.7, .38); }
-    c.drawImage(SH_SOFT, x - w*0.5 + w*0.13, yb - w*0.3, w*1.2, w*0.48);
-    c.drawImage(SH_CORE, x - w*0.48 + w*0.06, yb - w*0.27, w*1.02, w*0.36);
+    c.drawImage(SH_SOFT, x - w*0.83, yb - w*0.3, w*1.2, w*0.48);            // (v138) to the left, like every shadow on the map
+    c.drawImage(SH_CORE, x - w*0.6, yb - w*0.27, w*1.02, w*0.36);
   }
   function drawProp(c, name, x, y, s, flip){
     var im = PK[name]; if(!im) return;
@@ -28306,6 +28526,11 @@ window.RestoreStory = {
   var MK_FACE = {bt_mint:[0.5, 0.45], bt_yellow:[0.5, 0.45], bt_coral:[0.5, 0.45], bt_lilac:[0.5, 0.45], bt_stone:[0.5, 0.45], btn_crown:[0.477, 0.418]};
   var MK_TINT = {bt_mint:'#86d3a8', bt_yellow:'#f2cf63', bt_coral:'#f2907a', bt_lilac:'#b5a2e6'};
   var MK_INK = {bt_mint:'#3f8a64', bt_yellow:'#9a7414', bt_coral:'#b04a3c', bt_lilac:'#6a52aa', btn_crown:'#94660f'};
+  var STOP_SQ = 0.8;                                           // (v138) how flat a stop looks lying on the road
+  function shadeHex(hex, f){                                   // f above 0 toward white, below 0 toward black
+    var n = parseInt(hex.slice(1), 16), t = f > 0 ? 255 : 0, k = Math.abs(f);
+    return 'rgb(' + [16, 8, 0].map(function(sh){ var v = (n >> sh) & 255; return Math.round(v + (t - v)*k); }).join(',') + ')';
+  }
   var MK_W = 162, MK_W2 = 119;                                // picture pixels per stop radius (the crown; the new discs)
   var TAG_STARS = [[0.217, 0.472], [0.498, 0.472], [0.779, 0.472]];   // the hollows in the star tag, as shares of it
   function drawStopKit(c, i, x, y){
@@ -28315,15 +28540,29 @@ window.RestoreStory = {
     var im = MK[key], sc = R/(key === 'btn_crown' ? MK_W : MK_W2)*(current ? 1 + 0.035*Math.sin(map.time*3.2) : 1);
     if(key === 'bt_coral') sc *= 1.04;
     var w = im.width*sc, h = im.height*sc, f = MK_FACE[key];
+    /* (v138) The stops belong to the map now: each one is a thick clay disc lying on the road, seen at the same slant as the
+       houses (flattened to STOP_SQ), with a side wall in its darker shade and a soft shadow where it meets the ground.
+       Before, they were round buttons seen from straight above and looked pasted on (Don, 24 December). */
+    var pulse = current ? 1 + 0.035*Math.sin(map.time*3.2) : 1, Rr = R*1.12*pulse, th = Math.max(4, R*0.2), wall = MK_INK[key] || '#7b808a';
+    c.save();
+    if(!SH_SOFT){ SH_SOFT = shadowBlob(.46, .24); SH_CORE = shadowBlob(.7, .38); }
+    c.globalAlpha = shadowDay();                                    // a soft shadow hugging the disc, a little more of it on the side away from the sun
+    c.drawImage(SH_CORE, x - Rr*1.3 + MAP_LIGHT.x*th*0.9, y + th*0.6 - Rr*STOP_SQ*1.26, Rr*2.6, Rr*STOP_SQ*2.52);
+    c.globalAlpha = 1;
+    var gw = c.createLinearGradient(x - Rr, 0, x + Rr, 0); var lit = MAP_LIGHT.x < 0 ? 1 : 0; gw.addColorStop(lit, shadeHex(wall, 0.14)); gw.addColorStop(0.5, wall); gw.addColorStop(1 - lit, shadeHex(wall, -0.24));   // the wall is brighter on the sun's side
+    c.fillStyle = gw; c.beginPath(); c.ellipse(x, y + th, Rr, Rr*STOP_SQ, 0, 0, TAU); c.fill(); c.fillRect(x - Rr, y, Rr*2, th);
+    c.translate(x, y); c.scale(1, STOP_SQ);
     // (v96) the open stops are Don's white clay button with its rolled rim, in the stop's colour
-    if(!(MK_TINT[key] && C.clayDisc(c, x, y, R*1.12*(current ? 1 + 0.035*Math.sin(map.time*3.2) : 1), MK_TINT[key])))
-      c.drawImage(im, x - w*f[0], y - h*f[1], w, h);           // its soft shadow is in the picture
+    if(!(MK_TINT[key] && C.clayDisc(c, 0, 0, Rr, MK_TINT[key])))
+      c.drawImage(im, -w*f[0], -h*f[1], w, h);                  // its soft shadow is in the picture
+    c.restore();
     if(!open) return;                                         // the stone has its padlock painted on
-    var ny = key === 'btn_crown' ? y + R*0.2 : y + 1, nf = key === 'btn_crown' ? R*0.8 : R*0.95;
+    var ny = key === 'btn_crown' ? y + R*0.2*STOP_SQ : y + 1, nf = key === 'btn_crown' ? R*0.8 : R*0.95;
     c.font = Math.round(nf) + 'px "Fredoka", "Poppins Text", sans-serif';
     c.textAlign = 'center'; c.textBaseline = 'middle';
     c.lineJoin = 'round'; c.lineWidth = 5; c.strokeStyle = MK_INK[key];
-    c.strokeText(String(i), x, ny); c.fillStyle = '#fff'; c.fillText(String(i), x, ny);
+    c.save(); c.translate(x, ny); c.scale(1, 0.9);                // the number lies on the disc too
+    c.strokeText(String(i), 0, 0); c.fillStyle = '#fff'; c.fillText(String(i), 0, 0); c.restore();
     if(!isFinale(i)){                                         // the game, as a small badge
       var bx = x + R*0.88, by = y - R*0.62;
       if(!drawBadge(c, gameFor(i), bx, by, 16)){
@@ -28394,17 +28633,41 @@ window.RestoreStory = {
   }
   /* (v117) The keeper whose landmark is being restored stands beside your stop on the map: the story is there even if
      Restore is never opened. A small plate over their head says how many stars are still needed, or that it is time to build. */
-  var KPI = {};
+  var KPI = {}, KPW = {};
+  /* (v138) One light for the whole map. Don, 24 December: "the shadows of levels 1, 2, 3 go from left to right and the
+     buildings' go from right to left ... can you match the shadows of the buildings?" In the map pictures the walls that
+     face right are lit and the walls that face left are dark: the sun is on the RIGHT, so every shadow lies to the LEFT,
+     and the houses' shadows are soft, with no hard edge.
+     So there is one kind of shadow on the map now, the soft clay blobs the trees and lamps already had (SH_SOFT, SH_CORE),
+     and every one of them lies to the left: trees, lamps and stalls (groundShadow, baseShadow, which used to lie to the
+     right), the level discs, the pin, the start arch, Ti-Cône and the keeper (sunShadow). A shadow slides away and
+     thins when its owner hops, and fades as night falls. Shadows stay short, so they do not fall on what stands nearby.
+     MAP_LIGHT.x: -1 shadows to the left, +1 to the right. */
+  var MAP_LIGHT = {x:-1};
+  function shadowDay(){ var nk = 0; try { nk = nightK(); } catch(e){} return 1 - 0.65*Math.max(0, Math.min(1, nk)); }
+  function sunShadow(c, x, y, w, lift){
+    if(!SH_SOFT){ SH_SOFT = shadowBlob(.46, .24); SH_CORE = shadowBlob(.7, .38); }
+    var up = lift || 0, left = MAP_LIGHT.x < 0;
+    c.save(); c.globalAlpha = shadowDay()*(1 - Math.min(0.45, up*0.05));
+    c.drawImage(SH_SOFT, x - w*(left ? 0.82 : 0.42) + MAP_LIGHT.x*up*0.9, y - w*0.22, w*1.24, w*0.44);    // cast, away from the sun
+    if(up < 2.5) c.drawImage(SH_CORE, x - w*0.36, y - w*0.075, w*0.72, w*0.17);                              // contact, under the foot
+    c.restore();
+  }
   function drawKeeper(c, x, y){
     var R0 = window.Restore && window.Restore.now ? window.Restore.now() : null; map.keeper = null;
     if(!R0) return;
     var im = KPI[R0.id]; if(!im){ im = KPI[R0.id] = new Image(); im.src = 'assets/ui/kp_' + R0.id + '.webp'; }
     if(!im.complete || !im.naturalWidth) return;
     var side = x > G.W/2 ? 1 : -1, kx = C.clamp(x + side*66, 30, G.W - 30), ky = y + 34, h = 74, w = h*im.naturalWidth/im.naturalHeight;
-    var calmK = C.save.calm || reduceMotion, bob = calmK ? 0 : Math.sin(map.time*2.2)*1.6, hopK = R0.ready && !calmK ? Math.abs(Math.sin(map.time*3.4))*5 : 0;
+    /* (v138) the keeper is alive: breathing, swaying, a small hop now and then, and hopping all the time once there are stars enough */
+    var calmK = C.save.calm || reduceMotion, mvK = C.aliveAt(map.time, calmK ? 'still' : R0.ready ? 'excited' : 'idle', h, 0.6), bob = calmK ? 0 : Math.sin(map.time*2.2)*1.6, hopK = mvK.dy;
     c.save();
-    c.fillStyle = 'rgba(30,36,48,.24)'; c.beginPath(); c.ellipse(kx, ky - 1, w*0.42 - hopK*0.5, 5 - hopK*0.3, 0, 0, TAU); c.fill();
-    c.drawImage(im, kx - w/2, ky - h - hopK + bob*0.3, w, h);
+    /* (v138) and waves: Don's waving figures (24 December). A wave every few seconds, and all the time once there are stars enough */
+    var wvK = KPW[R0.id]; if(!wvK){ wvK = KPW[R0.id] = new Image(); wvK.src = 'assets/ui/kpw_' + R0.id + '.webp'; }
+    var wavingK = !calmK && wvK.complete && wvK.naturalWidth > 0 && (R0.ready || ((map.time + 2.1) % 6.4) < 1.7), picK = wavingK ? wvK : im;
+    if(wavingK) mvK.rot += 0.045*Math.sin(map.time*9);
+    sunShadow(c, kx, ky, w*0.95, hopK);                            // soft, on the ground to the left, the way the houses throw theirs
+    C.alive(c, picK, kx, ky, h*picK.naturalWidth/picK.naturalHeight, h, mvK);
     var txt = R0.ready ? C.t('kpReady') : C.t('kpNeed').replace('{n}', R0.need - R0.have);
     c.font = '11.5px "Fredoka", "Poppins Text", sans-serif'; var tw = Math.min(118, c.measureText(txt).width) + 16, bx = C.clamp(kx - tw/2, 6, G.W - tw - 6), by = ky - h - hopK - 26 + bob;
     c.fillStyle = 'rgba(30,36,48,.18)'; C.rrect(c, bx, by + 2, tw, 20, 10); c.fill();
@@ -28418,17 +28681,25 @@ window.RestoreStory = {
   function drawToken(c, x, y, R, walking){
     if(window.Fresh && window.Fresh.drawPin && window.Fresh.drawPin(c, x, y, R, map.time, !!walking)) return;      // (v120) the player's friend stands here instead of the letter pin
     var bob = Math.sin(map.time*3)*4, tip = y - R - 6 + bob, cy = tip - 25;
+    /* (v138) the pin is alive too (Don: "can it rotate and revolve"): it drifts in a small circle over its stop, and every
+       few seconds turns once on itself like a coin; its back wears a star */
+    var calmP = C.save.calm || reduceMotion, spinU = calmP ? 1 : Math.min(1, (map.time % 4.4)/1.15), spinA = C.easeInOut(spinU)*TAU, spinX = Math.cos(spinA);
+    if(Math.abs(spinX) < 0.08) spinX = spinX < 0 ? -0.08 : 0.08;
+    if(!calmP){ x += Math.cos(map.time*1.5)*3.2; tip += Math.sin(map.time*1.5)*1.2; }
     var col = C.AVATARS[C.save.avatar] || C.AVATARS[0];
     var nm0 = String(C.save.name || '').trim();
     var cpin = C.tintArt && C.tintArt('cl_pin', hex6(col));
     if(cpin){                                                 // (v98) Don's clay pin, in your colour, your initial pressed into its face
       var qw = 44, qh = cpin.height*qw/cpin.width, qt = tip - qh*0.97;
-      c.fillStyle = 'rgba(30,36,48,.2)'; c.beginPath(); c.ellipse(x, y - R*0.2, 10 - bob*0.4, 3.4, 0, 0, TAU); c.fill();
+      sunShadow(c, x, y - R*0.2 + 2, 22 - bob*0.8, 4 + bob);          // (v138) soft, to the left, with the map's light
+      var face = spinX > 0 ? (nm0 ? nm0.charAt(0).toUpperCase() : '★') : '★';
+      c.save(); c.translate(x, 0); c.scale(spinX, 1); c.translate(-x, 0);
       c.drawImage(cpin, x - qw*0.5, qt, qw, qh);
       var qx = x - qw*0.5 + qw*0.505, qy = qt + qh*0.358;
       c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '17px "Fredoka", "Poppins Text", sans-serif';
-      c.lineJoin = 'round'; c.lineWidth = 4; c.strokeStyle = 'rgba(40,30,30,.45)'; c.strokeText(nm0 ? nm0.charAt(0).toUpperCase() : '★', qx, qy + 1);
-      c.fillStyle = '#ffffff'; c.fillText(nm0 ? nm0.charAt(0).toUpperCase() : '★', qx, qy + 1);
+      c.lineJoin = 'round'; c.lineWidth = 4; c.strokeStyle = 'rgba(40,30,30,.45)'; c.strokeText(face, qx, qy + 1);
+      c.fillStyle = '#ffffff'; c.fillText(face, qx, qy + 1);
+      c.restore();
       return;
     }
     if(MK_OK){                                                // the painted pin, your colour and initial in its face
@@ -28647,22 +28918,30 @@ window.RestoreStory = {
       if(window.Fresh){ if(i <= C.save.reached) window.Fresh.drawStop(c, i, pos.x, pos.y, stopRadius(i)); else if(soonAt === i) soonPos = pos; }
       if(i === cur) curPos = pos;
     }
-    if(MK_OK && map.startSign){                     // (v116) the Start banner from the ride stands where the route begins: orange cloth between two posts
-      var ss = map.startSign, sy2 = ss.y + map.scroll, sg = MK.start_banner, sw = 92, sh = sg.height*sw/sg.width;
-      if(sy2 > -80 && sy2 < G.H + 80){
-        c.save();                                                       // a soft shadow under each post
-        c.fillStyle = 'rgba(40,26,20,.3)';
-        c.beginPath(); c.ellipse(ss.x - sw*0.455 + 4, sy2 - 1, 9, 3.4, 0, 0, 6.283); c.fill();
-        c.beginPath(); c.ellipse(ss.x + sw*0.455 + 4, sy2 - 1, 9, 3.4, 0, 0, 6.283); c.fill();
-        c.restore();
-        var NS = 14, calmS = C.save.calm || reduceMotion, wv = function(u){ return calmS ? 0 : Math.sin(map.time*2.6 - u*5.2)*1.5*Math.sin(Math.PI*u); };   // the cloth ripples, the posts stand still
-        for(var si = 0; si < NS; si++){
-          var u0 = si/NS, sx0 = Math.floor(u0*sg.width), sx1 = Math.floor((si + 1)/NS*sg.width);
-          c.drawImage(sg, sx0, 0, sx1 - sx0, sg.height, ss.x - sw/2 + u0*sw, sy2 - sh + wv(u0 + 0.5/NS), sw/NS + 0.6, sh);
+    /* (v138) Where the route begins: Don's clay start arch (orange and white posts, a string of pennants, a cone at each foot),
+       the word written round its crown, and Ti-Cône under it waving you off. It replaces the orange cloth banner of v116,
+       which Don did not like. */
+    if(map.startSign){
+      var ss = map.startSign, sy2 = ss.y + map.scroll, sg = C.uiImg('start_arch');
+      if(sg && sy2 > -110 && sy2 < G.H + 90){
+        var calmS = C.save.calm || reduceMotion, aw = 90, ah = aw*sg.height/sg.width, ax0 = ss.x - aw/2, ay0 = sy2 - ah + 3;
+        c.save();
+        sunShadow(c, ss.x - aw*0.3, sy2 + 1, aw*0.4);                        // each post lays a soft shadow on the ground, away from the sun
+        sunShadow(c, ss.x + aw*0.3, sy2 + 1, aw*0.4);
+        var fr = calmS ? 0 : Math.floor(map.time*3.2) % 4, cone = C.uiImg(['tc_wave1', 'tc_wave2', 'tc_wave3', 'tc_wave2'][fr]) || C.uiImg('tc_wave1');
+        if(cone){ var chS = 38, cwS = chS*cone.width/cone.height, cmv = C.aliveAt(map.time, calmS ? 'still' : 'idle', chS, 2.2);
+          sunShadow(c, ss.x, sy2 - 2, cwS*0.85, cmv.dy); C.alive(c, cone, ss.x, sy2 - 2, cwS, chS, cmv); }
+        c.drawImage(sg, ax0, ay0, aw, ah);
+        // the word, letter by letter round the crown of the arch
+        var word = C.t('signStart'), Rr = aw*0.305, acx = ss.x, acy = ay0 + aw*0.365, tot = 0, wd = [], ci;
+        c.font = '10px "Fredoka", "Poppins Text", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
+        for(ci = 0; ci < word.length; ci++){ wd.push(c.measureText(word[ci]).width + 0.6); tot += wd[ci]; }
+        var kfit = Math.min(1, Rr*1.5/tot), ang = -tot*kfit/(2*Rr);
+        for(ci = 0; ci < word.length; ci++){
+          var aa = ang + wd[ci]*kfit/(2*Rr); ang += wd[ci]*kfit/Rr;
+          c.save(); c.translate(acx + Rr*Math.sin(aa), acy - Rr*Math.cos(aa)); c.rotate(aa); c.scale(kfit, 1);
+          c.lineWidth = 2.4; c.strokeStyle = '#a2491a'; c.strokeText(word[ci], 0, 0); c.fillStyle = '#fffaf0'; c.fillText(word[ci], 0, 0); c.restore();
         }
-        c.save(); c.font = '13px "Fredoka", "Poppins Text", sans-serif'; c.fillStyle = '#fffaf0'; c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.lineWidth = 3; c.strokeStyle = '#a2491a'; c.lineJoin = 'round';
-        C.fitText(c, C.t('signStart'), ss.x, sy2 - sh + sh*0.345 + wv(0.5) + 0.5, sw*0.7, true);
         c.restore();
       }
     }
@@ -30489,7 +30768,8 @@ window.RestoreStory = {
         (window.DetourNative && !waiting ? linkRow('sUpd', 'restart', T('updCheck'), T('updSub')) : '') +
         (window.DetourNative && window.DetourNative.canPinWidget && window.DetourNative.canPinWidget() ? linkRow('sWidget', 'flag', T('widgetRow'), T('widgetSub')) : '') +
         linkRow('sLog', 'chat', T('feedback'), T('feedbackSub')) +
-        linkRow('sLvl', 'flag', T('levelSel'), T('levelSelSub')) +
+        /* (v138) "Level select: jump to any level to try it" is gone from Settings (Don, 24 December): players earn their levels.
+           Tests start a level through __detour.start(n). */
         linkRow('sReset', 'trash', T('reset'), T('resetSub'), 'danger') +
         '<div class="about"><b>Détour!</b> · ' + T('version') + ' ' + APP_VERSION + '<br>' + T('madeIn') + '<br><span>' + T('saved') + '</span><br><span>' + T('credits') + '</span></div>';
     }
