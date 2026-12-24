@@ -1716,9 +1716,14 @@ html{ background:var(--grain), var(--clay-band); }
 .rs-have{ margin:2px 0 6px; text-align:center; font:700 12.5px "Poppins Text",sans-serif; color:#9a7a5a; }
 .rs-strip{ display:flex; flex-wrap:wrap; gap:4px; justify-content:center; margin:0 auto 10px; max-width:234px; }
 .rs-th{ width:30px; height:28px; background:center/contain no-repeat; border-radius:8px; }
+/* (v131) twenty-two landmarks: smaller thumbnails, eight to a row */
+.rs-strip.many{ gap:3px; }
+.rs-strip.many .rs-th{ width:26px; height:24px; border-radius:7px; }
 .rs-th.lock{ filter:grayscale(1) brightness(.75) opacity(.45); }
 .rs-th.now{ outline:2px solid #f5b84a; outline-offset:1px; background-color:rgba(255,224,138,.25); }
 .rs-need{ margin:6px 0 0; text-align:center; }
+/* (v131) short screens: the note under the button keeps to one line and the landmark picture may go down to 100 px, so the card does not scroll */
+@media (max-height:720px){ .rs-need span{ display:none; } .rs-cv{ min-height:100px; } }
 .rs .btn:disabled{ filter:grayscale(.6) opacity(.75); }
 /* (v88) coins flying into the counter, the frame meter, and a squish on every press */
 .flycoin{ position:fixed; left:0; top:0; width:28px; height:28px; margin:-14px 0 0 -14px; z-index:60; pointer-events:none;
@@ -2172,6 +2177,14 @@ html{ background:var(--grain), var(--clay-band); }
 .rs-dec .rs-cv{ max-height:calc(100vh - 560px); max-height:calc(100cqh - 560px); }
 @media (max-height:720px){ .dc-what{ display:none; } .dc-opt{ width:56px; height:56px; border-radius:14px; } .dc-spot{ width:34px; height:34px; } .rs-dec .rs-cv{ max-height:calc(100vh - 500px); min-height:110px; } .dc-opts{ margin-bottom:6px; } }
 .ks-grid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:8px 6px; margin:6px 0 12px; }
+/* (v131) twenty-two keepsakes: five to a row, tiles that shrink with the card, and the pop-in goes on to the last one */
+.ks-grid.many{ grid-template-columns:repeat(5, minmax(0, 1fr)); gap:6px 3px; }
+.ks-grid.many .ks{ min-width:0; }
+.ks-grid.many .ks i{ width:min(46px, 100%); height:auto; aspect-ratio:1; border-radius:14px; }
+.ks-grid.many .ks small{ font-size:8px; min-height:18px; max-width:100%; overflow-wrap:anywhere; }
+.ks:nth-child(17){ animation-delay:676ms; } .ks:nth-child(18){ animation-delay:714ms; } .ks:nth-child(19){ animation-delay:752ms; } .ks:nth-child(20){ animation-delay:790ms; } .ks:nth-child(21){ animation-delay:828ms; } .ks:nth-child(22){ animation-delay:866ms; }
+@media (max-height:720px){ .ks-grid.many{ gap:4px 3px; margin:4px 0 8px; } .ks-grid.many .ks i{ width:min(40px, 100%); border-radius:12px; } .ks-grid.many .ks small{ min-height:16px; } }
+@media (max-height:600px){ .ks-grid.many .ks i{ width:min(34px, 100%); border-radius:10px; } .ks-grid.many .ks small{ font-size:7px; line-height:1.1; min-height:15px; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; } }
 .ks{ display:flex; flex-direction:column; align-items:center; gap:2px; }
 .ks i{ width:54px; height:54px; border-radius:16px; background:#f2e6cf center/72% auto no-repeat; filter:brightness(0) opacity(.16); }
 .ks.got i{ filter:none; background-color:#fff6e0; box-shadow:0 2px 0 #e2c88c; }
@@ -24150,7 +24163,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
    it when the last landmark is restored (the Grand Reopening, and the city thanking Ti-Cône).
    A picture book, not a film: the player turns each page, and can skip. It plays again from Settings.
 
-   window.DetourTale.play('open' | 'end' | 'all', done) */
+   window.DetourTale.play('open' | 'end' | 'all', done); 'all' is every page the player has reached so far */
 (function(){
   'use strict';
   var C = window.Core;
@@ -24197,7 +24210,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
   function src(n){ return 'assets/ui/' + n + '.webp'; }
   function seen(which){ return !!(C.save.tale && C.save.tale[which]); }
   function mark(which){ if(!C.save.tale || typeof C.save.tale !== 'object') C.save.tale = {}; C.save.tale[which] = 1; C.persist(); }
-  function preload(which){ (which === 'all' ? PAGES.open.concat(PAGES.end) : PAGES[which] || []).forEach(function(p){ var im = new Image(); im.src = src(p.img); }); }
+  function preload(which){ (which === 'all' ? allPages() : PAGES[which] || []).forEach(function(p){ var im = new Image(); im.src = src(p.img); }); }
 
   /* (v116) every page is alive: dust in the closed street, the lamp flickers, the star glows, fireworks burst again,
      confetti falls. Drawn on a small canvas inside the picture, so it zooms with it. Off in calm mode. */
@@ -24276,6 +24289,8 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
     if(!first && C.snd) C.snd('ui_whoosh', .12, 1.2);
     if(kind !== 'open' && p.img === 'tale_e1'){ if(C.sfx.win) C.sfx.win(); if(C.haptic) C.haptic([20, 40, 30]); }
     if(p.img === 'tale_o3' && C.sfx.star) C.sfx.star(2);
+    if(p.img === 'tale_m1' || p.img === 'tale_m2'){ if(C.sfx.win) C.sfx.win(); if(C.haptic) C.haptic([20, 40, 30]); }
+    if(p.img === 'tale_m3' && C.sfx.star) C.sfx.star(2);
   }
   function next(){
     if(!root || busy) return;
@@ -24350,16 +24365,54 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
               'Les cabanes sont ouvertes et le chocolat est chaud. Encore un hiver de travail, et puis...',
               'Le dernier coin de la ville, ' + TI + '. Fais tomber la dernière barrière.']}
   };
+  /* (v130) the fourth visit (chapters 31 to 40) happens in the evening: Don's ten evening pictures, with their own lights */
+  var EVE = {
+    oldmtl:{fx:[{t:'glow', x:.9, y:.315, r:.13, c:'255,200,120', a:.34, flick:1}, {t:'spark', pts:[[.47,.35],[.55,.37],[.63,.39],[.72,.395],[.79,.395],[.165,.455],[.27,.46]], r:.012}, {t:'dust', n:8}]},
+    plateau:{fx:[{t:'spark', pts:[[.31,.37],[.35,.39],[.4,.39],[.55,.425],[.585,.435],[.67,.505],[.74,.51],[.5,.48],[.37,.46]], r:.012}, {t:'glow', x:.9, y:.48, r:.09, c:'255,200,120', a:.3, flick:1}, {t:'dust', n:8}]},
+    royal:{fx:[{t:'spark', pts:[[.42,.52],[.455,.56],[.5,.58],[.54,.6],[.58,.63],[.48,.47],[.53,.455]], r:.011}, {t:'dust', n:14}]},
+    port:{fx:[{t:'glow', x:.915, y:.6, r:.1, c:'255,200,120', a:.34, flick:1}, {t:'glow', x:.63, y:.235, r:.07, c:'255,230,170', a:.3}, {t:'spark', pts:[[.2,.62],[.34,.58],[.12,.7],[.45,.66],[.28,.75]], r:.012}]},
+    market:{fx:[{t:'glow', x:.565, y:.71, r:.09, c:'255,150,70', a:.4, flick:1}, {t:'spark', pts:[[.05,.107],[.13,.153],[.205,.183],[.275,.197],[.52,.233],[.645,.207],[.72,.207],[.795,.202],[.89,.178]], r:.013}]},
+    islands:{fx:[{t:'glow', x:.66, y:.285, r:.2, c:'255,215,160', a:.2}, {t:'spark', pts:[[.82,.625],[.83,.725],[.66,.78],[.53,.79],[.967,.68],[.91,.624],[.3,.5],[.2,.72]], r:.01}]},
+    fest:{fx:[{t:'glow', x:.355, y:.415, r:.24, c:'255,170,100', a:.26}, {t:'spark', pts:[[.02,.42],[.105,.407],[.158,.397],[.59,.395],[.685,.413],[.757,.427],[.84,.413],[.91,.405],[.65,.553],[.6,.632],[.7,.642]], r:.012}]},
+    lachine:{fx:[{t:'glow', x:.88, y:.405, r:.08, c:'255,200,120', a:.32, flick:1}, {t:'spark', pts:[[.724,.418],[.79,.43],[.855,.434],[.934,.434],[.98,.43],[.178,.474],[.316,.464]], r:.011}, {t:'dust', n:10}]},
+    mileend:{fx:[{t:'glow', x:.4, y:.57, r:.11, c:'255,170,80', a:.42, flick:1}, {t:'spark', pts:[[.165,.27],[.263,.296],[.35,.314],[.395,.407],[.316,.422],[.243,.432],[.454,.39]], r:.011}, {t:'dust', n:8}]},
+    xmas:{fx:[{t:'glow', x:.5, y:.122, r:.12, c:'255,236,150', a:.5}, {t:'glow', x:.35, y:.655, r:.07, c:'255,150,70', a:.4, flick:1}, {t:'dust', n:46}, {t:'spark', pts:[[.1,.25],[.25,.27],[.38,.25],[.62,.25],[.75,.27],[.9,.25],[.5,.3],[.44,.42],[.56,.47]], r:.012}]}
+  };
+  /* (v130) three pages in the middle of the story: one each time another quarter of the levels is done (after 250, 500 and 750).
+     Each comes up once, just before the card of the chapter that follows, and stays in the story replay in Settings. */
+  var MID = {
+    11:{img:'tale_m1', key:'m1', at:'40% 55%', fx:[{t:'spark', pts:[[.217,.315],[.38,.325],[.78,.306],[.913,.28],[.79,.255],[.677,.25],[.875,.224]], r:.013}, {t:'confetti', n:12}],
+        title:{en:['Level 250', 'The street party'], fr:['Niveau 250', 'La fête de rue']},
+        en:'Every part of town had its first open street. That evening the neighbours carried their tables outside, and the best chair was for ' + TI + '.',
+        fr:'Chaque coin de la ville avait sa première rue rouverte. Ce soir-là, les voisins ont sorti leurs tables dehors, et la meilleure chaise était pour ' + TI + '.'},
+    21:{img:'tale_m2', key:'m2', at:'55% 55%', fx:[{t:'spark', pts:[[.077,.476],[.23,.57],[.135,.64],[.346,.476],[.5,.433],[.456,.638]], r:.012}],
+        title:{en:['Level 500', 'The port reopens'], fr:['Niveau 500', 'Le port rouvre']},
+        en:'At noon sharp, the Clock Tower chimed for the first time in years. Captain Émile rang his bell, and the boats came home.',
+        fr:'À midi pile, la tour de l’Horloge a sonné pour la première fois depuis des années. Le capitaine Émile a agité sa cloche, et les bateaux sont rentrés au port.'},
+    31:{img:'tale_m3', key:'m3', at:'60% 50%', fx:[{t:'glow', x:.69, y:.476, r:.2, c:'255,190,120', a:.2}, {t:'spark', pts:[[.144,.462],[.24,.455],[.385,.418],[.5,.437],[.644,.44],[.74,.429],[.885,.443],[.558,.747],[.663,.79],[.88,.83]], r:.012}, {t:'dust', n:10}],
+        title:{en:['Level 750', 'A secret'], fr:['Niveau 750', 'Un secret']},
+        en:'Lanterns, a band, crates under a tarp... The whole city was planning something. ' + TI + ' pretended he had not seen a thing.',
+        fr:'Des lanternes, un orchestre, des caisses sous une bâche... Toute la ville préparait quelque chose. ' + TI + ' a fait semblant de n’avoir rien vu.'}
+  };
+  function midPage(n){ var m = MID[n]; return {img:m.img, at:m.at, fx:m.fx, en:m.en, fr:m.fr, title:m.title[lang()]}; }
+  function allPages(){
+    var l = PAGES.open.slice(), r = C.save.reached || 1;
+    [11, 21, 31].forEach(function(n){ if(r > (n - 1)*25) l.push(midPage(n)); });
+    if(window.Restore && Restore.allDone && Restore.allDone()) l = l.concat(PAGES.end);
+    return l;
+  }
   var chapList = null;
   function chapter(key, num, name, done){
     var c = CHAP[key]; if(!c){ if(done) done(); return; }
     var n = parseInt(String(num).replace(/\D/g, ''), 10) || 1, lap = Math.min(3, Math.floor((n - 1)/10)), m = lap > 0 ? CHAP_MORE[key] : null;
-    chapList = [{img:'chap_' + key, at:c.at, fx:c.fx, en:m ? m.en[lap - 1] : c.en, fr:m ? m.fr[lap - 1] : c.fr, title:[num, name]}];
-    var im = new Image(); im.src = src('chap_' + key); play('chapter', done);
+    var eve = lap === 3 ? EVE[key] : null, pic = 'chap_' + key + (eve ? '_eve' : ''), mid = MID[n] && !seen(MID[n].key) ? midPage(n) : null;
+    chapList = [{img:pic, at:c.at, fx:eve ? eve.fx : c.fx, en:m ? m.en[lap - 1] : c.en, fr:m ? m.fr[lap - 1] : c.fr, title:[num, name]}];
+    if(mid){ chapList.unshift(mid); mark(MID[n].key); var im2 = new Image(); im2.src = src(mid.img); }
+    var im = new Image(); im.src = src(pic); play('chapter', done);
   }
   function play(which, done){
     if(root) return;
-    kind = which; list = which === 'chapter' ? chapList : which === 'all' ? PAGES.open.concat(PAGES.end) : PAGES[which]; if(!list){ if(done) done(); return; }
+    kind = which; list = which === 'chapter' ? chapList : which === 'all' ? allPages() : PAGES[which]; if(!list){ if(done) done(); return; }
     k = 0; onDone = done || null; busy = false;
     root = document.createElement('div'); root.id = 'tale'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Détour!');
     root.innerHTML = '<div class="tl-col"><div class="tl-frame"></div><div class="tl-panel"><p class="tl-title" hidden></p><p class="tl-cap" aria-live="polite"></p><div class="tl-dots" aria-hidden="true"></div>' +
@@ -24487,7 +24540,64 @@ window.RestoreStory = {
         ti:'So many stairs. Good thing I have no knees.'},
     fr:{ask:'Du haut de ces marches, on voit la moitié de l’île. Mais personne ne grimpe vers une ruine. On leur donne une raison?',
         r:['Les escaliers sont dégagés, tous. J’ai arrêté de compter à deux cents.', 'Pierre par pierre, tout est réparé. Le dôme ne coule plus sur mes cloches.', 'Le dôme de cuivre est de nouveau vert. C’est le toit le plus fier en ville.', 'Des fleurs sur chaque terrasse. La montée paraît plus courte quand il y a quelque chose à regarder.', 'Les cloches sonnent et les lumières sont allumées. Monte, la vue t’attend.'],
-        ti:'Tant de marches. Heureusement que je n’ai pas de genoux.'}}
+        ti:'Tant de marches. Heureusement que je n’ai pas de genoux.'}},
+  /* (v131) the eight neighbours of Don's third set */
+  bridge:{who:{en:'Marguerite, bridge painter', fr:'Marguerite, peintre de pont'},
+    en:{ask:'I have painted this bridge end to end for thirty years. Now it is closed and rusting. Give me a hand?',
+        r:['The barriers are gone! You can see straight across to the other shore.', 'Every rivet is tight again. I counted them. Well, most of them.', 'Fresh green from end to end. When I finish, I can start over. I love it.', 'New lamps along the deck. The river will wear a necklace tonight.', 'Look at it shine over the water! The whole island can cross again.'],
+        ti:'A bridge! Finally a road with no detour.'},
+    fr:{ask:'Je peins ce pont d’un bout à l’autre depuis trente ans. Le voilà fermé et rouillé. Tu me donnes un coup de main?',
+        r:['Les barrières sont parties! On voit jusqu’à l’autre rive.', 'Chaque rivet est bien serré. Je les ai comptés. Enfin, presque tous.', 'Du vert tout neuf d’un bout à l’autre. Quand j’aurai fini, je pourrai recommencer. J’adore ça.', 'De nouveaux lampadaires sur le tablier. Ce soir, le fleuve portera un collier.', 'Regarde-le briller au-dessus de l’eau! Toute l’île peut traverser de nouveau.'],
+        ti:'Un pont! Enfin une route sans détour.'}},
+  chalet:{who:{en:'Noah, lookout guide', fr:'Noah, guide du belvédère'},
+    en:{ask:'The best view in the city, and the doors are boarded shut. Shall we open the lookout again?',
+        r:['The terrace is clear. I can already see the river from here.', 'The roof is whole and the balustrade holds. Lean on it, go on!', 'Warm stone and red tiles. It looks like a painting again.', 'Benches, flowers and a telescope. Now people will stay a while.', 'The lights are on and the city is at our feet. Take a long look.'],
+        ti:'I can see my street from here! It is open!'},
+    fr:{ask:'La plus belle vue en ville, et les portes sont barricadées. On rouvre le belvédère?',
+        r:['La terrasse est dégagée. D’ici, je vois déjà le fleuve.', 'Le toit est réparé et la balustrade tient bon. Appuie-toi, vas-y!', 'De la pierre chaude et des tuiles rouges. On dirait de nouveau un tableau.', 'Des bancs, des fleurs et une longue-vue. Maintenant, les gens vont rester un peu.', 'Les lumières sont allumées et la ville est à nos pieds. Prends ton temps.'],
+        ti:'Je vois ma rue d’ici! Elle est ouverte!'}},
+  beaver:{who:{en:'Mireille, boat keeper', fr:'Mireille, gardienne des chaloupes'},
+    en:{ask:'The lake is a puddle and my boats sleep in the shed. Help me fill it back up?',
+        r:['No more dead leaves. I found the bottom of the lake. It was there all along.', 'The dock is solid and the glass is new. The frogs have noticed.', 'The pavilion is bright again. That zigzag roof was always my favourite.', 'Tables on the terrace and boats at the dock. Almost ready.', 'Water to the brim and ducks in a row! Who wants the first boat ride?'],
+        ti:'Do cones float? Asking for a friend.'},
+    fr:{ask:'Le lac est une flaque et mes chaloupes dorment dans la remise. Tu m’aides à le remplir?',
+        r:['Plus de feuilles mortes. J’ai retrouvé le fond du lac. Il était là depuis le début.', 'Le quai est solide et les vitres sont neuves. Les grenouilles ont remarqué.', 'Le pavillon a retrouvé ses couleurs. Ce toit en zigzag a toujours été mon préféré.', 'Des tables sur la terrasse et des chaloupes au quai. On y est presque.', 'De l’eau jusqu’au bord et des canards à la file! Qui veut faire le premier tour?'],
+        ti:'Ça flotte, un cône? Je demande pour un ami.'}},
+  garden:{who:{en:'Hana, botanist', fr:'Hana, botaniste'},
+    en:{ask:'My plants are thirsty and the rain comes in through the roof. Shall we save the greenhouse?',
+        r:['The paths are clear. I can reach my palm trees without climbing over bricks.', 'Every pane is back. I counted eight hundred and twelve. It is warm in here already.', 'A white frame and clean glass. The sun comes in like it used to.', 'Tulips in the beds and a bench by the fountain. Sit, you have earned it.', 'The fountain sings and everything is in bloom. Smell that!'],
+        ti:'Achoo! Worth it.'},
+    fr:{ask:'Mes plantes ont soif et la pluie entre par le toit. On sauve la serre?',
+        r:['Les allées sont dégagées. Je peux rejoindre mes palmiers sans enjamber des briques.', 'Toutes les vitres sont revenues. J’en ai compté huit cent douze. Il fait déjà chaud ici.', 'Une charpente blanche et des vitres propres. Le soleil entre comme avant.', 'Des tulipes dans les plates-bandes et un banc près de la fontaine. Assieds-toi, tu l’as mérité.', 'La fontaine chante et tout est en fleurs. Sens-moi ça!'],
+        ti:'Atchoum! Ça valait la peine.'}},
+  lafontaine:{who:{en:'Léon, accordion player', fr:'Léon, accordéoniste'},
+    en:{ask:'I played in this bandstand every Sunday. Now the roof has a hole and the pond is mud. One more song?',
+        r:['The barriers are off the little bridge. I walked across twice, just because.', 'The pond holds water and the roof keeps the rain out. A good start.', 'A green roof and white posts. My bandstand looks younger than I do.', 'Lanterns by the willows and flowers on the path. It only needs music.', 'The fountain is dancing and so are the neighbours. This one is for you!'],
+        ti:'Play it again, Léon!'},
+    fr:{ask:'Je jouais dans ce kiosque tous les dimanches. Aujourd’hui, le toit est percé et l’étang n’est que boue. Une dernière chanson?',
+        r:['Les barrières du petit pont sont parties. Je l’ai traversé deux fois, juste pour le plaisir.', 'L’étang garde son eau et le toit garde la pluie dehors. Bon début.', 'Un toit vert et des poteaux blancs. Mon kiosque a l’air plus jeune que moi.', 'Des lanternes près des saules et des fleurs le long du sentier. Il ne manque que la musique.', 'La fontaine danse et les voisins aussi. Celle-ci est pour toi!'],
+        ti:'Encore une, Léon!'}},
+  windsor:{who:{en:'Yvette, stationmaster', fr:'Yvette, cheffe de gare'},
+    en:{ask:'No train has left this station in years. The clock stopped, and so did I. All aboard for repairs?',
+        r:['The platform is clear. I can walk it end to end without tripping.', 'Glass on the canopy, stones back in the walls. The tower clock is ticking again.', 'The old train is green again! I polished the bell myself.', 'Flower boxes, benches and suitcases on the cart. It looks like a departure day.', 'Lights in every window and travellers on the platform. Tickets, please!'],
+        ti:'One ticket to everywhere, please.'},
+    fr:{ask:'Aucun train n’est parti d’ici depuis des années. L’horloge s’est arrêtée, et moi aussi. En voiture pour les réparations?',
+        r:['Le quai est dégagé. Je peux le parcourir d’un bout à l’autre sans trébucher.', 'Des vitres sur la marquise, des pierres dans les murs. L’horloge de la tour est repartie.', 'Le vieux train est redevenu vert! J’ai astiqué la cloche moi-même.', 'Des jardinières, des bancs et des valises sur le chariot. On dirait un jour de départ.', 'De la lumière à chaque fenêtre et des voyageurs sur le quai. Billets, s’il vous plaît!'],
+        ti:'Un billet pour partout, s’il vous plaît.'}},
+  levis:{who:{en:'Tomás, tower watchman', fr:'Tomás, guetteur de la tour'},
+    en:{ask:'From the top of this tower I watched over the island. Now the stairs are crumbling. Shall we climb again?',
+        r:['The path is clear and the fallen tree is gone. The hill can breathe.', 'Every stone is back in place. The top has all its teeth again.', 'Clean stone and green grass. The tower looks ready for visitors.', 'A lantern on top, a telescope and picnic blankets. Bring a sandwich.', 'The lantern is lit, the trees are green and the whole river is in view.'],
+        ti:'I can see tomorrow from up here. It looks open.'},
+    fr:{ask:'Du haut de cette tour, je veillais sur l’île. Aujourd’hui, l’escalier s’effrite. On remonte?',
+        r:['Le sentier est dégagé et l’arbre tombé est parti. La colline respire.', 'Chaque pierre a retrouvé sa place. Le sommet a de nouveau toutes ses dents.', 'De la pierre propre et de l’herbe verte. La tour est prête pour la visite.', 'Une lanterne au sommet, une longue-vue et des nappes à pique-nique. Apporte un sandwich.', 'La lanterne est allumée, les arbres sont verts et tout le fleuve est en vue.'],
+        ti:'D’ici, je vois demain. Il a l’air ouvert.'}},
+  stage:{who:{en:'Zoé, stage manager', fr:'Zoé, régisseuse'},
+    en:{ask:'The city wants one big night, and my stage has a hole in it. Help me get it ready in time?',
+        r:['Barriers out, weeds out. I can finally see the whole square.', 'New boards, straight masts and a roof with no holes. Nobody falls through tonight.', 'Fresh paint and working water jets. Test, one, two!', 'Lanterns up, flowers out, instruments tuned. I have goosebumps.', 'Lights, music, everyone dancing! This is the night we worked for.'],
+        ti:'Is this party for me? ...It is for ME!'},
+    fr:{ask:'La ville veut une grande soirée, et ma scène a un trou au milieu. Tu m’aides à la préparer à temps?',
+        r:['Plus de barrières, plus de mauvaises herbes. Je vois enfin toute la place.', 'Des planches neuves, des mâts droits et un toit sans trous. Personne ne passera au travers ce soir.', 'De la peinture fraîche et des jets d’eau qui marchent. Test, un, deux!', 'Les lanternes sont accrochées, les fleurs sorties, les instruments accordés. J’en ai la chair de poule.', 'Des lumières, de la musique, tout le monde danse! C’est la soirée pour laquelle on a travaillé.'],
+        ti:'Cette fête est pour moi? ...Elle est pour MOI!'}}
 };
 </script>
 <script>
@@ -24522,14 +24632,28 @@ window.RestoreStory = {
     {id:'atwater',   en:'Atwater Market',         fr:'Marché Atwater'},
     {id:'oratory',   en:'Saint Joseph’s Oratory', fr:'Oratoire Saint-Joseph'}
   ];
+  /* (v131) Don's third set: eight more landmarks, staged art only (st:1). Each one opens at a level (at), so the
+     neighbours keep arriving all the way up the map and the festival stage comes last, after the page at level 750.
+     They stay out of the game until their keepers' pictures are in: tests switch them on with ?lm22=1. */
+  var MORE = [
+    {id:'bridge',     en:'Jacques-Cartier Bridge', fr:'Pont Jacques-Cartier', st:1, at:251},
+    {id:'chalet',     en:'Mount Royal Chalet',     fr:'Chalet du Mont-Royal', st:1, at:330},
+    {id:'beaver',     en:'Beaver Lake',            fr:'Lac aux Castors',      st:1, at:410},
+    {id:'garden',     en:'Botanical Garden',       fr:'Jardin botanique',     st:1, at:501},
+    {id:'lafontaine', en:'La Fontaine Park',       fr:'Parc La Fontaine',     st:1, at:580},
+    {id:'windsor',    en:'Windsor Station',        fr:'Gare Windsor',         st:1, at:660},
+    {id:'levis',      en:'Lévis Tower',            fr:'Tour de Lévis',        st:1, at:751},
+    {id:'stage',      en:'Festival stage',         fr:'Scène des festivals',  st:1, at:850}
+  ];
+  if(/[?&]lm22=1/.test(location.search)) LM = LM.concat(MORE);
   var STEPS = 5;
   var TXT = {
-    en:{title:'Restore Montréal', step:['Clear the rubble', 'Repair', 'Paint', 'Decorate', 'Bring it to life'], go:'Restore', need:'{n} more ★ needed. Win levels to earn stars!',
+    en:{title:'Restore Montréal', step:['Clear the rubble', 'Repair', 'Paint', 'Decorate', 'Bring it to life'], go:'Restore', need:'{n} more ★ needed.<span> Win levels to earn stars!</span>',
         have:'You have {n} ★', done:'Restored!', allDone:'Montréal is fully restored. Thank you!', allDoneN:'Montréal is fully restored. Thank you, {name}!', back:'Done', chip:'Restore', chipReady:'Ready!',
-        newBit:'{x} is back!', lockedL:'Coming up next'},
-    fr:{title:'Rénove Montréal', step:['Dégager les débris', 'Réparer', 'Peindre', 'Décorer', 'Lui redonner vie'], go:'Rénover', need:'Encore {n} ★. Gagne des niveaux pour en obtenir!',
+        newBit:'{x} is back!', lockedL:'Coming up next', opens:'Opens at level {n}', opensNote:'This neighbour arrives at level {n}.'},
+    fr:{title:'Rénove Montréal', step:['Dégager les débris', 'Réparer', 'Peindre', 'Décorer', 'Lui redonner vie'], go:'Rénover', need:'Encore {n} ★.<span> Gagne des niveaux pour en obtenir!</span>',
         have:'Tu as {n} ★', done:'Rénové!', allDone:'Montréal est entièrement rénovée. Merci!', allDoneN:'Montréal est entièrement rénovée. Merci, {name}!', back:'Terminé', chip:'Rénover', chipReady:'Prêt!',
-        newBit:'{x} est de retour!', lockedL:'À venir'}
+        newBit:'{x} est de retour!', lockedL:'À venir', opens:'Ouvre au niveau {n}', opensNote:'Ce voisin arrive au niveau {n}.'}
   };
   function tx(k){ var L = TXT[C.save.lang === 'fr' ? 'fr' : 'en']; return L[k]; }
   function nameOf(l){ return C.save.lang === 'fr' ? l.fr : l.en; }
@@ -24541,6 +24665,8 @@ window.RestoreStory = {
     return r;
   }
   function have(){ return Math.max(0, starsFn() - st().spent); }
+  /* (v131) a landmark with a level on it cannot be started before that level; once started, it goes on */
+  function opensAt(c){ var l = c ? LM[c.i] : null; return l && l.at && c.s === 0 && (C.save.reached || 1) < l.at ? l.at : 0; }
   function cur(){ var d = st().done; return d >= LM.length*STEPS ? null : {i:Math.floor(d/STEPS), s:d % STEPS}; }
   function img(n){ return 'assets/ui/' + n + '.webp'; }
   /* the stage pictures of a landmark: staged art when all five are there, else the two-picture pair */
@@ -24554,11 +24680,12 @@ window.RestoreStory = {
       im.src = img('lm_' + l.id + '_st' + k);
     })(k);
   }
-  function finalImg(l){ return STAGED[l.id] ? img('lm_' + l.id + '_st' + STEPS) : img('lm_' + l.id + '_1'); }
+  function finalImg(l){ return STAGED[l.id] || l.st ? img('lm_' + l.id + '_st' + STEPS) : img('lm_' + l.id + '_1'); }
   function chip(){
     var c = cur();
     if(!c) return {img:finalImg(LM[LM.length - 1]), label:tx('done'), ready:false};
-    var need = cost(c.i, c.s);
+    var need = cost(c.i, c.s), gate = opensAt(c);
+    if(gate) return {img:img('lm_' + LM[c.i].id + '_0'), label:tx('opens').replace('{n}', gate), ready:false};
     return {img:img('lm_' + LM[c.i].id + '_0'), label:have() >= need ? tx('chipReady') : have() + ' / ' + need + ' ★', ready:have() >= need};
   }
 
@@ -24666,7 +24793,10 @@ window.RestoreStory = {
                bakery:['sign', 'bench', 'bike', 'planter', 'pet'], market:['stall', 'planter', 'sign', 'extra', 'flags'], cross:['tree', 'bench', 'lamp', 'statue', 'extra'],
                stadium:['flags', 'stall', 'bench', 'statue', 'tree'], biosphere:['tree', 'fountain', 'sign', 'bench', 'bike'], habitat:['planter', 'tree', 'lamp', 'fountain', 'bike'],
                lachine:['bike', 'bench', 'tree', 'flags', 'pet'], bonsecours:['lamp', 'stall', 'flags', 'planter', 'bench'], ramezay:['fountain', 'planter', 'tree', 'bench', 'statue'],
-               atwater:['stall', 'bike', 'planter', 'extra', 'sign'], oratory:['lamp', 'planter', 'tree', 'fountain', 'statue']};
+               atwater:['stall', 'bike', 'planter', 'extra', 'sign'], oratory:['lamp', 'planter', 'tree', 'fountain', 'statue'],
+               bridge:['lamp', 'flags', 'bench', 'bike', 'sign'], chalet:['bench', 'planter', 'lamp', 'statue', 'pet'], beaver:['bench', 'tree', 'bike', 'planter', 'pet'],
+               garden:['planter', 'fountain', 'bench', 'tree', 'statue'], lafontaine:['bench', 'lamp', 'planter', 'bike', 'pet'], windsor:['lamp', 'sign', 'bench', 'planter', 'stall'],
+               levis:['tree', 'bench', 'flags', 'lamp', 'statue'], stage:['flags', 'stall', 'lamp', 'planter', 'extra']};
   var NSPOT = 5;
   var DTX = {
     en:{title:'Decorate', add:'Add', pick:'Pick one of the three', full:'Fully decorated!', chip:'Decorate', keeps:'Keepsakes', gives:'{who} gives you a keepsake:', givesN:'{who} has a keepsake for you, {name}:', allN:'It has never looked this good. Thank you, {name}.', need:'{n} more ★ needed',
@@ -24677,7 +24807,8 @@ window.RestoreStory = {
         thanks:['Perfect. I would not change a thing.', 'Look at that. It feels like home.', 'Good eye! Everyone will notice.', 'Yes! That is the one I hoped for.'],
         all:'It has never looked this good. Thank you, truly.',
         keep:{clock:'the clock key', notredame:'a bronze bell', plateau:'a paintbrush', bakery:'a sesame bagel', market:'a ripe tomato', cross:'a pine cone', stadium:'a whistle',
-              biosphere:'a leaf under glass', habitat:'rolled plans', lachine:'a toy boat', bonsecours:'a thimble and thread', ramezay:'a trowel', atwater:'a red tulip', oratory:'a hand bell'}},
+              biosphere:'a leaf under glass', habitat:'rolled plans', lachine:'a toy boat', bonsecours:'a thimble and thread', ramezay:'a trowel', atwater:'a red tulip', oratory:'a hand bell',
+              bridge:'a green rivet', chalet:'binoculars', beaver:'a little oar', garden:'a seedling', lafontaine:'a tiny accordion', windsor:'a red lantern', levis:'a spyglass', stage:'a microphone'}},
     fr:{title:'Décorer', add:'Ajouter', pick:'Choisis un des trois', full:'Entièrement décoré!', chip:'Décorer', keeps:'Souvenirs', gives:'{who} t’offre un souvenir :', givesN:'{who} a un souvenir pour toi, {name} :', allN:'Ça n’a jamais été aussi beau. Merci, {name}.', need:'Encore {n} ★',
         ask:{lamp:'Il fait noir tôt, ici. Quel lampadaire préfères-tu?', bench:'Les gens voudront s’asseoir et regarder. Choisis un banc.', planter:'Un peu de couleur près de la porte? Choisis les fleurs.',
              tree:'Un peu d’ombre ferait du bien. Quel arbre?', fountain:'J’ai toujours voulu une fontaine ici. Laquelle?', stall:'Un kiosque attirerait du monde. Qu’est-ce qu’on y vend?',
@@ -24686,7 +24817,8 @@ window.RestoreStory = {
         thanks:['Parfait. Je ne changerais rien.', 'Regarde-moi ça. On se sent chez soi.', 'Bon œil! Tout le monde va le remarquer.', 'Oui! C’est celui que j’espérais.'],
         all:'Ça n’a jamais été aussi beau. Merci, vraiment.',
         keep:{clock:'la clé de l’horloge', notredame:'une cloche de bronze', plateau:'un pinceau', bakery:'un bagel au sésame', market:'une tomate mûre', cross:'une cocotte de pin', stadium:'un sifflet',
-              biosphere:'une feuille sous la loupe', habitat:'des plans roulés', lachine:'un petit bateau', bonsecours:'un dé et du fil', ramezay:'un transplantoir', atwater:'une tulipe rouge', oratory:'une clochette'}}
+              biosphere:'une feuille sous la loupe', habitat:'des plans roulés', lachine:'un petit bateau', bonsecours:'un dé et du fil', ramezay:'un transplantoir', atwater:'une tulipe rouge', oratory:'une clochette',
+              bridge:'un rivet vert', chalet:'des jumelles', beaver:'une petite rame', garden:'une pousse', lafontaine:'un accordéon', windsor:'une lanterne', levis:'une longue-vue', stage:'un micro'}}
   };
   function dtx(k){ return DTX[C.save.lang === 'fr' ? 'fr' : 'en'][k]; }
   function dname(t){ return DC[t][C.save.lang === 'fr' ? 1 : 0]; }
@@ -24816,7 +24948,7 @@ window.RestoreStory = {
       var got = j < n, S = story(x);
       cells += '<div class="ks' + (got ? ' got' : '') + '"><i style="background-image:url(' + img('ks_' + x.id) + ')"></i><small>' + (got ? esc(keepName(x)) : '?') + '</small></div>';
     });
-    UI.open('<div class="rs rs-keeps"><h2>' + dtx('keeps') + '</h2><p class="rs-name">' + n + '/' + LM.length + '</p><div class="ks-grid">' + cells + '</div>' +
+    UI.open('<div class="rs rs-keeps"><h2>' + dtx('keeps') + '</h2><p class="rs-name">' + n + '/' + LM.length + '</p><div class="ks-grid' + (LM.length > 16 ? ' many' : '') + '">' + cells + '</div>' +
       '<div class="stack"><button class="btn alt" id="ksBack">' + tx('back') + '</button></div></div>');
     var card = document.querySelector('#overlay .card'); if(card) card.classList.add('rscard');
     document.getElementById('ksBack').onclick = function(){ show(after); };
@@ -24832,7 +24964,7 @@ window.RestoreStory = {
     }).join('');
     var stepDots = '';
     for(var s = 0; s < STEPS; s++) stepDots += '<b class="' + (!c || s < c.s ? 'on' : s === c.s ? 'now' : '') + '"></b>';
-    var need = c ? cost(c.i, c.s) : 0, ok = c && have() >= need;
+    var need = c ? cost(c.i, c.s) : 0, gate = opensAt(c), ok = c && !gate && have() >= need;
     var S = story(l), say = !S ? '' : !c ? sayHTML(l, '', S.ti, true) : sayHTML(l, S.who, c.s === 0 ? (C.who() ? C.who() + '! ' : '') + S.ask : S.r[c.s - 1], false, moodAt(c.s));
     var fix = function(){ var bx = document.querySelector('#overlay .rs:not(.rs-dec):not(.rs-story) .rs-say:not(.cone)'), f = bx && bx.querySelector('.rs-face'); if(!f || !c || FACE[l.id] !== true) return;
       var m = moodAt(c.s); f.style.backgroundImage = 'url(' + faceImg(l.id, m) + ')'; bx.classList.toggle('m-w', m === 'w' && MOOD[l.id] === 2); bx.classList.toggle('m-h', m === 'h' && MOOD[l.id] === 2); };
@@ -24845,10 +24977,10 @@ window.RestoreStory = {
       (c ? '<p class="rs-task">' + tx('step')[c.s] + '</p>' : '<p class="rs-task">' + esc(C.who() ? tx('allDoneN').replace('{name}', C.who()) : tx('allDone')) + '</p>') + say +
       '<div class="rs-chips"><span class="rs-have">' + tx('have').replace('{n}', have()) + '</span>' +
         (restored() > 0 ? '<button class="rs-chipb" id="rsDec">' + dtx('chip') + (decTodo() >= 0 ? '<b></b>' : '') + '</button><button class="rs-chipb" id="rsKeeps">' + dtx('keeps') + ' ' + restored() + '/' + LM.length + '</button>' : '') + '</div>' +
-      '<div class="rs-strip">' + thumbs + '</div>' +
+      '<div class="rs-strip' + (LM.length > 14 ? ' many' : '') + '">' + thumbs + '</div>' +
       '<div class="stack">' +
-      (c ? '<button class="btn' + (ok ? ' cont' : '') + '" id="rsGo"' + (ok ? '' : ' disabled') + '>' + tx('go') + ' · ' + need + ' ★</button>' +
-           (ok ? '' : '<p class="small rs-need">' + tx('need').replace('{n}', need - have()) + '</p>') : '') +
+      (c ? '<button class="btn' + (ok ? ' cont' : '') + '" id="rsGo"' + (ok ? '' : ' disabled') + '>' + (gate ? tx('opens').replace('{n}', gate) : tx('go') + ' · ' + need + ' ★') + '</button>' +
+           (ok ? '' : '<p class="small rs-need">' + (gate ? tx('opensNote').replace('{n}', gate) : tx('need').replace('{n}', need - have())) + '</p>') : '') +
       '<button class="btn alt" id="rsBack">' + tx('back') + '</button></div></div>');
     var card = document.querySelector('#overlay .card'); if(card){ card.classList.add('rscard'); if(again) card.classList.add('rs-again'); }   // a step on the same landmark: no re-pop
     var cv = document.querySelector('#overlay .rs-cv'), a = new Image(), b = new Image(), p = c ? c.s/STEPS : 1, staged = null;
@@ -24866,7 +24998,7 @@ window.RestoreStory = {
     document.getElementById('rsBack').onclick = function(){ if(anim){ cancelAnimationFrame(anim.raf); anim = null; } UI.close(); if(after) after(); else if(UI.refresh) UI.refresh(); };
     var go = document.getElementById('rsGo');
     if(go) go.onclick = function(){
-      if(have() < need || go.disabled) return;
+      if(gate || have() < need || go.disabled) return;
       go.disabled = true;
       r.spent += need; r.done += 1; C.persist();
       var hv = document.querySelector('#overlay .rs-have'); if(hv) hv.textContent = tx('have').replace('{n}', have());
@@ -24896,7 +25028,7 @@ window.RestoreStory = {
   window.Restore = {
     init:function(ui, stars){ UI = ui; if(stars) starsFn = stars; st(); },
     show:show, chip:chip, have:have, allDone:function(){ return !cur(); },
-    now:function(){ var c = cur(); if(!c) return null; var n = cost(c.i, c.s); return {id:LM[c.i].id, need:n, have:have(), ready:have() >= n}; }, list:function(){ return LM.map(function(l){ return {id:l.id, name:nameOf(l), img:img('lm_' + l.id + '_1')}; }); },
+    now:function(){ var c = cur(); if(!c) return null; var n = cost(c.i, c.s); return {id:LM[c.i].id, need:n, have:have(), ready:!opensAt(c) && have() >= n}; }, list:function(){ return LM.map(function(l){ return {id:l.id, name:nameOf(l), img:finalImg(l)}; }); },
     preload:function(){ var c = cur(); if(!c) return; faceOf(LM[c.i].id); moodsOf(LM[c.i].id); var im = new Image(); im.src = img('lm_' + LM[c.i].id + '_0'); stages(LM[c.i], function(){}); },
     __state:function(){ return {st:st(), have:have(), cur:cur()}; }, __finale:function(i){ finale(LM[i], function(){ show(); }); }, __decor:function(j){ showDecor(j); }, __keeps:function(){ showKeeps(); }
   };
@@ -25922,7 +26054,7 @@ window.RestoreStory = {
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 129;
+  var APP_VERSION = 131;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -28948,6 +29080,14 @@ window.RestoreStory = {
   function fitCard(){
     var c = ov.querySelector('.card'); if(!c || ov.hidden) return;
     var room = ov.clientHeight - 36;
+    /* (v131) a card whose picture can give way (the Restore landmark) shrinks that picture first, down to 120 px (100 px on a short screen):
+       with the note under the button (not enough stars yet) the card was a little taller than a 412x869 screen and scrolled */
+    var pic = c.querySelector('.rs-cv');
+    if(pic){
+      c.classList.remove('tall'); c.classList.remove('snug'); pic.style.maxHeight = '';
+      var extra = c.offsetHeight - room;
+      if(extra > 0) pic.style.maxHeight = Math.max(ov.clientHeight <= 720 ? 100 : 120, pic.offsetHeight - extra - 2) + 'px';
+    }
     if(c.classList.contains('tall')){ if(c.scrollHeight <= room + 1) c.classList.remove('tall'); return; }
     if(c.offsetHeight > room + 1 && !c.classList.contains('snug')) c.classList.add('snug');      /* first a tighter card (smaller picture, closer rows) */
     if(c.offsetHeight > room + 1) c.classList.add('tall');                                       /* and only if that is not enough, a card that scrolls */
@@ -30159,7 +30299,7 @@ window.RestoreStory = {
     on('sAlbum', function(){ closeOverlay(); if(window.DetourFilm) DetourFilm.album(C.save.dishes); });
     on('sClass', function(){ closeOverlay(); window.School.report(function(){ if(!homeEl.hidden) showHome(); }); });
     on('sPriv', function(){ window.Fresh.privacy(function(){ if(!homeEl.hidden) showHome(); }); });
-    on('sTale', function(){ closeOverlay(); DetourTale.play(window.Restore && Restore.allDone && Restore.allDone() ? 'all' : 'open'); });
+    on('sTale', function(){ closeOverlay(); DetourTale.play('all'); });
     on('sReset', function(){ setUI.sub = 'reset'; renderPane(); });
     on('sProf', function(){ showProfile(); });
     on('sUpd', function(){ if(updWaiting()){ setUI.sub = 'update'; renderPane(); } else otaCheck(true); });

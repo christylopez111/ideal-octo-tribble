@@ -1,7 +1,7 @@
 {
- "version": 129,
+ "version": 131,
  "api": 1,
- "built": "2026-12-24T03:20:14.596Z",
+ "built": "2026-12-24T13:18:47.896Z",
  "files": {
   "assets/app/icon-180.png": {
    "sha": "f6a827ef984846211779d3b11b05749a52f2718bdef8fedd8ba50cf3f2464e55",
@@ -1531,41 +1531,81 @@
    "sha": "0782b67312cafa5b38c9c81073edf277e0c458224f317083fb607605baafd372",
    "size": 126912
   },
+  "assets/ui/chap_fest_eve.webp": {
+   "sha": "bd06ae5baa05f61bd534578d5e97f4cbb38ccfe955657f0b9fe2ec6a9bec1e58",
+   "size": 119312
+  },
   "assets/ui/chap_islands.webp": {
    "sha": "18e50d6dc85158fbced27f7cbc897913b28ecbf4ee6101ac88305e041cde5cd2",
    "size": 227376
+  },
+  "assets/ui/chap_islands_eve.webp": {
+   "sha": "1bd2d3c710da2b63dd03827723c77cecc4754e396dfe902e3f90b48786cd5928",
+   "size": 216696
   },
   "assets/ui/chap_lachine.webp": {
    "sha": "c259b1fbfddf66cb9970f5226a4e112e740950246bfdb835d8d0efb1c4bc18c3",
    "size": 201216
   },
+  "assets/ui/chap_lachine_eve.webp": {
+   "sha": "f97c358cf988e8eca091f89b432e1514fd06ddbb4946db2141af9367f8337926",
+   "size": 185800
+  },
   "assets/ui/chap_market.webp": {
    "sha": "9104b156adeec9901d1f864491b846da4cfad408640ef535f14b36616f05c915",
    "size": 175170
+  },
+  "assets/ui/chap_market_eve.webp": {
+   "sha": "7dbad5b6f26ff9172f35276237eed7bbcb208a95d58aa2a861df218838a3237d",
+   "size": 166812
   },
   "assets/ui/chap_mileend.webp": {
    "sha": "44918a21e6b3a603ea8251e758f62a422d6eb031d1cfaab8e53bdb07948f0b1c",
    "size": 214706
   },
+  "assets/ui/chap_mileend_eve.webp": {
+   "sha": "69e0ff532e467f5599b32f3803ee4084122843b2e91d08e97dc42dfc3a3c2343",
+   "size": 201598
+  },
   "assets/ui/chap_oldmtl.webp": {
    "sha": "fd9218fa1dc541baf5839c9c9bc980409c8dce4336a593ba7f429aa7928ed6d8",
    "size": 220604
+  },
+  "assets/ui/chap_oldmtl_eve.webp": {
+   "sha": "53e83180479f792145f1f48212a7f1ced56cc69ccbcb351c563cb71858e307df",
+   "size": 209942
   },
   "assets/ui/chap_plateau.webp": {
    "sha": "15ae52bb35a2d2f7a36b1e7bc182ab8d75a01531b73bb780fda658d00be2b470",
    "size": 230050
   },
+  "assets/ui/chap_plateau_eve.webp": {
+   "sha": "36359723347b71025f605c03cdb616e012472d96a223a0014077c97b8e47add8",
+   "size": 212490
+  },
   "assets/ui/chap_port.webp": {
    "sha": "f56b8ca4faa14a7a8fa2e099f2af1e9e605e7f0a5a1ed37f41014694ae48ff85",
    "size": 158616
+  },
+  "assets/ui/chap_port_eve.webp": {
+   "sha": "535f1e15827ba689128ef63794d0f95331601b141353f35187c1fdffc7ea2f22",
+   "size": 153172
   },
   "assets/ui/chap_royal.webp": {
    "sha": "3059ca3405429b63dd0c5e90aaef9ce41c5a3079a9090df6e01ac0ed94832941",
    "size": 239432
   },
+  "assets/ui/chap_royal_eve.webp": {
+   "sha": "8e7bae0542858bbb7930034bac4d0a91dff58e0d4aff2f918c452b83cb623ac7",
+   "size": 225686
+  },
   "assets/ui/chap_xmas.webp": {
    "sha": "6af36dbfaee8a47b667e53d18f3ab58247666e2d5b3667c6e30c0d532a1d855b",
    "size": 173758
+  },
+  "assets/ui/chap_xmas_eve.webp": {
+   "sha": "86724c774af5ea9b1f1d6c46705bec1372f4d4d7e239d9977913c9cb21518c34",
+   "size": 165278
   },
   "assets/ui/cl_disc.webp": {
    "sha": "a23586e86de107816cde5af0d4ccb1be4bda8fc8012c476a792a09633c8b17b8",
@@ -3071,6 +3111,30 @@
    "sha": "b530f32c1246b140d25b43b1c20158f3892bba6d897df55d3cb84e3fd949408c",
    "size": 34976
   },
+  "assets/ui/lm_beaver_0.webp": {
+   "sha": "478e2e232c693a09f07077952a2b2a99a2c164013a87e57dc589b44d2431170a",
+   "size": 102432
+  },
+  "assets/ui/lm_beaver_st1.webp": {
+   "sha": "559c591ac5158395207df1c4af196d64f0e5479feb634fdc468ca9d746ae9e61",
+   "size": 97438
+  },
+  "assets/ui/lm_beaver_st2.webp": {
+   "sha": "f3588a7442e1722fbcad2d29706660ac7ed44e6c28acf001562c0ec4376c9b1a",
+   "size": 89604
+  },
+  "assets/ui/lm_beaver_st3.webp": {
+   "sha": "f2aa62a8b0724e1cb185af4e086d41c6f9cf1de2630905bacf75ac20c7e25538",
+   "size": 88928
+  },
+  "assets/ui/lm_beaver_st4.webp": {
+   "sha": "b6071ae2cd8482e1afd65d0075af9d12459f419d3bd944219edcbe3f6c50e7c2",
+   "size": 93096
+  },
+  "assets/ui/lm_beaver_st5.webp": {
+   "sha": "ef2f3cb838bd394d491ae71576cd057e899a4d9dc9be8d0e05696baaedcf172e",
+   "size": 97546
+  },
   "assets/ui/lm_belltower.webp": {
    "sha": "f869f57ebe0dd657db76238fc1d3bbe383f9a7e9c2c4964d0ee160e76a4e12f3",
    "size": 23768
@@ -3143,6 +3207,30 @@
    "sha": "4172bc4703e78edc323957bfb04deb02967bb0b1be85dc37f2dd58061ee5bc1e",
    "size": 33932
   },
+  "assets/ui/lm_bridge_0.webp": {
+   "sha": "ad8e86aacc574b946a7060e8e30a4c61a22d70a28688917e600d3112aef69980",
+   "size": 117420
+  },
+  "assets/ui/lm_bridge_st1.webp": {
+   "sha": "7fec11fdf8983f095367e5f2d1b935042696615241d3f38a6247c49dfc41285e",
+   "size": 106138
+  },
+  "assets/ui/lm_bridge_st2.webp": {
+   "sha": "15f9d08f0202b29981e0c435d6f9112f9c7ce86720cf3ce25cb99f911d017c29",
+   "size": 105320
+  },
+  "assets/ui/lm_bridge_st3.webp": {
+   "sha": "781da8a76539b7409389224ba74b884f51a4c910a4442f30565255e42f06e5a9",
+   "size": 101876
+  },
+  "assets/ui/lm_bridge_st4.webp": {
+   "sha": "ac6167c605cc95d1a81e284d7e41ae715a6525a69f29b6e15b06de1e98a38f89",
+   "size": 108032
+  },
+  "assets/ui/lm_bridge_st5.webp": {
+   "sha": "9171cfb3e418917ee6a1b5140c80ffb3e754caaaa350b4d56728dab0427ee87f",
+   "size": 108994
+  },
   "assets/ui/lm_campanile.webp": {
    "sha": "87b5e4cbbc2585b12b2f213b6175e4856262f1d8d3b4307633d2e5745c8dc6d1",
    "size": 34874
@@ -3150,6 +3238,30 @@
   "assets/ui/lm_campus.webp": {
    "sha": "a8a2075fa0f91aa8b7a85057658448b0900bcfaf992c485f8208cbc5e3ac0f12",
    "size": 38154
+  },
+  "assets/ui/lm_chalet_0.webp": {
+   "sha": "459bb2ddbcdbd8d050b2499312d07f9bb19ae9e402ce2f7420d9eb78b6177700",
+   "size": 110762
+  },
+  "assets/ui/lm_chalet_st1.webp": {
+   "sha": "11e6778c1bdc76c8e89c14e5d731d3f441858405885564ed492014b020b6ffc8",
+   "size": 104582
+  },
+  "assets/ui/lm_chalet_st2.webp": {
+   "sha": "01da60c0f5c5d9907494244c7724a90b1a99a90052ec3b5c954fd4d33dd4a637",
+   "size": 99264
+  },
+  "assets/ui/lm_chalet_st3.webp": {
+   "sha": "762e1d47a019b069ed339aadae18d12afe50c84b464c38c59e5469dfa33c6a8a",
+   "size": 107944
+  },
+  "assets/ui/lm_chalet_st4.webp": {
+   "sha": "677a0e0350c7bed0f1f2784320850e831a20dbb2c4f7f273e752114276f6b92e",
+   "size": 109474
+  },
+  "assets/ui/lm_chalet_st5.webp": {
+   "sha": "088e10456bc3d378c4fa4b640a06ab2f568ea7a62fc22eac52f54908c365a361",
+   "size": 110420
   },
   "assets/ui/lm_champlain.webp": {
    "sha": "18f9a6c0771b9efebfbad7d36c38dbecdff8afef8cc76f77dcf9265471d715fe",
@@ -3239,6 +3351,30 @@
    "sha": "7fac6220cd4d60d6c4a76e08cb207f109e41733982e24b9de1b79e04469c6e5f",
    "size": 41662
   },
+  "assets/ui/lm_garden_0.webp": {
+   "sha": "8bfd319747cabc56f82003a70085870854e9d56c3a3d491e119a12f4ce0e99b1",
+   "size": 129382
+  },
+  "assets/ui/lm_garden_st1.webp": {
+   "sha": "1ad016187110e2011b0c56d6e2d327108c557173c2dce5d55400076f682b386a",
+   "size": 122538
+  },
+  "assets/ui/lm_garden_st2.webp": {
+   "sha": "c198d0f220e69a9478de3b65a409bdb08d8b656c484d528cbb55e474788a0d49",
+   "size": 117228
+  },
+  "assets/ui/lm_garden_st3.webp": {
+   "sha": "8361b8b01df14c2b6251fa3211fe4d382da59ac21eec1653d28c5b870f57434e",
+   "size": 118666
+  },
+  "assets/ui/lm_garden_st4.webp": {
+   "sha": "a4f8cbd358398554e656b4bbf4058bb18909fb2108589803d52d5aac62f7154c",
+   "size": 127872
+  },
+  "assets/ui/lm_garden_st5.webp": {
+   "sha": "3597f92e24cb5ea5e7f880764e353fc19e5c3fcda89ec43d55f0e783442bb259",
+   "size": 131020
+  },
   "assets/ui/lm_gate.webp": {
    "sha": "dfde8b16383ca4a90b1ce7c1329a183f43c815406c5654161a09221024927fd8",
    "size": 38640
@@ -3302,6 +3438,54 @@
   "assets/ui/lm_lachine_st5.webp": {
    "sha": "a33dd53dd3d4bf220e1887aa7c1d596ef1d28c6925d180215117700badcdad2d",
    "size": 108734
+  },
+  "assets/ui/lm_lafontaine_0.webp": {
+   "sha": "2a9fa537ca9f91544b56a46fcb1f63b12990a0a8f57c4c699a5414ecf4636650",
+   "size": 143590
+  },
+  "assets/ui/lm_lafontaine_st1.webp": {
+   "sha": "5d69ef38b4bc5a3fde3ccbe06603ae6a8dbddae5f682648f998408090e1a130b",
+   "size": 139002
+  },
+  "assets/ui/lm_lafontaine_st2.webp": {
+   "sha": "ebbe8033749ecaf31c566e02765268354867c2d494e48cbce3066a91ecc40593",
+   "size": 133684
+  },
+  "assets/ui/lm_lafontaine_st3.webp": {
+   "sha": "e40d98ab8ad9b67a855f2235be4ec1ed5b7c394ea6d9a4817bb0a84bb8492034",
+   "size": 140776
+  },
+  "assets/ui/lm_lafontaine_st4.webp": {
+   "sha": "72cc36617104cdf5149003f31c18a4bed0c4e7d961c584dd09abcf2855a076a2",
+   "size": 143048
+  },
+  "assets/ui/lm_lafontaine_st5.webp": {
+   "sha": "26516afdd4bca54d331349b20814d45027d1b1d55eeb21c0451771d75c12e5a1",
+   "size": 152274
+  },
+  "assets/ui/lm_levis_0.webp": {
+   "sha": "ffc897b759371c9aebab2d9b5a1b8dbe1f188520b315558b6ea24b55bd0f55bc",
+   "size": 131204
+  },
+  "assets/ui/lm_levis_st1.webp": {
+   "sha": "55836067e3b793b1ae6f94c50bc8a66a32651cb1ab084b615947e6ef5b549629",
+   "size": 121102
+  },
+  "assets/ui/lm_levis_st2.webp": {
+   "sha": "6893588afeafd8230988a79cbdaeb13570351ed40bc1e1e3ab14efc8d80add06",
+   "size": 120020
+  },
+  "assets/ui/lm_levis_st3.webp": {
+   "sha": "68f49fd26c0d4f92c0f48478b1aa7c5e5bed286372cd2701970bfcea5cd2f2b9",
+   "size": 123242
+  },
+  "assets/ui/lm_levis_st4.webp": {
+   "sha": "610f4c21792f4d002e1dc74b283ba68003292ac31a798486eebd3ffb52f36bfd",
+   "size": 126776
+  },
+  "assets/ui/lm_levis_st5.webp": {
+   "sha": "909de802406b683b751a93b61d1e73072b8359760ed561e954b6b3cba56417db",
+   "size": 120210
   },
   "assets/ui/lm_market.webp": {
    "sha": "364313edc187e8064a40cc2b9c5e5c9dd0f1b9a412e3ba6bc4ba8f6fb6c10ae0",
@@ -3490,6 +3674,54 @@
   "assets/ui/lm_stadium_st5.webp": {
    "sha": "346e480e7fefb637f7093397b57ad314014f19ee9ca0544712ebbbaa358324f5",
    "size": 94296
+  },
+  "assets/ui/lm_stage_0.webp": {
+   "sha": "6697781e9464d1f3812a4e647a76857bbc05ee31f4c2ce2571fb9d11bf7c50e6",
+   "size": 101930
+  },
+  "assets/ui/lm_stage_st1.webp": {
+   "sha": "4fd54c1992b62bac243b227a6f31b96209ceab4c4144170e1c5fb3230f09990c",
+   "size": 84998
+  },
+  "assets/ui/lm_stage_st2.webp": {
+   "sha": "ebde0fe3ded8b448e3d51218d68fd470450757cb2afc4663548bfd4eda0a8479",
+   "size": 76636
+  },
+  "assets/ui/lm_stage_st3.webp": {
+   "sha": "62d3c96006095342ee0f9fb2d114ebc4eaad4c5f01d935d32ac039ae0f27d67a",
+   "size": 79794
+  },
+  "assets/ui/lm_stage_st4.webp": {
+   "sha": "ba2d0d57fae306ed6b2304d3493ef2fe9563abe82a36a7858271befdbf5ef0a3",
+   "size": 94594
+  },
+  "assets/ui/lm_stage_st5.webp": {
+   "sha": "d5aafe250818689bbe8faafda9be899a80e307805abda4c0ff785a5541d75580",
+   "size": 98128
+  },
+  "assets/ui/lm_windsor_0.webp": {
+   "sha": "6563759bad86e33df501f2c438aa6ff0430d4c43f423db0e00555e5ed22bfeca",
+   "size": 111008
+  },
+  "assets/ui/lm_windsor_st1.webp": {
+   "sha": "fe62190d13b2bc4d0b137805e1520f3bb69c612c58659cfcce568e50ac12bf4f",
+   "size": 106270
+  },
+  "assets/ui/lm_windsor_st2.webp": {
+   "sha": "0d99e5fc17b3f1da9a86818f097c4b70ef217820482839e2356d52d58d1f483b",
+   "size": 105362
+  },
+  "assets/ui/lm_windsor_st3.webp": {
+   "sha": "801a9cfe2c50e84c1dd21d67ba230132da83ee004688512082d63498b4fc548f",
+   "size": 114970
+  },
+  "assets/ui/lm_windsor_st4.webp": {
+   "sha": "f004fcf55ffcea3e4409836f5ec8d5c61492890c7bd0ac92b341251de115970a",
+   "size": 120662
+  },
+  "assets/ui/lm_windsor_st5.webp": {
+   "sha": "1e308dee5ddddae9ac492eeb419e95c2dccf465095339b773108cae87e28a51e",
+   "size": 125136
   },
   "assets/ui/logo.webp": {
    "sha": "de5affb65c26190c926b5d79a16b8d40c9679cd27841c55b73a5b41b85b38655",
@@ -5075,6 +5307,18 @@
    "sha": "7804290d6a7ecbc7dc21576840eddf66dd26e9db2fe1572bbfc17e81655ced28",
    "size": 149702
   },
+  "assets/ui/tale_m1.webp": {
+   "sha": "4e75d83e21deb365dda35df41e8de768c5f5c4b5f604a5c6d959be5818a2af3a",
+   "size": 184708
+  },
+  "assets/ui/tale_m2.webp": {
+   "sha": "6481facc744deeef931e699d7b243fba751ea768cf7a166174087877b3556781",
+   "size": 108662
+  },
+  "assets/ui/tale_m3.webp": {
+   "sha": "cac92ae2bbea90e9282b0db27062c41d88fdc67cf4b8553fcf593931ee4b5a49",
+   "size": 117236
+  },
   "assets/ui/tale_o1.webp": {
    "sha": "e20c05138b60e534dd2bc10fa0c48d39c8c0bcf59e79c5f6988f0113f39ba29c",
    "size": 162152
@@ -5320,8 +5564,8 @@
    "size": 52548
   },
   "index.html": {
-   "sha": "8750168956432e094288c36e556910e8aeea1a6f8e98ecc391255659e1504dd0",
-   "size": 2136739
+   "sha": "fce1c3c229f71503a9011c2fe1bdb086166e7a4f6682ba4fe4180710f733150b",
+   "size": 2156513
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
