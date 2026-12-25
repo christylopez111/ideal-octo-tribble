@@ -4220,7 +4220,7 @@ window.Core = (function(){
       pc1:'Place Ville Marie',
       pc1txt:'The beacon on top sweeps the sky every night, and every Montrealer has used it to find their way home.',
       gameMetro:'Métro lines', gamePlow:'Snowplow', wonMetro:'All lines running!', wonPlow:'Streets cleared!',
-      linesLbl:'lines', metroMap:'map', metroFill:'Every square of the map needs a line', metroStops:'Each line must serve its stations',
+      linesLbl:'lines', metroMap:'map', metroFill:'Every square of the map needs a line', metroStops:'Each line must serve its stations', metroTransfer:'At a transfer, two different lines must meet', metroWorkOpen:'The work site is finished: the square is open!', metroWorkShut:'Work site: finish a line first', metroWorkShut2:'Work site: finish {n} lines first',
       tutMetro:'Drag from a station to the other station of the same colour. Lines cannot cross, and they must fill the map.',
       tutPlow:'Swipe to drive the plow. It slides until something stops it. Clear every street!',
       plowCleared:'cleared', plowBest:'Best possible: {n} moves',
@@ -4398,7 +4398,7 @@ window.Core = (function(){
       pc1:'Place Ville Marie',
       pc1txt:'Son phare balaie le ciel chaque soir, et tous les Montréalais s’en sont déjà servis pour retrouver leur chemin.',
       gameMetro:'Lignes de métro', gamePlow:'Déneigement', wonMetro:'Toutes les lignes roulent!', wonPlow:'Rues déneigées!',
-      linesLbl:'lignes', metroMap:'carte', metroFill:'Chaque case de la carte doit avoir une ligne', metroStops:'Chaque ligne doit desservir ses stations',
+      linesLbl:'lignes', metroMap:'carte', metroFill:'Chaque case de la carte doit avoir une ligne', metroStops:'Chaque ligne doit desservir ses stations', metroTransfer:'À une correspondance, deux lignes différentes doivent se rencontrer', metroWorkOpen:'Le chantier est terminé : la case est ouverte!', metroWorkShut:'Chantier : termine d’abord une ligne', metroWorkShut2:'Chantier : termine d’abord {n} lignes',
       tutMetro:'Glisse d’une station à l’autre station de la même couleur. Les lignes ne se croisent pas et doivent remplir la carte.',
       tutPlow:'Glisse pour conduire la déneigeuse. Elle avance jusqu’à ce qu’un obstacle l’arrête. Déneige toutes les rues!',
       plowCleared:'déneigé', plowBest:'Meilleur possible : {n} coups',
@@ -6178,7 +6178,8 @@ Object.defineProperty(window.Core, 'cutTop', {get:function(){
     C.save.seenTwist['new_' + id] = 1; C.persist();
     var text = C.t(key); inst.tip = text;
     setTimeout(function(){ try { api.tip(text); } catch(e){} }, 400);
-    setTimeout(function(){ if(inst.tip === text){ inst.tip = null; try { api.tip(null); } catch(e){} } }, 7500);
+    /* (v142) only if this very message is still the one on screen: a level left early must not wipe the next level's message */
+    setTimeout(function(){ if(inst.tip === text){ inst.tip = null; var el = document.getElementById('tip'); if(el && el.textContent.indexOf(text) >= 0){ try { api.tip(null); } catch(e){} } } }, 7500);
     return true;
   };
   /* (v138) A standing clay figure that is alive, not a picture: it breathes from the feet up, sways a little, and every
@@ -6312,6 +6313,15 @@ Object.defineProperty(window.Core, 'cutTop', {get:function(){
     bsAwake:'Awake!', bsUnlocked:'Unlocked!', bsAsleep:'The driver is asleep! A vehicle leaving beside it wakes them up',
     bsLocked:'Locked! The vehicle with the key has to leave first', bsIceTap:'Ice! Only a bus, on its chains, can drive over it',
     bsBarTap:'A barrier. The officer can clear it', bsOfficer:'The officer clears the way!', bsShuffled:'The line is sorted!', bsMagnet:'Everyone for that vehicle, come forward!',
+    newMtBlock:'New: city blocks! No line can pass under a park, the old town or the water. Fill every other square.',
+    newMtBridge:'New: bridges! A line crosses a bridge straight, never turning on it.',
+    newMtWork:'New: a work site! It is closed until the number of lines on its badge are finished. Then it must be filled too.',
+    newMtTransfer:'New: transfers! The two squares joined by the rings must belong to two different lines.',
+    newBsTurn:'New: turntables! A vehicle that drives onto one turns right, the way its arrows go.',
+    newBsGate:'New: a gate! It stays down until the number of vehicles on its sign have driven away full.',
+    newBsHurry:'New: a driver in a hurry! Send that vehicle out while its hourglass still shows a number, and earn bonus coins.',
+    bsTurnTap:'A turntable: a vehicle turns right on it', bsGateTap:'The gate lifts when 1 more vehicle has driven away full', bsGateTap2:'The gate lifts when {n} more vehicles have driven away full',
+    bsGateOpen:'Gate open!', bsHurryOk:'On time!', bsHurryLate:'Too late',
     newBsIce:'New: icy patches! Only a bus, on its chains, can drive over the ice.',
     newBsSleep:'New: sleepy drivers! One wakes up when a vehicle beside it leaves.',
     newBsLock:'New: a locked vehicle! The one with the key on its roof has to leave first.',
@@ -6323,6 +6333,15 @@ Object.defineProperty(window.Core, 'cutTop', {get:function(){
     bsAwake:'Réveillé!', bsUnlocked:'Déverrouillé!', bsAsleep:'Le chauffeur dort! Il se réveille quand un véhicule à côté part',
     bsLocked:'Verrouillé! Le véhicule qui a la clé doit partir d’abord', bsIceTap:'De la glace! Seul un autobus, avec ses chaînes, y passe',
     bsBarTap:'Une barrière. L’agent peut la retirer', bsOfficer:'L’agent dégage la voie!', bsShuffled:'La file est triée!', bsMagnet:'Tout le monde pour ce véhicule, avancez!',
+    newMtBlock:'Nouveau : les îlots! Aucune ligne ne passe sous un parc, le Vieux-Montréal ou l’eau. Remplis toutes les autres cases.',
+    newMtBridge:'Nouveau : les ponts! Une ligne traverse un pont tout droit, sans jamais y tourner.',
+    newMtWork:'Nouveau : un chantier! Il reste fermé tant que le nombre de lignes sur sa pastille n’est pas terminé. Ensuite, il faut le remplir aussi.',
+    newMtTransfer:'Nouveau : les correspondances! Les deux cases reliées par les anneaux doivent appartenir à deux lignes différentes.',
+    newBsTurn:'Nouveau : les plaques tournantes! Un véhicule qui roule dessus tourne à droite, dans le sens des flèches.',
+    newBsGate:'Nouveau : une barrière levante! Elle reste baissée tant que le nombre de véhicules sur son panneau n’est pas parti plein.',
+    newBsHurry:'Nouveau : un conducteur pressé! Fais sortir ce véhicule pendant que son sablier affiche encore un chiffre, et gagne des pièces en prime.',
+    bsTurnTap:'Une plaque tournante : un véhicule y tourne à droite', bsGateTap:'La barrière se lève quand 1 autre véhicule sera parti plein', bsGateTap2:'La barrière se lève quand {n} autres véhicules seront partis pleins',
+    bsGateOpen:'Barrière levée!', bsHurryOk:'À temps!', bsHurryLate:'Trop tard',
     newBsIce:'Nouveau : les plaques de glace! Seul un autobus, avec ses chaînes, peut y passer.',
     newBsSleep:'Nouveau : les chauffeurs endormis! Un chauffeur se réveille quand un véhicule à côté part.',
     newBsLock:'Nouveau : un véhicule verrouillé! Celui qui porte la clé doit partir d’abord.',
@@ -7397,13 +7416,26 @@ window.DetourLogic = (function(){
   function pickW(w, rng){ const r=rng(); let acc=0; const ks=Object.keys(w); for(const k of ks){ acc+=w[k]; if(r<acc) return k; } return ks[ks.length-1]; }
   function shuffle(a, rng){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(rng()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
   function cellsOf(v){ const d=DIRS[v.dir]; const out=[]; for(let k=0;k<v.L;k++) out.push([v.hx-d.dx*k, v.hy-d.dy*k]); return out; }
-  function firstBlock(v, occ, cols, rows){
-    const d=DIRS[v.dir]; let x=v.hx+d.dx, y=v.hy+d.dy, free=0;
+  /* (v142) turns: {cell index: 1} for the turntables. A vehicle that drives onto one turns right (clockwise) and goes on
+     that way. pre: how many squares it covers before its first turn (for the bump, which stays in a straight line). */
+  const CW = { U:'R', R:'D', D:'L', L:'U' };
+  function firstBlock(v, occ, cols, rows, turns){
+    let d=DIRS[v.dir], dir=v.dir, x=v.hx+d.dx, y=v.hy+d.dy, free=0, pre=-1, guard=0;
     while(x>=0 && y>=0 && x<cols && y<rows){ const o=occ[y*cols+x];
-      if(o===-4 && v.type==='bus'){ free++; x+=d.dx; y+=d.dy; continue; }     // (v91) an icy patch: only a bus, on its chains, gets over it
-      if(o!==-1) return {x, y, o, free}; free++; x+=d.dx; y+=d.dy; }
+      if(guard++>400) return {x, y, o:-9, free, pre:pre<0?free:pre};
+      if(o!==-1 && !(o===-4 && v.type==='bus')) return {x, y, o, free, pre:pre<0?free:pre};     // (v91) an icy patch: only a bus, on its chains, gets over it
+      free++;
+      if(turns && turns[y*cols+x]){ if(pre<0) pre=free; dir=CW[dir]; d=DIRS[dir]; }
+      x+=d.dx; y+=d.dy; }
     return null;
   }
+  /* the way out of a vehicle whose way is free: the turntables it meets, in order, and the way it faces as it leaves the lot */
+  function route(v, cols, rows, turns){
+    let dir=v.dir, d=DIRS[dir], x=v.hx+d.dx, y=v.hy+d.dy, guard=0; const out=[];
+    while(x>=0 && y>=0 && x<cols && y<rows && guard++<400){ if(turns && turns[y*cols+x]){ dir=CW[dir]; d=DIRS[dir]; out.push({x, y, dir}); } x+=d.dx; y+=d.dy; }
+    return {turns:out, dir};
+  }
+  function turnMap(list, cols){ const m={}; (list||[]).forEach(c=>{ m[c.y*cols+c.x]=1; }); return m; }
   // Removing a vehicle never blocks another, and road work only ever opens up,
   // so greedy removal decides whether the lot can be cleared.
   // A work zone {cells, after} blocks its cells until `after` vehicles have left.
@@ -7419,12 +7451,16 @@ window.DetourLogic = (function(){
     const asleep=new Set(ex.sleep||[]), nb={}; asleep.forEach(i=>{ nb[i]=neighbours(vs, i); });
     const lock=ex.lock||null;
     const zs=(zones||[]).map(z=>({cells:z.cells, after:z.after, open:false}));
+    /* (v142) a gate lifts once k vehicles have driven away full. With `park` vehicles at the stops at most, k have driven
+       away by the time k + park - 1 have left the lot: so, for the solver, it is road work that opens then. */
+    (ex.gates||[]).forEach(gt=>{ zs.push({cells:[{x:gt.x, y:gt.y}], after:gt.k + (ex.park||1) - 1, open:false}); });
+    const turns=turnMap(ex.turns, cols);
     zs.forEach(z=>z.cells.forEach(c=>{ occ[c.y*cols+c.x]=-3; }));
     vs.forEach((v,i)=>{ for(const [x,y] of cellsOf(v)) occ[y*cols+x]=i; });
     const remaining=new Set(vs.map((_,i)=>i)); const order=[];
     while(remaining.size){
       zs.forEach(z=>{ if(!z.open && order.length>=z.after){ z.open=true; z.cells.forEach(c=>{ occ[c.y*cols+c.x]=-1; }); } });
-      const free=[]; for(const i of remaining) if(!firstBlock(vs[i],occ,cols,rows) && !asleep.has(i) && !(lock && lock.car===i && remaining.has(lock.key))) free.push(i);
+      const free=[]; for(const i of remaining) if(!firstBlock(vs[i],occ,cols,rows,turns) && !asleep.has(i) && !(lock && lock.car===i && remaining.has(lock.key))) free.push(i);
       if(!free.length) return null;
       const take = rng ? [free[Math.floor(rng()*free.length)]] : free;
       for(const i of take){ remaining.delete(i); order.push(i); for(const [x,y] of cellsOf(vs[i])) occ[y*cols+x]=-1;
@@ -7519,7 +7555,7 @@ window.DetourLogic = (function(){
   }
   /* (v91) Don's lot pieces, brought in level by level and then in about half the levels after. Each is kept only
      if the lot can still be cleared, and the line of commuters is rebuilt from a real solution with them. */
-  const BS_NEW={ice:6, sleep:9, lock:13, bars:17};
+  const BS_NEW={ice:6, sleep:9, lock:13, bars:17, turn:26, gate:33, hurry:39};
   function addPieces(g, n){
     const P=g.P, {cols, rows}=P, vs=g.vehicles, R=mulberry32(n*2654435 + 77), r=[R(),R(),R(),R()], ex={ice:[], bars:[], sleep:[], lock:null};
     const ok=()=>!!solve(vs, g.cones, cols, rows, null, g.zones, ex);
@@ -7537,12 +7573,38 @@ window.DetourLogic = (function(){
         ex.lock={car:a, key:b}; if(!ok()) ex.lock=null; } }
     if(n===BS_NEW.bars || (n>BS_NEW.bars && r[3]<0.4)){
       let want=1; for(const c of emptyCells()){ if(!want) break; ex.bars.push(c); if(ok()) want--; else ex.bars.pop(); } }
-    if(!ex.ice.length && !ex.bars.length && !ex.sleep.length && !ex.lock) return g;
-    const order=solve(vs, g.cones, cols, rows, R, g.zones, ex); if(!order) return g;
-    g.order=order; g.queue=buildQueue(vs, order, P.park, R); g.ex=ex;
+    /* (v142) three more, from their own dice so the older levels stay as they were: turntables and a gate on some vehicle's
+       way out (each kept only if the lot can still be cleared), and a driver in a hurry (a bonus, never needed to win) */
+    const R2=mulberry32(n*40503 + 5), q=[R2(),R2(),R2()];
+    ex.turns=[]; ex.gates=[]; ex.hurry=null; ex.park=P.park;
+    function ways(){ const occ=new Int16Array(cols*rows).fill(-1); g.cones.forEach(c=>{ occ[c.y*cols+c.x]=-2; });
+      (g.zones||[]).forEach(z=>z.cells.forEach(c=>{ occ[c.y*cols+c.x]=-3; })); ex.ice.concat(ex.bars, ex.turns, ex.gates).forEach(c=>{ occ[c.y*cols+c.x]=-4; });
+      vs.forEach((v,i)=>{ for(const [x,y] of cellsOf(v)) occ[y*cols+x]=i; });
+      /* the empty squares straight ahead of each vehicle: first those it can reach now, then those it will reach once the
+         vehicles and road work in between are gone (cones, barriers and ice never go) */
+      const near=[], far=[], seen={}; vs.forEach(v=>{ const d=DIRS[v.dir]; let x=v.hx+d.dx, y=v.hy+d.dy, clear=true;
+        while(x>=0 && y>=0 && x<cols && y<rows){ const o=occ[y*cols+x]; if(o===-2 || o===-4) break;
+          if(o===-1){ if(!seen[y*cols+x]){ seen[y*cols+x]=1; (clear?near:far).push({x, y, vert:d.dx!==0}); } } else clear=false;
+          x+=d.dx; y+=d.dy; } });
+      return shuffle(near, R2).concat(shuffle(far, R2)); }
+    const soon=k=>n>=BS_NEW[k] && n<BS_NEW[k]+6;                              // its first levels always carry it (level numbers skip on the map)
+    if(soon('turn') || (n>BS_NEW.turn && q[0]<0.6)){
+      let want=n<60?1:2; for(const c of ways()){ if(!want) break; ex.turns.push({x:c.x, y:c.y}); if(ok()) want--; else ex.turns.pop(); } }
+    if(soon('gate') || (n>BS_NEW.gate && q[1]<0.5)){
+      let k=n<50?1:2; if(k + P.park - 1 > Math.max(1, Math.floor(vs.length*0.5))) k=1;
+      if(k + P.park - 1 <= Math.max(1, Math.floor(vs.length*0.6))) for(const c of ways()){ ex.gates.push({x:c.x, y:c.y, k, vert:c.vert}); if(ok()) break; ex.gates.pop(); } }
+    const wantHurry=soon('hurry') || (n>BS_NEW.hurry && q[2]<0.4);
+    const old=ex.ice.length || ex.bars.length || ex.sleep.length || ex.lock;
+    if(!old && !ex.turns.length && !ex.gates.length && !wantHurry) return g;
+    let order=g.order;
+    if(old || ex.turns.length || ex.gates.length){
+      order=solve(vs, g.cones, cols, rows, R, g.zones, ex); if(!order) return g;
+      g.order=order; g.queue=buildQueue(vs, order, P.park, R); }
+    if(wantHurry && order.length>=4){ const j=1 + Math.floor(R2()*Math.min(3, order.length - 2)); ex.hurry={car:order[j], by:j + 2}; }
+    g.ex=ex;
     return g;
   }
-  return {TYPES, DIRS, params, generate, cellsOf, firstBlock, solve, mulberry32, neighbours, BS_NEW};
+  return {TYPES, DIRS, params, generate, cellsOf, firstBlock, route, solve, mulberry32, neighbours, BS_NEW};
 })();
 </script>
 <script>
@@ -8724,27 +8786,98 @@ window.SignLogic = (function(){
       if(d === 0 || ++tries >= 40) break;
     }
     if(!best) throw new Error('metro: no level');
-    return best.level;
+    return addGround(best.level, n);
+  }
+
+  /* (v142) The city above the métro: four new things, each made from the answer the map was built with, so every map can
+     still be finished.
+     - City blocks (a park, the old town, water): no line can pass. Made by turning the end square of a line into a block;
+       the line simply starts one square later.
+     - A bridge: the line must cross it straight. Put on a square the answer already crosses straight.
+     - A work site: closed until so many lines are finished, then it must be covered like any square. Put on a square of
+       one line; drawing the other lines first opens it.
+     - A transfer: two neighbouring squares that must belong to two different lines. Put where the answer has two lines
+       side by side.
+     Each arrives alone for its first maps, then comes and goes. */
+  var MT_NEW = {block:28, bridge:36, work:44, transfer:53}, MT_KEYS = ['block', 'bridge', 'work', 'transfer'];
+  function ground(n, R){
+    var out = {}, newest = null;
+    MT_KEYS.forEach(function(k){ if(n >= MT_NEW[k]) newest = k; });
+    if(!newest) return out;
+    var age = n - MT_NEW[newest];
+    MT_KEYS.forEach(function(k){ if(n < MT_NEW[k]) return; var r = R(); out[k] = k === newest ? (age < 8 || r < 0.6) : (age < 3 ? false : r < 0.5); });
+    if(!MT_KEYS.some(function(k){ return out[k]; })) out[newest] = true;
+    return out;
+  }
+  function addGround(level, n){
+    var W = level.size, R = mulberry32(n*48271 + 911), want = ground(n, R), i, j;
+    level.block = {}; level.bridges = {}; level.work = null; level.transfers = []; level.cells = W*W;
+    function pick(a){ for(var k = a.length - 1; k > 0; k--){ var r = Math.floor(R()*(k + 1)), t = a[k]; a[k] = a[r]; a[r] = t; } return a; }
+    if(want.block){
+      var count = n < MT_NEW.block + 8 ? 1 : n < 70 ? 2 : 3, KIND = pick(['park', 'old', 'river']), cand = [];
+      level.lines.forEach(function(L, li){ cand.push([li, 0], [li, 1]); });
+      pick(cand); var usedLine = {};
+      for(i = 0; i < cand.length && count > 0; i++){
+        var L = level.lines[cand[i][0]], p = L.path, end = cand[i][1];
+        if(usedLine[cand[i][0]] || p.length < 5) continue;
+        var gone = end ? p[p.length - 1] : p[0], next = end ? p[p.length - 2] : p[1], other = end ? p[0] : p[p.length - 1];
+        if(L.stops.indexOf(next) >= 0 || adjacent(next, other, W)) continue;
+        if(end){ p.pop(); L.b = next; } else { p.shift(); L.a = next; }
+        level.block[gone] = KIND[Object.keys(level.block).length % 3]; usedLine[cand[i][0]] = 1; count--;
+      }
+      level.cells = W*W - Object.keys(level.block).length;
+    }
+    var taken = {};
+    if(want.bridge){
+      var bc = n < MT_NEW.bridge + 8 ? 1 : 2, straight = [];
+      level.lines.forEach(function(L){ for(j = 1; j < L.path.length - 1; j++){ var a = L.path[j - 1], m = L.path[j], b = L.path[j + 1];
+        if(L.stops.indexOf(m) >= 0) continue;
+        if(Math.abs(a - m) === 1 && Math.abs(b - m) === 1) straight.push([m, 'h']); else if(Math.abs(a - m) === W && Math.abs(b - m) === W) straight.push([m, 'v']); } });
+      pick(straight);
+      for(i = 0; i < straight.length && bc > 0; i++){ var sc = straight[i][0]; if(taken[sc] || taken[sc - 1] || taken[sc + 1] || taken[sc - W] || taken[sc + W]) continue; level.bridges[sc] = straight[i][1]; taken[sc] = 1; bc--; }
+    }
+    if(want.work && level.lines.length >= 3){
+      var ws = [];
+      level.lines.forEach(function(L){ if(L.path.length < 4) return; for(j = 1; j < L.path.length - 1; j++){ var m = L.path[j]; if(L.stops.indexOf(m) < 0 && !taken[m]) ws.push([m, L.c]); } });
+      if(ws.length){ var w0 = pick(ws)[0]; level.work = {cell:w0[0], line:w0[1], after:Math.min(level.lines.length - 1, n >= 70 ? 2 : 1)}; taken[w0[0]] = 1; }
+    }
+    if(want.transfer){
+      var own = {}, tc = n >= 80 ? 2 : 1, pairs = [];
+      level.lines.forEach(function(L){ L.path.forEach(function(q){ own[q] = L.c; }); });
+      for(i = 0; i < W*W; i++){ if(own[i] == null) continue;
+        if(i % W < W - 1 && own[i + 1] != null && own[i + 1] !== own[i]) pairs.push([i, i + 1]);
+        if(i + W < W*W && own[i + W] != null && own[i + W] !== own[i]) pairs.push([i, i + W]); }
+      var busy = {}; level.lines.forEach(function(L){ busy[L.a] = busy[L.b] = 1; L.stops.forEach(function(q){ busy[q] = 1; }); });
+      var clear = pairs.filter(function(pa){ return !busy[pa[0]] && !busy[pa[1]] && !taken[pa[0]] && !taken[pa[1]]; });
+      pairs = pick(clear).concat(pick(pairs.filter(function(pa){ return clear.indexOf(pa) < 0; }))); var tu = {};
+      for(i = 0; i < pairs.length && tc > 0; i++){ var pa = pairs[i]; if(tu[pa[0]] || tu[pa[1]]) continue; level.transfers.push(pa); tu[pa[0]] = tu[pa[1]] = 1; tc--; }
+    }
+    return level;
   }
 
   /* Do these drawn paths win? paths[c] is a list of squares from one end. */
   function check(level, paths){
-    var W = level.size, N = W*W, seen = new Uint8Array(N), covered = 0, connected = 0, served = true;
+    var W = level.size, N = W*W, seen = new Uint8Array(N), covered = 0, connected = 0, served = true, own = {}, bridgeOk = true, transferOk = true;
+    var BL = level.block || {}, BR = level.bridges || {}, cells = level.cells || N;
     level.lines.forEach(function(L){
       var p = paths[L.c] || [];
       var done = p.length >= 2 && ((p[0] === L.a && p[p.length - 1] === L.b) || (p[0] === L.b && p[p.length - 1] === L.a));
       for(var i = 0; i < p.length; i++){
         if(i && !adjacent(p[i - 1], p[i], W)) done = false;
+        if(BL[p[i]]) done = false;
+        if(BR[p[i]]){ var st = BR[p[i]] === 'h' ? 1 : W; if(!(i > 0 && i < p.length - 1 && Math.abs(p[i - 1] - p[i]) === st && Math.abs(p[i + 1] - p[i]) === st)) bridgeOk = false; }
+        own[p[i]] = L.c;
         if(!seen[p[i]]){ seen[p[i]] = 1; covered++; }
       }
       if(done) connected++;
       L.stops.forEach(function(s){ if(p.indexOf(s) < 0) served = false; });
     });
-    return {connected:connected, lines:level.lines.length, covered:covered, cells:N, served:served,
-            won:connected === level.lines.length && covered === N && served};
+    (level.transfers || []).forEach(function(t){ if(own[t[0]] == null || own[t[1]] == null || own[t[0]] === own[t[1]]) transferOk = false; });
+    return {connected:connected, lines:level.lines.length, covered:covered, cells:cells, served:served, bridge:bridgeOk, transfer:transferOk,
+            won:connected === level.lines.length && covered === cells && served && bridgeOk && transferOk};
   }
 
-  window.MetroLogic = {generate:generate, check:check, params:params, adjacent:adjacent, analyze:analyze, band:band, turns:turns, COLORS:LINE_COLORS};
+  window.MetroLogic = {generate:generate, check:check, params:params, adjacent:adjacent, analyze:analyze, band:band, turns:turns, COLORS:LINE_COLORS, MT_NEW:MT_NEW, ground:ground};
 })();
 </script>
 <script>
@@ -9815,6 +9948,14 @@ window.SyrupLogic = (function(){
     S.asleep = {}; S.nb = {}; (EX.sleep || []).forEach(function(i){ S.asleep[i] = 1; S.nb[i] = LG.neighbours(gen.vehicles, i); });
     S.lock = EX.lock ? {car:EX.lock.car, key:EX.lock.key, open:false} : null;
     ['bs_ice', 'bs_barrier', 'bs_zz', 'bs_lock', 'bs_key', 'pw_officer', 'pw_magnet'].forEach(function(nm){ C.uiImg(nm); });
+    /* (v142) turntables (a vehicle that drives onto one turns right), a gate that lifts once so many vehicles have driven
+       away full, and a driver in a hurry (a bonus for sending that vehicle out early) */
+    S.turns = (EX.turns || []).slice(); S.turn = {}; S.turns.forEach(function(q){ S.turn[q.y*P.cols + q.x] = 1; }); S.turnSpin = 0;
+    S.gates = (EX.gates || []).map(function(q){ return {x:q.x, y:q.y, k:q.k, vert:!!q.vert, open:false, openT:0}; });
+    S.gates.forEach(function(q){ S.occ[q.y*P.cols + q.x] = -6; }); S.goneN = 0;
+    S.hurry = EX.hurry ? {car:EX.hurry.car, by:EX.hurry.by, state:0, t:0} : null;
+    var HURRY_COINS = 8;
+    ['bs_turntable', 'bs_gate', 'bs_gateopen', 'bs_hourglass'].forEach(function(nm){ C.uiImg(nm); });
 
     var inst = {
       status:'play', result:null, lose:null, tip:null,
@@ -9824,7 +9965,7 @@ window.SyrupLogic = (function(){
     };
 
     (function(){ var said = false;
-      [['ice', S.ice.length, 'newBsIce'], ['sleep', Object.keys(S.asleep).length, 'newBsSleep'], ['lock', !!S.lock, 'newBsLock'], ['bars', S.bars.length, 'newBsBars']].forEach(function(q){ if(!said && q[1]) said = C.newTip(inst, api, 'bs_' + q[0], q[2]); });
+      [['ice', S.ice.length, 'newBsIce'], ['sleep', Object.keys(S.asleep).length, 'newBsSleep'], ['lock', !!S.lock, 'newBsLock'], ['bars', S.bars.length, 'newBsBars'], ['turn', S.turns.length, 'newBsTurn'], ['gate', S.gates.length, 'newBsGate'], ['hurry', !!S.hurry, 'newBsHurry']].forEach(function(q){ if(!said && q[1]) said = C.newTip(inst, api, 'bs_' + q[0], q[2]); });
       [['shuffle', 7, 'newPwShuffle'], ['officer', 17, 'newPwOfficer'], ['busmagnet', 29, 'newPwMagnet']].forEach(function(q){ if(!said && inst.boosters.indexOf(q[0]) >= 0) said = C.newTip(inst, api, 'pw_' + q[0], q[2]); });
     })();
     /* (v91) a vehicle has left the lot: the drivers beside it wake up, and if it carried the key, the locked one opens */
@@ -10041,10 +10182,16 @@ window.SyrupLogic = (function(){
       if(u >= 1){ v.path = null; var cb = v.onDone; v.onDone = null; if(cb) cb(); }
     }
     function exitPath(v, bay){
-      var c = {x:v.x, y:v.y}, bx = G.bayX[bay], top = G.topRoadY, pts = [c];
-      if(v.dir === 'U') pts.push({x:c.x, y:top});
-      else if(v.dir === 'L') pts.push({x:G.leftRoadX, y:c.y}, {x:G.leftRoadX, y:top});
-      else if(v.dir === 'R') pts.push({x:G.rightRoadX, y:c.y}, {x:G.rightRoadX, y:top});
+      var c = {x:v.x, y:v.y}, bx = G.bayX[bay], top = G.topRoadY, pts = [c], dir = v.dir;
+      if(S.turns.length){                                        // over each turntable on its way, turning right there
+        var rt = LG.route(v, P.cols, P.rows, S.turn);
+        rt.turns.forEach(function(t){ c = {x:G.lotX + (t.x + .5)*G.cell, y:G.lotY + (t.y + .5)*G.cell}; pts.push(c); });
+        if(rt.turns.length) S.turnSpin = 1.1;
+        dir = rt.dir;
+      }
+      if(dir === 'U') pts.push({x:c.x, y:top});
+      else if(dir === 'L') pts.push({x:G.leftRoadX, y:c.y}, {x:G.leftRoadX, y:top});
+      else if(dir === 'R') pts.push({x:G.rightRoadX, y:c.y}, {x:G.rightRoadX, y:top});
       else {
         var sx = c.x < G.W/2 ? G.leftRoadX : G.rightRoadX;
         pts.push({x:c.x, y:G.bottomRoadY}, {x:sx, y:G.bottomRoadY}, {x:sx, y:top});
@@ -10052,7 +10199,7 @@ window.SyrupLogic = (function(){
       pts.push({x:bx, y:top}, {x:bx, y:G.bayY});
       return pts;
     }
-    function blockerOf(v){ return LG.firstBlock(v, S.occ, P.cols, P.rows); }
+    function blockerOf(v){ return LG.firstBlock(v, S.occ, P.cols, P.rows, S.turn); }
     function removeFromOcc(v){
       LG.cellsOf(v).forEach(function(cell){
         var i = cell[1]*P.cols + cell[0];
@@ -10067,6 +10214,9 @@ window.SyrupLogic = (function(){
     /* One more vehicle has left the lot: any road work it was waiting on opens. */
     function leftLot(){
       S.out++;
+      if(S.hurry && S.hurry.state === 0 && S.out >= S.hurry.by){             // the driver in a hurry has waited too long: no bonus, nothing lost
+        S.hurry.state = 2; S.hurry.t = 0; var hv = S.vehicles[S.hurry.car]; if(hv && hv.state === 'lot') floater(hv.x, hv.y - 30, C.t('bsHurryLate'), '#ffffff', 15);
+      }
       S.zones.forEach(function(z){
         if(z.open || S.out < z.after) return;
         z.open = true; z.openT = 0;
@@ -10076,7 +10226,22 @@ window.SyrupLogic = (function(){
         C.sfx.clear(); C.haptic(20);
       });
     }
+    function hurryOut(v){
+      if(!S.hurry || S.hurry.state !== 0 || S.hurry.car !== v.id) return;
+      S.hurry.state = 1; S.hurry.t = 0; api.coins(HURRY_COINS); S.coinsEarned += HURRY_COINS;
+      floater(v.x, v.y - 36, C.t('bsHurryOk') + ' +' + HURRY_COINS, '#ffd34d', 18); burst(v.x, v.y, 5, 16); if(C.sfx.star) C.sfx.star(1);
+    }
+    /* one more vehicle has driven away full: a gate waiting on that count lifts */
+    function gateCheck(){
+      S.gates.forEach(function(g){
+        if(g.open || S.goneN < g.k) return;
+        g.open = true; g.openT = 0; var k = g.y*P.cols + g.x; if(S.occ[k] === -6) S.occ[k] = -1;
+        var x = G.lotX + (g.x + .5)*G.cell, y = G.lotY + (g.y + .5)*G.cell;
+        burst(x, y, 5, 14); floater(x, y - 26, C.t('bsGateOpen'), '#ffd34d', 18); C.sfx.clear(); C.haptic(20);
+      });
+    }
     function launch(v, bay){
+      hurryOut(v);
       leftLot();
       removeFromOcc(v); afterLeave(v); v.state = 'toBay'; v.bay = bay; S.bays[bay] = v; v.order = ++S.parkCounter;
       startMove(v, exitPath(v, bay), {speed:1250, minT:.42, scale:parkScale(v), done:function(){ arrive(v); }});
@@ -10088,6 +10253,7 @@ window.SyrupLogic = (function(){
       if(b < 0){ api.toast(C.t('full')); return; }
       if(!api.spend(C.COST.tow)){ S.towMode = false; api.tip(null); api.refresh(); return; }
       S.towMode = false; api.tip(null); api.refresh();
+      hurryOut(v);
       leftLot();
       removeFromOcc(v); afterLeave(v); v.state = 'lift'; v.bay = b; S.bays[b] = v; v.order = ++S.parkCounter;
       startMove(v, [{x:v.x,y:v.y},{x:v.x,y:v.y-24},{x:G.bayX[b],y:G.topRoadY},{x:G.bayX[b],y:G.bayY}],
@@ -10095,7 +10261,7 @@ window.SyrupLogic = (function(){
       C.sfx.go(); C.haptic(15);
     }
     function startBump(v, blk){
-      v.state = 'bump'; v.bt = 0; v.bT = .34; v.bDist = blk.free*G.cell + 7; v.blk = blk; v.bHit = false;
+      v.state = 'bump'; v.bt = 0; v.bT = .34; v.bDist = (blk.pre != null ? blk.pre : blk.free)*G.cell + 7; v.blk = blk; v.bHit = false;
       S.bumps++;
     }
     function stepBump(v, dt){
@@ -10113,6 +10279,7 @@ window.SyrupLogic = (function(){
     }
     function depart(v){
       v.state = 'leaving';
+      S.goneN++; gateCheck();
       S.combo = (S.time - S.lastDepart < 2.2) ? S.combo + 1 : 1;
       S.lastDepart = S.time;
       var gain = 1 + (S.combo >= 2 ? Math.min(S.combo, 5) : 0);   // capped, so a long chain cannot run away
@@ -10276,11 +10443,85 @@ window.SyrupLogic = (function(){
       var iim = C.uiImg('bs_ice'), bim = C.uiImg('bs_barrier');            // (v91) icy patches and barriers in the lot
       S.ice.forEach(function(q){ var x = G.lotX + (q.x + .5)*G.cell, y = G.lotY + (q.y + .5)*G.cell, w = G.cell*1.05;
         if(iim) c.drawImage(iim, x - w/2, y - w*iim.height/iim.width/2, w, w*iim.height/iim.width); else { c.fillStyle = 'rgba(190,225,245,.85)'; C.rrect(c, x - w/2, y - w/2, w, w, w*0.3); c.fill(); } });
+      var tim = C.uiImg('bs_turntable');
+      S.turns.forEach(function(q){ var x = G.lotX + (q.x + .5)*G.cell, y = G.lotY + (q.y + .5)*G.cell, w = G.cell*0.98;
+        if(tim) c.drawImage(tim, x - w/2, y - w/2, w, w); else { c.fillStyle = '#8f98a3'; c.beginPath(); c.arc(x, y, w*0.46, 0, 6.283); c.fill(); } });
       S.bars.forEach(function(q){ var x = G.lotX + (q.x + .5)*G.cell, y = G.lotY + (q.y + .5)*G.cell, w = G.cell*1.3;
         c.fillStyle = 'rgba(40,30,30,.22)'; c.beginPath(); c.ellipse(x + 3, y + G.cell*0.2, w*0.48, G.cell*0.12, 0, 0, 6.283); c.fill();
         if(bim){ var h = w*bim.height/bim.width; c.drawImage(bim, x - w/2, y - h/2, w, h); } else { c.fillStyle = '#f08a3c'; c.fillRect(x - w/2, y - 6, w, 12); } });
     }
     /* (v91) a sleeping driver's cloud, the locked vehicle's padlock and the key on the one that carries it */
+    /* (v142) on the ground, under the vehicles: a light sweeping round each turntable the way it turns, and the gates */
+    function drawGround2(c){
+      S.turns.forEach(function(q, i){
+        var x = G.lotX + (q.x + .5)*G.cell, y = G.lotY + (q.y + .5)*G.cell, r = G.cell*0.27, lw = Math.max(2.5, G.cell*0.085);
+        var a = (C.save.calm ? 0.6 : S.time*(S.turnSpin > 0 ? 6 : 0.9)) + i*2, k;
+        c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+        for(k = 0; k < 2; k++){                                   // two arrows chasing each other clockwise
+          var a0 = a + k*Math.PI, a1 = a0 + 1.75, hx = x + Math.cos(a1)*r, hy = y + Math.sin(a1)*r, ta = a1 + Math.PI/2, hs = lw*1.9, pass;
+          for(pass = 0; pass < 2; pass++){
+            c.strokeStyle = c.fillStyle = pass ? '#ffd34d' : 'rgba(40,44,56,.55)'; c.lineWidth = pass ? lw : lw + 2.4;
+            c.beginPath(); c.arc(x, y, r, a0, a1 - 0.25); c.stroke();
+            c.beginPath(); c.moveTo(hx + Math.cos(ta)*hs, hy + Math.sin(ta)*hs);
+            c.lineTo(hx + Math.cos(ta + 2.5)*hs, hy + Math.sin(ta + 2.5)*hs); c.lineTo(hx + Math.cos(ta - 2.5)*hs, hy + Math.sin(ta - 2.5)*hs); c.closePath(); c.fill(); if(!pass) c.stroke();
+          }
+        }
+        c.restore();
+      });
+      drawGates(c, true);
+    }
+    /* a gate fits inside its own square. Down, it is drawn over the vehicles beside it; lifted, on the ground under them */
+    function drawGates(c, lifted){
+      var gc = C.uiImg('bs_gate'), go = C.uiImg('bs_gateopen');
+      S.gates.forEach(function(g){
+        var x = G.lotX + (g.x + .5)*G.cell, y = G.lotY + (g.y + .5)*G.cell, w = G.cell*1.2, u = g.open ? Math.min(1, g.openT/0.35) : 0;
+        if(lifted && u < 1){                                      // the closed square itself, marked on the ground in the gate's red
+          var q = G.cell - 6;
+          c.save(); c.globalAlpha = 1 - u; c.fillStyle = 'rgba(216,72,60,.2)'; C.rrect(c, x - q/2, y - q/2, q, q, 6); c.fill();
+          c.lineWidth = 2.5; c.strokeStyle = '#fff6ea'; C.rrect(c, x - q/2, y - q/2, q, q, 6); c.stroke();
+          c.setLineDash([6, 6]); c.strokeStyle = '#d8483c'; C.rrect(c, x - q/2, y - q/2, q, q, 6); c.stroke(); c.restore();
+        }
+        if(lifted ? u <= 0 : u >= 1) return;
+        var sh = S.coneShake[g.y*P.cols + g.x] || 0;
+        c.save(); c.translate(x, y); if(g.vert) c.rotate(Math.PI/2);
+        if(sh > 0) c.rotate(Math.sin(S.time*60)*sh*0.12);
+        if(!lifted){
+          c.globalAlpha = 1 - u;
+          c.fillStyle = 'rgba(30,24,24,.2)'; c.beginPath(); c.ellipse(G.cell*0.08, G.cell*0.16, w*0.46, G.cell*0.1, 0, 0, 6.283); c.fill();
+          if(gc){ var h = w*gc.height/gc.width; c.drawImage(gc, -w/2, -h/2, w, h); } else { c.fillStyle = '#e0483c'; c.fillRect(-w/2, -5, w, 10); }
+        }
+        if(lifted && go){ var ow = w*0.4, oh = ow*go.height/go.width; c.globalAlpha = u; c.drawImage(go, -w/2, -oh*0.62, ow, oh); }
+        c.restore();
+      });
+    }
+    function drawGateSigns(c){
+      drawGates(c, false);
+      S.gates.forEach(function(g){
+        if(g.open) return;
+        var x = G.lotX + (g.x + .5)*G.cell, y = G.lotY + (g.y + .5)*G.cell - G.cell*0.34, left = Math.max(1, g.k - S.goneN), r = Math.max(8, G.cell*0.21), pul = 1 + Math.sin(S.time*4 + 1)*0.05;
+        c.fillStyle = 'rgba(20,28,40,.3)'; c.beginPath(); c.arc(x + 1, y + 2, r*pul, 0, Math.PI*2); c.fill();
+        c.fillStyle = '#d8483c'; c.beginPath(); c.arc(x, y, r*pul, 0, Math.PI*2); c.fill();
+        c.strokeStyle = '#ffffff'; c.lineWidth = 2; c.stroke();
+        c.fillStyle = '#ffffff'; c.font = '400 ' + Math.round(r*1.2) + 'px "Fredoka", "Poppins Text", sans-serif';
+        c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(left), x, y + 1);
+      });
+    }
+    /* the hourglass of the driver in a hurry, pinned to a corner of its roof, with how many more vehicles may leave first */
+    function drawHurry(c){
+      var H = S.hurry; if(!H || H.state === 1) return;
+      var v = S.vehicles[H.car]; if(!v || (v.state !== 'lot' && v.state !== 'bump')) return;
+      var fade = H.state === 2 ? Math.max(0, 1 - H.t/0.7) : 1; if(fade <= 0) return;
+      var im = C.uiImg('bs_hourglass'), r = use3d() ? roofOf(v) : {x:v.x, y:v.y}, w = G.cell*0.62*(1 + (C.save.calm || H.state === 2 ? 0 : 0.06*Math.sin(S.time*5)));
+      var off = Math.max(0, v.L*G.cell/2 - G.cell*0.42), x = r.x - Math.cos(v.ang)*off, y = r.y - Math.sin(v.ang)*off;
+      c.save(); c.globalAlpha = fade;
+      if(im) c.drawImage(im, x - w/2, y - w/2, w, w); else { c.fillStyle = '#f6ead2'; c.beginPath(); c.arc(x, y, w/2, 0, 6.283); c.fill(); }
+      if(H.state === 0){
+        var left = Math.max(1, H.by - S.out), br = Math.max(7, G.cell*0.17), bx = x + w*0.36, by = y + w*0.34;
+        c.fillStyle = '#e07a2a'; c.beginPath(); c.arc(bx, by, br, 0, Math.PI*2); c.fill(); c.strokeStyle = '#ffffff'; c.lineWidth = 1.5; c.stroke();
+        c.fillStyle = '#ffffff'; c.font = '400 ' + Math.round(br*1.3) + 'px "Fredoka", "Poppins Text", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(left), bx, by + 1);
+      }
+      c.restore();
+    }
     function drawBadges(c){
       var zz = C.uiImg('bs_zz'), lk = C.uiImg('bs_lock'), ky = C.uiImg('bs_key');
       S.vehicles.forEach(function(v){
@@ -10489,7 +10730,7 @@ window.SyrupLogic = (function(){
         if(tc){ var z2 = G.cell*0.84; c.save(); c.translate(cx2, cy2); c.rotate(0.5 + (sh2 > 0 ? Math.sin(S.time*60)*sh2*0.5 : 0)); c.drawImage(tc, -z2/2, -z2/2, z2, z2); c.restore(); return; }
         C.drawCone(c, cx2, G.lotY + (cn.y + .56)*G.cell, G.cell*.95, sh2);
       });
-      drawZones(c, true);
+      drawZones(c, true); drawGround2(c);
       var lot = [], bump = [], park = [], move = [];
       S.vehicles.forEach(function(v){
         if(v.state === 'gone') return;
@@ -10500,7 +10741,7 @@ window.SyrupLogic = (function(){
       });
       lot.forEach(function(v){ drawVehicle(c, v); });
       bump.forEach(function(v){ drawVehicle(c, v); });
-      drawZoneSigns(c);
+      drawZoneSigns(c); drawGateSigns(c);
       if(S.towMode){
         var p = (Math.sin(S.time*6) + 1)/2;
         c.save(); c.strokeStyle = 'rgba(255,207,64,' + (.5 + .5*p) + ')'; c.lineWidth = 4;
@@ -10564,10 +10805,10 @@ window.SyrupLogic = (function(){
     }
     function draw3d(c){
       if(S.bayCount < 5) drawLockedSlot(c);
-      drawZones(c, false);
+      drawZones(c, false); drawGround2(c);
       sync3d();
       lot3d.drawTo(c);
-      drawZoneSigns(c);
+      drawZoneSigns(c); drawGateSigns(c);
       var order = S.vehicles.filter(function(v){ return v.state !== 'gone'; });
       order.sort(function(a, b){ return a.y - b.y; });
       order.forEach(function(v){ if(v.state !== 'toBay' && v.state !== 'leaving' && v.state !== 'lift') drawRoof(c, v); });
@@ -10646,6 +10887,9 @@ window.SyrupLogic = (function(){
       });
       for(var key in S.coneShake){ S.coneShake[key] -= dt; if(S.coneShake[key] <= 0) delete S.coneShake[key]; }
       S.zones.forEach(function(z){ if(z.open) z.openT += dt; });
+      S.gates.forEach(function(g){ if(g.open) g.openT += dt; });
+      if(S.turnSpin > 0) S.turnSpin -= dt;
+      if(S.hurry && S.hurry.state === 2) S.hurry.t += dt;
       for(var i = S.flyers.length - 1; i >= 0; i--){
         var f = S.flyers[i]; f.t += dt;
         if(f.t >= f.T){ S.flyers.splice(i,1); land(f); }
@@ -10690,10 +10934,19 @@ window.SyrupLogic = (function(){
         if(o >= 0){
           var v = S.vehicles[o];
           top = roofTop(v); y = lotCenter(v).y;
-        } else if(o === -2 || o === -3){ top = G.cell; y = G.lotY + (cy + .5)*G.cell; }
+        } else if(o === -2 || o === -3){
+          top = G.cell; y = G.lotY + (cy + .5)*G.cell;
+          /* (v142) a cone narrows to its tip: above the ground the finger has to be on the cone itself, not merely over its
+             square, or a tap on the vehicle in the row behind was taken by the cone in front of it */
+          if(t > 2 && Math.hypot(gx - (G.lotX + (cx + .5)*G.cell), gy - y) > G.cell*0.42*(1 - t/(top + 2)) + 3) continue;
+        }
         else continue;
         if(t > top + 2) continue;
         if(y > bestY){ bestY = y; best = {o:o, cx:cx, cy:cy}; }
+      }
+      if(!best){                                                  // nothing standing there: what lies on the ground under the finger
+        var fx = Math.floor((px - G.lotX)/G.cell), fy = Math.floor((py - G.lotY)/G.cell);
+        if(fx >= 0 && fy >= 0 && fx < P.cols && fy < P.rows){ var fo = S.occ[fy*P.cols + fx]; if(fo === -4 || fo === -5 || fo === -6 || (fo === -1 && S.turn[fy*P.cols + fx])) best = {o:fo, cx:fx, cy:fy}; }
       }
       return best;
     }
@@ -10717,6 +10970,13 @@ window.SyrupLogic = (function(){
         return;
       }
       if(o === -4 || o === -5){ S.coneShake[cy*P.cols + cx] = .3; C.sfx.bump(); api.toast(C.t(o === -4 ? 'bsIceTap' : 'bsBarTap')); return; }
+      if(o === -6){
+        S.coneShake[cy*P.cols + cx] = .3; C.sfx.bump();
+        var gt = S.gates.filter(function(q){ return q.x === cx && q.y === cy; })[0], gl = gt ? Math.max(1, gt.k - S.goneN) : 1;
+        api.toast(C.t(gl > 1 ? 'bsGateTap2' : 'bsGateTap').replace('{n}', gl));
+        return;
+      }
+      if(o === -1 && S.turn[cy*P.cols + cx]){ S.turnSpin = 0.8; C.sfx.tap(); api.toast(C.t('bsTurnTap')); return; }
       if(o < 0) return;
       var v = S.vehicles[o];
       if(!v || v.state !== 'lot') return;
@@ -10784,7 +11044,7 @@ window.SyrupLogic = (function(){
     inst.tapSlop = 70;                                // pushing a vehicle with a swipe works like a tap
     inst.layout = layout; inst.paintStatic = paintStatic; inst.update = update; inst.draw = draw;
     inst.down = down; inst.booster = booster; inst.boosterState = boosterState; inst.hud = hud;
-    inst.draw = function(c){ draw(c); drawBadges(c); };
+    inst.draw = function(c){ draw(c); drawBadges(c); drawHurry(c); };
     inst.continueAfterLoss = openExtraStop;
     inst.dispose = function(){ if(lot3d){ lot3d.dispose(); lot3d = null; } };
     inst.__is3d = function(){ return !!use3d(); };
@@ -17882,6 +18142,21 @@ window.SyrupLogic = (function(){
     });
     var G = null;
     var inst = {status:'play', result:null, lose:null, tip:null, boosters:['hint'], subtitle:null, showHud:true};
+    /* (v142) the city above: blocks no line can pass (a park, the old town, water), bridges crossed straight, a work site
+       closed until enough lines are finished, and transfers where two different lines must meet */
+    var BL = level.block || {}, BR = level.bridges || {}, WK = level.work || null, TR = level.transfers || [];
+    S.workOpen = !WK; S.workT = -1; S.workNag = 0; S.trPulse = 0;
+    ['mt_park', 'mt_oldtown', 'mt_river', 'mt_bridge', 'mt_work', 'mt_transfer'].forEach(function(nm){ C.uiImg(nm); });
+    (function(){ var said = false;
+      [['block', Object.keys(BL).length, 'newMtBlock'], ['bridge', Object.keys(BR).length, 'newMtBridge'], ['work', !!WK, 'newMtWork'], ['transfer', TR.length, 'newMtTransfer']].forEach(function(q){ if(!said && q[1]) said = C.newTip(inst, api, 'mt_' + q[0], q[2]); });
+    })();
+    function doneCount(){ var nd = 0; for(var dk in S.done) if(S.done[dk]) nd++; return nd; }
+    function workCheck(){
+      if(!WK || S.workOpen || doneCount() < WK.after) return;
+      S.workOpen = true; S.workT = 0; var wq = cxy(WK.cell); burst(wq.x, wq.y, '#f5b07c', 14);
+      api.toast(C.t('metroWorkOpen')); C.sfx.clear(); C.haptic(20);
+    }
+    function shut(cell){ return !!BL[cell] || (WK && !S.workOpen && cell === WK.cell); }
 
     /* ---------- geometry ---------- */
     function layout(g){
@@ -17946,15 +18221,22 @@ window.SyrupLogic = (function(){
     }
     function blocked(cell){
       var o = ownerOf(cell), t = termAt[cell];
-      return (o >= 0 && o !== S.active) || (t != null && t !== S.active);
+      return shut(cell) || (o >= 0 && o !== S.active) || (t != null && t !== S.active);
     }
     /* Step the active line into one neighbouring square. False if it cannot. */
     function enter(cell){
       var c = S.active, p = S.paths[c], last = p[p.length - 1];
       if(!ML.adjacent(last, cell, W)) return false;
+      if(shut(cell)){
+        if(WK && cell === WK.cell && S.time - S.workNag > 2.5){ S.workNag = S.time; api.toast(C.t(WK.after > 1 ? 'metroWorkShut2' : 'metroWorkShut').replace('{n}', WK.after)); C.sfx.bump(); }
+        return false;
+      }
       var back = p.indexOf(cell);
       if(back >= 0){ p.length = back + 1; S.done[c] = false; S.changed = true; return true; }
       if(S.done[c]) return false;
+      var flat = Math.abs(cell - last) === 1;
+      if(BR[cell] && (BR[cell] === 'h') !== flat) return false;
+      if(BR[last] && (BR[last] === 'h') !== flat) return false;
       var t = termAt[cell];
       if(t != null && t !== c) return false;                       // another line's terminus
       var o = ownerOf(cell);
@@ -17976,6 +18258,7 @@ window.SyrupLogic = (function(){
         S.trains[c] = {s:0, dir:1};
         C.sfx.park(); C.haptic([14, 26, 18]);
         if(S.tut){ S.tut = 0; }
+        workCheck();
       }
       return true;
     }
@@ -17993,11 +18276,11 @@ window.SyrupLogic = (function(){
         return;
       }
       if(r.connected === K && !S.over){
-        if(r.covered < N){
+        if(r.covered < r.cells){
           // which line borders the most empty squares: that one can wind through them
           var score = {}, bestC = -1;
           for(var q = 0; q < N; q++){
-            if(ownerOf(q) >= 0) continue;
+            if(ownerOf(q) >= 0 || BL[q]) continue;
             var qx = q % W, qy = (q - qx)/W;
             [qx ? q - 1 : -1, qx < W - 1 ? q + 1 : -1, qy ? q - W : -1, qy < W - 1 ? q + W : -1].forEach(function(nb){
               if(nb < 0) return; var o = ownerOf(nb); if(o >= 0) score[o] = (score[o] || 0) + 1;
@@ -18008,6 +18291,7 @@ window.SyrupLogic = (function(){
           api.toast(bestC >= 0 ? C.t('metroFillLine').replace('{n}', COLS[bestC].num) : C.t('metroFill'));
         }
         else if(!r.served){ S.stopPulse = 2.2; if(S.nag++ < 2) api.toast(C.t('metroStops')); }
+        else if(!r.transfer){ S.trPulse = 2.4; api.toast(C.t('metroTransfer')); }
       }
     }
 
@@ -18074,8 +18358,56 @@ window.SyrupLogic = (function(){
       cells.forEach(function(cell, i){ var p = cxy(cell); i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y); });
       c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke();
     }
+    function tile(c, nm, cell, turn, k){
+      var im = C.uiImg(nm), q = cxy(cell), s = (G.cell - 3)*(k == null ? 1 : k);
+      if(!im || !im.complete || !im.naturalWidth) return;
+      c.save(); c.translate(q.x, q.y); if(turn) c.rotate(Math.PI/2); c.drawImage(im, -s/2, -s/2, s, s); c.restore();
+    }
+    function drawGround(c){
+      var k;
+      for(k in BL) tile(c, 'mt_' + (BL[k] === 'old' ? 'oldtown' : BL[k]), +k, false);
+      for(k in BR) tile(c, 'mt_bridge', +k, BR[k] === 'v');
+      if(WK && (!S.workOpen || (S.workT >= 0 && S.workT < 0.45))){
+        var wu = S.workOpen ? S.workT/0.45 : 0, wq = cxy(WK.cell);
+        c.globalAlpha = 1 - wu; tile(c, 'mt_work', WK.cell, false, 1 + wu*0.25); c.globalAlpha = 1;
+        if(!S.workOpen){
+          var left = Math.max(1, WK.after - doneCount()), br = Math.max(9, G.cell*0.19), bx = wq.x + G.cell*0.27, by = wq.y - G.cell*0.27;
+          c.fillStyle = '#fff6ea'; c.beginPath(); c.arc(bx, by, br, 0, Math.PI*2); c.fill();
+          c.strokeStyle = '#c47c45'; c.lineWidth = 2; c.stroke();
+          c.fillStyle = '#7a4a21'; c.font = '700 ' + Math.round(br*1.25) + 'px "Fredoka", "Poppins Text", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(left), bx, by + 1);
+        }
+      }
+    }
+    /* a transfer: a frame around its two squares (under the lines), and the two-ring badge on the edge they share (over them) */
+    function trState(t){ var oa = ownerOf(t[0]), ob = ownerOf(t[1]); return oa >= 0 && ob >= 0 ? (oa === ob ? -1 : 1) : (oa >= 0 && oa === ob ? -1 : 0); }
+    function drawTransferFrames(c){
+      TR.forEach(function(t){
+        var a = cxy(t[0]), b = cxy(t[1]), cs = G.cell, st = trState(t), bad = st < 0 || (S.trPulse > 0 && st <= 0);
+        var x0 = Math.min(a.x, b.x) - cs/2 + 3, y0 = Math.min(a.y, b.y) - cs/2 + 3, w = Math.abs(a.x - b.x) + cs - 6, h = Math.abs(a.y - b.y) + cs - 6;
+        c.save();
+        c.fillStyle = st > 0 ? 'rgba(84,170,110,.13)' : 'rgba(58,70,96,.08)'; C.rrect(c, x0, y0, w, h, cs*0.3); c.fill();
+        c.lineWidth = 2.5; c.setLineDash([7, 5]);
+        c.strokeStyle = bad ? 'rgba(224,59,48,' + (0.5 + 0.4*Math.sin(S.time*9)) + ')' : st > 0 ? 'rgba(60,150,90,.75)' : 'rgba(58,70,96,.5)';
+        C.rrect(c, x0, y0, w, h, cs*0.3); c.stroke();
+        c.restore();
+      });
+    }
+    function drawTransfers(c){
+      var im = C.uiImg('mt_transfer');
+      TR.forEach(function(t, ti){
+        var a = cxy(t[0]), b = cxy(t[1]), x = (a.x + b.x)/2, y = (a.y + b.y)/2, st = trState(t);
+        var s = Math.max(22, G.cell*0.56)*(1 + (C.save.calm ? 0 : 0.04*Math.sin(S.time*2.6 + ti)));
+        c.save();
+        c.shadowColor = 'rgba(30,40,60,.4)'; c.shadowBlur = 5; c.shadowOffsetY = 2;
+        c.fillStyle = st > 0 ? '#3c965a' : st < 0 ? '#d8483c' : '#3a4660'; c.beginPath(); c.arc(x, y, s*0.55, 0, Math.PI*2); c.fill();
+        c.restore();
+        if(im && im.complete && im.naturalWidth) c.drawImage(im, x - s/2, y - s/2, s, s);
+      });
+    }
     function draw(c){
       var cs = G.cell, i;
+      drawGround(c);
+      drawTransferFrames(c);
       // squares a line covers get a soft tint of its colour
       level.lines.forEach(function(L){
         var p = S.paths[L.c], col = COLS[L.c];
@@ -18087,7 +18419,7 @@ window.SyrupLogic = (function(){
       if(S.emptyPulse > 0){
         var pul = (Math.sin(S.time*9) + 1)/2*Math.min(1, S.emptyPulse);
         for(i = 0; i < N; i++){
-          if(ownerOf(i) >= 0) continue;
+          if(ownerOf(i) >= 0 || BL[i]) continue;
           var e = cxy(i);
           c.strokeStyle = 'rgba(224,59,48,' + (0.35 + 0.5*pul) + ')'; c.lineWidth = 3;
           C.rrect(c, e.x - cs/2 + 4, e.y - cs/2 + 4, cs - 8, cs - 8, 6); c.stroke();
@@ -18179,6 +18511,7 @@ window.SyrupLogic = (function(){
         c.fillStyle = p2.c; c.beginPath(); c.arc(p2.x, p2.y, 3, 0, Math.PI*2); c.fill();
       });
       c.globalAlpha = 1;
+      drawTransfers(c);
       drawHud(c);
     }
     function drawHud(c){
@@ -18211,6 +18544,8 @@ window.SyrupLogic = (function(){
       for(var gi = S.ghosts.length - 1; gi >= 0; gi--){ S.ghosts[gi].t += dt; if(S.ghosts[gi].t > 1.3) S.ghosts.splice(gi, 1); }
       if(S.emptyPulse > 0) S.emptyPulse -= dt;
       if(S.stopPulse > 0) S.stopPulse -= dt;
+      if(S.trPulse > 0) S.trPulse -= dt;
+      if(S.workT >= 0 && S.workT < 1) S.workT += dt;
       for(var i = S.pops.length - 1; i >= 0; i--){ S.pops[i].t += dt; if(S.pops[i].t > 0.45) S.pops.splice(i, 1); }
       for(var j = S.parts.length - 1; j >= 0; j--){
         var p = S.parts[j]; p.life += dt;
@@ -18255,6 +18590,7 @@ window.SyrupLogic = (function(){
       var L = null;
       level.lines.forEach(function(cand){
         if(same(S.paths[cand.c], cand.path)) return;
+        if(WK && !S.workOpen && cand.c === WK.line && level.lines.length > 1) return;
         if(!L || ML.turns(cand.path, W) > ML.turns(L.path, W) ||
            (ML.turns(cand.path, W) === ML.turns(L.path, W) && cand.path.length > L.path.length)) L = cand;
       });
@@ -18271,7 +18607,7 @@ window.SyrupLogic = (function(){
           q.length = Math.max(0, at); S.done[o] = false;
         }
       });
-      S.paths[L.c] = L.path.slice(); S.done[L.c] = true; S.trains[L.c] = {s:0, dir:1};
+      S.paths[L.c] = L.path.slice(); S.done[L.c] = true; S.trains[L.c] = {s:0, dir:1}; workCheck();
       S.hints++; S.pops.push({cell:L.a, t:0}); S.pops.push({cell:L.b, t:0});
       C.sfx.park(); evaluate(); api.refresh();
       return true;
@@ -18312,6 +18648,7 @@ window.SyrupLogic = (function(){
       level.lines.forEach(function(cand){ if(!S.done[cand.c]) allDone = false; });
       level.lines.forEach(function(cand){
         if(same2(S.paths[cand.c], cand.path)) return;
+        if(WK && !S.workOpen && cand.c === WK.line) return;
         if(!L) { L = cand; return; }
         if(S.tut === 1 ? cand.path.length < L.path.length
                        : ML.turns(cand.path, W) > ML.turns(L.path, W)) L = cand;
@@ -26709,7 +27046,7 @@ window.RestoreStory = {
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 141;
+  var APP_VERSION = 142;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
