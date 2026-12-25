@@ -1,7 +1,7 @@
 {
- "version": 140,
+ "version": 141,
  "api": 1,
- "built": "2026-12-25T03:55:04.482Z",
+ "built": "2026-12-25T04:21:41.928Z",
  "files": {
   "assets/app/icon-180.png": {
    "sha": "f6a827ef984846211779d3b11b05749a52f2718bdef8fedd8ba50cf3f2464e55",
@@ -5519,10 +5519,6 @@
    "sha": "b9c3746df76d798b8800bc5916786f117990f184e39746e055c96f5a35b020f8",
    "size": 12716
   },
-  "assets/ui/st_lanterns.webp": {
-   "sha": "224f0a5d7f2b90f38ce48246290ab49a4b3165406485f2c68217fa0cd0e18fba",
-   "size": 14414
-  },
   "assets/ui/st_pennants.webp": {
    "sha": "0b97d95cf0b5fd98a1efa7b6aff8862f03b06ae360cb85affb680e9d71bce04c",
    "size": 8880
@@ -6036,8 +6032,8 @@
    "size": 52548
   },
   "index.html": {
-   "sha": "940797a5968329b58c889ce8be8ac5a2b5edf2dd272568b0c6bdd236c179a4f7",
-   "size": 2233831
+   "sha": "71e43dbf5433118d696dd1fb2c2b4d667860270b83f20c3c67d17318949271a0",
+   "size": 2234287
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",

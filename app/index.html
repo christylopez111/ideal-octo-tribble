@@ -26709,7 +26709,7 @@ window.RestoreStory = {
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 140;
+  var APP_VERSION = 141;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -30339,25 +30339,26 @@ window.RestoreStory = {
     var palEl = document.createElement('div'), palNow = null; palEl.className = 'hm-pal'; palEl.style.display = 'none'; tc.parentNode.insertBefore(palEl, tc);      // (v120) the player's friend walks in behind Ti-Cône and stands at his side
     var nt = box.querySelector('.hm-nt'), nc = box.querySelector('.hm-nc'), still = new Image(), nightT = 99, nkNow = -1, vr = null;
     /* (v139) The street dresses up as the landmarks are repaired (Don's twelve clay objects, 24 December): a flower box after the
-       first repair, then pennants, a bench, lanterns, a sleeping cat... 22 in all, the last two strung right across the street
-       when everything is restored. Places are in the film's own 720 x 1280: [repairs needed, picture, middle x, y, width,
+       first repair, then pennants, a bench, a sleeping cat... 19 in all, the last one strung right across the street when
+       nearly everything is restored. (v141) The three strings of lanterns are gone: Don, 24 December, after two tries at
+       making them sit well, "That string and lantern is still bad remove it please". Places are in the film's own 720 x 1280: [repairs needed, picture, middle x, y, width,
        'b' = y is its foot / 't' = y is its top, 1 = it is a light, how it moves]. Nothing is strung in front of the two trees.
        A light is drawn with the street (so the evening darkens it like everything else) and, in the evening only, twice more
        above the evening tint: once faint, once blurred, so it glows from inside without a hard bright edge. Don (24 December,
        on the first version, which showed the lights at full daylight brightness with a white edge): "this lights you added are bad". */
     var STREET = [[1, 'flowerbox_red', 67, 676, 34, 'b', 0, 'leaf'], [3, 'pennants', 303, 688, 96, 't', 0, 'sway'], [5, 'bench', 476, 886, 58, 'b', 0, ''],
-      [7, 'lanterns', 642, 776, 100, 't', 1, 'sway'], [10, 'cat', 468, 868, 26, 'b', 0, 'breath'], [13, 'basket', 586, 768, 30, 't', 0, 'swing'],
+      [10, 'cat', 468, 868, 26, 'b', 0, 'breath'], [13, 'basket', 586, 768, 30, 't', 0, 'swing'],
       [16, 'tree', 704, 872, 30, 'b', 0, 'leaf'], [20, 'bike', 112, 888, 64, 'b', 0, ''], [24, 'lamp', 52, 746, 13, 't', 1, ''],
       [28, 'birdhouse', 492, 776, 20, 't', 0, 'swing'], [33, 'flowerbox_yellow', 573, 708, 32, 'b', 0, 'leaf'], [38, 'wateringcan', 634, 873, 28, 'b', 0, ''],
       [44, 'flowerbox_yellow', 402, 676, 34, 'b', 0, 'leaf'], [50, 'basket', 288, 722, 26, 't', 0, 'swing'], [56, 'flowerbox_red', 573, 613, 32, 'b', 0, 'leaf'],
-      [63, 'lanterns', 651, 724, 78, 't', 1, 'sway'], [70, 'pennants', 651, 632, 80, 't', 0, 'sway'], [77, 'tree', 548, 872, 28, 'b', 0, 'leaf'],
-      [85, 'birdhouse', 176, 770, 19, 't', 0, 'swing'], [93, 'lamp', 372, 640, 13, 't', 1, ''], [101, 'pennants', 310, 604, 250, 't', 0, 'sway'],
-      [110, 'lanterns', 420, 548, 210, 't', 1, 'sway']];
+      [70, 'pennants', 651, 632, 80, 't', 0, 'sway'], [77, 'tree', 548, 872, 28, 'b', 0, 'leaf'],
+      [85, 'birdhouse', 176, 770, 19, 't', 0, 'swing'], [93, 'lamp', 372, 640, 13, 't', 1, ''], [101, 'pennants', 310, 604, 250, 't', 0, 'sway']];
     var stEl = box.querySelectorAll('.hm-st'), stShown = -1;
     function dressStreet(){
       var done = window.__streetAll ? 999 : window.Restore && window.Restore.steps ? window.Restore.steps() : 0, n = 0, html = ['', ''], seen = +C.save.stN || 0;
       STREET.forEach(function(q){ if(q[0] <= done) n++; });
       if(n === stShown) return; stShown = n;
+      if(seen > n){ seen = n; C.save.stN = n; }
       STREET.forEach(function(q, i){
         if(q[0] > done) return;
         var fresh = i >= seen && !reduceMotion && !C.save.calm && !window.__streetAll;
@@ -30431,7 +30432,10 @@ window.RestoreStory = {
       if(!still.complete || !still.naturalWidth) return;
       var sk = still.naturalWidth/720;
       HOME_WINS.forEach(function(w, i){
-        var ep = Math.floor((tt + i*9.1)/37), on = i % 5 === 3 ? nhash(i, ep) < 0.5 : nhash(i, ep) < 0.85;          // most rooms stay lit; a few come and go
+        // most rooms stay lit; a few come and go. (v141) The three panes of the yellow house's bay window are one room, and so are the
+        // café's door and window: they now switch on and off together. Before, each pane had its own switch, which left the middle
+        // pane of the bay dark between two lit ones (Don, 24 December: "why is the middle one dim compared to others?").
+        var rm = i === 8 || i === 9 ? 7 : i === 16 ? 15 : i, ep = Math.floor((tt + rm*9.1)/37), on = rm % 5 === 3 ? nhash(rm, ep) < 0.5 : nhash(rm, ep) < 0.85;
         if(!on) return;
         c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
         c.drawImage(still, w[0]*sk, w[1]*sk, w[2]*sk, w[3]*sk, w[0], w[1], w[2], w[3]);                        // the window's own glass
