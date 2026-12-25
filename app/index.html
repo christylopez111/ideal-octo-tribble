@@ -554,6 +554,10 @@ html.calm #overlay .card .lrow, html.calm #overlay .card .row{ animation:none; }
 @keyframes rsBlink{ 0%, 93.6%{ opacity:0; } 94%, 97%{ opacity:1; } 97.4%, 100%{ opacity:0; } }
 .rs-say.m-w .rs-face::after, .rs-say.m-h .rs-face::after, .rs-say.cone .rs-face::after{ display:none; }
 /* (v139) the home street dresses up as landmarks are repaired: Don's twelve clay objects, pinned to the street film */
+/* (v139) Larger text: the reading parts of cards, stories, goals, menus, tips and messages, a seventh bigger */
+html.bigtext #overlay p, html.bigtext #overlay h2, html.bigtext #overlay h3, html.bigtext #overlay li, html.bigtext #overlay .mt, html.bigtext #overlay .rl,
+html.bigtext #tip, html.bigtext #toast, html.bigtext .tl-cap{ zoom:1.14; }
+html.bigtext #overlay p p, html.bigtext #overlay li p, html.bigtext #overlay .rl p{ zoom:1; }
 .hm-st{ position:absolute; pointer-events:none; }
 .hm-so{ position:absolute; height:auto; }
 .hm-so.a-sway{ transform-origin:50% 0; animation:stSway 3.8s ease-in-out infinite alternate; }
@@ -566,7 +570,10 @@ html.calm #overlay .card .lrow, html.calm #overlay .card .row{ animation:none; }
 @keyframes stBreath{ from{ transform:scaleY(1); } to{ transform:scaleY(1.045); } }
 .hm-so.new{ animation:stPop .7s cubic-bezier(.3,1.6,.5,1) both; }
 @keyframes stPop{ 0%{ opacity:0; transform:scale(.2); } 60%{ opacity:1; } 100%{ opacity:1; transform:none; } }
-.isvid.night .hm-st2 .hm-so{ filter:drop-shadow(0 0 5px rgba(255,214,130,.8)); }
+.hm-st2{ opacity:0; transition:opacity 1.2s; }
+.isvid.night .hm-st2{ opacity:1; }
+.hm-st2 .hm-so.g1{ opacity:.5; }
+.hm-st2 .hm-so.g2{ opacity:.55; filter:blur(4px) saturate(1.25); mix-blend-mode:screen; }
 .ms .mt small{ display:block; font:600 11px "Poppins Text",sans-serif; opacity:.82; margin-bottom:1px; letter-spacing:.1px; }
 @media (max-height:700px){ .ms.has-f{ padding:6px 10px; gap:3px 10px; } .ms .mf{ width:34px; height:40px; } .ms .mt small{ font-size:10px; } }
 .ms .mp{ font:900 12px "Poppins Text",sans-serif; color:#ffe7c2; text-align:right; }
@@ -4315,6 +4322,7 @@ window.Core = (function(){
       tutAgain:'Show tutorials again', tutAgainSub:'Each game explains itself again next time', tutAgainDone:'Done! The tutorials will show again.',
       gfxSub:'Auto picks the best look for this device',
       battery:'Battery saver', batterySub:'30 frames a second: cooler phone, longer battery',
+      relaxRow:'Relaxed play', relaxSub:'No clock in Spot the change. A wrong tap still costs a little time.', bigRow:'Larger text', bigSub:'Bigger words on cards, stories, goals and menus',
       calm:'Reduce motion', calmSub:'No confetti, bouncing or moving home screen',
       palRow:'Friend in the corner', palSub:'Your friend watches some levels and cheers you on',
       symbolsSub:'Adds a shape to every colour, for colour blindness',
@@ -4492,6 +4500,7 @@ window.Core = (function(){
       tutAgain:'Revoir les tutoriels', tutAgainSub:'Chaque jeu se réexplique la prochaine fois', tutAgainDone:'C’est fait! Les tutoriels vont réapparaître.',
       gfxSub:'Auto choisit le meilleur rendu pour cet appareil',
       battery:'Économie de batterie', batterySub:'30 images par seconde : téléphone plus frais, batterie plus longue',
+      relaxRow:'Jeu détendu', relaxSub:'Pas de chrono dans Trouve le changement. Une erreur coûte encore un peu de temps.', bigRow:'Texte plus grand', bigSub:'Des mots plus gros sur les cartes, les histoires, les objectifs et les menus',
       calm:'Moins de mouvement', calmSub:'Sans confettis, rebonds ni écran d’accueil animé',
       palRow:'Ami dans le coin', palSub:'Ton ami regarde certains niveaux et t’encourage',
       symbolsSub:'Ajoute une forme à chaque couleur, pour les daltoniens',
@@ -12804,7 +12813,7 @@ window.SyrupLogic = (function(){
       if(S.nFound >= level.edits.length) win();
     }
     function miss(x, y){
-      S.left = Math.max(0, S.left - PENALTY); S.shakeT = 0.3;
+      S.left = Math.max(C.save.relax ? 1 : 0, S.left - PENALTY); S.shakeT = 0.3;
       S.misses.push({x:x, y:y, t:0});
       S.floats.push({x:x, y:y - 14, t:0, txt:'−' + PENALTY + 's', col:'#e03b30'});
       C.sfx.bump(); C.haptic(24);
@@ -12845,7 +12854,7 @@ window.SyrupLogic = (function(){
       if(stale() && allIn() && api.repaint) api.repaint();
       var covered = !!(api.placeUp && api.placeUp());   // the clock waits while the place banner covers the photos (v75)
       if(!S.over && S.time > INTRO && !covered){
-        S.left -= dt;
+        if(!C.save.relax) S.left -= dt;
         if(S.left < 6 && Math.ceil(S.left) !== S.tick){ S.tick = Math.ceil(S.left); if(S.left > 0) C.sfx.tap(); }
         if(S.left <= 0) timeUp();
       }
@@ -13033,7 +13042,7 @@ window.SyrupLogic = (function(){
       c.font = '400 ' + (urgent ? 20 : 18) + 'px "Fredoka", "Poppins Text", sans-serif';
       c.textAlign = 'right'; c.textBaseline = 'middle';
       c.fillStyle = urgent && Math.floor(S.time*4) % 2 ? '#e03b30' : '#3a4659';
-      c.fillText(secs + 's', bx - 8, by + 1);
+      c.fillText(C.save.relax ? '∞' : secs + 's', bx - 8, by + 1);
     }
 
     inst.layout = layout; inst.paintStatic = paintStatic; inst.update = update; inst.draw = draw;
@@ -26700,7 +26709,7 @@ window.RestoreStory = {
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 139;
+  var APP_VERSION = 140;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -30332,15 +30341,18 @@ window.RestoreStory = {
     /* (v139) The street dresses up as the landmarks are repaired (Don's twelve clay objects, 24 December): a flower box after the
        first repair, then pennants, a bench, lanterns, a sleeping cat... 22 in all, the last two strung right across the street
        when everything is restored. Places are in the film's own 720 x 1280: [repairs needed, picture, middle x, y, width,
-       'b' = y is its foot / 't' = y is its top, 1 = above the evening tint (it glows at night), how it moves]. */
+       'b' = y is its foot / 't' = y is its top, 1 = it is a light, how it moves]. Nothing is strung in front of the two trees.
+       A light is drawn with the street (so the evening darkens it like everything else) and, in the evening only, twice more
+       above the evening tint: once faint, once blurred, so it glows from inside without a hard bright edge. Don (24 December,
+       on the first version, which showed the lights at full daylight brightness with a white edge): "this lights you added are bad". */
     var STREET = [[1, 'flowerbox_red', 67, 676, 34, 'b', 0, 'leaf'], [3, 'pennants', 303, 688, 96, 't', 0, 'sway'], [5, 'bench', 476, 886, 58, 'b', 0, ''],
-      [7, 'lanterns', 476, 690, 104, 't', 1, 'sway'], [10, 'cat', 468, 868, 26, 'b', 0, 'breath'], [13, 'basket', 586, 768, 30, 't', 0, 'swing'],
-      [16, 'tree', 704, 872, 30, 'b', 0, 'leaf'], [20, 'bike', 112, 888, 64, 'b', 0, ''], [24, 'lamp', 99, 742, 14, 't', 1, ''],
+      [7, 'lanterns', 642, 776, 100, 't', 1, 'sway'], [10, 'cat', 468, 868, 26, 'b', 0, 'breath'], [13, 'basket', 586, 768, 30, 't', 0, 'swing'],
+      [16, 'tree', 704, 872, 30, 'b', 0, 'leaf'], [20, 'bike', 112, 888, 64, 'b', 0, ''], [24, 'lamp', 52, 746, 13, 't', 1, ''],
       [28, 'birdhouse', 492, 776, 20, 't', 0, 'swing'], [33, 'flowerbox_yellow', 573, 708, 32, 'b', 0, 'leaf'], [38, 'wateringcan', 634, 873, 28, 'b', 0, ''],
       [44, 'flowerbox_yellow', 402, 676, 34, 'b', 0, 'leaf'], [50, 'basket', 288, 722, 26, 't', 0, 'swing'], [56, 'flowerbox_red', 573, 613, 32, 'b', 0, 'leaf'],
-      [63, 'lanterns', 133, 690, 88, 't', 1, 'sway'], [70, 'pennants', 640, 772, 112, 't', 0, 'sway'], [77, 'tree', 548, 872, 28, 'b', 0, 'leaf'],
-      [85, 'birdhouse', 176, 770, 19, 't', 0, 'swing'], [93, 'lamp', 549, 752, 13, 't', 1, ''], [101, 'pennants', 338, 648, 380, 't', 0, 'sway'],
-      [110, 'lanterns', 356, 580, 320, 't', 1, 'sway']];
+      [63, 'lanterns', 651, 724, 78, 't', 1, 'sway'], [70, 'pennants', 651, 632, 80, 't', 0, 'sway'], [77, 'tree', 548, 872, 28, 'b', 0, 'leaf'],
+      [85, 'birdhouse', 176, 770, 19, 't', 0, 'swing'], [93, 'lamp', 372, 640, 13, 't', 1, ''], [101, 'pennants', 310, 604, 250, 't', 0, 'sway'],
+      [110, 'lanterns', 420, 548, 210, 't', 1, 'sway']];
     var stEl = box.querySelectorAll('.hm-st'), stShown = -1;
     function dressStreet(){
       var done = window.__streetAll ? 999 : window.Restore && window.Restore.steps ? window.Restore.steps() : 0, n = 0, html = ['', ''], seen = +C.save.stN || 0;
@@ -30349,8 +30361,11 @@ window.RestoreStory = {
       STREET.forEach(function(q, i){
         if(q[0] > done) return;
         var fresh = i >= seen && !reduceMotion && !C.save.calm && !window.__streetAll;
-        html[q[6]] += '<img alt="" class="hm-so' + (fresh ? ' new' : q[7] ? ' a-' + q[7] : '') + '" src="assets/ui/st_' + q[1] + '.webp" style="left:' + ((q[2] - q[4]/2)/7.2).toFixed(2) + '%;width:' + (q[4]/7.2).toFixed(2) + '%;' +
+        var one = '" src="assets/ui/st_' + q[1] + '.webp" style="left:' + ((q[2] - q[4]/2)/7.2).toFixed(2) + '%;width:' + (q[4]/7.2).toFixed(2) + '%;' +
           (q[5] === 'b' ? 'bottom:' + ((1280 - q[3])/12.8).toFixed(2) : 'top:' + (q[3]/12.8).toFixed(2)) + '%;animation-delay:' + (fresh ? 0.5 + (i - seen)*0.25 : -(i*0.37 % 3)).toFixed(2) + 's">';
+        var cls = fresh ? ' new' : q[7] ? ' a-' + q[7] : '';
+        html[0] += '<img alt="" class="hm-so' + cls + one;
+        if(q[6]) html[1] += '<img alt="" class="hm-so g1' + cls + one + '<img alt="" class="hm-so g2' + cls + one;
       });
       stEl[0].innerHTML = html[0]; stEl[1].innerHTML = html[1];
       if(n > seen && !window.__streetAll){ C.save.stN = n; C.persist(); if(!reduceMotion && !C.save.calm && C.sfx.star) setTimeout(function(){ if(!gone) C.sfx.star(1); }, 650); }
@@ -31010,6 +31025,7 @@ window.RestoreStory = {
     } else if(tab === 'game'){
       h = choiceRow(T('lang'), T('langSub'), langSeg()) +
         togRow('hints', T('hints'), T('hintsSub')) +
+        togRow('relax', T('relaxRow'), T('relaxSub')) +
         togRow('stats', T('statsRow'), T('statsSub')) +
         (RM ? '<div class="row tog">' + rowText(T('remindRow'), C.save.remind === 1 && !remindAllowed() ? T('remindBlocked') : T('remindSub')) +
               '<button class="switch" role="switch" data-key="remind" aria-checked="' + (C.save.remind === 1) + '" aria-label="' + T('remindRow') + '"></button></div>' : '') +
@@ -31019,6 +31035,7 @@ window.RestoreStory = {
       h = choiceRow(T('gfxLbl'), T('gfxSub'), gfxSeg()) +
         togRow('battery', T('battery'), T('batterySub')) +
         togRow('calm', T('calm'), T('calmSub')) +
+        togRow('bigText', T('bigRow'), T('bigSub')) +
         togRow('pal', T('palRow'), T('palSub')) +
         togRow('symbols', T('symbols'), T('symbolsSub'));
     } else if(sub === 'howto'){
@@ -31115,6 +31132,7 @@ window.RestoreStory = {
         b.setAttribute('aria-checked', String(C.save[key]));
         if(key === 'haptics') C.haptic(20);
         if(key === 'calm') applyCalm();
+        if(key === 'bigText') applyBig();
         if(key === 'symbols'){ bgDirty = true; }
         C.sfx.tap();
       };
@@ -31323,6 +31341,10 @@ window.RestoreStory = {
     if(homeArt && homeArt.film){ if(reduceMotion) homeArt.pause(); else if(homeEl && !homeEl.hidden) homeArt.resume(); }   // calm: the street holds still
   }
   applyCalm();
+  /* (v139) Larger text, for young and older eyes: the words on cards, stories, goals, menus, tips and messages grow by about a
+     seventh. Words drawn inside the map and the games do not change with this switch. */
+  function applyBig(){ document.documentElement.classList.toggle('bigtext', !!C.save.bigText); }
+  applyBig();
   // sound may only start from a tap: every tap anywhere gives it the chance
   ['pointerdown', 'touchend', 'click'].forEach(function(ev){ document.addEventListener(ev, function(){ C.ensureAudio(); }, true); });
   // inside the app the phone lets sound play without a tap: the music starts as the game opens
@@ -31842,7 +31864,7 @@ window.RestoreStory = {
 
   /* test hook: lets an automated player drive the game without the UI */
   window.__detour = {
-    calm:function(on){ C.save.calm = !!on; applyCalm(); },
+    calm:function(on){ C.save.calm = !!on; applyCalm(); }, bigText:function(on){ C.save.bigText = !!on; applyBig(); },
     stops:function(){ return totalStops(); },
     dish:function(i){ if(window.DetourFilm) DetourFilm.postcard(i); },
     album:function(){ if(window.DetourFilm) DetourFilm.album(C.save.dishes); },
