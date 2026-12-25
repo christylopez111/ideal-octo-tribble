@@ -1,7 +1,7 @@
 {
- "version": 144,
+ "version": 145,
  "api": 1,
- "built": "2026-12-25T19:09:43.861Z",
+ "built": "2026-12-25T20:32:14.690Z",
  "files": {
   "assets/app/icon-180.png": {
    "sha": "f6a827ef984846211779d3b11b05749a52f2718bdef8fedd8ba50cf3f2464e55",
@@ -380,8 +380,8 @@
    "size": 201000
   },
   "assets/music/m_calm.ogg": {
-   "sha": "1bd2ea1fb3dd73352494a246c25453a007e268b8e78114d18afbee6ade3dceb0",
-   "size": 1105387
+   "sha": "e9bd3c48c1ee6c4be3f6abdfd29e74de7edc595a68f1a6fb9654999c70873599",
+   "size": 1242011
   },
   "assets/music/m_canal.ogg": {
    "sha": "1e142376d5bac01ed418a4082ff984cfd52030fea0496e6992c94309bb353d34",
@@ -392,8 +392,8 @@
    "size": 1000091
   },
   "assets/music/m_home.ogg": {
-   "sha": "59d8802af576e278555ab592b304c81d1967f7db9382728fbc403353010b0b64",
-   "size": 1039166
+   "sha": "9bbef220213471ea12903962edf11a6e1ad55028a78f297ceb20bbb0f1cad558",
+   "size": 614954
   },
   "assets/music/m_jigsaw.ogg": {
    "sha": "984f32534fff230df4b98e820bb7ebe0052d9cf2ab2695f72ef5527b252c9cf1",
@@ -6220,8 +6220,8 @@
    "size": 52548
   },
   "index.html": {
-   "sha": "d2bb93f59850a59281e4c8ca5ae77db3282bfbfe0289652036da66d75aa456cf",
-   "size": 2402614
+   "sha": "57f329c7b19d57b0cf4b6a3eda0ef4eae53eb7aa1c8e01407f85a620b1d61fd8",
+   "size": 2412564
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",

@@ -4186,7 +4186,7 @@ window.Core = (function(){
       play:'Start', continueBtn:'Continue', home:'Home', postcards:'postcards', stopsDone:'stops', next:'Next level', retry:'Try again', done:'Done',
       level:'Level', hard:'Hard level', left:'left', moves:'moves', best:'Best',
       gameBus:'Bus rush', gameSigns:'Sign poles', gameTraffic:'Downtown rush', gameFind:'Spot the change',
-      allStop:'All stop', credits:'Cone model and sounds: Kenney (kenney.nl), CC0. Fonts: Fredoka (Milena Brandão) and Poppins (Indian Type Foundry), SIL Open Font License', zoomBtn:'Loupe', seasonLbl:'Season', seasonAuto:'Auto', gfxLbl:'Graphics', gfxAuto:'Auto', gfxBest:'Best', gfxGood:'Good', gfxFast:'Fast', through:'through', crashTitle:'Crash!', crashSub:'Three crashes end the run. Brake earlier next time.',
+      allStop:'All stop', credits:'Cone model and sounds: Kenney (kenney.nl), CC0. Home and puzzle music: MintoDog (opengameart.org), CC0. Fonts: Fredoka (Milena Brandão) and Poppins (Indian Type Foundry), SIL Open Font License', zoomBtn:'Loupe', seasonLbl:'Season', seasonAuto:'Auto', gfxLbl:'Graphics', gfxAuto:'Auto', gfxBest:'Best', gfxGood:'Good', gfxFast:'Fast', through:'through', crashTitle:'Crash!', crashSub:'Three crashes end the run. Brake earlier next time.',
       tooLate:'Too late, it is already in the box', jxHonk:'Beep! It goes', stuckTraffic:'Traffic is waiting. Tap the car with the stop sign to let it go.', tutTraffic:'The lights are out! When a car flashes red, tap it to STOP it before it crashes. When it turns green, tap it again to let it GO.',
       pts:'pts', needPts:'Not enough points', needPtsSub:'You scored {s}. You need {n} to move on: keep them moving and avoid bumps.',
       tutFind:'The two photos are not quite the same. Tap each change, on either photo, before the clock runs out.', found:'found', missTitle:'Out of taps',
@@ -4220,7 +4220,7 @@ window.Core = (function(){
       pc1:'Place Ville Marie',
       pc1txt:'The beacon on top sweeps the sky every night, and every Montrealer has used it to find their way home.',
       gameMetro:'Métro lines', gamePlow:'Snowplow', wonMetro:'All lines running!', wonPlow:'Streets cleared!',
-      linesLbl:'lines', metroMap:'map', metroFill:'Every square of the map needs a line', metroStops:'Each line must serve its stations', metroTransfer:'At a transfer, two different lines must meet', metroWorkOpen:'The work site is finished: the square is open!', metroWorkShut:'Work site: finish a line first', metroWorkShut2:'Work site: finish {n} lines first',
+      linesLbl:'lines', metroMap:'map', metroFill:'Every square of the map needs a line', metroStops:'Each line must serve its stations', metroTransfer:'At a transfer, two different lines must meet', metroCount:'Line {n} must cover exactly {k} squares', metroNightOpen:'The night line is awake!', metroNightShut:'Night line: finish all the other lines first', metroWorkOpen:'The work site is finished: the square is open!', metroWorkShut:'Work site: finish a line first', metroWorkShut2:'Work site: finish {n} lines first',
       tutMetro:'Drag from a station to the other station of the same colour. Lines cannot cross, and they must fill the map.',
       tutPlow:'Swipe to drive the plow. It slides until something stops it. Clear every street!',
       plowCleared:'cleared', plowBest:'Best possible: {n} moves',
@@ -4364,7 +4364,7 @@ window.Core = (function(){
       play:'Jouer', continueBtn:'Continuer', home:'Accueil', postcards:'cartes', stopsDone:'arrêts', next:'Niveau suivant', retry:'Réessayer', done:'Terminé',
       level:'Niveau', hard:'Niveau difficile', left:'restants', moves:'coups', best:'Record',
       gameBus:'Rush des bus', gameSigns:'Poteaux de panneaux', gameTraffic:'Rush du centre-ville', gameFind:'Trouve le changement',
-      allStop:'Arrêt général', credits:'Modèle de cône et sons : Kenney (kenney.nl), CC0. Polices : Fredoka (Milena Brandão) et Poppins (Indian Type Foundry), licence SIL Open Font License', zoomBtn:'Loupe', seasonLbl:'Saison', seasonAuto:'Auto', gfxLbl:'Graphismes', gfxAuto:'Auto', gfxBest:'Max', gfxGood:'Bon', gfxFast:'Rapide', through:'passés', crashTitle:'Collision!', crashSub:'Trois collisions et c’est fini. Freine plus tôt.',
+      allStop:'Arrêt général', credits:'Modèle de cône et sons : Kenney (kenney.nl), CC0. Musique d’accueil et des casse-tête : MintoDog (opengameart.org), CC0. Polices : Fredoka (Milena Brandão) et Poppins (Indian Type Foundry), licence SIL Open Font License', zoomBtn:'Loupe', seasonLbl:'Saison', seasonAuto:'Auto', gfxLbl:'Graphismes', gfxAuto:'Auto', gfxBest:'Max', gfxGood:'Bon', gfxFast:'Rapide', through:'passés', crashTitle:'Collision!', crashSub:'Trois collisions et c’est fini. Freine plus tôt.',
       tooLate:'Trop tard, il est déjà engagé', jxHonk:'Tut! Elle repart', stuckTraffic:'La circulation attend. Touche l’auto avec le panneau d’arrêt pour la laisser passer.', tutTraffic:'Les feux sont en panne! Quand une auto clignote en rouge, touche-la pour l’ARRÊTER avant l’accident. Quand elle devient verte, touche-la encore pour la laisser PARTIR.',
       pts:'pts', needPts:'Pas assez de points', needPtsSub:'Tu as {s} points. Il en faut {n} pour avancer : garde le trafic en mouvement et évite les accrochages.',
       tutFind:'Les deux photos ne sont pas tout à fait pareilles. Touche chaque changement, sur l’une ou l’autre, avant la fin du temps.', found:'trouvées', missTitle:'Plus d’essais',
@@ -4398,7 +4398,7 @@ window.Core = (function(){
       pc1:'Place Ville Marie',
       pc1txt:'Son phare balaie le ciel chaque soir, et tous les Montréalais s’en sont déjà servis pour retrouver leur chemin.',
       gameMetro:'Lignes de métro', gamePlow:'Déneigement', wonMetro:'Toutes les lignes roulent!', wonPlow:'Rues déneigées!',
-      linesLbl:'lignes', metroMap:'carte', metroFill:'Chaque case de la carte doit avoir une ligne', metroStops:'Chaque ligne doit desservir ses stations', metroTransfer:'À une correspondance, deux lignes différentes doivent se rencontrer', metroWorkOpen:'Le chantier est terminé : la case est ouverte!', metroWorkShut:'Chantier : termine d’abord une ligne', metroWorkShut2:'Chantier : termine d’abord {n} lignes',
+      linesLbl:'lignes', metroMap:'carte', metroFill:'Chaque case de la carte doit avoir une ligne', metroStops:'Chaque ligne doit desservir ses stations', metroTransfer:'À une correspondance, deux lignes différentes doivent se rencontrer', metroCount:'La ligne {n} doit couvrir exactement {k} cases', metroNightOpen:'La ligne de nuit est réveillée!', metroNightShut:'Ligne de nuit : termine d’abord toutes les autres lignes', metroWorkOpen:'Le chantier est terminé : la case est ouverte!', metroWorkShut:'Chantier : termine d’abord une ligne', metroWorkShut2:'Chantier : termine d’abord {n} lignes',
       tutMetro:'Glisse d’une station à l’autre station de la même couleur. Les lignes ne se croisent pas et doivent remplir la carte.',
       tutPlow:'Glisse pour conduire la déneigeuse. Elle avance jusqu’à ce qu’un obstacle l’arrête. Déneige toutes les rues!',
       plowCleared:'déneigé', plowBest:'Meilleur possible : {n} coups',
@@ -6342,6 +6342,10 @@ Object.defineProperty(window.Core, 'cutTop', {get:function(){
     newMtBridge:'New: bridges! A line crosses a bridge straight, never turning on it.',
     newMtWork:'New: a work site! It is closed until the number of lines on its badge are finished. Then it must be filled too.',
     newMtTransfer:'New: transfers! The two squares joined by the rings must belong to two different lines.',
+    newMtCount:'New: a counted line! It must cover exactly as many squares as its badge says, stations included.',
+    newMtWall:'New: walls! No line can pass through a wall. Go around it.',
+    newMtBend:'New: bends! A line must turn on this square, never go straight.',
+    newMtNight:'New: a night line! Its stations sleep until every other line is finished. Leave room for it.',
     newBsTow:'New: a tow truck! It carries nobody and needs no stop, so send it off whenever its way is clear.',
     newBsGarage:'New: a garage! Tap it to send out the next vehicle. Its roof shows the colour, and how many are inside.',
     bsTowOff:'Off it goes!', bsTowOwn:'The tow truck drives by itself: turn off Tow, then tap it', bsGarEmpty:'The garage is empty', bsGarBlocked:'Something is in front of the garage door',
@@ -6365,6 +6369,10 @@ Object.defineProperty(window.Core, 'cutTop', {get:function(){
     newMtBridge:'Nouveau : les ponts! Une ligne traverse un pont tout droit, sans jamais y tourner.',
     newMtWork:'Nouveau : un chantier! Il reste fermé tant que le nombre de lignes sur sa pastille n’est pas terminé. Ensuite, il faut le remplir aussi.',
     newMtTransfer:'Nouveau : les correspondances! Les deux cases reliées par les anneaux doivent appartenir à deux lignes différentes.',
+    newMtCount:'Nouveau : une ligne comptée! Elle doit couvrir exactement le nombre de cases sur sa pastille, stations comprises.',
+    newMtWall:'Nouveau : les murs! Aucune ligne ne traverse un mur. Fais le tour.',
+    newMtBend:'Nouveau : les virages! La ligne doit tourner sur cette case, jamais aller tout droit.',
+    newMtNight:'Nouveau : une ligne de nuit! Ses stations dorment tant que toutes les autres lignes ne sont pas terminées. Garde-lui de la place.',
     newBsTow:'Nouveau : une dépanneuse! Elle ne prend personne et n’a pas besoin d’arrêt : fais-la partir dès que sa voie est libre.',
     newBsGarage:'Nouveau : un garage! Touche-le pour faire sortir le prochain véhicule. Son toit montre la couleur et combien il en reste.',
     bsTowOff:'Et la voilà partie!', bsTowOwn:'La dépanneuse roule toute seule : désactive Remorquer, puis touche-la', bsGarEmpty:'Le garage est vide', bsGarBlocked:'Quelque chose bloque la porte du garage',
@@ -9121,7 +9129,14 @@ window.SignLogic = (function(){
      - A transfer: two neighbouring squares that must belong to two different lines. Put where the answer has two lines
        side by side.
      Each arrives alone for its first maps, then comes and goes. */
-  var MT_NEW = {block:28, bridge:36, work:44, transfer:53}, MT_KEYS = ['block', 'bridge', 'work', 'transfer'];
+  var MT_NEW = {block:28, bridge:36, work:44, transfer:53, count:62, wall:73, bend:85, night:98}, MT_KEYS = ['block', 'bridge', 'work', 'transfer'];
+  /* (v145) Four more for the second half of the map, again read off the answer the map was built with:
+     - A counted line: it must cover exactly as many squares as its badge says.
+     - Walls: a line cannot pass between the two squares. Put where no line of the answer passes.
+     - A bend: the opposite of a bridge, the line must turn on it. Put on a square where the answer turns.
+     - A night line: its stations sleep until every other line is finished.
+     Such a map carries at most two of the older things beside them, so it stays readable. */
+  var MT_LATE = ['count', 'wall', 'bend', 'night'];
   function ground(n, R){
     var out = {}, newest = null;
     MT_KEYS.forEach(function(k){ if(n >= MT_NEW[k]) newest = k; });
@@ -9129,11 +9144,17 @@ window.SignLogic = (function(){
     var age = n - MT_NEW[newest];
     MT_KEYS.forEach(function(k){ if(n < MT_NEW[k]) return; var r = R(); out[k] = k === newest ? (age < 8 || r < 0.6) : (age < 3 ? false : r < 0.5); });
     if(!MT_KEYS.some(function(k){ return out[k]; })) out[newest] = true;
+    var last = null; MT_LATE.forEach(function(k){ if(n >= MT_NEW[k]) last = k; });
+    if(!last) return out;
+    var old = MT_KEYS.filter(function(k){ return out[k]; }), age2 = n - MT_NEW[last];
+    while(old.length > (age2 < 2 ? 1 : 2)) out[old.splice(Math.floor(R()*old.length), 1)[0]] = false;
+    MT_LATE.forEach(function(k){ if(n < MT_NEW[k]) return; var r = R(); out[k] = k === last ? (age2 < 6 || r < 0.6) : (age2 < 2 ? false : r < 0.4); });
+    if(!MT_LATE.some(function(k){ return out[k]; })) out[last] = true;
     return out;
   }
   function addGround(level, n){
     var W = level.size, R = mulberry32(n*48271 + 911), want = ground(n, R), i, j;
-    level.block = {}; level.bridges = {}; level.work = null; level.transfers = []; level.cells = W*W;
+    level.block = {}; level.bridges = {}; level.work = null; level.transfers = []; level.cells = W*W; level.walls = []; level.bends = {}; level.night = -1;
     function pick(a){ for(var k = a.length - 1; k > 0; k--){ var r = Math.floor(R()*(k + 1)), t = a[k]; a[k] = a[r]; a[r] = t; } return a; }
     if(want.block){
       var count = n < MT_NEW.block + 8 ? 1 : n < 70 ? 2 : 3, KIND = pick(['park', 'old', 'river']), cand = [];
@@ -9174,39 +9195,64 @@ window.SignLogic = (function(){
       pairs = pick(clear).concat(pick(pairs.filter(function(pa){ return clear.indexOf(pa) < 0; }))); var tu = {};
       for(i = 0; i < pairs.length && tc > 0; i++){ var pa = pairs[i]; if(tu[pa[0]] || tu[pa[1]]) continue; level.transfers.push(pa); tu[pa[0]] = tu[pa[1]] = 1; tc--; }
     }
+    if(want.bend){
+      var turnsAt = [], nb = n < MT_NEW.bend + 5 ? 1 : 2;
+      level.lines.forEach(function(L){ for(j = 1; j < L.path.length - 1; j++){ var m = L.path[j]; if(L.stops.indexOf(m) < 0 && !taken[m] && Math.abs(L.path[j - 1] - m) !== Math.abs(L.path[j + 1] - m)) turnsAt.push(m); } });
+      pick(turnsAt).forEach(function(m){ if(nb <= 0 || taken[m] || taken[m - 1] || taken[m + 1] || taken[m - W] || taken[m + W] || level.transfers.some(function(t){ return t[0] === m || t[1] === m; })) return; level.bends[m] = 1; taken[m] = 1; nb--; });
+    }
+    if(want.night && level.lines.length >= 4){
+      var nl = pick(level.lines.filter(function(L){ return L.path.length >= 5 && !(level.work && level.work.line === L.c); }));
+      if(nl.length) level.night = nl[0].c;
+    }
+    if(want.count){
+      var cl = pick(level.lines.filter(function(L){ return L.path.length >= 5 && L.c !== level.night; })), nc = n < MT_NEW.count + 6 ? 1 : 2;
+      cl.slice(0, nc).forEach(function(L){ L.len = L.path.length; });
+    }
+    if(want.wall){
+      var linked = {}, edges = [], used = {}, nw = n < MT_NEW.wall + 4 ? 2 : 4;
+      level.lines.forEach(function(L){ for(j = 1; j < L.path.length; j++) linked[Math.min(L.path[j - 1], L.path[j]) + '_' + Math.max(L.path[j - 1], L.path[j])] = 1; });
+      level.transfers.forEach(function(t){ linked[Math.min(t[0], t[1]) + '_' + Math.max(t[0], t[1])] = 1; });
+      for(i = 0; i < W*W; i++){ if(level.block[i]) continue;
+        if(i % W < W - 1 && !level.block[i + 1] && !linked[i + '_' + (i + 1)]) edges.push([i, i + 1]);
+        if(i + W < W*W && !level.block[i + W] && !linked[i + '_' + (i + W)]) edges.push([i, i + W]); }
+      pick(edges).forEach(function(e){ if(nw <= 0 || used[e[0]] || used[e[1]]) return; level.walls.push(e); used[e[0]] = used[e[1]] = 1; nw--; });
+    }
     return level;
   }
 
+  function walled(level, a, b){ return !!(level.walls && level.walls.some(function(w){ return (w[0] === a && w[1] === b) || (w[0] === b && w[1] === a); })); }
   /* Do these drawn paths win? paths[c] is a list of squares from one end. */
   function check(level, paths){
-    var W = level.size, N = W*W, seen = new Uint8Array(N), covered = 0, connected = 0, served = true, own = {}, bridgeOk = true, transferOk = true;
+    var W = level.size, N = W*W, seen = new Uint8Array(N), covered = 0, connected = 0, served = true, own = {}, bridgeOk = true, transferOk = true, countOk = true, bendOk = true, BN = level.bends || {};
     var BL = level.block || {}, BR = level.bridges || {}, cells = level.cells || N;
     level.lines.forEach(function(L){
       var p = paths[L.c] || [];
       var done = p.length >= 2 && ((p[0] === L.a && p[p.length - 1] === L.b) || (p[0] === L.b && p[p.length - 1] === L.a));
       for(var i = 0; i < p.length; i++){
-        if(i && !adjacent(p[i - 1], p[i], W)) done = false;
+        if(i && (!adjacent(p[i - 1], p[i], W) || walled(level, p[i - 1], p[i]))) done = false;
+        if(BN[p[i]] && !(i > 0 && i < p.length - 1 && Math.abs(p[i - 1] - p[i]) !== Math.abs(p[i + 1] - p[i]))) bendOk = false;
         if(BL[p[i]]) done = false;
         if(BR[p[i]]){ var st = BR[p[i]] === 'h' ? 1 : W; if(!(i > 0 && i < p.length - 1 && Math.abs(p[i - 1] - p[i]) === st && Math.abs(p[i + 1] - p[i]) === st)) bridgeOk = false; }
         own[p[i]] = L.c;
         if(!seen[p[i]]){ seen[p[i]] = 1; covered++; }
       }
       if(done) connected++;
+      if(L.len && p.length !== L.len) countOk = false;
       L.stops.forEach(function(s){ if(p.indexOf(s) < 0) served = false; });
     });
     (level.transfers || []).forEach(function(t){ if(own[t[0]] == null || own[t[1]] == null || own[t[0]] === own[t[1]]) transferOk = false; });
-    return {connected:connected, lines:level.lines.length, covered:covered, cells:cells, served:served, bridge:bridgeOk, transfer:transferOk,
-            won:connected === level.lines.length && covered === cells && served && bridgeOk && transferOk};
+    return {connected:connected, lines:level.lines.length, covered:covered, cells:cells, served:served, bridge:bridgeOk, transfer:transferOk, count:countOk, bend:bendOk,
+            won:connected === level.lines.length && covered === cells && served && bridgeOk && transferOk && countOk && bendOk};
   }
 
-  window.MetroLogic = {generate:generate, check:check, params:params, adjacent:adjacent, analyze:analyze, band:band, turns:turns, COLORS:LINE_COLORS, MT_NEW:MT_NEW, ground:ground};
+  window.MetroLogic = {generate:generate, check:check, params:params, adjacent:adjacent, analyze:analyze, band:band, turns:turns, COLORS:LINE_COLORS, MT_NEW:MT_NEW, ground:ground, walled:walled};
 })();
 </script>
 <script>
 /* (v144) The stops where something new turns up for a player who goes through the map in order: a rule, a piece, a helper, a new
    way to look at a photo. Written by work/t_depth.js, which plays all 1000 stops and fails when this list is out of date. The map
    promises them ("Something new in 3 levels"). Before this the map knew only the first stop of each game. */
-window.NEWS_AT = [8,10,11,13,14,17,19,20,22,25,30,31,34,36,40,61,65,67,69,71,74,76,91,93,95,114,119,123,131,141,142,143,148,149,150,151,159,161,166,184,185,189,190,194,197,206,214,221,224,226,227,234,235,236,245,246,259,260,276,277,292,298,299,305,311,313,314,315,328,335,339,341,352,361,365,366,372,375,390,391,393,395,399,401,402,405,407,414,417,427,433,438,441,458,460,463,473,481,483,487,494,499,501,507,519,521,524,541,542,547,558,559,562,568,574,578,585,594,596,599,603,609,617,628,631,634,638,651,659,676,677,678,685,696,709,720,727,737,739,756,768,789,795,797,798,813,829,835,844,850,855,866,875,910,913,915,916,925,935,959,966,979,989];
+window.NEWS_AT = [8,10,11,13,14,17,19,20,22,25,30,31,34,36,40,61,65,67,69,71,74,76,91,93,95,114,119,123,131,141,142,143,148,149,150,151,159,161,166,184,185,189,190,194,197,206,214,221,224,226,227,234,235,236,245,246,259,260,276,277,292,298,299,305,311,313,314,315,328,335,339,341,352,361,365,366,372,375,390,391,393,395,399,401,402,405,407,414,417,427,433,438,441,458,460,463,473,478,481,483,487,494,499,501,507,519,521,524,541,542,547,558,559,562,568,574,578,585,594,596,599,603,604,609,617,628,631,634,638,651,659,676,677,678,685,696,709,720,727,737,739,744,756,768,789,795,797,798,813,829,835,844,850,855,866,875,878,910,913,915,916,925,935,959,966,979,989];
 </script>
 <script>
 /* made by work_bake_plow.js: every Snowplow level, ready to play */
@@ -18959,14 +19005,23 @@ window.SyrupLogic = (function(){
     var inst = {status:'play', result:null, lose:null, tip:null, boosters:['hint'], subtitle:null, showHud:true};
     /* (v142) the city above: blocks no line can pass (a park, the old town, water), bridges crossed straight, a work site
        closed until enough lines are finished, and transfers where two different lines must meet */
-    var BL = level.block || {}, BR = level.bridges || {}, WK = level.work || null, TR = level.transfers || [];
+    var BL = level.block || {}, BR = level.bridges || {}, WK = level.work || null, TR = level.transfers || [], BN = level.bends || {}, WL = level.walls || [], NT = level.night == null ? -1 : level.night;
+    S.nightOpen = NT < 0; S.nightT = -1; S.nightNag = 0; S.countPulse = 0;
     S.workOpen = !WK; S.workT = -1; S.workNag = 0; S.trPulse = 0;
     ['mt_park', 'mt_oldtown', 'mt_river', 'mt_bridge', 'mt_work', 'mt_transfer'].forEach(function(nm){ C.uiImg(nm); });
     (function(){ var said = false;
-      [['block', Object.keys(BL).length, 'newMtBlock'], ['bridge', Object.keys(BR).length, 'newMtBridge'], ['work', !!WK, 'newMtWork'], ['transfer', TR.length, 'newMtTransfer']].forEach(function(q){ if(!said && q[1]) said = C.newTip(inst, api, 'mt_' + q[0], q[2]); });
+      [['block', Object.keys(BL).length, 'newMtBlock'], ['bridge', Object.keys(BR).length, 'newMtBridge'], ['work', !!WK, 'newMtWork'], ['transfer', TR.length, 'newMtTransfer'], ['count', level.lines.some(function(L){ return L.len; }), 'newMtCount'], ['wall', WL.length, 'newMtWall'], ['bend', Object.keys(BN).length, 'newMtBend'], ['night', NT >= 0, 'newMtNight']].forEach(function(q){ if(!said && q[1]) said = C.newTip(inst, api, 'mt_' + q[0], q[2]); });
     })();
     function doneCount(){ var nd = 0; for(var dk in S.done) if(S.done[dk]) nd++; return nd; }
+    function nightCheck(){
+      if(S.nightOpen) return;
+      if(!level.lines.every(function(L){ return L.c === NT || S.done[L.c]; })) return;
+      S.nightOpen = true; S.nightT = 0;
+      [lineOf(NT).a, lineOf(NT).b].forEach(function(e){ var q = cxy(e); burst(q.x, q.y, COLS[NT].c, 12); S.pops.push({cell:e, t:0}); });
+      api.toast(C.t('metroNightOpen')); C.sfx.clear(); C.haptic(20);
+    }
     function workCheck(){
+      nightCheck();
       if(!WK || S.workOpen || doneCount() < WK.after) return;
       S.workOpen = true; S.workT = 0; var wq = cxy(WK.cell); burst(wq.x, wq.y, '#f5b07c', 14);
       api.toast(C.t('metroWorkOpen')); C.sfx.clear(); C.haptic(20);
@@ -19005,6 +19060,7 @@ window.SyrupLogic = (function(){
       S.changed = false;
       if(termAt[cell] != null){
         var c = termAt[cell];
+        if(c === NT && !S.nightOpen){ if(S.time - S.nightNag > 2){ S.nightNag = S.time; api.toast(C.t('metroNightShut')); } C.sfx.bump(); C.haptic(10); return; }
         S.paths[c] = [cell]; S.done[c] = false; S.active = c; S.changed = true;
         C.sfx.tap(); C.haptic(6);
         return;
@@ -19030,7 +19086,7 @@ window.SyrupLogic = (function(){
         // When the finger skipped a square (a quick diagonal swipe), step into a
         // free one rather than cutting through a finished line it never touched.
         var other = next === h ? v : h;
-        if(other >= 0 && next !== target && blocked(next) && !blocked(other)) next = other;
+        if(other >= 0 && next !== target && (blocked(next) || ML.walled(level, last, next)) && !blocked(other) && !ML.walled(level, last, other)) next = other;
         if(!enter(next)) break;
       }
     }
@@ -19041,7 +19097,7 @@ window.SyrupLogic = (function(){
     /* Step the active line into one neighbouring square. False if it cannot. */
     function enter(cell){
       var c = S.active, p = S.paths[c], last = p[p.length - 1];
-      if(!ML.adjacent(last, cell, W)) return false;
+      if(!ML.adjacent(last, cell, W) || ML.walled(level, last, cell)) return false;
       if(shut(cell)){
         if(WK && cell === WK.cell && S.time - S.workNag > 2.5){ S.workNag = S.time; api.toast(C.t(WK.after > 1 ? 'metroWorkShut2' : 'metroWorkShut').replace('{n}', WK.after)); C.sfx.bump(); }
         return false;
@@ -19052,6 +19108,7 @@ window.SyrupLogic = (function(){
       var flat = Math.abs(cell - last) === 1;
       if(BR[cell] && (BR[cell] === 'h') !== flat) return false;
       if(BR[last] && (BR[last] === 'h') !== flat) return false;
+      if(BN[last] && p.length > 1 && (Math.abs(last - p[p.length - 2]) === 1) === flat) return false;       // a bend: no going straight on
       var t = termAt[cell];
       if(t != null && t !== c) return false;                       // another line's terminus
       var o = ownerOf(cell);
@@ -19106,6 +19163,7 @@ window.SyrupLogic = (function(){
           api.toast(bestC >= 0 ? C.t('metroFillLine').replace('{n}', COLS[bestC].num) : C.t('metroFill'));
         }
         else if(!r.served){ S.stopPulse = 2.2; if(S.nag++ < 2) api.toast(C.t('metroStops')); }
+        else if(!r.count){ S.countPulse = 2.4; var bl = level.lines.filter(function(L){ return L.len && S.paths[L.c].length !== L.len; })[0]; api.toast(C.t('metroCount').replace('{n}', COLS[bl.c].num).replace('{k}', bl.len)); }
         else if(!r.transfer){ S.trPulse = 2.4; api.toast(C.t('metroTransfer')); }
       }
     }
@@ -19182,6 +19240,7 @@ window.SyrupLogic = (function(){
       var k;
       for(k in BL) tile(c, 'mt_' + (BL[k] === 'old' ? 'oldtown' : BL[k]), +k, false);
       for(k in BR) tile(c, 'mt_bridge', +k, BR[k] === 'v');
+      for(k in BN) drawBend(c, +k);
       if(WK && (!S.workOpen || (S.workT >= 0 && S.workT < 0.45))){
         var wu = S.workOpen ? S.workT/0.45 : 0, wq = cxy(WK.cell);
         c.globalAlpha = 1 - wu; tile(c, 'mt_work', WK.cell, false, 1 + wu*0.25); c.globalAlpha = 1;
@@ -19192,6 +19251,48 @@ window.SyrupLogic = (function(){
           c.fillStyle = '#7a4a21'; c.font = '700 ' + Math.round(br*1.25) + 'px "Fredoka", "Poppins Text", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(left), bx, by + 1);
         }
       }
+    }
+    /* (v145) a bend: a pressed clay pad with a curved arrow, both ways round */
+    function drawBend(c, cell){
+      var q = cxy(cell), s = G.cell - 8, r = s*0.27, a0 = Math.PI*1.08, a1 = Math.PI*1.92, h = s*0.13;
+      C.claySlab(c, q.x - s/2, q.y - s/2, s, s, s*0.24, '#d9cdf0', {lift:1, k:0.5, rim:0.5});
+      c.beginPath(); c.arc(q.x - r*0.15, q.y + r*0.75, r*1.15, Math.PI*1.5, Math.PI*2); c.lineTo(q.x + r, q.y + r*0.95);
+      c.moveTo(q.x - r*0.15, q.y - r*0.4); c.lineTo(q.x - r*0.95, q.y - r*0.4); C.claySnake(c, '#7d62b0', Math.max(4, s*0.12));
+      c.fillStyle = '#7d62b0';
+      c.beginPath(); c.moveTo(q.x + r - h, q.y + r*0.8); c.lineTo(q.x + r + h, q.y + r*0.8); c.lineTo(q.x + r, q.y + r*0.8 + h*1.25); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(q.x - r*0.8, q.y - r*0.4 - h); c.lineTo(q.x - r*0.8, q.y - r*0.4 + h); c.lineTo(q.x - r*0.8 - h*1.25, q.y - r*0.4); c.closePath(); c.fill();
+    }
+    /* a wall: a low roll of brick-coloured clay on the edge between two squares, with a post at each end */
+    function drawWalls(c){
+      WL.forEach(function(w){
+        var a = cxy(w[0]), b = cxy(w[1]), x = (a.x + b.x)/2, y = (a.y + b.y)/2, l = G.cell*0.42, up = a.y === b.y, dx = up ? 0 : l, dy = up ? l : 0;
+        c.beginPath(); c.moveTo(x - dx, y - dy); c.lineTo(x + dx, y + dy); C.claySnake(c, '#b8674f', Math.max(6, G.cell*0.15));
+        C.clayBall(c, x - dx, y - dy, Math.max(4.5, G.cell*0.11), '#d98a70'); C.clayBall(c, x + dx, y + dy, Math.max(4.5, G.cell*0.11), '#d98a70');
+      });
+    }
+    /* a counted line: how many squares it covers, of how many it must, on a small badge at both its stations */
+    function drawCounts(c){
+      level.lines.forEach(function(L){ if(!L.len) return;
+        var have = S.paths[L.c].length, ok = have === L.len && S.done[L.c], over = have > L.len || (S.done[L.c] && !ok), pu = over ? 1 + 0.06*Math.sin(S.time*8) : 1;
+        [L.a, L.b].forEach(function(cell){
+          var q = cxy(cell), w = G.cell*0.62*pu, h = Math.max(14, G.cell*0.32)*pu, x = q.x - w/2, y = Math.max(G.by + 1, q.y - G.cell*0.56);
+          C.claySlab(c, x, y, w, h, h/2, ok ? '#bfe8c8' : over ? '#f6b3a6' : '#fff6ea', {lift:2, k:0.4});
+          C.popText(c, (S.paths[L.c].length > 1 ? have + '/' : '') + L.len, q.x, y + h/2 + 0.5, h*0.8, {fill:ok ? '#24532f' : over ? '#7c2418' : '#4a3222', outline:0, shadow:false, weight:700, maxW:w*0.86});
+        });
+      });
+    }
+    /* a night line's stations asleep: under a dark clay lid with a moon; the lid lifts when the last other line is done */
+    function drawNight(c){
+      if(NT < 0 || (S.nightOpen && (S.nightT < 0 || S.nightT > 0.5))) return;
+      var u = S.nightOpen ? S.nightT/0.5 : 0, L = lineOf(NT);
+      [L.a, L.b].forEach(function(cell, i){
+        var q = cxy(cell), r = G.cell*0.37*(1 + u*0.3), y = q.y - u*G.cell*0.35, br = C.save.calm ? 0 : Math.sin(S.time*1.6 + i)*0.03, m = r*(0.52 + br);
+        c.save(); c.globalAlpha = 1 - u;
+        C.clayBall(c, q.x, y, r, '#46507e', '#2f3760');
+        c.strokeStyle = COLS[NT].c; c.lineWidth = Math.max(2.5, G.cell*0.07); c.beginPath(); c.arc(q.x, y, r*0.93, 0, Math.PI*2); c.stroke();
+        c.fillStyle = '#ffe9a8'; c.beginPath(); c.arc(q.x, y, m, Math.PI*0.35, Math.PI*1.65); c.quadraticCurveTo(q.x - m*0.35, y, q.x + m*Math.cos(Math.PI*0.35), y + m*Math.sin(Math.PI*0.35)); c.closePath(); c.fill();
+        c.restore();
+      });
     }
     /* a transfer: a frame around its two squares (under the lines), and the two-ring badge on the edge they share (over them) */
     function trState(t){ var oa = ownerOf(t[0]), ob = ownerOf(t[1]); return oa >= 0 && ob >= 0 ? (oa === ob ? -1 : 1) : (oa >= 0 && oa === ob ? -1 : 0); }
@@ -19326,7 +19427,10 @@ window.SyrupLogic = (function(){
         c.fillStyle = p2.c; c.beginPath(); c.arc(p2.x, p2.y, 3, 0, Math.PI*2); c.fill();
       });
       c.globalAlpha = 1;
+      drawWalls(c);
       drawTransfers(c);
+      drawCounts(c);
+      drawNight(c);
       drawHud(c);
     }
     function drawHud(c){
@@ -19360,6 +19464,7 @@ window.SyrupLogic = (function(){
       if(S.emptyPulse > 0) S.emptyPulse -= dt;
       if(S.stopPulse > 0) S.stopPulse -= dt;
       if(S.trPulse > 0) S.trPulse -= dt;
+      if(S.nightT >= 0 && S.nightT < 1) S.nightT += dt;
       if(S.workT >= 0 && S.workT < 1) S.workT += dt;
       for(var i = S.pops.length - 1; i >= 0; i--){ S.pops[i].t += dt; if(S.pops[i].t > 0.45) S.pops.splice(i, 1); }
       for(var j = S.parts.length - 1; j >= 0; j--){
@@ -19406,6 +19511,7 @@ window.SyrupLogic = (function(){
       level.lines.forEach(function(cand){
         if(same(S.paths[cand.c], cand.path)) return;
         if(WK && !S.workOpen && cand.c === WK.line && level.lines.length > 1) return;
+        if(cand.c === NT && !S.nightOpen) return;
         if(!L || ML.turns(cand.path, W) > ML.turns(L.path, W) ||
            (ML.turns(cand.path, W) === ML.turns(L.path, W) && cand.path.length > L.path.length)) L = cand;
       });
@@ -19464,6 +19570,7 @@ window.SyrupLogic = (function(){
       level.lines.forEach(function(cand){
         if(same2(S.paths[cand.c], cand.path)) return;
         if(WK && !S.workOpen && cand.c === WK.line) return;
+        if(cand.c === NT && !S.nightOpen) return;
         if(!L) { L = cand; return; }
         if(S.tut === 1 ? cand.path.length < L.path.length
                        : ML.turns(cand.path, W) > ML.turns(L.path, W)) L = cand;
@@ -27996,7 +28103,7 @@ window.RestoreStory = {
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 144;
+  var APP_VERSION = 145;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
