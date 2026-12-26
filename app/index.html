@@ -5714,6 +5714,12 @@ window.Core = (function(){
   var MFILES = {home:['m_home'], map:['m_map'], calm:['m_calm'], snow:['m_snow1', 'm_snow2'], swing:['m_swing'], run:['m_swing']};
   /* (v115) one tune per part of town: the shell picks the key from the place */
   MFILES.oldmtl = ['m_oldmtl']; MFILES.port = ['m_port']; MFILES.plateau = ['m_plateau']; MFILES.mileend = ['m_mileend']; MFILES.canal = ['m_canal']; MFILES.fest = ['m_fest']; MFILES.xmas = ['m_xmas']; MFILES.jigsaw = ['m_jigsaw']; TRACKS.jigsaw = TRACKS.calm;      // (v122) the jigsaw's own tune; the calm tune stands in if the file cannot play
+  /* (v152) Old tunes of Montréal and Québec, our own recordings (work/music/trad/trad.py): Raggity-Rag (J. B. Lafrenière, Montréal 1907) on the Plateau, La Bastringue
+     in the sugar shack and the festival streets, À la claire fontaine in Old Montréal. Where a place has two tunes they take turns. */
+  MFILES.plateau.push('m_raggity'); MFILES.fest.push('m_bastringue'); MFILES.oldmtl.push('m_fontaine'); MFILES.sugar = ['m_bastringue']; MSYNTH.sugar = 'calm';
+  MFILES.port.push('m_canband'); MFILES.credits = ['m_canadienne']; MSYNTH.credits = 'calm';      // Vive la Canadienne: our band in the Old Port; with the voice of a 1906 record on the credits screen
+  var MTURN = {};
+  function nextFile(name){ var l = MFILES[name]; if(l.length < 2) return l[0]; MTURN[name] = MTURN[name] === undefined ? (Math.random()*l.length) | 0 : (MTURN[name] + 1) % l.length; return l[MTURN[name]]; }
   function fadeOutMusic(c, fast){
     if(!c || !AC) return;
     var t = AC.currentTime;
@@ -5730,7 +5736,7 @@ window.Core = (function(){
     if(music.cur && music.cur.name === name){ if(music.cur.el && music.cur.el.paused && !document.hidden){ var pp = music.cur.el.play(); if(pp && pp.catch) pp.catch(function(){}); } return; }
     if(MFILES[name] && !MFAIL[name] && typeof Audio !== 'undefined' && AC.createMediaElementSource){
       try{
-        var list = MFILES[name], f = list[(Math.random()*list.length) | 0], a = new Audio('assets/music/' + f + '.ogg');
+        var f = nextFile(name), a = new Audio('assets/music/' + f + '.ogg');
         a.loop = true; a.preload = 'auto';
         a.addEventListener('error', function(){                         // a file that will not play: fall back to the drawn tune
           MFAIL[name] = 1; if(music.cur && music.cur.el === a){ music.cur = null; startMusic(); } });
@@ -7036,7 +7042,7 @@ window.Core = (function(){
   return {
     COLORS:COLORS, SKINS:SKINS, COST:COST, STR:STR, SIGNS:SIGNS,
     save:save, persist:persist, t:t, tn:tn, who:who,
-    ensureAudio:ensureAudio, applyAudio:applyAudio, setMusic:setMusic, __music:function(n){ if(n && !music.bufs[n]) renderTrack(n); return n ? music.bufs[n] : music; },
+    ensureAudio:ensureAudio, applyAudio:applyAudio, setMusic:setMusic, musicNow:function(){ return music.want; }, __music:function(n){ if(n && !music.bufs[n]) renderTrack(n); return n ? music.bufs[n] : music; },
     appHidden:function(h){ if(!AC) return; try{ if(h) AC.suspend(); else AC.resume(); }catch(e){}
       var el = music.cur && music.cur.el; if(el){ try{ if(h) el.pause(); else { var p = el.play(); if(p && p.catch) p.catch(function(){}); } }catch(e){} } }, musicBuf:function(n){ return music.bufs[n] || null; }, renderMusic:function(n){ if(AC) renderTrack(n); }, musicState:function(){ return {want:music.want, playing:music.cur ? music.cur.name : null, ready:Object.keys(music.bufs), ctx:AC ? AC.state : null}; },
     clayCard:clayCard, clayTray:clayTray, sfx:sfx, voice:voice, haptic:haptic, snd:snd, preloadSnd:preloadSnd, setAmbience:setAmbience,
@@ -27599,8 +27605,8 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[230,296],[220,446],[669,297],[696
    window.DetourCredits.open(done) */
 (function(){
   'use strict';
-  var C = window.Core, root = null, raf = 0, done = null;
-  function T(a){ return a[C.save.lang === 'fr' ? 1 : 0]; }
+  var C = window.Core, root = null, raf = 0, done = null, was = null;
+  function T(a){ return C.save.lang === 'fr' ? a[1].replace(/« /g, '«\u00a0').replace(/ ([»:])/g, '\u00a0$1') : a[0]; }
   function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   var CLOSE = ['Close', 'Fermer'], TITLE = ['Credits', 'Générique'];
   var ROLL = [
@@ -27609,6 +27615,9 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[230,296],[220,446],[669,297],[696
     {h:['Code and levels', 'Code et niveaux'], b:['Claude, by Anthropic', 'Claude, d’Anthropic'], p:['All 1,000 levels, the games and the app, built together with Don', 'Les 1 000 niveaux, les jeux et l’application, faits avec Don']},
     {h:['Music', 'Musique'], b:['MintoDog'], p:['Home screen and calm streets: “Cozy Puzzle Title” and “Cozy Puzzle In-Game 2”, opengameart.org, CC0', 'Accueil et rues calmes : « Cozy Puzzle Title » et « Cozy Puzzle In-Game 2 », opengameart.org, CC0'],
      p2:['The other tunes: Don Dominic Mathew with Google Gemini', 'Les autres airs : Don Dominic Mathew avec Google Gemini']},
+    {h:['Old tunes', 'Airs anciens'], b:['Jean-Baptiste Lafrenière'], p:['“Raggity-Rag”, published in Montréal in 1907', '« Raggity-Rag », publié à Montréal en 1907'],
+     p2:['“La Bastringue” and “À la claire fontaine”: traditional. Recorded for this game, with the MuseScore General sounds (MIT License)', '« La Bastringue » et « À la claire fontaine » : traditionnels. Enregistrés pour ce jeu, avec les sons MuseScore General (licence MIT)']},
+    {h:['The voice from 1906', 'La voix de 1906'], b:['Édouard Le Bel'], p:['“Vive la Canadienne”, with Achille Fortier, 5 November 1906. Library of Congress National Jukebox, public domain', '« Vive la Canadienne », avec Achille Fortier, 5 novembre 1906. Library of Congress National Jukebox, domaine public'], p2:['Cleaned for this game, with a new band around it', 'Nettoyée pour ce jeu, avec un nouvel orchestre autour']},
     {h:['Sounds and models', 'Sons et modèles'], b:['Kenney'], p:['kenney.nl, CC0. The other sounds were made for this game', 'kenney.nl, CC0. Les autres sons ont été faits pour ce jeu']},
     {h:['Letters', 'Caractères'], b:['Fredoka, Poppins'], p:['Fredoka by Milena Brandão, Poppins by Indian Type Foundry. SIL Open Font License', 'Fredoka de Milena Brandão, Poppins d’Indian Type Foundry. Licence SIL Open Font']},
     {h:['3D engine', 'Moteur 3D'], b:['three.js'], p:['Copyright 2010-2021 three.js authors. MIT License', 'Copyright 2010-2021 les auteurs de three.js. Licence MIT']},
@@ -27627,11 +27636,11 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[230,296],[220,446],[669,297],[696
   }
   function close(){
     if(!root) return; var r = root; root = null; cancelAnimationFrame(raf); document.removeEventListener('keydown', key, true); r.classList.add('gone'); setTimeout(function(){ r.remove(); }, 380);
-    var d = done; done = null; if(d) d();
+    if(was) C.setMusic(was); was = null; var d = done; done = null; if(d) d();
   }
   function key(e){ if(e.key === 'Escape'){ e.preventDefault(); e.stopImmediatePropagation(); close(); } }
   function open(cb, ver){
-    if(root) return; done = cb || null;
+    if(root) return; done = cb || null; was = C.musicNow ? C.musicNow() : null; C.setMusic('credits');      // the 1906 voice and our band; the tune from before comes back when it closes
     root = document.createElement('div'); root.id = 'credits'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', T(TITLE));
     root.innerHTML = '<div class="cr-bg" aria-hidden="true"></div><div class="cr-roll" tabindex="0"><div class="cr-in"><img class="cr-logo" src="assets/ui/logo.webp" alt="Détour!"><h2>' + esc(T(TITLE)) + '</h2>' + ROLL.map(plate).join('') +
       '<section class="cr-end"><div class="cr-row" aria-hidden="true">' + friends().slice(0, 4).map(function(p, i){ return (i === 2 ? C.conePose('wave1') : '') + '<i style="--d:' + (i*0.18).toFixed(2) + 's;background-image:url(assets/ui/pal_' + p + '.webp)"></i>'; }).join('') + '</div>' +
@@ -29603,7 +29612,7 @@ window.RestoreStory = {
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 151;
+  var APP_VERSION = 152;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -30362,7 +30371,7 @@ window.RestoreStory = {
     var level = mod.generate(n);
     var firstTime = !C.save.seenTut[id];               // stays true until this game is first won, so a retry still teaches
     screen = 'game'; playedNow = true; gameStop = stop; paused = false; coachReset();
-    C.setMusic(id === 'run' ? 'run' : stop % 2 ? 'calm' : musicFor(place));      // (v147) Don's new in-game tune in every second level, the part of town's own tune in the others
+    C.setMusic(id === 'run' ? 'run' : id === 'syrup' ? 'sugar' : stop % 2 ? 'calm' : musicFor(place));      // (v147) Don's new in-game tune in every second level, the part of town's own tune in the others
       // winter places get the winter tunes, summer ones the swing
     if(game && game.dispose) game.dispose();          // frees the old level's 3D scene
     if(C.preloadSnd) C.preloadSnd(mod.sounds || []);

@@ -1,7 +1,7 @@
 {
- "version": 151,
+ "version": 152,
  "api": 1,
- "built": "2026-12-26T17:09:54.631Z",
+ "built": "2026-12-26T20:21:12.950Z",
  "files": {
   "assets/app/icon-180.png": {
    "sha": "f6a827ef984846211779d3b11b05749a52f2718bdef8fedd8ba50cf3f2464e55",
@@ -707,17 +707,33 @@
    "sha": "4351d54a94aaf1ee5d2f202665fd2715d6d22e42edace0a59efbb8be28e98679",
    "size": 377016
   },
+  "assets/music/m_bastringue.ogg": {
+   "sha": "b100f0cc5b32718e29385ba096347059e0cadaf5bbb8b3971983522228bcc663",
+   "size": 1550102
+  },
   "assets/music/m_calm.ogg": {
    "sha": "e9bd3c48c1ee6c4be3f6abdfd29e74de7edc595a68f1a6fb9654999c70873599",
    "size": 1242011
+  },
+  "assets/music/m_canadienne.ogg": {
+   "sha": "4735dd92233c4fa7132b6485842a9405ff50029111f492cdfee7470b04e41cf4",
+   "size": 493425
   },
   "assets/music/m_canal.ogg": {
    "sha": "1e142376d5bac01ed418a4082ff984cfd52030fea0496e6992c94309bb353d34",
    "size": 993285
   },
+  "assets/music/m_canband.ogg": {
+   "sha": "b81c6e6d46de5e0aa02ae1403ffce670d7456c3c8bda6f121b273f91297b6671",
+   "size": 1236424
+  },
   "assets/music/m_fest.ogg": {
    "sha": "231ad03b215f6d18a48370081d192035597090519570189e9ff6fb143e7a84c4",
    "size": 1000091
+  },
+  "assets/music/m_fontaine.ogg": {
+   "sha": "e5dc5df4fed42f1ceafc791c56e93d87ed7b08dc3b4730531d5d24be7bd9eeba",
+   "size": 1010872
   },
   "assets/music/m_home.ogg": {
    "sha": "9bbef220213471ea12903962edf11a6e1ad55028a78f297ceb20bbb0f1cad558",
@@ -746,6 +762,10 @@
   "assets/music/m_port.ogg": {
    "sha": "5120b67b0797345870b6c7b488a10184851d9c4ae03e19c021508fa068122375",
    "size": 1015964
+  },
+  "assets/music/m_raggity.ogg": {
+   "sha": "7a7cab8d7a8077768be6bad38ba01fbcb21a7f21d4ac8b25d7bb97de9bf470dd",
+   "size": 1321069
   },
   "assets/music/m_snow1.ogg": {
    "sha": "440109e1460c8aada29983a140c239e8c7e72d02e737e594781609f92f0c12a5",
@@ -6992,8 +7012,8 @@
    "size": 52548
   },
   "index.html": {
-   "sha": "02ea51ce8553a48e9c9a6dccf6ce3ff1c33a99faeb3e1d769fe6dccd53ee101b",
-   "size": 2710514
+   "sha": "5085317b2b57264b382bc19439645bb63fe7dfd8a68331d9041f237287010b2d",
+   "size": 2712605
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
