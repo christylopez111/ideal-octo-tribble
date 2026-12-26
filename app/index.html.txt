@@ -387,7 +387,7 @@ body{
 .hm-tc{ position:absolute; pointer-events:none; }
 .hm-tc img{ position:absolute; bottom:0; display:none; }
 .hm-tc img.on{ display:block; }
-.hm-tc i{ position:absolute; left:-6%; right:-6%; bottom:-6%; height:14%; border-radius:50%;
+.hm-tc i{ position:absolute; left:-10%; right:-4%; bottom:-5%; height:15%; border-radius:50%;
           background:radial-gradient(closest-side, rgba(60,30,20,.4), rgba(60,30,20,0)); }
 .hm-top{ position:absolute; z-index:5; left:0; right:0; top:0; max-width:480px; margin:0 auto;
   display:flex; justify-content:space-between; align-items:center;
@@ -1517,6 +1517,8 @@ html.calm .fr-pal i{ animation:none !important; } html.calm .fr-pal span{ transi
 #updBar b{ font:600 15px "Fredoka","Poppins Text",sans-serif; white-space:nowrap; }
 #updBar .btn{ width:auto; min-height:0; padding:8px 16px; font-size:16px; border-radius:14px; }
 #updBar .btn:disabled{ opacity:.6; }
+#updBar.auto .btn{ display:none; } #updBar.auto{ padding-right:20px; } #updBar.auto .ub-ic{ animation:ubTurn 1.1s linear infinite; } @keyframes ubTurn{ to{ transform:rotate(360deg); } }
+.lrow.tog{ cursor:default; } .lrow.tog .switch{ flex:none; margin-left:auto; }
 #wipe{ position:fixed; inset:0; z-index:40; pointer-events:none; opacity:0;
   background:radial-gradient(circle at 50% 45%, #fff8ec 0%, #f6e6cc 55%, #ecd3ae 100%); }
 #wipe.on{ opacity:1; transition:none; }
@@ -1625,6 +1627,8 @@ html{ background:var(--grain), var(--clay-band); }
   background:var(--grain), radial-gradient(130% 120% at 24% 8%, rgba(255,255,255,.55), rgba(255,255,255,0) 58%), #fbf0e6;
   box-shadow:inset 0 -4px 8px rgba(90,60,80,.16), inset 0 3px 3px rgba(255,255,255,.65), 0 5px 10px rgba(0,0,0,.3); opacity:.94; }
 #tale .tl-skip[hidden]{ display:none; }
+#tale .tl-back{ right:auto; left:max(24px, calc(50vw - 216px)); }
+.bp{ margin:0 0 4px; } .bp .bk-h{ margin-top:4px; } .bp-hint{ margin-top:6px !important; } .bk-found{ font-size:18px; font-weight:800; }
 #tale .tl-skip:active{ transform:translateY(2px); }
 @media (max-height:700px){ #tale .tl-cap{ font-size:14px; min-height:60px; } #tale .tl-panel{ gap:6px; padding-top:10px; } }
 @media (prefers-reduced-motion:reduce){ #tale .tl-pic{ animation:tlFade .3s both; } }
@@ -2303,6 +2307,22 @@ html{ background:var(--grain), var(--clay-band); }
 #overlay .card p.fr-win.ask{ background-image:linear-gradient(#b6d9be,#b6d9be) !important; border-image-source:url(assets/ui/pill_mint.webp); }
 #overlay .card.fit1 p.fr-win{ margin:3px auto 7px; padding:2px 13px 2px 9px; } #overlay .card.fit1 .goal{ padding:5px 13px 6px; margin-bottom:7px; }
 .goal b{ font-kerning:none; }
+/* (v147) Ti-Cône stands lower now, on the street: the two badges beside him are slim upright tiles at the edges, so nothing covers him or his friend */
+.hm-event{ flex-direction:column !important; justify-content:center; width:88px; height:78px !important; gap:1px !important; padding:7px 6px 8px !important; text-align:center !important; left:8px; bottom:10px;
+  border-image-source:url(assets/ui/ui_tile.webp) !important; border-image-slice:54 fill !important; border-image-width:16px !important; border-image-outset:1px !important;
+  background:linear-gradient(#eadbc1,#eadbc1) center/calc(100% - 18px) calc(100% - 18px) no-repeat !important; }
+.hm-event.hm-restore{ left:auto !important; right:8px; padding:7px 6px 8px !important; }
+.hm-event img, .hm-restore img{ width:40px !important; height:36px !important; object-fit:contain; }
+.hm-event span{ align-items:center; width:100%; }
+.hm-event b{ font-size:12.5px; line-height:1.15; letter-spacing:0 !important; }
+.hm-event small{ font-size:10.5px; line-height:1.2; }
+.overlay.over-tale{ position:fixed; z-index:90; }
+.dr-how{ list-style:none; counter-reset:h; margin:6px 0 14px; padding:0; display:grid; gap:9px; text-align:left; }
+.dr-how li{ counter-increment:h; display:flex; align-items:center; gap:11px; font:700 15.5px/1.35 "Poppins Text",sans-serif; color:var(--pp-ink, #4a3a5e); }
+.dr-how li::before{ content:counter(h); flex:none; width:32px; height:32px; display:grid; place-items:center; font:500 17px "Fredoka",sans-serif; color:#5b3a1e; background:url(assets/ui/ui_badge_orange.webp) center/100% 100% no-repeat, radial-gradient(#ffcf6b,#f6b13f); border-radius:50%; }
+.bp .btn + .btn{ margin-top:8px; }
+.hm-bubble{ background:linear-gradient(#f5f1e7,#f5f1e7) center/calc(100% - 5px) calc(100% - 5px) no-repeat !important; box-shadow:none !important; border:0 solid transparent; border-image:url(assets/ui/tile_on.webp) 27 fill / 14px / 2px stretch; filter:drop-shadow(0 4px 5px rgba(40,24,30,.3)); padding:11px 16px 12px; text-wrap:balance; }
+.hm-bubble::after{ border-top-color:#ebe5d8 !important; bottom:-6px; }
 </style>
 <script src="lib/three.min.js"></script>
 <script src="lib/GLTFLoader.js"></script>
@@ -4294,7 +4314,7 @@ window.Core = (function(){
       askBy:'{who} asks', mission:'Mission', missionDone:'Mission done!', goals:'Goals', goalsSub:'{d}/3 done', newsLbl:'New!',
       rankLbl:'Rank {r} · +{p}% coins on every level', rank1Lbl:'Rank 1 · every rank up adds 10% more coins', openSetChest:'All 3 done! Open your chest', rankUp:'Rank {r}!',
       setHint:'Finish all 3 missions to open a chest and rank up.', starChest:'Star chest', open:'Open',
-      remindRow:'Daily reminder', remindSub:'A note when your daily gift is ready, only on days you have not played',
+      drT:'Google Drive', drOff:'Keeps a copy in your own Google Drive too, so it is safe even if the phone is lost.', drOn:'On. Last saved {t}, in your Google Drive.', drWait:'On. Google Drive did not answer last time. The game tries again by itself.', drGone:'Google Drive was disconnected. Turn it on again.', drPick:'Save to Google Drive', drFind:'Bring back from Drive', drStop:'Turn off Google Drive', drHowT:'Save to Google Drive', drHow1:'Tap ☰ at the top left.', drHow2:'Tap Drive, then My Drive.', drHow3:'Tap Save.', drHowFT:'Bring back from Google Drive', drHowF3:'Tap the file “Detour backup”.', drGo:'Open the window', drSet:'Google Drive is on. Your progress is safe!', drNot:'That was not Google Drive. Tap ☰, then Drive.', drBad:'Google Drive did not answer. Try again in a moment.', drNoApp:'The Google Drive app is not on this phone.', drNone:'That file has no progress in it.', bpWhereT:'Where is your backup?', bpFolder:'Folder on this phone', bpAskT:'Keep your progress safe?', bpAsk:'The game can save your progress by itself, and find it again if you ever reinstall. Where should it go?', bpLater:'Not now', bpT:'Automatic backup', bpOff:'Saves your progress by itself in a folder on this phone. It stays there even if the game is removed.', bpOn:'On. Last saved {t}, in the folder {f}.', bpPick:'Choose a folder', bpChange:'Change folder', bpHint:'In the next window: Use this folder, then Allow. Reinstalled the game? Choose the same folder and your progress comes back.', bpFoundT:'We found your progress!', bpFound:'Level {n}, {s} stars', bpBring:'Bring it back', bpKeep:'Keep this game', bpSet:'Backup is on. Your progress is safe!', bpNone:'No progress in that folder. Backup is on from now on.', bpBad:'The last backup did not work. Choose the folder again.', bpPlayed:'Played before?', bpNoPick:'This phone cannot open its folders from here.', bpNow:'just now', bpAt:'today at {h}', bpRow:'Phone folder, Google Drive or a code', bpWay:'Or with a code', autoRow:'Automatic updates', autoSub:'The game updates itself when you open it', updAuto:'Updating the game…', remindRow:'Daily reminder', remindSub:'A note when your daily gift is ready, only on days you have not played',
       remindBlocked:'Turned off for Détour! in your phone’s settings', remindAskT:'A reminder tomorrow?',
       remindAsk:'Want a little note when tomorrow’s gift is ready? Only on days you have not played. You can turn it off in Settings.',
       remindYes:'Yes, remind me', remindNo:'No thanks', remindOnToast:'Reminder on. See you tomorrow!', remindChan:'Daily reminders',
@@ -4472,7 +4492,7 @@ window.Core = (function(){
       askBy:'{who} demande', mission:'Mission', missionDone:'Mission réussie!', goals:'Objectifs', goalsSub:'{d}/3 faites', newsLbl:'Nouveau!',
       rankLbl:'Rang {r} · +{p} % de pièces à chaque niveau', rank1Lbl:'Rang 1 · chaque rang ajoute 10 % de pièces', openSetChest:'Les 3 réussies! Ouvre ton coffre', rankUp:'Rang {r}!',
       setHint:'Réussis les 3 missions pour ouvrir un coffre et monter de rang.', starChest:'Coffre étoilé', open:'Ouvrir',
-      remindRow:'Rappel du jour', remindSub:'Un petit mot quand ton cadeau du jour est prêt, seulement les jours où tu n’as pas joué',
+      drT:'Google Drive', drOff:'Garde aussi une copie dans ton Google Drive, en sécurité même si tu perds ton téléphone.', drOn:'Activé. Dernière sauvegarde : {t}, dans ton Google Drive.', drWait:'Activé. Google Drive n’a pas répondu la dernière fois. Le jeu réessaie tout seul.', drGone:'Google Drive a été déconnecté. Active-le de nouveau.', drPick:'Copier dans Drive', drFind:'Reprendre de Drive', drStop:'Désactiver Drive', drHowT:'Sauvegarder dans Google Drive', drHow1:'Touche ☰ en haut à gauche.', drHow2:'Touche Drive, puis Mon disque.', drHow3:'Touche Enregistrer.', drHowFT:'Reprendre de Google Drive', drHowF3:'Touche le fichier « Detour backup ».', drGo:'Ouvrir la fenêtre', drSet:'Google Drive est activé. Ta partie est en sécurité!', drNot:'Ce n’était pas Google Drive. Touche ☰, puis Drive.', drBad:'Google Drive n’a pas répondu. Réessaie dans un instant.', drNoApp:'L’application Google Drive n’est pas sur ce téléphone.', drNone:'Aucune partie dans ce fichier.', bpWhereT:'Où est ta sauvegarde?', bpFolder:'Dossier du téléphone', bpAskT:'On protège ta partie?', bpAsk:'Le jeu peut sauvegarder ta partie tout seul et la retrouver si tu le réinstalles. On la met où?', bpLater:'Pas maintenant', bpT:'Sauvegarde automatique', bpOff:'Garde ta partie toute seule dans un dossier de ce téléphone. Elle y reste même si le jeu est retiré.', bpOn:'Activée. Dernière sauvegarde : {t}, dans le dossier {f}.', bpPick:'Choisir un dossier', bpChange:'Changer de dossier', bpHint:'Dans la prochaine fenêtre : Utiliser ce dossier, puis Autoriser. Tu as réinstallé le jeu? Choisis le même dossier et ta partie revient.', bpFoundT:'On a retrouvé ta partie!', bpFound:'Niveau {n}, {s} étoiles', bpBring:'La reprendre', bpKeep:'Garder celle-ci', bpSet:'Sauvegarde activée. Ta partie est en sécurité!', bpNone:'Aucune partie dans ce dossier. La sauvegarde est activée.', bpBad:'La dernière sauvegarde a échoué. Choisis le dossier de nouveau.', bpPlayed:'Tu as déjà joué?', bpNoPick:'Ce téléphone ne peut pas ouvrir ses dossiers d’ici.', bpNow:'à l’instant', bpAt:'aujourd’hui à {h}', bpRow:'Dossier du téléphone, Google Drive ou code', bpWay:'Ou avec un code', autoRow:'Mises à jour automatiques', autoSub:'Le jeu se met à jour tout seul quand tu l’ouvres', updAuto:'Mise à jour du jeu…', remindRow:'Rappel du jour', remindSub:'Un petit mot quand ton cadeau du jour est prêt, seulement les jours où tu n’as pas joué',
       remindBlocked:'Désactivé pour Détour! dans les réglages du téléphone', remindAskT:'Un rappel demain?',
       remindAsk:'Tu veux un petit mot quand le cadeau de demain sera prêt? Seulement les jours où tu n’as pas joué. Tu peux l’arrêter dans Réglages.',
       remindYes:'Oui, rappelle-moi', remindNo:'Non merci', remindOnToast:'Rappel activé. À demain!', remindChan:'Rappels du jour',
@@ -4602,7 +4622,7 @@ window.Core = (function(){
      every opening (the chapter card and the friend question came back each time, the chosen friend, jigsaws, bonuses and the
      Relaxed, Larger text and Share stats switches were lost). work/t_save.js fails if anything the game saves is on neither list. */
   var LATER = {avSeen:'number', bigText:'boolean', bonus:'object', chSeen:'number', dstreak:'object', face:'string', fbq:'array', frAsk:'number', frMet:'number', frOn:'number', frSeen:'number',
-               frame:'string', jig:'object', klass:'number', mapTour:'number', metq:'array', pid:'string', relax:'boolean', school:'object', seenAt:'number', stN:'number', stats:'boolean'};
+               autoUpd:'boolean', bkAsk:'number', said:'object', hours:'array', noteAt:'object', frame:'string', jig:'object', klass:'number', mapTour:'number', metq:'array', pid:'string', relax:'boolean', school:'object', seenAt:'number', stN:'number', stats:'boolean'};
   function saveKeys(){ return Object.keys(save).concat(Object.keys(LATER)).filter(function(k, i, a){ return a.indexOf(k) === i; }); }
   /* The save lives in this browser's (or the app's) local storage. A second
      copy, the last one that loaded cleanly, is kept beside it: if the main
@@ -4895,7 +4915,7 @@ window.Core = (function(){
     [[0,88,2],[2,84,1],[3,79,1]],
     [[0,84,2.5],[3,79,.5],[3.5,76,.5]]
   ];
-  var music = {want:null, cur:null, bufs:{}, busy:{}, pos:{}}, MRESUME = {map:1, home:1};
+  var music = {want:null, cur:null, bufs:{}, busy:{}, pos:{}}, MRESUME = {map:1, home:1, calm:1};
   /* (v115) Every tune here is original: composed by rule and synthesised from scratch by work/music/compose.py (no samples,
      no outside recordings, no AI music service), so there is nothing to license. They replaced the v87 tracks.
      (assets/music, Opus, each a seamless loop at the same loudness): home, the map, calm
@@ -25587,6 +25607,103 @@ window.SyrupLogic = (function(){
 })();
 </script>
 <script>
+/* (v147) What Ti-Cône says, by the calendar. Don, 25 December: "can we add some seasonal messages to Ti-Cône but managed ... we can learn a
+   lot from Duolingo". Montréal's year, day by day: his greeting on the home street, the lines he says when tapped, and the note on the phone.
+   How the notes are run: one a day at most, about what is waiting (a streak, a medal) before anything else; at the hour the player
+   usually plays, never at night; a line is not used again until the others have had their turn; if nobody comes back they grow rarer
+   (1, 2, 4, 7, 14, 30 days) and the last one says so and stops. Kind, never reproachful: the game is for all ages.
+   Lines are pairs [English, French]. t: said by Ti-Cône at home. n: written on the phone. {lv} is the level waiting. */
+(function(){
+  'use strict';
+  var C = window.Core;
+  var CAL = [
+    // days first (the most special wins), then the stretches of the year
+    {id:'newyear', a:101, b:103, day:1, t:[['Happy New Year! Shall we open a new street?', 'Bonne année! On ouvre une nouvelle rue?']], n:[['Happy New Year! Level {lv} is waiting for you.', 'Bonne année! Le niveau {lv} t’attend.']]},
+    {id:'friends', a:212, b:214, day:1, t:[['You are my favourite person on this street.', 'Tu es ma personne préférée de la rue.']], n:[['Happy friendship day from your favourite cone.', 'Bonne fête de l’amitié, de la part de ton cône préféré.']]},
+    {id:'fools', a:401, b:401, day:1, t:[['Surprise: I am really a carrot. April Fools!', 'Surprise : je suis une carotte. Poisson d’avril!']], n:[['All the lights are green today. April Fools!', 'Tous les feux sont verts aujourd’hui. Poisson d’avril!']]},
+    {id:'earth', a:422, b:422, day:1, t:[['Let us plant something green today.', 'On plante quelque chose de vert aujourd’hui?']], n:[['A green day in the city. Come for a stroll!', 'Une journée verte en ville. Viens te promener!']]},
+    {id:'longday', a:620, b:621, day:1, t:[['The longest day of the year. More sun to play!', 'Le plus long jour de l’année. Plus de soleil pour jouer!']], n:[['The longest day of the year has room for one more level.', 'Le plus long jour de l’année a de la place pour un niveau de plus.']]},
+    {id:'moving', a:630, b:702, day:1, t:[['Moving day! Careful with the sofa on the stairs.', 'Jour de déménagement! Attention au sofa dans l’escalier.']], n:[['Everybody is moving today. Can you help load the truck?', 'Tout le monde déménage aujourd’hui. Tu aides à remplir le camion?']]},
+    {id:'spooky', a:1029, b:1031, day:1, t:[['Boo! Did I scare you?', 'Bou! Je t’ai fait peur?'], ['My costume? A traffic cone.', 'Mon costume? Un cône de chantier.']], n:[['Knock knock! Your daily gift is the treat.', 'Toc toc! Ton cadeau du jour, c’est le bonbon.']]},
+    {id:'merry', a:1224, b:1226, day:1, t:[['Merry Christmas! I wrapped a street for you.', 'Joyeux Noël! J’ai emballé une rue pour toi.'], ['Happy holidays from the whole street!', 'Joyeuses fêtes de la part de toute la rue!']], n:[['Happy holidays! The street is lit up for you.', 'Joyeuses fêtes! La rue est illuminée pour toi.']]},
+    {id:'lastday', a:1230, b:1231, day:1, t:[['One last street before the new year?', 'Une dernière rue avant la nouvelle année?']], n:[['One last street before the new year?', 'Une dernière rue avant la nouvelle année?']]},
+
+    {id:'cold', a:104, b:211, t:[['It is so cold my stripes are shivering.', 'Il fait si froid que mes rayures frissonnent.'], ['Tuque, mitts, and off we go!', 'Tuque, mitaines, et on y va!'], ['Hot chocolate first, then traffic.', 'Un chocolat chaud d’abord, le trafic ensuite.']], n:[['Too cold outside? The city is warm in here.', 'Trop froid dehors? Ici, la ville est bien au chaud.'], ['The rink is ready. Bring your mitts!', 'La patinoire est prête. Apporte tes mitaines!']]},
+    {id:'snow', a:215, b:307, t:[['The snow is higher than me. See my tip?', 'La neige est plus haute que moi. Tu vois ma pointe?'], ['Have you seen the snowplow? I am behind it.', 'As-tu vu la déneigeuse? Je suis juste derrière.']], n:[['A snowplow needs a good driver. Are you free?', 'Une déneigeuse cherche un bon conducteur. Tu es libre?'], ['Fresh snow on the map today.', 'De la neige fraîche sur la carte aujourd’hui.']]},
+    {id:'sugar', a:308, b:410, t:[['Sugar shack season! I smell maple.', 'C’est le temps des sucres! Ça sent l’érable.'], ['One more taffy on snow, please.', 'Encore une tire sur la neige, s’il te plaît.']], n:[['The maple sap is running. Come and pour the syrup!', 'L’eau d’érable coule. Viens verser le sirop!'], ['The sugar shack is open. It smells wonderful.', 'La cabane à sucre est ouverte. Ça sent si bon.']]},
+    {id:'potholes', a:411, b:430, t:[['Pothole season! Follow me, I know the way.', 'La saison des nids-de-poule! Suis-moi, je connais le chemin.'], ['Spring cleaning: I washed my stripes.', 'Grand ménage du printemps : j’ai lavé mes rayures.']], n:[['Potholes everywhere! I know a better road.', 'Des nids-de-poule partout! Je connais une meilleure route.']]},
+    {id:'bloom', a:501, b:531, t:[['The cherry trees are in bloom. Achoo!', 'Les cerisiers sont en fleurs. Atchoum!'], ['The terraces are open. I saved you a chair.', 'Les terrasses sont ouvertes. Je t’ai gardé une chaise.']], n:[['Flowers all over the map. Come and see!', 'Des fleurs partout sur la carte. Viens voir!'], ['A sunny terrace and one small level?', 'Une terrasse au soleil et un petit niveau?']]},
+    {id:'june', a:601, b:629, t:[['Bike paths, ice cream, and me. What a month!', 'Des pistes cyclables, de la crème glacée et moi. Quel mois!'], ['The market smells like strawberries.', 'Le marché sent les fraises.']], n:[['Ripe strawberries at the market, a level on the map.', 'Des fraises au marché, un niveau sur la carte.']]},
+    {id:'fest', a:703, b:718, t:[['Hear that music? The festivals are here.', 'Tu entends la musique? Les festivals sont là.'], ['I am dancing. You cannot see it, but I am.', 'Je danse. Ça ne se voit pas, mais je danse.']], n:[['There is music in the streets tonight.', 'Il y a de la musique dans les rues ce soir.']]},
+    {id:'holiday', a:719, b:802, t:[['Construction holiday! Even cones need a rest.', 'Les vacances de la construction! Même les cônes se reposent.'], ['I am on holiday. In the middle of the road.', 'Je suis en vacances. Au milieu de la rue.']], n:[['The cones are on holiday. The road is all yours!', 'Les cônes sont en vacances. La route est à toi!']]},
+    {id:'heat', a:803, b:825, t:[['It is so hot my clay is going soft.', 'Il fait si chaud que ma pâte ramollit.'], ['Find me some shade and a cold lemonade.', 'Trouve-moi de l’ombre et une limonade bien froide.']], n:[['A cool drink and one small level?', 'Une boisson fraîche et un petit niveau?']]},
+    {id:'school', a:826, b:914, t:[['Back to school! I already lost my pencil.', 'C’est la rentrée! J’ai déjà perdu mon crayon.'], ['Homework first. Then we play!', 'Les devoirs d’abord. Ensuite, on joue!']], n:[['Back to school. A five minute break with me?', 'C’est la rentrée. Une pause de cinq minutes avec moi?']]},
+    {id:'apples', a:915, b:930, t:[['Going apple picking? Save me one.', 'Tu vas aux pommes? Garde-m’en une.'], ['The mornings are crisp. So are the apples.', 'Les matins sont frais. Les pommes aussi.']], n:[['The apples are ripe, and level {lv} is ready.', 'Les pommes sont mûres, et le niveau {lv} est prêt.']]},
+    {id:'leaves', a:1001, b:1028, t:[['The mountain is orange. Finally, my colour!', 'La montagne est orange. Enfin, ma couleur!'], ['I hid in a pile of leaves. Nobody noticed.', 'Je me suis caché dans les feuilles. Personne n’a rien vu.']], n:[['The mountain is wearing my colour. Come and look!', 'La montagne porte ma couleur. Viens la voir!'], ['Leaves are falling on the map today.', 'Les feuilles tombent sur la carte aujourd’hui.']]},
+    {id:'grey', a:1101, b:1121, t:[['Grey November? I am bright orange.', 'Novembre est gris? Moi, je suis orange vif.'], ['Warm bagels are the answer to rain.', 'Contre la pluie, rien ne vaut un bagel chaud.']], n:[['A grey day? I know where to find some colour.', 'Il fait gris? Je sais où trouver de la couleur.']]},
+    {id:'firstsnow', a:1122, b:1209, t:[['I saw a snowflake. Or was it flour?', 'J’ai vu un flocon. Ou était-ce de la farine?'], ['Winter boots on? Then follow me!', 'Tes bottes d’hiver sont mises? Alors, suis-moi!']], n:[['The first snow is falling on the map.', 'La première neige tombe sur la carte.']]},
+    {id:'lights', a:1210, b:1223, t:[['The city is glowing tonight. So am I!', 'La ville brille ce soir. Moi aussi!'], ['A star on my tip: do I look like a tree?', 'Une étoile sur ma pointe : j’ai l’air d’un sapin?'], ['The street smells like cinnamon.', 'La rue sent la cannelle.']], n:[['The lights are up all over the city. Come and see!', 'Les lumières brillent dans toute la ville. Viens voir!'], ['Hot chocolate, a blanket, and level {lv}?', 'Un chocolat chaud, une couverture et le niveau {lv}?']]},
+    {id:'between', a:1227, b:1229, t:[['Still in your pyjamas? Perfect. Me too.', 'Encore en pyjama? Parfait. Moi aussi.']], n:[['Pyjamas, leftovers, and one small level?', 'Pyjama, restes du souper et un petit niveau?']]}
+  ];
+  // the day of the week and the hour, said now and then
+  var DAY = {1:['Monday again? One small level first.', 'Encore lundi? Un petit niveau d’abord.'], 5:['It is Friday! Shall we dance in the street?', 'C’est vendredi! On danse dans la rue?'], 6:['Saturday! The whole city is ours.', 'Samedi! Toute la ville est à nous.'], 0:['Sunday smells like warm bagels.', 'Le dimanche sent les bagels chauds.']};
+  var LATE = ['It is late. One level, then bed?', 'Il est tard. Un niveau, puis dodo?'], SPRING = ['We lost an hour. I looked under every cone.', 'On a perdu une heure. J’ai cherché sous tous les cônes.'], FALL = ['One extra hour today. Let us play!', 'Une heure de plus aujourd’hui. On joue!'];
+  // notes for any time of the year
+  var ANY = [['I kept your place. Level {lv} is open.', 'Je t’ai gardé ta place. Le niveau {lv} est ouvert.'], ['The street is quiet today. Shall we wake it up?', 'La rue est calme aujourd’hui. On la réveille?'], ['Five minutes? I know a good street.', 'Cinq minutes? Je connais une belle rue.'],
+    ['I polished my stripes. Come and see!', 'J’ai poli mes rayures. Viens voir!'], ['Your daily gift is ready. Come and open it!', 'Ton cadeau du jour est prêt. Viens l’ouvrir!'], ['A new daily Métro puzzle is waiting for you.', 'Un nouveau casse-tête de métro t’attend.']];
+  var GAP = {4:['A new corner of Montréal is waiting for you.', 'Un nouveau coin de Montréal t’attend.'], 7:['The map is right where you left it, at level {lv}.', 'La carte est exactement où tu l’as laissée, au niveau {lv}.'], 14:['I still have your place, level {lv}. No rush!', 'J’ai encore ta place, niveau {lv}. Rien ne presse!'],
+    30:['I will stop writing for now. The street is open whenever you like!', 'J’arrête de t’écrire pour l’instant. La rue est ouverte quand tu veux!']};
+
+  function L(p){ return p[C.save.lang === 'fr' ? 1 : 0]; }
+  function md(d){ return (d.getMonth() + 1)*100 + d.getDate(); }
+  function nth(d, m, n){ if(d.getMonth() !== m || d.getDay() !== 0) return false; return Math.ceil(d.getDate()/7) === n; }       // the n-th Sunday of a month
+  function on(d){ var k = md(d); return CAL.filter(function(e){ return k >= e.a && k <= e.b; }); }
+  /* the next line of a list: the one not said for the longest time (what was just used waits its turn) */
+  function book(){ var b = C.save.said; if(!b || typeof b !== 'object' || Array.isArray(b)) b = C.save.said = {}; return b; }
+  function hash(s){ var h = 5381, i; for(i = 0; i < s.length; i++) h = ((h*33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36).slice(-5); }
+  function pick(list, used, stamp){
+    var b = used || book(), best = null, bt = Infinity;
+    list.forEach(function(p){ var t = b[hash(p[0])] || 0; if(t < bt){ bt = t; best = p; } });
+    if(best){ b[hash(best[0])] = stamp; var ks = Object.keys(b); if(ks.length > 90) ks.sort(function(x, y){ return b[x] - b[y]; }).slice(0, ks.length - 90).forEach(function(k){ delete b[k]; }); }
+    return best;
+  }
+  var tick = 0;
+  function stampNow(d){ return Math.round(d.getTime()/1000) + (tick++ % 50)/100; }
+  /* what he says at home. first: the greeting when the game opens. Returns '' when the usual hello should be said. */
+  function home(first, d){
+    d = d || new Date(); var ev = on(d), spec = ev.filter(function(e){ return e.day; }), day = Math.floor((d.getTime() - d.getTimezoneOffset()*6e4)/864e5), h = d.getHours(), b = book(), p;
+    if(first){
+      if(b.day === day) return '';                                                                   // once a day; after that, the usual hello
+      if(spec.length) p = pick(spec[0].t, b, stampNow(d));
+      else if(nth(d, 2, 2)) p = SPRING; else if(nth(d, 10, 1)) p = FALL;
+      else if(day % 2) p = pick([].concat.apply([], ev.map(function(e){ return e.t; })), b, stampNow(d));
+      if(!p) return ''; b.day = day; return L(p);
+    }
+    var pool = [].concat.apply([], ev.map(function(e){ return e.t; })); if(DAY[d.getDay()]) pool.push(DAY[d.getDay()]); if(h >= 21 || h < 4) pool.push(LATE);
+    p = pick(pool, b, stampNow(d)); return p ? L(p) : '';
+  }
+  /* the hour the player usually plays: the middle one of the last seven times the game was opened, kept between 10:00 and 19:30 */
+  function seen(d){ d = d || new Date(); var a = Array.isArray(C.save.hours) ? C.save.hours : []; a.push(d.getHours()*60 + d.getMinutes()); C.save.hours = a.slice(-7); }
+  function minute(){ var a = (Array.isArray(C.save.hours) ? C.save.hours : []).filter(function(v){ return v >= 0 && v < 1440; }).slice().sort(function(x, y){ return x - y; }); return a.length < 3 ? 1050 : Math.max(600, Math.min(1170, a[a.length >> 1])); }
+  /* the notes for the days to come, if the player does not open the game again. first: what is really waiting tomorrow, if anything */
+  function notes(first, d){
+    d = d || new Date(); var m = minute(), lv = Math.min(1000, C.save.reached || 1), used = Object.assign({}, book()), out = [];
+    [1, 2, 4, 7, 14, 30].forEach(function(gap, i){
+      var at = new Date(d); at.setDate(at.getDate() + gap); at.setHours(Math.floor(m/60), m % 60, 0, 0);
+      var ev = on(at), spec = ev.filter(function(e){ return e.day; }), pool = [].concat.apply([], (spec.length ? spec : ev).map(function(e){ return e.n; })), p;
+      var had = out.map(function(q){ return q.p; }); pool = pool.filter(function(q){ return had.indexOf(q) < 0; }); if(!pool.length) spec = [];             // never the same note twice in one row of notes
+      if(gap === 30) p = GAP[30]; else if(spec.length && !(gap === 1 && first)) p = pick(pool, used, 9e9 + i);
+      else if(GAP[gap]) p = GAP[gap]; else if(!(gap === 1 && first)) p = pick(pool.concat(ANY.filter(function(q){ return had.indexOf(q) < 0; })), used, 9e9 + i);
+      out.push({p:p, at:at.getTime(), gap:gap, text:(p ? L(p) : first).replace('{lv}', lv)});
+    });
+    return out;
+  }
+  // tomorrow's line counts as used once the day has come
+  function sent(text, d){ [].concat.apply([], CAL.map(function(e){ return e.n; })).concat(ANY).forEach(function(p){ if(L(p).replace('{lv}', Math.min(1000, C.save.reached || 1)) === text) book()[hash(p[0])] = Math.round((d || new Date()).getTime()/1000); }); }
+  window.Say = {home:home, notes:notes, seen:seen, minute:minute, sent:sent, on:on, _all:{CAL:CAL, ANY:ANY, GAP:GAP, DAY:DAY, LATE:LATE, SPRING:SPRING, FALL:FALL}};
+})();
+</script>
+<script>
 /* Rewards: the reasons to come back tomorrow.
 
    - A daily gift on a 7-day calendar. Coming back the next day moves you one
@@ -26146,7 +26263,9 @@ window.MAP_FX = {"map_ch_oldmtl":{"atlas":"mapfx_oldmtl","trees":[[703,336,82,11
    window's own glass, its bars are where the picture has them, and nothing standing in front of a window is lit. */
 /* (v146) pts: every painted bulb by itself, found in the picture (work/art/bulbs): x, y, size, r, g, b, one after the other. The curves that stood
    in for them before were up to 20 px off, and the market had strings of light where the picture has none. */
-window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696,632],[170,1094],[150,1262],[750,1259]],"wins":[[14,303,14,17,0],[43,303,14,17,14],[48,338,13,18,28],[0,542,15,16,41],[29,543,16,15,56],[33,572,17,17,72],[104,495,14,15,89],[722,326,18,23,103],[873,311,19,18,121],[750,618,17,17,140],[849,625,17,16,157],[879,625,17,16,174],[846,654,17,16,191],[874,654,18,16,208],[0,1236,17,20,226],[56,1236,23,20,243],[1,1277,23,20,266],[63,1277,22,19,289],[822,1234,23,22,311],[862,1276,29,23,334]],"atlas":"night_oldmtl"},"map_ch_plateau":{"wins":[[28,454,29,27,0],[37,505,26,18,29],[24,662,22,23,55],[33,713,23,18,77],[842,280,23,25,100],[855,690,23,24,123],[857,908,22,21,146],[11,1115,24,21,168],[22,1166,24,19,192]],"atlas":"night_plateau"},"map_ch_royal":{"glows":[[795,182,50,"255,246,214"]]},"map_ch_port":{"lamps":[[124,423],[87,677],[181,889]],"wins":[[37,956,8,11,0],[23,961,11,12,8],[10,967,10,12,19],[36,970,11,12,29],[24,976,10,12,40],[97,1045,10,11,50],[124,1046,8,10,60],[110,1052,10,11,68],[97,1058,10,11,78],[122,1062,10,11,88],[74,1085,9,11,98],[796,926,10,11,107],[780,926,9,10,117],[779,940,10,12,126],[796,941,9,11,136],[812,941,10,11,145],[779,961,10,10,155],[812,961,9,9,165],[805,1144,8,10,174],[844,1145,8,11,182],[858,1151,8,11,190],[872,1157,8,11,198],[843,1158,9,11,206],[885,1163,9,11,215],[857,1164,8,11,224],[870,1170,11,11,232],[884,1176,9,11,243],[836,767,5,10,252],[825,772,7,11,257],[814,778,8,11,264],[804,783,8,11,272]],"wheel":[796,335,72,92,24],"glows":[[122,640,10,"255,240,190"],[155,640,10,"255,240,190"]],"atlas":"night_port"},"map_ch_market":{"strings":[]},"map_ch_islands":{"glows":[[70,612,40,"200,230,255"]]},"map_ch_fest":{"strings":[],"spots":[[93,301,"255,120,220"],[805,300,"120,200,255"],[832,311,"255,200,90"],[54,1255,"140,255,200"]],"glows":[[90,335,40,"255,190,110"],[805,338,40,"255,190,110"],[80,1272,36,"255,190,110"],[736,726,13,"255,220,140"]],"pts":[62.5,411.7,5,255,232,168,76.0,420.7,5,255,232,168,90.8,428.8,5,255,232,168,106.2,435.4,5,255,232,168,121.9,439.4,5,255,232,168,139.7,442.3,5,255,232,168,53.6,873.1,5,255,232,168,68.0,883.2,5,255,232,168,83.6,891.7,5,255,232,168,99.9,899.1,5,255,232,168,116.3,902.7,5,255,232,168,135.0,906.5,5,255,232,168,758.6,441.4,5,255,232,168,775.5,437.8,5,255,232,168,792.3,433.2,5,255,232,168,806.8,426.3,5,255,232,168,821.5,417.4,5,255,232,168,835.5,407.5,5,255,232,168,763.9,906.3,5,255,232,168,781.7,902.3,5,255,232,168,799.8,897.7,5,255,232,168,816.8,890.2,5,255,232,168,832.0,881.2,5,255,232,168,845.7,871.0,5,255,232,168,764.7,1160.6,5,255,232,168,782.8,1158.0,5,255,232,168,801.6,1153.4,5,255,232,168,835.3,1136.9,5,255,232,168,850.2,1125.4,5,255,232,168]},"map_ch_lachine":{"wins":[[151,719,10,15,0],[166,719,11,15,10]],"atlas":"night_lachine"},"map_ch_mileend":{"wins":[[141,277,10,26,0],[164,266,11,24,10],[187,254,10,25,21],[706,262,11,22,31],[730,274,11,22,42],[705,302,10,22,53],[729,314,10,19,63],[847,369,11,19,73],[167,515,14,27,84],[191,502,14,29,98],[708,510,10,23,112],[732,523,11,24,122],[70,1223,18,23,133],[759,1208,15,26,151],[811,1223,19,23,166]],"atlas":"night_mileend"},"map_ch_xmas":{"wins":[[28,509,10,19,0],[113,423,13,22,10],[114,458,13,22,23],[140,448,13,21,36],[730,429,11,18,49],[755,438,10,18,60],[779,447,12,17,70],[729,461,11,18,82],[754,470,10,18,93],[783,520,13,18,103],[812,531,13,21,116],[841,543,9,19,129],[782,554,13,21,138],[811,565,13,21,151],[25,795,11,20,164]],"strings":[],"trees":[],"atlas":"night_xmas","pts":[171.5,520.2,3,255,198,117,179.0,524.0,3,201,254,250,186.5,526.5,3,255,153,140,193.2,527.2,3,239,255,239,200.2,526.3,3,254,201,143,194.0,683.5,3,255,238,153,189.5,689.7,3,255,218,142,184.0,697.5,3,255,212,166,179.5,698.2,3,255,219,161,180.5,703.8,3,255,188,141,186.5,705.5,3,255,204,151,193.3,704.5,3,254,212,146,201.0,700.5,3,255,197,147,207.7,697.0,3,252,255,210,214.7,695.0,3,247,255,196,221.0,689.8,3,255,187,133,227.2,683.7,3,255,174,134,123.7,706.2,3,254,212,124,131.2,710.7,3,255,211,144,141.2,715.5,3,255,207,123,149.7,718.2,3,255,210,134,145.7,722.0,3,255,194,107,138.2,728.5,3,255,181,131,131.7,733.0,3,232,255,200,124.2,734.7,3,212,255,227,118.2,738.0,3,255,163,120,110.7,742.7,3,254,206,115,103.2,744.5,3,240,255,222,96.0,743.2,3,255,194,125,92.7,740.3,3,255,185,109,101.7,734.0,3,255,208,124,109.5,723.0,3,255,210,149,178.0,1106.5,3,254,200,136,184.7,1106.5,3,254,192,123,192.5,1104.0,3,227,255,246,199.5,1099.0,3,255,184,159,206.2,1094.7,3,201,233,254,213.3,1092.2,3,255,219,165,221.2,1085.7,3,255,162,141,227.7,1078.0,3,255,182,130,119.7,1128.7,3,254,197,122,128.2,1131.0,3,255,191,120,136.2,1134.0,3,255,184,110,146.5,1136.2,3,255,205,129,139.5,1143.5,3,255,158,118,134.7,1147.2,3,255,199,132,128.7,1149.8,3,229,254,199,119.7,1152.8,3,255,138,108,111.5,1161.5,3,255,199,175,102.7,1166.2,3,242,255,177,94.2,1167.5,3,255,131,131,99.5,1158.5,3,255,164,113,106.0,1149.5,3,255,205,118,112.0,1140.5,3,255,237,197,681.2,547.0,3,254,237,168,690.7,544.7,3,255,175,127,698.0,541.5,3,255,193,136,705.5,539.0,3,254,222,155,713.5,544.2,3,255,183,129,722.5,554.5,3,255,199,139,729.7,563.3,3,255,221,168,682.0,681.2,3,255,168,115,688.2,686.5,3,255,156,129,694.2,691.5,3,205,254,240,701.7,693.7,3,255,197,118,708.7,697.2,3,255,195,170,716.0,700.7,3,255,138,135,723.0,702.5,3,221,255,243,729.5,702.0,3,254,214,146,736.7,896.7,3,255,195,184,742.5,896.2,3,255,222,120,748.5,894.5,3,248,255,206,756.3,889.7,3,255,169,150,761.5,885.7,3,255,193,150,768.5,884.0,3,193,255,209,774.5,880.7,3,255,190,140,739.5,1122.7,3,255,160,130,746.5,1121.5,3,255,243,163,753.2,1118.7,3,254,187,147,761.7,1121.0,3,254,202,143,768.0,1130.0,3,251,254,175,774.7,1140.5,3,255,198,128,779.5,1147.7,3,254,157,131,785.2,1154.5,3,255,219,150,782.0,1158.0,3,255,168,141,774.7,1154.7,3,203,255,241,768.5,1151.0,3,238,255,225,762.0,1146.7,3,255,152,151,754.7,1143.8,3,216,247,255,747.5,1140.5,3,255,162,99,740.5,1134.7,3,255,198,119,731.2,1125.5,3,243,255,230,827.5,1189.5,3,255,135,110,835.2,1196.0,3,255,229,161,843.0,1200.5,3,224,255,204,850.2,1204.7,3,255,154,152,858.7,1209.5,3,255,165,162,866.7,1212.0,3,254,224,150,874.0,1212.5,3,255,183,120,808.2,689.2,3,255,205,196,799.8,702.0,3,255,201,202,820.2,707.0,3,255,238,211,815.2,707.2,3,241,255,205,792.5,712.5,3,195,246,255,819.0,715.5,3,255,241,222,807.8,726.2,3,255,221,218,787.5,729.5,3,252,254,203,801.5,729.8,3,255,226,221,793.8,730.8,3,183,240,255,816.5,734.0,3,170,234,255,812.8,738.0,3,172,240,254,828.2,742.0,3,255,209,155,821.5,752.0,3,255,228,173,799.5,754.0,3,242,255,204,816.8,757.2,3,255,195,142,826.0,761.5,3,255,116,134,809.8,761.8,3,197,255,238,802.5,764.2,3,244,255,230,773.5,764.5,3,245,255,202,795.0,765.8,3,255,217,199,780.2,766.2,3,255,245,204,787.8,766.2,3,251,255,186,802.0,783.2,3,254,195,183,835.5,785.2,3,255,219,182,800.8,786.0,3,255,198,170,784.2,787.0,3,184,251,255,829.0,789.2,3,129,192,255,786.5,792.8,3,150,242,254,764.2,795.8,3,236,255,209,818.2,797.8,3,255,213,189,810.2,801.2,3,246,254,171,773.2,802.2,3,236,255,196,780.0,804.2,3,255,250,198,795.2,804.2,3,252,255,207,787.2,805.0,3,255,190,173,826.8,809.2,3,255,242,154,796.5,811.5,3,255,177,184,826.8,815.5,3,240,255,169,795.2,816.0,3,255,176,182,120.8,822.5,3,158,236,255,103.2,832.0,3,243,255,191,113.0,840.8,3,255,218,215,121.0,841.5,3,243,255,196,121.5,851.5,3,248,255,176,116.2,855.5,3,255,227,217,110.2,857.5,3,255,200,200,92.5,860.2,3,255,229,206,140.0,873.0,3,255,192,155,92.0,876.5,3,250,246,255,136.5,878.8,3,255,217,214,115.0,882.0,3,255,252,179,132.0,883.8,3,255,253,166,112.5,886.2,3,241,255,171,126.2,888.5,3,229,255,177,119.8,893.8,3,176,230,255,138.8,894.8,3,255,180,195,111.8,895.5,3,251,255,205,84.5,897.8,3,255,244,230,105.5,898.2,3,255,222,201,99.5,899.5,3,255,200,178,103.8,908.8,3,255,186,137,81.2,910.0,3,174,251,255,149.0,920.8,3,251,255,171,71.0,924.2,3,255,255,199,143.2,924.8,3,255,173,173,136.8,928.2,3,235,255,253,96.2,928.8,3,170,249,255,129.8,931.0,3,244,255,218,121.0,934.2,3,255,220,178,136.2,936.2,3,189,237,255,105.0,937.2,3,255,204,210,148.2,947.8,3,255,250,171,117.8,949.5,3,255,185,197],"stars":[[805,660],[113,795]],"blink":1}};
+/* (v147) wins: the lit panes are now cut from the painted windows' own pixels (work/art/nightfit/fit.py, pictures at twice the size, wk): the old ones leaned
+   sideways where the painted sides are upright. ring: bulbs along the front rim of the Ferris wheel, which is a tilted oval, none where a leg stands before it. */
+window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[230,296],[220,446],[669,297],[696,631],[170,1097],[150,1267],[750,1266]],"wins":[[9,298,24,27,0],[38,298,24,27,48],[43,333,23,28,96],[0,537,20,26,142],[24,538,26,25,182],[28,567,27,27,234],[99,490,24,25,288],[717,321,28,33,336],[868,306,29,28,392],[745,613,27,27,450],[844,620,27,26,504],[874,620,26,26,558],[841,649,27,26,610],[869,649,28,26,664],[0,1231,22,30,720],[51,1231,33,30,764],[0,1272,29,30,830],[58,1272,32,29,888],[817,1229,33,32,952],[857,1271,39,33,1018]],"atlas":"night_oldmtl","wk":2},"map_ch_plateau":{"wins":[[23,449,39,37,0],[32,500,36,28,78],[19,657,32,33,150],[28,708,33,28,214],[837,275,33,35,280],[850,685,33,34,346],[852,903,32,31,412],[6,1110,34,31,476],[17,1161,34,29,544]],"atlas":"night_plateau","wk":2},"map_ch_royal":{"glows":[[795,182,50,"255,246,214"]]},"map_ch_port":{"lamps":[[123,425.5],[86,679],[182,894]],"wins":[[32,951,18,21,0],[18,956,21,22,36],[5,962,20,22,78],[31,965,21,22,118],[19,971,20,22,160],[92,1040,20,21,200],[119,1041,18,20,240],[105,1047,20,21,276],[92,1053,20,21,316],[117,1057,20,21,356],[69,1080,19,21,396],[791,921,20,21,434],[775,921,19,20,474],[774,935,20,22,512],[791,936,19,21,552],[807,936,20,21,590],[774,956,20,20,630],[807,956,19,19,670],[800,1139,18,20,708],[839,1140,18,21,744],[853,1146,18,21,780],[867,1152,18,21,816],[838,1153,19,21,852],[880,1158,19,21,890],[852,1159,18,21,928],[865,1165,21,21,964],[879,1171,19,21,1006],[831,762,15,20,1044],[820,767,17,21,1074],[809,773,18,21,1108],[799,778,18,21,1144]],"glows":[[122,640,10,"255,240,190"],[155,640,10,"255,240,190"]],"atlas":"night_port","wk":2,"ring":[741.0,364.0,732.5,348.7,728.4,332.2,726.2,315.4,726.5,297.9,731.2,281.5,740.2,266.8,753.5,256.4,769.8,251.4,787.0,252.1,803.1,257.3,818.1,265.4,830.8,276.5,841.4,289.7,849.9,304.1,857.3,319.3,861.7,335.2,864.2,351.6,863.4,368.5,859.3,384.7,850.8,399.3,837.9,409.8,805.0,414.4,789.1,409.8,774.2,401.7,750.2,378.3],"hub":[791.5,330]},"map_ch_market":{"strings":[]},"map_ch_islands":{"glows":[[70,612,40,"200,230,255"]]},"map_ch_fest":{"strings":[],"spots":[[93,301,"255,120,220"],[805,300,"120,200,255"],[834,313.5,"255,200,90"],[60,1260,"140,255,200"]],"glows":[[90,335,40,"255,190,110"],[805,338,40,"255,190,110"],[80,1272,36,"255,190,110"],[736,726,13,"255,220,140"]],"pts":[62.5,411.7,5,255,232,168,76.0,420.7,5,255,232,168,90.8,428.8,5,255,232,168,106.2,435.4,5,255,232,168,121.9,439.4,5,255,232,168,139.7,442.3,5,255,232,168,53.6,873.1,5,255,232,168,68.0,883.2,5,255,232,168,83.6,891.7,5,255,232,168,99.9,899.1,5,255,232,168,116.3,902.7,5,255,232,168,135.0,906.5,5,255,232,168,758.6,441.4,5,255,232,168,775.5,437.8,5,255,232,168,792.3,433.2,5,255,232,168,806.8,426.3,5,255,232,168,821.5,417.4,5,255,232,168,835.5,407.5,5,255,232,168,763.9,906.3,5,255,232,168,781.7,902.3,5,255,232,168,799.8,897.7,5,255,232,168,816.8,890.2,5,255,232,168,832.0,881.2,5,255,232,168,845.7,871.0,5,255,232,168,764.7,1160.6,5,255,232,168,782.8,1158.0,5,255,232,168,801.6,1153.4,5,255,232,168,835.3,1136.9,5,255,232,168,850.2,1125.4,5,255,232,168]},"map_ch_lachine":{"wins":[[146,714,20,25,0],[161,714,21,25,40]],"atlas":"night_lachine","wk":2},"map_ch_mileend":{"wins":[[136,272,20,36,0],[159,261,21,34,40],[182,249,20,35,82],[701,257,21,32,122],[725,269,21,32,164],[700,297,20,32,206],[724,309,20,29,246],[842,364,21,29,286],[162,510,24,37,328],[186,497,24,39,376],[703,505,20,33,424],[727,518,21,34,464],[65,1218,28,33,506],[754,1203,25,36,562],[806,1218,29,33,612]],"atlas":"night_mileend","wk":2},"map_ch_xmas":{"wins":[[23,504,20,29,0],[108,418,23,32,40],[109,453,23,32,86],[135,443,23,31,132],[725,424,21,28,178],[750,433,20,28,220],[774,442,22,27,260],[724,456,21,28,304],[749,465,20,28,346],[778,515,23,28,386],[807,526,23,31,432],[836,538,19,29,478],[777,549,23,31,516],[806,560,23,31,562],[20,790,21,30,608]],"strings":[],"trees":[],"atlas":"night_xmas","pts":[171.5,520.2,3,255,198,117,179.0,524.0,3,201,254,250,186.5,526.5,3,255,153,140,193.2,527.2,3,239,255,239,200.2,526.3,3,254,201,143,194.0,683.5,3,255,238,153,189.5,689.7,3,255,218,142,184.0,697.5,3,255,212,166,179.5,698.2,3,255,219,161,180.5,703.8,3,255,188,141,186.5,705.5,3,255,204,151,193.3,704.5,3,254,212,146,201.0,700.5,3,255,197,147,207.7,697.0,3,252,255,210,214.7,695.0,3,247,255,196,221.0,689.8,3,255,187,133,227.2,683.7,3,255,174,134,123.7,706.2,3,254,212,124,131.2,710.7,3,255,211,144,141.2,715.5,3,255,207,123,149.7,718.2,3,255,210,134,145.7,722.0,3,255,194,107,138.2,728.5,3,255,181,131,131.7,733.0,3,232,255,200,124.2,734.7,3,212,255,227,118.2,738.0,3,255,163,120,110.7,742.7,3,254,206,115,103.2,744.5,3,240,255,222,96.0,743.2,3,255,194,125,92.7,740.3,3,255,185,109,101.7,734.0,3,255,208,124,109.5,723.0,3,255,210,149,178.0,1106.5,3,254,200,136,184.7,1106.5,3,254,192,123,192.5,1104.0,3,227,255,246,199.5,1099.0,3,255,184,159,206.2,1094.7,3,201,233,254,213.3,1092.2,3,255,219,165,221.2,1085.7,3,255,162,141,227.7,1078.0,3,255,182,130,119.7,1128.7,3,254,197,122,128.2,1131.0,3,255,191,120,136.2,1134.0,3,255,184,110,146.5,1136.2,3,255,205,129,139.5,1143.5,3,255,158,118,134.7,1147.2,3,255,199,132,128.7,1149.8,3,229,254,199,119.7,1152.8,3,255,138,108,111.5,1161.5,3,255,199,175,102.7,1166.2,3,242,255,177,94.2,1167.5,3,255,131,131,99.5,1158.5,3,255,164,113,106.0,1149.5,3,255,205,118,112.0,1140.5,3,255,237,197,681.2,547.0,3,254,237,168,690.7,544.7,3,255,175,127,698.0,541.5,3,255,193,136,705.5,539.0,3,254,222,155,713.5,544.2,3,255,183,129,722.5,554.5,3,255,199,139,729.7,563.3,3,255,221,168,682.0,681.2,3,255,168,115,688.2,686.5,3,255,156,129,694.2,691.5,3,205,254,240,701.7,693.7,3,255,197,118,708.7,697.2,3,255,195,170,716.0,700.7,3,255,138,135,723.0,702.5,3,221,255,243,729.5,702.0,3,254,214,146,736.7,896.7,3,255,195,184,742.5,896.2,3,255,222,120,748.5,894.5,3,248,255,206,756.3,889.7,3,255,169,150,761.5,885.7,3,255,193,150,768.5,884.0,3,193,255,209,774.5,880.7,3,255,190,140,739.5,1122.7,3,255,160,130,746.5,1121.5,3,255,243,163,753.2,1118.7,3,254,187,147,761.7,1121.0,3,254,202,143,768.0,1130.0,3,251,254,175,774.7,1140.5,3,255,198,128,779.5,1147.7,3,254,157,131,785.2,1154.5,3,255,219,150,782.0,1158.0,3,255,168,141,774.7,1154.7,3,203,255,241,768.5,1151.0,3,238,255,225,762.0,1146.7,3,255,152,151,754.7,1143.8,3,216,247,255,747.5,1140.5,3,255,162,99,740.5,1134.7,3,255,198,119,731.2,1125.5,3,243,255,230,827.5,1189.5,3,255,135,110,835.2,1196.0,3,255,229,161,843.0,1200.5,3,224,255,204,850.2,1204.7,3,255,154,152,858.7,1209.5,3,255,165,162,866.7,1212.0,3,254,224,150,874.0,1212.5,3,255,183,120,808.2,689.2,3,255,205,196,799.8,702.0,3,255,201,202,820.2,707.0,3,255,238,211,815.2,707.2,3,241,255,205,792.5,712.5,3,195,246,255,819.0,715.5,3,255,241,222,807.8,726.2,3,255,221,218,787.5,729.5,3,252,254,203,801.5,729.8,3,255,226,221,793.8,730.8,3,183,240,255,816.5,734.0,3,170,234,255,812.8,738.0,3,172,240,254,828.2,742.0,3,255,209,155,821.5,752.0,3,255,228,173,799.5,754.0,3,242,255,204,816.8,757.2,3,255,195,142,826.0,761.5,3,255,116,134,809.8,761.8,3,197,255,238,802.5,764.2,3,244,255,230,773.5,764.5,3,245,255,202,795.0,765.8,3,255,217,199,780.2,766.2,3,255,245,204,787.8,766.2,3,251,255,186,802.0,783.2,3,254,195,183,835.5,785.2,3,255,219,182,800.8,786.0,3,255,198,170,784.2,787.0,3,184,251,255,829.0,789.2,3,129,192,255,786.5,792.8,3,150,242,254,764.2,795.8,3,236,255,209,818.2,797.8,3,255,213,189,810.2,801.2,3,246,254,171,773.2,802.2,3,236,255,196,780.0,804.2,3,255,250,198,795.2,804.2,3,252,255,207,787.2,805.0,3,255,190,173,826.8,809.2,3,255,242,154,796.5,811.5,3,255,177,184,826.8,815.5,3,240,255,169,795.2,816.0,3,255,176,182,120.8,822.5,3,158,236,255,103.2,832.0,3,243,255,191,113.0,840.8,3,255,218,215,121.0,841.5,3,243,255,196,121.5,851.5,3,248,255,176,116.2,855.5,3,255,227,217,110.2,857.5,3,255,200,200,92.5,860.2,3,255,229,206,140.0,873.0,3,255,192,155,92.0,876.5,3,250,246,255,136.5,878.8,3,255,217,214,115.0,882.0,3,255,252,179,132.0,883.8,3,255,253,166,112.5,886.2,3,241,255,171,126.2,888.5,3,229,255,177,119.8,893.8,3,176,230,255,138.8,894.8,3,255,180,195,111.8,895.5,3,251,255,205,84.5,897.8,3,255,244,230,105.5,898.2,3,255,222,201,99.5,899.5,3,255,200,178,103.8,908.8,3,255,186,137,81.2,910.0,3,174,251,255,149.0,920.8,3,251,255,171,71.0,924.2,3,255,255,199,143.2,924.8,3,255,173,173,136.8,928.2,3,235,255,253,96.2,928.8,3,170,249,255,129.8,931.0,3,244,255,218,121.0,934.2,3,255,220,178,136.2,936.2,3,189,237,255,105.0,937.2,3,255,204,210,148.2,947.8,3,255,250,171,117.8,949.5,3,255,185,197],"stars":[[805,660],[113,795]],"blink":1,"wk":2}};
 </script>
 <script>
 /* The opening film (v78): six close-ups of Montréal food in clay, painted by Don, played the first time
@@ -26532,7 +26651,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
     root.querySelector('.tl-dots').innerHTML = list.map(function(_, i){ return '<i' + (i === k ? ' class="on"' : '') + '></i>'; }).join('');
     var nb = root.querySelector('.tl-next'); nb.classList.toggle('last', last); nb.classList.remove('pop'); void nb.offsetWidth; nb.classList.add('pop');
     nb.textContent = last ? (kind === 'end' ? T.done : kind === 'all' && list.length > PAGES.open.length ? T.done : T.go) : T.next;
-    root.querySelector('.tl-skip').hidden = last;
+    root.querySelector('.tl-skip').hidden = last; var tb = root.querySelector('.tl-back'); if(tb && k > 0) tb.hidden = true;
     if(!first && C.snd) C.snd('ui_whoosh', .12, 1.2);
     if(kind !== 'open' && p.img === 'tale_e1'){ if(C.sfx.win) C.sfx.win(); if(C.haptic) C.haptic([20, 40, 30]); }
     if(p.img === 'tale_o3' && C.sfx.star) C.sfx.star(2);
@@ -26673,6 +26792,9 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[229,297],[220,446],[669,297],[696
     }
     root.querySelector('.tl-next').addEventListener('click', next);
     root.querySelector('.tl-frame').addEventListener('click', next);
+    /* (v147) a player who comes back after a new installation: the folder with the backup is one tap away on the very first page */
+    var pb = window.__bkPlayed; if(pb && pb.fresh()){ var bb = document.createElement('button'); bb.type = 'button'; bb.className = 'tl-skip tl-back'; bb.textContent = pb.label(); root.appendChild(bb);
+      bb.addEventListener('click', function(e){ e.stopPropagation(); if(C.sfx.tap) C.sfx.tap(); pb.pick(); }); }
     root.querySelector('.tl-skip').addEventListener('click', function(e){ e.stopPropagation(); if(C.sfx.tap) C.sfx.tap(); finish(); });
     root.addEventListener('pointerdown', function(){ if(C.ensureAudio) C.ensureAudio(); });
     page(true);
@@ -28035,7 +28157,7 @@ window.RestoreStory = {
     c.fillStyle = 'rgba(30,36,48,.24)'; c.beginPath(); c.ellipse(x, fy + 1, 15 - Math.abs(bob), 4.5, 0, 0, 6.283); c.fill();
     var CS = im.naturalHeight;                                                 // one pose is a square of the strip's height (320 px since v121)
     c.translate(x, fy - S*(CS - 2)/CS - Math.abs(bob)); if(pin.dir < 0) c.scale(-1, 1);
-    c.drawImage(im, pose*CS, 0, CS, CS, -S/2, 0, S, S);
+    c.drawImage(window.__mapDusk ? window.__mapDusk(im, 'pal_' + id, 0.8) : im, pose*CS, 0, CS, CS, -S/2, 0, S, S);      // (v147) in the evening light, like the road he stands on
     c.restore(); return true;
   }
   /* the next new thing ahead of the player: a friend (with the next chapter) or a new game or twist */
@@ -28344,7 +28466,7 @@ window.RestoreStory = {
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 146;
+  var APP_VERSION = 147;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -28474,7 +28596,8 @@ window.RestoreStory = {
     map.sx = null; var sx = [0], lr;
     for(i = 1; i <= N; i++){ lr = laneRange(stopY0(i), 54, 35); var hf = Math.min(map.amp, Math.max(12, (lr[1] - lr[0])/2)), md = (lr[0] + lr[1])/2; md = Math.max(lr[0] + hf, Math.min(lr[1] - hf, G.W/2)); sx.push(md + Math.sin(i*0.82)*hf); }
     map.sx = sx;
-    var pts = [{x:stopX(1) - 26, y:stopY0(1) + 150}];
+    sx[1] = G.W/2; if(N > 1) sx[2] = G.W/2 + (sx[2] - G.W/2)*0.6;                                                          // (v147) Don: strictly aligned. The road begins on the middle line, and stop 1, Ti-Cône and the ribbon stand on it
+    var pts = [{x:G.W/2, y:stopY0(1) + 150}];
     for(i = 1; i <= N; i++) pts.push({x:stopX(i), y:stopY0(i)});
     map.finish = {x:G.W/2, y:stopY0(N) - map.spacing*1.05};
     pts.push(map.finish);
@@ -28489,6 +28612,7 @@ window.RestoreStory = {
       curve.forEach(function(q){ var l2 = laneAt(q.y), lo = l2[0] + 28, hi2 = l2[1] - 28; if(q.x < lo) q.x = lo; else if(q.x > hi2) q.x = hi2; });
       var old = curve.map(function(q){ return q.x; }); for(i = 2; i < curve.length - 2; i++){ curve[i].x = (old[i - 2] + 2*old[i - 1] + 3*old[i] + 2*old[i + 1] + old[i + 2])/9; }
     }
+    for(i = 0; i < 32 && i < curve.length; i++){ var eu = C.clamp((i - 16)/16, 0, 1); eu = eu*eu*(3 - 2*eu); curve[i].x = G.W/2 + (curve[i].x - G.W/2)*eu; }      // straight up out of the start, then eased into the first curve
     for(i = 1; i <= N; i++) map.sx[i] = curve[i*16].x;
     map.curve = curve;
     map.pathD = null; map.zoneD = null;
@@ -29034,8 +29158,9 @@ window.RestoreStory = {
     if(fin) n += 4;                                   // the finale plays like a much later level (the tenth bus)
     var level = mod.generate(n);
     var firstTime = !C.save.seenTut[id];               // stays true until this game is first won, so a retry still teaches
-    screen = 'game'; gameStop = stop; paused = false; coachReset();
-    C.setMusic(id === 'run' ? 'run' : musicFor(place));   // winter places get the winter tunes, summer ones the swing
+    screen = 'game'; playedNow = true; gameStop = stop; paused = false; coachReset();
+    C.setMusic(id === 'run' ? 'run' : stop % 2 ? 'calm' : musicFor(place));      // (v147) Don's new in-game tune in every second level, the part of town's own tune in the others
+      // winter places get the winter tunes, summer ones the swing
     if(game && game.dispose) game.dispose();          // frees the old level's 3D scene
     if(C.preloadSnd) C.preloadSnd(mod.sounds || []);
     if(C.setAmbience) C.setAmbience(mod.ambience || (id === 'plow' ? 'amb_rink' : null));   // each place's own sounds: wind for the snowplow, the city for the rest
@@ -29065,7 +29190,7 @@ window.RestoreStory = {
     var di = dayIndex(), n = [4, 5, 6, 7, 8, 6, 7][di % 7];
     var level = Games.metro.generate(n, {seed:di*7919 + 17}), place = Places.forDay(di);
     Places.enter(place); C.setMusic('calm');
-    screen = 'game'; gameStop = 0; paused = false;
+    screen = 'game'; playedNow = true; gameStop = 0; paused = false;
     if(game && game.dispose) game.dispose();
     game = Games.metro.create(level, n, makeApi(false));
     game.isDaily = true;
@@ -29081,7 +29206,7 @@ window.RestoreStory = {
     var di = dayIndex(), place = Places.forDay(di + 3), reached = C.save.reached || 1;
     var n = Math.max(3, Math.min(30, 3 + Math.round(reached/9)));
     Places.enter(place); hidePlace(); C.setMusic('calm');
-    screen = 'game'; gameStop = 0; paused = false; coachReset();
+    screen = 'game'; playedNow = true; gameStop = 0; paused = false; coachReset();
     if(game && game.dispose) game.dispose();
     var firstTime = !C.save.seenTut.syrup;                     // (v107) the dog run is gone: the home screen's free play is the sugar shack again
     if(C.preloadSnd) C.preloadSnd(Games.syrup.sounds || []);
@@ -29096,7 +29221,7 @@ window.RestoreStory = {
   /* (v122) A jigsaw: a bonus puzzle from the home screen, outside the tour. It runs like free play (no stop, no loss). */
   function startJigsaw(pi, size){
     hidePlace(); C.setMusic('jigsaw');
-    screen = 'game'; gameStop = 0; paused = false; coachReset();
+    screen = 'game'; playedNow = true; gameStop = 0; paused = false; coachReset();
     if(game && game.dispose) game.dispose();
     if(C.preloadSnd) C.preloadSnd(Games.jigsaw.sounds || []);
     game = Games.jigsaw.create(Games.jigsaw.generate(pi, {size:size, seed:(Date.now() % 100000) + 3}), 0, makeApi(false));
@@ -29109,22 +29234,29 @@ window.RestoreStory = {
   function leaveJigsaw(){ showHome(); setTimeout(function(){ if(!homeEl.hidden && ov.hidden) window.Jigsaw.gallery(); }, 420); }
   /* (v109, v112) Words that must fit their place shrink a little until they do, never ending in dots where it can be helped:
      the play button's title and place, the line under "City tour", and the two badges on the street (which also share the width). */
+  /* scrollWidth is rounded: words half a pixel too wide were cut to "LEVEL 4..." on 360 px phones. The words themselves are measured. */
+  function tooWide(el){
+    if(el.scrollWidth > el.clientWidth) return true;
+    var g = document.createRange(); g.selectNodeContents(el); var cs = getComputedStyle(el);
+    return cs.whiteSpace === 'nowrap' && g.getBoundingClientRect().width > el.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) + 0.05;
+  }
   function fitShrink(el, min){
     if(!el || !el.offsetParent) return;
     el.style.fontSize = '';
     var fs = parseFloat(getComputedStyle(el).fontSize), n = 0;
-    while(el.scrollWidth > el.clientWidth && fs > min && n++ < 40){ fs -= 0.5; el.style.fontSize = fs + 'px'; }
+    while(tooWide(el) && fs > min && n++ < 40){ fs -= 0.5; el.style.fontSize = fs + 'px'; }
   }
   function fitHomeTitle(){
     requestAnimationFrame(function(){
       var ev = $('#hmEvent'), rs = $('#hmRestore'), stg = $('#hmStage');
-      if(ev && stg && stg.offsetWidth){                 // the festival badge takes what the Restore badge leaves, less a gap
-        ev.style.maxWidth = Math.max(120, stg.offsetWidth - 24 - 8 - (rs && !rs.hidden ? rs.offsetWidth : 0)) + 'px';
-        Array.prototype.forEach.call(ev.querySelectorAll('b, small'), function(e){ fitShrink(e, 10.5); });
+      if(ev && stg && stg.offsetWidth){                 // the two badges are tiles of one size: their words are made to fit
+        Array.prototype.forEach.call(stg.querySelectorAll('.hm-event b, .hm-event small'), function(e){ fitShrink(e, e.tagName === 'B' ? 9.5 : 9.5); });
         var sm = ev.querySelector('small');               // still too long on a narrow phone: the count stays, the clock goes
         if(sm && sm.scrollWidth > sm.clientWidth && sm.textContent.indexOf(' · ') > 0) sm.textContent = sm.textContent.split(' · ')[0];
       }
-      fitShrink($('#hmPlayTxt'), 16); fitShrink($('#hmDistSub'), 10); fitShrink(document.querySelector('#hmPlaySub .pl-place'), 8.5);
+      var tb = Array.prototype.slice.call(document.querySelectorAll('.hm-tile b')), ts = 99;          // the four tiles keep one letter size: the smallest that any of them needs
+      tb.forEach(function(e){ fitShrink(e, 10); ts = Math.min(ts, parseFloat(getComputedStyle(e).fontSize)); }); tb.forEach(function(e){ e.style.fontSize = ts + 'px'; });
+      fitShrink($('#hmPlayTxt'), 13); fitShrink($('#hmDistSub'), 10); fitShrink(document.querySelector('#hmPlaySub .pl-place'), 8.5);
     });
   }
   window.addEventListener('resize', function(){ fitHomeTitle(); });
@@ -30167,6 +30299,7 @@ window.RestoreStory = {
     c.strokeStyle = winter ? 'rgba(170,190,210,.55)' : 'rgba(220,186,130,.55)'; c.lineWidth = 5;
     c.setLineDash([1, 15]); c.stroke(P); c.setLineDash([]);
     if(edged) drawRoadRolls(c, winter);
+    if(evStep()){ c.strokeStyle = 'rgba(' + NIGHT_RGB + ',' + evA(1.05).toFixed(3) + ')'; c.lineWidth = edged ? 47.5 : 48; c.stroke(P); }       // (v147) the road lies in the same evening as the street
     // over water the path becomes a wooden bridge
     var clips = [];
     if(f && map.oldLand){ f.rivers.forEach(function(rv){ if(rv.D) clips.push([rv.D, 'nonzero']); }); f.waters.forEach(function(wq){ if(wq.D) clips.push([wq.D, 'evenodd']); }); }
@@ -30231,12 +30364,13 @@ window.RestoreStory = {
     var y1 = stopY0(1), top = y1 + map.scroll; if(top > G.H + 60 || top < -200) return;
     var mode = window.__startMode || 1, calmS = C.save.calm || reduceMotion, word = C.t('signStart'), fr = calmS ? 0 : Math.floor(map.time*3.2) % 4;
     var cone = dusked(['tc_wave1', 'tc_wave2', 'tc_wave3', 'tc_wave2'][fr]) || dusked('tc_wave1');
-    function ti(x, y, h){ if(!cone) return; var w = h*cone.width/cone.height, mv = C.aliveAt(map.time, calmS ? 'still' : 'idle', h, 2.2); sunShadow(c, x, y, w*0.72, mv.dy); C.alive(c, cone, x, y, w, h, mv); }
+    function ti(x, y, h){ if(!cone) return; var w = h*cone.width/cone.height, mv = C.aliveAt(map.time, calmS ? 'still' : 'idle', h, 2.2); sunShadow(c, x, y, w*0.72, mv.dy);
+      if(litReady('ticone')) drawLit(c, 'ticone', x + 0.0275*w, y, h, mv, map.time + 3.1, false); else C.alive(c, cone, x, y, w, h, mv); }
     if(mode === 1){                                                          // Don's choice (25 December): the ribbon, and Ti-Cône standing in the road like everyone else
-      var yr = y1 + 114, rx = pathXAt(yr), rim = MK.ribbon_green, rw = 218; if(!rim) return; var rh = rim.height*rw/rim.width, x0 = Math.max(6, Math.min(G.W - rw - 6, rx - rw/2)), yy = yr + map.scroll;
-      ti(pathXAt(y1 + 94), y1 + 95 + map.scroll, 60);
+      var yr = y1 + 114, rim = duskIm(MK.ribbon_green, 'rg'), rw = 218; if(!rim) return; var rh = rim.height*rw/rim.width, x0 = (G.W - rw)/2, yy = yr + map.scroll;
+      if(cone) ti(G.W/2 - 0.0275*60*cone.width/cone.height, y1 + 95 + map.scroll, 60);      // his foot plate sits a little right of the middle of his picture
       c.save(); c.fillStyle = 'rgba(30,26,40,.2)'; c.beginPath(); c.ellipse(x0 + rw/2 + 3, yy + rh*0.62, rw*0.42, 5, 0, 0, 6.283); c.fill();
-      c.drawImage(rim, x0, yy - rh*0.42, rw, rh); c.lineJoin = 'round'; c.lineWidth = 4; c.strokeStyle = RIB_INK.ribbon_green; c.fillStyle = '#fff'; ribbonText(c, word, x0, yy - rh*0.42, rw, rh, rw*0.6, 0); c.restore();
+      c.drawImage(rim, x0, yy - rh*0.42, rw, rh); c.lineJoin = 'round'; c.lineWidth = 4; c.strokeStyle = evC(RIB_INK.ribbon_green); c.fillStyle = evC('#ffffff', 0.5); ribbonText(c, word, x0, yy - rh*0.42, rw, rh, rw*0.6, 0); c.restore();
     } else if(mode === 2){
       var yb = y1 + 88, bx = pathXAt(yb), ang = Math.atan2(24, pathXAt(yb + 12) - pathXAt(yb - 12)) - Math.PI/2, q = 7.8, i, k;
       c.save(); c.translate(bx, yb + map.scroll); c.rotate(ang);
@@ -30257,13 +30391,13 @@ window.RestoreStory = {
     var Z = zoneDef(zi), zn = map.zones[zi], locked = zn.first > C.save.reached;
     var txt = C.t('zoneN').replace('{n}', zi + 1) + ' · ' + zoneName(zi);
     if(MK_OK){                                       // your painted ribbon, the zone's name across it
-      var rk = RIB_OF[Z.kind] || 'ribbon_blue', rim = MK[rk], rw = Math.min(G.W - 40, 300), rh = rim.height*rw/rim.width;
+      var rk = RIB_OF[Z.kind] || 'ribbon_blue', rim = duskIm(MK[rk], rk), rw = Math.min(G.W - 40, 300), rh = rim.height*rw/rim.width;
       c.save();
       if(locked){ c.globalAlpha = 0.9; if('filter' in c) c.filter = 'saturate(0.45) brightness(1.05)'; }
       c.drawImage(rim, G.W/2 - rw/2, y - rh*0.42, rw, rh);
       if('filter' in c) c.filter = 'none';
       c.font = '17px "Fredoka", "Poppins Text", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.lineJoin = 'round'; c.lineWidth = 4; c.strokeStyle = RIB_INK[rk]; c.fillStyle = '#fff';
+      c.lineJoin = 'round'; c.lineWidth = 4; c.strokeStyle = evC(RIB_INK[rk]); c.fillStyle = evC('#ffffff', 0.5);
       var x0 = G.W/2 - rw/2, y0 = y - rh*0.42;
       ribbonText(c, txt, x0, y0, rw, rh, rw*0.66 - (locked ? 22 : 0), locked ? 10 : 0);
       if(locked){ var plx = G.W/2 - rw*0.33 + 8; drawPadlock(c, plx, ribbonY(x0, y0, rw, rh, plx), 0.75); }
@@ -30328,7 +30462,7 @@ window.RestoreStory = {
     }
     var grey = st === 0;
     if(MK_OK){                                       // the painted chest: grey and dim until ready, open once claimed
-      var cim = st === 2 ? MK.reward_chest_open : MK.reward_chest_closed, cw = st === 2 ? 60 : 56, chh = cim.height*cw/cim.width;
+      var cim = duskIm(st === 2 ? MK.reward_chest_open : MK.reward_chest_closed, st === 2 ? 'cho' : 'chc', st === 1 ? 0.4 : 1), cw = st === 2 ? 60 : 56, chh = cim.height*cw/cim.width;
       if(grey){ c.globalAlpha = 0.75; if('filter' in c) c.filter = 'grayscale(0.9)'; }
       if(st === 2) c.globalAlpha = 0.8;
       c.drawImage(cim, -cw/2, 16 - chh, cw, chh);
@@ -30443,13 +30577,13 @@ window.RestoreStory = {
     var N = DISTRICTS[0].stops, reached = C.save.reached, cur = Math.min(reached, N);
     var open = i <= reached, current = i === cur, stars = starsAt(i), R = stopRadius(i);
     var key = !open ? 'bt_stone' : isFinale(i) ? 'btn_crown' : current ? 'bt_coral' : stars ? 'bt_yellow' : isHardStop(i) ? 'bt_lilac' : 'bt_mint';
-    var im = MK[key], sc = R/(key === 'btn_crown' ? MK_W : MK_W2)*(current ? 1 + 0.035*Math.sin(map.time*3.2) : 1);
+    var im = duskIm(MK[key], key), ink = evC(MK_INK[key] || '#7b808a'), sc = R/(key === 'btn_crown' ? MK_W : MK_W2)*(current ? 1 + 0.035*Math.sin(map.time*3.2) : 1);
     if(key === 'bt_coral') sc *= 1.04;
     var w = im.width*sc, h = im.height*sc, f = MK_FACE[key];
     /* (v138) The stops belong to the map now: each one is a thick clay disc lying on the road, seen at the same slant as the
        houses (flattened to STOP_SQ), with a side wall in its darker shade and a soft shadow where it meets the ground.
        Before, they were round buttons seen from straight above and looked pasted on (Don, 24 December). */
-    var pulse = current ? 1 + 0.035*Math.sin(map.time*3.2) : 1, Rr = R*1.12*pulse, th = Math.max(4, R*0.2), wall = MK_INK[key] || '#7b808a';
+    var pulse = current ? 1 + 0.035*Math.sin(map.time*3.2) : 1, Rr = R*1.12*pulse, th = Math.max(4, R*0.2), wall = ink;
     c.save();
     if(!SH_SOFT){ SH_SOFT = shadowBlob(.46, .24); SH_CORE = shadowBlob(.7, .38); }
     c.globalAlpha = shadowDay();                                    // a soft shadow hugging the disc, a little more of it on the side away from the sun
@@ -30459,26 +30593,27 @@ window.RestoreStory = {
     c.fillStyle = gw; c.beginPath(); c.ellipse(x, y + th, Rr, Rr*STOP_SQ, 0, 0, TAU); c.fill(); c.fillRect(x - Rr, y, Rr*2, th);
     c.translate(x, y); c.scale(1, STOP_SQ);
     // (v96) the open stops are Don's white clay button with its rolled rim, in the stop's colour
-    if(!(MK_TINT[key] && C.clayDisc(c, 0, 0, Rr, MK_TINT[key])))
+    if(!(MK_TINT[key] && C.clayDisc(c, 0, 0, Rr, evC(MK_TINT[key], current ? 0.7 : 1))))
       c.drawImage(im, -w*f[0], -h*f[1], w, h);                  // its soft shadow is in the picture
     c.restore();
     if(!open) return;                                         // the stone has its padlock painted on
     var ny = key === 'btn_crown' ? y + R*0.2*STOP_SQ : y + 1, nf = key === 'btn_crown' ? R*0.8 : R*0.95;
     c.font = Math.round(nf) + 'px "Fredoka", "Poppins Text", sans-serif';
     c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.lineJoin = 'round'; c.lineWidth = 5; c.strokeStyle = MK_INK[key];
+    c.lineJoin = 'round'; c.lineWidth = 5; c.strokeStyle = MK_INK[key] ? ink : '#7b808a';
     c.save(); c.translate(x, ny); c.scale(1, 0.9);                // the number lies on the disc too
-    c.strokeText(String(i), 0, 0); c.fillStyle = '#fff'; c.fillText(String(i), 0, 0); c.restore();
+    c.strokeText(String(i), 0, 0); c.fillStyle = evC('#ffffff', 0.4); c.fillText(String(i), 0, 0); c.restore();       // the number stays the brightest
     if(!isFinale(i)){                                         // the game, as a small badge
       var bx = x + R*0.88, by = y - R*0.62;
-      if(!drawBadge(c, gameFor(i), bx, by, 16)){
+      if(drawBadge(c, gameFor(i), bx, by, 16)){ if(evStep()){ c.fillStyle = 'rgba(' + NIGHT_RGB + ',' + evA(0.8).toFixed(3) + ')'; c.beginPath(); c.arc(bx, by, 16, 0, TAU); c.fill(); } }
+      else {
         c.fillStyle = 'rgba(30,36,48,.25)'; c.beginPath(); c.arc(bx, by + 1.5, 11, 0, TAU); c.fill();
         c.fillStyle = '#fff'; c.beginPath(); c.arc(bx, by, 11, 0, TAU); c.fill();
         gameIcon(c, gameFor(i), bx, by, 8);
       }
     }
     if(stars){                                                // the clay tag, a gold clay star pressed into each hollow earned
-      var pl = MK.bt_tag, pw = R*2.1, ph = pl.height*pw/pl.width, px = x - pw/2, py = y + R*0.72, st = MK.icon_star;
+      var pl = duskIm(MK.bt_tag, 'tag'), pw = R*2.1, ph = pl.height*pw/pl.width, px = x - pw/2, py = y + R*0.72, st = duskIm(MK.icon_star, 'st', 0.5);
       c.drawImage(pl, px, py, pw, ph);
       TAG_STARS.forEach(function(q, k){
         if(k >= stars) return;
@@ -30554,13 +30689,46 @@ window.RestoreStory = {
   /* (v143) Don, 25 December: the start arch's "lighting and appearance does not match with surrounding". Its picture and its
      cone's (st_cone1 to 3) are relit for the map (work/art/relight.py: light from the upper right like the houses, calmer colour,
      darker at the foot), and at dusk they take the same tint the street takes. Kept ready in six steps of evening. */
-  var DUSK = {};
-  function dusked(name){
-    var im = C.uiImg(name), k = 0; if(!im || !im.width) return im; try { k = Math.round(Math.max(0, Math.min(1, nightK()))*5); } catch(e){}
-    if(!k) return im; var id = name + k; if(DUSK[id]) return DUSK[id];
-    var cv = document.createElement('canvas'), f = k/5, x; cv.width = im.width; cv.height = im.height; x = cv.getContext('2d'); x.drawImage(im, 0, 0);
-    x.globalCompositeOperation = 'multiply'; x.fillStyle = 'rgb(' + [198, 201, 226].map(function(v){ return Math.round(255 - (255 - v)*f); }).join(',') + ')'; x.fillRect(0, 0, cv.width, cv.height);
-    x.globalCompositeOperation = 'destination-in'; x.drawImage(im, 0, 0); return (DUSK[id] = cv);
+  /* (v147) Don: "adjust the lighting of the road through the map and the level buttons to match the evening light". Everything that
+     stands on the map now takes the same blue evening the street pictures take (drawNight), a little less of it, so the way and the
+     numbers stay easy to see. evC: a colour in the evening; evA: how much evening; duskIm: a picture in the evening, kept ready in
+     eight steps (only the step in use is kept). */
+  var DUSK = {}, DUSK_K = -1, NIGHT_RGB = '26,34,86';
+  function evStep(){ var k = 0; try { k = Math.round(Math.max(0, Math.min(1, nightK()))*8); } catch(e){} if(k !== DUSK_K){ DUSK_K = k; DUSK = {}; } return k; }
+  function evA(f){ return 0.36*(f == null ? 1 : f)*evStep()/8; }
+  function evC(hex, f){ var a = evA(f); return a > 0.01 ? hex6(mixHex(hex6(hex), '#1a2256', a)) : hex; }
+  function duskIm(im, id, f){
+    var w = im && (im.naturalWidth || im.width); if(!w) return im; var k = evStep(); if(!k) return im;
+    id += '|' + (f || 1); if(DUSK[id] && DUSK[id].from === im) return DUSK[id];
+    var cv = document.createElement('canvas'), x; cv.width = w; cv.height = im.naturalHeight || im.height; x = cv.getContext('2d'); x.drawImage(im, 0, 0);
+    x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(' + NIGHT_RGB + ',' + evA(f).toFixed(3) + ')'; x.fillRect(0, 0, cv.width, cv.height);
+    cv.from = im; return (DUSK[id] = cv);
+  }
+  function dusked(name){ return duskIm(C.uiImg(name), name); }
+  window.__mapDusk = duskIm;
+  /* (v147) Don: "in night can we make our characters hold a lantern ... they have to raise their hand". From dusk on the 22 storyboard people and
+     Ti-Cône are his lantern figures of 25 December: the body (looking ahead, or at the light), the raised arm turning at the shoulder, and
+     the lantern swinging from the fist (work/art/lantern: fig.py, pieces.py). Every few seconds they lift it a little higher and look at it.
+     LIT: lantern, body w h in the picture, its left, top, width and height; the arm the same; shoulder; grip; lantern size; under the fist.
+     Lengths are shares of the figure's height, from between the feet and from the top of the head. */
+  var LIT = {"clock":["ship",186,302,-0.357,-0.0036,0.6205,1.0072,71,64,-0.3534,0.3022,0.2374,0.214,-0.1382,0.4092,-0.3076,0.3471,0.1565,0.3076,0.3723],"notredame":["street",116,302,-0.1652,-0.0036,0.3878,1.0072,76,60,-0.3393,0.307,0.2531,0.2011,-0.1083,0.4022,-0.2971,0.3501,0.1311,0.3016,0.3752],"plateau":["street",124,302,-0.2032,-0.0036,0.4119,1.0072,70,66,-0.3219,0.2752,0.232,0.2212,-0.1121,0.3908,-0.2761,0.3543,0.1313,0.3022,0.3795],"bakery":["rail",131,302,-0.2181,-0.0036,0.4381,1.0072,73,56,-0.3294,0.316,0.2424,0.1867,-0.1092,0.4111,-0.2828,0.3573,0.1293,0.307,0.3824],"market":["street",118,302,-0.1756,-0.0036,0.3943,1.0072,65,55,-0.3118,0.3315,0.2168,0.1828,-0.117,0.4283,-0.2715,0.371,0.1308,0.3011,0.3961],"cross":["camp",116,302,-0.1756,-0.0036,0.3871,1.0072,73,57,-0.3387,0.3136,0.2419,0.19,-0.1188,0.4194,-0.2885,0.353,0.1434,0.3065,0.3781],"stadium":["rail",132,302,-0.2136,-0.0036,0.4399,1.0072,69,55,-0.3178,0.3052,0.2298,0.1831,-0.1101,0.3842,-0.2783,0.3465,0.1293,0.307,0.3716],"biosphere":["camp",129,302,-0.2029,-0.0036,0.4309,1.0072,67,55,-0.3232,0.3088,0.2244,0.1849,-0.1209,0.4013,-0.2729,0.3501,0.1436,0.307,0.3752],"habitat":["camp",164,302,-0.3321,-0.0036,0.5476,1.0072,72,52,-0.325,0.3214,0.2406,0.1741,-0.1074,0.4039,-0.2747,0.3537,0.1436,0.307,0.3788],"lachine":["ship",195,302,-0.3856,-0.0036,0.6486,1.0072,78,61,-0.382,0.2829,0.2595,0.2036,-0.1448,0.3928,-0.3279,0.3153,0.1586,0.3117,0.3405],"bonsecours":["street",163,302,-0.3348,-0.0036,0.5422,1.0072,72,52,-0.3312,0.325,0.2406,0.1724,-0.1128,0.4075,-0.2837,0.3555,0.1311,0.3016,0.3806],"ramezay":["street",175,302,-0.3573,-0.0036,0.5817,1.0072,78,58,-0.3555,0.3016,0.2603,0.1939,-0.1173,0.4048,-0.3043,0.3339,0.1311,0.3016,0.3591],"atwater":["rail",169,302,-0.3489,-0.0036,0.5629,1.0072,78,57,-0.3453,0.304,0.259,0.1888,-0.1085,0.402,-0.2932,0.3345,0.1295,0.3076,0.3597],"oratory":["street",170,302,-0.345,-0.0036,0.5658,1.0072,78,58,-0.3414,0.3135,0.2595,0.1946,-0.1051,0.4072,-0.2928,0.3459,0.1333,0.3063,0.3712],"bridge":["rail",107,302,-0.149,-0.0036,0.3555,1.0072,71,55,-0.3268,0.3232,0.237,0.1849,-0.1119,0.4246,-0.2801,0.3555,0.1293,0.307,0.3806],"chalet":["camp",149,302,-0.2433,-0.0036,0.4973,1.0072,77,64,-0.3671,0.3214,0.2567,0.2136,-0.1325,0.4327,-0.3187,0.3609,0.1436,0.307,0.386],"beaver":["ship",169,302,-0.3289,-0.0036,0.5627,1.0072,70,59,-0.3414,0.3315,0.233,0.1953,-0.1305,0.4328,-0.2939,0.3674,0.1559,0.3065,0.3925],"garden":["camp",120,302,-0.1634,-0.0036,0.3986,1.0072,75,57,-0.3501,0.3268,0.2496,0.1903,-0.1226,0.4336,-0.3016,0.3591,0.1436,0.307,0.3842],"lafontaine":["camp",187,302,-0.3714,-0.0036,0.6241,1.0072,74,62,-0.3678,0.3219,0.2482,0.2068,-0.1418,0.4308,-0.321,0.3633,0.1439,0.3076,0.3885],"windsor":["rail",166,302,-0.336,-0.0036,0.555,1.0072,71,57,-0.327,0.3369,0.2378,0.191,-0.1123,0.4261,-0.2856,0.373,0.1297,0.3063,0.3982],"levis":["ship",137,302,-0.1817,-0.0036,0.455,1.0072,77,66,-0.3795,0.3363,0.2554,0.2194,-0.1463,0.4604,-0.3345,0.3723,0.1583,0.3129,0.3975],"stage":["rail",107,302,-0.1502,-0.0036,0.3561,1.0072,74,56,-0.3264,0.3165,0.2482,0.1871,-0.1004,0.4128,-0.2779,0.3489,0.1295,0.3076,0.3741],"ticone":["camp",233,301,-0.3425,-0.0021,0.778,1.0042,98,60,-0.4736,0.3436,0.3277,0.1998,-0.1962,0.4397,-0.4075,0.3975,0.1533,0.3277,0.4249]};
+  var LT_FLAME = {"ship":0.712,"street":0.674,"rail":0.7,"camp":0.594};
+  function litK(){ var k = evStep()/8; return k < 0.2 ? 0 : Math.min(1, (k - 0.2)/0.4); }
+  function litReady(id){ if(!LIT[id] || !litK()) return false; var a = C.uiImg('kpl_' + id), b = C.uiImg('lt_' + LIT[id][0]); return !!(a && a.naturalWidth && b && b.naturalWidth); }
+  function drawLit(c, id, x, y, h, o, t, flip){
+    var d = LIT[id], im = duskIm(C.uiImg('kpl_' + id), 'l_' + id, 0.7), lm = C.uiImg('lt_' + d[0]), k = litK(), still = C.save.calm || reduceMotion;
+    var ph = (t + 1.4) % 6.8, e = still || ph > 2.6 ? 0 : C.easeInOut(Math.min(1, ph/0.6))*(1 - C.easeInOut(C.clamp((ph - 1.9)/0.7, 0, 1))), look = e > 0.45;         // the lift, and the look
+    var arm = (still ? 0 : 0.03*Math.sin(t*1.25)) + 0.15*e, lag = still || ph > 3.4 ? 0 : 0.16*Math.sin(ph*4.6)*Math.exp(-ph*0.75), sw = (still ? 0 : 0.055*Math.sin(t*1.9)) + lag, f = flip ? -1 : 1, q = k*(0.93 + 0.07*Math.sin(t*9.1)*Math.sin(t*4.3));
+    c.save(); c.globalCompositeOperation = 'lighter'; c.translate(x + f*d[15]*h*0.8, y); c.scale(1, 0.44); glowAt(c, 0, 0, h*1.0, '255,158,66', 0.34*q); glowAt(c, 0, 0, h*0.40, '255,186,96', 0.15*q); c.restore();     // light on the road
+    c.save(); c.translate(x, y - o.dy); c.rotate(o.rot); c.scale(o.sx*f*h, o.sy*h); c.translate(0, -1);                                                 // one unit is the figure's height
+    c.drawImage(im, look ? d[1] + 4 : 0, 0, d[1], d[2], d[3], d[4], d[5], d[6]);
+    var ax = d[1]*2 + 8;
+    c.translate(d[13], d[14]); c.rotate(arm); c.translate(-d[13], -d[14]);
+    c.drawImage(im, ax, 0, d[7], d[8], d[9], d[10], d[11], d[12]);
+    c.save(); c.translate(d[15], d[16] + 0.012); c.rotate(-arm - f*o.rot + sw); c.drawImage(lm, -d[17]/2, -0.012, d[17], d[18]);
+    var fy = LT_FLAME[d[0]]*d[18]; c.globalCompositeOperation = 'lighter'; glowAt(c, 0, fy, 0.50, '255,150,60', 0.20*q); glowAt(c, 0, fy, 0.10, '255,206,120', 0.40*q); c.restore();
+    var fh = Math.round((d[19] - d[10])/d[12]*d[8]); c.drawImage(im, ax, 0, d[7], fh, d[9], d[10], d[11], fh/d[8]*d[12]);                                   // the fingers over the handle
+    c.restore();
   }
   function sunShadow(c, x, y, w, lift){
     if(!SH_SOFT){ SH_SOFT = shadowBlob(.46, .24); SH_CORE = shadowBlob(.7, .38); }
@@ -30652,10 +30820,16 @@ window.RestoreStory = {
     var wavingK = !calmK && wvK.complete && wvK.naturalWidth > 0 && (R0.ready || ((map.time + 2.1) % 6.4) < 1.7), picK = wavingK ? wvK : im;
     if(wavingK) mvK.rot += 0.045*Math.sin(map.time*9);
     sunShadow(c, kx, ky, w*0.95, hopK);                            // soft, on the ground to the left, the way the houses throw theirs
-    C.alive(c, picK, kx, ky, h*picK.naturalWidth/picK.naturalHeight, h, mvK);
+    if(litReady(R0.id)){                                          // which side the lantern hangs on: where it hides least of the numbers and his words
+      var cs = cur || Math.min(C.save.reached, DISTRICTS[0].stops), hid = function(f){ var q = [kx + (f > 0 ? -0.44 : 0.20)*h, ky - 0.72*h, kx + (f > 0 ? -0.20 : 0.44)*h, ky - 0.32*h], v = 0;
+        [cs, cs - 1].forEach(function(n){ if(n < 1) return; var nx = stopX(n), ny = stopY0(n) + map.scroll; v += 6*ovArea(q, [nx - 20, ny - 14, nx + 20, ny + 14]) + ovArea(q, [nx - 30, ny - 26, nx + 30, ny + 30]); });
+        v += 4*ovArea(q, [spot.bx, ky + spot.bdy, spot.bx + tw, ky + spot.bdy + 21]); return v + (q[0] < 2 || q[2] > G.W - 2 ? 900 : 0); };
+      if(map.litAt !== cs + '|' + G.W){ map.litAt = cs + '|' + G.W; map.litFlip = hid(1) > hid(-1) + 1; }
+      drawLit(c, R0.id, kx, ky, h, C.aliveAt(map.time, calmK ? 'still' : R0.ready ? 'excited' : 'idle', h, 0.6), map.time, map.litFlip);
+    } else C.alive(c, duskIm(picK, (wavingK ? 'w_' : 'k_') + R0.id, 0.8), kx, ky, h*picK.naturalWidth/picK.naturalHeight, h, mvK);
     c.font = '11.5px "Fredoka", "Poppins Text", sans-serif'; var bx = spot.bx, by = ky + spot.bdy - (spot.tail === 'down' ? hopK : hopK*0.5) + bob;
     c.fillStyle = 'rgba(30,36,48,.18)'; C.rrect(c, bx, by + 2, tw, 20, 10); c.fill();
-    c.fillStyle = R0.ready ? '#fff3c4' : '#fffaf0'; C.rrect(c, bx, by, tw, 20, 10); c.fill();
+    c.fillStyle = evC(R0.ready ? '#fff3c4' : '#fffaf0', 0.7); C.rrect(c, bx, by, tw, 20, 10); c.fill();
     c.beginPath();
     if(spot.tail === 'down'){ var tx = C.clamp(kx, bx + 10, bx + tw - 10); c.moveTo(tx - 5, by + 19); c.lineTo(tx + 5, by + 19); c.lineTo(tx, by + 25); }
     else if(spot.tail === 'left'){ c.moveTo(bx + 1, by + 5); c.lineTo(bx + 1, by + 15); c.lineTo(bx - 6, by + 10); }
@@ -30676,7 +30850,7 @@ window.RestoreStory = {
     if(!calmP){ x += Math.cos(map.time*1.5)*3.2; tip += Math.sin(map.time*1.5)*1.2; }
     var col = C.AVATARS[C.save.avatar] || C.AVATARS[0];
     var nm0 = String(C.save.name || '').trim();
-    var cpin = C.tintArt && C.tintArt('cl_pin', hex6(col));
+    var cpin = C.tintArt && C.tintArt('cl_pin', hex6(evC(hex6(col), 0.6)));
     if(cpin){                                                 // (v98) Don's clay pin, in your colour, your initial pressed into its face
       var qw = 44, qh = cpin.height*qw/cpin.width, qt = tip - qh*0.97;
       sunShadow(c, x, y - R*0.2 + 2, 22 - bob*0.8, 4 + bob);          // (v138) soft, to the left, with the map's light
@@ -30838,9 +31012,9 @@ window.RestoreStory = {
       if(!on) return;
       var a = nk*(0.9 + 0.1*Math.sin(t*0.7 + i)), tv = nhash(i*3 + ci, 7) < 0.12 ? 0.75 + 0.25*Math.sin(t*9 + i*5)*Math.sin(t*2.3 + i) : 1;   // now and then a TV flickers
       c.globalCompositeOperation = 'source-over'; c.globalAlpha = 0.92*a*tv;
-      c.drawImage(atl, w[4], 0, w[2], w[3], w[0], w[1], w[2], w[3]);
+      var wk = N.wk || 1; c.drawImage(atl, w[4], 0, w[2]*wk, w[3]*wk, w[0], w[1], w[2], w[3]);
       c.globalAlpha = 1; c.globalCompositeOperation = 'lighter';
-      glowAt(c, w[0] + w[2]/2, w[1] + w[3]/2, Math.max(w[2], w[3])*1.2, '255,206,120', 0.26*a*tv);
+      glowAt(c, w[0] + w[2]/2, w[1] + w[3]/2, (Math.max(w[2], w[3]) - (wk > 1 ? 10 : 0))*1.2, '255,206,120', 0.22*a*tv);
     });
     c.globalCompositeOperation = 'lighter'; c.globalAlpha = 1;
     (N.lamps || []).forEach(function(l, i){                                   // street lamps: a bright lantern, a halo, a pool of light below
@@ -30874,6 +31048,11 @@ window.RestoreStory = {
         glowAt(c, x2, y2, 9, cc, 0.6*nk*ch); glowAt(c, x2, y2, 2.5, '255,250,235', 0.9*nk);
       }
       if(W[1] - W[3] < pb && W[1] + W[3] > pt) glowAt(c, W[0], W[1], 12, '255,230,180', 0.7*nk);
+    }
+    if(N.ring && N.hub[1] - 110 < pb && N.hub[1] + 110 > pt){                  // (v147) bulbs on the wheel's own rim, small enough to sit on it; the colours chase round
+      for(k = 0; k < N.ring.length; k += 2){ var rc = BULBS[((k >> 1) + Math.floor(t*3)) % BULBS.length], rh2 = 0.75 + 0.25*Math.sin(t*4 - k*0.45);
+        glowAt(c, N.ring[k], N.ring[k + 1], 6.5, rc, 0.62*nk*rh2); glowAt(c, N.ring[k], N.ring[k + 1], 2, '255,250,235', 0.95*nk); }
+      glowAt(c, N.hub[0], N.hub[1], 11, '255,230,180', 0.5*nk);
     }
     if(N.pts) for(k = 0, i = 0; k < N.pts.length; k += 6, i++){              // (v146) the painted bulbs themselves, each in its own colour
       var X = N.pts[k], Y = N.pts[k + 1]; if(Y > pb || Y < pt) continue;
@@ -30946,7 +31125,8 @@ window.RestoreStory = {
     drawHeader(c);
     map.soon = soonV && !soonPos && window.Fresh.drawPill ? window.Fresh.drawPill(c, G.W, G.H, map.time) : null;      // (v119) the next new thing, when its stop is off the screen
     if(map.soon) map.soon.stop = soonAt;
-    C.drawSnow(c, map.flakes, mapSeason(), nightK());
+    /* (v147) fireflies belong over grass: above water, houses and docks they looked like lamps in the wrong place */
+    if(!(nightK() > 0.4 && mapSeason() === 'summer' && chPic(zoneAtY(G.H*0.5 - map.scroll)).img !== 'map_ch_islands')) C.drawSnow(c, map.flakes, mapSeason(), nightK());
   }
   /* (v108) Life over the map: the soft shadows of clouds drifting across the city (they move with the ground when it
      scrolls), and now and then a few birds flapping across. Not at night, not in calm mode. */
@@ -31345,12 +31525,12 @@ window.RestoreStory = {
     var lx = left ? x - r - 8 - w : x + r + 8, ly = y - 9;
     // (v95) a pressed-clay tag, the way Duolingo's buttons stand up: a darker lip underneath, a lit top
     c.shadowColor = 'rgba(70,46,20,.22)'; c.shadowBlur = 5; c.shadowOffsetY = 2;
-    c.fillStyle = '#dccab0'; C.rrect(c, lx, ly + 2.5, w, 18, 9); c.fill();
+    c.fillStyle = evC('#dccab0'); C.rrect(c, lx, ly + 2.5, w, 18, 9); c.fill();
     c.shadowColor = 'transparent';
-    c.fillStyle = '#fffaf1'; C.rrect(c, lx, ly, w, 18, 9); c.fill();
-    c.fillStyle = 'rgba(255,255,255,.85)'; C.rrect(c, lx + 4, ly + 2, w - 8, 5, 2.5); c.fill();
+    c.fillStyle = evC('#fffaf1', 0.85); C.rrect(c, lx, ly, w, 18, 9); c.fill();
+    c.fillStyle = 'rgba(255,255,255,' + (0.85*(1 - 0.75*evStep()/8)).toFixed(2) + ')'; C.rrect(c, lx + 4, ly + 2, w - 8, 5, 2.5); c.fill();
     var gp8 = C.grainPattern && C.grainPattern(c); if(gp8){ c.save(); c.globalAlpha = 0.55; c.fillStyle = gp8; C.rrect(c, lx, ly, w, 18, 9); c.fill(); c.restore(); }   // the clay's grain
-    c.fillStyle = '#34404f'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = evC('#34404f'); c.textAlign = 'center'; c.textBaseline = 'middle';
     C.fitText(c, name, lx + w/2, ly + 9.5, w - 10);
     c.restore();
   }
@@ -31676,7 +31856,7 @@ window.RestoreStory = {
     ov.classList.toggle('over-home', !!(homeEl && !homeEl.hidden));   // above the home screen when opened from it
   }
   function closeOverlay(){
-    ov.hidden = true; ov.innerHTML = ''; paused = screen === 'home'; ov.classList.remove('over-home');
+    ov.hidden = true; ov.innerHTML = ''; paused = screen === 'home'; ov.classList.remove('over-home'); ov.classList.remove('over-tale');
     if(pendingPlace && screen === 'game'){ var pp = pendingPlace; pendingPlace = null; showPlace(pp); }
   }
   function langSeg(){
@@ -31915,6 +32095,7 @@ window.RestoreStory = {
     homeTimer = setInterval(function(){
       if(screen === 'home' && !homeEl.hidden) updateDailyTile(); else clearInterval(homeTimer);
     }, 30000);
+    setTimeout(function(){ askBackup(); }, 6500);
     if(!greeted){ greeted = true; (function hello(tries){ setTimeout(function(){
       if(screen !== 'home' || homeEl.hidden) return;
       if((window.DetourTale && DetourTale.playing()) || !ov.hidden || document.getElementById('splash') || (homeArt && homeArt.walking && homeArt.walking())){ if(tries < 40) hello(tries + 1); return; }   // after the story and any card, not under them
@@ -31970,7 +32151,8 @@ window.RestoreStory = {
     var art = document.getElementById('hmArt'), b = document.getElementById('hmBubble'), m = homeArt.mascot();
     var r = {width:art.offsetWidth, height:art.offsetHeight};            // (v77) layout size, right on tablets too (the screen is scaled there)
     var lines = MASCOT_LINES[C.save.lang] || MASCOT_LINES.en;
-    b.textContent = ix === 0 ? helloLine() : lines[ix % lines.length];
+    var own = window.Say ? (ix === 0 ? window.Say.home(true) : ix % 2 ? window.Say.home(false) : '') : '', hi = ix === 0 ? helloLine() : '';      // (v147) the calendar first, then his usual lines
+    b.textContent = own || hi || lines[ix % lines.length]; if(own) C.persist();
     var x = C.clamp(m.x*r.width, 120, r.width - 120);
     b.style.left = x + 'px'; b.style.top = Math.max(70, m.top*r.height - 14) + 'px';
     b.classList.add('show'); if(homeArt.talk) homeArt.talk(ix === 0 ? 3.4 : 2.2);
@@ -32087,7 +32269,7 @@ window.RestoreStory = {
   /* Where the film sits: the line of the film (a fraction of its height) that meets the top of the
      menu card, and where Ti-Cône's feet stand. Don's Gemini street (v61): the sky stays clear for the
      logo, Ti-Cône stands on the sidewalk in front of the houses, the street runs under the card. */
-  var FILM_FIT = {band:0.745, feet:0.69};
+  var FILM_FIT = {band:0.745, feet:0.724};      // (v147) Don: down onto the street, not at the back of the sidewalk
   function filmHome(box){
     box.classList.remove('is3d'); box.classList.add('isvid');
     var poses = Object.keys(TC_POSE);
@@ -32231,7 +32413,7 @@ window.RestoreStory = {
         [nt, nc, stEl[0], stEl[1]].forEach(function(e){ e.style.width = wd + 'px'; e.style.height = hd + 'px'; e.style.left = x0 + 'px'; e.style.top = y0 + 'px'; });
         dressStreet();
         vr = {w:wd, h:hd, top:y0}; nightT = 99;
-        feet = (y0 + F.feet*hd)/H; th = Math.min(0.125*hd, Math.max(56, (bot - top*H)*0.6))/H; tx = 0.5;
+        feet = (y0 + F.feet*hd)/H; th = Math.min(0.133*hd, Math.max(58, (bot - top*H)*0.62))/H; tx = 0.5;
         layout();
       },
       draw:function(dt){
@@ -32397,7 +32579,7 @@ window.RestoreStory = {
     // (v95) a replay pays only the stars it adds, plus the coins held during play; no better, no coins
     if(!fresh) bonus = better ? Math.max(5, Math.round(bonus*(res.stars - before)/3)) : 0;
     logPlay('win', {stars:res.stars});
-    if(better){ rewardEvent('win'); if(res.stars === 3) rewardEvent('stars3'); if(game.isHard) rewardEvent('hard'); }   // (v95) replays count only when better
+    if(better){ setTimeout(bkSave, 1500); rewardEvent('win'); if(res.stars === 3) rewardEvent('stars3'); if(game.isHard) rewardEvent('hard'); }   // (v95) replays count only when better
     var paidHeld = !fresh && better ? replayHeld : 0; replayHold = false; replayHeld = 0;
     if(bonus + paidHeld > 0) addCoins(bonus + paidHeld);
     var freshHTML = window.Fresh ? window.Fresh.levelWin(gameStop, {fresh:fresh, bonus:fresh ? bonus : 0}) : '';      // (v119) the bonus goal, a golden level, a keeper's thanks
@@ -32827,6 +33009,9 @@ window.RestoreStory = {
         '<button class="btn alt" id="sPlay">' + T('playLevel') + '</button>';
     } else if(sub === 'backup'){
       h = backRow() + '<div class="bk">' +
+        (BK ? '<div class="bp"><b class="bk-h">' + T('bpT') + '</b><p class="small" id="bpTxt">' + esc(bkWhen()) + '</p>' +
+          '<button class="btn" id="bpPick">' + ic('save') + T(bkInfo().on ? 'bpChange' : 'bpPick') + '</button><p class="small bp-hint">' + T('bpHint') + '</p><b class="bk-h">' + T('drT') + '</b><p class="small" id="drTxt">' + esc(drWhen()) + '</p>' +
+          ((bkInfo().drive || {}).on ? '<button class="btn alt" id="drOffB">' + T('drStop') + '</button>' : '<button class="btn" id="drPickB">' + ic('save') + T('drPick') + '</button><button class="btn alt" id="drFindB">' + ic('restart') + T('drFind') + '</button>') + '</div><b class="bk-h">' + T('bpWay') + '</b>' : '') +
         '<p class="small">' + T('backupTxt') + '</p>' +
         '<textarea class="logbox code" id="bkCode" readonly aria-label="' + T('backup') + '"></textarea>' +
         '<button class="btn alt" id="bkCopy">' + ic('save') + T('copyCode') + '</button>' +
@@ -32859,13 +33044,14 @@ window.RestoreStory = {
       var waiting = updWaiting();
       h = (waiting ? '<button class="lrow updready" id="sUpd">' + ic('restart') + rowText(T('updAvail'), T(Native && Native.restart ? 'updAvailSub' : 'updAvailSub2')) + '<i class="rdot" aria-hidden="true"></i>' + ic('chev', 'chev') + '</button>' : '') +
         linkRow('sProf', 'user', T('profile'), T('profileSub')) +
-        linkRow('sBak', 'save', T('backup'), T('backupSub')) +
+        linkRow('sBak', 'save', T('backup'), T(BK ? 'bpRow' : 'backupSub')) +
         linkRow('sHow', 'book', T('howTo'), T('howToSub')) +
         (window.School && screen !== 'game' ? linkRow('sClass', 'user', T('classRow'), T('classSub')) : '') +
         (window.DetourTale && screen !== 'game' ? linkRow('sTale', 'book', T('taleRow'), T('taleSub')) : '') +
         (window.Fresh && window.Fresh.privacy ? linkRow('sPriv', 'save', window.Fresh.privRow()[0], window.Fresh.privRow()[1]) : '') +
         (window.DetourFilm && screen !== 'game' ? linkRow('sAlbum', 'dish', T('album'), T('albumSub')) : '') +
         (window.DetourNative && !waiting ? linkRow('sUpd', 'restart', T('updCheck'), T('updSub')) : '') +
+        (Native && Native.restart ? '<div class="lrow tog">' + ic('restart') + rowText(T('autoRow'), T('autoSub')) + '<button class="switch" role="switch" data-key="autoUpd" aria-checked="' + (C.save.autoUpd !== false) + '" aria-label="' + T('autoRow') + '"></button></div>' : '') +
         (window.DetourNative && window.DetourNative.canPinWidget && window.DetourNative.canPinWidget() ? linkRow('sWidget', 'flag', T('widgetRow'), T('widgetSub')) : '') +
         linkRow('sLog', 'chat', T('feedback'), T('feedbackSub')) +
         /* (v138) "Level select: jump to any level to try it" is gone from Settings (Don, 24 December): players earn their levels.
@@ -32906,7 +33092,7 @@ window.RestoreStory = {
       b.onclick = function(){
         var key = b.dataset.key;
         if(key === 'remind'){ remindOn(C.save.remind !== 1); b.setAttribute('aria-checked', String(C.save.remind === 1)); C.sfx.tap(); return; }
-        C.save[key] = !(C.save[key] !== false && !!C.save[key]); C.persist();
+        C.save[key] = key === 'autoUpd' ? C.save.autoUpd === false : !(C.save[key] !== false && !!C.save[key]); C.persist();
         b.setAttribute('aria-checked', String(C.save[key]));
         if(key === 'haptics') C.haptic(20);
         if(key === 'calm') applyCalm();
@@ -32944,6 +33130,9 @@ window.RestoreStory = {
     if(document.getElementById('sUpd')) paintUpd();
     on('sBak', function(){ setUI.sub = 'backup'; renderPane(); });
     var code = document.getElementById('bkCode');
+    on('bpPick', function(){ BK.backupPick(); });
+    on('drPickB', function(){ drPick(false); }); on('drFindB', function(){ drPick(true); });
+    on('drOffB', function(){ BK.driveOff(); renderPane(); });
     if(code){
       code.value = C.exportCode();
       on('bkCopy', function(e){
@@ -33053,8 +33242,9 @@ window.RestoreStory = {
     if(!RM) return;
     try {
       if(C.save.remind !== 1){ RM.unremind(); return; }
-      var d = new Date(); d.setDate(d.getDate() + 1); d.setHours(17, 30, 0, 0);
-      var lines = [C.t('remind1'), C.t('remind2'), C.t('remind3')], line = lines[Math.floor(d.getTime()/864e5) % lines.length];
+      /* (v147) his calendar (39k-say.js): the hour the player usually plays, seasonal lines, no line twice in a row, and rarer notes if nobody comes back */
+      var was = C.save.noteAt; if(was && was.at && was.at < Date.now()){ window.Say.sent(was.text, new Date(was.at)); C.save.noteAt = null; }
+      var d = new Date(), line = null, mm = window.Say.minute(); d.setDate(d.getDate() + 1); d.setHours(Math.floor(mm/60), mm % 60, 0, 0);
       // (v112) still one note a day, but about what is really waiting: a festival medal within reach, or a festival about to end
       if(window.Rewards && window.Rewards.weekChip){
         var wk = window.Rewards.weekChip(), left = wk.goal - wk.n, dow = d.getDay();
@@ -33064,7 +33254,9 @@ window.RestoreStory = {
         else if(!wk.got && left > 0 && left <= 3) line = C.t('remindClose').replace('{n}', left).replace('{f}', wk.title);
         else if(!wk.got && (dow === 0 || dow === 6)) line = C.t('remindEnds').replace('{f}', wk.title);
       }
-      RM.remind(String(d.getTime()), C.tn('remindHi', 14), line.replace(/\u2060/g, ''), C.t('remindChan'));
+      var plan = window.Say.notes(line).map(function(q){ return {at:String(q.at), title:C.tn('remindHi', 14), text:q.text.replace(/\u2060/g, '')}; });
+      C.save.noteAt = {at:+plan[0].at, text:plan[0].text};
+      if(RM.remindMany) RM.remindMany(JSON.stringify(plan), C.t('remindChan')); else RM.remind(plan[0].at, plan[0].title, plan[0].text, C.t('remindChan'));      // app files before 1.0.104 can keep one note
     } catch(e){}
   }
   function remindOn(on){
@@ -33081,8 +33273,109 @@ window.RestoreStory = {
     $('#rmYes').onclick = function(){ closeOverlay(); remindOn(true); toast(C.t('remindOnToast')); };
     $('#rmNo').onclick = function(){ closeOverlay(); remindOn(false); };
   }
+  if(window.Say){ window.Say.seen(); C.persist(); }
   setTimeout(remindPlan, 2000);                    // the game opened: tomorrow's note, if any, moves on a day
+  /* ---------- the automatic backup (v147, app files from 1.0.104 on) ----------
+     Don: "is there an option to automatically save backup to phone and read it when we reinstall, like some apps do ... ask for file
+     permission". The player chooses one folder in the phone's own window (that is the permission, for that folder only); the game writes its save
+     code there by itself, when it is put away and after a won level. The file stays when the game is removed. After a new
+     installation the same folder brings everything back: from "Played before?" on the first story page, or from Settings. */
+  var BK = window.DetourNative && typeof window.DetourNative.backupPick === 'function' ? window.DetourNative : null, bkLast = 0, drLast = 0;
+  function bkInfo(){ try { return JSON.parse(BK.backupInfo()) || {}; } catch(e){ return {}; } }
+  function bkMem(o){ try { if(o) localStorage.setItem('detour-bk', JSON.stringify(o)); return o || JSON.parse(localStorage.getItem('detour-bk') || '{}') || {}; } catch(e){ return o || {}; } }
+  function bkStars(o){ var n = 0, st = (o && o.stars) || {}, k; for(k in st) n += Math.max(0, Math.min(3, +st[k] || 0)); return n; }
+  function bkScore(o){ return Math.max(0, ((o && o.reached) || 1) - 1)*3 + bkStars(o); }
+  /* two places, each with its own memory of the best score written there: the folder, and one file in the player's own Google Drive (v147).
+     Drive goes over the internet, so between two put-aways it is written at most every five minutes.
+     A place that was just chosen but whose content the game has not seen yet (the phone closed the game meanwhile) is looked at first, never written over. */
+  function bkSave(force, hide){
+    if(!BK) return;
+    try {
+      var now = Date.now(), i = bkInfo(), d = i.drive || {}, sc = bkScore(C.save), m = bkMem(), code = '';
+      if(!force && ((i.on && i.look) || (d.on && d.look))){ BK.backupLook(); return; }
+      var due = function(on, last, gap, best){ return on && (force || (now - last >= gap && !(sc < 3 && (best || 0) > 6))); };            // a game begun again by accident never writes over a real one
+      if(due(i.on, bkLast, 20000, m.score)){ bkLast = now; code = C.exportCode(); BK.backupWrite(code, (m.score || 0) > sc); m.score = sc; }
+      if(due(d.on, drLast, hide ? 20000 : 300000, m.drive)){ drLast = now; code = code || C.exportCode(); BK.driveWrite(code, (m.drive || 0) > sc); m.drive = sc; }
+      if(code) bkMem(m);
+    } catch(e){}
+  }
+  function bkRestore(text){
+    if(!C.importCode(text)) return false;
+    var sc = bkScore(C.save); bkMem({score:sc, drive:sc}); try { sessionStorage.setItem('detour-restored', '1'); } catch(e){}
+    location.reload(); return true;
+  }
+  function bkClock(at){
+    var d = new Date(at), same = new Date().toDateString() === d.toDateString();
+    return Date.now() - at < 90000 ? C.t('bpNow') : same ? C.t('bpAt').replace('{h}', ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2)) : d.toLocaleDateString(C.save.lang === 'fr' ? 'fr-CA' : 'en-CA', {day:'numeric', month:'long'});
+  }
+  function bkWhen(){
+    var i = bkInfo(), t = i.at ? bkClock(i.at) : '';
+    return i.bad || (!i.on && i.was) ? C.t('bpBad') : i.on && i.at ? C.t('bpOn').replace('{t}', t).replace('{f}', '\u201c' + (i.folder || '').split('/').pop() + '\u201d') : C.t('bpOff');
+  }
+  function drWhen(){
+    var i = bkInfo().drive || {}; if(!i.on) return C.t(i.was ? 'drGone' : 'drOff');
+    return i.bad || !i.at ? C.t(i.bad ? 'drWait' : 'drOn').replace('{t}', C.t('bpNow')) : C.t('drOn').replace('{t}', bkClock(i.at));
+  }
+  /* the way to Drive inside the phone's window, in three short lines, before the window opens (its first screen does not show Drive) */
+  function drPick(find){
+    var i = bkInfo().drive || {}, sheet = !!document.getElementById('tale');
+    if(!i.app){ openOverlay('<h2>' + C.t('drT') + '</h2>' + C.conePose('think') + '<p>' + C.t('drNoApp') + '</p><div class="stack"><button class="btn" id="drOk">' + C.t('close') + '</button></div>'); if(sheet) ov.classList.add('over-tale'); $('#drOk').onclick = closeOverlay; return; }
+    openOverlay('<h2>' + C.t(find ? 'drHowFT' : 'drHowT') + '</h2><ol class="dr-how"><li>' + C.t('drHow1') + '</li><li>' + C.t('drHow2') + '</li><li>' + C.t(find ? 'drHowF3' : 'drHow3') + '</li></ol>' +
+      '<div class="stack"><button class="btn" id="drGo">' + C.t('drGo') + '</button><button class="linkbtn" id="drNo">' + C.t('cancel') + '</button></div>');
+    if(sheet) ov.classList.add('over-tale');
+    $('#drGo').onclick = function(){ C.sfx.tap(); closeOverlay(); BK.drivePick(!!find); };
+    $('#drNo').onclick = function(){ closeOverlay(); };
+  }
+  function bkWhere(){                                                  // "Played before?" on the first story page: which of the two places
+    openOverlay('<h2>' + C.t('bpWhereT') + '</h2>' + C.conePose('think') + '<div class="stack"><button class="btn" id="bwF">' + C.t('bpFolder') + '</button><button class="btn" id="bwD">' + C.t('drT') + '</button><button class="linkbtn" id="bwN">' + C.t('cancel') + '</button></div>');
+    ov.classList.add('over-tale');
+    $('#bwF').onclick = function(){ C.sfx.tap(); closeOverlay(); BK.backupPick(); };
+    $('#bwD').onclick = function(){ C.sfx.tap(); drPick(true); };
+    $('#bwN').onclick = function(){ closeOverlay(); };
+  }
+  function bkRepaint(){ if(!ov.hidden && ov.querySelector('.setcard') && setUI.sub === 'backup') renderPane(); }
+  /* a short answer; while the first story is on screen it needs a card of its own, above the story */
+  function bkSay(msg){
+    if(!document.getElementById('tale')){ toast(msg); return; }
+    openOverlay('<h2>' + C.t('bpWhereT') + '</h2>' + C.conePose('think') + '<p>' + msg + '</p><div class="stack"><button class="btn" id="bsOk">' + C.t('close') + '</button></div>');
+    ov.classList.add('over-tale'); $('#bsOk').onclick = function(){ closeOverlay(); };
+  }
+  function bkNews(kind, text){
+    var fresh = bkScore(C.save) < 3, dr = kind === 'drivepicked' || kind === 'readonly', o;
+    if(kind === 'picked' || dr){
+      o = C.readCode(text);
+      if(o && bkScore(o) > bkScore(C.save)){
+        if(fresh){ bkRestore(text); return; }
+        openOverlay('<h2>' + C.t('bpFoundT') + '</h2>' + C.conePose('cheer') + '<p class="bk-found">' + C.t('bpFound').replace('{n}', o.reached).replace('{s}', bkStars(o)) + '</p>' +
+          '<div class="stack"><button class="btn" id="bpYes">' + C.t('bpBring') + '</button><button class="btn alt" id="bpNo">' + C.t('bpKeep') + '</button></div>');
+        $('#bpYes').onclick = function(){ C.sfx.coin(); bkRestore(text); };
+        if(document.getElementById('tale')) ov.classList.add('over-tale');
+        $('#bpNo').onclick = function(){ var m = bkMem(); m[dr ? 'drive' : 'score'] = bkScore(o); bkMem(m); closeOverlay(); if(kind !== 'readonly'){ bkSave(true); toast(C.t(dr ? 'drSet' : 'bpSet')); } };                 // the bigger one is put aside under another name, not lost
+        return;
+      }
+      if(kind === 'readonly'){ bkSay(C.t('drNone')); return; }
+      bkSave(true); bkSay(C.t(dr ? 'drSet' : fresh && !o ? 'bpNone' : 'bpSet')); setTimeout(bkRepaint, 700);
+    } else if(kind === 'none') bkSay(C.t('bpNoPick'));
+    else if(kind === 'notdrive') bkSay(C.t('drNot'));
+    else if(kind === 'drivebad'){ bkSay(C.t('drBad')); setTimeout(bkRepaint, 60); }
+    else setTimeout(bkRepaint, 60);
+  }
+  /* asked once the player has something to lose (level 10), and once more much later (level 80); never twice for the same reason */
+  var askT = 0;
+  function askBackup(){
+    if(BK && screen === 'home' && !ov.hidden && (C.save.bkAsk || 0) < 2){ clearTimeout(askT); askT = setTimeout(askBackup, 4000); return; }        // the daily gift is open: it waits its turn
+    var stage = C.save.reached >= 80 ? 2 : C.save.reached >= 10 ? 1 : 0;
+    if(!BK || !stage || (C.save.bkAsk || 0) >= stage || !ov.hidden || screen !== 'home' || switching || bkInfo().on || (bkInfo().drive || {}).on) return;
+    C.save.bkAsk = stage; C.persist();
+    openOverlay('<h2>' + C.t('bpAskT') + '</h2>' + C.conePose('wave1') + '<p>' + C.t('bpAsk') + '</p>' +
+      '<div class="stack"><button class="btn" id="bpAskYes">' + C.t('bpFolder') + '</button><button class="btn" id="bpAskDr">' + C.t('drT') + '</button><button class="linkbtn" id="bpAskNo">' + C.t('bpLater') + '</button></div>');
+    $('#bpAskYes').onclick = function(){ closeOverlay(); BK.backupPick(); };
+    $('#bpAskDr').onclick = function(){ C.sfx.tap(); drPick(false); };
+    $('#bpAskNo').onclick = function(){ closeOverlay(); };
+  }
+  window.__bkPlayed = BK ? {label:function(){ return C.t('bpPlayed'); }, fresh:function(){ return bkScore(C.save) < 3; }, pick:bkWhere} : null;
   window.__detourApp = {
+    backup:bkNews,
     back:function(){
       if(!ov.hidden){
         if(ov.querySelector('.pzcard')){ closeOverlay(); return true; }
@@ -33100,6 +33393,7 @@ window.RestoreStory = {
     },
     hide:function(){
       crumb(true);
+      bkSave(false, true);
       remindPlan();                                   // put away on purpose (home button, recent apps): not a crash
       C.appHidden(true);
       if(screen === 'game' && game && game.status === 'play' && ov.hidden) showPause();
@@ -33128,7 +33422,7 @@ window.RestoreStory = {
   // inside the app the phone lets sound play without a tap: the music starts as the game opens
   if(window.DetourNative) setTimeout(function(){ try { C.ensureAudio(); } catch(e){} }, 350);
   C.setMusic('home');
-  try{ if(sessionStorage.getItem('detour-restored')){ sessionStorage.removeItem('detour-restored'); setTimeout(function(){ toast(C.t('restoreOk')); }, 900); } }catch(err){}
+  try{ if(sessionStorage.getItem('detour-restored')){ sessionStorage.removeItem('detour-restored'); setTimeout(function(){ toast(C.t('restoreOk')); }, 900); setTimeout(function(){ bkSave(true); }, 5000); } }catch(err){}
 
   /* ---------- steadiness (the Android app) ----------
      Every few seconds the game writes one status line (where the player is,
@@ -33268,7 +33562,7 @@ window.RestoreStory = {
     if(!Native || !window.crypto || !crypto.subtle || ota.state === 'busy') return Promise.resolve(ota.state);
     var st = otaGet(), now = Date.now(), remote, base, age = now - (st.at || 0);
     // (a clock that was set ahead and then fixed gives a negative age: check anyway)
-    if(!force && st.at && age >= 0 && age < 3600e3) return Promise.resolve(ota.state);      // at most once an hour
+    if(!force && st.at && age >= 0 && age < (Date.now() - opened < 60000 ? 300e3 : 3600e3)) return Promise.resolve(ota.state);      // at most once an hour, and at every opening (v147)
     if(Native.pending && Native.pending()){ ota.state = 'ready'; return Promise.resolve('ready'); }
     st.at = now; otaSet(st); ota.state = 'busy'; paintUpd();
     // the first address that answers is used for everything in this check
@@ -33306,6 +33600,7 @@ window.RestoreStory = {
       if(!Native.commit()) throw new Error('commit');
       st = otaGet(); st.trying = remote.version; otaSet(st);
       ota.state = 'ready'; paintUpd(); if(!Native.restart) toast(C.t('updReady'));
+      if(!force) autoWhenFree();
       return 'ready';
     }).catch(function(e){
       ota.state = e === 'none' ? 'none' : e === 'app' ? 'app' : 'fail';
@@ -33319,9 +33614,29 @@ window.RestoreStory = {
   /* (v96) A downloaded update gets its own bar on the home screen and the map: "New version ready" and a
      Restart button that switches to it at once (the progress is saved first). Never in the middle of a level. */
   var updBar = null;
+  /* (v147) Don: "my Android applications automatically update when I open them ... let the update check be there, add auto update". The new version
+     was already fetched quietly; now the game also switches to it by itself: right after it is opened (the fetch done, the player still on the home screen or
+     the map) or when the player comes back to it. Never in a level, never over a card, the story or the first splash, and not twice in
+     five minutes. Settings, More: "Automatic updates" turns it off; then the bar with its Restart button asks, as before. */
+  var opened = Date.now(), switching = false, playedNow = false;
+  function autoWhenFree(){                                          // just opened: as soon as no card, story or splash is in the way, within the first minute and a half
+    if(switching || playedNow || Date.now() - opened > 90000) return;
+    if(!autoSwitch()) setTimeout(autoWhenFree, 1000);
+  }
+  function autoSwitch(back){
+    try {
+      if(switching || C.save.autoUpd === false || !Native || !Native.restart || !updWaiting()) return false;
+      if((screen === 'game' && game) || (!back && playedNow) || !ov.hidden || document.hidden || document.getElementById('splash') || (window.DetourTale && window.DetourTale.playing())) return false;
+      var st = otaGet(); if(st.auto && Date.now() - st.auto < 300e3 && Date.now() >= st.auto) return false;
+      st.auto = Date.now(); otaSet(st); switching = true;
+    } catch(e){ return false; }
+    paintUpdBar(); if(updBar){ updBar.classList.add('auto'); updBar.querySelector('b').textContent = C.t('updAuto'); updBar.querySelector('button').disabled = true; }
+    setTimeout(function(){ if((screen === 'game' && game) || !ov.hidden){ switching = false; if(updBar){ updBar.classList.remove('auto'); updBar.querySelector('button').disabled = false; } paintUpdBar(); return; } restartForUpdate(); }, 1500);
+    return true;
+  }
   function restartForUpdate(){
     try { if(C.persist) C.persist(); } catch(e){}
-    if(updBar){ updBar.querySelector('b').textContent = C.t('updRestarting'); updBar.querySelector('button').disabled = true; }
+    if(updBar){ updBar.querySelector('b').textContent = C.t(switching ? 'updAuto' : 'updRestarting'); updBar.querySelector('button').disabled = true; }
     setTimeout(function(){ try { Native.restart(); } catch(e){} }, 300);
   }
   function paintUpdBar(){
@@ -33373,11 +33688,11 @@ window.RestoreStory = {
       }
     })();
     setTimeout(paintUpdDot, 1500);
-    setTimeout(function(){ otaCheck(false); }, 8000);
+    setTimeout(function(){ if(updWaiting()) autoWhenFree(); else otaCheck(false); }, 3500);
     document.addEventListener('visibilitychange', function(){
       if(document.hidden) return;
       // an update downloaded earlier is still waiting for the game to be closed: say so again
-      if(ota.state === 'ready' || (Native.pending && Native.pending())){ ota.state = 'ready'; paintUpdDot(); if(!Native.restart) setTimeout(function(){ toast(C.t('updReady')); }, 900); }
+      if(ota.state === 'ready' || (Native.pending && Native.pending())){ ota.state = 'ready'; paintUpdDot(); if(Native.restart) setTimeout(function(){ autoSwitch(true); }, 500); else setTimeout(function(){ toast(C.t('updReady')); }, 900); }
       else otaCheck(false);
     });
   }

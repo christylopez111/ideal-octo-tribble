@@ -1,7 +1,7 @@
 {
- "version": 146,
+ "version": 147,
  "api": 1,
- "built": "2026-12-25T23:04:06.317Z",
+ "built": "2026-12-26T02:11:31.099Z",
  "files": {
   "assets/app/icon-180.png": {
    "sha": "f6a827ef984846211779d3b11b05749a52f2718bdef8fedd8ba50cf3f2464e55",
@@ -3339,6 +3339,98 @@
    "sha": "dacf4743d9c191adde5b0c0e1b1a522e733667c8dbd27cebf8604bf31bc656ca",
    "size": 15382
   },
+  "assets/ui/kpl_atwater.webp": {
+   "sha": "be4891ab72166a68076730b8fa300bf8bc136f69354ab9c38180b0f763bd87fe",
+   "size": 22640
+  },
+  "assets/ui/kpl_bakery.webp": {
+   "sha": "6d58c857bdba77d4b17a82728a80c3f49bdd0e4fd84d2c914215dbfc125f2a18",
+   "size": 22502
+  },
+  "assets/ui/kpl_beaver.webp": {
+   "sha": "18e3ee874ec32a7dc8d95660394336941def10f38de6a65363120315111e1f78",
+   "size": 29906
+  },
+  "assets/ui/kpl_biosphere.webp": {
+   "sha": "ed831c39c74d8198f3c043fdb94abd59dbe63fb52b12bf95587cb4bae95ee43d",
+   "size": 22246
+  },
+  "assets/ui/kpl_bonsecours.webp": {
+   "sha": "3f8bed17a84255f0c1de3d09c2cf41c505df8772cefe6c79a9841e5c0aae6d0f",
+   "size": 21974
+  },
+  "assets/ui/kpl_bridge.webp": {
+   "sha": "bd37a435b0252933601630f380ec852d12f8a3cc906ee0e9abc0d66ba13018c5",
+   "size": 25582
+  },
+  "assets/ui/kpl_chalet.webp": {
+   "sha": "d9bff4b75cecc1c4b755b4f9b64bffaf563e88f058d63bd0eea249f1d413451e",
+   "size": 23530
+  },
+  "assets/ui/kpl_clock.webp": {
+   "sha": "851b4097c58eaa9b4d6eadfd47547b3acd068b1ebc4f779d73dc24f9a0dac302",
+   "size": 21764
+  },
+  "assets/ui/kpl_cross.webp": {
+   "sha": "d0aec183bae67cb5b8286834890787f4edf9ef96998293227434e2a9fc665372",
+   "size": 21482
+  },
+  "assets/ui/kpl_garden.webp": {
+   "sha": "4c6f1fb8f37809b838b1d385690c8118af0029b2d2a09e3d873b01405bf3fd05",
+   "size": 24766
+  },
+  "assets/ui/kpl_habitat.webp": {
+   "sha": "8f4b8de12a379a68892fa615256eacf40e984f97fd34138eead84fb9cf774d18",
+   "size": 22726
+  },
+  "assets/ui/kpl_lachine.webp": {
+   "sha": "c41286f429d31ab696066e84c2f3f02b0c61530a2bbf2e2380561bb88d130a11",
+   "size": 22906
+  },
+  "assets/ui/kpl_lafontaine.webp": {
+   "sha": "76b82e4b82f63c471d89f9a31ffbdd5a9f079d9da38c6a486622208897336e2f",
+   "size": 24306
+  },
+  "assets/ui/kpl_levis.webp": {
+   "sha": "1fba91fc8334e2677a3401f9650df2244e663abb66a8e5d0d9c4c7894203e413",
+   "size": 27950
+  },
+  "assets/ui/kpl_market.webp": {
+   "sha": "e5f09ad1bec86e95c22cd620cee8b1f05a890e9ce703a2754192144d38245276",
+   "size": 21498
+  },
+  "assets/ui/kpl_notredame.webp": {
+   "sha": "b1582ad35aa6572daf4eb9da45b849cb5986081699be1e2cc7d387fb78fd7568",
+   "size": 21346
+  },
+  "assets/ui/kpl_oratory.webp": {
+   "sha": "6e7bc6b973db0461ef000f6317743f072f76120b5e55aec2c6dd0789d3fdb239",
+   "size": 25692
+  },
+  "assets/ui/kpl_plateau.webp": {
+   "sha": "dc565c45cad7e849dc247e70d3fb9cf0b5d73e67241f1974d37a547a51dac8f9",
+   "size": 28504
+  },
+  "assets/ui/kpl_ramezay.webp": {
+   "sha": "0f0cde2633b4268d176d17a8a8078763c7a692ea5f0e1566a57794d468fa3d33",
+   "size": 23340
+  },
+  "assets/ui/kpl_stadium.webp": {
+   "sha": "44a0b0f45c94300aeff2037e6940c619e7c1a0db6fae286cc38c959381d95853",
+   "size": 23528
+  },
+  "assets/ui/kpl_stage.webp": {
+   "sha": "7cda49a57bc0df5837abfbcf83ca1b125099a1d2a883bf1d9f28b06155ba8a38",
+   "size": 21362
+  },
+  "assets/ui/kpl_ticone.webp": {
+   "sha": "062f8a22e5ca9db50384aca8e87127a991b66534647cc529e800ddffdca6c8bf",
+   "size": 27094
+  },
+  "assets/ui/kpl_windsor.webp": {
+   "sha": "018d2f36df86254a37a449e7b6e3e37174c10515fecb3be39c0d746b9365fd07",
+   "size": 21454
+  },
   "assets/ui/kpw_atwater.webp": {
    "sha": "1ad002bf02f690d7ccab57c49041c2ffc9b2ac1df24db96748e5a9d41b822562",
    "size": 14096
@@ -4203,6 +4295,22 @@
    "sha": "de5affb65c26190c926b5d79a16b8d40c9679cd27841c55b73a5b41b85b38655",
    "size": 65038
   },
+  "assets/ui/lt_camp.webp": {
+   "sha": "7888bf23d5fda06a9aa4cd8206d6184a06588a92e381d12b5ef784cf2ac90ced",
+   "size": 6732
+  },
+  "assets/ui/lt_rail.webp": {
+   "sha": "2f3797794415209d9a4daae5bcdbec2c89d81824984d1e42082ecbfe757fffbe",
+   "size": 6736
+  },
+  "assets/ui/lt_ship.webp": {
+   "sha": "54cec38f78230747d450b811a567d476f88b6ddd0324976fa3841c174e483a6c",
+   "size": 7444
+  },
+  "assets/ui/lt_street.webp": {
+   "sha": "0dd1ca35ef5a9d20aa5006181b647b693696379beec347523ad46c38fc0f8963",
+   "size": 5056
+  },
   "assets/ui/map_boat.webp": {
    "sha": "86dccd75431a8e1a9616fd43dffe27c21a9cb411f4d67fa43829d1556f006808",
    "size": 29022
@@ -4832,28 +4940,28 @@
    "size": 15250
   },
   "assets/ui/night_lachine.webp": {
-   "sha": "92a26a5af1de03a9d40472f0a6045cde542392440349a0f30182c7303f349832",
-   "size": 340
+   "sha": "bf9db71c414746f5359418f3cbb09a752dab4614900ccbaf9f1056337e60637f",
+   "size": 1196
   },
   "assets/ui/night_mileend.webp": {
-   "sha": "5cd8542ff9e9d0409f6e010ad4b554030b6f773ab9bf2b1b97e6b14e1da8f915",
-   "size": 4378
+   "sha": "2ad33f9b1e39519f0b78539340db81ab40ad875e019233828874d1200d495733",
+   "size": 16072
   },
   "assets/ui/night_oldmtl.webp": {
-   "sha": "d7d7505825d2bf5a0f246d388fb49ec1d8b41c1baede6acfbebdc284b73eb2f9",
-   "size": 5636
+   "sha": "7e67beddbdadca8ae84a94e846201526aac1dd0c6e847582fc42ee7069bd150e",
+   "size": 24714
   },
   "assets/ui/night_plateau.webp": {
-   "sha": "f13ab67c6eeeadc496527bb21ce471da211d1f4053025343395aa52286f0b078",
-   "size": 3122
+   "sha": "a4596dc62e1c63ea91bf94e4f4e95db73ed9bed716bd358359b6df9975301aee",
+   "size": 11010
   },
   "assets/ui/night_port.webp": {
-   "sha": "71d4a1c25f8821406ba1100e9c3a85d05dab179816646de78ee9bc7313410092",
-   "size": 2772
+   "sha": "0f5a9c5db7238bda9df7d26c606b37b5e29fe26bb81b03b0d18f70e0b6603883",
+   "size": 10834
   },
   "assets/ui/night_xmas.webp": {
-   "sha": "e144b10c448138d341e77171806e5bc2d4b6f813edb9cd19168be33c6d9d2e93",
-   "size": 3336
+   "sha": "59d2de1243368a8f1b916c6cab79ad9b523dc6ed722228758a41a682dc3460bd",
+   "size": 15080
   },
   "assets/ui/obst.webp": {
    "sha": "61f059d2ff5cf6fe14817aa7653136c94f0b41043beafe88f69d800d0edc1288",
@@ -6288,8 +6396,8 @@
    "size": 52548
   },
   "index.html": {
-   "sha": "f998b6bfa831b9d5f2ddd3ba7e8e635a39bcf07286184159275d2005aecf536e",
-   "size": 2458797
+   "sha": "9eb26d2a206e15b7cbf951e03d49e5dc52e85e34c9bfa3122aa67559e8af038f",
+   "size": 2507156
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
