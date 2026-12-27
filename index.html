@@ -10,7 +10,7 @@
 @font-face{font-family:Poppins;src:url(app/assets/fonts/poppins-700.woff2) format("woff2");font-weight:700;font-display:swap}
 *{box-sizing:border-box}
 body{margin:0;font:500 16px/1.55 Poppins,system-ui,sans-serif;color:#3b3550;background:#f3c9a8;text-align:center}
-.scene{position:relative;height:min(74svh,680px);background:url(app/assets/ui/home_street.webp) center 62%/cover no-repeat;overflow:hidden}
+.scene{position:relative;height:min(74svh,680px);background:url(app/assets/ui/home_summer.webp) center 62%/cover no-repeat;overflow:hidden}
 .logo{position:absolute;left:0;right:0;top:26px;margin:auto;width:min(360px,82%);filter:drop-shadow(0 8px 10px rgba(70,35,60,.35))}
 .tc{position:absolute;left:0;right:0;bottom:52px;margin:auto;height:27%;transform-origin:50% 96%;animation:sway 3.4s ease-in-out infinite}
 .sh{position:absolute;left:50%;bottom:46px;width:130px;height:22px;margin-left:-65px;border-radius:50%;background:radial-gradient(closest-side,rgba(45,25,60,.5),rgba(45,25,60,0))}
@@ -34,5 +34,9 @@ footer{padding:0 18px 34px;font-size:15px}a{color:#8a3a12;font-weight:700}small{
 <h2 lang="en">A Montréal puzzle</h2><p lang="en">Buses, bagels, snow and one small orange cone. 1,000&nbsp;levels in clay, in the streets of the city. Plays offline, even in the métro. No ads, no purchases.</p>
 <div class="soon">Bientôt sur Android<br><span lang="en">Coming soon on Android</span></div></div></div>
 <div class="pics"><img src="app/assets/ui/chap_oldmtl.webp" alt="Vieux-Montréal"><img src="app/assets/ui/chap_port.webp" alt="Vieux-Port"><img src="app/assets/ui/chap_market.webp" alt="Marché"><img src="app/assets/ui/chap_xmas.webp" alt="Noël à Montréal"></div>
-<footer><a href="privacy.html">Confidentialité / Privacy</a><small>Avec amour, de Montréal / With love from Montréal<br>Version 152</small></footer>
+<footer><a href="privacy.html">Confidentialité / Privacy</a><small>Avec amour, de Montréal / With love from Montréal<br>Version 153</small></footer>
+<script>
+(function(){ var d = new Date(), m = d.getMonth() + 1, k = d.getDate(), q = m === 12 || m <= 2 || (m === 3 && k < 21) ? 'winter' : m <= 5 ? 'spring' : m <= 8 || (m === 9 && k < 8) ? 'summer' : 'fall', e = document.querySelector('.scene');
+  if(e) e.style.backgroundImage = 'url(app/assets/ui/home_' + q + '.webp)'; })();
+</script>
 </body></html>
