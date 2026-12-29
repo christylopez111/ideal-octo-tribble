@@ -1,7 +1,7 @@
 {
- "version": 166,
+ "version": 167,
  "api": 1,
- "built": "2026-12-29T02:58:55.813Z",
+ "built": "2026-12-29T03:29:50.112Z",
  "files": {
   "assets/app/icon-180.png": {
    "sha": "f6a827ef984846211779d3b11b05749a52f2718bdef8fedd8ba50cf3f2464e55",
@@ -9976,8 +9976,8 @@
    "size": 45656
   },
   "index.html": {
-   "sha": "dfbac42c9c6e4938b55ade2e627e99fe280bbb91cac836d8480bc6e6f931f780",
-   "size": 3015363
+   "sha": "a2bcd3e7c736128770b9694c2786e3e952775cf8146607cafc74b61a4e972395",
+   "size": 3029706
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
