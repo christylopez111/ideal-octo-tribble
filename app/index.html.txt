@@ -33185,7 +33185,7 @@ window.RestoreStory = {
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 168;
+  var APP_VERSION = 169;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -37333,7 +37333,8 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
       figT.pose(now, T, step || hop >= 0 || /^tc_(rest|talk|wave)/.test(now));
       cvT.style.left = (base*0.527 - w/2).toFixed(1) + 'px'; cvT.style.bottom = '-4px';
 
-      var ok = C.ticone.mood(now) && window.TiCone3D && TiCone3D.ready(); if(ok){ var q3 = Math.min(3, window.devicePixelRatio || 1), W3 = Math.round(w*q3), H3 = Math.round(hh*q3); if(cvT.width !== W3 || cvT.height !== H3){ cvT.width = W3; cvT.height = H3; } var c3 = cvT.getContext('2d'); if(c3){ c3.setTransform(q3, 0, 0, q3, 0, 0); c3.clearRect(0, 0, w, hh);
+
+      var ok = false; if(ok){ var q3 = Math.min(3, window.devicePixelRatio || 1), W3 = Math.round(w*q3), H3 = Math.round(hh*q3); if(cvT.width !== W3 || cvT.height !== H3){ cvT.width = W3; cvT.height = H3; } var c3 = cvT.getContext('2d'); if(c3){ c3.setTransform(q3, 0, 0, q3, 0, 0); c3.clearRect(0, 0, w, hh);
         ok = C.ticone(c3, now === 'tc_rest' && wave > .05 ? 'tc_wave1' : now, w/2, hh - 4 - cell*0.01, h, T, Object.assign(lit(), {sq:hop >= 0 ? .10*Math.sin(hop*17) : null, yaw:hop >= 0 ? 0 : .26*Math.sin(T*.55) + .10*Math.sin(T*.23 + 1)})); } else ok = false; if(ok && !tc.classList.contains('soft')) tc.classList.add('soft'); }
       if(!ok) ok = figT.draw(T, {x:w/2, y:hh - 4 - cell*0.01, css:cell, wave:wave, walk:step ? 6.25 : 0, tint:tint}); if(ok && !tc.classList.contains('soft')) tc.classList.add('soft');
       if(!palNow || palEl.style.display === 'none') return;
@@ -37413,7 +37414,7 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
 
           var bl = (t % 4.3) > 4.16 || ((t + 1.7) % 9.1) > 8.97;
           var up = ti > 0.4 && cyc < 2.5, mid = up && (cyc < 0.09 || cyc > 2.41), say = talk > 0 && Math.sin(t*23) + Math.sin(t*14.3) > 0.15;
-          var act = figAll ? ['tc_wink', 'tc_think', 0, 'tc_laugh'][Math.floor(Math.max(0, ti - 0.4)/9.2) % 4] : 0;
+          var act = 0;
           var fly = hop >= 0.12 && hop < 0.56 && (air || !(figT && figT.soft) || figT.has('tc_air')); if(fly !== air){ air = fly; tc.classList.toggle('air', air); tp.classList.toggle('on', air); }
           show(hop >= 0 ? (fly ? 'tc_air' : 'tc_cheer_m') : mid ? 'tc_talk' : up ? (talk > 0 && !say ? 'tc_wave1_m' : 'tc_wave1') : talk > 0 ? (say ? 'tc_rest_o' : 'tc_rest') : cyc > 5.2 && cyc < 7.2 && act ? act : bl ? 'tc_rest_b' : 'tc_rest');
           var y = fly ? -Math.sin(Math.PI*(hop - 0.12)/0.44)*0.27*th*H : 0, sq = hop >= 0 && !fly ? (hop < 0.12 ? 1 - 0.10*Math.sin(Math.PI*Math.min(1, hop/0.16)) : 1 - 0.09*Math.sin(Math.PI*(hop - 0.56)/0.18)) : fly ? 1 + 0.05*Math.abs(Math.cos(Math.PI*(hop - 0.12)/0.44)) : 1;
