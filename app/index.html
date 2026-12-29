@@ -5474,7 +5474,7 @@ window.Core = (function(){
       cleared:'Street cleared!', wonBus:'Street cleared!', wonSigns:'Poles sorted!', wonTraffic:'All through!', wonFind:'All spotted!',
       earned:'coins earned', stars:'stars',
       stuck:'All stops are full', stuckSub:'No vehicle at the stops matches the next commuter’s tuque.',
-      stuckSigns:'No moves left', stuckSignsSub:'Every pole is full and nothing matches. Undo a move or restart.',
+      sgShuffle:'No moves left! The signs shuffle themselves. It costs one star.', stuckSigns:'No moves left', stuckSignsSub:'Every pole is full and nothing matches. Undo a move or restart.',
       full:'All stops are full', notEnough:'Not enough coins', noMoves:'No move from there',
       towHint:'Tap any vehicle to tow it to a free stop',
       extraStop:'Open a 5th stop', adStop:'A free 5th stop',
@@ -5573,14 +5573,14 @@ window.Core = (function(){
       gameSyrup:'Sugar shack', wonSyrup:'Orders filled!',
       introSyrup:'Tap a bottle, then tap where to pour it. Fill the customer’s jug!',
       htSyrup:'Tap a bottle, then tap another bottle, a customer’s jug or the evaporator. Syrup pours onto the same grade or into an empty bottle. Each jug takes the grades in the order shown beside it, bottom first. Sap goes in the evaporator: four sap make one syrup.',
-      coSyrup:'Pour it here', coSyrupJug:'Pour into the jug', coSyrupPan:'Sap goes in the evaporator',
+      coSyrup:'Pour it here', coSyrupJug:'Pour into the jug', coSyrupPan:'Sap goes in the evaporator', coSyrupBoil:'Pour four drops of sap in the evaporator. It boils them into syrup.', coSyrupServe:'The syrup is ready. Drag it to the jug.',
       stuckSyrup:'No pours left', stuckSyrupSub:'Nothing can go anywhere. Undo a pour or restart.',
       syNotNext:'This jug needs the grade shown next to it',
       syFunTip:'New: a funnel bottle! It takes any syrup, whatever is on top.', sySmallTip:'New: a small bottle! It only holds three layers.',
       syTallTip:'New: a tall bottle! It holds five layers.',
       syBarrelTip:'New: a barrel! It takes any syrup, and its tap pours out what went in first.', syTagTip:'New: a label! Only the syrup shown on it goes into that bottle.', syTagNo:'Look at the label: only that syrup goes in', syCupTip:'New: a little mug! It holds one single layer of any syrup, just to get it out of the way.', syBowTip:'New: a gift bow! That bottle must be finished with the syrup shown on its bow.', syBowWrong:'Finished, but this syrup belongs in the bottle with the bow.', syWaxTipS:'New: a sealed bottle! The wax breaks when you finish your first bottle.', syWaxTipO:'New: a sealed bottle! The wax breaks when you fill your first jug.',
       sySealedS:'Sealed with wax. Finish one bottle to open it.', sySealedO:'Sealed with wax. Fill one jug to open it.', syOpen:'Open!',
-      twEvap:'The evaporator', twEvapTxt:'Sap goes into the evaporator: four layers boil down to one layer of syrup.',
+      twEvap:'The evaporator', twEvapTxt:'Sap goes into the evaporator: four layers boil down to one layer of syrup. Then drag the syrup to a jug.',
       twSort:'Sort the shelf', twSortTxt:'No customers this time: sort the shelf! One kind of syrup in each bottle.', sySorted:'Sorted!',
       twFrost:'Frosty bottles', twFrostTxt:'Frosty layers! You see which syrup it is once it reaches the top.',
       freeSub:'Free play', freeAgain:'Another one', m_serve:'Serve {n} sugar shack customers', m_taffy:'Finish {n} sugar shack levels', mTaffy1:'Finish a sugar shack level', stBestStreak:'Best streak',
@@ -5664,7 +5664,7 @@ window.Core = (function(){
       cleared:'Rue dégagée!', wonBus:'Rue dégagée!', wonSigns:'Poteaux triés!', wonTraffic:'Tout le monde est passé!', wonFind:'Tout trouvé!',
       earned:'pièces gagnées', stars:'étoiles',
       stuck:'Tous les arrêts sont pleins', stuckSub:'Aucun véhicule aux arrêts n’a la couleur de la tuque du prochain passager.',
-      stuckSigns:'Plus aucun coup', stuckSignsSub:'Tous les poteaux sont pleins et rien ne correspond. Annule un coup ou recommence.',
+      sgShuffle:'Plus aucun coup! Les panneaux se mélangent tout seuls. Ça coûte une étoile.', stuckSigns:'Plus aucun coup', stuckSignsSub:'Tous les poteaux sont pleins et rien ne correspond. Annule un coup ou recommence.',
       full:'Tous les arrêts sont pleins', notEnough:'Pas assez de pièces', noMoves:'Aucun coup possible',
       towHint:'Touche un véhicule pour le remorquer à un arrêt libre',
       extraStop:'Ouvrir un 5e arrêt', adStop:'Un 5e arrêt gratuit',
@@ -5763,14 +5763,14 @@ window.Core = (function(){
       gameSyrup:'Cabane à sucre', wonSyrup:'Commandes remplies!',
       introSyrup:'Touche une bouteille, puis touche où la verser. Remplis la cruche du client!',
       htSyrup:'Touche une bouteille, puis une autre bouteille, la cruche d’un client ou l’évaporateur. Le sirop se verse sur la même catégorie ou dans une bouteille vide. Chaque cruche prend les catégories dans l’ordre indiqué à côté, en commençant par le bas. L’eau d’érable va dans l’évaporateur : quatre couches donnent un sirop.',
-      coSyrup:'Verse ici', coSyrupJug:'Verse dans la cruche', coSyrupPan:'L’eau d’érable va dans l’évaporateur',
+      coSyrup:'Verse ici', coSyrupJug:'Verse dans la cruche', coSyrupPan:'L’eau d’érable va dans l’évaporateur', coSyrupBoil:'Verse quatre gouttes d’eau d’érable dans l’évaporateur. Il en fait du sirop.', coSyrupServe:'Le sirop est prêt. Glisse-le vers la cruche.',
       stuckSyrup:'Plus rien à verser', stuckSyrupSub:'Plus rien ne peut bouger. Annule un coup ou recommence.',
       syNotNext:'Cette cruche veut la catégorie indiquée à côté',
       syFunTip:'Nouveau : une bouteille à entonnoir! Elle accepte n’importe quel sirop, peu importe ce qu’il y a dessus.', sySmallTip:'Nouveau : une petite bouteille! Elle ne contient que trois couches.',
       syTallTip:'Nouveau : une grande bouteille! Elle contient cinq couches.',
       syBarrelTip:'Nouveau : un tonneau! Il prend tous les sirops, et son robinet verse d’abord ce qui est entré en premier.', syTagTip:'Nouveau : une étiquette! Seul le sirop qu’elle montre va dans cette bouteille.', syTagNo:'Regarde l’étiquette : seulement ce sirop-là', syCupTip:'Nouveau : une petite tasse! Elle garde une seule couche de n’importe quel sirop, le temps de libérer la place.', syBowTip:'Nouveau : un ruban cadeau! Cette bouteille doit finir avec le sirop indiqué sur son ruban.', syBowWrong:'Terminée, mais ce sirop va dans la bouteille au ruban.', syWaxTipS:'Nouveau : une bouteille scellée! La cire casse quand tu termines ta première bouteille.', syWaxTipO:'Nouveau : une bouteille scellée! La cire casse quand tu remplis ta première cruche.',
       sySealedS:'Scellée à la cire. Termine une bouteille pour l’ouvrir.', sySealedO:'Scellée à la cire. Remplis une cruche pour l’ouvrir.', syOpen:'Ouverte!',
-      twEvap:'L’évaporateur', twEvapTxt:'L’eau d’érable va dans l’évaporateur : quatre couches donnent une couche de sirop.',
+      twEvap:'L’évaporateur', twEvapTxt:'L’eau d’érable va dans l’évaporateur : quatre couches donnent une couche de sirop. Glisse ensuite le sirop vers une cruche.',
       twSort:'Range l’étagère', twSortTxt:'Pas de clients cette fois : range l’étagère! Une seule sorte de sirop par bouteille.', sySorted:'Rangé!',
       twFrost:'Bouteilles givrées', twFrostTxt:'Des couches givrées! Tu vois quel sirop c’est quand il arrive en haut.',
       freeSub:'Partie libre', freeAgain:'Une autre', m_serve:'Sers {n} clients à la cabane à sucre', m_taffy:'Termine {n} niveaux de la cabane à sucre', mTaffy1:'Termine un niveau de la cabane à sucre', stBestStreak:'Meilleure série',
@@ -7623,6 +7623,15 @@ Object.defineProperty(window.Core, 'cutTop', {get:function(){
     open:function(n, table){ return Object.keys(table).filter(function(id){ return n >= table[id]; }); }
   };
 
+
+
+  C.NB_SAD = {gran:1, teen:1, dad:1, rain:1, cap:1, kid:1, nurse:1, student:1, rink:1, baker:1, host:1, cyclist:1, grandpa:1, lady:1, boy:1, musician:1, berries:1, chef:1, scarf:1, painter:1, mail:1, dog:1, plaid:1, owner:1};
+  C.nbFace = function(name, sad){ return sad && C.NB_SAD[String(name).replace(/^nb_/, '')] && C.uiImg(name + '_sad') ? name + '_sad' : name; };
+  C.nbSad = function(list){ return list.filter(function(n){ return C.NB_SAD[String(n).replace(/^nb_/, '')]; }).map(function(n){ return n + '_sad'; }); };
+  C.crossFace = function(c, x, y, r){
+    C.clayBall(c, x, y, r, '#e8413c'); C.clayBall(c, x - r*.34, y - r*.22, r*.15, '#fff7ee'); C.clayBall(c, x + r*.34, y - r*.22, r*.15, '#fff7ee');
+    var pts = [], i; for(i = 0; i <= 6; i++){ var a = Math.PI*(1.2 + .6*i/6); pts.push([x + Math.cos(a)*r*.42, y + r*.62 + Math.sin(a)*r*.42]); } C.clayLine(c, pts, '#fff7ee', Math.max(1.8, r*.2));
+  };
   C.newTip = function(inst, api, id, key){
     C.save.seenTwist = C.save.seenTwist || {};
     if(C.save.seenTwist['new_' + id]) return false;
@@ -7664,7 +7673,7 @@ Object.defineProperty(window.Core, 'cutTop', {get:function(){
     newBkFrozen:'New: frozen dough! Tap it a few times to thaw it before you roll.',
     newBkFlour:'New: flour spills! Tap a floury tray to blow it clean.',
     newBkSeeds:'New: trays run out of seeds! Tap an empty one to refill it.',
-    newSyWait:'New: every customer has a bar. Fill the jug before it runs out, or a star goes!', syLate:'Too slow!',
+    newSyWait:'New: every customer has a bar. Fill the jug before it runs out, or a star goes!', syLate:'Too slow!', syShuffle:'No pours left! The syrup is poured out again. It costs one star.', newDpWait:'New: every neighbour has a bar. Fill the bag before it runs out, or a star goes!',
     newBkSoft:'New: a boiled bagel does not wait for ever! Too long in the water, or in your hand, and it falls apart.', bkSoft:'Too soft!',
     newBkFire:'New: the wood fire burns down, and bagels bake slowly when it is low. Tap the logs to feed it.', newBkPhone:'New: the telephone! Tap it while it rings for an extra order that pays more. Missing a call costs nothing.', bkFireLow:'The fire is low!', bkPhoneYes:'One order to go!', bkPhoneNo:'Missed it',
     newBkBox:'New: a box of six! One customer wants a whole box, and pays more for it.', bkBox6:'Box',
@@ -7686,7 +7695,7 @@ Object.defineProperty(window.Core, 'cutTop', {get:function(){
     newBkFrozen:'Nouveau : la pâte gelée! Touche-la quelques fois pour la dégeler avant de rouler.',
     newBkFlour:'Nouveau : la farine renversée! Touche un plateau enfariné pour le nettoyer.',
     newBkSeeds:'Nouveau : les plateaux manquent de graines! Touche un plateau vide pour le remplir.',
-    newSyWait:'Nouveau : chaque client a une barre. Remplis sa cruche avant qu’elle se vide, sinon une étoile part!', syLate:'Trop lent!',
+    newSyWait:'Nouveau : chaque client a une barre. Remplis sa cruche avant qu’elle se vide, sinon une étoile part!', syLate:'Trop lent!', syShuffle:'Plus rien à verser! Le sirop est reversé dans les bouteilles. Ça coûte une étoile.', newDpWait:'Nouveau\u00a0: chaque voisin a une barre. Remplis son sac avant qu’elle se vide, sinon une étoile part!',
     newBkSoft:'Nouveau : un bagel bouilli n’attend pas toujours! Trop longtemps dans l’eau ou dans ta main, il se défait.', bkSoft:'Trop mou!',
     newBkFire:'Nouveau : le feu de bois baisse, et les bagels cuisent lentement quand il est bas. Touche les bûches pour le nourrir.', newBkPhone:'Nouveau : le téléphone! Touche-le pendant qu’il sonne pour une commande de plus, mieux payée. Un appel manqué ne coûte rien.', bkFireLow:'Le feu baisse!', bkPhoneYes:'Une commande à emporter!', bkPhoneNo:'Appel manqué',
     newBkBox:'Nouveau : une boîte de six! Un client veut une boîte complète, et il paie plus cher.', bkBox6:'Boîte',
@@ -10005,7 +10014,7 @@ window.SignLogic = (function(){
   }
 
   return {CAP:CAP, params:params, generate:generate, solve:solve, greedy:greedy,
-          isSolved:isSolved, legalMoves:legalMoves, clone:clone, mulberry32:mulberry32, placed:placed, nestClosed:nestClosed, NEST_AT:NEST_AT, gateClosed:gateClosed, capOf:capOf, legalMove:legalMove, LATE:LATE};
+          isSolved:isSolved, legalMoves:legalMoves, clone:clone, mulberry32:mulberry32, placed:placed, tagHome:tagHome, nestClosed:nestClosed, NEST_AT:NEST_AT, gateClosed:gateClosed, capOf:capOf, legalMove:legalMove, LATE:LATE};
 })();
 </script>
 <script>
@@ -10585,7 +10594,7 @@ window.SignLogic = (function(){
 
 
 
-  var SCENE = {"park":[{"id":"lamp","n":["lamp post","lampadaire"],"a":[10,556,138,386],"s":[0,0],"b":[16,561,94,920],"v":[0.048,0,0]},{"id":"lady","n":["woman with a dog","dame au chien"],"a":[87,573,153,167],"s":[1565,0,1720,0],"b":[85,577,210,726],"w":["coat","manteau"],"c":[89,614,151,687],"v":[0.05,0.05,0.03]},{"id":"man","n":["man with a cane","monsieur à la canne"],"a":[253,626,121,185],"s":[1442,0],"b":[259,631,340,788],"v":[0.042,0,0]},{"id":"scoot","n":["girl on a scooter","fille en trottinette"],"a":[171,862,163,196],"s":[830,0,995,0],"b":[213,868,310,1046],"w":["scooter","trottinette"],"c":[231,967,301,1034],"v":[0.047,0.048,0.022]},{"id":"kite","n":["boy with a kite","garçon au cerf-volant"],"a":[478,193,186,250],"s":[140,0,328,0],"b":[482,210,660,435],"w":["kite","cerf-volant"],"c":[583,212,656,287],"v":[0.031,0.029,0.019]},{"id":"bench","n":["bench","banc"],"a":[351,429,139,186],"s":[1160,0,1301,0],"b":[372,434,464,501],"c":[373,436,460,491],"v":[0.028,0.033,0.024]},{"id":"picnic","n":["picnic","pique-nique"],"a":[176,394,177,81],"s":[1226,388,1405,388],"b":[182,398,346,469],"w":["blanket","nappe"],"c":[185,432,341,466],"v":[0.032,0.031,0.023]},{"id":"bike","n":["bike","vélo"],"a":[88,748,171,132],"s":[538,388,711,388],"b":[95,752,247,869],"c":[96,782,226,840],"v":[0.051,0.049,0.027]},{"id":"cat","n":["cat","chat"],"a":[313,1003,138,157],"s":[0,388,140,388],"b":[329,1042,402,1136],"c":[330,1047,402,1132],"v":[0.033,0.032,0.026]},{"id":"squirrel","n":["squirrel","écureuil"],"a":[93,473,62,58],"s":[1680,388],"b":[98,479,150,524],"v":[0.015,0,0]},{"id":"duck1","n":["duck","canard"],"a":[1066,485,94,59],"s":[1584,388],"b":[1071,489,1131,529],"v":[0.016,0,0]},{"id":"duck2","n":["duck","canard"],"a":[1380,813,162,109],"s":[884,388],"b":[1387,816,1499,891],"v":[0.028,0,0]},{"id":"boat","n":["toy sailboat","petit voilier"],"a":[1192,871,155,232],"s":[516,0,673,0],"b":[1197,874,1302,998],"w":["sail","voile"],"c":[1207,894,1296,961],"v":[0.038,0.043,0.033]},{"id":"bin","n":["bin","poubelle"],"a":[366,857,127,141],"s":[280,388,409,388],"b":[370,859,444,974],"c":[373,864,440,971],"v":[0.036,0.041,0.031]},{"id":"ball","n":["ball","ballon"],"a":[482,1078,87,83],"s":[1048,388,1137,388],"b":[488,1094,535,1144],"c":[489,1096,533,1141],"v":[0.021,0.021,0.019]}],"square":[{"id":"reader","n":["man reading","monsieur qui lit"],"a":[0,613,265,163],"s":[1340,310,1607,310],"b":[97,616,262,768],"w":["bench","banc"],"c":[99,666,258,736],"v":[0.056,0.057,0.023]},{"id":"lamp","n":["lamp post","lampadaire"],"a":[176,420,136,308],"s":[0,0],"b":[255,425,302,722],"v":[0.03,0,0]},{"id":"mail","n":["mailbox","boîte aux lettres"],"a":[300,603,98,116],"s":[704,505,804,505],"b":[314,609,372,712],"c":[316,611,370,711],"v":[0.031,0.033,0.026]},{"id":"pram","n":["woman with a stroller","dame à la poussette"],"a":[390,549,167,160],"s":[0,505,169,505],"b":[417,553,553,702],"w":["stroller","poussette"],"c":[481,608,549,664],"v":[0.048,0.049,0.025]},{"id":"dog","n":["dog","chien"],"a":[852,625,181,86],"s":[1144,505],"b":[952,629,1010,680],"v":[0.016,0,0]},{"id":"ice","n":["ice cream cart","chariot de crème glacée"],"a":[1023,512,151,203],"s":[1676,0,1829,0],"b":[1050,516,1169,692],"c":[1056,626,1155,673],"v":[0.053,0.053,0.02]},{"id":"flow","n":["flower cart","charrette de fleurs"],"a":[1182,604,267,172],"s":[480,310,749,310],"b":[1234,609,1442,762],"w":["flowers","fleurs"],"c":[1279,613,1399,654],"v":[0.064,0.064,0.02]},{"id":"skate","n":["boy on a skateboard","garçon sur sa planche"],"a":[49,775,320,257],"s":[742,0,1064,0],"b":[203,778,359,1020],"w":["skateboard","planche"],"c":[207,833,347,1011],"v":[0.064,0.064,0.035]},{"id":"girl","n":["girl with a balloon","fille au ballon"],"a":[361,742,300,272],"s":[138,0,440,0],"b":[545,748,655,1004],"w":["balloon","ballon"],"c":[602,749,654,821],"v":[0.051,0.051,0.028]},{"id":"guitar","n":["guitar","guitare"],"a":[751,867,320,166],"s":[1018,310],"b":[810,872,1039,1017],"v":[0.077,0,0]},{"id":"bike","n":["bike","vélo"],"a":[1062,790,238,193],"s":[0,310,240,310],"b":[1097,794,1285,966],"c":[1130,832,1281,918],"v":[0.064,0.062,0.037]},{"id":"chess","n":["chess table","table d’échecs"],"a":[1228,850,288,205],"s":[1386,0],"b":[1296,855,1503,1031],"v":[0.071,0,0]},{"id":"cat","n":["cat","chat"],"a":[1000,986,181,134],"s":[338,505,521,505],"b":[1086,988,1170,1094],"c":[1086,992,1168,1092],"v":[0.04,0.027,0.04]},{"id":"pigeon","n":["pigeons","pigeons"],"a":[521,1030,238,103],"s":[904,505],"b":[574,1049,752,1111],"v":[0.035,0,0]},{"id":"awn","n":["awning","auvent"],"a":[478,485,238,37],"s":[1327,505],"b":[484,492,709,516],"c":[484,492,709,516],"v":[0,0,0.013],"fix":1}],"street":[{"id":"lady","n":["woman with bags","dame aux sacs"],"a":[88,707,150,158],"s":[0,262],"b":[166,712,234,856],"v":[0.037,0,0]},{"id":"van","n":["van","camionnette"],"a":[205,758,345,226],"s":[261,0,608,0],"b":[210,770,540,945],"c":[222,771,530,927],"v":[0.102,0.09,0.082],"g":"v"},{"id":"car","n":["car","auto"],"a":[38,859,425,190],"s":[955,0,1382,0],"b":[93,864,425,1037],"c":[105,863,410,1012],"v":[0.091,0.095,0.088],"g":"v"},{"id":"bike","n":["bike","vélo"],"a":[537,813,159,131],"s":[718,262,879,262],"b":[547,825,690,919],"c":[574,847,662,894],"v":[0.035,0.037,0.016]},{"id":"boy","n":["boy with a backpack","garçon au sac à dos"],"a":[683,749,92,119],"s":[1278,262,1372,262],"b":[693,752,749,861],"w":["backpack","sac à dos"],"c":[694,785,727,819],"v":[0.027,0.028,0.013]},{"id":"gran","n":["woman with a dog","dame au chien"],"a":[766,703,214,158],"s":[152,262,368,262],"b":[793,718,975,852],"w":["sweater","chandail"],"c":[796,754,831,798],"v":[0.041,0.042,0.014]},{"id":"cat","n":["cat","chat"],"a":[588,647,50,55],"s":[190,422,242,422],"b":[590,652,634,697],"c":[593,653,631,696],"v":[0.013,0.017,0.013]},{"id":"hyd","n":["hydrant","borne-fontaine"],"a":[978,780,91,103],"s":[1466,262,1559,262],"b":[1010,784,1062,877],"c":[1012,787,1061,876],"v":[0.03,0.031,0.025]},{"id":"mail","n":["mailbox","boîte aux lettres"],"a":[1114,749,117,131],"s":[1040,262,1159,262],"b":[1178,754,1225,875],"c":[1179,755,1225,875],"v":[0.022,0.029,0.026]},{"id":"bench","n":["bench","banc"],"a":[1372,732,188,101],"s":[1652,262,0,422],"b":[1405,752,1552,827],"c":[1407,754,1548,803],"v":[0.037,0.038,0.028]},{"id":"pigeon","n":["pigeon","pigeon"],"a":[1305,821,103,55],"s":[294,422],"b":[1342,826,1389,869],"v":[0.013,0,0]},{"id":"bask","n":["hanging flowers","fleurs suspendues"],"a":[1107,356,132,152],"s":[584,262],"b":[1180,360,1235,438],"v":[0.022,0,0]},{"id":"tree","n":["tree","arbre"],"a":[1341,409,259,260],"s":[0,0],"b":[1352,420,1599,660],"c":[1352,420,1599,660],"v":[0,0,0.106],"fix":1},{"id":"door","n":["door","porte"],"a":[770,359,80,171],"s":[1809,0],"b":[776,365,844,524],"c":[776,365,844,524],"v":[0,0,0.044],"fix":1}],"market":[{"id":"apples","n":["apples","pommes"],"a":[124,521,165,89],"s":[724,583,891,583],"b":[130,524,249,602],"c":[136,531,231,563],"v":[0.038,0.038,0.019]},{"id":"corn","n":["corn","maïs"],"a":[281,588,169,145],"s":[855,383],"b":[308,605,441,712],"v":[0.04,0,0]},{"id":"pumpkin","n":["pumpkin","citrouille"],"a":[150,616,166,126],"s":[420,583],"b":[194,635,289,725],"v":[0.044,0,0]},{"id":"crates","n":["crates","caisses"],"a":[356,686,191,205],"s":[1757,0],"b":[369,702,534,868],"v":[0.075,0,0]},{"id":"goose","n":["goose","oie"],"a":[538,694,241,195],"s":[322,383],"b":[551,722,652,878],"v":[0.039,0,0]},{"id":"lady","n":["woman with a basket","dame au panier"],"a":[631,497,314,292],"s":[582,0,898,0],"b":[639,502,752,762],"w":["skirt","jupe"],"c":[663,626,735,724],"v":[0.059,0.062,0.022]},{"id":"man","n":["market man","marchand"],"a":[862,463,120,257],"s":[1214,0,1336,0],"b":[869,467,956,694],"w":["apron","tablier"],"c":[888,524,944,642],"v":[0.054,0.055,0.031]},{"id":"para","n":["parasol","parasol"],"a":[861,327,289,381],"s":[0,0,291,0],"b":[871,331,1143,680],"c":[874,346,1139,435],"v":[0.073,0.086,0.064]},{"id":"girl","n":["girl with an ice cream","fille à la crème glacée"],"a":[1030,586,159,198],"s":[0,383,161,383],"b":[1049,590,1118,774],"w":["ice cream","crème glacée"],"c":[1053,635,1074,655],"v":[0.04,0.04,0.01]},{"id":"flow","n":["flowers","fleurs"],"a":[1127,543,143,177],"s":[565,383,710,383],"b":[1144,603,1234,709],"c":[1146,605,1232,649],"v":[0.039,0.038,0.023]},{"id":"eggs","n":["eggs","œufs"],"a":[1219,504,134,106],"s":[588,583],"b":[1257,508,1348,596],"v":[0.032,0,0]},{"id":"crate","n":["crate","caisse"],"a":[1337,534,117,84],"s":[1058,583],"b":[1350,547,1447,612],"v":[0.03,0,0]},{"id":"tom","n":["tomatoes","tomates"],"a":[1256,634,189,129],"s":[1743,383],"b":[1289,647,1431,748],"v":[0.042,0,0]},{"id":"cat","n":["cat","chat"],"a":[937,717,141,145],"s":[1026,383,1169,383],"b":[943,745,1029,854],"c":[943,749,1023,849],"v":[0.033,0.044,0.032]},{"id":"awl","n":["awning","auvent"],"a":[14,345,418,129],"s":[0,583],"b":[23,353,422,464],"c":[23,353,422,464],"v":[0,0,0.086],"fix":1},{"id":"awr","n":["awning","auvent"],"a":[1149,344,429,134],"s":[1312,383],"b":[1158,352,1570,468],"c":[1158,352,1570,468],"v":[0,0,0.099],"fix":1},{"id":"cart","n":["cart","charrette"],"a":[0,625,297,208],"s":[1458,0],"b":[1,635,285,824],"c":[1,635,285,824],"v":[0,0,0.054],"fix":1}],"rink":[{"id":"skater","n":["skater","patineuse"],"a":[324,596,307,255],"s":[0,342,309,342],"b":[339,600,486,813],"w":["coat","manteau"],"c":[355,605,469,749],"v":[0.066,0.067,0.046]},{"id":"sled","n":["sled ride","tour de luge"],"a":[165,785,571,340],"s":[0,0,573,0],"b":[190,788,589,1059],"w":["sled","luge"],"c":[195,983,386,1056],"v":[0.121,0.123,0.037]},{"id":"girl","n":["girl on skates","fille en patins"],"a":[650,673,268,217],"s":[1298,342,1568,342],"b":[654,671,786,855],"w":["snowsuit","habit de neige"],"c":[666,682,762,821],"v":[0.058,0.053,0.029]},{"id":"hockey","n":["hockey player","joueur de hockey"],"a":[832,753,338,225],"s":[618,342,958,342],"b":[836,757,1063,968],"w":["sweater","chandail"],"c":[950,805,1042,906],"v":[0.072,0.073,0.027]},{"id":"net","n":["hockey net","but de hockey"],"a":[976,624,288,180],"s":[820,599,1110,599],"b":[981,631,1186,787],"c":[983,636,1181,783],"v":[0.062,0.065,0.037]},{"id":"snowman","n":["snowman","bonhomme de neige"],"a":[489,497,273,184],"s":[270,599,545,599],"b":[531,501,663,657],"w":["scarf","foulard"],"c":[570,542,624,590],"v":[0.041,0.043,0.02]},{"id":"dog","n":["dog","chien"],"a":[734,522,190,151],"s":[0,800],"b":[739,537,855,645],"v":[0.047,0,0]},{"id":"shovel","n":["shovel","pelle"],"a":[1050,473,96,154],"s":[1400,599,1498,599],"b":[1065,479,1130,613],"c":[1067,480,1129,611],"v":[0.028,0.031,0.027]},{"id":"bench","n":["bench","banc"],"a":[1122,497,189,154],"s":[1596,599,1787,599],"b":[1124,514,1261,638],"c":[1129,520,1265,633],"v":[0.051,0.054,0.039],"g":"b"},{"id":"skates","n":["skates","patins"],"a":[1250,554,111,126],"s":[192,800,305,800],"b":[1261,602,1342,671],"c":[1259,598,1338,657],"v":[0.039,0.041,0.026],"g":"b"},{"id":"lamp","n":["lamp post","lampadaire"],"a":[1302,370,98,274],"s":[1644,0],"b":[1338,375,1395,628],"v":[0.037,0,0]},{"id":"cocoa","n":["hot chocolate cart","chariot de chocolat chaud"],"a":[1353,589,247,275],"s":[1146,0,1395,0],"b":[1371,590,1561,825],"c":[1376,615,1550,817],"v":[0.098,0.084,0.054]},{"id":"peng","n":["penguin","pingouin"],"a":[1257,821,268,199],"s":[0,599],"b":[1261,826,1376,998],"v":[0.059,0,0]}],"harbour":[{"id":"sail","n":["sailboat","voilier"],"a":[157,436,186,262],"s":[0,0,188,0],"b":[217,440,327,573],"c":[220,455,321,577],"v":[0.049,0.049,0.036]},{"id":"tug","n":["tugboat","remorqueur"],"a":[387,522,301,210],"s":[579,264,882,264],"b":[475,527,641,638],"c":[480,554,637,632],"v":[0.043,0.046,0.029]},{"id":"row","n":["rowboat","chaloupe"],"a":[783,650,317,164],"s":[0,483,319,483],"b":[796,655,1059,757],"c":[800,662,1053,753],"v":[0.065,0.07,0.042],"g":"r"},{"id":"photo","n":["photographer","photographe"],"a":[804,697,177,221],"s":[1251,0,1430,0],"b":[867,705,948,903],"w":["hat","chapeau"],"c":[863,701,946,751],"v":[0.053,0.054,0.017],"g":"r"},{"id":"buoy","n":["buoy","bouée"],"a":[1248,596,49,102],"s":[1440,483,1491,483],"b":[1253,600,1292,651],"c":[1255,604,1287,647],"v":[0.016,0.018,0.011]},{"id":"gull","n":["seagull","goéland"],"a":[220,639,109,98],"s":[1542,483],"b":[226,648,301,720],"v":[0.023,0,0]},{"id":"sailor","n":["sailor","marin"],"a":[375,687,337,255],"s":[376,0],"b":[379,692,469,903],"v":[0.049,0,0]},{"id":"girl","n":["girl fishing","fille qui pêche"],"a":[624,689,199,217],"s":[1609,0,0,264],"b":[629,694,755,882],"w":["shirt","chandail"],"c":[646,788,679,824],"v":[0.035,0.035,0.012]},{"id":"rope","n":["rope","corde"],"a":[279,949,216,128],"s":[1004,483,1222,483],"b":[288,953,470,1060],"c":[290,956,464,1052],"v":[0.057,0.063,0.04]},{"id":"anchor","n":["anchor","ancre"],"a":[539,904,281,194],"s":[1185,264],"b":[548,908,702,1085],"v":[0.047,0,0]},{"id":"barrel","n":["barrels","barils"],"a":[914,853,266,230],"s":[715,0,983,0],"b":[924,858,1124,1040],"c":[928,861,1112,1012],"v":[0.073,0.076,0.034],"g":"b"},{"id":"fish","n":["crate of fish","caisse de poissons"],"a":[1008,960,310,173],"s":[1468,264],"b":[1046,965,1224,1105],"v":[0.062,0,0],"g":"b"},{"id":"ring","n":["life ring","bouée de sauvetage"],"a":[1097,674,187,213],"s":[201,264,390,264],"b":[1143,680,1254,871],"c":[1146,696,1247,796],"v":[0.047,0.045,0.035]},{"id":"cat","n":["cat","chat"],"a":[1238,890,181,144],"s":[638,483,821,483],"b":[1248,894,1324,1000],"c":[1251,898,1319,996],"v":[0.029,0.032,0.023]}],"cafe":[{"id":"para","n":["parasol","parasol"],"a":[148,465,404,438],"s":[0,0,406,0],"b":[153,470,467,898],"c":[157,487,468,583],"v":[0.09,0.089,0.079],"g":"t"},{"id":"table","n":["table","table"],"a":[235,725,188,229],"s":[358,440],"b":[240,757,417,948],"v":[0.056,0,0],"g":"t"},{"id":"chr","n":["chair","chaise"],"a":[136,736,148,214],"s":[1251,440,1401,440],"b":[142,741,278,945],"c":[144,743,273,940],"v":[0.055,0.055,0.047]},{"id":"chb","n":["chair","chaise"],"a":[363,665,150,286],"s":[1522,0,1674,0],"b":[367,735,492,933],"c":[367,737,489,928],"v":[0.06,0.062,0.052]},{"id":"waiter","n":["waiter","serveur"],"a":[443,555,196,349],"s":[812,0,1010,0],"b":[508,564,624,888],"w":["apron","tablier"],"c":[528,637,597,804],"v":[0.074,0.077,0.04],"g":"w"},{"id":"reader","n":["woman reading","dame qui lit"],"a":[599,622,155,289],"s":[1208,0,1365,0],"b":[615,645,732,900],"w":["sweater","chandail"],"c":[630,714,720,864],"v":[0.067,0.07,0.032],"g":"w"},{"id":"boy","n":["boy with a teddy bear","garçon à l’ourson"],"a":[708,729,139,220],"s":[969,440,1110,440],"b":[707,754,790,939],"w":["teddy bear","ourson"],"c":[716,808,762,889],"v":[0.05,0.05,0.027],"g":"w"},{"id":"dog","n":["dog","chien"],"a":[467,893,214,92],"s":[0,889],"b":[480,908,644,979],"v":[0.044,0,0]},{"id":"cat","n":["cat","chat"],"a":[748,632,128,104],"s":[1616,718,1746,718],"b":[762,639,859,703],"c":[764,640,855,702],"v":[0.037,0.029,0.038]},{"id":"bread","n":["bread","pain"],"a":[790,733,132,157],"s":[464,718],"b":[809,764,907,878],"v":[0.047,0,0]},{"id":"lemon","n":["lemon tree","citronnier"],"a":[861,604,177,276],"s":[0,440,179,440],"b":[878,612,1021,865],"w":["flowerpot","pot"],"c":[911,786,989,862],"v":[0.062,0.063,0.034]},{"id":"scoot","n":["scooter","trottinette"],"a":[1009,755,179,192],"s":[1551,440,1732,440],"b":[1014,764,1157,942],"c":[1022,808,1158,921],"v":[0.053,0.053,0.027]},{"id":"can","n":["watering can","arrosoir"],"a":[1030,730,230,169],"s":[0,718,232,718],"b":[1150,806,1253,893],"c":[1153,807,1250,891],"v":[0.026,0.036,0.029]},{"id":"board","n":["blackboard","ardoise"],"a":[1120,682,419,222],"s":[548,440],"b":[1256,689,1412,898],"v":[0.065,0,0]},{"id":"awn","n":["awning","auvent"],"a":[292,274,1016,138],"s":[598,718],"b":[302,281,1298,405],"c":[302,281,1298,405],"v":[0,0,0.145],"fix":1}],"play":[{"id":"slide","n":["slide","glissade"],"a":[0,500,519,371],"s":[744,0,1265,0],"b":[137,506,505,854],"c":[145,563,500,846],"v":[0.14,0.156,0.122]},{"id":"swing","n":["swing","balançoire"],"a":[134,218,614,314],"s":[396,386,1012,386],"b":[395,229,741,515],"c":[482,414,658,448],"v":[0.082,0.083,0.024]},{"id":"hoop","n":["girl with a hoop","fille au cerceau"],"a":[398,456,261,289],"s":[1628,386],"b":[489,466,654,692],"v":[0.065,0,0]},{"id":"seesaw","n":["seesaw","bascule"],"a":[566,533,416,244],"s":[854,718,1272,718],"b":[625,545,959,745],"c":[630,549,952,717],"v":[0.087,0.092,0.071]},{"id":"mom","n":["woman with a stroller","dame à la poussette"],"a":[908,339,370,384],"s":[0,0,372,0],"b":[998,347,1243,694],"w":["stroller","poussette"],"c":[1096,497,1227,612],"v":[0.114,0.115,0.045]},{"id":"horse","n":["spring horse","cheval à ressort"],"a":[668,661,425,262],"s":[0,718,427,718],"b":[880,665,1088,890],"c":[886,673,1078,844],"v":[0.084,0.087,0.055]},{"id":"boy","n":["boy with a ball","garçon au ballon"],"a":[719,305,208,210],"s":[1420,982,1630,982],"b":[770,314,924,499],"w":["ball","ballon"],"c":[875,452,921,497],"v":[0.05,0.05,0.02]},{"id":"racc","n":["raccoon","raton laveur"],"a":[970,185,63,69],"s":[947,1225],"b":[978,190,1027,247],"v":[0.016,0,0]},{"id":"gramp","n":["man on a bench","monsieur sur un banc"],"a":[1108,277,249,225],"s":[732,982,983,982],"b":[1111,282,1340,486],"w":["bench","banc"],"c":[1117,338,1336,482],"v":[0.069,0.073,0.043]},{"id":"fount","n":["fountain","fontaine"],"a":[1270,453,184,217],"s":[1234,982],"b":[1306,456,1425,652],"v":[0.05,0,0]},{"id":"fly","n":["butterfly","papillon"],"a":[1421,436,101,123],"s":[844,1225],"b":[1426,441,1518,550],"v":[0.029,0,0]},{"id":"trike","n":["tricycle","tricycle"],"a":[1226,662,266,201],"s":[0,1225,268,1225],"b":[1282,665,1487,833],"c":[1313,717,1444,805],"v":[0.071,0.071,0.035]},{"id":"castle","n":["sandcastle","château de sable"],"a":[351,787,394,330],"s":[0,386],"b":[493,791,731,1060],"v":[0.086,0,0]},{"id":"bucket","n":["bucket","seau"],"a":[724,935,152,156],"s":[536,1225,690,1225],"b":[741,940,827,1063],"c":[745,974,819,1060],"v":[0.041,0.042,0.02]},{"id":"truck","n":["toy truck","camion"],"a":[990,868,364,241],"s":[0,982,366,982],"b":[1091,874,1347,1068],"c":[1095,912,1319,1048],"v":[0.112,0.109,0.057]}],"piazza":[{"id":"reader","n":["man reading","monsieur qui lit"],"a":[66,663,184,143],"s":[1249,259,1435,259],"b":[71,664,244,800],"w":["bench","banc"],"c":[73,707,239,765],"v":[0.048,0.049,0.021]},{"id":"pram","n":["woman with a stroller","dame à la poussette"],"a":[288,646,175,160],"s":[110,259,287,259],"b":[294,648,411,799],"w":["stroller","poussette"],"c":[337,704,399,781],"v":[0.045,0.045,0.027]},{"id":"ice","n":["ice cream cart","chariot de crème glacée"],"a":[401,589,108,162],"s":[1831,0,0,259],"b":[402,596,505,746],"c":[408,606,500,725],"v":[0.044,0.046,0.022]},{"id":"skate","n":["boy on a skateboard","garçon sur sa planche"],"a":[202,763,118,170],"s":[1591,0,1711,0],"b":[205,767,315,924],"w":["shirt","chandail"],"c":[212,807,309,919],"v":[0.046,0.045,0.026]},{"id":"chess","n":["chess table","table d’échecs"],"a":[283,903,400,237],"s":[558,0],"b":[304,913,550,1095],"v":[0.083,0,0]},{"id":"guitar","n":["guitar","guitare"],"a":[569,830,247,156],"s":[464,259],"b":[583,833,762,956],"v":[0.063,0,0]},{"id":"bike","n":["bike","vélo"],"a":[864,783,275,176],"s":[1037,0,1314,0],"b":[884,791,1091,939],"c":[919,824,1084,895],"v":[0.052,0.049,0.034]},{"id":"pigeon","n":["pigeons","pigeons"],"a":[791,909,189,116],"s":[0,423],"b":[796,942,953,1016],"v":[0.033,0,0]},{"id":"dog","n":["dog","chien"],"a":[1031,969,211,135],"s":[1621,259],"b":[1044,971,1172,1081],"v":[0.035,0,0]},{"id":"cat","n":["cat","chat"],"a":[1168,854,100,95],"s":[483,423,585,423],"b":[1169,855,1248,943],"c":[1174,859,1244,939],"v":[0.02,0.03,0.029]},{"id":"girl","n":["girl with a balloon","fille au ballon"],"a":[1260,759,277,257],"s":[0,0,279,0],"b":[1280,762,1384,1010],"w":["balloon","ballon"],"c":[1285,766,1333,829],"v":[0.047,0.046,0.024]},{"id":"mail","n":["mailbox","boîte aux lettres"],"a":[1198,657,144,110],"s":[191,423,337,423],"b":[1207,665,1273,762],"c":[1209,670,1268,757],"v":[0.038,0.036,0.03]},{"id":"flow","n":["flower cart","charrette de fleurs"],"a":[1328,673,266,150],"s":[713,259,981,259],"b":[1331,676,1502,814],"w":["flowers","fleurs"],"c":[1391,681,1491,715],"v":[0.06,0.06,0.018]},{"id":"lamp","n":["lamp post","lampadaire"],"a":[1085,527,75,221],"s":[960,0],"b":[1098,531,1139,744],"v":[0.024,0,0]}],"pond":[{"id":"boat","n":["toy sailboat","petit voilier"],"a":[234,429,96,169],"s":[1813,0,0,315],"b":[240,431,323,529],"w":["sail","voile"],"c":[250,446,312,503],"v":[0.027,0.028,0.026]},{"id":"lady","n":["woman with a dog","dame au chien"],"a":[10,514,321,231],"s":[1167,0,1490,0],"b":[162,524,328,725],"w":["coat","manteau"],"c":[166,576,246,677],"v":[0.061,0.059,0.04]},{"id":"picnic","n":["picnic","pique-nique"],"a":[415,718,343,166],"s":[98,315,443,315],"b":[421,720,755,878],"w":["blanket","nappe"],"c":[433,780,743,871],"v":[0.066,0.062,0.059]},{"id":"bike","n":["bike","vélo"],"a":[777,633,340,313],"s":[0,0,342,0],"b":[855,732,1111,911],"c":[859,776,1072,866],"v":[0.079,0.081,0.044]},{"id":"ball","n":["ball","ballon"],"a":[455,997,146,96],"s":[174,486,322,486],"b":[509,1000,574,1066],"c":[512,1002,571,1063],"v":[0.027,0.029,0.026]},{"id":"man","n":["man with a cane","monsieur à la canne"],"a":[674,325,156,137],"s":[1409,315],"b":[767,328,826,443],"v":[0.028,0,0]},{"id":"scoot","n":["girl on a scooter","fille en trottinette"],"a":[766,389,187,150],"s":[788,315,977,315],"b":[843,392,919,522],"w":["scooter","trottinette"],"c":[849,463,909,512],"v":[0.032,0.031,0.016]},{"id":"kite","n":["boy with a kite","garçon au cerf-volant"],"a":[842,226,189,275],"s":[785,0,976,0],"b":[846,231,1029,482],"w":["kite","cerf-volant"],"c":[850,234,929,319],"v":[0.033,0.036,0.024]},{"id":"cat","n":["cat","chat"],"a":[962,476,119,83],"s":[470,486,591,486],"b":[1004,480,1065,544],"c":[1007,483,1064,539],"v":[0.022,0.019,0.017]},{"id":"lamp","n":["lamp post","lampadaire"],"a":[1047,221,99,295],"s":[684,0],"b":[1056,224,1112,495],"v":[0.032,0,0]},{"id":"bin","n":["bin","poubelle"],"a":[1094,390,85,124],"s":[0,486,87,486],"b":[1104,401,1157,489],"c":[1107,404,1154,485],"v":[0.036,0.035,0.022]},{"id":"bench","n":["bench","banc"],"a":[1170,370,204,135],"s":[1567,315,1773,315],"b":[1198,385,1370,485],"c":[1203,390,1363,478],"v":[0.054,0.05,0.037]},{"id":"squirrel","n":["squirrel","écureuil"],"a":[1387,466,110,65],"s":[712,486],"b":[1428,470,1490,527],"v":[0.02,0,0]},{"id":"duck","n":["duck","canard"],"a":[1133,620,241,146],"s":[1166,315],"b":[1192,624,1311,706],"v":[0.031,0,0]}],"pets":[{"id":"pa","n":["toys","jouets"],"a":[149,70,273,289],"s":[1062,462,1337,462],"b":[175,96,396,333],"c":[249,181,345,269],"w":["toys","jouets"],"v":[0.128,0.127,0.043]},{"id":"pb","n":["bowls","bols"],"a":[152,337,266,289],"s":[1612,462,0,799],"b":[178,363,392,600],"c":[201,400,286,484],"w":["bowls","bols"],"v":[0.136,0.137,0.054]},{"id":"pc","n":["blankets","couvertures"],"a":[1165,70,286,274],"s":[818,799,1106,799],"b":[1191,96,1425,318],"c":[1226,132,1387,287],"w":["blankets","couvertures"],"v":[0.093,0.094,0.059]},{"id":"pd","n":["leashes","laisses"],"a":[1172,338,273,288],"s":[268,799,543,799],"b":[1198,364,1419,600],"c":[1222,397,1394,556],"w":["leashes","laisses"],"v":[0.136,0.135,0.055]},{"id":"pe","n":["pet carriers","cages de transport"],"a":[434,178,345,340],"s":[1625,0],"b":[460,204,753,492],"v":[0.171,0,0]},{"id":"pf","n":["pet food","nourriture pour animaux"],"a":[792,181,360,335],"s":[0,462,362,462],"b":[818,207,1126,490],"c":[921,347,1019,468],"w":["pet food","nourriture pour animaux"],"v":[0.168,0.165,0.071]},{"id":"pg","n":["brushes","brosses"],"a":[149,733,336,334],"s":[724,462],"b":[175,759,459,1041],"v":[0.147,0,0]},{"id":"ph","n":["scratching posts","poteaux à griffer"],"a":[470,670,256,460],"s":[0,0,258,0],"b":[496,696,700,1104],"c":[498,722,683,1080],"w":["scratching posts","poteaux à griffer"],"v":[0.166,0.166,0.075]},{"id":"pi","n":["balls","balles"],"a":[711,694,405,412],"s":[1218,0],"b":[737,720,1090,1080],"v":[0.212,0,0]},{"id":"pj","n":["bird cage","cage d’oiseau"],"a":[1102,672,349,457],"s":[516,0,867,0],"b":[1128,698,1425,1103],"c":[1151,723,1394,1067],"w":["bird cage","cage d’oiseau"],"v":[0.166,0.172,0.09]}],"beach":[{"id":"ba","n":["towels","serviettes"],"a":[149,63,272,311],"s":[1521,484,0,909],"b":[175,89,395,348],"c":[188,104,374,310],"w":["towels","serviettes"],"v":[0.13,0.127,0.098]},{"id":"bb","n":["flip-flops","sandales"],"a":[151,352,268,311],"s":[274,909,544,909],"b":[177,378,393,637],"c":[285,409,381,508],"w":["flip-flops","sandales"],"v":[0.135,0.135,0.048]},{"id":"bc","n":["sun hats","chapeaux de paille"],"a":[1149,63,302,289],"s":[1087,909],"b":[1175,89,1425,326],"v":[0.106,0,0]},{"id":"bd","n":["sand toys","jouets de sable"],"a":[1165,353,271,310],"s":[814,909],"b":[1191,379,1410,637],"v":[0.141,0,0]},{"id":"be","n":["surfboards","planches de surf"],"a":[422,122,338,482],"s":[0,0,340,0],"b":[448,148,734,578],"c":[481,193,586,531],"w":["surfboards","planches de surf"],"v":[0.167,0.168,0.06]},{"id":"bf","n":["swim rings","bouées"],"a":[761,151,387,423],"s":[1520,0,0,484],"b":[787,177,1122,548],"c":[809,363,1041,527],"w":["swim rings","bouées"],"v":[0.227,0.226,0.076]},{"id":"bg","n":["snorkels","tubas"],"a":[149,706,332,425],"s":[1186,0],"b":[175,732,455,1105],"v":[0.197,0,0]},{"id":"bh","n":["beach umbrellas","parasols"],"a":[467,699,251,438],"s":[680,0,933,0],"b":[493,725,692,1111],"c":[511,765,577,1086],"w":["beach umbrellas","parasols"],"v":[0.15,0.151,0.068]},{"id":"bi","n":["balls","ballons"],"a":[705,720,394,397],"s":[1125,484],"b":[731,746,1073,1091],"v":[0.203,0,0]},{"id":"bj","n":["beach bags","sacs de plage"],"a":[1085,714,366,409],"s":[389,484,757,484],"b":[1111,740,1425,1097],"c":[1135,933,1261,1082],"w":["beach bags","sacs de plage"],"v":[0.176,0.177,0.074]}],"candy":[{"id":"ca","n":["lollipops","sucettes"],"a":[150,47,272,311],"s":[1278,487,1552,487],"b":[176,73,396,332],"c":[187,81,383,277],"w":["lollipops","sucettes"],"v":[0.146,0.129,0.105]},{"id":"cb","n":["candies","bonbons"],"a":[151,336,269,311],"s":[0,926],"b":[177,362,394,621],"v":[0.129,0,0]},{"id":"cc","n":["gummy bears","oursons en gelée"],"a":[1157,47,293,298],"s":[271,926,566,926],"b":[1183,73,1424,319],"c":[1306,167,1408,288],"w":["gummy bears","oursons en gelée"],"v":[0.147,0.145,0.049]},{"id":"cd","n":["candy canes","cannes en bonbon"],"a":[1181,331,245,316],"s":[1031,487],"b":[1207,357,1400,621],"v":[0.122,0,0]},{"id":"ce","n":["chocolate bars","tablettes de chocolat"],"a":[439,128,346,437],"s":[1543,0,0,487],"b":[465,154,759,539],"c":[484,361,732,516],"w":["chocolate bars","tablettes de chocolat"],"v":[0.209,0.211,0.08]},{"id":"cf","n":["jelly beans","fèves en gelée"],"a":[803,129,336,436],"s":[348,487],"b":[829,155,1113,539],"v":[0.211,0,0]},{"id":"cg","n":["chocolates","chocolats"],"a":[149,694,343,432],"s":[686,487],"b":[175,720,466,1100],"v":[0.204,0,0]},{"id":"ch","n":["licorice","réglisse"],"a":[478,668,255,485],"s":[0,0,257,0],"b":[504,694,707,1127],"c":[524,845,687,975],"w":["licorice","réglisse"],"v":[0.197,0.188,0.079]},{"id":"ci","n":["gumballs","boules de gomme"],"a":[720,673,467,475],"s":[1074,0],"b":[746,699,1161,1122],"v":[0.277,0,0]},{"id":"cj","n":["sweets","friandises"],"a":[1173,669,278,483],"s":[514,0,794,0],"b":[1199,695,1425,1126],"c":[1219,709,1408,833],"w":["sweets","friandises"],"v":[0.164,0.179,0.094]}],"stadium":[{"id":"scoot","n":["girl on a scooter","fille en trottinette"],"a":[343,916,293,206],"s":[909,450,1204,450],"b":[379,919,516,1104],"w":["scooter","trottinette"],"c":[398,1017,503,1092],"v":[0.056,0.055,0.025]},{"id":"kite","n":["boy with a kite","garçon au cerf-volant"],"a":[527,687,275,317],"s":[150,0,427,0],"b":[530,690,799,992],"w":["kite","cerf-volant"],"c":[683,694,793,786],"v":[0.046,0.049,0.03]},{"id":"bench","n":["bench","banc"],"a":[628,858,267,119],"s":[1423,701,1692,701],"b":[633,863,820,966],"c":[637,867,812,928],"v":[0.065,0.056,0.036]},{"id":"cat","n":["cat","chat"],"a":[613,1059,210,123],"s":[999,701,1211,701],"b":[620,1060,736,1170],"c":[622,1066,730,1166],"v":[0.04,0.04,0.03]},{"id":"pigeon","n":["pigeon","pigeon"],"a":[894,1106,178,78],"s":[0,842],"b":[893,1109,1021,1172],"v":[0.032,0,0]},{"id":"bike","n":["bike","vélo"],"a":[900,849,207,134],"s":[581,701,790,701],"b":[904,852,1086,971],"c":[937,882,1082,942],"v":[0.052,0.054,0.026]},{"id":"skate","n":["boy on a skateboard","garçon sur sa planche"],"a":[1095,863,393,249],"s":[0,450,395,450],"b":[1100,868,1237,1099],"w":["jacket","veste"],"c":[1114,902,1221,981],"v":[0.068,0.058,0.04]},{"id":"ice","n":["ice cream cart","chariot de crème glacée"],"a":[1220,747,223,290],"s":[704,0,929,0],"b":[1225,752,1406,1018],"w":["umbrella","parasol"],"c":[1228,759,1398,813],"v":[0.079,0.078,0.038]},{"id":"lamp","n":["lamp post","lampadaire"],"a":[1360,605,148,448],"s":[0,0],"b":[1366,608,1485,1036],"v":[0.046,0,0]},{"id":"bin","n":["bin","poubelle"],"a":[1487,936,113,139],"s":[351,701,466,701],"b":[1497,938,1588,1063],"c":[1504,942,1583,1058],"v":[0.057,0.059,0.041]},{"id":"ball","n":["ball","ballon"],"a":[1331,1095,112,71],"s":[180,842,294,842],"b":[1340,1102,1393,1154],"c":[1342,1104,1390,1151],"v":[0.024,0.024,0.02]}],"sphere":[{"id":"lady","n":["woman with a dog","dame au chien"],"a":[13,827,311,292],"s":[1057,0,1370,0],"b":[17,828,247,1088],"w":["coat","manteau"],"c":[22,881,116,1021],"v":[0.08,0.081,0.05]},{"id":"man","n":["man with a cane","monsieur à la canne"],"a":[260,800,123,231],"s":[959,448],"b":[263,806,359,1013],"v":[0.054,0,0]},{"id":"kite","n":["boy with a kite","garçon au cerf-volant"],"a":[493,657,238,341],"s":[131,0,371,0],"b":[501,689,728,984],"w":["kite","cerf-volant"],"c":[615,693,723,766],"v":[0.047,0.049,0.025]},{"id":"bench","n":["bench","banc"],"a":[598,843,193,118],"s":[1122,728,1317,728],"b":[603,849,781,950],"c":[606,852,775,911],"v":[0.063,0.056,0.036]},{"id":"picnic","n":["picnic","pique-nique"],"a":[573,928,369,131],"s":[0,728,371,728],"b":[580,930,935,1052],"w":["blanket","nappe"],"c":[585,980,925,1049],"v":[0.055,0.055,0.035]},{"id":"bike","n":["bike","vélo"],"a":[832,833,192,133],"s":[1581,448,1775,448],"b":[835,835,1018,954],"c":[840,862,983,928],"v":[0.05,0.052,0.027]},{"id":"pram","n":["woman with a stroller","dame à la poussette"],"a":[1005,809,447,278],"s":[0,448],"b":[1007,812,1195,1071],"v":[0.089,0,0]},{"id":"ice","n":["ice cream cart","chariot de crème glacée"],"a":[1182,704,221,317],"s":[611,0,834,0],"b":[1191,731,1369,992],"w":["umbrella","parasol"],"c":[1197,742,1365,796],"v":[0.077,0.079,0.031]},{"id":"lamp","n":["lamp post","lampadaire"],"a":[1364,615,129,446],"s":[0,0],"b":[1404,619,1474,1035],"v":[0.057,0,0]},{"id":"ball","n":["ball","ballon"],"a":[1343,1055,114,84],"s":[1512,728,1628,728],"b":[1350,1065,1408,1122],"c":[1352,1067,1407,1120],"v":[0.028,0.028,0.022]},{"id":"goose","n":["goose","bernache"],"a":[897,1025,179,153],"s":[1400,448],"b":[902,1029,1020,1162],"v":[0.04,0,0]}],"oratory":[{"id":"lady","n":["woman with a dog","dame au chien"],"a":[236,957,273,215],"s":[482,0,757,0],"b":[246,961,409,1146],"w":["coat","manteau"],"c":[252,1000,317,1098],"v":[0.055,0.054,0.033]},{"id":"man","n":["man with a cane","monsieur à la canne"],"a":[405,937,78,159],"s":[1774,0],"b":[414,942,477,1084],"v":[0.037,0,0]},{"id":"scoot","n":["girl on a scooter","fille en trottinette"],"a":[468,1002,182,151],"s":[0,291,184,291],"b":[472,1005,570,1141],"w":["scooter","trottinette"],"c":[487,1078,563,1133],"v":[0.04,0.039,0.017]},{"id":"bench","n":["bench","banc"],"a":[627,973,160,94],"s":[1598,291,1760,291],"b":[639,979,781,1058],"c":[642,982,776,1030],"v":[0.045,0.038,0.031]},{"id":"picnic","n":["picnic","pique-nique"],"a":[643,1038,270,99],"s":[1054,291,1326,291],"b":[647,1043,904,1131],"w":["blanket","nappe"],"c":[654,1081,895,1128],"v":[0.039,0.039,0.026]},{"id":"pram","n":["woman with a stroller","dame à la poussette"],"a":[960,947,222,205],"s":[1032,0,1256,0],"b":[968,950,1102,1131],"w":["stroller","poussette"],"c":[972,1022,1045,1086],"v":[0.065,0.063,0.032]},{"id":"ice","n":["snack cart","chariot à collations"],"a":[1079,900,145,179],"s":[1480,0,1627,0],"b":[1083,906,1187,1065],"w":["umbrella","parasol"],"c":[1097,913,1172,941],"v":[0.042,0.041,0.013]},{"id":"lamp","n":["lamp post","lampadaire"],"a":[1210,806,76,289],"s":[0,0],"b":[1220,809,1271,1084],"v":[0.038,0,0]},{"id":"bin","n":["bin","poubelle"],"a":[1270,1006,193,117],"s":[368,291,563,291],"b":[1279,1012,1348,1109],"c":[1283,1014,1344,1104],"v":[0.045,0.047,0.03]},{"id":"pigeon","n":["pigeon","pigeon"],"a":[867,1128,133,60],"s":[476,444],"b":[873,1131,960,1179],"v":[0.024,0,0]},{"id":"cat","n":["cat","chat"],"a":[640,1114,147,86],"s":[0,444,149,444],"b":[650,1117,729,1189],"c":[650,1120,724,1183],"v":[0.028,0.028,0.019]}],"basilica":[{"id":"man","n":["man with a cane","monsieur à la canne"],"a":[250,866,97,215],"s":[1838,0],"b":[253,871,339,1060],"v":[0.048,0,0]},{"id":"kite","n":["boy with a kite","garçon au cerf-volant"],"a":[479,763,251,318],"s":[0,0,253,0],"b":[482,767,727,1064],"w":["kite","cerf-volant"],"c":[614,772,708,871],"v":[0.045,0.047,0.028]},{"id":"bench","n":["bench","banc"],"a":[596,929,201,111],"s":[0,536,203,536],"b":[598,933,777,1033],"c":[608,938,771,993],"v":[0.051,0.049,0.033]},{"id":"picnic","n":["picnic","pique-nique"],"a":[562,1022,343,124],"s":[970,320,1315,320],"b":[567,1024,900,1139],"w":["blanket","nappe"],"c":[576,1073,890,1135],"v":[0.057,0.056,0.033]},{"id":"bike","n":["bike","vélo"],"a":[829,911,207,132],"s":[552,320,761,320],"b":[833,914,1016,1031],"c":[869,943,1014,1006],"v":[0.042,0.045,0.028]},{"id":"jug","n":["juggler","jongleur"],"a":[1037,818,160,282],"s":[506,0,668,0],"b":[1039,821,1162,1083],"w":["trousers","pantalon"],"c":[1084,977,1138,1060],"v":[0.053,0.053,0.018]},{"id":"paint","n":["painter","peintre"],"a":[1222,847,264,230],"s":[1306,0,1572,0],"b":[1224,850,1371,1064],"w":["painting","tableau"],"c":[1294,878,1367,971],"v":[0.07,0.067,0.045]},{"id":"bin","n":["bin","poubelle"],"a":[1478,944,122,144],"s":[304,320,428,320],"b":[1481,948,1567,1081],"c":[1488,951,1563,1078],"v":[0.056,0.058,0.042]},{"id":"ball","n":["ball","ballon"],"a":[1393,1067,69,59],"s":[547,536,618,536],"b":[1396,1070,1442,1116],"c":[1400,1073,1440,1112],"v":[0.019,0.019,0.017]},{"id":"pigeon","n":["pigeon","pigeon"],"a":[1130,1086,139,72],"s":[406,536],"b":[1153,1089,1253,1147],"v":[0.025,0,0]},{"id":"cat","n":["cat","chat"],"a":[946,1030,108,113],"s":[1660,320,1770,320],"b":[950,1037,1043,1128],"c":[953,1042,1040,1126],"v":[0.031,0.028,0.026]}],"chalet":[{"id":"lady","n":["woman with a dog","dame au chien"],"a":[6,783,479,345],"s":[1348,0,0,460],"b":[13,788,286,1086],"w":["coat","manteau"],"c":[16,846,127,1000],"v":[0.094,0.096,0.053]},{"id":"scoot","n":["girl on a scooter","fille en trottinette"],"a":[326,848,387,263],"s":[481,460,870,460],"b":[343,851,495,1073],"w":["scooter","trottinette"],"c":[360,970,481,1058],"v":[0.066,0.065,0.027]},{"id":"picnic","n":["picnic","pique-nique"],"a":[525,897,456,162],"s":[0,807,458,807],"b":[542,906,971,1050],"w":["blanket","nappe"],"c":[551,955,959,1044],"v":[0.069,0.069,0.047]},{"id":"bike","n":["bike","vélo"],"a":[858,791,228,142],"s":[916,807,1146,807],"b":[869,796,1065,924],"c":[903,824,1061,891],"v":[0.054,0.057,0.027]},{"id":"play","n":["guitar player","guitariste"],"a":[1077,720,159,256],"s":[1259,460],"b":[1088,731,1223,971],"v":[0.065,0,0]},{"id":"squirrel","n":["squirrel","écureuil"],"a":[1052,960,152,97],"s":[512,971],"b":[1055,966,1166,1046],"v":[0.033,0,0]},{"id":"photo","n":["photographer","photographe"],"a":[1224,772,376,372],"s":[112,0,490,0],"b":[1234,787,1374,1107],"w":["backpack","sac à dos"],"c":[1296,845,1370,946],"v":[0.087,0.088,0.033]},{"id":"lamp","n":["lamp post","lampadaire"],"a":[1376,540,110,458],"s":[0,0],"b":[1390,545,1463,974],"v":[0.059,0,0]},{"id":"bin","n":["bin","poubelle"],"a":[1463,891,137,164],"s":[1561,460,1700,460],"b":[1473,895,1583,1040],"c":[1480,905,1566,1033],"v":[0.072,0.069,0.03]},{"id":"cat","n":["cat","chat"],"a":[908,1012,252,138],"s":[1376,807,1630,807],"b":[911,1016,1025,1130],"c":[916,1020,1021,1124],"v":[0.041,0.04,0.028]},{"id":"ball","n":["ball","ballon"],"a":[1189,1099,126,82],"s":[666,971,794,971],"b":[1202,1107,1261,1166],"c":[1205,1109,1258,1161],"v":[0.027,0.027,0.023]}]}, LIT = {"park":[],"square":[[388,690,502,806,1],[302,694,356,846,1],[690,706,812,776,1],[1398,706,1446,800,1],[1484,694,1572,774,1],[1846,694,1940,800,1],[318,338,356,430,0],[320,514,358,600,0],[444,518,478,602,0],[772,442,802,502,0],[860,440,888,502,0],[1404,418,1444,488,0],[1406,554,1444,620,0],[1866,342,1902,430,0],[1866,512,1900,600,0],[1728,706,1786,762,0]],"street":[[250,516,322,654,0],[640,516,710,654,0],[640,812,710,948,0],[886,516,960,654,0],[1274,516,1346,654,0],[1274,812,1346,948,0],[1526,516,1598,654,0],[1916,516,1986,650,0],[0,530,70,668,0],[2,812,70,948,0]],"market":[[704,520,782,628,0],[1002,516,1046,640,0],[1484,512,1562,652,0]],"rink":[[1336,446,1386,520,0],[1544,456,1568,530,0],[1674,448,1698,510,0]],"harbour":[[1262,494,1280,528,0],[1338,494,1356,528,0],[1414,492,1434,526,0],[1262,574,1280,606,0],[1414,574,1434,608,0],[958,544,974,578,0],[1004,544,1022,576,0],[1538,578,1558,606,0],[1768,580,1790,608,0],[884,432,896,464,0]],"cafe":[[530,626,1176,900,1],[1434,652,1618,878,1],[1434,912,1618,1086,1],[622,0,734,112,0],[756,0,846,112,0],[1378,0,1470,112,0],[1506,0,1596,112,0],[0,512,132,600,1]],"play":[[592,0,660,82,0],[594,194,662,284,0],[1598,0,1650,88,0],[1588,190,1650,270,0],[1732,194,1858,288,0]],"piazza":[[28,356,90,446,0],[188,380,244,470,0],[28,556,90,656,0],[188,572,244,656,0],[618,430,658,510,0],[748,456,780,528,0],[618,614,658,696,0],[1670,418,1714,498,0],[1808,392,1856,482,0],[1670,590,1714,668,0],[1808,578,1856,668,0],[1990,450,2042,510,0]],"pond":[],"stadium":[[194,823,311,860,1],[370,818,559,852,1],[611,815,852,850,1],[882,813,1126,850,1],[1161,818,1369,850,1],[1417,820,1576,855,1]],"sphere":[],"oratory":[[1025,613,1177,682,1],[1028,871,1058,924,1],[1085,866,1118,924,1],[1145,871,1175,924,1]],"basilica":[[853,827,939,988,1],[1072,827,1158,988,1],[1293,827,1373,988,1],[577,819,646,1017,1],[1586,819,1652,1017,1]],"chalet":[[1048,711,1177,890,1],[1264,700,1411,885,1],[1577,653,1825,898,1],[2183,645,2420,887,1],[1622,408,1659,511,1],[1683,403,1720,503,1],[1743,395,1783,498,1]],"pets":[],"beach":[],"candy":[]};
+  var SCENE = {"park":[{"id":"lamp","n":["lamp post","lampadaire"],"a":[10,556,138,386],"s":[0,0],"b":[16,561,94,920],"v":[0.048,0,0]},{"id":"lady","n":["woman with a dog","dame au chien"],"a":[87,573,153,167],"s":[1565,0,1720,0],"b":[85,577,210,726],"w":["coat","manteau"],"c":[89,614,151,687],"v":[0.05,0.05,0.03]},{"id":"man","n":["man with a cane","monsieur à la canne"],"a":[253,626,121,185],"s":[1442,0],"b":[259,631,340,788],"v":[0.042,0,0]},{"id":"scoot","n":["girl on a scooter","fille en trottinette"],"a":[171,862,163,196],"s":[830,0,995,0],"b":[213,868,310,1046],"w":["scooter","trottinette"],"c":[231,967,301,1034],"v":[0.047,0.048,0.022]},{"id":"kite","n":["boy with a kite","garçon au cerf-volant"],"a":[478,193,186,250],"s":[140,0,328,0],"b":[482,210,660,435],"w":["kite","cerf-volant"],"c":[583,212,656,287],"v":[0.031,0.029,0.019]},{"id":"bench","n":["bench","banc"],"a":[351,429,139,186],"s":[1160,0,1301,0],"b":[372,434,464,501],"c":[373,436,460,491],"v":[0.028,0.033,0.024]},{"id":"picnic","n":["picnic","pique-nique"],"a":[176,394,177,81],"s":[1226,388,1405,388],"b":[182,398,346,469],"w":["blanket","nappe"],"c":[185,432,341,466],"v":[0.032,0.031,0.023]},{"id":"bike","n":["bike","vélo"],"a":[88,748,171,132],"s":[538,388,711,388],"b":[95,752,247,869],"c":[96,782,226,840],"v":[0.051,0.049,0.027]},{"id":"cat","n":["cat","chat"],"a":[313,1003,138,157],"s":[0,388,140,388],"b":[329,1042,402,1136],"c":[330,1047,402,1132],"v":[0.033,0.032,0.026]},{"id":"squirrel","n":["squirrel","écureuil"],"a":[93,473,62,58],"s":[1680,388],"b":[98,479,150,524],"v":[0.015,0,0]},{"id":"duck1","n":["duck","canard"],"a":[1066,485,94,59],"s":[1584,388],"b":[1071,489,1131,529],"v":[0.016,0,0]},{"id":"duck2","n":["duck","canard"],"a":[1380,813,162,109],"s":[884,388],"b":[1387,816,1499,891],"v":[0.028,0,0]},{"id":"boat","n":["toy sailboat","petit voilier"],"a":[1192,871,155,232],"s":[516,0,673,0],"b":[1197,874,1302,998],"w":["sail","voile"],"c":[1207,894,1296,961],"v":[0.038,0.043,0.033]},{"id":"bin","n":["bin","poubelle"],"a":[366,857,127,141],"s":[280,388,409,388],"b":[370,859,444,974],"c":[373,864,440,971],"v":[0.036,0.041,0.031]},{"id":"ball","n":["ball","ballon"],"a":[482,1078,87,83],"s":[1048,388,1137,388],"b":[488,1094,535,1144],"c":[489,1096,533,1141],"v":[0.021,0.021,0.019]}],"square":[{"id":"reader","n":["man reading","monsieur qui lit"],"a":[0,613,265,163],"s":[1340,310,1607,310],"b":[97,616,262,768],"w":["bench","banc"],"c":[99,666,258,736],"v":[0.056,0.057,0.023]},{"id":"lamp","n":["lamp post","lampadaire"],"a":[176,420,136,308],"s":[0,0],"b":[255,425,302,722],"v":[0.03,0,0]},{"id":"mail","n":["mailbox","boîte aux lettres"],"a":[300,603,98,116],"s":[704,505,804,505],"b":[314,609,372,712],"c":[316,611,370,711],"v":[0.031,0.033,0.026]},{"id":"pram","n":["woman with a stroller","dame à la poussette"],"a":[390,549,167,160],"s":[0,505,169,505],"b":[417,553,553,702],"w":["stroller","poussette"],"c":[481,608,549,664],"v":[0.048,0.049,0.025]},{"id":"dog","n":["dog","chien"],"a":[852,625,181,86],"s":[1144,505],"b":[952,629,1010,680],"v":[0.016,0,0]},{"id":"ice","n":["ice cream cart","chariot de crème glacée"],"a":[1023,512,151,203],"s":[1676,0,1829,0],"b":[1050,516,1169,692],"c":[1056,626,1155,673],"v":[0.053,0.053,0.02]},{"id":"flow","n":["flower cart","charrette de fleurs"],"a":[1182,604,267,172],"s":[480,310,749,310],"b":[1234,609,1442,762],"w":["flowers","fleurs"],"c":[1279,613,1399,654],"v":[0.064,0.064,0.02]},{"id":"skate","n":["boy on a skateboard","garçon sur sa planche"],"a":[49,775,320,257],"s":[742,0,1064,0],"b":[203,778,359,1020],"w":["skateboard","planche"],"c":[207,833,347,1011],"v":[0.064,0.064,0.035]},{"id":"girl","n":["girl with a balloon","fille au ballon"],"a":[361,742,300,272],"s":[138,0,440,0],"b":[545,748,655,1004],"w":["balloon","ballon"],"c":[602,749,654,821],"v":[0.051,0.051,0.028]},{"id":"guitar","n":["guitar","guitare"],"a":[751,867,320,166],"s":[1018,310],"b":[810,872,1039,1017],"v":[0.077,0,0]},{"id":"bike","n":["bike","vélo"],"a":[1062,790,238,193],"s":[0,310,240,310],"b":[1097,794,1285,966],"c":[1130,832,1281,918],"v":[0.064,0.062,0.037]},{"id":"chess","n":["chess table","table d’échecs"],"a":[1228,850,288,205],"s":[1386,0],"b":[1296,855,1503,1031],"v":[0.071,0,0]},{"id":"cat","n":["cat","chat"],"a":[1000,986,181,134],"s":[338,505,521,505],"b":[1086,988,1170,1094],"c":[1086,992,1168,1092],"v":[0.04,0.027,0.04]},{"id":"pigeon","n":["pigeons","pigeons"],"a":[521,1030,238,103],"s":[904,505],"b":[574,1049,752,1111],"v":[0.035,0,0]},{"id":"awn","n":["awning","auvent"],"a":[478,485,238,37],"s":[1327,505],"b":[484,492,709,516],"c":[484,492,709,516],"v":[0,0,0.013],"fix":1}],"street":[{"id":"lady","n":["woman with bags","dame aux sacs"],"a":[88,707,150,158],"s":[0,262],"b":[166,712,234,856],"v":[0.037,0,0]},{"id":"van","n":["van","camionnette"],"a":[205,758,345,226],"s":[261,0,608,0],"b":[210,770,540,945],"c":[222,771,530,927],"v":[0.102,0.09,0.082],"g":"v"},{"id":"car","n":["car","auto"],"a":[38,859,425,190],"s":[955,0,1382,0],"b":[93,864,425,1037],"c":[105,863,410,1012],"v":[0.091,0.095,0.088],"g":"v"},{"id":"bike","n":["bike","vélo"],"a":[537,813,159,131],"s":[718,262,879,262],"b":[547,825,690,919],"c":[574,847,662,894],"v":[0.035,0.037,0.016]},{"id":"boy","n":["boy with a backpack","garçon au sac à dos"],"a":[683,749,92,119],"s":[1278,262,1372,262],"b":[693,752,749,861],"w":["backpack","sac à dos"],"c":[694,785,727,819],"v":[0.027,0.028,0.013]},{"id":"gran","n":["woman with a dog","dame au chien"],"a":[766,703,214,158],"s":[152,262,368,262],"b":[793,718,975,852],"w":["sweater","chandail"],"c":[796,754,831,798],"v":[0.041,0.042,0.014]},{"id":"cat","n":["cat","chat"],"a":[588,647,50,55],"s":[190,422,242,422],"b":[590,652,634,697],"c":[593,653,631,696],"v":[0.013,0.017,0.013]},{"id":"hyd","n":["hydrant","borne-fontaine"],"a":[978,780,91,103],"s":[1466,262,1559,262],"b":[1010,784,1062,877],"c":[1012,787,1061,876],"v":[0.03,0.031,0.025]},{"id":"mail","n":["mailbox","boîte aux lettres"],"a":[1114,749,117,131],"s":[1040,262,1159,262],"b":[1178,754,1225,875],"c":[1179,755,1225,875],"v":[0.022,0.029,0.026]},{"id":"bench","n":["bench","banc"],"a":[1372,732,188,101],"s":[1652,262,0,422],"b":[1405,752,1552,827],"c":[1407,754,1548,803],"v":[0.037,0.038,0.028]},{"id":"pigeon","n":["pigeon","pigeon"],"a":[1305,821,103,55],"s":[294,422],"b":[1342,826,1389,869],"v":[0.013,0,0]},{"id":"bask","n":["hanging flowers","fleurs suspendues"],"a":[1107,356,132,152],"s":[584,262],"b":[1180,360,1235,438],"v":[0.022,0,0]},{"id":"tree","n":["tree","arbre"],"a":[1341,409,259,260],"s":[0,0],"b":[1352,420,1599,660],"c":[1352,420,1599,660],"v":[0,0,0.106],"fix":1},{"id":"door","n":["door","porte"],"a":[770,359,80,171],"s":[1809,0],"b":[776,365,844,524],"c":[776,365,844,524],"v":[0,0,0.044],"fix":1}],"market":[{"id":"apples","n":["apples","pommes"],"a":[124,521,165,89],"s":[724,583,891,583],"b":[130,524,249,602],"c":[136,531,231,563],"v":[0.038,0.038,0.019]},{"id":"corn","n":["corn","maïs"],"a":[281,588,169,145],"s":[855,383],"b":[308,605,441,712],"v":[0.04,0,0]},{"id":"pumpkin","n":["pumpkin","citrouille"],"a":[150,616,166,126],"s":[420,583],"b":[194,635,289,725],"v":[0.044,0,0]},{"id":"crates","n":["crates","caisses"],"a":[356,686,191,205],"s":[1757,0],"b":[369,702,534,868],"v":[0.075,0,0]},{"id":"goose","n":["goose","oie"],"a":[538,694,241,195],"s":[322,383],"b":[551,722,652,878],"v":[0.039,0,0]},{"id":"lady","n":["woman with a basket","dame au panier"],"a":[631,497,314,292],"s":[582,0,898,0],"b":[639,502,752,762],"w":["skirt","jupe"],"c":[663,626,735,724],"v":[0.059,0.062,0.022]},{"id":"man","n":["market man","marchand"],"a":[862,463,120,257],"s":[1214,0,1336,0],"b":[869,467,956,694],"w":["apron","tablier"],"c":[888,524,944,642],"v":[0.054,0.055,0.031]},{"id":"para","n":["parasol","parasol"],"a":[861,327,289,381],"s":[0,0,291,0],"b":[871,331,1143,680],"c":[874,346,1139,435],"v":[0.073,0.086,0.064]},{"id":"girl","n":["girl with an ice cream","fille à la crème glacée"],"a":[1030,586,159,198],"s":[0,383,161,383],"b":[1049,590,1118,774],"w":["ice cream","crème glacée"],"c":[1053,635,1074,655],"v":[0.04,0.04,0.01]},{"id":"flow","n":["flowers","fleurs"],"a":[1127,543,143,177],"s":[565,383,710,383],"b":[1144,603,1234,709],"c":[1146,605,1232,649],"v":[0.039,0.038,0.023]},{"id":"eggs","n":["eggs","œufs"],"a":[1219,504,134,106],"s":[588,583],"b":[1257,508,1348,596],"v":[0.032,0,0]},{"id":"crate","n":["crate","caisse"],"a":[1337,534,117,84],"s":[1058,583],"b":[1350,547,1447,612],"v":[0.03,0,0]},{"id":"tom","n":["tomatoes","tomates"],"a":[1256,634,189,129],"s":[1743,383],"b":[1289,647,1431,748],"v":[0.042,0,0]},{"id":"cat","n":["cat","chat"],"a":[937,717,141,145],"s":[1026,383,1169,383],"b":[943,745,1029,854],"c":[943,749,1023,849],"v":[0.033,0.044,0.032]},{"id":"awl","n":["awning","auvent"],"a":[14,345,418,129],"s":[0,583],"b":[23,353,422,464],"c":[23,353,422,464],"v":[0,0,0.086],"fix":1},{"id":"awr","n":["awning","auvent"],"a":[1149,344,429,134],"s":[1312,383],"b":[1158,352,1570,468],"c":[1158,352,1570,468],"v":[0,0,0.099],"fix":1},{"id":"cart","n":["cart","charrette"],"a":[0,625,297,208],"s":[1458,0],"b":[1,635,285,824],"c":[1,635,285,824],"v":[0,0,0.054],"fix":1}],"rink":[{"id":"skater","n":["skater","patineuse"],"a":[324,596,307,255],"s":[0,342,309,342],"b":[339,600,486,813],"w":["coat","manteau"],"c":[355,605,469,749],"v":[0.066,0.067,0.046]},{"id":"sled","n":["sled ride","tour de luge"],"a":[165,785,571,340],"s":[0,0,573,0],"b":[190,788,589,1059],"w":["sled","luge"],"c":[195,983,386,1056],"v":[0.121,0.123,0.037]},{"id":"girl","n":["girl on skates","fille en patins"],"a":[650,673,268,217],"s":[1298,342,1568,342],"b":[654,671,786,855],"w":["snowsuit","habit de neige"],"c":[666,682,762,821],"v":[0.058,0.053,0.029]},{"id":"hockey","n":["hockey player","joueur de hockey"],"a":[832,753,338,225],"s":[618,342,958,342],"b":[836,757,1063,968],"w":["sweater","chandail"],"c":[950,805,1042,906],"v":[0.072,0.073,0.027]},{"id":"net","n":["hockey net","but de hockey"],"a":[976,624,288,180],"s":[820,599,1110,599],"b":[981,631,1186,787],"c":[983,636,1181,783],"v":[0.062,0.065,0.037]},{"id":"snowman","n":["snowman","bonhomme de neige"],"a":[489,497,273,184],"s":[270,599,545,599],"b":[531,501,663,657],"w":["scarf","foulard"],"c":[570,542,624,590],"v":[0.041,0.043,0.02]},{"id":"dog","n":["dog","chien"],"a":[734,522,190,151],"s":[0,800],"b":[739,537,855,645],"v":[0.047,0,0]},{"id":"shovel","n":["shovel","pelle"],"a":[1050,473,96,154],"s":[1400,599,1498,599],"b":[1065,479,1130,613],"c":[1067,480,1129,611],"v":[0.028,0.031,0.027]},{"id":"bench","n":["bench","banc"],"a":[1122,497,189,154],"s":[1596,599,1787,599],"b":[1124,514,1261,638],"c":[1129,520,1265,633],"v":[0.051,0.054,0.039],"g":"b"},{"id":"skates","n":["skates","patins"],"a":[1250,554,111,126],"s":[192,800,305,800],"b":[1261,602,1342,671],"c":[1259,598,1338,657],"v":[0.039,0.041,0.026],"g":"b"},{"id":"lamp","n":["lamp post","lampadaire"],"a":[1302,370,98,274],"s":[1644,0],"b":[1338,375,1395,628],"v":[0.037,0,0]},{"id":"cocoa","n":["hot chocolate cart","chariot de chocolat chaud"],"a":[1353,589,247,275],"s":[1146,0,1395,0],"b":[1371,590,1561,825],"c":[1376,615,1550,817],"v":[0.098,0.084,0.054]},{"id":"peng","n":["penguin","pingouin"],"a":[1257,821,268,199],"s":[0,599],"b":[1261,826,1376,998],"v":[0.059,0,0]}],"harbour":[{"id":"sail","n":["sailboat","voilier"],"a":[157,436,186,262],"s":[0,0,188,0],"b":[217,440,327,573],"c":[220,455,321,577],"v":[0.049,0.049,0.036]},{"id":"tug","n":["tugboat","remorqueur"],"a":[387,522,301,210],"s":[579,264,882,264],"b":[475,527,641,638],"c":[480,554,637,632],"v":[0.043,0.046,0.029]},{"id":"row","n":["rowboat","chaloupe"],"a":[783,650,317,164],"s":[0,483,319,483],"b":[796,655,1059,757],"c":[800,662,1053,753],"v":[0.065,0.07,0.042],"g":"r"},{"id":"photo","n":["photographer","photographe"],"a":[804,697,177,221],"s":[1251,0,1430,0],"b":[867,705,948,903],"w":["hat","chapeau"],"c":[863,701,946,751],"v":[0.053,0.054,0.017],"g":"r"},{"id":"buoy","n":["buoy","bouée"],"a":[1248,596,49,102],"s":[1440,483,1491,483],"b":[1253,600,1292,651],"c":[1255,604,1287,647],"v":[0.016,0.018,0.011]},{"id":"gull","n":["seagull","goéland"],"a":[220,639,109,98],"s":[1542,483],"b":[226,648,301,720],"v":[0.023,0,0]},{"id":"sailor","n":["sailor","marin"],"a":[375,687,337,255],"s":[376,0],"b":[379,692,469,903],"v":[0.049,0,0]},{"id":"girl","n":["girl fishing","fille qui pêche"],"a":[624,689,199,217],"s":[1609,0,0,264],"b":[629,694,755,882],"w":["shirt","chandail"],"c":[646,788,679,824],"v":[0.035,0.035,0.012]},{"id":"rope","n":["rope","corde"],"a":[279,949,216,128],"s":[1004,483,1222,483],"b":[288,953,470,1060],"c":[290,956,464,1052],"v":[0.057,0.063,0.04]},{"id":"anchor","n":["anchor","ancre"],"a":[539,904,281,194],"s":[1185,264],"b":[548,908,702,1085],"v":[0.047,0,0]},{"id":"barrel","n":["barrels","barils"],"a":[914,853,266,230],"s":[715,0,983,0],"b":[924,858,1124,1040],"c":[928,861,1112,1012],"v":[0.073,0.076,0.034],"g":"b"},{"id":"fish","n":["crate of fish","caisse de poissons"],"a":[1008,960,310,173],"s":[1468,264],"b":[1046,965,1224,1105],"v":[0.062,0,0],"g":"b"},{"id":"ring","n":["life ring","bouée de sauvetage"],"a":[1097,674,187,213],"s":[201,264,390,264],"b":[1143,680,1254,871],"c":[1146,696,1247,796],"v":[0.047,0.045,0.035]},{"id":"cat","n":["cat","chat"],"a":[1238,890,181,144],"s":[638,483,821,483],"b":[1248,894,1324,1000],"c":[1251,898,1319,996],"v":[0.029,0.032,0.023]}],"cafe":[{"id":"para","n":["parasol","parasol"],"a":[148,465,404,438],"s":[0,0,406,0],"b":[153,470,467,898],"c":[157,487,468,583],"v":[0.09,0.089,0.079],"g":"t"},{"id":"table","n":["table","table"],"a":[235,725,188,229],"s":[358,440],"b":[240,757,417,948],"v":[0.056,0,0],"g":"t"},{"id":"chr","n":["chair","chaise"],"a":[136,736,148,214],"s":[1251,440,1401,440],"b":[142,741,278,945],"c":[144,743,273,940],"v":[0.055,0.055,0.047]},{"id":"chb","n":["chair","chaise"],"a":[363,665,150,286],"s":[1522,0,1674,0],"b":[367,735,492,933],"c":[367,737,489,928],"v":[0.06,0.062,0.052]},{"id":"waiter","n":["waiter","serveur"],"a":[443,555,196,349],"s":[812,0,1010,0],"b":[508,564,624,888],"w":["apron","tablier"],"c":[528,637,597,804],"v":[0.074,0.077,0.04],"g":"w"},{"id":"reader","n":["woman reading","dame qui lit"],"a":[599,622,155,289],"s":[1208,0,1365,0],"b":[615,645,732,900],"w":["sweater","chandail"],"c":[630,714,720,864],"v":[0.067,0.07,0.032],"g":"w"},{"id":"boy","n":["boy with a teddy bear","garçon à l’ourson"],"a":[708,729,139,220],"s":[969,440,1110,440],"b":[707,754,790,939],"w":["teddy bear","ourson"],"c":[716,808,762,889],"v":[0.05,0.05,0.027],"g":"w"},{"id":"dog","n":["dog","chien"],"a":[467,893,214,92],"s":[0,889],"b":[480,908,644,979],"v":[0.044,0,0]},{"id":"cat","n":["cat","chat"],"a":[748,632,128,104],"s":[1616,718,1746,718],"b":[762,639,859,703],"c":[764,640,855,702],"v":[0.037,0.029,0.038]},{"id":"bread","n":["bread","pain"],"a":[790,733,132,157],"s":[464,718],"b":[809,764,907,878],"v":[0.047,0,0]},{"id":"lemon","n":["lemon tree","citronnier"],"a":[861,604,177,276],"s":[0,440,179,440],"b":[878,612,1021,865],"w":["flowerpot","pot"],"c":[911,786,989,862],"v":[0.062,0.063,0.034]},{"id":"scoot","n":["scooter","trottinette"],"a":[1009,755,179,192],"s":[1551,440,1732,440],"b":[1014,764,1157,942],"c":[1022,808,1158,921],"v":[0.053,0.053,0.027]},{"id":"can","n":["watering can","arrosoir"],"a":[1030,730,230,169],"s":[0,718,232,718],"b":[1150,806,1253,893],"c":[1153,807,1250,891],"v":[0.026,0.036,0.029]},{"id":"board","n":["blackboard","ardoise"],"a":[1120,682,419,222],"s":[548,440],"b":[1256,689,1412,898],"v":[0.065,0,0]},{"id":"awn","n":["awning","auvent"],"a":[292,274,1016,138],"s":[598,718],"b":[302,281,1298,405],"c":[302,281,1298,405],"v":[0,0,0.145],"fix":1}],"play":[{"id":"slide","n":["slide","glissade"],"a":[0,500,519,371],"s":[744,0,1265,0],"b":[137,506,505,854],"c":[145,563,500,846],"v":[0.14,0.156,0.122]},{"id":"swing","n":["swing","balançoire"],"a":[134,218,614,314],"s":[396,386,1012,386],"b":[395,229,741,515],"c":[482,414,658,448],"v":[0.082,0.083,0.024]},{"id":"hoop","n":["girl with a hoop","fille au cerceau"],"a":[398,456,261,289],"s":[1628,386],"b":[489,466,654,692],"v":[0.065,0,0]},{"id":"seesaw","n":["seesaw","bascule"],"a":[566,533,416,244],"s":[854,718,1272,718],"b":[625,545,959,745],"c":[630,549,952,717],"v":[0.087,0.092,0.071]},{"id":"mom","n":["woman with a stroller","dame à la poussette"],"a":[908,339,370,384],"s":[0,0,372,0],"b":[998,347,1243,694],"w":["stroller","poussette"],"c":[1096,497,1227,612],"v":[0.114,0.115,0.045]},{"id":"horse","n":["spring horse","cheval à ressort"],"a":[668,661,425,262],"s":[0,718,427,718],"b":[880,665,1088,890],"c":[886,673,1078,844],"v":[0.084,0.087,0.055]},{"id":"boy","n":["boy with a ball","garçon au ballon"],"a":[719,305,208,210],"s":[1420,982,1630,982],"b":[770,314,924,499],"w":["ball","ballon"],"c":[875,452,921,497],"v":[0.05,0.05,0.02]},{"id":"racc","n":["raccoon","raton laveur"],"a":[970,185,63,69],"s":[947,1225],"b":[978,190,1027,247],"v":[0.016,0,0]},{"id":"gramp","n":["man on a bench","monsieur sur un banc"],"a":[1108,277,249,225],"s":[732,982,983,982],"b":[1111,282,1340,486],"w":["bench","banc"],"c":[1117,338,1336,482],"v":[0.069,0.073,0.043]},{"id":"fount","n":["fountain","fontaine"],"a":[1270,453,184,217],"s":[1234,982],"b":[1306,456,1425,652],"v":[0.05,0,0]},{"id":"fly","n":["butterfly","papillon"],"a":[1421,436,101,123],"s":[844,1225],"b":[1426,441,1518,550],"v":[0.029,0,0]},{"id":"trike","n":["tricycle","tricycle"],"a":[1226,662,266,201],"s":[0,1225,268,1225],"b":[1282,665,1487,833],"c":[1313,717,1444,805],"v":[0.071,0.071,0.035]},{"id":"castle","n":["sandcastle","château de sable"],"a":[351,787,394,330],"s":[0,386],"b":[493,791,731,1060],"v":[0.086,0,0]},{"id":"bucket","n":["bucket","seau"],"a":[724,935,152,156],"s":[536,1225,690,1225],"b":[741,940,827,1063],"c":[745,974,819,1060],"v":[0.041,0.042,0.02]},{"id":"truck","n":["toy truck","camion"],"a":[990,868,364,241],"s":[0,982,366,982],"b":[1091,874,1347,1068],"c":[1095,912,1319,1048],"v":[0.112,0.109,0.057]}],"piazza":[{"id":"reader","n":["man reading","monsieur qui lit"],"a":[66,663,184,143],"s":[1249,259,1435,259],"b":[71,664,244,800],"w":["bench","banc"],"c":[73,707,239,765],"v":[0.048,0.049,0.021]},{"id":"pram","n":["woman with a stroller","dame à la poussette"],"a":[288,646,175,160],"s":[110,259,287,259],"b":[294,648,411,799],"w":["stroller","poussette"],"c":[337,704,399,781],"v":[0.045,0.045,0.027]},{"id":"ice","n":["ice cream cart","chariot de crème glacée"],"a":[401,589,108,162],"s":[1831,0,0,259],"b":[402,596,505,746],"c":[408,606,500,725],"v":[0.044,0.046,0.022]},{"id":"skate","n":["boy on a skateboard","garçon sur sa planche"],"a":[202,763,118,170],"s":[1591,0,1711,0],"b":[205,767,315,924],"w":["shirt","chandail"],"c":[212,807,309,919],"v":[0.046,0.045,0.026]},{"id":"chess","n":["chess table","table d’échecs"],"a":[283,903,400,237],"s":[558,0],"b":[304,913,550,1095],"v":[0.083,0,0]},{"id":"guitar","n":["guitar","guitare"],"a":[569,830,247,156],"s":[464,259],"b":[583,833,762,956],"v":[0.063,0,0]},{"id":"bike","n":["bike","vélo"],"a":[864,783,275,176],"s":[1037,0,1314,0],"b":[884,791,1091,939],"c":[919,824,1084,895],"v":[0.052,0.049,0.034]},{"id":"pigeon","n":["pigeons","pigeons"],"a":[791,909,189,116],"s":[0,423],"b":[796,942,953,1016],"v":[0.033,0,0]},{"id":"dog","n":["dog","chien"],"a":[1031,969,211,135],"s":[1621,259],"b":[1044,971,1172,1081],"v":[0.035,0,0]},{"id":"cat","n":["cat","chat"],"a":[1168,854,100,95],"s":[483,423,585,423],"b":[1169,855,1248,943],"c":[1174,859,1244,939],"v":[0.02,0.03,0.029]},{"id":"girl","n":["girl with a balloon","fille au ballon"],"a":[1260,759,277,257],"s":[0,0,279,0],"b":[1280,762,1384,1010],"w":["balloon","ballon"],"c":[1285,766,1333,829],"v":[0.047,0.046,0.024]},{"id":"mail","n":["mailbox","boîte aux lettres"],"a":[1198,657,144,110],"s":[191,423,337,423],"b":[1207,665,1273,762],"c":[1209,670,1268,757],"v":[0.038,0.036,0.03]},{"id":"flow","n":["flower cart","charrette de fleurs"],"a":[1328,673,266,150],"s":[713,259,981,259],"b":[1331,676,1502,814],"w":["flowers","fleurs"],"c":[1391,681,1491,715],"v":[0.06,0.06,0.018]},{"id":"lamp","n":["lamp post","lampadaire"],"a":[1085,527,75,221],"s":[960,0],"b":[1098,531,1139,744],"v":[0.024,0,0]}],"pond":[{"id":"boat","n":["toy sailboat","petit voilier"],"a":[234,429,96,169],"s":[1813,0,0,315],"b":[240,431,323,529],"w":["sail","voile"],"c":[250,446,312,503],"v":[0.027,0.028,0.026]},{"id":"lady","n":["woman with a dog","dame au chien"],"a":[10,514,321,231],"s":[1167,0,1490,0],"b":[162,524,328,725],"w":["coat","manteau"],"c":[166,576,246,677],"v":[0.061,0.059,0.04]},{"id":"picnic","n":["picnic","pique-nique"],"a":[415,718,343,166],"s":[98,315,443,315],"b":[421,720,755,878],"w":["blanket","nappe"],"c":[433,780,743,871],"v":[0.066,0.062,0.059]},{"id":"bike","n":["bike","vélo"],"a":[777,633,340,313],"s":[0,0,342,0],"b":[855,732,1111,911],"c":[859,776,1072,866],"v":[0.079,0.081,0.044]},{"id":"ball","n":["ball","ballon"],"a":[455,997,146,96],"s":[174,486,322,486],"b":[509,1000,574,1066],"c":[512,1002,571,1063],"v":[0.027,0.029,0.026]},{"id":"man","n":["man with a cane","monsieur à la canne"],"a":[674,325,156,137],"s":[1409,315],"b":[767,328,826,443],"v":[0.028,0,0]},{"id":"scoot","n":["girl on a scooter","fille en trottinette"],"a":[766,389,187,150],"s":[788,315,977,315],"b":[843,392,919,522],"w":["scooter","trottinette"],"c":[849,463,909,512],"v":[0.032,0.031,0.016]},{"id":"kite","n":["boy with a kite","garçon au cerf-volant"],"a":[842,226,189,275],"s":[785,0,976,0],"b":[846,231,1029,482],"w":["kite","cerf-volant"],"c":[850,234,929,319],"v":[0.033,0.036,0.024]},{"id":"cat","n":["cat","chat"],"a":[962,476,119,83],"s":[470,486,591,486],"b":[1004,480,1065,544],"c":[1007,483,1064,539],"v":[0.022,0.019,0.017]},{"id":"lamp","n":["lamp post","lampadaire"],"a":[1047,221,99,295],"s":[684,0],"b":[1056,224,1112,495],"v":[0.032,0,0]},{"id":"bin","n":["bin","poubelle"],"a":[1094,390,85,124],"s":[0,486,87,486],"b":[1104,401,1157,489],"c":[1107,404,1154,485],"v":[0.036,0.035,0.022]},{"id":"bench","n":["bench","banc"],"a":[1170,370,204,135],"s":[1567,315,1773,315],"b":[1198,385,1370,485],"c":[1203,390,1363,478],"v":[0.054,0.05,0.037]},{"id":"squirrel","n":["squirrel","écureuil"],"a":[1387,466,110,65],"s":[712,486],"b":[1428,470,1490,527],"v":[0.02,0,0]},{"id":"duck","n":["duck","canard"],"a":[1133,620,241,146],"s":[1166,315],"b":[1192,624,1311,706],"v":[0.031,0,0]}],"pets":[{"id":"pa","n":["toys","jouets"],"a":[149,70,273,289],"s":[1062,462,1337,462],"b":[175,96,396,333],"c":[249,181,345,269],"w":["toys","jouets"],"v":[0.128,0.127,0.043]},{"id":"pb","n":["bowls","bols"],"a":[152,337,266,289],"s":[1612,462,0,799],"b":[178,363,392,600],"c":[201,400,286,484],"w":["bowls","bols"],"v":[0.136,0.137,0.054]},{"id":"pc","n":["blankets","couvertures"],"a":[1165,70,286,274],"s":[818,799,1106,799],"b":[1191,96,1425,318],"c":[1226,132,1387,287],"w":["blankets","couvertures"],"v":[0.093,0.094,0.059]},{"id":"pd","n":["leashes","laisses"],"a":[1172,338,273,288],"s":[268,799,543,799],"b":[1198,364,1419,600],"c":[1222,397,1394,556],"w":["leashes","laisses"],"v":[0.136,0.135,0.055]},{"id":"pe","n":["pet carriers","cages de transport"],"a":[434,178,345,340],"s":[1625,0],"b":[460,204,753,492],"v":[0.171,0,0]},{"id":"pf","n":["pet food","nourriture pour animaux"],"a":[792,181,360,335],"s":[0,462,362,462],"b":[818,207,1126,490],"c":[921,347,1019,468],"w":["pet food","nourriture pour animaux"],"v":[0.168,0.165,0.071]},{"id":"pg","n":["brushes","brosses"],"a":[149,733,336,334],"s":[724,462],"b":[175,759,459,1041],"v":[0.147,0,0]},{"id":"ph","n":["scratching posts","poteaux à griffer"],"a":[470,670,256,460],"s":[0,0,258,0],"b":[496,696,700,1104],"c":[498,722,683,1080],"w":["scratching posts","poteaux à griffer"],"v":[0.166,0.166,0.075]},{"id":"pi","n":["balls","balles"],"a":[711,694,405,412],"s":[1218,0],"b":[737,720,1090,1080],"v":[0.212,0,0]},{"id":"pj","n":["bird cage","cage d’oiseau"],"a":[1102,672,349,457],"s":[516,0,867,0],"b":[1128,698,1425,1103],"c":[1151,723,1394,1067],"w":["bird cage","cage d’oiseau"],"v":[0.166,0.172,0.09]}],"beach":[{"id":"ba","n":["towels","serviettes"],"a":[149,63,272,311],"s":[1521,484,0,909],"b":[175,89,395,348],"c":[188,104,374,310],"w":["towels","serviettes"],"v":[0.13,0.127,0.098]},{"id":"bb","n":["flip-flops","sandales"],"a":[151,352,268,311],"s":[274,909,544,909],"b":[177,378,393,637],"c":[285,409,381,508],"w":["flip-flops","sandales"],"v":[0.135,0.135,0.048]},{"id":"bc","n":["sun hats","chapeaux de paille"],"a":[1149,63,302,289],"s":[1087,909],"b":[1175,89,1425,326],"v":[0.106,0,0]},{"id":"bd","n":["sand toys","jouets de sable"],"a":[1165,353,271,310],"s":[814,909],"b":[1191,379,1410,637],"v":[0.141,0,0]},{"id":"be","n":["surfboards","planches de surf"],"a":[422,122,338,482],"s":[0,0,340,0],"b":[448,148,734,578],"c":[481,193,586,531],"w":["surfboards","planches de surf"],"v":[0.167,0.168,0.06]},{"id":"bf","n":["swim rings","bouées"],"a":[761,151,387,423],"s":[1520,0,0,484],"b":[787,177,1122,548],"c":[809,363,1041,527],"w":["swim rings","bouées"],"v":[0.227,0.226,0.076]},{"id":"bg","n":["snorkels","tubas"],"a":[149,706,332,425],"s":[1186,0],"b":[175,732,455,1105],"v":[0.197,0,0]},{"id":"bh","n":["beach umbrellas","parasols"],"a":[467,699,251,438],"s":[680,0,933,0],"b":[493,725,692,1111],"c":[511,765,577,1086],"w":["beach umbrellas","parasols"],"v":[0.15,0.151,0.068]},{"id":"bi","n":["balls","ballons"],"a":[705,720,394,397],"s":[1125,484],"b":[731,746,1073,1091],"v":[0.203,0,0]},{"id":"bj","n":["beach bags","sacs de plage"],"a":[1085,714,366,409],"s":[389,484,757,484],"b":[1111,740,1425,1097],"c":[1135,933,1261,1082],"w":["beach bags","sacs de plage"],"v":[0.176,0.177,0.074]}],"candy":[{"id":"ca","n":["lollipops","sucettes"],"a":[150,47,272,311],"s":[1278,487,1552,487],"b":[176,73,396,332],"c":[187,81,383,277],"w":["lollipops","sucettes"],"v":[0.146,0.129,0.105]},{"id":"cb","n":["candies","bonbons"],"a":[151,336,269,311],"s":[0,926],"b":[177,362,394,621],"v":[0.129,0,0]},{"id":"cc","n":["gummy bears","oursons en gelée"],"a":[1157,47,293,298],"s":[271,926,566,926],"b":[1183,73,1424,319],"c":[1306,167,1408,288],"w":["gummy bears","oursons en gelée"],"v":[0.147,0.145,0.049]},{"id":"cd","n":["candy canes","cannes en bonbon"],"a":[1181,331,245,316],"s":[1031,487],"b":[1207,357,1400,621],"v":[0.122,0,0]},{"id":"ce","n":["chocolate bars","tablettes de chocolat"],"a":[439,128,346,437],"s":[1543,0,0,487],"b":[465,154,759,539],"c":[484,361,732,516],"w":["chocolate bars","tablettes de chocolat"],"v":[0.209,0.211,0.08]},{"id":"cf","n":["jelly beans","fèves en gelée"],"a":[803,129,336,436],"s":[348,487],"b":[829,155,1113,539],"v":[0.211,0,0]},{"id":"cg","n":["chocolates","chocolats"],"a":[149,694,343,432],"s":[686,487],"b":[175,720,466,1100],"v":[0.204,0,0]},{"id":"ch","n":["licorice","réglisse"],"a":[478,668,255,485],"s":[0,0,257,0],"b":[504,694,707,1127],"c":[524,845,687,975],"w":["licorice","réglisse"],"v":[0.197,0.188,0.079]},{"id":"ci","n":["gumballs","boules de gomme"],"a":[720,673,467,475],"s":[1074,0],"b":[746,699,1161,1122],"v":[0.277,0,0]},{"id":"cj","n":["sweets","friandises"],"a":[1173,669,278,483],"s":[514,0,794,0],"b":[1199,695,1425,1126],"c":[1219,709,1408,833],"w":["sweets","friandises"],"v":[0.164,0.179,0.094]}],"stadium":[{"id":"scoot","n":["girl on a scooter","fille en trottinette"],"a":[343,916,293,206],"s":[909,450,1204,450],"b":[379,919,516,1104],"w":["scooter","trottinette"],"c":[398,1017,503,1092],"v":[0.056,0.055,0.025]},{"id":"kite","n":["boy with a kite","garçon au cerf-volant"],"a":[527,687,275,317],"s":[150,0,427,0],"b":[530,690,799,992],"w":["kite","cerf-volant"],"c":[683,694,793,786],"v":[0.046,0.049,0.03]},{"id":"bench","n":["bench","banc"],"a":[628,858,267,119],"s":[1423,701,1692,701],"b":[633,863,820,966],"c":[637,867,812,928],"v":[0.065,0.056,0.036]},{"id":"cat","n":["cat","chat"],"a":[613,1059,210,123],"s":[999,701,1211,701],"b":[620,1060,736,1170],"c":[622,1066,730,1166],"v":[0.04,0.04,0.03]},{"id":"pigeon","n":["pigeon","pigeon"],"a":[894,1106,178,78],"s":[0,842],"b":[893,1109,1021,1172],"v":[0.032,0,0]},{"id":"bike","n":["bike","vélo"],"a":[900,849,207,134],"s":[581,701,790,701],"b":[904,852,1086,971],"c":[937,882,1082,942],"v":[0.052,0.054,0.026]},{"id":"skate","n":["boy on a skateboard","garçon sur sa planche"],"a":[1095,863,393,249],"s":[0,450,395,450],"b":[1100,868,1237,1099],"w":["jacket","veste"],"c":[1114,902,1221,981],"v":[0.068,0.058,0.04]},{"id":"ice","n":["ice cream cart","chariot de crème glacée"],"a":[1220,747,223,290],"s":[704,0,929,0],"b":[1225,752,1406,1018],"w":["umbrella","parasol"],"c":[1228,759,1398,813],"v":[0.079,0.078,0.038]},{"id":"lamp","n":["lamp post","lampadaire"],"a":[1360,605,148,448],"s":[0,0],"b":[1366,608,1485,1036],"v":[0.046,0,0]},{"id":"bin","n":["bin","poubelle"],"a":[1487,936,113,139],"s":[351,701,466,701],"b":[1497,938,1588,1063],"c":[1504,942,1583,1058],"v":[0.057,0.059,0.041]},{"id":"ball","n":["ball","ballon"],"a":[1331,1095,112,71],"s":[180,842,294,842],"b":[1340,1102,1393,1154],"c":[1342,1104,1390,1151],"v":[0.024,0.024,0.02]}],"sphere":[{"id":"lady","n":["woman with a dog","dame au chien"],"a":[13,827,311,292],"s":[1057,0,1370,0],"b":[17,828,247,1088],"w":["coat","manteau"],"c":[22,881,116,1021],"v":[0.08,0.081,0.05]},{"id":"man","n":["man with a cane","monsieur à la canne"],"a":[260,800,123,231],"s":[959,448],"b":[263,806,359,1013],"v":[0.054,0,0]},{"id":"kite","n":["boy with a kite","garçon au cerf-volant"],"a":[493,657,238,341],"s":[131,0,371,0],"b":[501,689,728,984],"w":["kite","cerf-volant"],"c":[615,693,723,766],"v":[0.047,0.049,0.025]},{"id":"bench","n":["bench","banc"],"a":[598,843,193,118],"s":[1122,728,1317,728],"b":[603,849,781,950],"c":[606,852,775,911],"v":[0.063,0.056,0.036]},{"id":"picnic","n":["picnic","pique-nique"],"a":[573,928,369,131],"s":[0,728,371,728],"b":[580,930,935,1052],"w":["blanket","nappe"],"c":[585,980,925,1049],"v":[0.055,0.055,0.035]},{"id":"bike","n":["bike","vélo"],"a":[832,833,192,133],"s":[1581,448,1775,448],"b":[835,835,1018,954],"c":[840,862,983,928],"v":[0.05,0.052,0.027]},{"id":"pram","n":["woman with a stroller","dame à la poussette"],"a":[1005,809,447,278],"s":[0,448],"b":[1007,812,1195,1071],"v":[0.089,0,0]},{"id":"ice","n":["ice cream cart","chariot de crème glacée"],"a":[1182,704,221,317],"s":[611,0,834,0],"b":[1191,731,1369,992],"w":["umbrella","parasol"],"c":[1197,742,1365,796],"v":[0.077,0.079,0.031]},{"id":"lamp","n":["lamp post","lampadaire"],"a":[1364,615,129,446],"s":[0,0],"b":[1404,619,1474,1035],"v":[0.057,0,0]},{"id":"ball","n":["ball","ballon"],"a":[1343,1055,114,84],"s":[1512,728,1628,728],"b":[1350,1065,1408,1122],"c":[1352,1067,1407,1120],"v":[0.028,0.028,0.022]},{"id":"goose","n":["goose","bernache"],"a":[897,1025,179,153],"s":[1400,448],"b":[902,1029,1020,1162],"v":[0.04,0,0]}],"oratory":[{"id":"lady","n":["woman with a dog","dame au chien"],"a":[236,957,273,215],"s":[482,0,757,0],"b":[246,961,409,1146],"w":["coat","manteau"],"c":[252,1000,317,1098],"v":[0.055,0.054,0.033]},{"id":"man","n":["man with a cane","monsieur à la canne"],"a":[405,937,78,159],"s":[1774,0],"b":[414,942,477,1084],"v":[0.037,0,0]},{"id":"scoot","n":["girl on a scooter","fille en trottinette"],"a":[468,1002,182,151],"s":[0,291,184,291],"b":[472,1005,570,1141],"w":["scooter","trottinette"],"c":[487,1078,563,1133],"v":[0.04,0.039,0.017]},{"id":"bench","n":["bench","banc"],"a":[627,973,160,94],"s":[1598,291,1760,291],"b":[639,979,781,1058],"c":[642,982,776,1030],"v":[0.045,0.038,0.031]},{"id":"picnic","n":["picnic","pique-nique"],"a":[643,1038,270,99],"s":[1054,291,1326,291],"b":[647,1043,904,1131],"w":["blanket","nappe"],"c":[654,1081,895,1128],"v":[0.039,0.039,0.026]},{"id":"pram","n":["woman with a stroller","dame à la poussette"],"a":[960,947,222,205],"s":[1032,0,1256,0],"b":[968,950,1102,1131],"w":["stroller","poussette"],"c":[972,1022,1045,1086],"v":[0.065,0.063,0.032]},{"id":"ice","n":["snack cart","chariot à collations"],"a":[1079,900,145,179],"s":[1480,0,1627,0],"b":[1083,906,1187,1065],"w":["umbrella","parasol"],"c":[1097,913,1172,941],"v":[0.042,0.041,0.013]},{"id":"lamp","n":["lamp post","lampadaire"],"a":[1210,806,76,289],"s":[0,0],"b":[1220,809,1271,1084],"v":[0.038,0,0]},{"id":"bin","n":["bin","poubelle"],"a":[1270,1006,193,117],"s":[368,291,563,291],"b":[1279,1012,1348,1109],"c":[1283,1014,1344,1104],"v":[0.045,0.047,0.03]},{"id":"pigeon","n":["pigeon","pigeon"],"a":[867,1128,133,60],"s":[476,444],"b":[873,1131,960,1179],"v":[0.024,0,0]},{"id":"cat","n":["cat","chat"],"a":[640,1114,147,86],"s":[0,444,149,444],"b":[650,1117,729,1189],"c":[650,1120,724,1183],"v":[0.028,0.028,0.019]}],"basilica":[{"id":"man","n":["man with a cane","monsieur à la canne"],"a":[250,866,97,215],"s":[1838,0],"b":[253,871,339,1060],"v":[0.048,0,0]},{"id":"kite","n":["boy with a kite","garçon au cerf-volant"],"a":[479,763,251,318],"s":[0,0,253,0],"b":[482,767,727,1064],"w":["kite","cerf-volant"],"c":[614,772,708,871],"v":[0.045,0.047,0.028]},{"id":"bench","n":["bench","banc"],"a":[596,929,201,111],"s":[0,536,203,536],"b":[598,933,777,1033],"c":[608,938,771,993],"v":[0.051,0.049,0.033]},{"id":"picnic","n":["picnic","pique-nique"],"a":[562,1022,343,124],"s":[970,320,1315,320],"b":[567,1024,900,1139],"w":["blanket","nappe"],"c":[576,1073,890,1135],"v":[0.057,0.056,0.033]},{"id":"bike","n":["bike","vélo"],"a":[829,911,207,132],"s":[552,320,761,320],"b":[833,914,1016,1031],"c":[869,943,1014,1006],"v":[0.042,0.045,0.028]},{"id":"jug","n":["juggler","jongleur"],"a":[1037,818,160,282],"s":[506,0,668,0],"b":[1039,821,1162,1083],"w":["trousers","pantalon"],"c":[1084,977,1138,1060],"v":[0.053,0.053,0.018]},{"id":"paint","n":["painter","peintre"],"a":[1222,847,264,230],"s":[1306,0,1572,0],"b":[1224,850,1371,1064],"w":["painting","tableau"],"c":[1294,878,1367,971],"v":[0.07,0.067,0.045]},{"id":"bin","n":["bin","poubelle"],"a":[1478,944,122,144],"s":[304,320,428,320],"b":[1481,948,1567,1081],"c":[1488,951,1563,1078],"v":[0.056,0.058,0.042]},{"id":"ball","n":["ball","ballon"],"a":[1393,1067,69,59],"s":[547,536,618,536],"b":[1396,1070,1442,1116],"c":[1400,1073,1440,1112],"v":[0.019,0.019,0.017]},{"id":"pigeon","n":["pigeon","pigeon"],"a":[1130,1086,139,72],"s":[406,536],"b":[1153,1089,1253,1147],"v":[0.025,0,0]},{"id":"cat","n":["cat","chat"],"a":[946,1030,108,113],"s":[1660,320,1770,320],"b":[950,1037,1043,1128],"c":[953,1042,1040,1126],"v":[0.031,0.028,0.026]}],"chalet":[{"id":"lady","n":["woman with a dog","dame au chien"],"a":[6,783,479,345],"s":[1348,0,0,460],"b":[13,788,286,1086],"w":["coat","manteau"],"c":[16,846,127,1000],"v":[0.094,0.096,0.053]},{"id":"scoot","n":["girl on a scooter","fille en trottinette"],"a":[326,848,387,263],"s":[481,460,870,460],"b":[343,851,495,1073],"w":["scooter","trottinette"],"c":[360,970,481,1058],"v":[0.066,0.065,0.027]},{"id":"picnic","n":["picnic","pique-nique"],"a":[525,897,456,162],"s":[0,807,458,807],"b":[542,906,971,1050],"w":["blanket","nappe"],"c":[551,955,959,1044],"v":[0.069,0.069,0.047]},{"id":"bike","n":["bike","vélo"],"a":[858,791,228,142],"s":[916,807,1146,807],"b":[869,796,1065,924],"c":[903,824,1061,891],"v":[0.054,0.057,0.027]},{"id":"play","n":["guitar player","guitariste"],"a":[1077,720,159,256],"s":[1259,460],"b":[1088,731,1223,971],"v":[0.065,0,0]},{"id":"squirrel","n":["squirrel","écureuil"],"a":[1052,960,152,97],"s":[512,971],"b":[1055,966,1166,1046],"v":[0.033,0,0]},{"id":"photo","n":["photographer","photographe"],"a":[1224,772,376,372],"s":[112,0,490,0],"b":[1234,787,1374,1107],"w":["backpack","sac à dos"],"c":[1296,845,1370,946],"v":[0.087,0.088,0.033]},{"id":"lamp","n":["lamp post","lampadaire"],"a":[1376,540,110,458],"s":[0,0],"b":[1390,545,1463,974],"v":[0.059,0,0]},{"id":"bin","n":["bin","poubelle"],"a":[1463,891,137,164],"s":[1561,460,1700,460],"b":[1473,895,1583,1040],"c":[1480,905,1566,1033],"v":[0.072,0.069,0.03]},{"id":"cat","n":["cat","chat"],"a":[908,1012,252,138],"s":[1376,807,1630,807],"b":[911,1016,1025,1130],"c":[916,1020,1021,1124],"v":[0.041,0.04,0.028]},{"id":"ball","n":["ball","ballon"],"a":[1189,1099,126,82],"s":[666,971,794,971],"b":[1202,1107,1261,1166],"c":[1205,1109,1258,1161],"v":[0.027,0.027,0.023]}]}, LIT = {"park":[],"square":[[388,690,502,806,1],[302,694,356,846,1],[690,706,812,776,1],[1398,706,1446,800,1],[1484,694,1572,774,1],[1846,694,1940,800,1],[318,338,356,430,0],[320,514,358,600,0],[444,518,478,602,0],[772,442,802,502,0],[860,440,888,502,0],[1404,418,1444,488,0],[1406,554,1444,620,0],[1866,342,1902,430,0],[1866,512,1900,600,0],[1728,706,1786,762,0]],"street":[[250,516,322,654,0],[640,516,710,654,0],[640,812,710,948,0],[886,516,960,654,0],[1274,516,1346,654,0],[1274,812,1346,948,0],[1526,516,1598,654,0],[1916,516,1986,650,0],[0,530,70,668,0],[2,812,70,948,0]],"market":[[704,520,782,628,0],[1002,516,1046,640,0],[1484,512,1562,652,0]],"rink":[[1336,446,1386,520,0],[1544,456,1568,530,0],[1674,448,1698,510,0]],"harbour":[[1262,494,1280,528,0],[1338,494,1356,528,0],[1414,492,1434,526,0],[1262,574,1280,606,0],[1414,574,1434,608,0],[958,544,974,578,0],[1004,544,1022,576,0],[1538,578,1558,606,0],[1768,580,1790,608,0],[884,432,896,464,0]],"cafe":[[530,626,1176,900,1],[1434,652,1618,878,1],[1434,912,1618,1086,1],[622,0,734,112,0],[756,0,846,112,0],[1378,0,1470,112,0],[1506,0,1596,112,0],[0,512,132,600,1]],"play":[[592,0,660,82,0],[594,194,662,284,0],[1598,0,1650,88,0],[1588,190,1650,270,0],[1732,194,1858,288,0]],"piazza":[[28,356,90,446,0],[188,380,244,470,0],[28,556,90,656,0],[188,572,244,656,0],[618,430,658,510,0],[748,456,780,528,0],[618,614,658,696,0],[1670,418,1714,498,0],[1808,392,1856,482,0],[1670,590,1714,668,0],[1808,578,1856,668,0],[1990,450,2042,510,0]],"pond":[],"stadium":[[249,594,1728,843,1],[525,924,1382,979,1]],"sphere":[],"oratory":[[1025,613,1177,682,1],[1028,871,1058,924,1],[1085,866,1118,924,1],[1145,871,1175,924,1]],"basilica":[[0,525,664,1154,1],[1535,525,2212,1154,1],[719,553,1507,885,1]],"chalet":[[1048,711,1177,890,1],[1264,700,1411,885,1],[1577,653,1825,898,1],[2183,645,2420,887,1],[1622,408,1659,511,1],[1683,403,1720,503,1],[1743,395,1783,498,1]],"pets":[],"beach":[],"candy":[]};
 
 
   var PLACES = ['play', 'stadium', 'cafe', 'rink', 'pets', 'street', 'sphere', 'candy', 'oratory', 'pond', 'harbour', 'market', 'beach', 'basilica', 'square', 'piazza', 'chalet', 'park'], SW = 1600/1200, WIN = 1.06;
@@ -10957,7 +10966,7 @@ window.SignLogic = (function(){
 
   var SKY = {stadium:[300, 180], rink:[990, 52], street:[800, 92], sphere:[165, 150], oratory:[330, 170], harbour:[1250, 120], basilica:[810, 62], square:[640, 105], piazza:[1000, 105], chalet:[400, 150], park:[800, 70]};
   var ROOM = {pets:1, candy:1, beach:1};
-  window.FindLogic = {SKY:SKY, ROOM:ROOM, SCENE:SCENE, LIT:LIT, PLACES:PLACES, SW:SW, WIN:WIN, placeOf:placeOf, NEWS:NEWS, LOOKS:LOOKS, lookOf:lookOf, generate:generate, boxOf:boxOf, lit:lit, ROW:ROW, PIECE:PIECE, FRONT:FRONT, AWNING:AWNING,
+  window.FindLogic = {DARK:{stadium:1, basilica:1, rink:1, park:1, sphere:1, market:1, oratory:1, chalet:1, play:1, harbour:1, pond:1, street:1, cafe:1, square:1, piazza:1}, SKY:SKY, ROOM:ROOM, SCENE:SCENE, LIT:LIT, PLACES:PLACES, SW:SW, WIN:WIN, placeOf:placeOf, NEWS:NEWS, LOOKS:LOOKS, lookOf:lookOf, generate:generate, boxOf:boxOf, lit:lit, ROW:ROW, PIECE:PIECE, FRONT:FRONT, AWNING:AWNING,
                       ASPECT:ASPECT, SIZE:SIZE, NHUE:NHUE, CAM:{fov:30, tx:0, ty:3.0, tz:3.6, el:0.3, halfW:10.2, halfH:7.4}};
 })();
 </script>
@@ -11290,7 +11299,7 @@ window.SignLogic = (function(){
 
 
 
-window.NEWS_AT = [7,8,9,13,16,18,20,23,24,25,29,32,33,34,38,39,41,44,45,49,50,51,52,55,56,60,63,65,66,68,71,72,74,77,78,79,80,82,84,87,89,90,93,94,96,97,99,102,103,105,106,108,109,113,115,116,119,120,121,122,124,125,130,132,134,136,138,140,141,142,145,146,149,151,152,155,156,158,161,163,164,165,167,169,170,171,174,177,181,184,188,190,192,195,200,201,212,214,218,220,223,226,232,233,236,239,244,249,258,265,268,274,276,279,282,288,291,299,308,315,321,323,331,341,348,355,359,362,366,370,373,379,383,388,392,397,403,407,409,412,414,416,421,428,432,434,437,441,446,449,456,460,466,486,493,497,501,517,526,534,539,546,551,558,562,564,570,574,584,588,599,605,610,615,623,629,633,637,649,668,672,681,689,698,703,709,717,721,731,739,754,758,767,771,798,803,818,823,826,829,833,836,839,847,859,889,894,898,902,913,917,923,935,951,983,987];
+window.NEWS_AT = [7,8,9,13,16,18,20,23,24,25,29,32,33,34,38,39,41,44,45,49,50,51,52,55,56,60,61,63,65,66,68,71,72,74,77,78,79,80,82,84,87,89,90,91,93,94,96,97,99,102,103,105,106,108,109,113,115,116,119,120,121,122,124,125,130,132,134,136,138,140,141,142,145,146,149,151,152,155,156,158,161,163,164,165,167,169,170,171,174,177,181,184,188,190,192,195,200,201,212,214,218,220,223,226,232,233,236,239,244,249,258,265,268,274,276,279,282,288,291,299,308,315,321,323,331,341,348,355,359,362,366,370,373,379,383,388,392,397,403,407,409,412,414,416,421,428,432,434,437,441,446,449,456,460,466,486,493,497,501,517,526,534,539,546,551,558,562,564,570,574,584,588,599,605,610,615,623,629,633,637,649,668,672,681,689,698,703,709,717,721,731,739,754,758,767,771,798,803,818,823,826,829,833,836,839,847,859,889,894,898,902,913,917,923,935,951,983,987];
 </script>
 <script>
 
@@ -13848,7 +13857,7 @@ window.SyrupLogic = (function(){
         S.stuckT += dt;
         if(S.stuckT > .5){
 
-          if(!S.autoShuf && lineUp(99, 'shuffle', true)){ S.autoShuf = true; return; }
+          if(lineUp(99, 'shuffle', true)){ S.autoShuf = true; if(api.stat) api.stat('shuffle'); return; }
           S.over = true; S.stuckT = 0; S.towMode = false; api.tip(null);
           inst.status = 'lost';
           inst.lose = {title:C.t('stuck'), sub:C.t('stuckSub'), extraStop:!S.extraUsed};
@@ -14300,6 +14309,7 @@ window.SyrupLogic = (function(){
       nestCheck(); gateCheck();
       if(SL.isSolved(S.poles, {cap:cap, tags:TAGS})){
         S.over = true; S.winT = 0; api.refresh();
+      } else if(!anyMove() && shuffle()){
       } else if(!anyMove() && !S.rescued && api.rescue && api.rescue()){ rescue();
       } else if(!anyMove()){
         S.over = true; inst.status = 'lost';
@@ -14309,6 +14319,63 @@ window.SyrupLogic = (function(){
     }
 
 
+
+
+
+
+    function shuffle(){
+      if(S.shuf || S.held) return false;
+      var P0 = {cap:cap, tags:TAGS}, room = [], loose = [], i, j, k, short = [];
+      for(i = 0; i < S.poles.length; i++){
+        if(isDone(i) || nestShut(i) || gateShut(i) || i === OUT) continue; var p = S.poles[i], keep = CHAIN && CHAIN[i] && p.length ? 1 : 0;
+        for(j = keep; j < p.length; j++) loose.push(p[j]); (i === SHORT ? short : room).push({i:i, keep:keep, base:p.slice(0, keep), free:SL.capOf(i, cap, TAGS) - keep});
+      }
+      if(loose.length < 2 || !room.length) return false;
+      var kinds = {}, order = []; loose.forEach(function(t){ if(kinds[t] == null){ kinds[t] = 0; order.push(t); } kinds[t]++; });
+      function deal(swaps){
+        var st = SL.clone(S.poles), R = room.map(function(r){ return {i:r.i, keep:r.keep, free:r.free, list:r.base.slice(), own:-1}; }), left = {}, t, q, a, b;
+        short.forEach(function(r){ st[r.i] = r.base.slice(); }); order.forEach(function(t){ left[t] = kinds[t]; });
+
+        order.forEach(function(t){ for(q = 0; q < R.length; q++) if(R[q].own < 0 && R[q].keep && R[q].list[0] === t){ R[q].own = t; return; } });
+        order.forEach(function(t){ if(R.some(function(r){ return r.own === t; })) return; var h = TAGS ? SL.tagHome(TAGS, t) : -1; for(q = 0; q < R.length; q++) if(R[q].own < 0 && !R[q].keep && R[q].i === h){ R[q].own = t; return; } });
+        var rest = order.filter(function(t){ return !R.some(function(r){ return r.own === t; }); }), spare = R.filter(function(r){ return r.own < 0 && !r.keep; });
+        spare.sort(function(x, y){ return (TAGS && TAGS[x.i] >= 0 ? 1 : 0) - (TAGS && TAGS[y.i] >= 0 ? 1 : 0) || Math.random() - .5; });
+        rest.sort(function(){ return Math.random() - .5; }).forEach(function(t, z){ if(spare[z]) spare[z].own = t; });
+        R.forEach(function(r){ if(r.own >= 0) while(left[r.own] > 0 && r.list.length - r.keep < r.free){ r.list.push(r.own); left[r.own]--; } });
+        order.forEach(function(t){ for(q = 0; q < R.length && left[t] > 0; q++) while(left[t] > 0 && R[q].list.length - R[q].keep < R[q].free && R[q].own >= 0){ R[q].list.push(t); left[t]--; } });
+        order.forEach(function(t){ for(q = 0; q < R.length && left[t] > 0; q++) while(left[t] > 0 && R[q].list.length - R[q].keep < R[q].free){ R[q].list.push(t); left[t]--; } });
+        for(t in left) if(left[t] > 0){ var sh = short[0]; if(!sh) return null; while(left[t] > 0 && st[sh.i].length < SL.capOf(sh.i, cap, TAGS)){ st[sh.i].push(+t); left[t]--; } if(left[t] > 0) return null; }
+        var full = R.filter(function(r){ return r.list.length > r.keep; });
+        if(swaps > 2 && full.length > 1) full.forEach(function(a, z){ var b = full[(z + 1) % full.length], ia = a.keep + Math.floor(Math.random()*(a.list.length - a.keep)), ib = b.keep + Math.floor(Math.random()*(b.list.length - b.keep)), v = a.list[ia]; if(a !== b && v !== b.list[ib]){ a.list[ia] = b.list[ib]; b.list[ib] = v; } });
+        for(k = 0; k < swaps && full.length > 1; k++){ a = full[Math.floor(Math.random()*full.length)]; b = full[Math.floor(Math.random()*full.length)]; if(a === b){ k--; if(full.length < 2) break; continue; }
+          var ia = a.keep + Math.floor(Math.random()*(a.list.length - a.keep)), ib = b.keep + Math.floor(Math.random()*(b.list.length - b.keep)), v = a.list[ia]; if(v === b.list[ib]) continue; a.list[ia] = b.list[ib]; b.list[ib] = v; }
+        R.forEach(function(r){ st[r.i] = r.list; });
+        return st;
+      }
+      var best = null, sol = null, tries = 0, sw0 = Math.max(3, Math.round(loose.length*0.45));
+
+      while(tries < 30 && !best){
+        var swaps = tries < 8 ? sw0 : tries < 16 ? Math.max(3, Math.round(sw0*0.5)) : tries < 24 ? 3 : 1 + (tries % 2), st = deal(swaps); tries++; if(!st) continue;
+        if(SL.isSolved(st, P0) || !SL.legalMoves(st, P0).length) continue;
+        if(tries <= 24 && room.some(function(r){ return SL.placed(st, r.i, cap, TAGS); })) continue;
+        var so = SL.greedy(st, cap, Math.random, tries <= 16 ? 14 : tries <= 24 ? 40 : 160, TAGS); if(so && so.length){ best = st; sol = so; }
+      }
+      if(!best) return false;
+      S.shufN = (S.shufN || 0) + 1;
+      S.shuf = {t:0, to:best, poles:room.concat(short).map(function(r){ return r.i; }), need:sol.length}; S.hintMove = null; S.history = [];
+      S.shuf.poles.forEach(function(q){ S.shake[q] = .5; }); C.sfx.bumpTone(); if(C.haptic) C.haptic([12, 40, 12, 40, 18]); api.toast(C.t('sgShuffle')); if(api.stat) api.stat('shuffle'); api.refresh();
+      return true;
+    }
+    function shuffled(){
+      var Q = S.shuf; S.shuf = null; Q.poles.forEach(function(q){
+        var k; for(k in S.frozen) if(+k.split(':')[0] === q) delete S.frozen[k]; for(k in S.hidden) if(+k.split(':')[0] === q) delete S.hidden[k];
+        S.poles[q] = Q.to[q].slice(); S.done[q] = isDone(q); if(!S.done[q]) delete S.done[q]; S.popT[q] = .45; S.bounce[q] = .26;
+        if(G && G.pos && G.pos[q] && S.poles[q].length) burst(slotXY(q, Math.max(0, S.poles[q].length - 1)), '#ffd34d', 8);
+      });
+      nestCheck(); gateCheck(); C.sfx.dropTone(); if(C.sfx.star) C.sfx.star(1); if(C.haptic) C.haptic([10, 30, 14]);
+      if(window.Limit && Limit.give && Limit.left && Limit.left() != null && Limit.kind('signs') === 'm'){ var short = Math.ceil(Q.need*1.4) + 3 - Limit.left(); if(short > 0) Limit.give(short);  }
+      api.refresh();
+    }
     function rescue(){
       S.rescued = true; S.poles.push([]); S.hintMove = null; if(G) layout(G); if(api.repaint) api.repaint();
       var q = G && G.pos && G.pos[S.poles.length - 1]; if(q) burst({x:q.x, y:q.y - G.poleH*0.5}, '#ffd34d', 18);
@@ -14640,8 +14707,9 @@ window.SyrupLogic = (function(){
     function starsFor(){
 
       var ref = level.ref || 24;
-      if(S.moves <= Math.round(ref*0.8)) return 3;
-      if(S.moves <= Math.round(ref*1.05)) return 2;
+      var cost = S.shufN || 0;
+      if(S.moves <= Math.round(ref*0.8)) return Math.max(1, 3 - cost);
+      if(S.moves <= Math.round(ref*1.05)) return Math.max(1, 2 - cost);
       return 1;
     }
     function update(dt){
@@ -14654,6 +14722,7 @@ window.SyrupLogic = (function(){
       if(NEST){ NEST.t += dt; if(NEST.shake > 0) NEST.shake -= dt; }
       if(S.hintT > 0){ S.hintT -= dt; if(S.hintT <= 0) S.hintMove = null; }
       if(S.anim){ S.anim.t += dt; if(S.anim.t >= S.anim.T) settle(S.anim); }
+      if(S.shuf){ S.shuf.t += dt; if(S.shuf.t >= .5) shuffled(); }
 
       for(var hk in S.hidden){
         var parts = hk.split(':'), pi = +parts[0], si = +parts[1];
@@ -14685,7 +14754,7 @@ window.SyrupLogic = (function(){
 
 
     function down(px, py){
-      if(S.over || S.anim) return;
+      if(S.over || S.anim || S.shuf) return;
       var i = poleAt(px, py);
       if(i < 0) return;
       if(S.held) drop(i); else lift(i);
@@ -14698,7 +14767,7 @@ window.SyrupLogic = (function(){
     function pointer(kind, px, py){
       if(kind === 'down'){
         press = null;
-        if(S.over || S.anim) return;
+        if(S.over || S.anim || S.shuf) return;
         var i = poleAt(px, py);
         if(S.held){
           press = {x:px, y:py, i:i, carry:i === S.held.from};
@@ -14750,6 +14819,7 @@ window.SyrupLogic = (function(){
     inst.continueAfterLoss = function(){ undo(); };
     inst.sets = function(){ var k = 0, m = 0; for(var i = 0; i < S.poles.length; i++){ m += S.poles[i].length; if(isDone(i)) k++; } return [k, Math.max(1, Math.round(m/cap))]; }; inst.rescueRef = level.ref || 24;
     inst.progress = function(){ var k = 0; for(var i = 0; i < S.poles.length; i++) if(S.poles[i].length && isDone(i)) k++; return k/Math.max(1, level.types || (level.P && level.P.types) || 4); };
+    inst.busy = function(){ return !!S.shuf; }; inst.__shuffle = function(){ return shuffle(); }; inst.__tagsOf = function(){ return TAGS; };
     inst.count = function(){ return S.moves; }; inst.limRef = function(){ return level.ref || 24; };
     inst.state = S;
     inst.polePos = function(i){ return G ? G.pos[i] : null; };
@@ -16351,7 +16421,7 @@ window.SyrupLogic = (function(){
     };
     var itemById = {};
     level.items.forEach(function(it){ itemById[it.id] = it; });
-    var PL = level.place ? FL.SCENE[level.place] : null, NEED = PL ? ['fs_' + level.place, 'fs_' + level.place + '_t'].concat(C.night && (FL.LIT[level.place] || []).length ? ['fs_' + level.place + '_n'] : []).concat(C.night && FL.SKY[level.place] ? ['fs_' + level.place + '_s'] : []).concat(C.night && !FL.ROOM[level.place] ? ['fs_' + level.place + '_f'] : []) : PICS; NEED.forEach(function(q){ C.uiImg(q); });
+    var PL = level.place ? FL.SCENE[level.place] : null, NEED = PL ? ['fs_' + level.place, 'fs_' + level.place + '_t'].concat(C.night && FL.DARK[level.place] ? ['fs_' + level.place + '_dark'] : []).concat(C.night && (FL.LIT[level.place] || []).length ? ['fs_' + level.place + '_n'] : []).concat(C.night && FL.SKY[level.place] ? ['fs_' + level.place + '_s'] : []).concat(C.night && !FL.ROOM[level.place] ? ['fs_' + level.place + '_f'] : []) : PICS; NEED.forEach(function(q){ C.uiImg(q); });
 
 
     function layout(g){
@@ -16397,6 +16467,18 @@ window.SyrupLogic = (function(){
       if(NT){
 
 
+
+
+        if(FL.DARK && FL.DARK[level.place]){
+          var dk = C.uiImg('fs_' + level.place + '_dark'), fm2 = C.uiImg('fs_' + level.place + '_f'); if((!dk || !fm2) && inst.state && S.time < 9){ g.restore(); return {cv:out, missing:1, nt:NT}; }
+          if(dk && fm2){
+            g.drawImage(dk, 0, 0, 1600, 1200); var mn2 = FL.SKY[level.place]; if(mn2){ var mg2 = g.createRadialGradient(mn2[0], mn2[1], 32, mn2[0], mn2[1], 210); mg2.addColorStop(0, 'rgba(255,238,190,.42)'); mg2.addColorStop(.35, 'rgba(214,206,220,.16)'); mg2.addColorStop(1, 'rgba(180,186,230,0)'); g.fillStyle = mg2; g.fillRect(mn2[0] - 230, mn2[1] - 230, 460, 460); C.clayBall(g, mn2[0], mn2[1], 46, '#ffeec4'); }
+            level.items.forEach(function(it){ var t = PL[it.scn], v = p ? it.B : it.A; if(t.fix || !v) return; var b = t.id === 'kite' && t.c ? [t.b[0], t.b[1], t.b[0] + (t.b[2] - t.b[0])*.5, t.b[3]] : t.b, bw = b[2] - b[0]; if(b[3] < 700) return; C.softShade(g, (b[0] + b[2])/2 + bw*.06, b[3] - 3, bw*.50, Math.max(5, bw*.085), .42); });
+            var v2 = document.createElement('canvas'); v2.width = w; v2.height = h; var x2 = v2.getContext('2d'); x2.setTransform(g.getTransform()); x2.imageSmoothingQuality = 'high'; things(x2, fm2); x2.globalCompositeOperation = 'source-atop'; x2.fillStyle = 'rgba(22,30,92,.07)';  x2.fillRect(0, 0, 1600, 1200);
+            g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(v2, 0, 0); g.restore();
+            g.globalCompositeOperation = 'screen';
+            level.items.forEach(function(it){ if(it.kind !== 'lamp' || !(p ? it.B : it.A)) return; var b = PL[it.scn].b, cx = (b[0] + b[2])/2, hh = b[3] - b[1], cy = b[1] + hh*.13, r = hh*.62, m = g.createRadialGradient(cx, cy, 0, cx, cy, r); m.addColorStop(0, 'rgba(255,240,190,1)'); m.addColorStop(.07, 'rgba(255,212,126,.85)'); m.addColorStop(.3, 'rgba(255,176,84,.24)'); m.addColorStop(1, 'rgba(255,170,80,0)'); g.fillStyle = m; g.fillRect(cx - r, cy - r, 2*r, 2*r); });
+            g.globalCompositeOperation = 'source-over'; g.restore(); if(p === 1) out = LOOK === 'mirror' ? mirrored(out) : LOOK === 'old' ? aged(out) : LOOK === 'duo' ? mirrored(aged(out)) : out; return {cv:out, missing:0, nt:NT}; } }
         var room = FL.ROOM[level.place], sm = FL.SKY[level.place] ? C.uiImg('fs_' + level.place + '_s') : null, fm = room ? null : C.uiImg('fs_' + level.place + '_f'); if(((FL.SKY[level.place] && !sm) || (!room && !fm)) && inst.state && S.time < 9){  g.restore(); return {cv:out, missing:1, nt:NT}; }
         var over = function(op, q){ g.globalCompositeOperation = op; g.fillStyle = q; g.fillRect(0, 0, 1600, 1200); g.globalCompositeOperation = 'source-over'; };
         var own = function(){ var v = document.createElement('canvas'); v.width = w; v.height = h; var x = v.getContext('2d'); x.setTransform(g.getTransform()); x.imageSmoothingQuality = 'high'; return x; }, lay = function(x){ g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(x.canvas, 0, 0); g.restore(); };
@@ -22471,28 +22553,29 @@ window.SyrupLogic = (function(){
       return id === 'mt_block' ? Object.keys(BL).map(at) : id === 'mt_bridge' ? Object.keys(BR).map(at) : id === 'mt_work' && WK ? [at(WK.cell)] : id === 'mt_transfer' ? TR.map(function(t){ var a = cxy(t[0]), b = cxy(t[1]); return {x:(a.x + b.x)/2, y:(a.y + b.y)/2, r:G.cell*.98}; }) : id === 'mt_bend' ? Object.keys(BN).map(at)
         : id === 'mt_wall' ? WL.map(function(w){ var a = cxy(w[0]), b = cxy(w[1]); return {x:(a.x + b.x)/2, y:(a.y + b.y)/2, r:G.cell*.5}; }) : id === 'mt_count' ? level.lines.filter(function(L){ return L.len; }).slice(0, 2).reduce(function(a, L){ return a.concat(ends(L)); }, []) : id === 'mt_night' ? level.lines.filter(function(L){ return L.c === NT; }).reduce(function(a, L){ return a.concat(ends(L)); }, []) : null;
     };
-    inst.coachNow = function(){
-      if(S.over) return false;
-      if(S.tut === 1) return true;
 
-      for(var c in S.done) if(!S.done[c]) return false;
-      return true;
-    };
+
+
+
+    inst.coachNow = function(){ return S.tut === 1 && !S.over; };
     inst.coachMove = function(){
       if(S.over || S.active != null) return null;
       var L = null, allDone = true;
       level.lines.forEach(function(cand){ if(!S.done[cand.c]) allDone = false; });
+      if(S.tut !== 1){
+        if(allDone){ for(var q = 0; q < N; q++) if(ownerOf(q) < 0 && !BL[q]){ var e = cxy(q); return {kind:'tap', x:e.x, y:e.y, r:G.cell*0.48, text:C.t('coMetroFill')}; } return null; }
+        level.lines.forEach(function(cand){ if(L || S.done[cand.c] || (WK && !S.workOpen && cand.c === WK.line) || (cand.c === NT && !S.nightOpen)) return; L = cand; });
+        if(!L) return null; var st = cxy(L.a != null ? L.a : L.path[0]); return {kind:'tap', x:st.x, y:st.y, r:G.cell*0.48, col:COLS[L.c].c, text:C.t('coMetro')};
+      }
       level.lines.forEach(function(cand){
         if(same2(S.paths[cand.c], cand.path)) return;
         if(WK && !S.workOpen && cand.c === WK.line) return;
         if(cand.c === NT && !S.nightOpen) return;
         if(!L) { L = cand; return; }
-        if(S.tut === 1 ? cand.path.length < L.path.length
-                       : ML.turns(cand.path, W) > ML.turns(L.path, W)) L = cand;
+        if(cand.path.length < L.path.length) L = cand;
       });
       if(!L) return null;
-      return {kind:'drag', path:L.path.map(cxy), r:G.cell*0.48, col:COLS[L.c].c, trail:Math.max(6, G.cell*0.28),
-              text:C.t(allDone ? 'coMetroFill' : 'coMetro')};
+      return {kind:'drag', path:L.path.map(cxy), r:G.cell*0.48, col:COLS[L.c].c, trail:Math.max(6, G.cell*0.28), text:C.t('coMetro')};
     };
     if(api.firstTime) S.tut = 1;
     return inst;
@@ -24016,7 +24099,7 @@ window.SyrupLogic = (function(){
   var PEOPLE = ['nb_gran', 'nb_teen', 'nb_dad', 'nb_rain', 'nb_cap', 'nb_kid', 'nb_nurse', 'nb_student', 'nb_rink', 'nb_owner', 'nb_baker',
                 'nb_cyclist', 'nb_grandpa', 'nb_lady', 'nb_boy', 'nb_musician', 'nb_berries', 'nb_chef', 'nb_scarf', 'nb_painter', 'nb_mail', 'nb_dog', 'nb_plaid'];
   var PRE = ['sy_bg', 'sy_bottle', 'sy_small', 'sy_tall', 'sy_funnel', 'sy_barrel', 'sy_barrel_g', 'sy_bow', 'sy_tag', 'sy_cup', 'sy_waxcap', 'sy_jug', 'sy_jug_body', 'sy_jug_handle', 'sy_shelf', 'sy_evap', 'sy_frost', 'sy_snowtray', 'sy_tire', 'sy_roll', 'sy_stick0', 'sy_logs', 'sy_bucket',
-             'sy_sun', 'sy_leaf', 'sy_tree', 'sy_moon', 'sy_drop'].concat(PEOPLE);
+             'sy_sun', 'sy_leaf', 'sy_tree', 'sy_moon', 'sy_drop'].concat(PEOPLE, C.nbSad(PEOPLE));
   function img(n){ return C.uiImg(n); }
   function preload(){ PRE.forEach(img); }
 
@@ -24159,7 +24242,7 @@ window.SyrupLogic = (function(){
              parts:[], floats:[], shake:{}, bounce:{}, leave:[], enter:{}, boil:0, cust:{}, drag:null, snap:null, tut:api.firstTime ? 1 : 0, hintMove:null, hintT:0};
     var SPARE_MAX = 2;
     var G = null, inst = {status:'play', result:null, lose:null, tip:null, boosters:['undo', 'hint'].concat(C.pw.open(n, {spare:3})), subtitle:null, showHud:true, clayLight:true,
-                          twist:level.state.sort ? (level.P.hidden ? 'frost' : 'sort') : level.state.pan && n <= 12 ? 'evap' : (level.P.hidden && n <= 22) ? 'frost' : null};
+                          twist:level.state.sort ? (level.P.hidden ? 'frost' : 'sort') : level.state.pan && (n <= 12 || !(C.save.seenTwist || {}).evap) ? 'evap' :  (level.P.hidden && n <= 22) ? 'frost' : null};
     var SORT = !!level.state.sort, capped = {}, PATIENT = !level.P.sort && n >= 4 && !C.save.relax, WAITS = {};
     if(S.s.t) S.s.t = S.s.t.slice();
     var said = PATIENT && C.newTip(inst, api, 'sy_wait', 'newSyWait'); if(!said) said = inst.boosters.indexOf('spare') >= 0 && C.newTip(inst, api, 'pw_spare', 'newPwSpare');
@@ -24195,7 +24278,7 @@ window.SyrupLogic = (function(){
         S.selPrev = S.sel;
       }
       for(id in S.slosh) S.slosh[id].tg = 0;
-      if(S.drag && S.drag.moved && !C.save.calm){
+      if(S.drag && S.drag.moved && S.drag.id !== 'p' && !C.save.calm){
         if(S.dragPX != null && dt > 0){
           var vx = (S.drag.x - S.dragPX)/dt, dq = S.slosh[S.drag.id] || (S.slosh[S.drag.id] = {a:0, v:0, w:0, wv:0, y:0, yv:0, tg:0});
           dq.tg = C.clamp(-vx*0.0011, -0.6, 0.6);
@@ -24234,7 +24317,7 @@ window.SyrupLogic = (function(){
     function waitBar(c, i, qi){
       if(!PATIENT || S.over || S.enter[i]) return; var w = waitOf(qi), u = 1 - w.t/w.max, b = vesselBox('o' + i), bw = Math.min(b.w*1.25, 96), x = b.x + b.w/2 - bw/2, y = b.y + b.h + 9, low = u < .25 && !w.cross && !C.save.calm ? Math.sin(S.time*14)*1.2 : 0;
       C.claySlab(c, x - 5 + low, y - 5, bw + 10, 18, 9, '#fbefd9', {lift:2, k:.5, rim:.3, pill:1}); C.clayBar(c, x + low, y, bw, 8, C.clamp(u, .001, 1), u > .5 ? '#6cc487' : u > .25 ? '#f0a030' : '#e8413c');
-      if(w.cross){ var fx = x + bw/2, fy = y + 4, r = 11*(1 + .35*Math.max(0, w.pop)); C.clayBall(c, fx, fy, r, '#e8413c'); c.save(); c.strokeStyle = '#fff'; c.fillStyle = '#fff'; c.lineWidth = 2.2; c.lineCap = 'round'; c.beginPath(); c.arc(fx, fy + 6.5, 4.2, Math.PI*1.18, Math.PI*1.82); c.stroke(); c.beginPath(); c.arc(fx - 3.8, fy - 2.6, 1.5, 0, 6.29); c.arc(fx + 3.8, fy - 2.6, 1.5, 0, 6.29); c.fill(); c.restore(); }
+      if(w.cross && C.nbFace(person(qi), true) === person(qi)) C.crossFace(c, x + bw/2, y + 4, 11*(1 + .35*Math.max(0, w.pop)));
     }
     function person(qi){ return PEOPLE[(qi + n*3) % PEOPLE.length]; }
 
@@ -24306,6 +24389,12 @@ window.SyrupLogic = (function(){
     }
 
 
+
+
+    function panHome(){ var pb = vesselBox('p'); return {x:pb.x + pb.w*0.55, y:pb.y + pb.h*0.2}; }
+    function panR(){ return Math.max(17, vesselBox('p').w*0.16); }
+    function portion(c, x, y, r, gk){ var gs = img(KIND[gk].st); C.clayBall(c, x, y, r, KIND[gk].f); if(gs) c.drawImage(gs, x - r*0.72, y - r*0.72, r*1.44, r*1.44); }
+    function panOut(){ var st = S.s, i; if(!st.pan || st.pan.syrup < 0) return null; for(i = 0; i < st.at.length; i++) if(SL.amount(st, 'p', 'o' + i)) return ['p', 'o' + i]; return null; }
     function canSource(id){ return id === 'p' ? !!(S.s.pan && S.s.pan.syrup >= 0) : id[0] === 'b' && !!SL.source(S.s, id); }
     function targets(from){
       var out = [], i;
@@ -24315,7 +24404,7 @@ window.SyrupLogic = (function(){
       return out;
     }
     function tap(id){
-      if(S.over) return;
+      if(S.over || S.shuf) return; S.actT = S.time;
       if(S.anim){ S.queued = id; return; }
       S.hintMove = null;
       if(id && id[0] === 'b' && sealed(id)){
@@ -24340,7 +24429,7 @@ window.SyrupLogic = (function(){
       var before = SL.clone(S.s);
       S.anim = {from:from, to:to, n:nmv, k:src[0], t:0, T:start ? 1.0 : SORT ? 0.95 : 1.2, before:before, start:start || null, slotQ:to[0] === 'o' ? S.s.at[+to.slice(1)] : -1};
       if(!start && S.sel === from && from[0] === 'b'){ var lb = vesselBox(from); S.anim.start = {x:lb.x + lb.w/2, y:lb.y + lb.h/2}; }
-      S.sel = null; S.moves++; S.tut = 0;
+      S.sel = null; S.moves++; S.tut = 0; if(from === 'p' && to[0] === 'o') C.save.panOut = (C.save.panOut || 0) + 1;
       C.haptic(8);
 
 
@@ -24386,6 +24475,8 @@ window.SyrupLogic = (function(){
       }
       if(SL.done(S.s)){ S.over = true; S.winT = 0; sound('crunch', .7, 1, C.sfx.clear); if(api.stat) api.stat('taffy'); api.refresh(); return; }
 
+      if(!SL.moves(S.s).length && shuffle()){ api.refresh(); return; }
+
       if(!SL.moves(S.s).length && !S.autoSpare && (S.spares || 0) < SPARE_MAX){ S.autoSpare = true; addSpare(true); }
       if(!SL.moves(S.s).length){
         S.over = true; inst.status = 'lost';
@@ -24407,6 +24498,49 @@ window.SyrupLogic = (function(){
     }
 
 
+
+
+
+
+    function shuffle(){
+      if(S.shuf) return false;
+      var s0 = S.s, kd = SL.kindOf, loose = [], bag = [], i, counts = {}, order = [];
+      for(i = 0; i < s0.b.length; i++){ var x = s0.b[i]; if((s0.t && s0.w === i) || (s0.tag && s0.tag.i === i)) continue; if(SORT && SL.uniformFull(x) && !(x[0] & SL.HID) && SL.rightPlace(s0, i)) continue;
+        x.forEach(function(v){ bag.push(kd(v)); }); loose.push({i:i, ty:s0.t ? s0.t[i] || 0 : 0, cap:SL.capOf(s0, i)}); }
+      if(bag.length < 2 || loose.length < 2) return false;
+      bag.forEach(function(k){ if(counts[k] == null){ counts[k] = 0; order.push(k); } counts[k]++; });
+      function deal(swaps){
+        var st = SL.clone(s0), left = {}, k, q, z; loose.forEach(function(l){ st.b[l.i] = []; }); order.forEach(function(k){ left[k] = counts[k]; });
+        var homes = loose.filter(function(l){ return l.ty !== SL.T_CUP; }).sort(function(a, b){ return (a.cap >= SL.CAP ? 0 : 1) - (b.cap >= SL.CAP ? 0 : 1) || Math.random() - .5; }), ks = order.slice().sort(function(){ return Math.random() - .5; });
+        if(st.bow){ var hb = homes.filter(function(l){ return l.i === st.bow.i; })[0]; if(hb && ks.indexOf(st.bow.k) >= 0){ homes.splice(homes.indexOf(hb), 1); homes.unshift(hb); ks.splice(ks.indexOf(st.bow.k), 1); ks.unshift(st.bow.k); } }
+        ks.forEach(function(k, z){ var h = homes[z]; if(!h) return; while(left[k] > 0 && st.b[h.i].length < Math.min(h.cap, SL.CAP)){ st.b[h.i].push(k); left[k]--; } });
+        ks.forEach(function(k){ for(q = 0; q < homes.length && left[k] > 0; q++) while(left[k] > 0 && st.b[homes[q].i].length < homes[q].cap){ st.b[homes[q].i].push(k); left[k]--; } });
+        for(k in left) if(left[k] > 0){ var cu = loose.filter(function(l){ return l.ty === SL.T_CUP && !st.b[l.i].length; })[0]; if(!cu || left[k] > 1) return null; st.b[cu.i].push(+k); left[k] = 0; }
+        var full = homes.filter(function(l){ return st.b[l.i].length > 0; });
+        if(swaps > 2 && full.length > 1) full.forEach(function(a, z){ var b = full[(z + 1) % full.length], A = st.b[a.i], B = st.b[b.i], ia = Math.floor(Math.random()*A.length), ib = Math.floor(Math.random()*B.length), v = A[ia]; if(a !== b && v !== B[ib]){ A[ia] = B[ib]; B[ib] = v; } });
+        for(z = 0; z < swaps - (swaps > 2 ? Math.floor(full.length/2) : 0) && full.length > 1; z++){ var a = full[Math.floor(Math.random()*full.length)], b = full[Math.floor(Math.random()*full.length)]; if(a === b) continue;
+          var A = st.b[a.i], B = st.b[b.i], ia = Math.floor(Math.random()*A.length), ib = Math.floor(Math.random()*B.length), v = A[ia]; if(v === B[ib]) continue; A[ia] = B[ib]; B[ib] = v; }
+        return st;
+      }
+      var best = null, sol = null, tries = 0, sw0 = Math.max(2, Math.round(bag.length*0.22));
+      while(tries < 18 && !best){
+        var swaps = tries < 6 ? sw0 : tries < 12 ? Math.max(2, Math.round(sw0*0.5)) : 1 + (tries % 2), st = deal(swaps); tries++; if(!st) continue;
+        if(SL.done(st) || !SL.moves(st).length) continue;
+        if(tries <= 14 && SORT && loose.some(function(l){ return SL.uniformFull(st.b[l.i]); })) continue;
+        var so = SL.solve(st, Math.random, tries < 12 ? 20 : 40); if(so && so.length){ best = st; sol = so; }
+      }
+      if(!best) return false;
+      S.shufN = (S.shufN || 0) + 1;
+      S.shuf = {t:0, to:best, ids:loose.map(function(l){ return 'b' + l.i; }), need:Math.min(sol.length, Math.round(bag.length*0.9) + 4)};  S.sel = null; S.hintMove = null; S.hintT = 0; S.queued = null; S.history = [];
+      S.shuf.ids.forEach(function(id){ S.shake[id] = .3; }); C.sfx.bumpTone(); if(C.haptic) C.haptic([12, 40, 12, 40, 18]); api.toast(C.t('syShuffle')); if(api.stat) api.stat('shuffle');
+      return true;
+    }
+    function shuffled(){
+      var Q = S.shuf; S.shuf = null; S.s = Q.to; Q.ids.forEach(function(id){ delete capped[id]; S.bounce[id] = .28; var m = mouthXY(id); if(m) burst(m, '#fff6d8', 6); });
+      sound('pour', .6, 1.1, C.sfx.dropTone); if(C.sfx.star) C.sfx.star(1); if(C.haptic) C.haptic([10, 30, 14]);
+      if(window.Limit && Limit.give && Limit.left && Limit.left() != null && Limit.kind('syrup') === 'm'){ var short = Math.ceil(Q.need*1.4) + 3 - Limit.left(); if(short > 0) Limit.give(short);  }
+      if(api.repaint) api.repaint(); api.refresh();
+    }
     function addSpare(free){
       if(S.winT >= 0 || (!free && S.anim)) return false;
       if((S.spares || 0) >= SPARE_MAX){ api.toast(C.t('sySpareMax')); return false; }
@@ -24513,7 +24647,7 @@ window.SyrupLogic = (function(){
         if(st.at[i] < 0) continue;
         var sl = G.slot[i], e = S.enter[i] || 0;
         var cm = S.cust[i] || (S.cust[i] = {hop:0, no:0}); cm.slot = i; cm.walk = e > 0;
-        drawCustomer(c, person(st.at[i]), sl.x - G.jw*0.35 - e*G.W*0.4, G.counter + 4, 1 - e/0.6, cm);
+        drawCustomer(c, C.nbFace(person(st.at[i]), PATIENT && WAITS[st.at[i]] && WAITS[st.at[i]].cross), sl.x - G.jw*0.35 - e*G.W*0.4, G.counter + 4, 1 - e/0.6, cm);
       }
       S.leave.forEach(function(L){ drawCustomer(c, L.who, L.x - G.jw*0.35 + L.t*G.W*0.6, G.counter + 4, Math.max(0, 1 - L.t*1.6), {walk:true, hop:0, no:0}); });
       var bg = img(S.shop.img) || img('sy_bg');
@@ -24522,16 +24656,18 @@ window.SyrupLogic = (function(){
       if(G.pan){
         var pb = vesselBox('p'), ev = img('sy_evap'), pan = st.pan, sh = S.shake.p || 0, ox = sh > 0 ? Math.sin(S.time*60)*3 : 0;
         if(ev) c.drawImage(ev, pb.x + ox, pb.y, pb.w, pb.h);
+        var pw = panWanted(), ps = Math.max(22, Math.min(30, pb.w*0.2));
+        if(pw && C.clayRing) C.clayRing(c, pb.x + pb.w/2, pb.y + pb.h*0.46, Math.max(pb.w, pb.h)*(0.52 + 0.022*Math.sin(S.time*4)), '#ffb52e', 0.75 + 0.25*Math.sin(S.time*4), S.time*0.35);
         for(var d = 0; d < CAP; d++){
-          var dx = pb.x + pb.w*(0.3 + d*0.14), dy = pb.y - 4, full = d < pan.sap, dr = img('sy_drop');
-          c.save(); c.globalAlpha = full ? 1 : 0.28; if(dr) c.drawImage(dr, dx - 9, dy - 9, 18, 18); c.restore();
+          var dx = pb.x + pb.w/2 + (d - (CAP - 1)/2)*ps*1.08, full = d < pan.sap, dy = pb.y - ps*0.42 - (pw && !full ? Math.max(0, Math.sin(S.time*4 - d*0.7))*3 : 0), dr = img('sy_drop');
+          C.clayBall(c, dx, dy, ps*0.5, full ? '#fff6e6' : '#e6dccb'); c.save(); c.globalAlpha = full ? 1 : 0.34; if(dr) c.drawImage(dr, dx - ps*0.4, dy - ps*0.4, ps*0.8, ps*0.8); c.restore();
         }
         if(pan.syrup >= 0 || S.boil > 0){
-          var gk = pan.syrup >= 0 ? pan.syrup : pan.g, gs = img(KIND[gk].st), pulse = 1 + 0.08*Math.sin(S.time*5), r = 17*pulse;
-          c.fillStyle = KIND[gk].f; c.beginPath(); c.arc(pb.x + pb.w*0.55, pb.y + pb.h*0.2, r, 0, Math.PI*2); c.fill();
-          if(gs) c.drawImage(gs, pb.x + pb.w*0.55 - r*0.8, pb.y + pb.h*0.2 - r*0.8, r*1.6, r*1.6);
+          var gk = pan.syrup >= 0 ? pan.syrup : pan.g, pulse = 1 + 0.08*Math.sin(S.time*5), r = panR()*pulse, ph = panHome(), away = (S.drag && S.drag.moved && S.drag.id === 'p') || (a && a.from === 'p' && a.start);
+          if(S.psnap && !away){ var kp = C.easeInOut(Math.min(1, S.psnap.t/0.2)); portion(c, S.psnap.x + (ph.x - S.psnap.x)*kp, S.psnap.y + (ph.y - S.psnap.y)*kp, r, gk); }
+          else if(!away) portion(c, ph.x, ph.y - (pan.syrup >= 0 && !C.save.calm ? Math.abs(Math.sin(S.time*2.6))*3 : 0), r, gk);
         } else {
-          var gp = img(KIND[pan.g].st); if(gp){ c.save(); c.globalAlpha = 0.6; c.drawImage(gp, pb.x + pb.w*0.47, pb.y + pb.h*0.43, 22, 22); c.restore(); }
+          var gp = img(KIND[pan.g].st); if(gp){ c.save(); c.globalAlpha = 0.92; C.clayBall(c, pb.x + pb.w*0.47 + 13, pb.y + pb.h*0.43 + 13, 16, KIND[pan.g].f); c.drawImage(gp, pb.x + pb.w*0.47, pb.y + pb.h*0.43, 26, 26); c.restore(); }
         }
         if(S.sel === 'p' || (S.hintMove && S.hintMove[0] === 'p')) ring(c, pb, '#ffd34d');
       }
@@ -24551,7 +24687,7 @@ window.SyrupLogic = (function(){
             C.rrect(c, bx.x + bx.w*0.13, bx.y + jb[3]*bx.h - (nf + 1)*band + 1, bx.w*0.74, band - 2, Math.min(band*0.34, bx.w*0.07)); c.stroke(); c.restore();
           }
         }
-        if(S.sel && SL.amount(S.s, S.sel, 'o' + i)) ring(c, bx, '#3ee07a');
+        if(S.sel && SL.amount(S.s, S.sel, 'o' + i)) ring(c, bx, '#3ee07a', 1);
         if(S.hintMove && S.hintMove[1] === 'o' + i) ring(c, bx, '#3ee07a');
         waitBar(c, i, st.at[i]);
       }
@@ -24580,13 +24716,18 @@ window.SyrupLogic = (function(){
         if(st.bow && st.bow.i === i) drawBow(c, box, st, i);
         if(st.tag && st.tag.i === i) drawTag(c, box, st, i);
         if(S.sel === id) ring(c, box, '#ffd34d');
-        else if(S.sel && SL.amount(S.s, S.sel, id)) ring(c, box, '#3ee07a');
+        else if(S.sel && SL.amount(S.s, S.sel, id)) ring(c, box, '#3ee07a', 1);
         if(S.hintMove && (S.hintMove[0] === id || S.hintMove[1] === id)) ring(c, box, S.hintMove[0] === id ? '#ffd34d' : '#3ee07a');
       }
       if(S.snap){
         var hb = vesselBox(S.snap.id), ks = C.easeInOut(Math.min(1, S.snap.t/0.2));
         drawVessel(c, vt(S.snap.id, st), st.b[+S.snap.id.slice(1)], null, {x:S.snap.x - hb.w/2 + (hb.x + hb.w/2 - S.snap.x)*ks, y:S.snap.y - hb.h/2 + (hb.y + hb.h/2 - S.snap.y)*ks, w:hb.w, h:hb.h}, 0, null, null, false, 0, sloshOf(S.snap.id));
       }
+      if(S.drag && S.drag.moved && S.drag.id === 'p' && S.s.pan && S.s.pan.syrup >= 0){
+        var pov = S.drag.over, pok = pov && SL.amount(S.s, 'p', pov), hx0 = S.drag.x + S.drag.ox, hy0 = S.drag.y + S.drag.oy, hr = panR()*(pok ? 1.3 : 1.16);
+        if(pok){ var pob = vesselBox(pov); ring(c, pob, '#3ee07a'); ring(c, {x:pob.x - 3, y:pob.y - 3, w:pob.w + 6, h:pob.h + 6}, '#3ee07a'); }
+        C.softShade(c, hx0, hy0 + hr*1.3, hr*0.8, hr*0.26, .22); portion(c, hx0, hy0, hr, S.s.pan.syrup);
+      } else
       if(S.drag && S.drag.moved){
         var db = vesselBox(S.drag.id), over = S.drag.over, ok = over && SL.amount(S.s, S.drag.id, over);
         var dcx = S.drag.x + S.drag.ox, dcy = S.drag.y + S.drag.oy;
@@ -24596,6 +24737,10 @@ window.SyrupLogic = (function(){
       }
       if(a && a.from !== 'p' && vt(a.from, a.before) === 'barrel')drawBarrelPour(c, a, u);
       else if(a && a.from !== 'p') drawPouring(c, a, u);
+      else if(a && a.from === 'p' && a.start){
+        var pm0 = mouthXY(a.to), pr0 = panR()*1.16, pe = C.easeInOut(C.clamp(u/0.3, 0, 1)), pbx = a.start.x + (pm0.x - pr0*0.9 - a.start.x)*pe, pby = a.start.y + (pm0.y - pr0*1.7 - a.start.y)*pe, pk = 1 - C.clamp((u - 0.36)/0.46, 0, 1);
+        drawStream(c, {x:pbx + pr0*0.3, y:pby + pr0*0.5}, a, u); if(pk > 0.03) portion(c, pbx, pby, pr0*(0.3 + 0.7*pk), a.k);
+      }
       else if(a && a.from === 'p') drawStream(c, mouthXY('p'), a, u);
 
       S.parts.forEach(function(p){
@@ -24618,9 +24763,23 @@ window.SyrupLogic = (function(){
       }
       if(S.winT >= 0) drawTaffy(c, S.winT);
     }
-    function ring(c, b, col){
-      c.save(); c.strokeStyle = col; c.globalAlpha = 0.55 + 0.35*Math.sin(S.time*5); c.lineWidth = 3; c.setLineDash([8, 6]); c.lineDashOffset = -S.time*30;
-      C.rrect(c, b.x - 6, b.y - 6, b.w + 12, b.h + 12, 12); c.stroke(); c.restore();
+
+
+
+
+    function panWanted(){ var st = S.s, pan = st.pan, i; if(!pan || pan.syrup >= 0) return false; for(i = 0; i < st.at.length; i++){ var qi = st.at[i]; if(qi >= 0 && st.q[qi][st.f[i]] === pan.g) return true; } return false; }
+    function panMove(){
+      if(!panWanted()) return null; var mv = SL.moves(S.s), best = null, i;
+      for(i = 0; i < mv.length; i++){ if(mv[i][1][0] === 'o') return null; if(mv[i][1] === 'p' && (!best || mv[i][2] > best[2])) best = mv[i]; }
+      return best;
+    }
+    function ring(c, b, col, soft){
+      var k = C.save.calm ? .5 : 0.5 + 0.5*Math.sin(S.time*5), g = 6 + k*1.6, x = b.x - g, y = b.y - g, w = b.w + g*2, h = b.h + g*2, r = Math.min(16, w*0.3);
+      var lw = soft ? .6 : 1; c.save(); c.lineJoin = 'round'; c.globalAlpha = (0.78 + 0.22*k)*(soft ? .6 : 1);
+      c.strokeStyle = mixHex(col, '#2a1406', 0.42); c.lineWidth = 7*lw; C.rrect(c, x, y + 1.6, w, h, r); c.stroke();
+      c.strokeStyle = col; c.lineWidth = 5.5*lw; C.rrect(c, x, y, w, h, r); c.stroke();
+      c.strokeStyle = mixHex(col, '#ffffff', 0.6); c.lineWidth = 1.8*lw; c.globalAlpha *= 0.85; C.rrect(c, x - 0.8, y - 1.2, w, h, r); c.stroke();
+      c.restore();
     }
 
     function drawBarrelPour(c, a, u){
@@ -24845,7 +25004,7 @@ window.SyrupLogic = (function(){
     }
 
 
-    function starsFor(){ return Math.max(1, starsMoves() - (S.crossN || 0)); }
+    function starsFor(){ return Math.max(1, starsMoves() - (S.crossN || 0) - (S.shufN || 0)); }
     function starsMoves(){
       var ref = level.ref || 20;
       var easy = n <= 12;
@@ -24859,9 +25018,9 @@ window.SyrupLogic = (function(){
       for(var k2 in S.bounce){ if(S.bounce[k2] === .28) slosh(k2, 1.5, 0.22); S.bounce[k2] -= dt; if(S.bounce[k2] <= 0) delete S.bounce[k2]; }
       sloshStep(dt);
       for(var k3 in S.enter){ S.enter[k3] -= dt; if(S.enter[k3] <= 0) delete S.enter[k3]; }
-      if(S.boil > 0) S.boil -= dt; waitStep(dt);
+      if(S.boil > 0) S.boil -= dt; waitStep(dt); if(S.shuf){ S.shuf.t += dt; if(S.shuf.t >= .5) shuffled(); }
       for(var k4 in S.cust){ var cu = S.cust[k4]; if(cu.hop > 0) cu.hop -= dt; if(cu.no > 0) cu.no -= dt; }
-      if(S.snap){ S.snap.t += dt; if(S.snap.t > 0.2) S.snap = null; }
+      if(S.snap){ S.snap.t += dt; if(S.snap.t > 0.2) S.snap = null; } if(S.psnap){ S.psnap.t += dt; if(S.psnap.t > 0.2) S.psnap = null; }
       if(S.hintT > 0){ S.hintT -= dt; if(S.hintT <= 0) S.hintMove = null; }
       for(var j = S.leave.length - 1; j >= 0; j--){ S.leave[j].t += dt; if(S.leave[j].t > 0.7) S.leave.splice(j, 1); }
       if(S.anim){ S.anim.t += dt; if(S.anim.t >= S.anim.T) settle(S.anim); }
@@ -24893,14 +25052,14 @@ window.SyrupLogic = (function(){
       var d = S.drag; if(!d) return;
       if(kind === 'move'){
         d.x = px; d.y = py;
-        if(!d.moved && Math.hypot(px - d.sx, py - d.sy) > 12 && d.id && d.id[0] === 'b' && canSource(d.id) && !S.anim){
-          var hb = vesselBox(d.id);
-          d.moved = true; d.ox = hb.x + hb.w/2 - d.sx; d.oy = hb.y + hb.h/2 - d.sy;
+        if(!d.moved && Math.hypot(px - d.sx, py - d.sy) > 12 && d.id && (d.id[0] === 'b' || d.id === 'p') && canSource(d.id) && !S.anim){
+          var hb = vesselBox(d.id), hp = d.id === 'p' ? panHome() : {x:hb.x + hb.w/2, y:hb.y + hb.h/2};
+          d.moved = true; d.ox = hp.x - d.sx; d.oy = hp.y - d.sy; if(d.id === 'p'){ d.oy = Math.min(d.oy, -panR()*1.5); S.psnap = null; }
           S.sel = d.id; S.hintMove = null; sound('clay_pick', .55, 1.1, C.sfx.liftTone); C.haptic(6);
         }
         if(d.moved){
           var o = hit(px, py, d.id, 16);
-          if(!o){ var hb2 = vesselBox(d.id); o = hit(px + d.ox, py + d.oy - hb2.h*0.35, d.id, 10); }
+          if(!o){ var hb2 = vesselBox(d.id); o = d.id === 'p' ? hit(px + d.ox, py + d.oy, 'p', 12) : hit(px + d.ox, py + d.oy - hb2.h*0.35, d.id, 10); }
           if(o !== d.over && o && SL.amount(S.s, d.id, o)) C.haptic(4);
           d.over = o;
         }
@@ -24911,7 +25070,7 @@ window.SyrupLogic = (function(){
         if(!d.moved){ tap(hit(px, py)); api.refresh(); return; }
         var from = d.id, cx = d.x + d.ox, cy = d.y + d.oy;
         if(d.over && SL.amount(S.s, from, d.over)){ pour(from, d.over, {x:cx, y:cy}); api.refresh(); return; }
-        S.sel = null; S.snap = {id:from, x:cx, y:cy, t:0}; sound('clay_drop', .4, 1.2, C.sfx.dropTone);
+        S.sel = null; if(from === 'p') S.psnap = {x:cx, y:cy, t:0}; else S.snap = {id:from, x:cx, y:cy, t:0}; sound('clay_drop', .4, 1.2, C.sfx.dropTone);
         if(d.over && d.over !== from){ S.shake[d.over] = .3; C.sfx.bumpTone(); if(d.over[0] === 'o'){ api.toast(C.t('syNotNext')); if(S.cust[+d.over.slice(1)]) S.cust[+d.over.slice(1)].no = 0.5; } }
         api.refresh();
       }
@@ -24931,7 +25090,8 @@ window.SyrupLogic = (function(){
     inst.sets = function(){ var m = level.P.sort ? Math.max(1, level.P.kinds) : Math.max(1, level.P.orders); return [Math.round(inst.progress()*m), m]; }; inst.rescueRef = level.ref || 20;
     inst.progress = function(){ if(level.P.sort) return Object.keys(capped).length/Math.max(1, level.P.kinds); var wait = 0; S.s.at.forEach(function(v){ if(v >= 0) wait++; }); return (S.s.next - wait)/Math.max(1, S.s.q.length); };
     inst.count = function(){ return S.moves; }; inst.limRef = function(){ return PATIENT ? 0 : level.ref || 20; }; inst.waits = function(){ return PATIENT ? S.s.at.map(function(q){ return q < 0 ? null : waitOf(q); }) : null; };
-    inst.state = S; inst.__pour = function(f, t){ pour(f, t); };
+    inst.state = S; inst.__pour = function(f, t){ pour(f, t); }; inst.busy = function(){ return !!S.shuf; }; inst.__shuffle = function(){ return shuffle(); };
+    inst.panOut = panOut; inst.panMove = panMove; inst.panWanted = panWanted;
     inst.where = function(id){ var b = G && vesselBox(id); return b ? {x:b.x + b.w/2, y:b.y + b.h/2} : null; };
 
 
@@ -24954,9 +25114,12 @@ window.SyrupLogic = (function(){
       if(id === 'sy_wait' && G){ var vb = vesselBox('o0'); return [{x:vb.x + vb.w/2, y:vb.y + vb.h*.62, r:vb.w*.95}]; }
       return id === 'evap' ? [v('p')] : id === 'frost' ? all(function(b){ return b.some(function(q){ return q & HID; }); }) : id === 'sy_bow' && S.s.bow ? [v('b' + S.s.bow.i)] : id === 'sy_tag' && S.s.tag ? [v('b' + S.s.tag.i)] : ty != null && S.s.t ? all(function(b, i){ return S.s.t[i] === ty; }) : null;
     };
-    inst.coachNow = function(){ return S.tut === 1 && !S.over; };
+    inst.coachNow = function(){ return !S.over && (S.tut === 1 || (!S.anim && !S.shuf && S.time - (S.actT || 0) > 5 && (!!panMove() || ((C.save.panOut || 0) < 2 && !!panOut())))); };
     inst.coachMove = function(){
       if(S.over || S.anim || !G) return null;
+      var pm = S.tut === 1 ? null : panMove(), po = S.tut === 1 || pm || (C.save.panOut || 0) >= 2 ? null : panOut();
+      if(po){ var qf = panHome(), qt = inst.where(po[1]); if(qt) return S.sel === 'p' ? {kind:'tap', x:qt.x, y:qt.y, r:G.bw*0.6, text:C.t('coSyrupServe')} : {kind:'drag', x:qf.x, y:qf.y, x2:qt.x, y2:qt.y, r:G.bw*0.6, text:C.t('coSyrupServe')}; }
+      if(pm){ var pf = inst.where(pm[0]), pt = inst.where('p'); if(pf && pt) return S.sel === pm[0] ? {kind:'tap', x:pt.x, y:pt.y, r:G.bw*0.6, text:C.t('coSyrupBoil')} : {kind:'drag', x:pf.x, y:pf.y, x2:pt.x, y2:pt.y, r:G.bw*0.6, text:C.t('coSyrupBoil')}; }
       var key = JSON.stringify([S.s.b, S.s.at, S.s.f, S.s.pan]);
       if(key !== cache.key){ cache.key = key; var sol = SL.solve(S.s, SL.mulberry32(3), 30); cache.mv = sol && sol[0]; }
       if(!cache.mv) return null;
@@ -25010,7 +25173,7 @@ window.SyrupLogic = (function(){
   var PEOPLE = ['nb_gran', 'nb_teen', 'nb_dad', 'nb_rain', 'nb_cap', 'nb_kid', 'nb_nurse', 'nb_student', 'nb_rink', 'nb_baker', 'nb_host',
                 'nb_cyclist', 'nb_grandpa', 'nb_lady', 'nb_boy', 'nb_musician', 'nb_berries', 'nb_chef', 'nb_scarf', 'nb_painter', 'nb_mail', 'nb_dog', 'nb_plaid'];
   function img(n){ return C.uiImg(n); }
-  function preload(){ ITEMS.concat(PEOPLE, ['dp_bg', 'dp_bg_plateau', 'dp_bg_oldmtl', 'dp_bg_mileend', 'dp_tile', 'dp_tray', 'bk_bagempty', 'bk_bag_new', 'nb_owner', 'dp_register', 'dp_bell', 'dp_box', 'dp_cooler', 'dp_cat', 'dp_startag']).forEach(img); }
+  function preload(){ ITEMS.concat(PEOPLE, C.nbSad(PEOPLE), ['dp_bg', 'dp_bg_plateau', 'dp_bg_oldmtl', 'dp_bg_mileend', 'dp_tile', 'dp_tray', 'bk_bagempty', 'bk_bag_new', 'nb_owner', 'dp_register', 'dp_bell', 'dp_box', 'dp_cooler', 'dp_cat', 'dp_startag']).forEach(img); }
 
   function sound(n, v, r, fb){ if(!(C.snd && C.snd(n, v, r)) && fb) fb(); }
   function motes(){ var o = []; for(var i = 0; i < 22; i++) o.push({x:Math.random(), y:0.12 + Math.random()*0.5, vx:(Math.random() - .5)*0.006, vy:-0.002 - Math.random()*0.004, r:0.8 + Math.random()*1.6, ph:Math.random()*6}); return o; }
@@ -25196,13 +25359,35 @@ window.SyrupLogic = (function(){
     })();
     (function(){ var said = false, has = {};
 
-      [['dp_bags', 'dpBagsTip', !api.firstTime], ['dp_cat', 'dpCatTip', S.cats.length > 0], ['dp_cool', 'dpCoolTip', S.tiles.some(function(t){ return t.q; })], ['dp_star', 'dpStarTip', S.special >= 0]].forEach(function(q){
+      [['dp_bags', 'dpBagsTip', !api.firstTime], ['dp_wait', 'newDpWait', n >= 4 && !C.save.relax && !api.firstTime], ['dp_cat', 'dpCatTip', S.cats.length > 0], ['dp_cool', 'dpCoolTip', S.tiles.some(function(t){ return t.q; })], ['dp_star', 'dpStarTip', S.special >= 0]].forEach(function(q){
         if(!said && q[2]) said = C.newTip(inst, api, q[0], q[1]);
       });
       level.tiles.forEach(function(t){ has[ITEMS[t.k]] = 1; });
       Object.keys(DP_NEW).forEach(function(nm){ if(!said && has[nm]) said = C.newTip(inst, api, 'dpn_' + nm, 'newDp_' + nm.slice(3)); });
     })();
     function who(i){ return PEOPLE[(i + n*2) % PEOPLE.length]; }
+
+
+
+
+    var PATIENT = n >= 4 && !C.save.relax && !api.firstTime, WAITS = {}, STAY = (function(){
+      var st = fresh(level), seq = level.seq || [], cur = st.seat.slice(), since = {}, stay = {}, taps = 0; cur.forEach(function(p){ if(p >= 0) since[p] = 0; });
+      seq.forEach(function(ti){ taps++; put(st, level.tiles[ti].k).forEach(function(e){ if(!e.full) return; var out = cur[e.s]; if(out >= 0) stay[out] = taps - (since[out] || 0); cur[e.s] = e.next; if(e.next >= 0) since[e.next] = taps; }); });
+      return stay; })();
+    function waitOf(p){
+      if(WAITS[p]) return WAITS[p]; var V = Math.max(1, S.seat.filter(function(q){ return q >= 0; }).length), taps = Math.max(3, STAY[p] || 3*V), sec = 3.6 - 1.4*Math.min(1, n/48);
+      return (WAITS[p] = {t:0, max:Math.round((9 + taps*sec)*(S.time < 1 ? 1.2 : 1)*(n < 8 ? 1.15 : 1)*(api.fails ? 1.25 : 1)), cross:0, pop:0}); }
+    function waitStep(dt){
+      if(!PATIENT || S.over || S.done) return;
+      S.view.forEach(function(v, i){ if(v.cur < 0 || v.ph !== 'wait') return; var w = waitOf(v.cur), p = S.people[v.cur]; if(w.pop > 0) w.pop -= dt; if(!S.go || w.cross || (p.got[0] && p.got[1] && p.got[2])) return; w.t += dt;
+        if(w.t >= w.max){ w.cross = 1; w.pop = 1; S.crossN = (S.crossN || 0) + 1; var r = seatRect(i); float(r.x + r.w/2, r.y + r.h*.3, C.t('syLate'), '#ff8a65', 17); sound('grumble', .6, 1, C.sfx.bumpTone); C.haptic(20); if(api.stat) api.stat('dep_cross'); } });
+    }
+    function waitBar(c, i, v, lx, ly, lw){
+      if(!PATIENT || S.done || v.ph !== 'wait') return; var w = waitOf(v.cur), u = 1 - w.t/w.max, bw = lw - 8, x = lx + 4, y = ly - 17, low = u < .25 && !w.cross && !C.save.calm ? Math.sin(S.time*14)*1.2 : 0;
+      C.claySlab(c, x - 5 + low, y - 5, bw + 10, 18, 9, '#fbefd9', {lift:2, k:.5, rim:.3, pill:1}); C.clayBar(c, x + low, y, bw, 8, C.clamp(u, .001, 1), u > .5 ? '#6cc487' : u > .25 ? '#f0a030' : '#e8413c');
+      if(w.cross && C.nbFace(who(v.cur), true) === who(v.cur)) C.crossFace(c, x + bw/2, y + 4, 11*(1 + .35*Math.max(0, w.pop)));
+    }
+    function crossCost(){ var k = S.crossN || 0; return !k ? 0 : k <= Math.max(1, Math.round(S.people.length*.2)) ? 1 : 2; }
 
     function seatView(){ S.people.forEach(function(p){ p.in = p.got.slice(); }); S.view = S.seat.map(function(p){ return {cur:p, ph:p < 0 ? 'none' : 'wait', t:0, queue:[], hop:0}; }); }
     seatView(); S.view.forEach(function(v, i){ v.ph = 'in'; v.t = -.25 - i*.16; });
@@ -25250,7 +25435,7 @@ window.SyrupLogic = (function(){
       if(ci >= 0){ hopCat(ci); return; }
       var t = S.tiles[i];
       S.history.push({tiles:S.tiles.map(function(x){ return x.gone; }), tray:S.tray.slice(), got:JSON.stringify(S.people.map(function(p){ return p.got; })), seat:S.seat.slice(), next:S.next, peak:S.peak, cats:S.cats.slice(), star:S.starDone});
-      t.gone = true; S.tut = 0; S.hint = -1;
+      t.gone = true; S.tut = 0; S.hint = -1; S.go = true;
       if(t.q) S.coolT[t.q] = 0.22;
       if(S.cats.length && S.tiles.filter(function(x){ return !x.gone; }).length <= 9){
         S.cats.forEach(function(ct){ var a = catAt(ct); S.catFx.push({x0:a.x, y0:a.y, x1:a.x + (a.x < G.W/2 ? -1 : 1)*G.T*1.5, y1:G.counter - G.T*0.3, t:0, T:0.5, leave:true, to:-1}); });
@@ -25269,7 +25454,7 @@ window.SyrupLogic = (function(){
         S.starDone = true; api.coins(12); S.earned += 12; var bp = bagPos(ev[0].s); float(bp.x, bp.y + 30, '+12', '#ffd34d', 22); if(C.sfx.star) C.sfx.star(2); if(api.stat) api.stat('dep_special');
       }
       if(S.tiles.every(function(x){ return x.gone; }) && !S.tray.length){ S.over = true; S.done = true;
-      } else if(S.tray.length >= SLOTS && !S.rescued && api.rescue && api.rescue()){
+      } else if(S.tray.length >= SLOTS){
         S.rescued = true; S.over = true; setTimeout(function(){ if(inst.status === 'play' && S.tray.length >= SLOTS) rescue(); }, 520);
       } else if(S.tray.length >= SLOTS){
         S.over = true;
@@ -25302,7 +25487,7 @@ window.SyrupLogic = (function(){
       var v = S.view[f.seat], p = S.people[f.bag], b = bagPos(f.seat); p.in[f.j] = 1; v.hop = .34;
       C.fx.burst(b.x, b.y - 8, 4, 'mix'); sound('basket', .55, 1 + .08*(p.in[0] + p.in[1] + p.in[2]), C.sfx.dropTone); C.haptic(8);
       if(p.in[0] && p.in[1] && p.in[2]){
-        v.ph = 'thanks'; v.t = 0; v.say = C.t('dpThanks' + (1 + (f.bag + n) % 4)); api.coins(2); S.earned += 2; if(api.stat) api.stat('serve');
+        v.ph = 'thanks'; v.t = 0; v.say = C.t('dpThanks' + (1 + (f.bag + n) % 4)); if(!(PATIENT && waitOf(f.bag).cross)){ api.coins(2); S.earned += 2; } if(api.stat) api.stat('serve');
         burst(b.x, b.y, '#ffd34d', 12); sound('pack', .8, 1, C.sfx.clear); sound('register', .45); C.haptic([10, 20, 10]);
       }
     }
@@ -25392,7 +25577,7 @@ window.SyrupLogic = (function(){
     function drawPeople(c){
       S.view.forEach(function(v, i){
         if(v.cur < 0 || v.ph === 'none') return;
-        var r = seatRect(i), p = S.people[v.cur], im = img(who(v.cur)), n3 = S.view.length > 2, k = v.ph === 'in' ? C.easeOutBack(C.clamp(v.t/.38, 0, 1)) : 1, out = v.ph === 'out' ? C.easeInOut(C.clamp(v.t/.34, 0, 1)) : 0, joy = v.ph === 'thanks' ? Math.abs(Math.sin(v.t*8))*7*(1 - v.t/.8) : 0;
+        var r = seatRect(i), p = S.people[v.cur], im = img(C.nbFace(who(v.cur), PATIENT && WAITS[v.cur] && WAITS[v.cur].cross && v.ph === 'wait')) || img(who(v.cur)), n3 = S.view.length > 2, k = v.ph === 'in' ? C.easeOutBack(C.clamp(v.t/.38, 0, 1)) : 1, out = v.ph === 'out' ? C.easeInOut(C.clamp(v.t/.34, 0, 1)) : 0, joy = v.ph === 'thanks' ? Math.abs(Math.sin(v.t*8))*7*(1 - v.t/.8) : 0;
         if(v.ph === 'in' && v.t <= 0) return;
         var side = i === 0 ? -1 : i === S.view.length - 1 ? 1 : 0, dx = side*r.w*.9*out, dy = (side ? 0 : -r.h*out) + (1 - k)*r.h*.5, ls = Math.min(r.h*.31, (r.w - 14)/3 - 1), ly = r.y + r.h - ls - 5, a0 = (v.ph === 'in' ? C.clamp(v.t/.2, 0, 1) : 1)*(1 - out);
         c.save(); c.translate(dx, dy); c.globalAlpha = a0;
@@ -25402,7 +25587,7 @@ window.SyrupLogic = (function(){
         if(!full) p.want.forEach(function(q, j){ if(!p.in[j]) return; drawItem(c, q, b.x + (j - 1)*bw*.27, by - bh*.47 - hop*3 + (j === 1 ? -3 : 0), bw*.62, 1); });
         if(bi){ c.save(); c.translate(b.x, by + bh/2); c.scale(1 + hop*.1, 1 - hop*.1); if(!full) { c.beginPath(); c.rect(-bw, -bh*.93, bw*2, bh*1.2); c.clip(); } if(C.drawLit) C.drawLit(c, bi, 0, -bh/2, bw, bh, {lift:4, shade:.7}); else c.drawImage(bi, -bw/2, -bh, bw, bh); c.restore(); }
 
-        var lw = ls*3 + 12, lx = r.x + (r.w - lw)/2; C.clayCard(c, lx - 2, ly - 3, lw + 4, ls + 7);
+        var lw = ls*3 + 12, lx = r.x + (r.w - lw)/2; C.clayCard(c, lx - 2, ly - 3, lw + 4, ls + 7); waitBar(c, i, v, lx, ly, lw);
         p.want.forEach(function(q, j){ var x = lx + 4 + j*(ls + 2), dc = disc(q, ls), inb = p.in[j];
           c.save(); c.globalAlpha = a0*(inb ? .35 : .55); c.drawImage(dc, x + (ls - dc.width)/2, ly + (ls - dc.height)/2); c.restore();
           drawItem(c, q, x + ls/2, ly + ls/2, ls*.94, inb ? .4 : 1);
@@ -25519,7 +25704,7 @@ window.SyrupLogic = (function(){
     }
 
     function update(dt){
-      S.time += dt; if(S.hold) S.hold.t += dt; if(S.back && (S.back.t += dt) > 0.2) S.back = null;
+      S.time += dt; if(S.hold) S.hold.t += dt; if(S.back && (S.back.t += dt) > 0.2) S.back = null; waitStep(dt);
       if(S.hintT > 0){ S.hintT -= dt; if(S.hintT <= 0) S.hint = -1; }
       S.intro += dt;
       S.motes.forEach(function(m){ m.x += m.vx*dt*3; m.y += m.vy*dt*3; if(m.y < 0.08){ m.y = 0.62; m.x = Math.random(); } if(m.x < 0) m.x += 1; if(m.x > 1) m.x -= 1; });
@@ -25539,7 +25724,7 @@ window.SyrupLogic = (function(){
         if(S.winWait > 0){ S.winWait -= dt; if(S.winWait <= 0) S.winT = 0; }
         else S.winT += dt;
         if(S.winT > 0.6){ S.winT = -1; inst.status = 'won';
-          inst.result = {stars:S.peak <= par + 1 ? 3 : S.peak <= par + 2 ? 2 : 1, coins:S.earned}; if(api.stat) api.stat('win_dep'); api.refresh(); }
+          inst.result = {stars:Math.max(1, (S.peak <= par + 1 ? 3 : S.peak <= par + 2 ? 2 : 1) - crossCost()), coins:S.earned}; if(api.stat) api.stat('win_dep'); api.refresh(); }
       }
     }
     function press(px, py){
@@ -25585,7 +25770,7 @@ window.SyrupLogic = (function(){
     inst.hud = function(){ var left = S.people.filter(function(p){ return !(p.got[0] && p.got[1] && p.got[2]); }).length; return {main:String(left), sub:C.t('depLeft')}; };
     inst.continueAfterLoss = function(){ undo(); };
     inst.placeLow = true;
-    inst.limRef = function(){ return S.tiles.length; };
+    inst.limRef = function(){ return PATIENT ? 0 : S.tiles.length; }; inst.waits = function(){ return PATIENT ? S.view.map(function(v){ return v.cur < 0 ? null : waitOf(v.cur); }) : null; }; inst.crossCost = crossCost;
     inst.state = S;
     inst.where = function(i){ var p = tilePos(S.tiles[i]); return {x:p.x + G.T/2, y:p.y + G.T/2}; };
 
@@ -25600,6 +25785,7 @@ window.SyrupLogic = (function(){
     inst.spot = function(id){
       var fr = free(), r = G.T*.62, at = function(i){ var p = inst.where(i); return {x:p.x, y:p.y, r:r}; };
       if(id === 'about' || id === 'dp_bags'){ var am = fr.filter(function(i){ return wanted(S, S.tiles[i].k); })[0]; if(am == null) return null; var wt = wanted(S, S.tiles[am].k), sr = seatRect(wt.s); return [{x:sr.x + sr.w/2, y:sr.y + sr.h/2, r:Math.max(sr.w, sr.h)*.5}, at(am)]; }
+      if(id === 'dp_wait'){ var s0 = seatRect(0); return [{x:s0.x + s0.w/2, y:s0.y + s0.h*.72, r:s0.w*.46}]; }
       if(id === 'dp_cat') return S.cats.map(at); if(id === 'dp_star'){ var sp = fr.filter(function(i){ return S.tiles[i].k === S.special; }); if(!sp.length) S.tiles.forEach(function(t, i){ if(t.k === S.special) sp.push(i); }); return sp.slice(-4).map(at); }
       if(id === 'dp_cool'){ var a = []; [1, 2].forEach(function(q){ if(S.tiles.some(function(t){ return t.q === q; })){ var c = coolRect(q); a.push({x:c.x + c.w/2, y:c.y + c.h/2, r:c.h*.52}); } }); return a; }
       if(id.slice(0, 4) === 'dpn_'){ var on = []; S.tiles.forEach(function(t, i){ if(ITEMS[t.k] === id.slice(4)) on.push(i); }); var vis = on.filter(function(i){ return fr.indexOf(i) >= 0; }); return (vis.length ? vis : on.slice(-2)).slice(0, 3).map(at); }
@@ -26518,7 +26704,7 @@ window.SyrupLogic = (function(){
   function kindOf(code){ return code % 3; }
   function topOf(code){ return Math.floor(code/3); }
   function img(n){ return C.uiImg(n); }
-  function preload(){ ['bk_fire', 'bk_box', 'bk_boxfull', 'bk_tray', 'pill_cream', 'pill_orange', 'pill_white', 'bk_bg', 'bk_bg_summer', 'bk_bg_fall', 'bk_bg_night', 'bk_dough', 'bk_ring', 'bk_boiled', 'bk_burnt', 'bk_board', 'bk_pot', 'bk_basket_art', 'bk_basket_empty', 'bk_bag', 'bk_tub_cream', 'bk_tub_salmon', 'bk_half_cream', 'bk_half_salmon', 'bk_frozen', 'bk_flour', 'bk_flourspill', 'bk_tubempty', 'bk_crate', 'pw_mitt', 'pw_coffee'].concat(RAW, BAKED, TRAYS).forEach(img); }
+  function preload(){ C.nbSad(PEOPLE).forEach(img); ['bk_fire', 'bk_box', 'bk_boxfull', 'bk_tray', 'pill_cream', 'pill_orange', 'pill_white', 'bk_bg', 'bk_bg_summer', 'bk_bg_fall', 'bk_bg_night', 'bk_dough', 'bk_ring', 'bk_boiled', 'bk_burnt', 'bk_board', 'bk_pot', 'bk_basket_art', 'bk_basket_empty', 'bk_bag', 'bk_tub_cream', 'bk_tub_salmon', 'bk_half_cream', 'bk_half_salmon', 'bk_frozen', 'bk_flour', 'bk_flourspill', 'bk_tubempty', 'bk_crate', 'pw_mitt', 'pw_coffee'].concat(RAW, BAKED, TRAYS).forEach(img); }
   function preloadMenu(m){ m.k.forEach(function(i){ img(KIND[i].raw); img(KIND[i].baked); img(KIND[i].tray); }); m.t.forEach(function(i){ img(TOP[i].tub); img(TOP[i].half); }); }
 
   function sound(n, v, r, fb){ if(!(C.snd && C.snd(n, v, r)) && fb) fb(); }
@@ -27278,7 +27464,7 @@ window.SyrupLogic = (function(){
         C.clayCard(c, cr.x, cr.y, cr.w, cr.h);
         var bk8 = S.bsel >= 0 ? S.basket[S.bsel] : null;
         if(bk8 != null && wantsLeft(s, bk8) > 0){ c.strokeStyle = 'rgba(255,200,40,' + (.6 + .4*Math.sin(S.time*8)) + ')'; c.lineWidth = 4; C.rrect(c, cr.x - 2, cr.y - 2, cr.w + 4, cr.h + 4, 18); c.stroke(); }
-        var face = img(who(oi)), fs = Math.min(cr.h - 30, cr.w*0.31);
+        var face = img(C.nbFace(who(oi), (o.state === 'leaving' && o.mood < 0) || (o.state === 'here' && o.t > o.pat*0.88))) || img(who(oi)), fs = Math.min(cr.h - 30, cr.w*0.31);
         if(face){ c.save(); C.rrect(c, cr.x + 6, cr.y + 6, fs, fs, 12); c.clip(); var fk = fs/Math.min(face.width, face.height)*1.15;
           var br = Math.sin(S.time*1.9 + s*2)*0.018, impatient = o.state === 'here' && o.t > o.pat*0.7 ? Math.sin(S.time*14)*1.5 : 0;
           c.translate(cr.x + 6 + fs/2 + impatient, cr.y + 6 + fs); c.scale(1 - br*0.5, 1 + br); c.translate(-(cr.x + 6 + fs/2), -(cr.y + 6 + fs));
@@ -29350,27 +29536,34 @@ window.TALES = {
   function kind(){ return C.seasonId && C.seasonId() === 'winter' ? 'snow' : 'bagel'; }
   function hill(){ var s = C.seasonId ? C.seasonId() : 'summer'; return s === 'winter' ? 'rq_hill_winter' : s === 'fall' ? 'rq_hill_fall' : 'rq_hill_summer'; }
   var R = window.Rescue = {room:0, at:at, init:function(e){ env = e; },
-    prepare:function(stop){ on = null; var y = stop && at(stop); R.room = y ? (env.gameFor(stop) === 'signs' ? 56 : 66) : 0; if(y) [hill(), kind() === 'snow' ? 'rq_ball' : 'rq_bagel', 'tc_amazed', 'tc_sad', 'tc_clap', 'tc_think', 'tc_cheer_m', 'pl_drift', 'sg_barrier', 'sign_arret'].forEach(function(n){ C.uiImg(n); }); return y; },
+    prepare:function(stop){ on = null; var y = stop && at(stop); R.room = y ? (env.gameFor(stop) === 'signs' ? 56 : 66) : 0; if(y) [hill(), kind() === 'snow' ? 'rq_snow' : 'rq_bagel', 'rq_track', 'tc_amazed', 'tc_sad', 'tc_clap', 'tc_think', 'tc_cheer_m', 'tc_worry', 'tc_fear', 'tc_panic', 'pl_drift', 'sg_barrier', 'sign_arret'].forEach(function(n){ C.uiImg(n); }); return y; },
     start:function(stop, game, api, fails){
       if(!R.room || !game || !game.sets) return; var d = game.sets(), ref = game.rescueRef || 12;
-      on = {game:game, api:api, kind:kind(), hill:hill(), t:0, T:(14 + ref*4.3)*(1 + .3*Math.min(3, fails || 0)), p:0, x:12.1, ang:0, done:d[0], total:d[1], mode:'roll', m:0, bars:[], parts:[], time:0, bump:0, beat:0, pose:'tc_think', drum:0};
+      on = {game:game, api:api, kind:kind(), hill:hill(), t:0, T:(14 + ref*4.3)*(1 + .3*Math.min(3, fails || 0)), p:0, x:12.1, ang:0, done:d[0], total:d[1], mode:'roll', m:0, bars:[], parts:[], time:0, bump:0, beat:0, pose:'tc_worry', drum:0};
       var was = game.continueAfterLoss; game.continueAfterLoss = function(){ if(on && on.mode === 'lost') again(); else if(was) was(); };
     },
     stop:function(){ on = null; R.room = 0; }, active:function(){ return !!on; }, state:function(){ return on; }, tx:tx,
     busy:function(){ return !!on && on.mode === 'won' && on.m < 2.3; }, blocks:function(){ return !!on && on.mode === 'lost'; },
 
     badge:function(c, x, y, r, t){
-      var s = im(kind() === 'snow' ? 'rq_ball' : 'rq_bagel'), tc = im('tc_amazed'); if(!s || !tc) return; var f = Math.floor((t || 0)*5) % 12, fw = s.width/12, R1 = r*1.55, h = R1*1.52, w = h*tc.width/tc.height, sw = Math.sin((t || 0)*9)*R1*.03; x -= r*.45; y -= r*.35;
+      var s = im(kind() === 'snow' ? 'rq_snow' : 'rq_bagel'), tc = im('tc_amazed'); if(!s || !tc) return; var f = Math.floor((t || 0)*5) % 12, fw = s.width/12, R1 = r*1.55, h = R1*1.52, w = h*tc.width/tc.height, sw = Math.sin((t || 0)*9)*R1*.03; x -= r*.45; y -= r*.35;
       C.softShade(c, x + 1, y + R1*.78, R1*.86, R1*.34, .34); C.clayBall(c, x, y, R1, '#fff1d4'); c.save(); c.beginPath(); c.arc(x, y, R1*.90, 0, 6.29); c.clip(); c.fillStyle = kind() === 'snow' ? '#a9cde8' : '#f3cf8c'; c.fillRect(x - R1, y - R1, R1*2, R1*2); c.fillStyle = kind() === 'snow' ? '#f4f9ff' : '#d9ecc0'; c.beginPath(); c.moveTo(x - R1, y + R1*.95); c.lineTo(x + R1, y - R1*.05); c.lineTo(x + R1, y + R1); c.lineTo(x - R1, y + R1); c.closePath(); c.fill();
       var b = R1*.62; if(kind() === 'snow') snowball(c, -(t || 0)*1.6, x + R1*.36, y - R1*.38, b); else c.drawImage(s, f*fw, 0, fw, s.height, x + R1*.36 - b, y - R1*.38 - b, b*2, b*2); c.restore(); c.drawImage(tc, x - R1*.30 - w/2 + sw, y + R1*.86 - h, w, h);
     },
     update:update, draw:draw};
   function again(){ on.used = 1; on.mode = 'roll'; on.m = 0; on.t = on.T*.30; on.game.status = 'play'; on.game.lose = null; on.bump = 1; if(C.snd) C.snd('thud_heavy', .7, 1.1); on.api.refresh(); }
   function sm(t){ t = t < 0 ? 0 : t > 1 ? 1 : t; return t*t*(3 - 2*t); }
-  function ground(x){ return (.50 + 1.62*sm((x - 3)/10.2) + .10*Math.sin(x*1.7)*sm((x - 3)/3) - .04)*.98; }
+
+
+  var GW = [.34, .35, .38, .42, .50, .62, .78, 1.00, 1.30, 1.65, 2.05, 2.45, 2.75, 3.00, 3.20];
+  function ground(x){
+    if((on ? on.hill : hill()) !== 'rq_hill_winter') return (.50 + 1.62*sm((x - 3)/10.2) + .10*Math.sin(x*1.7)*sm((x - 3)/3) - .04)*.98;
+    x = x < 0 ? 0 : x > 13.999 ? 13.999 : x; var i = Math.floor(x), t = x - i, p0 = GW[Math.max(0, i - 1)], p1 = GW[i], p2 = GW[i + 1], p3 = GW[Math.min(14, i + 2)];
+    return .5*((2*p1) + (p2 - p0)*t + (2*p0 - 5*p1 + 4*p2 - p3)*t*t + (3*p1 - p0 - 3*p2 + p3)*t*t*t);
+  }
   function rad(){ return on.kind === 'snow' ? .46 + .34*Math.min(1, on.p) : .66; }
   function puff(x, y, n, col, v){ for(var i = 0; i < n; i++){ var a = Math.random()*6.283, s = (.4 + Math.random())*v; on.parts.push({x:x, y:y, vx:Math.cos(a)*s, vy:Math.abs(Math.sin(a))*s*1.1 + .4, r:.05 + Math.random()*.10, t:0, T:.7 + Math.random()*.5, c:col[i % col.length]}); } }
-  var SN = ['#ffffff', '#eef3fb', '#dfe8f5'], CR = ['#d99a4e', '#f5e6c0', '#c47f35', '#f7ecd2'];
+  var SN = ['#f7f6f2', '#edece8', '#e1e1dc'], CR = ['#d99a4e', '#f5e6c0', '#c47f35', '#f7ecd2'];
   function update(dt){
     if(!on) return; var o = on, g = o.game, r, hit = 2.02; o.time += dt;
     for(var i = o.parts.length - 1; i >= 0; i--){ var q = o.parts[i]; q.t += dt; if(q.t > q.T){ o.parts.splice(i, 1); continue; } q.vy -= 5.2*dt; q.x += q.vx*dt; q.y += q.vy*dt; }
@@ -29387,7 +29580,11 @@ window.TALES = {
       } else if(d[0] < o.done) o.done = d[0];
       o.t += dt; if(C.save.relax) o.t = Math.min(o.t, o.T*.32);
       var u = Math.min(1, o.t/o.T); o.p = 1 - Math.pow(1 - u, 1.75); r = rad(); var want = 12.1 - (12.1 - hit - r)*o.p, was = o.x; o.x += (want - o.x)*(1 - Math.exp(-dt*(o.bump > 0 ? 5 : 12))); o.ang += (was - o.x)/r;
-      o.pose = o.bump > .3 ? 'tc_clap' : o.p < .45 ? 'tc_think' : o.p < .80 ? 'tc_sad' : 'tc_amazed';
+
+
+      if(o.low == null || o.x < o.low) o.low = o.x;
+      if(o.kind === 'snow' && !calm()){ o.spray = (o.spray || 0) + Math.max(0, was - o.x)*7 + dt*(.6 + 1.6*o.p); while(o.spray >= 1){ o.spray -= 1; var gy0 = ground(o.x); o.parts.push({x:o.x + r*(.15 + Math.random()*.55), y:gy0 + r*(.05 + Math.random()*.35), vx:.35 + Math.random()*1.1, vy:.9 + Math.random()*1.5, r:.028 + Math.random()*.05, t:0, T:.45 + Math.random()*.45, c:SN[(Math.random()*3) | 0]}); } }
+      o.pose = o.bump > .3 ? 'tc_clap' : o.p < .45 ? 'tc_worry' : o.p < .80 ? 'tc_fear' : 'tc_panic';
       o.drum -= dt; var near = Math.max(0, (o.p - .55)/.45);
       if(o.drum <= 0 && !C.save.relax){ if(near > 0){ if(C.snd) C.snd('thud', .16 + .26*near, .55 + .1*near); if(C.haptic && near > .5) C.haptic(6 + Math.round(8*near)); o.beat = 1; } else if(C.snd) C.snd('snow', .16, .5); o.drum = 1.25 - .72*near; }
       o.beat = Math.max(0, o.beat - dt*3);
@@ -29407,10 +29604,27 @@ window.TALES = {
     }
   }
 
-  function snowball(c, a, x, y, R1){
-    var s = im('rq_ball'); if(!s) return; var st = Math.PI/18, q = Math.round(a/st), f = ((q % 36) + 36) % 36, fw = s.width/6; c.save(); c.translate(x, y); c.rotate(a - q*st); c.drawImage(s, (f % 6)*fw, Math.floor(f/6)*fw, fw, fw, -R1, -R1, R1*2, R1*2); c.restore(); }
+
+
+
+  function trail(c, tk, up, dn){
+    var TW = tk.width, TH = tk.height, per = TW/3.4, i, pa, pb, ua, ub, s0, w, o, e, wx;
+    function tri(p){ var t = Math.floor(p/TW), q = p - t*TW; return t % 2 ? TW - q : q; }
+    for(i = 0; i + 1 < up.length; i++){
+      pa = (12.1 - up[i][2])*per; pb = (12.1 - up[i + 1][2])*per; if(pb - pa < .5) continue; ua = tri(pa + .01); ub = tri(pb - .01); s0 = Math.min(ua, ub); w = Math.abs(ub - ua); if(w < .5) continue;
+      o = ub >= ua ? i : i + 1; e = ub >= ua ? i + 1 : i; wx = Math.min(w + 1, TW - s0);
+      c.save(); c.transform((up[e][0] - up[o][0])/w, (up[e][1] - up[o][1])/w, (dn[o][0] - up[o][0])/TH, (dn[o][1] - up[o][1])/TH, up[o][0], up[o][1]); c.drawImage(tk, s0, 0, wx, TH, 0, 0, wx, TH); c.restore();
+    }
+  }
+  var SB = null;
+  function snowball(c, a, x, y, R1, g){
+    var s = im('rq_snow'); if(!s) return; var n = s.height, k = Math.max(0, Math.min(2.999, (g == null ? .45 : g)*3)), i = Math.floor(k), f = k - i, b; f = f < .3 ? 0 : f > .7 ? 1 : (f - .3)/.4;
+    if(!SB){ SB = document.createElement('canvas'); SB.width = SB.height = n; } b = SB.getContext('2d'); b.setTransform(1, 0, 0, 1, 0, 0); b.globalCompositeOperation = 'source-over'; b.globalAlpha = 1; b.clearRect(0, 0, n, n);
+    b.translate(n/2, n/2); b.rotate(a); b.drawImage(s, i*n, 0, n, n, -n/2, -n/2, n, n); if(f > 0){ b.globalAlpha = f; b.drawImage(s, (i + 1)*n, 0, n, n, -n/2, -n/2, n, n); b.globalAlpha = 1; }
+    b.setTransform(1, 0, 0, 1, 0, 0); b.globalCompositeOperation = 'source-atop'; b.drawImage(s, 4*n, 0, n, n, 0, 0, n, n); b.globalCompositeOperation = 'source-over'; c.drawImage(SB, x - R1, y - R1, R1*2, R1*2);
+  }
   function roll(c, x, y, r){
-    if(on.kind === 'snow'){ snowball(c, -on.ang, x, y, r*1.09); return; } var s = im('rq_bagel'); if(!s) return; var th = 2.0943951, a = ((on.ang % th) + th) % th, f = Math.floor(a/th*12) % 12, fw = s.width/12, R1 = r*1.10;
+    if(on.kind === 'snow'){ snowball(c, -on.ang, x, y, r*1.09, Math.min(1, Math.max(0, (12.1 - on.x)/9.2))); return; } var s = im('rq_bagel'); if(!s) return; var th = 2.0943951, a = ((on.ang % th) + th) % th, f = Math.floor(a/th*12) % 12, fw = s.width/12, R1 = r*1.10;
     c.drawImage(s, f*fw, 0, fw, s.height, x - R1, y - R1, R1*2, R1*2);
   }
   function draw(c, G){
@@ -29434,7 +29648,14 @@ window.TALES = {
       c.save(); c.globalAlpha *= 1 - out; C.softShade(c, X(b.x), Y(by), w*.42*u, .10*u, .22); c.translate(X(b.x), Y(by - .04)); c.rotate(wob + out*.9); c.scale(1, C.easeOutBack ? C.easeOutBack(up) : up); c.drawImage(br, -w/2*u, -h*u, w*u, h*u); var sa = im('sign_arret'); if(sa) c.drawImage(sa, -.27*u, -(h*.676 + .27)*u, .54*u, .54*u); c.restore(); });
 
     var gone = won && o.kind === 'snow' && o.m > .30 ? Math.min(1, (o.m - .30)/.22) : lost && o.m > .1 && o.kind === 'snow' ? Math.min(1, (o.m - .1)/.25) : 0;
-    if(gone < 1 && gx < 14){ var jig = still ? 0 : Math.abs(Math.sin(o.time*7.3))*.035; c.save(); c.globalAlpha *= 1 - gone; C.softShade(c, X(gx + r*.35), Y(gy + .02), r*.95*u, .16*u, .30); roll(c, X(gx), Y(gy + r*.93 + jig), r*u*(1 + gone*.35)); c.restore(); }
+    if(o.kind === 'snow' && o.low != null && o.low < 12){
+      var up = [], dn = [], xa; for(xa = Math.min(12.1, 13); xa >= o.low - .001; xa -= .2){ var xr = Math.max(xa, o.low), rr = .46 + .34*Math.min(1, Math.max(0, (12.1 - xr)/9.2)), yy = ground(xr) + .03, hw = rr*.22; up.push([X(xr), Y(yy + hw), xr]); dn.push([X(xr), Y(yy - hw*.75)]); }
+      if(up.length > 1){ c.save(); c.globalAlpha *= 1 - gone*.5; c.beginPath(); up.forEach(function(q, i){ if(i) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); }); for(var di = dn.length - 1; di >= 0; di--) c.lineTo(dn[di][0], dn[di][1]); c.closePath(); var tk = im('rq_track'); c.fillStyle = tk ? 'rgba(150,153,147,.10)' : 'rgba(132,156,198,.26)'; c.fill();
+        if(tk) trail(c, tk, up, dn); else { c.beginPath(); dn.forEach(function(q, i){ if(i) c.lineTo(q[0], q[1] + 1.5); else c.moveTo(q[0], q[1] + 1.5); }); c.strokeStyle = 'rgba(255,255,255,.62)'; c.lineWidth = 2; c.lineJoin = 'round'; c.stroke(); } c.restore(); }
+    }
+    if(gone < 1 && gx < 14){ var jig = still ? 0 : Math.abs(Math.sin(o.time*7.3))*.035, sq = still || o.mode !== 'roll' ? 0 : Math.max(0, 1 - jig/.035)*.055; c.save(); c.globalAlpha *= 1 - gone; C.softShade(c, X(gx + r*.35), Y(gy + .02), r*(.95 + sq*2)*u, .17*u, .34);
+      if(o.kind === 'snow' && o.mode === 'roll'){ var bk = still ? 0 : Math.sin(o.time*9)*.012; C.clayBall(c, X(gx - r*.78), Y(gy + r*.10 + bk), r*.20*u, '#f1f0ec'); C.clayBall(c, X(gx - r*.55), Y(gy + r*.04 - bk), r*.24*u, '#f7f6f2'); C.clayBall(c, X(gx - r*.98), Y(gy + r*.03), r*.13*u, '#e6e6e1'); }
+      c.translate(X(gx), Y(gy)); c.scale(1 + sq*.8, 1 - sq); c.translate(-X(gx), -Y(gy)); roll(c, X(gx), Y(gy + r*.93 + jig), r*u*(1 + gone*.35)); c.restore(); }
     o.parts.forEach(function(q){ var a = 1 - q.t/q.T; c.globalAlpha = Math.min(1, a*2); C.clayBall(c, X(q.x), Y(q.y), Math.max(.6, q.r*u), q.c); c.globalAlpha = 1; });
     if(o.mode === 'roll' && o.beat > 0 && o.p > .6){ c.strokeStyle = 'rgba(236,96,60,' + (.65*o.beat*Math.min(1, (o.p - .6)*3)).toFixed(3) + ')'; c.lineWidth = 5; C.rrect(c, ix + 1.5, iy + 1.5, iw - 3, ih - 3, 10); c.stroke(); }
     c.restore();
@@ -29460,6 +29681,7 @@ window.TALES = {
   function rnd(n){ var a = (n*2654435761) >>> 0; a ^= a >>> 15; a = Math.imul(a, 2246822519) >>> 0; a ^= a >>> 13; return (a >>> 0)/4294967296; }
   function at(stop){
     if(!env || !(stop > FREE) || !KIND[env.gameFor(stop)]) return false; if(env.gameFor(stop) === 'syrup' && env.num && !window.SyrupLogic.params(env.num(stop)).sort) return false;
+    if(env.gameFor(stop) === 'dep' && env.num && env.num(stop) >= 4) return false;
     if(env.gameFor(stop) === 'cone' && env.num && window.RoadLogic && window.RoadLogic.params(env.num(stop)).on.roll) return false;
     if(window.Rescue && Rescue.at(stop)) return false; if(stop < 200 && env.news(stop)) return false;
     return rnd(stop) < (stop <= 50 ? .34 : stop <= 100 ? .5 : stop <= 200 ? .75 : 1); }
@@ -29478,7 +29700,7 @@ window.TALES = {
       if(!game.tip && !game.news) C.newTip(game, api, 'lim_' + on.kind, on.kind === 'm' ? 'limNewM' : 'limNewT');
       var was = game.continueAfterLoss; game.continueAfterLoss = function(){ if(on && on.out){ on.out = false; on.used++; on.max += on.kind === 'm' ? 5 : 20; on.idle = 0; on.pop = 1; on.game.status = 'play'; if(C.sfx.star) C.sfx.star(1); } else if(was) was(); };
     },
-    stop:function(){ on = null; L.room = 0; }, active:function(){ return !!on; }, stars:stars, marks:marks, state:function(){ return on; }, left:function(){ return on ? left() : null; }, touch:function(){ if(on) on.go = true; },
+    stop:function(){ on = null; L.room = 0; }, active:function(){ return !!on; }, stars:stars, marks:marks, state:function(){ return on; }, left:function(){ return on ? left() : null; }, give:function(k){ if(on && k > 0){ on.max += on.kind === 'm' ? Math.ceil(k) : k; on.pop = 1; on.idle = 0; } },  touch:function(){ if(on) on.go = true; },
     update:function(dt){
       if(!on || on.out || on.game.status !== 'play') return; var S = on.game.state || {}; on.pop = Math.max(0, on.pop - dt*2.4); if(overNow(on.game)) return;
       if(on.kind === 't'){
@@ -33185,7 +33407,7 @@ window.RestoreStory = {
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 169;
+  var APP_VERSION = 170;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -33628,8 +33850,8 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
 
   var RINGS = {};
   function ringPic(col){
-    var im = C.uiImg('co_ring'); if(!im || RINGS[col]) return RINGS[col] || null; var v = document.createElement('canvas'), x = v.getContext('2d'); v.width = v.height = 300;
-    x.drawImage(im, 0, 0); x.globalCompositeOperation = 'multiply'; x.fillStyle = col; x.fillRect(0, 0, 300, 300); x.globalCompositeOperation = 'destination-in'; x.drawImage(im, 0, 0); return (RINGS[col] = v);
+    var im = C.uiImg('co_ring'); if(!im || RINGS[col]) return RINGS[col] || null; var v = document.createElement('canvas'), x = v.getContext('2d'), n = im.width; v.width = v.height = n;
+    x.drawImage(im, 0, 0); x.globalCompositeOperation = 'multiply'; x.fillStyle = col; x.fillRect(0, 0, n, n); x.globalCompositeOperation = 'destination-in'; x.drawImage(im, 0, 0); return (RINGS[col] = v);
   }
   function clayRing(c, x, y, r, col, al, turn){
     var im = ringPic(col), z = r*300/119; if(!im){ c.save(); c.globalAlpha *= al; c.strokeStyle = col; c.lineWidth = 5; c.beginPath(); c.arc(x, y, r, 0, Math.PI*2); c.stroke(); c.restore(); return; }
