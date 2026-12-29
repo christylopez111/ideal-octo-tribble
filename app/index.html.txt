@@ -2455,7 +2455,8 @@ html.calm #credits .cr-bg i{ animation:none; }
 
 .hm-bubble::after{ border:0 !important; width:20px; height:14px; margin-left:-10px !important; bottom:-11px !important; background:url(assets/ui/ui_tail.webp) center/100% 100% no-repeat; }
 .rt .nw, .pl-go .nw{ background:none !important; border:0 solid transparent !important; border-radius:0 !important; border-image:url(assets/ui/pill_coral.webp) 0 92 fill / 0 9px stretch !important; padding:3px 9px 4px !important; color:#5a2018 !important; filter:drop-shadow(0 1px 2px rgba(60,30,40,.3)); }
-.nm-row input{ background:linear-gradient(#f7f6f0,#f7f6f0) center/calc(100% - 22px) calc(100% - 22px) no-repeat !important; box-shadow:none !important; border:0 solid transparent !important; border-radius:0 !important; border-image:url(assets/ui/card_white.webp) 34 fill / 16px / 2px stretch !important; }
+.nm-row input{ -webkit-appearance:none; appearance:none; margin:0; box-sizing:border-box; height:50px; padding:0 18px !important; line-height:normal; text-indent:0; background:linear-gradient(#f7f6f0,#f7f6f0) center/calc(100% - 12px) calc(100% - 12px) no-repeat !important; box-shadow:none !important; border:0 solid transparent !important; border-radius:0 !important; border-image:url(assets/ui/card_white.webp) 34 fill / 10px / 2px stretch !important; }   
+.age-row input{ padding:0 10px !important; }
 .hm-bubble{ background:linear-gradient(#f5f1e7,#f5f1e7) center/calc(100% - 5px) calc(100% - 5px) no-repeat !important; box-shadow:none !important; border:0 solid transparent; border-image:url(assets/ui/tile_on.webp) 27 fill / 14px / 2px stretch; filter:drop-shadow(0 4px 7px rgba(40,24,30,.3)); padding:11px 16px 12px; text-wrap:balance; }
 .hm-bubble::after{ border-top-color:#ebe5d8 !important; bottom:-6px; }
 
@@ -2466,7 +2467,7 @@ html.teaching .hud, html.teaching .bar .boost:not(.teach){ filter:brightness(.66
 html.calm .boost.teach{ animation:none; box-shadow:0 0 0 5px rgba(255,181,46,.6); }
 
 
-#overlay .card.stc{ border-image-source:url(assets/ui/st_card.webp) !important; background:linear-gradient(#d9e7f6,#d9e7f6) center/calc(100% - 8px) calc(100% - 8px) no-repeat !important; }
+#overlay .card.stc{ border-image-source:url(assets/ui/st_card.webp) !important; background:linear-gradient(#d9e7f6,#d9e7f6) center/calc(100% - 14px) calc(100% - 48px) no-repeat, linear-gradient(#d9e7f6,#d9e7f6) center/calc(100% - 48px) calc(100% - 14px) no-repeat !important; }   
 .stc > h2{ color:#43376f !important; text-shadow:0 1px 0 rgba(255,255,255,.55) !important; -webkit-text-stroke:0 !important; border-image-source:url(assets/ui/st_title.webp) !important; background:linear-gradient(#cfc3f3,#cfc3f3) center/calc(100% - calc(var(--pc)*2 - 16px)) calc(100% - 4px) no-repeat !important; }
 .stc .tabs{ gap:5px; }
 .stc .tabs button, .stc .tabs button[aria-selected="true"]{ color:#4b4368; border-image:none !important; padding:10px 2px 11px; }          
@@ -3138,6 +3139,7 @@ html.night.night .pf-n small{color:var(--pp-ink2)}
 html.night.night .pf-stats .rs b small{color:var(--pp-ink2)}
 html.night.night .nm-row input{border:2px solid rgba(8,6,30,0.375);background:#473f6e;color:var(--pp-ink);box-shadow:inset 0 3px 4px rgba(8,6,30,0.18);outline:none}
 html.night.night .nm-row input::placeholder{color:rgba(240,234,252,0.42)}
+html.night.night .nm-row input{background:linear-gradient(#504978,#504978) center/calc(100% - 12px) calc(100% - 12px) no-repeat !important;border-image-source:url(assets/ui/n_card_white.webp) !important;color:#f0eafc !important}
 html.night.night .nm-row input:focus{border-color:var(--pp-rib);box-shadow:inset 0 3px 4px rgba(8,6,30,0.18), 0 0 0 3px rgba(45,41,69,0.3)}
 html.night.night .nm-dice{border:0;color:var(--pp-lav-ink);background:var(--grain), linear-gradient(#473f6e, #453d6a);box-shadow:var(--clay-in-soft), 0 3px 0 #3d365c}
 html.night.night .nm-dice:active{box-shadow:var(--clay-in-soft), 0 1px 0 #3d365c}
@@ -3406,8 +3408,8 @@ html.night.night .btn,html.night.night .boost.on{background:linear-gradient(#2f6
 html.night.night .btn.alt,html.night.night .btn.mini.buy,html.night.night #film .film-go{background:linear-gradient(#beac73,#beac73) center/calc(100% - calc(var(--pc)*2 - 16px)) calc(100% - 9px) no-repeat !important}
 html.night.night .btn.danger,html.night.night .card .btn.cont,html.night.night .pl-go{background:linear-gradient(#d37c6c,#d37c6c) center/calc(100% - calc(var(--pc)*2 - 16px)) calc(100% - 9px) no-repeat !important}
 html.night.night .rt.now small{background:linear-gradient(#cf986d,#cf986d) center/calc(100% - calc(var(--pc)*2 - 16px)) calc(100% - 7px) no-repeat !important}
-html.night.night .hm-panel,html.night.night #film .alb-card{background:linear-gradient(#3f3861,#3f3861) center/calc(100% - 8px) calc(100% - 8px) no-repeat !important;color:#f0eafc}
-html.night.night .card{background:linear-gradient(#3f3861,#3f3861) center/calc(100% - 8px) calc(100% - 8px) no-repeat !important;color:#f0eafc}
+html.night.night .hm-panel,html.night.night #film .alb-card{background:linear-gradient(#3f3861,#3f3861) center/calc(100% - 14px) calc(100% - 48px) no-repeat, linear-gradient(#3f3861,#3f3861) center/calc(100% - 48px) calc(100% - 14px) no-repeat !important;color:#f0eafc}
+html.night.night .card{background:linear-gradient(#3f3861,#3f3861) center/calc(100% - 14px) calc(100% - 48px) no-repeat, linear-gradient(#3f3861,#3f3861) center/calc(100% - 48px) calc(100% - 14px) no-repeat !important;color:#f0eafc}
 html.night.night .hm-play{background:linear-gradient(#2f6364,#2f6364) center/calc(100% - 28px) calc(100% - 28px) no-repeat !important}
 html.night.night .hm-tile{background:linear-gradient(#3f3861,#3f3861) center/calc(100% - 18px) calc(100% - 18px) no-repeat !important;color:#f0eafc}
 html.night.night .card h2{background:linear-gradient(#8876bd,#8876bd) center/calc(100% - calc(var(--pc)*2 - 16px)) calc(100% - 4px) no-repeat !important}
@@ -3427,7 +3429,7 @@ html.night.night .dr-how li::before{color:#5b3a1e;background:url(assets/ui/n_ui_
 html.night.night .hm-bubble{background:linear-gradient(#5c5488,#5c5488) center/calc(100% - 5px) calc(100% - 5px) no-repeat !important;box-shadow:none !important;border:0 solid transparent;border-image:url(assets/ui/n_tile_on.webp) 27 fill / 14px / 2px stretch;color:#f0eafc}
 html.night.night .hm-bubble::after{border-top-color:#443d68 !important}
 html.night.night.calm .boost.teach{box-shadow:0 0 0 5px rgba(204,145,37,0.6)}
-html.night.night #overlay .card.stc{border-image-source:url(assets/ui/n_st_card.webp) !important;background:linear-gradient(#343b69,#343b69) center/calc(100% - 8px) calc(100% - 8px) no-repeat !important;color:#f0eafc}
+html.night.night #overlay .card.stc{border-image-source:url(assets/ui/n_st_card.webp) !important;background:linear-gradient(#343b69,#343b69) center/calc(100% - 14px) calc(100% - 48px) no-repeat, linear-gradient(#343b69,#343b69) center/calc(100% - 48px) calc(100% - 14px) no-repeat !important;color:#f0eafc}
 html.night.night .stc > h2{color:#f0eafc !important;text-shadow:0 1px 0 rgba(10,8,34,0.33) !important;-webkit-text-stroke:0 !important;border-image-source:url(assets/ui/n_st_title.webp) !important;background:linear-gradient(#3c365d,#3c365d) center/calc(100% - calc(var(--pc)*2 - 16px)) calc(100% - 4px) no-repeat !important}
 html.night.night .stc .tabs button,html.night.night .stc .tabs button[aria-selected="true"]{color:#f0eafc;border-image:none !important}
 html.night.night .stc .tabs button:nth-child(1){background:url(assets/ui/n_st_tab1.webp) center/100% 100% no-repeat !important;color:#f0eafc}
@@ -3498,7 +3500,7 @@ html.night.night .rd-dots i{background:#3e3861;box-shadow:inset 0 1px 2px rgba(8
 html.night.night .rd-dots i.on{background:linear-gradient(#d6945a, #ef7a3c);box-shadow:inset 0 1px 1px rgba(190,180,240,0.168), 0 1px 2px rgba(96,48,8,0.3)}
 html.night.night #beat .bt-it.fr{border:6px solid #8d84bd}
 html.night.night #beat{background:linear-gradient(rgba(43,34,66,0) 20%, rgba(43,34,66,.52) 78%);outline:none}
-html.night.night #beat .bt-pl{color:#f0eafc;background:linear-gradient(#3f3861,#3f3861) center/calc(100% - 12px) calc(100% - 12px) no-repeat;border:0 solid transparent;border-image:url(assets/ui/n_ui_card.webp) 62 fill / 20px / 2px stretch;box-shadow:0 8px 16px -4px rgba(8,6,30,0.6)}
+html.night.night #beat .bt-pl{color:#f0eafc;background:linear-gradient(#3f3861,#3f3861) center/calc(100% - 10px) calc(100% - 34px) no-repeat, linear-gradient(#3f3861,#3f3861) center/calc(100% - 34px) calc(100% - 10px) no-repeat;border:0 solid transparent;border-image:url(assets/ui/n_ui_card.webp) 62 fill / 20px / 2px stretch;box-shadow:0 8px 16px -4px rgba(8,6,30,0.6)}
 html.night.night #beat .bt-pl b{color:#e8a387}
 html.night.night #beat .bt-go{background:url(assets/ui/n_si_chev.webp) center/contain no-repeat;color:#f0eafc}
 html.night.night .boost .cost .starp{background:url(assets/ui/icon_star.webp) center/contain no-repeat}
@@ -5592,6 +5594,7 @@ window.Core = (function(){
       twEvap:'The evaporator', twEvapTxt:'Sap goes into the evaporator: four layers boil down to one layer of syrup. Then drag the syrup to a jug.',
       twSort:'Sort the shelf', twSortTxt:'No customers this time: sort the shelf! One kind of syrup in each bottle. A finished bottle is sealed.', sySorted:'Sorted!',
       twFrost:'Frosty bottles', twFrostTxt:'Frosty layers! You see which syrup it is once it reaches the top.',
+      twVat:'The big shelf', twVatTxt:'The big shelf! The vat takes any syrup, twelve layers deep. Empty it before the end.',
       freeSub:'Free play', freeAgain:'Another one', m_serve:'Serve {n} sugar shack customers', m_taffy:'Finish {n} sugar shack levels', mTaffy1:'Finish a sugar shack level', stBestStreak:'Best streak',
       gameRun:'BMX dash', wonRun:'Made it!', runFinish:'Finish', runToGo:'to go',
       introRun:'Ride your BMX down the street! Swipe left or right to change lanes, up to jump the barriers with a trick, and down to skid under the signs. Grab the coins and reach the finish line. Every bump costs a heart.',
@@ -5782,6 +5785,7 @@ window.Core = (function(){
       twEvap:'L’évaporateur', twEvapTxt:'L’eau d’érable va dans l’évaporateur : quatre couches donnent une couche de sirop. Glisse ensuite le sirop vers une cruche.',
       twSort:'Range l’étagère', twSortTxt:'Pas de clients cette fois : range l’étagère! Une seule sorte de sirop par bouteille. Une bouteille terminée est scellée.', sySorted:'Rangé!',
       twFrost:'Bouteilles givrées', twFrostTxt:'Des couches givrées! Tu vois quel sirop c’est quand il arrive en haut.',
+      twVat:'La grande tablette', twVatTxt:'La grande tablette! La cuve prend tous les sirops, jusqu’à douze couches. Vide-la avant la fin.',
       freeSub:'Partie libre', freeAgain:'Une autre', m_serve:'Sers {n} clients à la cabane à sucre', m_taffy:'Termine {n} niveaux de la cabane à sucre', mTaffy1:'Termine un niveau de la cabane à sucre', stBestStreak:'Meilleure série',
       gameRun:'Course en BMX', wonRun:'Arrivé!', runFinish:'Arrivée', runToGo:'à parcourir',
       introRun:'Fonce en BMX dans la rue! Glisse à gauche ou à droite pour changer de voie, vers le haut pour sauter les barrières avec une figure et vers le bas pour déraper sous les panneaux. Ramasse les pièces et rends-toi à l’arrivée. Chaque choc coûte un cœur.',
@@ -10461,11 +10465,13 @@ window.SignLogic = (function(){
   }
 
 
+
+  var START = {96:4};
   function generate(n){
     if(n < TF[0][1]) return build(n, 0);
     var best = null, bestV = -1, s;
     for(s = 0; s < 7; s++){
-      var L = build(n, s), v = 0;
+      var L = build(n, (s + (START[n] || 0)) % 7), v = 0;
       if(L.check.carefulCrashes === 0) v += 8; if(L.check.idle < L.goal.pass) v += 4; if(L.check.slow >= L.goal.pass && L.check.slowCrashes < 3) v += 4; if(L.check.careful >= L.goal.three) v += 2;
       if(v > bestV){ bestV = v; best = L; } if(v >= 18) break;
     }
@@ -11322,7 +11328,7 @@ window.SignLogic = (function(){
 
 
 
-window.NEWS_AT = [7,8,9,13,16,18,20,23,24,25,29,32,33,34,38,39,41,44,45,49,50,51,52,55,56,60,61,63,65,66,68,71,72,74,77,78,79,80,82,84,87,89,90,91,93,94,96,97,99,102,103,105,106,108,109,113,115,116,119,120,121,122,124,125,130,132,134,136,138,140,141,142,145,146,149,151,152,155,156,158,161,163,164,165,167,169,170,171,174,177,181,184,188,190,192,195,200,201,212,214,218,220,223,226,232,233,236,239,244,249,258,265,268,274,276,279,282,288,291,299,308,315,321,323,331,341,348,355,359,362,366,370,373,379,383,388,392,397,403,407,409,412,414,416,421,428,432,434,437,441,446,449,456,460,466,486,493,497,501,517,526,534,539,546,551,558,562,564,570,574,584,588,599,605,610,615,623,629,633,637,649,668,672,681,689,698,703,709,717,721,731,739,754,758,767,771,798,803,818,823,826,829,833,836,839,847,859,889,894,898,902,913,917,923,935,951,983,987];
+window.NEWS_AT = [7,8,9,13,16,18,20,23,24,25,29,32,33,34,38,39,41,44,45,49,50,51,52,55,56,60,61,63,65,66,68,71,72,74,77,78,79,80,82,84,87,89,90,91,93,94,96,97,99,102,103,104,105,106,108,109,113,115,116,119,120,121,122,124,125,130,132,134,136,138,140,141,142,145,146,149,151,152,155,156,158,161,163,164,165,167,169,170,171,174,177,181,184,188,190,192,195,200,201,212,214,218,220,223,226,232,233,236,243,244,249,258,265,268,274,276,279,282,288,291,299,308,315,321,323,331,341,348,355,359,362,366,370,373,379,383,388,392,397,403,407,409,412,414,416,421,428,432,434,440,441,446,449,456,460,466,486,493,497,501,517,526,534,539,546,551,558,562,564,570,574,584,588,599,605,610,615,623,629,633,637,649,668,672,681,689,698,703,709,717,721,731,739,754,758,767,771,798,803,818,823,826,829,833,836,839,847,859,889,894,898,902,913,917,923,935,951,983,987];
 </script>
 <script>
 
@@ -12082,7 +12088,11 @@ window.SyrupLogic = (function(){
 
 
 
-  var T_SMALL = 1, T_TALL = 2, T_FUN = 3, T_WAX = 4, T_BAR = 5, T_CUP = 6, CAPS = [CAP, 3, 5, CAP, CAP, 3, 1];
+  var T_SMALL = 1, T_TALL = 2, T_FUN = 3, T_WAX = 4, T_BAR = 5, T_CUP = 6, T_VAT = 7, VAT_CAP = 12, CAPS = [CAP, 3, 5, CAP, CAP, 3, 1, VAT_CAP];
+
+
+  function isVat(s, i){ return !!s.t && s.t[i] === T_VAT; }
+  function bigOf(n){ return n >= 15 && n % 5 === 0 && isSort(n) ? (n >= 30 ? 2 : 1) : 0; }
 
 
   var TW = [['fun', 6], ['small', 8], ['tall', 12], ['wax', 15], ['barrel', 18], ['bow', 30], ['tag', 60], ['cup', 99]], TW_FROM = 6;
@@ -12105,6 +12115,8 @@ window.SyrupLogic = (function(){
 
 
   function sortParams(n){
+    var big = bigOf(n);
+    if(big) return {n:n, sort:true, cap:CAP, kinds:big > 1 ? 9 : 8, dup:2, spare:2, big:big, hard:true, hidden:n < 45 ? 0 : Math.min(8, Math.floor((n - 35)/10)), grades:0, orders:0, visible:0, boils:0, mixed:false, tw:{}};
     var K = Math.min(12, 3 + Math.floor(n/3));
     return {n:n, sort:true, cap:CAP, kinds:K, spare:2, hard:n >= 5 && n % 5 === 0,
             hidden:n < 9 ? 0 : Math.min(K*2, Math.floor((n - 6)*0.7)), grades:0, orders:0, visible:0, boils:0, mixed:false, tw:twists(n)};
@@ -12163,7 +12175,7 @@ window.SyrupLogic = (function(){
   function bottomRun(arr){ if(!arr.length || (arr[0] & HID)) return null; var r = 0; while(r < arr.length && arr[r] === arr[0]) r++; return [arr[0], r]; }
   function isBar(s, i){ return !!s.t && s.t[i] === T_BAR; }
   function done(s){
-    if(s.sort) return s.b.every(function(x, i){ return !x.length || (uniformFull(x) && !(x[0] & HID) && rightPlace(s, i)); });
+    if(s.sort) return s.b.every(function(x, i){ return !x.length || (!isVat(s, i) && uniformFull(x) && !(x[0] & HID) && rightPlace(s, i)); });
     for(var i = 0; i < s.at.length; i++) if(s.at[i] >= 0) return false;
     return s.next >= s.q.length;
   }
@@ -12193,7 +12205,7 @@ window.SyrupLogic = (function(){
     if(s.t && s.w === ti) return 0;
     if(dst.length >= cap) return 0;
     if(s.tag && s.tag.i === ti && k !== s.tag.k) return 0;
-    if(dst.length){ var t = dst[dst.length - 1]; if(t !== k && !(s.t && (s.t[ti] === T_FUN || s.t[ti] === T_BAR))) return 0; }
+    if(dst.length){ var t = dst[dst.length - 1]; if(t !== k && !(s.t && (s.t[ti] === T_FUN || s.t[ti] === T_BAR || s.t[ti] === T_VAT))) return 0; }
     else if(from !== 'p' && s.b[+from.slice(1)].length === r && (!s.t || s.t[+from.slice(1)] === s.t[ti]) && !(s.bow && (s.bow.i === ti || s.bow.i === +from.slice(1))) && !(s.tag && (s.tag.i === ti || s.tag.i === +from.slice(1)))) return 0;
     return Math.min(r, cap - dst.length);
   }
@@ -12278,19 +12290,21 @@ window.SyrupLogic = (function(){
   function sortScore(s, m){
     var a = s.b[+m[0].slice(1)], d = s.b[+m[1].slice(1)], run = m[2], sc = 0;
     var fi = +m[0].slice(1), ti = +m[1].slice(1), k = source(s, m[0])[0];
-    if(isBar(s, ti) || (s.t && s.t[ti] === T_CUP)) sc = 3;
+    if(isVat(s, ti)) sc = 9 - d.length*0.5 + (a.length > run && kindOf(a[a.length - run - 1]) === kindOf(a[0]) ? 6 : 0);
+    else if(isBar(s, ti) || (s.t && s.t[ti] === T_CUP)) sc = 3;
     else if(d.length && d[d.length - 1] !== k) sc = 3;
     else if(d.length){ sc = 50 + run*5; if(d.length + run === CAP) sc += 40; } else sc = 5;
     if(a.length === run) sc += 20;
+    if(isVat(s, fi) && !isVat(s, ti) && d.length) sc += 18;
     if(a.length > run && !isBar(s, fi) && (a[a.length - run - 1] & HID)) sc += 15;
     if(s.bow){ if(ti === s.bow.i) sc += k === s.bow.k ? 60 : -14; else if(k === s.bow.k && d.length + run === CAP) sc -= 40; }
     return sc;
   }
   function solveSort(s0, rng, maxNodes){
-    var seen = {}, nodes = 0, path = [];
+    var seen = {}, nodes = 0, path = [], deep = s0.t && s0.t.indexOf(T_VAT) >= 0 ? 340 : 900;
     function dfs(s){
       if(done(s)) return true;
-      if(++nodes > maxNodes) return false;
+      if(++nodes > maxNodes || path.length > deep) return false;
       var mv = moves(s).map(function(m){ return {m:m, sc:sortScore(s, m) + rng()*6}; }).sort(function(x, y){ return y.sc - x.sc; });
       for(var i = 0; i < mv.length; i++){
         var t = clone(s); apply(t, mv[i].m[0], mv[i].m[1]);
@@ -12305,7 +12319,35 @@ window.SyrupLogic = (function(){
     seen[key(s0)] = 1;
     return dfs(clone(s0)) ? path : null;
   }
+
+
+  function bigCost(s){
+    var c = 0, i, j;
+    for(i = 0; i < s.b.length; i++){ var x = s.b[i]; if(!x.length) continue;
+      if(isVat(s, i)){ c += x.length*1.15; continue; }
+      var r = 1; for(j = 1; j < x.length; j++) if(kindOf(x[j]) !== kindOf(x[j - 1])) r++;
+      c += r - 1; if(r === 1 && x.length < CAP) c += 0.35;
+      for(j = 0; j < x.length; j++) if(x[j] & HID) c += 0.5; }
+    return c;
+  }
+  function solveBig(s0, rng, W, maxD){
+    if(done(s0)) return [];
+    var cur = [{s:clone(s0), p:null, m:null}], seen = {}, d, i, j, q; seen[key(s0)] = 1;
+    for(d = 0; d < (maxD || 180); d++){
+      var nxt = [];
+      for(i = 0; i < cur.length; i++){ var c = cur[i], mv = moves(c.s);
+        for(j = 0; j < mv.length; j++){ var t = clone(c.s); apply(t, mv[j][0], mv[j][1]); var k = key(t); if(seen[k]) continue; seen[k] = 1;
+          var node = {s:t, p:c, m:[mv[j][0], mv[j][1]], f:0};
+          if(done(t)){ var path = []; for(q = node; q.m; q = q.p) path.unshift(q.m); return path; }
+          node.f = bigCost(t) + rng()*0.2; nxt.push(node); } }
+      if(!nxt.length) return null;
+      nxt.sort(function(a, b){ return a.f - b.f; }); cur = nxt.slice(0, W);
+    }
+    return null;
+  }
+  function hasVat(s){ return !!s.t && s.t.indexOf(T_VAT) >= 0; }
   function solve(s, rng, restarts){
+    if(s.sort && hasVat(s)) return solveBig(s, rng, 3) || solveBig(s, rng, 10);
     if(s.sort) return solveSort(s, rng, 4000 + (restarts || 40)*150);
     var best = null, r;
     for(r = 0; r < (restarts || 40); r++){
@@ -12376,7 +12418,7 @@ window.SyrupLogic = (function(){
     if(P.kinds > 4){
       kinds = FLAVOURS.slice().sort(function(){ return rng() - 0.5; }).slice(0, P.kinds);
     }
-    kinds.forEach(function(k){ for(var j = 0; j < CAP; j++) bag.push(k); });
+    kinds.forEach(function(k){ for(var j = 0; j < CAP*(P.dup || 1); j++) bag.push(k); });
     for(i = bag.length - 1; i > 0; i--){ var r = Math.floor(rng()*(i + 1)), t = bag[i]; bag[i] = bag[r]; bag[r] = t; }
     var b = [];
     for(i = 0; i < bag.length; i += CAP) b.push(bag.slice(i, i + CAP));
@@ -12385,6 +12427,7 @@ window.SyrupLogic = (function(){
     b.forEach(function(x, bi){ for(var li = 0; li < x.length - 1; li++) spots.push([bi, li]); });
     for(i = 0; i < P.hidden && spots.length; i++){ var sp = spots.splice(Math.floor(rng()*spots.length), 1)[0]; b[sp[0]][sp[1]] |= HID; }
     var st = {b:b, q:[], at:[], f:[], next:0, pan:null, sort:true};
+    if(P.big){ b.push([]); st.t = b.map(function(){ return 0; }); st.t[b.length - 1] = T_VAT; st.w = -1; return st; }
     dress(st, P, rng);
     return st;
   }
@@ -12399,6 +12442,15 @@ window.SyrupLogic = (function(){
   }
   function generate(n, seed){
     var P = params(n), rng = mulberry32((seed != null ? seed : n*2654435761) + 131), s = null, ref = null, tries;
+    if(P.big){
+      for(tries = 0; tries < 12 && !s; tries++){
+        var d3 = dealSort(P, rng); if(sortTooEasy(d3) && tries < 9) continue;
+        var sol3 = solveBig(d3, rng, 3) || solveBig(d3, rng, 10);
+        if(sol3){ s = d3; ref = Math.round(sol3.length*1.15) + 4; }
+      }
+      if(!s){ P.spare++; s = dealSort(P, rng); ref = P.kinds*7 + 12; }
+      return {P:P, state:s, cap:CAP, ref:ref};
+    }
     if(P.sort){
       for(tries = 0; tries < 30 && !s; tries++){
         var d2 = dealSort(P, rng);
@@ -12423,7 +12475,7 @@ window.SyrupLogic = (function(){
     return {P:P, state:s, cap:CAP, ref:ref};
   }
 
-  return {CAPS:CAPS, capOf:capOf, source:source, twists:twists, TW:TW, T_BAR:T_BAR, T_CUP:T_CUP, rightPlace:rightPlace, CAP:CAP, SAP:SAP, HID:HID, params:params, generate:generate, isSort:isSort, key:key, clone:clone, amount:amount, apply:apply,
+  return {T_VAT:T_VAT, VAT_CAP:VAT_CAP, bigOf:bigOf, isVat:isVat, hasVat:hasVat, solveBig:solveBig, bigCost:bigCost, CAPS:CAPS, capOf:capOf, source:source, twists:twists, TW:TW, T_BAR:T_BAR, T_CUP:T_CUP, rightPlace:rightPlace, CAP:CAP, SAP:SAP, HID:HID, params:params, generate:generate, isSort:isSort, key:key, clone:clone, amount:amount, apply:apply,
           moves:moves, done:done, solve:solve, topRun:topRun, kindOf:kindOf, uniformFull:uniformFull, mulberry32:mulberry32};
 })();
 </script>
@@ -24078,15 +24130,18 @@ window.SyrupLogic = (function(){
 
              barrel:{img:'sy_barrel', w:548, h:572, body:[0.5931, 0.1731, 0.8339, 0.6906], mouth:[0.53, 0.02], tap:[0.115, 0.715], cap:3, sc:0.62, cork:null, mask:'sy_barrel_g'},
 
-             cup:{img:'sy_cup', w:288, h:230, body:[0.07, 0.36, 0.735, 0.90], mouth:[0.40, 0.08], cap:1, sc:0.40, cork:null}};
-  var TYPES = ['bottle', 'small', 'tall', 'funnel', 'bottle', 'barrel', 'cup'], WAXCAP = {w:0.222, h:0.361};
+             cup:{img:'sy_cup', w:288, h:230, body:[0.07, 0.36, 0.735, 0.90], mouth:[0.40, 0.08], cap:1, sc:0.40, cork:null},
+
+             vat:{img:'sy_vat', w:413, h:1100, body:[0.045, 0.165, 0.955, 0.962], mouth:[0.5, 0.035], cap:12, sc:2.15, cork:null}};
+  var TYPES = ['bottle', 'small', 'tall', 'funnel', 'bottle', 'barrel', 'cup', 'vat'], WAXCAP = {w:0.222, h:0.361};
 
 
 
 
   var SHOPS = {shack:{img:'sy_bg', counter:0.745}, old:{img:'sy_bg_old', counter:0.878}, market:{img:'sy_bg_market', counter:0.878},
                cafe:{img:'sy_bg_cafe', counter:0.755}, downtown:{img:'sy_bg_downtown', counter:0.755}, xmas:{img:'sy_bg_xmas', counter:0.755},
-               bush:{img:'sy_bg_bush', counter:0.718}, cabin:{img:'sy_bg_cabin', counter:0.745}, hall:{img:'sy_bg_hall', counter:0.778}, porch:{img:'sy_bg_porch', counter:0.80}};
+               bush:{img:'sy_bg_bush', counter:0.718}, cabin:{img:'sy_bg_cabin', counter:0.745}, hall:{img:'sy_bg_hall', counter:0.778}, porch:{img:'sy_bg_porch', counter:0.80},
+               store:{img:'sy_bg_store', counter:0.755}};
 
 
 
@@ -24113,7 +24168,7 @@ window.SyrupLogic = (function(){
   }
   var PEOPLE = ['nb_gran', 'nb_teen', 'nb_dad', 'nb_rain', 'nb_cap', 'nb_kid', 'nb_nurse', 'nb_student', 'nb_rink', 'nb_owner', 'nb_baker',
                 'nb_cyclist', 'nb_grandpa', 'nb_lady', 'nb_boy', 'nb_musician', 'nb_berries', 'nb_chef', 'nb_scarf', 'nb_painter', 'nb_mail', 'nb_dog', 'nb_plaid'];
-  var PRE = ['sy_bg', 'sy_bottle', 'sy_small', 'sy_tall', 'sy_funnel', 'sy_barrel', 'sy_barrel_g', 'sy_bow', 'sy_tag', 'sy_cup', 'sy_waxcap', 'sy_goldcap', 'sy_jug', 'sy_jug_body', 'sy_jug_handle', 'sy_shelf', 'sy_evap', 'sy_frost', 'sy_snowtray', 'sy_tire', 'sy_roll', 'sy_stick0', 'sy_logs', 'sy_bucket',
+  var PRE = ['sy_bg', 'sy_vat', 'sy_bottle', 'sy_small', 'sy_tall', 'sy_funnel', 'sy_barrel', 'sy_barrel_g', 'sy_bow', 'sy_tag', 'sy_cup', 'sy_waxcap', 'sy_goldcap', 'sy_jug', 'sy_jug_body', 'sy_jug_handle', 'sy_shelf', 'sy_evap', 'sy_frost', 'sy_snowtray', 'sy_tire', 'sy_roll', 'sy_stick0', 'sy_logs', 'sy_bucket',
              'sy_sun', 'sy_leaf', 'sy_tree', 'sy_moon', 'sy_drop'].concat(PEOPLE, C.nbSad(PEOPLE));
   function img(n){ return C.uiImg(n); }
   function preload(){ PRE.forEach(img); }
@@ -24257,7 +24312,7 @@ window.SyrupLogic = (function(){
              parts:[], floats:[], shake:{}, bounce:{}, leave:[], enter:{}, boil:0, cust:{}, drag:null, snap:null, tut:api.firstTime ? 1 : 0, hintMove:null, hintT:0};
     var SPARE_MAX = 2;
     var G = null, inst = {status:'play', result:null, lose:null, tip:null, boosters:['undo', 'hint'].concat(C.pw.open(n, {spare:3})), subtitle:null, showHud:true, clayLight:true,
-                          twist:level.state.sort ? (level.P.hidden ? 'frost' : 'sort') : level.state.pan && (n <= 12 || !(C.save.seenTwist || {}).evap) ? 'evap' :  (level.P.hidden && n <= 22) ? 'frost' : null};
+                          twist:level.P.big ? 'vat' : level.state.sort ? (level.P.hidden ? 'frost' : 'sort') : level.state.pan && (n <= 12 || !(C.save.seenTwist || {}).evap) ? 'evap' :  (level.P.hidden && n <= 22) ? 'frost' : null};
     var SORT = !!level.state.sort, capped = {}, capHit = {}, PATIENT = !level.P.sort && n >= 4 && !C.save.relax, WAITS = {};
     if(S.s.t) S.s.t = S.s.t.slice();
     var said = PATIENT && C.newTip(inst, api, 'sy_wait', 'newSyWait'); if(!said) said = inst.boosters.indexOf('spare') >= 0 && C.newTip(inst, api, 'pw_spare', 'newPwSpare');
@@ -24311,7 +24366,7 @@ window.SyrupLogic = (function(){
     inst.dbg = function(){ return S; };
     function vt(id, st){ var t = (st || S.s).t; return TYPES[t ? t[+id.slice(1)] || 0 : 0]; }
     function sealed(id, st){ st = st || S.s; return !!st.t && st.w === +id.slice(1); }
-    function loose(ty){ return ty !== 'funnel' && ty !== 'barrel' && ty !== 'cup'; }
+    function loose(ty){ return ty !== 'funnel' && ty !== 'barrel' && ty !== 'cup' && ty !== 'vat'; }
     function waxCap(c, box, pic, dy, sq, al){
       var wc = img(pic || 'sy_waxcap'); if(!wc) return;
       var h = box.h*WAXCAP.h, w = box.h*WAXCAP.w, x = box.x + box.w*(CORK0[0] + CORK0[2])/2 - w/2, y = box.y - box.h*0.012 + (dy || 0);
@@ -24347,7 +24402,7 @@ window.SyrupLogic = (function(){
       var W = G.W, H = G.H, nb = S.s.b.length;
       G.top = Math.min(104, H*0.13); G.bot = 100; G.top += C.cutTop || 0;
 
-      S.shop = shopFor(); img(S.shop.img);
+      S.shop = level.P.big ? SHOPS.store : shopFor(); img(S.shop.img);
       if(C.setAmbience) C.setAmbience(/^sy_bg(_bush|_cabin|_porch)?$/.test(S.shop.img) ? 'amb_shack' : S.shop.img === 'sy_bg_xmas' ? 'amb_street' : 'amb_shop');
       G.bs = Math.max(W/1080, H/1920); G.bx = (W - 1080*G.bs)/2; G.by = Math.min(0, (H - 1920*G.bs)/2);
 
@@ -24381,6 +24436,26 @@ window.SyrupLogic = (function(){
       }
       G.shelves = [];
       for(r = 0; r < G.rows; r++) G.shelves.push(zone0 + (r + 1)*rowH - rowH*0.1);
+
+      var VI = SORT && S.s.t ? S.s.t.indexOf(SL.T_VAT) : -1; G.rowIdx = null;
+      if(VI >= 0){
+        var ids = []; for(i = 0; i < nb; i++) if(i !== VI) ids.push(i);
+        var nbot = ids.length, perT = Math.ceil((nbot + 2)/4), nTop = Math.min(nbot, perT*2), nB = Math.max(1, Math.ceil((nbot - nTop)/2)), vk = VES.vat.sc*VES.vat.w/VES.vat.h, rowsI = [[], [], [], []];
+        G.rows = 4; G.per = perT; zone0 = Math.max(46 + (C.cutTop || 0), G.top - 46); rowH = (G.counter + 15 - zone0)/(4 - 0.1); G.ch = 0;
+        G.bh = Math.min(rowH*0.8, 156, ((W - 24)/perT - 6)/0.48, (W - 34 - 4*(nB - 1))/(vk + 0.48*nB)); G.bw = G.bh*VES.bottle.w/VES.bottle.h;
+        var vw = G.bh*vk;
+        for(i = 0; i < nbot; i++) rowsI[i < perT ? 0 : i < nTop ? 1 : i < nTop + nB ? 2 : 3].push(ids[i]);
+        G.pos = []; G.rowIdx = rowsI;
+
+        var gT = Math.min(G.bw*0.5, (W - 24 - perT*G.bw)/Math.max(1, perT - 1)), gB = Math.min(G.bw*0.5, (W - 34 - vw - nB*G.bw)/Math.max(1, nB - 1));
+        var BW = Math.max(perT*G.bw + (perT - 1)*gT, vw + 10 + nB*G.bw + (nB - 1)*gB), L0 = (W - BW)/2;
+        rowsI.forEach(function(row, r2){
+          var xa = r2 < 2 ? L0 : L0 + vw + 10, xb = L0 + BW, n2 = row.length, gp = Math.min(r2 < 2 ? gT : gB, (xb - xa - n2*G.bw)/Math.max(1, n2 - 1)), rw = n2*G.bw + (n2 - 1)*gp, base = zone0 + (r2 + 1)*rowH - rowH*0.1;
+          row.forEach(function(bi, col){ G.pos[bi] = {x:(xa + xb - rw)/2 + col*(G.bw + gp) + G.bw/2, y:base}; });
+        });
+        G.pos[VI] = {x:L0 + vw/2, y:zone0 + 4*rowH - rowH*0.1};
+        G.shelves = []; for(r = 0; r < 4; r++) G.shelves.push(zone0 + (r + 1)*rowH - rowH*0.1);
+      }
     }
     function vesselBox(id){
       if(id === 'p') return G.pan ? {x:G.pan.x - G.pw/2, y:G.pan.y - G.ph, w:G.pw, h:G.ph} : null;
@@ -24532,7 +24607,7 @@ window.SyrupLogic = (function(){
       bag.forEach(function(k){ if(counts[k] == null){ counts[k] = 0; order.push(k); } counts[k]++; });
       function deal(swaps){
         var st = SL.clone(s0), left = {}, k, q, z; loose.forEach(function(l){ st.b[l.i] = []; }); order.forEach(function(k){ left[k] = counts[k]; });
-        var homes = loose.filter(function(l){ return l.ty !== SL.T_CUP; }).sort(function(a, b){ return (a.cap >= SL.CAP ? 0 : 1) - (b.cap >= SL.CAP ? 0 : 1) || Math.random() - .5; }), ks = order.slice().sort(function(){ return Math.random() - .5; });
+        var homes = loose.filter(function(l){ return l.ty !== SL.T_CUP && l.ty !== SL.T_VAT; }).sort(function(a, b){ return (a.cap >= SL.CAP ? 0 : 1) - (b.cap >= SL.CAP ? 0 : 1) || Math.random() - .5; }), ks = order.slice().sort(function(){ return Math.random() - .5; });
         if(st.bow){ var hb = homes.filter(function(l){ return l.i === st.bow.i; })[0]; if(hb && ks.indexOf(st.bow.k) >= 0){ homes.splice(homes.indexOf(hb), 1); homes.unshift(hb); ks.splice(ks.indexOf(st.bow.k), 1); ks.unshift(st.bow.k); } }
         ks.forEach(function(k, z){ var h = homes[z]; if(!h) return; while(left[k] > 0 && st.b[h.i].length < Math.min(h.cap, SL.CAP)){ st.b[h.i].push(k); left[k]--; } });
         ks.forEach(function(k){ for(q = 0; q < homes.length && left[k] > 0; q++) while(left[k] > 0 && st.b[homes[q].i].length < homes[q].cap){ st.b[homes[q].i].push(k); left[k]--; } });
@@ -24608,7 +24683,7 @@ window.SyrupLogic = (function(){
       var sh = img('sy_shelf');
       G.shelves.forEach(function(y, r){
         if(SORT && r === G.rows - 1) return;
-        var inRow = Math.min(G.per, S.s.b.length - r*G.per), xs = G.pos.slice(r*G.per, r*G.per + inRow).map(function(p){ return p.x; });
+        var inRow = Math.min(G.per, S.s.b.length - r*G.per), xs = G.rowIdx ? G.rowIdx[r].map(function(bi){ return G.pos[bi].x; }) : G.pos.slice(r*G.per, r*G.per + inRow).map(function(p){ return p.x; }); if(!xs.length) return;
         var x0 = Math.min.apply(null, xs) - G.bw*0.9, x1 = Math.max.apply(null, xs) + G.bw*0.9, w = x1 - x0;
         if(sh){ var hh = w*170/640, kS = c.getTransform ? Math.abs(c.getTransform().a) || 1 : 1;
           c.save(); c.shadowColor = 'rgba(46,26,10,.46)'; c.shadowBlur = Math.max(8, hh*0.34)*kS; c.shadowOffsetY = Math.max(4, hh*0.2)*kS; c.shadowOffsetX = 0;
@@ -24717,8 +24792,9 @@ window.SyrupLogic = (function(){
         drawVessel(c, 'jug', L.q, null, bx, 0, Math.max(0, 1 - L.t*1.6), L.q);
       });
 
+      var VATP = !!(a && a.from !== 'p' && a.from[0] === 'b' && a.to[0] === 'b' && vt(a.from, a.before) === 'vat');
       for(i = 0; i < st.b.length; i++){
-        var id = 'b' + i; if(a && a.from === id) continue;
+        var id = 'b' + i; if(a && a.from === id) continue; if(VATP && a.to === id) continue;
         if(S.drag && S.drag.moved && S.drag.id === id) continue;
         if(S.snap && S.snap.id === id) continue;
         var b = vesselBox(id), s2 = S.shake[id] || 0, b2 = S.bounce[id] || 0;
@@ -24761,6 +24837,7 @@ window.SyrupLogic = (function(){
         drawVessel(c, vt(S.drag.id, st), st.b[+S.drag.id.slice(1)], null, {x:dcx - db.w/2, y:dcy - db.h/2, w:db.w, h:db.h}, drot, null, null, false, 0, sloshOf(S.drag.id, leanOf(drot, vt(S.drag.id, st), db)));
       }
       if(a && a.from !== 'p' && vt(a.from, a.before) === 'barrel')drawBarrelPour(c, a, u);
+      else if(VATP) drawVatPour(c, a, u);
       else if(a && a.from !== 'p') drawPouring(c, a, u);
       else if(a && a.from === 'p' && a.start){
         var pm0 = mouthXY(a.to), pr0 = panR()*1.16, pe = C.easeInOut(C.clamp(u/0.3, 0, 1)), pbx = a.start.x + (pm0.x - pr0*0.9 - a.start.x)*pe, pby = a.start.y + (pm0.y - pr0*1.7 - a.start.y)*pe, pk = 1 - C.clamp((u - 0.36)/0.46, 0, 1);
@@ -24807,6 +24884,26 @@ window.SyrupLogic = (function(){
       c.restore();
     }
 
+
+    function drawVatPour(c, a, u){
+      var home = vesselBox(a.from), tb = vesselBox(a.to), ty = vt(a.to, a.before), v = VES.vat, lean = 0.36;
+      var g = C.easeInOut(C.clamp(u/0.3, 0, 1)), bk = C.easeInOut(C.clamp((u - 0.8)/0.2, 0, 1)), go = bk > 0 ? 1 - bk : g, rot = lean*go;
+      var px = home.x + home.w/2, py = home.y + home.h, mlx = home.w*0.40, mly = -home.h/2 + home.h*v.mouth[1];
+      function lipAt(q){ var cx = px + Math.sin(q)*home.h/2, cy = py - Math.cos(q)*home.h/2; return {cx:cx, cy:cy, x:cx + mlx*Math.cos(q) - mly*Math.sin(q), y:cy + mlx*Math.sin(q) + mly*Math.cos(q)}; }
+      var now = lipAt(rot), full = lipAt(lean);
+      var layers = a.before.b[+a.from.slice(1)].slice(), take = u <= 0.35 ? 0 : Math.min(1, (u - 0.35)/0.4)*a.n, prt = null;
+      while(take >= 1 && layers.length){ layers.pop(); take -= 1; }
+      if(take > 0.02 && layers.length){ var top = layers.pop(); prt = {k:top & 15, u:1 - take}; }
+      var tv = VES[ty] || VES.bottle, mdx = (tv.mouth[0] - 0.5)*tb.w, mdy = tv.mouth[1]*tb.h;
+      var sx = full.x + G.bw*0.16 - mdx - tb.w/2, sy = full.y + Math.max(24, G.bh*0.28) - mdy, box = {x:tb.x + (sx - tb.x)*go, y:tb.y + (sy - tb.y)*go, w:tb.w, h:tb.h};
+      var tl = a.before.b[+a.to.slice(1)].slice(), add = u <= 0.35 ? 0 : Math.min(1, (u - 0.35)/0.4)*a.n, tprt = null;
+      while(add >= 1){ tl.push(a.k); add -= 1; } if(add > 0.02) tprt = {k:a.k, u:add};
+      var open = u >= 0.12 && u < 0.96 && loose(ty);
+      if(open) drawShelfCork(c, tb, u, ty);
+      drawVessel(c, 'vat', layers, prt, {x:now.cx - home.w/2, y:now.cy - home.h/2, w:home.w, h:home.h}, rot, null, null, false, 0, sloshOf(a.from, leanOf(rot, 'vat', home)));
+      drawVessel(c, ty, tl, tprt, box, 0, null, null, open, 0, sloshOf(a.to, 0, tprt && !C.save.calm ? Math.sin(S.time*24)*0.05 : 0));
+      if(u > 0.32 && u < 0.9){ if(u <= 0.8) a.lip = {x:now.x, y:now.y}; drawStream(c, u <= 0.8 ? now : (a.lip || now), a, u, {x:box.x + tb.w/2 + mdx, y:box.y + mdy}, {x:0.3, y:1}, Math.max(7, G.bw*0.2)); }
+    }
     function drawBarrelPour(c, a, u){
       var home = vesselBox(a.from), m = mouthXY(a.to), T = VES.barrel.tap, right = m.x > G.W*0.56, tx = right ? 1 - T[0] : T[0];
       var up = {x:m.x - home.w*tx, y:m.y - home.h*T[1] - Math.max(16, G.bh*0.16)}, s0 = a.start ? {x:a.start.x - home.w/2, y:a.start.y - home.h/2} : home;
@@ -25082,7 +25179,7 @@ window.SyrupLogic = (function(){
       var d = S.drag; if(!d) return;
       if(kind === 'move'){
         d.x = px; d.y = py;
-        if(!d.moved && Math.hypot(px - d.sx, py - d.sy) > 12 && d.id && (d.id[0] === 'b' || d.id === 'p') && canSource(d.id) && !S.anim){
+        if(!d.moved && Math.hypot(px - d.sx, py - d.sy) > 12 && d.id && (d.id[0] === 'b' || d.id === 'p') && !(d.id[0] === 'b' && vt(d.id) === 'vat') && canSource(d.id) && !S.anim){
           var hb = vesselBox(d.id), hp = d.id === 'p' ? panHome() : {x:hb.x + hb.w/2, y:hb.y + hb.h/2};
           d.moved = true; d.ox = hp.x - d.sx; d.oy = hp.y - d.sy; if(d.id === 'p'){ d.oy = Math.min(d.oy, -panR()*1.5); S.psnap = null; }
           S.sel = d.id; S.hintMove = null; sound('clay_pick', .55, 1.1, C.sfx.liftTone); C.haptic(6);
@@ -25142,6 +25239,7 @@ window.SyrupLogic = (function(){
       var v = function(q){ var b = vesselBox(q); return b ? {x:b.x + b.w/2, y:b.y + b.h/2, r:Math.max(b.w, b.h)*.56} : null; }, all = function(f){ return S.s.b.map(function(b, i){ return f(b, i) ? v('b' + i) : null; }).filter(Boolean); }, ty = {sy_small:SL.T_SMALL || 1, sy_tall:SL.T_TALL || 2, sy_fun:SL.T_FUN || 3, sy_wax:SL.T_WAX || 4, sy_barrel:SL.T_BAR, sy_cup:SL.T_CUP}[id];
       if(id === 'about'){ var m = inst.coachMove(); return m ? [{x:m.x, y:m.y, r:Math.max(40, (m.r || 30)*1.1)}, m.x2 != null ? {x:m.x2, y:m.y2, r:Math.max(40, (m.r || 30)*1.1)} : null] : null; }
       if(id === 'sy_wait' && G){ var vb = vesselBox('o0'); return [{x:vb.x + vb.w/2, y:vb.y + vb.h*.62, r:vb.w*.95}]; }
+      if(id === 'vat') return S.s.t ? all(function(b, i){ return S.s.t[i] === SL.T_VAT; }) : null;
       return id === 'evap' ? [v('p')] : id === 'frost' ? all(function(b){ return b.some(function(q){ return q & HID; }); }) : id === 'sy_bow' && S.s.bow ? [v('b' + S.s.bow.i)] : id === 'sy_tag' && S.s.tag ? [v('b' + S.s.tag.i)] : ty != null && S.s.t ? all(function(b, i){ return S.s.t[i] === ty; }) : null;
     };
     inst.coachNow = function(){ return !S.over && (S.tut === 1 || (!S.anim && !S.shuf && S.time - (S.actT || 0) > 5 && (!!panMove() || ((C.save.panOut || 0) < 2 && !!panOut())))); };
@@ -29580,7 +29678,7 @@ window.TALES = {
   function kind(){ return C.seasonId && C.seasonId() === 'winter' ? 'snow' : 'bagel'; }
   function hill(){ var s = C.seasonId ? C.seasonId() : 'summer'; return s === 'winter' ? 'rq_hill_winter' : s === 'fall' ? 'rq_hill_fall' : 'rq_hill_summer'; }
   var R = window.Rescue = {room:0, at:at, init:function(e){ env = e; },
-    prepare:function(stop){ on = null; var y = stop && at(stop); R.room = y ? (env.gameFor(stop) === 'signs' ? 56 : 66) : 0; if(y) [hill(), kind() === 'snow' ? 'rq_snow' : 'rq_bagel', 'rq_track', 'tc_amazed', 'tc_sad', 'tc_clap', 'tc_think', 'tc_cheer_m', 'tc_worry', 'tc_fear', 'tc_panic', 'pl_drift', 'sg_barrier', 'sign_arret'].forEach(function(n){ C.uiImg(n); }); return y; },
+    prepare:function(stop){ on = null; var y = stop && at(stop); R.room = y ? (env.gameFor(stop) === 'signs' ? 56 : 66) : 0; if(y) [hill(), kind() === 'snow' ? 'rq_snow' : 'rq_bagel', 'rq_track', 'rq_sign', 'rq_sign_summer', 'rq_sign_fall', 'tc_amazed', 'tc_sad', 'tc_clap', 'tc_think', 'tc_cheer_m', 'tc_worry', 'tc_fear', 'tc_panic', 'pl_drift', 'sg_barrier', 'sign_arret'].forEach(function(n){ C.uiImg(n); }); return y; },
     start:function(stop, game, api, fails){
       if(!R.room || !game || !game.sets) return; var d = game.sets(), ref = game.rescueRef || 12;
       on = {game:game, api:api, kind:kind(), hill:hill(), t:0, T:(14 + ref*4.3)*(1 + .3*Math.min(3, fails || 0)), p:0, x:12.1, ang:0, done:d[0], total:d[1], mode:'roll', m:0, bars:[], parts:[], time:0, bump:0, beat:0, pose:'tc_worry', drum:0};
@@ -29589,10 +29687,24 @@ window.TALES = {
     stop:function(){ on = null; R.room = 0; }, active:function(){ return !!on; }, state:function(){ return on; }, tx:tx,
     busy:function(){ return !!on && on.mode === 'won' && on.m < 2.3; }, blocks:function(){ return !!on && on.mode === 'lost'; },
 
+
+
     badge:function(c, x, y, r, t){
-      var s = im(kind() === 'snow' ? 'rq_snow' : 'rq_bagel'), tc = im('tc_amazed'); if(!s || !tc) return; var f = Math.floor((t || 0)*5) % 12, fw = s.width/12, R1 = r*1.55, h = R1*1.52, w = h*tc.width/tc.height, sw = Math.sin((t || 0)*9)*R1*.03; x -= r*.45; y -= r*.35;
-      C.softShade(c, x + 1, y + R1*.78, R1*.86, R1*.34, .34); C.clayBall(c, x, y, R1, '#fff1d4'); c.save(); c.beginPath(); c.arc(x, y, R1*.90, 0, 6.29); c.clip(); c.fillStyle = kind() === 'snow' ? '#a9cde8' : '#f3cf8c'; c.fillRect(x - R1, y - R1, R1*2, R1*2); c.fillStyle = kind() === 'snow' ? '#f4f9ff' : '#d9ecc0'; c.beginPath(); c.moveTo(x - R1, y + R1*.95); c.lineTo(x + R1, y - R1*.05); c.lineTo(x + R1, y + R1); c.lineTo(x - R1, y + R1); c.closePath(); c.fill();
-      var b = R1*.62; if(kind() === 'snow') snowball(c, -(t || 0)*1.6, x + R1*.36, y - R1*.38, b); else c.drawImage(s, f*fw, 0, fw, s.height, x + R1*.36 - b, y - R1*.38 - b, b*2, b*2); c.restore(); c.drawImage(tc, x - R1*.30 - w/2 + sw, y + R1*.86 - h, w, h);
+      var s = im(kind() === 'snow' ? 'rq_snow' : 'rq_bagel'); if(!s) return; t = t || 0; var f = Math.floor(t*5) % 12, fw = s.width/12, R1 = r*1.5, snow = kind() === 'snow'; x -= r*.45; y -= r*.35;
+
+      var sn = C.seasonId ? C.seasonId() : 'summer', sg = im(sn === 'winter' ? 'rq_sign' : sn === 'fall' ? 'rq_sign_fall' : 'rq_sign_summer');
+      if(sg && sg.width){ var k = R1/254, kk = C.save.calm ? 1 : 1 + Math.sin(t*4)*.07, dx = x + (426.1 - 255.3)*k, dy = y + (80.6 - 256.3)*k;
+        C.softShade(c, x + 1, y + R1*.80, R1*.86, R1*.32, .34); c.drawImage(sg, x - 255.3*k, y - 256.3*k, sg.width*k, sg.height*k);
+        c.save(); c.beginPath(); c.arc(dx, dy, 80*k*kk, 0, 6.29); c.clip(); c.drawImage(sg, 340, 0, sg.width - 340, 167, dx - 86.1*k*kk, dy - 80.6*k*kk, (sg.width - 340)*k*kk, 167*k*kk); c.restore(); return; }
+      C.softShade(c, x + 1, y + R1*.78, R1*.86, R1*.34, .34); C.clayBall(c, x, y, R1, '#f2c23e');
+      c.save(); c.beginPath(); c.arc(x, y, R1*.80, 0, 6.29); c.clip(); c.fillStyle = snow ? '#a9cde8' : '#f3cf8c'; c.fillRect(x - R1, y - R1, R1*2, R1*2);
+      c.fillStyle = snow ? '#f4f9ff' : '#d9ecc0'; c.beginPath(); c.moveTo(x - R1, y + R1*.80); c.lineTo(x + R1, y - R1*.20); c.lineTo(x + R1, y + R1); c.lineTo(x - R1, y + R1); c.closePath(); c.fill();
+      var b = R1*.46, hop = Math.abs(Math.sin(t*5))*R1*.05, bx = x + R1*.12, by = y - R1*.18 - hop;
+      if(C.clayArc){ C.clayArc(c, bx, by, b*1.2, -1.15, -.4, '#ffffff', Math.max(1.6, R1*.07)); C.clayArc(c, bx, by, b*1.42, -1.0, -.55, '#ffffff', Math.max(1.3, R1*.055)); }
+      if(snow) snowball(c, -t*1.6, bx, by, b); else c.drawImage(s, f*fw, 0, fw, s.height, bx - b, by - b, b*2, b*2);
+      c.restore();
+      var k = 1 + Math.sin(t*4)*.07, dr = R1*.36*k, dx = x + R1*.70, dy = y - R1*.70; C.softShade(c, dx + .5, dy + dr*.8, dr*.8, dr*.3, .3); C.clayBall(c, dx, dy, dr, '#e2564b');
+      c.save(); c.fillStyle = '#fffaf0'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '700 ' + Math.round(dr*1.5) + 'px "Fredoka", "Poppins Text", sans-serif'; c.fillText('!', dx, dy + dr*.06); c.restore();
     },
     update:update, draw:draw};
   function again(){ on.used = 1; on.mode = 'roll'; on.m = 0; on.t = on.T*.30; on.game.status = 'play'; on.game.lose = null; on.bump = 1; if(C.snd) C.snd('thud_heavy', .7, 1.1); on.api.refresh(); }
@@ -33451,7 +33563,7 @@ window.RestoreStory = {
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 171;
+  var APP_VERSION = 172;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -34419,6 +34531,7 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
     bagel:{title:'gameBagel', body:'introBagel', icon:'bagel'},
     evap:{title:'twEvap', body:'twEvapTxt', icon:'evap'},
     frost:{title:'twFrost', body:'twFrostTxt', icon:'frost'},
+    vat:{title:'twVat', body:'twVatTxt', icon:'syrup'},
     sort:{title:'twSort', body:'twSortTxt', icon:'syrup'},
     work:{title:'twWork', body:'twWorkTxt', icon:'work'},
     mystery:{title:'twMystery', body:'twMysteryTxt', icon:'mystery'},
@@ -35732,6 +35845,10 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
 
   var MK_FACE = {bt_mint:[0.5, 0.45], bt_yellow:[0.5, 0.45], bt_coral:[0.5, 0.45], bt_lilac:[0.5, 0.45], bt_stone:[0.5, 0.45], btn_crown:[0.477, 0.418]};
   var MK_TINT = {bt_mint:'#86d3a8', bt_yellow:'#f2cf63', bt_coral:'#f2907a', bt_lilac:'#b5a2e6'};
+
+
+  var NB = {bt_mint:'mb_mint', bt_yellow:'mb_yellow', bt_coral:'mb_coral', bt_lilac:'mb_lilac'}, NBG = {w:360, h:309, cx:179.9, cy:145.2, a:179};
+  Object.keys(NB).forEach(function(k){ if(C.uiImg) C.uiImg(NB[k]); });
   var MK_INK = {bt_mint:'#3f8a64', bt_yellow:'#9a7414', bt_coral:'#b04a3c', bt_lilac:'#6a52aa', btn_crown:'#94660f'};
   var STOP_SQ = 0.8;
   function shadeHex(hex, f){
@@ -35756,6 +35873,9 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
     c.globalAlpha = shadowDay();
     c.drawImage(SH_CORE, x - Rr*1.3 + MAP_LIGHT.x*th*0.9, y + th*0.6 - Rr*STOP_SQ*1.26, Rr*2.6, Rr*STOP_SQ*2.52);
     c.globalAlpha = 1;
+    var nbi = NB[key] && C.uiImg ? C.uiImg(NB[key]) : null;
+    if(nbi && (nbi.naturalWidth || nbi.width)){ var kq = Rr/NBG.a, nd = duskIm(nbi, NB[key], current ? 0.7 : 1); c.drawImage(nd, x - NBG.cx*kq, y - NBG.cy*kq, NBG.w*kq, NBG.h*kq); c.restore(); }
+    else {
     var gw = c.createLinearGradient(x - Rr, 0, x + Rr, 0); var lit = MAP_LIGHT.x < 0 ? 1 : 0; gw.addColorStop(lit, shadeHex(wall, 0.14)); gw.addColorStop(0.5, wall); gw.addColorStop(1 - lit, shadeHex(wall, -0.24));
     c.fillStyle = gw; c.beginPath(); c.ellipse(x, y + th, Rr, Rr*STOP_SQ, 0, 0, TAU); c.fill(); c.fillRect(x - Rr, y, Rr*2, th);
     c.translate(x, y); c.scale(1, STOP_SQ);
@@ -35763,6 +35883,7 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
     if(!(MK_TINT[key] && C.clayDisc(c, 0, 0, Rr, evC(MK_TINT[key], current ? 0.7 : 1))))
       c.drawImage(im, -w*f[0], -h*f[1], w, h);
     c.restore();
+    }
     if(window.Rescue && !starsAt(i) && Rescue.at(i)) Rescue.badge(c, x - Rr*.80, y - Rr*.62, 13, reduceMotion || C.save.calm ? 0 : map.time);
     if(!open) return;
     var ny = key === 'btn_crown' ? y + R*0.2*STOP_SQ : y + 1, nf = key === 'btn_crown' ? R*0.8 : R*0.95;
