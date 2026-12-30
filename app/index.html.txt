@@ -6615,8 +6615,10 @@ window.Core = (function(){
       g.shadowColor = 'rgba(38,24,12,1)'; g.shadowBlur = blur; g.shadowOffsetX = 10000;
       g.drawImage(im, p - 10000, p, w, h);
       g.shadowBlur = Math.max(1.5, blur*0.3); g.drawImage(im, p - 10000, p, w, h);
-      var bd = document.createElement('canvas'); bd.width = w; bd.height = h;
-      var b = bd.getContext('2d'); b.drawImage(im, 0, 0, w, h);
+
+
+      var z = Math.min(2.5, Math.max(1, window.devicePixelRatio || 1)); var bd = document.createElement('canvas'); bd.width = Math.round(w*z); bd.height = Math.round(h*z);
+      var b = bd.getContext('2d'); b.scale(bd.width/w, bd.height/h); b.imageSmoothingQuality = 'high'; b.drawImage(im, 0, 0, w, h);
       if(shade){
         b.globalCompositeOperation = 'source-atop';
         var gr = b.createLinearGradient(0, 0, 0, h);
@@ -6630,7 +6632,7 @@ window.Core = (function(){
           b.fillStyle = wg; b.fillRect(0, 0, w, h); }
         var gp = grainPattern(b); if(gp){ b.globalAlpha = 0.35; b.fillStyle = gp; b.fillRect(0, 0, w, h); b.globalAlpha = 1; }
       }
-      litCount++; litPx += sh.width*sh.height + w*h;
+      litCount++; litPx += sh.width*sh.height + bd.width*bd.height;
       return (LIT[key] = {sh:sh, body:bd, p:p, w:w, h:h});
     }catch(e){ return null; }
   }
@@ -6648,7 +6650,7 @@ window.Core = (function(){
       c.drawImage(L.sh, -L.w/2 - L.p, -L.h/2 - L.p); c.restore();
     }
     c.translate(cx, cy); if(rot) c.rotate(rot); c.scale(sx, sy);
-    c.drawImage(L.body, -L.w/2, -L.h/2);
+    c.drawImage(L.body, -L.w/2, -L.h/2, L.w, L.h);
     c.restore();
   }
   function grainPattern(c){
@@ -11064,10 +11066,10 @@ window.SignLogic = (function(){
 
   var LINE_COLORS = [
 
-    {c:'#86cf9c', d:'#4e9a68', num:1}, {c:'#f5b07c', d:'#c47c45', num:2},
-    {c:'#f3d677', d:'#b89c3e', num:4}, {c:'#8cbbe6', d:'#5686b6', num:5},
-    {c:'#bb9de4', d:'#8466b2', num:6}, {c:'#f0a6c8', d:'#bb6d93', num:7},
-    {c:'#8ad5dd', d:'#4fa2ac', num:8}, {c:'#ee9c92', d:'#b86a61', num:9}
+    {c:'#8dbb97', d:'#628269', num:1}, {c:'#eb7b43', d:'#a4562e', num:2},
+    {c:'#e5a748', d:'#a07432', num:4}, {c:'#78a4c0', d:'#547286', num:5},
+    {c:'#9b76b4', d:'#6c527d', num:6}, {c:'#e8728e', d:'#a24f63', num:7},
+    {c:'#278389', d:'#1b5b5f', num:8}, {c:'#de413e', d:'#9b2d2b', num:9}
   ];
 
   function params(n){
@@ -11372,7 +11374,7 @@ window.SignLogic = (function(){
 
 
 
-window.NEWS_AT = [7,8,9,13,16,18,20,23,24,25,29,32,33,34,38,39,41,44,45,49,50,51,52,55,56,60,61,63,65,66,68,71,72,74,77,78,79,80,82,84,87,89,90,91,93,94,96,97,99,102,103,104,105,106,108,109,113,115,116,119,120,121,122,124,125,130,132,134,136,138,140,141,142,145,146,149,151,152,155,156,158,161,163,164,165,167,169,170,171,174,177,181,184,188,190,192,195,200,201,212,214,218,220,223,226,232,233,236,243,244,249,258,265,268,274,276,279,282,288,291,299,308,315,321,323,331,341,348,355,359,362,366,370,373,379,383,388,392,397,403,407,409,412,414,416,421,428,432,434,440,441,446,449,456,460,466,486,493,497,501,517,526,534,539,546,551,558,562,564,570,574,584,588,599,605,610,615,623,629,633,637,649,668,672,681,689,698,703,709,717,721,731,739,754,758,767,771,798,803,818,823,826,829,833,836,839,847,859,889,894,898,902,913,917,923,935,951,983,987];
+window.NEWS_AT = [6,8,17,19,20,24,27,30,32,34,35,36,37,41,42,43,47,49,51,53,54,55,56,57,58,60,61,63,64,65,66,68,71,72,74,75,77,78,79,80,82,84,87,89,90,91,93,94,96,97,99,102,103,104,105,106,108,109,113,115,119,120,121,122,124,125,130,132,134,136,138,140,141,142,145,146,149,151,152,155,156,158,161,163,164,165,167,169,170,171,174,177,181,184,188,190,192,195,200,201,212,214,218,220,223,226,232,233,236,243,244,249,258,265,268,274,276,279,282,288,291,299,308,315,321,323,331,341,348,355,359,362,366,370,373,379,383,388,392,397,403,407,409,412,414,416,421,428,432,434,440,441,446,449,456,460,466,486,493,497,501,517,526,534,539,546,551,558,562,564,570,574,584,588,599,605,610,615,623,629,633,637,649,668,672,681,689,698,703,709,717,721,731,739,754,758,767,771,798,803,818,823,826,829,833,836,839,847,859,889,894,898,902,913,917,923,935,951,983,987];
 </script>
 <script>
 
@@ -13011,6 +13013,7 @@ window.SyrupLogic = (function(){
       G.roadW = 30;
       var availH = H - (stationMin + walkH + 4 + bayMin + G.roadW) - G.roadW - 10;
       var availW = W - 2*G.roadW - 8;
+      if(Math.floor(Math.min((availW - 44)/cols, availH/rows)) >= 50) availW -= 44;
       G.cell = Math.max(18, Math.floor(Math.min(availW/cols, availH/rows)));
       G.lotW = cols*G.cell; G.lotH = rows*G.cell;
       G.lotX = Math.round((W - G.lotW)/2);
@@ -13401,6 +13404,14 @@ window.SyrupLogic = (function(){
     function floater(x, y, text, color, size){ S.floats.push({x:x, y:y, text:text, color:color, size:size, t:0, T:1}); }
 
 
+
+
+    function street(c, side, winter, mound){
+      var W = G.W, H = G.H, kinds = winter ? ['fd_lamp', 'fd_snowman', 'map_pine_snow', 'bc_cone'] : ['fd_lamp', 'fd_tree_su', 'bc_cone', 'fd_tree_su'], hs = {fd_lamp:50, fd_snowman:27, map_pine_snow:36, fd_tree_su:38, bc_cone:22}, i = 0, sy, j;
+      for(sy = G.lotY + 58; sy < H - 34; sy += 62, i++) [[side/2, sy, i], [W - side/2, sy + 31, i + 2]].forEach(function(e){
+        if(e[1] > H - 34) return; var nm = kinds[e[2] % 4], im = C.uiImg(nm), h = hs[nm], w; mound(c, e[0], e[1] + 4, Math.min(side*.52, 15)); if(!im || !im.naturalWidth) return;
+        w = h*im.naturalWidth/im.naturalHeight; C.softShade(c, e[0] + 2, e[1], Math.max(5, w*.40), 3, .28); c.drawImage(im, e[0] - w/2, e[1] + 1 - h, w, h); if(nm === 'fd_lamp') G.lamps.push([e[0], e[1] + 1 - h*.86]); });
+      [G.lotX - G.roadW, G.lotX + G.lotW].forEach(function(x0){ for(j = 0; j < 4; j++){ var xx = x0 + 3.6 + j*6.3; C.softRect(c, xx + .6, G.lotY + 13.4, 4.2, 15, 1.8, .30); C.claySlab(c, xx, G.lotY + 12, 4.2, 15, 1.8, '#fbf3e2', {lift:0, k:.5}); } }); }
     function snowMound(c, x, y, r){
       var sw = C.uiImg('bc_snow');
       if(sw){ var w0 = r*2.5, h0 = w0*sw.height/sw.width; c.drawImage(sw, x - w0/2, y - h0*0.72, w0, h0); return; }
@@ -13510,8 +13521,8 @@ window.SyrupLogic = (function(){
       for(var ci = 1; ci < P.cols; ci++) line(c, G.lotX + ci*G.cell + .5, G.lotY+5, G.lotX + ci*G.cell + .5, G.lotY + G.lotH - 5);
       for(var cj = 1; cj < P.rows; cj++) line(c, G.lotX+5, G.lotY + cj*G.cell + .5, G.lotX + G.lotW - 5, G.lotY + cj*G.cell + .5);
       C.clayRim(c, G.lotX - 2, G.lotY - 2, G.lotW + 4, G.lotH + 4, 11, CREAM, 3.4);
-      var side = G.lotX - G.roadW, mound = C.season().banks ? snowMound : bush;
-      if(side > 8){
+      var side = G.lotX - G.roadW, mound = C.season().banks ? snowMound : bush; G.lamps = [];
+      if(side >= 20) street(c, side, winter, mound); else if(side > 8){
         for(var sy = G.lotY + 20; sy < H; sy += 46){
           mound(c, side/2 - 2, sy, Math.min(side*.7, 18));
           mound(c, W - side/2 + 2, sy + 20, Math.min(side*.7, 18));
@@ -13527,6 +13538,7 @@ window.SyrupLogic = (function(){
       }
       mound(c, 10, H+2, 26); mound(c, W-10, H+2, 30);
       if(window.Places) window.Places.shade(c, 0, G.stationH, W, H - G.stationH);
+      if(C.night && G.lamps.length){ c.save(); c.globalCompositeOperation = 'screen'; G.lamps.forEach(function(l){ var m = c.createRadialGradient(l[0], l[1], 2, l[0], l[1], 38); m.addColorStop(0, 'rgba(255,200,116,.62)'); m.addColorStop(.5, 'rgba(255,178,92,.20)'); m.addColorStop(1, 'rgba(255,170,80,0)'); c.fillStyle = m; c.fillRect(l[0] - 38, l[1] - 38, 76, 76); }); c.restore(); }
       var iim = C.uiImg('bs_ice'), bim = C.uiImg('bs_barrier');
       S.ice.forEach(function(q){ var x = G.lotX + (q.x + .5)*G.cell, y = G.lotY + (q.y + .5)*G.cell, w = G.cell*1.05;
         if(iim) c.drawImage(iim, x - w/2, y - w*iim.height/iim.width/2, w, w*iim.height/iim.width); else { c.fillStyle = 'rgba(190,225,245,.85)'; C.rrect(c, x - w/2, y - w/2, w, w, w*0.3); c.fill(); } });
@@ -14183,7 +14195,7 @@ window.SyrupLogic = (function(){
   window.Games.bus = {
     voice:{go:['bus_go', 1.00], park:['bus_stop', 0.51], honk:['bus_horn', 0.56], board:['fare', 0.20, 'up'], bump:['thud', 0.99]},
     id:'bus', titleKey:'gameBus', boosters:['stop','tow'],
-    warm:function(n){ var g = groundOf(n || 0); ['tx_grass', 'tx_snow', 'tx_paving', 'tx_bay', 'tx_asphalt'].concat(g ? ['bsg_' + g] : []).forEach(function(n){ C.uiImg(n); }); },
+    warm:function(n){ var g = groundOf(n || 0); ['tx_grass', 'tx_snow', 'tx_paving', 'tx_bay', 'tx_asphalt', 'fd_lamp', 'fd_snowman', 'map_pine_snow', 'fd_tree_su', 'bc_cone', 'bc_snow'].concat(g ? ['bsg_' + g] : []).forEach(function(n){ C.uiImg(n); }); },
     generate:function(n){ return LG.generate(n); },
     create:create
   };
@@ -22016,7 +22028,7 @@ window.SyrupLogic = (function(){
     var BL = level.block || {}, BR = level.bridges || {}, WK = level.work || null, TR = level.transfers || [], BN = level.bends || {}, WL = level.walls || [], NT = level.night == null ? -1 : level.night;
     S.nightOpen = NT < 0; S.nightT = -1; S.nightNag = 0; S.countPulse = 0;
     S.workOpen = !WK; S.workT = -1; S.workNag = 0; S.trPulse = 0;
-    ['mt_wall', wallOf(n), 'mt_tray', 'mt_tile', 'mt_roll', 'mt_dot', 'mt_train'].concat(level.lines.map(function(L){ return 'mt_stop_' + L.c; })).concat(['mt_park', 'mt_oldtown', 'mt_river', 'mt_bridge', 'mt_work', 'mt_transfer']).forEach(function(nm){ C.uiImg(nm); });
+    ['mt_wall', wallOf(n), 'mt_tray', 'mt_frame', 'mt_tile', 'mt_roll', 'mt_dot', 'mt_train'].concat(level.lines.map(function(L){ return 'mt_stop_' + L.c; })).concat(['mt_park', 'mt_oldtown', 'mt_river', 'mt_bridge', 'mt_work', 'mt_transfer']).forEach(function(nm){ C.uiImg(nm); });
     (function(){ var said = false;
       [['block', Object.keys(BL).length, 'newMtBlock'], ['bridge', Object.keys(BR).length, 'newMtBridge'], ['work', !!WK, 'newMtWork'], ['transfer', TR.length, 'newMtTransfer'], ['count', level.lines.some(function(L){ return L.len; }), 'newMtCount'], ['wall', WL.length, 'newMtWall'], ['bend', Object.keys(BN).length, 'newMtBend'], ['night', NT >= 0, 'newMtNight']].forEach(function(q){ if(!said && q[1]) said = C.newTip(inst, api, 'mt_' + q[0], q[2]); });
     })();
@@ -22215,6 +22227,8 @@ window.SyrupLogic = (function(){
           c.save(); c.translate(tx2 + ts2/2, ty2 + ts2/2); if(q2 & 1) c.scale(-1, 1); c.drawImage(tl, -ts2/2, -ts2/2, ts2, ts2);
           c.fillStyle = (ti2 + tj2) % 2 ? 'rgba(255,252,244,.54)' : 'rgba(250,238,216,.48)'; C.rrect(c, -ts2/2 + 1, -ts2/2 + 1, ts2 - 2, ts2 - 2, ts2*0.13); c.fill(); c.restore();
         }
+
+        var fr0 = C.uiImg('mt_frame'); if(fr0 && fr0.width){ var fo = Math.max(m0, Math.min(m0 + 3, G.bx - 1)), fw0 = G.bw + fo*2; c.save(); c.shadowColor = 'rgba(46,26,12,.42)'; c.shadowBlur = 6; c.shadowOffsetX = 1; c.shadowOffsetY = 3; c.drawImage(fr0, G.bx - fo, G.by - fo, fw0, fw0); c.restore(); }
       } else {
 
       c.save();
@@ -22487,7 +22501,7 @@ window.SyrupLogic = (function(){
           r *= 1 + pop*0.25;
           if(S.done[L.c]){ c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.arc(q.x, q.y, r + 5, 0, Math.PI*2); c.fill(); }
           var bd = BADGE[L.c];
-          if(bd){ C.softShade(c, q.x + r*0.05, q.y + r*0.34, r*1.10, r*0.92, .30); var bw = r*2.28, bh = bw*bd.height/bd.width; c.drawImage(bd, q.x - bw/2, q.y - bh/2, bw, bh); }
+          if(bd){ C.softShade(c, q.x + r*0.05, q.y + r*0.34, r*1.10, r*0.92, .30); var bw = r*2.42, bh = bw*bd.height/bd.width;  c.drawImage(bd, q.x - bw/2, q.y - bh/2, bw, bh); }
           else {
             C.clayBall(c, q.x, q.y, r, col.c, col.d);
             c.strokeStyle = '#ffffff'; c.lineWidth = Math.max(2, cs*0.06);
@@ -22670,7 +22684,7 @@ window.SyrupLogic = (function(){
   window.Games = window.Games || {};
   window.Games.metro = {
     voice:{board:['rail_tick', 0.37, 'up'], park:['metro_in', 0.52], bump:['rail_bump', 1.00]},
-    warm:function(n){ ['mt_wall', wallOf(n || 0), 'mt_tray', 'mt_tile'].forEach(function(k){ C.uiImg(k); }); },
+    warm:function(n){ ['mt_wall', wallOf(n || 0), 'mt_tray', 'mt_frame', 'mt_tile'].forEach(function(k){ C.uiImg(k); }); },
     id:'metro', titleKey:'gameMetro', boosters:['hint'],
     generate:function(n, o){ return ML.generate(n, o && o.seed); },
     create:create
@@ -22738,6 +22752,7 @@ window.SyrupLogic = (function(){
     var FUEL = level.fuel || null; S.fuel = FUEL ? FUEL.tank + (api.ease || 0)*3 : null; S.fuelPop = 0; if(FUEL) C.uiImg('pl_can');
     var nRoad = 0;
     for(var i = 0; i < W*H; i++) nRoad += road[i];
+    (function(){ var best = -1, d, sc; for(d = 0; d < 4; d++){ sc = (roadAt(S.pos, d) ? 2 : 0) + (roadAt(S.pos, (d + 2) % 4) ? 1 : 0) + (d === 1 ? .5 : 0); if(sc > best){ best = sc; S.face = d; } } S.ang = S.face*Math.PI/2; S.av = 0; S.lead = leadFor(); })();
     var G = null, blockCol = {}, park = {};
 
     var STYLE_PAL = {brick:['#a4472f','#8f3f2e','#b5603f','#7d3a2a','#9a5236','#c0714a'],
@@ -22789,6 +22804,11 @@ window.SyrupLogic = (function(){
       G.band = spare >= 110 ? Math.min(220, spare - 36) : 0;
       G.by = G.band ? Math.round(G.top + G.band + 22) : Math.round(G.top + (avH - G.bh)/2 + 4);
     }
+
+
+
+    function roadAt(cell, d){ var x = cell % W + PL.DX[d], y = Math.floor(cell/W) + PL.DY[d]; return x >= 0 && y >= 0 && x < W && y < H && !!LV.road[y*W + x]; }
+    function leadFor(){ return !S.anim && roadAt(S.pos, S.face) && !roadAt(S.pos, (S.face + 2) % 4) ? 0.62 : 0; }
     function cxy(cell){ var x = cell % W, y = (cell - x)/W; return {x:G.bx + (x + 0.5)*G.cell, y:G.by + (y + 0.5)*G.cell}; }
     function clearedCount(){ var k = 0; for(var i = 0; i < W*H; i++) if(road[i] && S.cleared[i]) k++; return k; }
 
@@ -23270,7 +23290,8 @@ window.SyrupLogic = (function(){
       if(PLOW_ART){
 
         var Wd = cs*0.76, L = Wd*PLOW_ART.height/PLOW_ART.width, top = -cs*0.62, fl = Math.floor(S.time*6) % 2;
-        c.save(); c.translate(p.x + sh, p.y); c.rotate(S.face*Math.PI/2); if(S.anim && S.dark < 1) c.scale(Math.max(.02, S.dark), Math.max(.02, S.dark));
+        var sway = S.anim && !C.save.calm ? Math.sin(S.time*13)*0.022 : 0, ld = S.lead || 0;
+        c.save(); c.translate(p.x + sh + PL.DX[S.face]*cs*ld, p.y + PL.DY[S.face]*cs*ld); c.rotate((S.ang == null ? S.face*Math.PI/2 : S.ang) + sway); if(S.anim && S.dark < 1) c.scale(Math.max(.02, S.dark), Math.max(.02, S.dark));
         C.softRect(c, -Wd*0.42 + cs*0.05, top + L*0.08 + cs*0.05, Wd*0.86, L*0.9, cs*0.14, .24);
         if(S.anim){ c.fillStyle = 'rgba(255,255,255,.92)'; C.rrect(c, -Wd*0.55, top - cs*0.08, Wd*1.1, cs*0.2, cs*0.1); c.fill(); }
         c.drawImage(PLOW_ART, -Wd/2, top, Wd, L);
@@ -23309,6 +23330,7 @@ window.SyrupLogic = (function(){
       S.time += dt;
       if(S.anim) stepAnim(dt);
       if(S.settle) S.settle.t += dt;
+      (function(){ var still = !!C.save.calm, tg = S.face*Math.PI/2, df = tg - S.ang, ld = leadFor(); while(df > Math.PI) df -= 2*Math.PI; while(df < -Math.PI) df += 2*Math.PI; if(still || Math.abs(df) > 2.6){ S.ang = tg; S.av = 0; } else { var hh = Math.min(dt, .034); S.av += (df*260 - S.av*19)*hh; S.ang += S.av*hh; } S.lead += (ld - S.lead)*Math.min(1, dt*(ld > S.lead ? 5 : 9)); })();
       if(S.shake > 0) S.shake -= dt;
       if(S.fuelPop > 0) S.fuelPop -= dt;
       if(S.towT >= 0){ S.towT += dt; if(S.towT > 0.9) S.towT = -1; }
@@ -26966,7 +26988,7 @@ window.SyrupLogic = (function(){
       G.cardH = 84; G.cardY = H - G.bot - G.cardH - 4;
       var top = G.ledge + G.B*0.6, bot = G.cardY - 8, row = (bot - top)/3;
       G.trayY = top + row*0.5; G.potY = top + row*1.5; G.boardY = top + row*2.5; G.row = row;
-      G.trW = Math.min((W - 40)/3, 120); G.trH = G.trW*245/360;
+      G.trW = Math.min((W - 40)/3, 120); G.trH = G.trW*245/360; fitTrays();
       G.potW = Math.min(W*0.42, 170, row*1.15*360/300); G.potH = G.potW*300/360; G.potX = W*0.28;
       G.bkW = Math.min(W*0.34, 130, row*1.1*300/238); G.bkH = G.bkW*238/300; G.bkX = W*0.76;
       G.bdW = Math.min(W - 30, 330, row*1.05*400/249); G.bdH = G.bdW*249/400; G.bdX = W/2;
@@ -26980,7 +27002,11 @@ window.SyrupLogic = (function(){
       return {x:x, y:G.boardY - G.tubR*0.55 + (t === 1 ? -1 : 1)*G.tubR*1.25};
     }
     function ovenSlot(i){ var w = Math.min(G.W*0.66, 290), x0 = (G.W - w)/2; return {x:x0 + w*(i + 0.5)/P.oven, y:G.ledge - G.B*0.18}; }
-    function trayPos(k){ var gap = (G.W - 3*G.trW)/4; return {x:gap + G.trW/2 + k*(G.trW + gap), y:G.trayY}; }
+
+
+    function fitTrays(bn){ if(!G) return; var W = G.W, x0 = 0, x1 = W; if((bn || (BK_BGS ? bgName() : '')) === 'bk_bg'){ x0 = Math.max(0, G.bx + 205*G.bs); x1 = Math.min(W, G.bx + 842*G.bs); }
+      G.trX0 = x0; G.trX1 = x1; G.trW = x1 - x0 < W - 1 ? Math.max(84, Math.min(120, (x1 - x0 - 20)/3)) : Math.min((W - 40)/3, 120); G.trH = G.trW*245/360; }
+    function trayPos(k){ var W = G.W, x0 = G.trX0 || 0, x1 = G.trX1 || W, gap, st; if(x1 - x0 < W - 1){ gap = Math.max(6, (x1 - x0 - 3*G.trW)/2); st = (x0 + x1)/2 - (3*G.trW + 2*gap)/2; } else { gap = (W - 3*G.trW)/4; st = gap; } return {x:st + G.trW/2 + k*(G.trW + gap), y:G.trayY}; }
     function potSlot(i){ return {x:G.potX + (i - 1)*G.potW*0.27, y:G.potY - G.potH*0.22 + (i === 1 ? -G.B*0.12 : 0)}; }
     function basketSlot(i){ return {x:G.bkX + (i % 2 - 0.5)*G.bkW*0.34, y:G.potY - G.bkH*0.12 + (i < 2 ? 0 : -G.B*0.28)}; }
     function doughPos(){ return {x:G.bdX - G.bdW*0.3, y:G.boardY - G.bdH*0.04}; }
@@ -27306,7 +27332,7 @@ window.SyrupLogic = (function(){
     function bgName(){ var n = C.placeBgName ? C.placeBgName('bk_bg', BK_BGS) : 'bk_bg'; return img(n) ? n : 'bk_bg'; }
     function fire(){ return FIRE[bgName()] || FIRE.bk_bg; }
     function paintStatic(c){
-      var bn = bgName(), bg = img(bn);
+      var bn = bgName(), bg = img(bn); fitTrays(bn);
       if(bg){ c.drawImage(bg, G.bx, G.by, 1080*G.bs, 1920*G.bs); if(C.amb) C.amb.bg(bn, G.bx, G.by, G.bs); } else { c.fillStyle = '#efe3c8'; c.fillRect(0, 0, G.W, G.H); }
     }
 
@@ -27483,7 +27509,7 @@ window.SyrupLogic = (function(){
       } else { C.claySlab(c, x0, y0 + h*0.15, w, h*0.7, h*0.3, '#b9805a', {lift:3, k:0.7, rim:0}); }
       c.restore();
     }
-    function draw(c){
+    function draw(c){ fitTrays();
       var hintOn = S.hintT > 0 && S.hint, need = needs(), names = [];
       flames(c);
 
@@ -28348,7 +28374,7 @@ window.SyrupLogic = (function(){
   function img(n){ return C.uiImg(n); }
   function sound(n, v, r, fb){ if(!(C.snd && C.snd(n, v, r)) && fb) fb(); }
   var WHO = ['cat', 'squirrel', 'pigeon', 'raccoon', 'beaver', 'owl', 'fox', 'otter', 'frog', 'husky', 'cardinal', 'moose', 'goose'];
-  function preload(){ A.preload(); ['fd_tree_su', 'fd_tree_sp', 'fd_tree_fa', 'mt_work', 'pl_houses', 'pl_houses_su', 'bs_barrier', 'mt_roll'].forEach(img); }
+  function preload(){ A.preload(); ['fd_tree_su', 'fd_tree_sp', 'fd_tree_fa', 'mt_work', 'pl_houses', 'pl_houses_su', 'bs_barrier', 'mt_roll', 'fd_lamp', 'fd_mailbox', 'fd_snowman'].forEach(img); }
   function create(L, n, api){
     var N = L.W*L.H, G = null, r = window.DetourLogic.mulberry32(n*131 + 7), look = [], i, KOL = [0, 1, 2], S = {rot:L.R.slice(), snow:{}, spin:{}, shake:{}, melt:{}, lit:[], ok:[], pop:{}, arr:{}, floats:[], time:0, quiet:0, moves:0, go:-1, over:false, won:false, hold:0, hint:null, tut:0, honks:0, got:{}, gotN:0, s:0, back:null, halt:null, wait:false, from:null};
     var inst = {status:'play', result:null, lose:null, tip:null, subtitle:null, showHud:true, boosters:['hint']}, TILE = {}, routes = [], lines = [], stops = {};
@@ -28376,7 +28402,7 @@ window.SyrupLogic = (function(){
     function common(a, b){ var s = 0, j; for(j = 0; j < Math.min(a.length, b.length); j++){ if(Math.abs(a[j].x - b[j].x) > .5 || Math.abs(a[j].y - b[j].y) > .5) break; s = a[j].s; } return s; }
     function think(first){
       var was = lines, w0 = S.ok; routes = R.drives(L, S.rot); S.ok = routes.map(function(q){ return q.ok; }); if(COINS) S.near = COINS.filter(function(k){ return routes[0].way.some(function(z){ return z.k === k; }); }); if(!G) return;
-      lines = L.cars.map(function(q, j){ return lineOf(q, routes[j]); }); lines.forEach(function(O, j){ S.lit[j] = was[j] && !first ? Math.min(S.lit[j], common(was[j], O)) : G.u*.36; });
+      lines = L.cars.map(function(q, j){ return lineOf(q, routes[j]); }); lines.forEach(function(O, j){ O.dash = dashesOn(O, routes[j].way); }); lines.forEach(function(O, j){ S.lit[j] = was[j] && !first ? Math.min(S.lit[j], common(was[j], O)) : G.u*.36; });
       routes.forEach(function(q, j){ if(!first && q.why === 'missed' && (!w0[j])){ var g = goal(L.cars[j]); S.floats = [{x:g.x, y:g.y - G.u*.4, t:0, txt:C.t('rdMiss')}]; } });
     }
 
@@ -28396,21 +28422,32 @@ window.SyrupLogic = (function(){
       if(!img('rd3_' + STREET.id) || !img('rd3_' + STREET.id).naturalWidth) return false; q = ((q % 4) + 4) % 4;
       if(p.t === 's' || p.t === 'x') return road3(c, q % 2, u); if(p.t === 'c') return road3(c, 2 + q, u);
       if(p.t === 't'){ c.save(); c.rotate(q*PI/2); c.beginPath(); c.rect(-u*.5, -u*.54, u, u*.60); c.clip(); c.rotate(-q*PI/2); road3(c, q % 2, u); c.restore(); return true; } return false; }
+
+
+    function spotsOf(p, q){ var o = [], i, t; q = ((q % 4) + 4) % 4;
+      if(p.t === 's' || p.t === 'x') for(i = 0; i < 4; i++) o.push([0, (i + .5)/4 - .5, 0]); else if(p.t === 'c') for(i = 0; i < 3; i++){ t = PI*.5 + (i + .5)/3*PI*.5; o.push([.5 + .5*Math.cos(t), -.5 + .5*Math.sin(t), t]); } else if(p.t === 't') o.push([0, -.375, 0]);
+      return o.map(function(e){ var v = spin2(e[0], e[1], q); return [v[0], v[1], e[2] + q*PI/2]; }); }
+    function mark(c, x, y, a, u, lit){ var w = u*(lit ? .048 : .034), h = u*(lit ? .130 : .112); c.save(); c.translate(x, y); if(!lit){ c.save(); c.translate(u*.006, u*.011); c.rotate(a); c.fillStyle = 'rgba(40,30,40,.30)'; C.rrect(c, -w/2, -h/2, w, h, w/2); c.fill(); c.restore(); }
+      c.rotate(a); c.fillStyle = lit ? '#ffc93f' : '#fbf1da'; C.rrect(c, -w/2, -h/2, w, h, w/2); c.fill(); if(lit){ c.fillStyle = '#fff1b4'; C.rrect(c, -w*.27, -h*.38, w*.54, h*.76, w*.27); c.fill(); } c.restore(); }
+    function dashesOn(O, way){ var D = [], u = G.u, arc = 8*u*Math.sin(PI/32); way.forEach(function(z, m){ var s0 = O.edge[m], n, i, len; if(s0 == null) return; if(z.tun === 1){ D.push(s0 + u*.125); return; } if(z.tun === 2){ D.push(s0 + u*.975); return; }
+        n = (z.a + z.b) % 2 === 0 ? 4 : 3; len = n === 4 ? u : arc; for(i = 0; i < n; i++) D.push(s0 + (i + .5)/n*len); });
+      return D.filter(function(s){ return s <= O.len; }).map(function(s){ var e = at(O, s); return {s:s, x:e.x, y:e.y, a:e.a}; }); }
+    function prop(c, nm, x, foot, h){ var im = img(nm); if(!im || !im.naturalWidth) return; var w = h*im.naturalWidth/im.naturalHeight; C.softShade(c, x + h*.05, foot - h*.02, Math.max(w*.42, h*.10), h*.07, .30); c.drawImage(im, x - w/2, foot - h, w, h); if(GLOW && nm === 'fd_lamp') GLOW.push([x, foot - h*.86, h*.5]); }
     function spin2(x, y, q){ for(; q > 0; q--){ var t = x; x = -y; y = t; } return [x, y]; }
     function roof(c, x, y, z, v, win){ var im = img(win ? 'pl_houses' : 'pl_houses_su'); if(!im) return; if(GLOW) GLOW.push([x, y, z]); var ri = Math.floor(v*8) % 8; if(win) C.softRect(c, x - z*.42, y - z*.36, z*.88, z*.86, z*.1, .30); else C.softRect(c, x - z*.35, y - z*.16, z*.78, z*.68, z*.1, .36); c.drawImage(im, (ri % 4)*256, Math.floor(ri/4)*256, 256, 256, x - z/2, y - z/2, z, z); }
     function tree(c, x, foot, h, win, sn){ var im = img(win ? 'map_pine_snow' : sn === 'spring' ? 'fd_tree_sp' : sn === 'fall' ? 'fd_tree_fa' : 'fd_tree_su'); if(!im) return; var w = h*im.naturalWidth/im.naturalHeight; C.softShade(c, x + h*.07, foot - h*.03, h*.30, h*.10, .28); c.drawImage(im, x - w/2, foot - h, w, h); }
     function paintTile(c, k, q, u){
-      var p = L.P[k], sn = C.season().id, win = sn === 'winter', s = u*.955, h = s/2, rr = u*.13, v = look[(k*7 + 3) % 120], v2 = look[(k*5 + 11) % 120], ap;
-      C.softRect(c, -h + 1, -h + u*.055, s, s, rr, .42); C.claySlab(c, -h, -h + u*.035, s, s, rr, win ? '#a9b8cc' : '#6d9457', {lift:0, k:.4}); C.claySlab(c, -h, -h, s, s, rr, win ? '#eef3f8' : '#94c47d', {lift:0, k:.6});
+      var p = L.P[k], sn = C.season().id, win = sn === 'winter', s = u*.955, h = s/2, rr = u*.15, v = look[(k*7 + 3) % 120], v2 = look[(k*5 + 11) % 120], ap;
+      C.softRect(c, -h + 1, -h + u*.068, s, s, rr, .42); C.claySlab(c, -h, -h + u*.045, s, s, rr, win ? '#a9b8cc' : '#6d9457', {lift:0, k:.4}); C.claySlab(c, -h, -h, s, s, rr, win ? '#eef3f8' : '#94c47d', {lift:0, k:.6});
       c.save(); C.rrect(c, -h, -h, s, s, rr); c.clip(); var pt = A.pattern(c, win ? 'pl_snow' : 'tx_grass', win ? 260 : 190); if(pt){ c.globalAlpha = .82; c.fillStyle = pt; c.fillRect(-h, -h, s, s); c.globalAlpha = 1; }
       if(p.t !== 'g' && p.t !== 'w'){
-        if(!street3(c, p, q, u)){ c.save(); c.rotate(q*PI/2); road(c, p, u, u*.50, win ? 'rgba(70,90,130,.16)' : 'rgba(50,50,20,.20)'); road(c, p, u, u*.43, win ? '#fbfcfe' : STREET.e || '#f1e6cf'); road(c, p, u, u*.355, STREET.b); ap = A.pattern(c, STREET.t, STREET.z); if(ap) road(c, p, u, u*.355, ap); if(STREET.over) road(c, p, u, u*.355, STREET.over); if(STREET.d) road(c, p, u, Math.max(1.5, u*.022), 'rgba(255,244,220,.85)', [u*.085, u*.0637]); c.restore(); } }
+        if(!street3(c, p, q, u)){ c.save(); c.rotate(q*PI/2); road(c, p, u, u*.50, win ? 'rgba(70,90,130,.16)' : 'rgba(50,50,20,.20)'); road(c, p, u, u*.43, win ? '#fbfcfe' : STREET.e || '#f1e6cf'); road(c, p, u, u*.355, STREET.b); ap = A.pattern(c, STREET.t, STREET.z); if(ap) road(c, p, u, u*.355, ap); if(STREET.over) road(c, p, u, u*.355, STREET.over); if(STREET.d) road(c, p, u, Math.max(1.5, u*.022), 'rgba(255,244,220,.85)', [u*.085, u*.0637]); c.restore(); } else if(STREET.id !== 'asphalt') spotsOf(p, q).forEach(function(e){ mark(c, e[0]*u, e[1]*u, e[2], u, false); }); }
       c.restore();
       var put = function(x, y){ var o = spin2(x*u, y*u, q); return {x:o[0], y:o[1]}; }, o;
-      if(p.t === 's' && !p.tie){ o = [put(-.335, v < .5 ? -.2 : .2), put(.335, v < .5 ? .2 : -.2)]; o.sort(function(a, b){ return a.y - b.y; }).forEach(function(z, j){ (j ? v : v2) < .55 ? tree(c, z.x, z.y + u*.13, u*(.30 + .05*v), win, sn) : roof(c, z.x, z.y, u*(win ? .25 : .32), j ? v : v2, win); }); }
-      if(p.t === 'c'){ o = [put(-.29, .29), put(.375, -.375)]; roof(c, o[0].x, o[0].y, u*(win ? .33 : .45), v, win); tree(c, o[1].x, o[1].y + u*.09, u*.21, win, sn); if(v2 > .4){ o = put(v2 > .7 ? -.36 : .33, v2 > .7 ? -.30 : .36); tree(c, o.x, o.y + u*.11, u*.25, win, sn); } }
-      if(p.t === 't'){ o = [put(-.34, .32), put(.34, .32)]; o.sort(function(a, b){ return a.y - b.y; }).forEach(function(z){ tree(c, z.x, z.y + u*.12, u*.26, win, sn); }); A.mouthAt(c, 0, 0, u*.27); }
-      if(p.t === 'g'){ if(p.v % 3){ roof(c, -u*(win ? .02 : .07), -u*(win ? .06 : .03), u*(win ? .62 : .80), v, win); tree(c, u*.31, u*.38, u*.32, win, sn); } else { tree(c, -u*.22, u*.02, u*.42, win, sn); tree(c, u*.22, -u*.04, u*.38, win, sn); tree(c, u*.02, u*.38, u*.46, win, sn); } }
+      if(p.t === 's' && !p.tie){ o = [put(-.335, v < .5 ? -.2 : .2), put(.335, v < .5 ? .2 : -.2)]; o.sort(function(a, b){ return a.y - b.y; }).forEach(function(z, j){ var w = j ? v : v2; if(w < .36) tree(c, z.x, z.y + u*.13, u*(.30 + .05*v), win, sn); else if(w < .58) roof(c, z.x, z.y, u*(win ? .25 : .32), w, win); else if(w < .74) prop(c, 'fd_lamp', z.x, z.y + u*.17, u*.44); else if(w < .88 && win) prop(c, 'fd_snowman', z.x, z.y + u*.15, u*.30); else if(w < .88) tree(c, z.x, z.y + u*.13, u*.31, win, sn); else prop(c, 'fd_mailbox', z.x, z.y + u*.14, u*.27); }); }
+      if(p.t === 'c'){ o = [put(-.29, .29), put(.375, -.375)]; roof(c, o[0].x, o[0].y, u*(win ? .33 : .45), v, win); tree(c, o[1].x, o[1].y + u*.09, u*.21, win, sn); if(v2 > .4){ o = put(v2 > .7 ? -.36 : .33, v2 > .7 ? -.30 : .36); if(v2 > .86 && win) prop(c, 'fd_snowman', o.x, o.y + u*.12, u*.27); else if(v2 > .78 || (v2 > .56 && v2 <= .7)) prop(c, 'fd_lamp', o.x, o.y + u*.15, u*.40); else tree(c, o.x, o.y + u*.11, u*.25, win, sn); } }
+      if(p.t === 't'){ o = [put(-.34, .32), put(.34, .32)]; o.sort(function(a, b){ return a.y - b.y; }).forEach(function(z, j){ if(j && v > .5) prop(c, 'fd_lamp', z.x, z.y + u*.15, u*.40); else tree(c, z.x, z.y + u*.12, u*.26, win, sn); }); A.mouthAt(c, 0, 0, u*.27); }
+      if(p.t === 'g'){ if(p.v % 3){ roof(c, -u*(win ? .02 : .07), -u*(win ? .06 : .03), u*(win ? .62 : .80), v, win); tree(c, u*.31, u*.38, u*.32, win, sn); } else { tree(c, -u*.22, u*.02, u*.42, win, sn); tree(c, u*.22, -u*.04, u*.38, win, sn); if(win && v > .45) prop(c, 'fd_snowman', u*.02, u*.40, u*.40); else tree(c, u*.02, u*.38, u*.46, win, sn); } }
       if(p.t === 'w'){ var im = img('mt_work'), z = u*.74, ba = img('bs_barrier'); C.softRect(c, -z/2 + 1, -z/2 + 3, z, z, z*.14, .3); if(im) c.drawImage(im, -z/2, -z/2, z, z); if(ba){ var bw = ba.naturalWidth/3, w9 = u*.62, h9 = w9*ba.naturalHeight/bw; C.softShade(c, 1, u*.02 + h9*.52, w9*.46, u*.04, .4); c.drawImage(ba, bw, 0, bw, ba.naturalHeight, -w9/2, u*.02 - h9*.46, w9, h9); } }
       if(p.t === 'x') deck(c, u, q);
       if(p.one != null){ var ar = A.arrowPic('#fff4dc'); if(ar){ var ah = u*.40, aw = ah*ar.width/ar.height; c.save(); c.rotate(q*PI/2); c.shadowColor = 'rgba(40,24,20,.5)'; c.shadowBlur = u*.05; c.shadowOffsetY = u*.02; c.drawImage(ar, -aw/2, -ah/2, aw, ah); c.restore(); } }
@@ -28420,7 +28457,7 @@ window.SyrupLogic = (function(){
     }
     function deck(c, u, q){
       var x = -u*.47, y = -u*.215, w = u*.94, h = u*.43, ap = A.pattern(c, 'tx_asphalt', 150), j; C.softRect(c, x + u*.05, y - u*.05, w - u*.10, h + u*.16, u*.05, .60); C.claySlab(c, x, y, w, h, u*.05, '#b9b4bd', {lift:0, k:.6}); if(ap){ c.save(); c.globalAlpha = .34; c.fillStyle = ap; C.rrect(c, x, y + u*.05, w, h - u*.1, u*.02); c.fill(); c.restore(); }
-      c.save(); c.strokeStyle = 'rgba(255,248,228,.95)'; c.lineWidth = Math.max(1.6, u*.024); c.setLineDash([u*.085, u*.0637]); c.beginPath(); c.moveTo(x, 0); c.lineTo(x + w, 0); c.stroke(); c.restore();
+      for(j = 0; j < 4; j++) mark(c, ((j + .5)/4 - .5)*u, 0, PI/2, u, false);
       [y - u*.03, y + h - u*.065].forEach(function(yy){ C.softRect(c, x, yy + 3, w, u*.10, u*.04, .42); C.claySlab(c, x, yy, w, u*.10, u*.042, '#5fa58a', {lift:0, k:.8}); for(j = 0; j < 6; j++) C.claySlab(c, x + u*.02 + j*(w - u*.12)/5, yy - u*.022, u*.084, u*.144, u*.03, '#86c4aa', {lift:0, k:.7}); }); }
     var artN = 0, GLOW = null;
     function tileCv(k, q){
@@ -28544,9 +28581,10 @@ window.SyrupLogic = (function(){
       [[first, -1], [last, 1]].forEach(function(e){ var p = e[0], o = e[1]; if(!p) return; var el = u0*sc; put(p.x + Math.cos(p.a)*o*el/2, p.y + Math.sin(p.a)*o*el/2, p.a, el, o > 0 ? im.width - u0 : 0, u0, false, 1, lit(p.a) < .5, .4); });
       return true; }
     function ribbon(c, O, j){
-      var u = G.u, a = Math.max(u*.34, ROLL ? S.s + u*.16 : 0), b = S.lit[j], col = C.COLORS[KOL[j]].c, ok = S.ok[j] && b >= O.len; if(b <= a + 1) return; c.save(); c.lineCap = c.lineJoin = 'round'; c.strokeStyle = 'rgba(30,20,30,.28)'; c.lineWidth = u*.19; c.save(); c.translate(1, 2.5); trace(c, O, a, b); c.stroke(); c.restore();
-      c.strokeStyle = '#fff8ea'; c.lineWidth = u*.180; trace(c, O, a, b); c.stroke(); if(!roll3(c, O, a, b, col)){ c.strokeStyle = col; c.lineWidth = u*.122; trace(c, O, a, b); c.stroke(); c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = u*.034; c.translate(-u*.014, -u*.018); trace(c, O, a, b); c.stroke(); } c.restore();
-      var gap = u*.34, off = (S.time*u*.55) % gap, s, e, pp = A.pearl(KOL[j]), z = u*.135; if(pp) for(s = a + off; s < b - u*.06; s += gap){ if(O.hide.length && dark(O, s) < .7) continue; e = at(O, s); c.drawImage(pp, e.x - z/2, e.y - z/2, z, z); }
+      var u = G.u, a = Math.max(u*.34, ROLL ? S.s + u*.16 : 0), b = S.lit[j], col = C.COLORS[KOL[j]].c, ok = S.ok[j] && b >= O.len, e; if(b <= a + 1) return;
+      c.save(); c.lineCap = c.lineJoin = 'round'; c.strokeStyle = 'rgba(255,186,56,.17)'; c.lineWidth = u*.25; trace(c, O, a, b); c.stroke(); c.strokeStyle = 'rgba(255,216,120,.24)'; c.lineWidth = u*.12; trace(c, O, a, b); c.stroke(); c.restore();
+      (O.dash || []).forEach(function(d){ if(d.s < a || d.s > b) return; if(O.hide.length && dark(O, d.s) < .7) return; var f = Math.min(1, (b - d.s)/(u*.22)), w = C.save.calm ? 1 : 1 + .09*Math.sin(S.time*3.6 - d.s/u*1.7); c.save(); c.translate(d.x, d.y); c.scale(f*w, f*w); mark(c, 0, 0, d.a, u, true); c.restore(); });
+      if(L.cars.length > 1){ var gap = u*.68, off = (S.time*u*.5) % gap, s, pp = A.pearl(KOL[j]), z = u*.095; if(pp) for(s = a + off; s < b - u*.06; s += gap){ if(O.hide.length && dark(O, s) < .7) continue; e = at(O, s); c.drawImage(pp, e.x - z/2, e.y - z/2, z, z); } }
       if(!ok && S.go < 0){ e = at(O, b); var pu = .5 + .5*Math.sin(S.time*5 + j); if(C.clayRing) C.clayRing(c, e.x, e.y, u*(.10 + .035*pu), '#fff8ea', .9, 0); C.clayBall(c, e.x, e.y, u*.062, col); } }
     function rope(c){ if(!L.tie) return; var a = xy(L.tie[0]), b = xy(L.tie[1]), u = G.u, d = Math.hypot(b.x - a.x, b.y - a.y), ux = (b.x - a.x)/d, uy = (b.y - a.y)/d, sw = Math.sin(S.time*1.6)*u*.03, x0 = a.x + ux*u*.36, y0 = a.y + uy*u*.36, x1 = b.x - ux*u*.36, y1 = b.y - uy*u*.36, mx = (a.x + b.x)/2 - uy*u*.20 + sw, my = (a.y + b.y)/2 + ux*u*.20 + u*.05, go = function(w, col, da){ c.lineWidth = w; c.strokeStyle = col; c.setLineDash(da || []); c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(mx, my, x1, y1); c.stroke(); };
       c.save(); c.lineCap = 'round'; c.shadowColor = 'rgba(40,24,20,.45)'; c.shadowBlur = u*.06; c.shadowOffsetY = u*.05; go(u*.075, '#fff3dc'); c.shadowColor = 'transparent'; c.lineCap = 'butt'; go(u*.075, '#f0812f', [u*.08, u*.08]); c.restore(); [[x0, y0], [x1, y1]].forEach(function(p){ C.softShade(c, p[0] + 1, p[1] + u*.03, u*.08, u*.06, .35); C.clayBall(c, p[0], p[1], u*.062, '#f0812f'); }); }
@@ -29700,7 +29738,7 @@ window.TALES = {
 
 (function(){
   'use strict';
-  var C = window.Core, FIX = {4:1, 9:1, 14:1, 24:1, 34:1, 45:1, 56:1}, env = null, on = null, IW = 1236, IH = 330, PX = 100;
+  var C = window.Core, FIX = {9:1, 17:1, 25:1, 32:1, 41:1, 47:1, 56:1}, env = null, on = null, IW = 1236, IH = 330, PX = 100;
   var TX = {en:{title:'So close!', snow:'The snowball was faster this time. Ti\u2011Cône is fine, only a little cold.', bagel:'The bagel was faster this time. Ti\u2011Cône is fine, only full of sesame seeds.', back:'Push it back', safe:'Ti\u2011Cône is safe!', splash:'Save Ti\u2011Cône!', sub:'It is rolling down the mountain!'},
             fr:{title:'Si près!', snow:'La boule de neige a été plus rapide. Ti\u2011Cône va bien, il a juste un peu froid.', bagel:'Le bagel a été plus rapide. Ti\u2011Cône va bien, il est juste plein de graines de sésame.', back:'Repousser', safe:'Ti\u2011Cône est sauvé!', splash:'Sauve Ti\u2011Cône!', sub:'Ça dévale la montagne!'}};
   function tx(k){ return (TX[C.save.lang] || TX.en)[k]; }
@@ -29935,38 +29973,41 @@ window.TALES = {
   var C = window.Core, TI = 'Ti\u2011Cône', root = null, raf = 0;
   var WHO = {ti:[TI, TI], clock:['Captain Émile', 'Capitaine Émile'], bakery:['Sami, the baker', 'Sami, boulanger'], bus:['The bus driver', 'La chauffeuse d’autobus'], dep:['Lucie, from the dépanneur', 'Lucie, du dépanneur'],
     plateau:['Rosalie, the painter', 'Rosalie, peintre'], metro:['Yvette, stationmaster', 'Yvette, cheffe de gare'], rink:['Olivier, at the rink', 'Olivier, à la patinoire'], plow:['Marc, snowplow driver', 'Marc, déneigeur'], cross:['Théo, park ranger', 'Théo, gardien du parc']};
+
   var S = {
-    b2:[['clock', 'ch_clock_h', 'Up you go, into my handcart! First stop, the sugar shack. Nobody visits a city on an empty stomach.', 'Allez, hop, dans ma charrette! Premier arrêt, la cabane à sucre. On ne visite pas une ville le ventre vide.']],
+    b2:[['clock', 'ch_clock_h', 'Up you go, into my handcart! First stop, the bakery. Nobody visits a city on an empty stomach.', 'Allez, hop, dans ma charrette! Premier arrêt, la boulangerie. On ne visite pas une ville le ventre vide.'],
+        ['bakery', 'ch_bakery_h', 'So you are the cone who wants to see everything! Here the ovens burn wood, day and night. Shall we make a bagel?', 'C’est donc toi, le cône qui veut tout voir! Ici, les fours brûlent du bois, jour et nuit. On fait un bagel?']],
     b3:[['ti', 'tc_amazed', 'So this is the next street! I have been wondering about it all my life.', 'C’est donc ça, la rue d’à côté! Je me demandais depuis toujours à quoi elle ressemblait.'],
-        ['clock', 'ch_clock', 'It would be prettier if the signs were not all mixed up. Shall we?', 'Elle serait plus jolie si les panneaux n’étaient pas tout mêlés. On y va?']],
-    b4:[['ti', 'tc_think', 'Captain? I only wanted to see the mountain from closer. What is that rumbling?', 'Capitaine? Je voulais juste voir la montagne de plus près. C’est quoi, ce grondement?'],
+        ['clock', 'ch_clock', 'It would be prettier if the road were not all in pieces. Shall we?', 'Elle serait plus jolie si la rue n’était pas toute en morceaux. On y va?']],
+    b5:[['clock', 'ch_clock_h', 'Next stop, the sugar shack! Nobody leaves this city without tasting the maple syrup.', 'Prochain arrêt, la cabane à sucre! Personne ne quitte cette ville sans goûter au sirop d’érable.']],
+    b7:[['clock', 'ch_clock', 'This street would be prettier if the signs were not all mixed up. Shall we?', 'Cette rue serait plus jolie si les panneaux n’étaient pas tout mêlés. On y va?']],
+    b9:[['ti', 'tc_think', 'Captain? I only wanted to see the mountain from closer. What is that rumbling?', 'Capitaine? Je voulais juste voir la montagne de plus près. C’est quoi, ce grondement?'],
         ['clock', 'ch_clock_w', '{Thing}! And you cannot run! Sort the signs, quickly! Every finished pole buys us time.', '{Thing}! Et toi qui ne peux pas courir! Range les panneaux, vite! Chaque poteau terminé nous fait gagner du temps.']],
-    a4:[['ti', 'tc_laugh', 'That was the best view of my life. And the worst.', 'C’était la plus belle vue de ma vie. Et la pire.'],
+    a9:[['ti', 'tc_laugh', 'That was the best view of my life. And the worst.', 'C’était la plus belle vue de ma vie. Et la pire.'],
         ['clock', 'ch_clock_h', 'A mountain in the middle of a city! One day, somebody will take you to the very top.', 'Une montagne au beau milieu d’une ville! Un jour, quelqu’un t’emmènera tout en haut.']],
-    b5:[['ti', 'tc_point', 'Look, somebody is moving house! Let us help them fill the truck.', 'Regarde, quelqu’un déménage! Aidons-les à remplir le camion.']],
-    b8:[['clock', 'ch_clock', 'This one is harder. But nothing is rolling today, so take your time.', 'Celui-ci est plus difficile. Mais rien ne déboule aujourd’hui, alors prends ton temps.']],
-    b9:[['ti', 'tc_amazed', 'I only tasted the syrup, and now I am stuck to the ground!', 'J’ai juste goûté le sirop, et me voilà collé au sol!'],
+    b10:[['ti', 'tc_point', 'Look, somebody is moving house! Let us help them fill the truck.', 'Regarde, quelqu’un déménage! Aidons-les à remplir le camion.']],
+    b12:[['clock', 'ch_clock', 'This one is harder. But nothing is rolling today, so take your time.', 'Celui-ci est plus difficile. Mais rien ne déboule aujourd’hui, alors prends ton temps.']],
+    b32:[['ti', 'tc_amazed', 'I only tasted the syrup, and now I am stuck to the ground!', 'J’ai juste goûté le sirop, et me voilà collé au sol!'],
         ['clock', 'ch_clock_w', 'And look what is coming! Fill the bottles, every full one buys us time.', 'Et regarde ce qui arrive! Remplis les bouteilles, chaque bouteille pleine nous fait gagner du temps.']],
-    b11:[['bakery', 'ch_bakery_h', 'So you are the cone who wants to see everything! Here the ovens burn wood, day and night. Shall we make a bagel?', 'C’est donc toi, le cône qui veut tout voir! Ici, les fours brûlent du bois, jour et nuit. On fait un bagel?']],
-    a11:[['ti', 'tc_laugh', 'My first bagel, still warm! Now I know why the whole city gets up early.', 'Mon premier bagel, encore chaud! Je comprends pourquoi toute la ville se lève tôt.']],
-    b14:[['ti', 'tc_amazed', 'Oh no. Do you hear that too?', 'Oh non. Tu entends ça, toi aussi?'],
+    a2:[['ti', 'tc_laugh', 'My first bagel, still warm! Now I know why the whole city gets up early.', 'Mon premier bagel, encore chaud! Je comprends pourquoi toute la ville se lève tôt.']],
+    b17:[['ti', 'tc_amazed', 'Oh no. Do you hear that too?', 'Oh non. Tu entends ça, toi aussi?'],
         ['clock', 'ch_clock_w', 'It is back, and it is bigger. Quick, the signs!', 'Ça recommence, en plus gros. Vite, les panneaux!']],
-    b16:[['bus', 'busside', 'Everybody on board! Cones ride for free today. Help me seat them all by colour, and we leave.', 'Tout le monde à bord! Aujourd’hui, c’est gratuit pour les cônes. Aide-moi à les placer par couleur, et on part.']],
+    b11:[['bus', 'busside', 'Everybody on board! Cones ride for free today. Help me seat them all by colour, and we leave.', 'Tout le monde à bord! Aujourd’hui, c’est gratuit pour les cônes. Aide-moi à les placer par couleur, et on part.']],
     b20:[['ti', 'tc_amazed', 'A house made of boxes, piled up like toys! Do people really live in there?', 'Une maison faite de boîtes, empilées comme des jouets! Des gens habitent vraiment là-dedans?'],
         ['clock', 'ch_clock_h', 'They do. And the roof of one is the garden of the next.', 'Mais oui. Et le toit de l’un, c’est le jardin de l’autre.']],
-    b22:[['dep', 'nb_owner', 'You are the cone everybody is talking about! Tidy these shelves with me, and you ride in my red wagon.', 'C’est toi, le cône dont tout le monde parle! Range ces tablettes avec moi, et je t’emmène dans ma voiturette rouge.']],
-    a22:[['ti', 'tc_rest_o', 'Nobody ever talked about me before.', 'C’est la première fois qu’on parle de moi.']],
-    b24:[['ti', 'tc_amazed', 'Rumble, rumble... You know what that means!', 'Broum, broum... Tu sais ce que ça veut dire!']],
-    b26:[['plateau', 'ch_plateau_h', 'On the Plateau, the stairs are outside the houses! I painted this street yesterday. Can you see what I changed?', 'Sur le Plateau, les escaliers sont dehors! J’ai repeint cette rue hier. Tu vois ce que j’ai changé?']],
-    b31:[['metro', 'ch_windsor', 'There is a whole city under the city, and trains that run on tires. Join the stations, and I will show you.', 'Il y a toute une ville sous la ville, et des trains qui roulent sur des pneus. Relie les stations, et je te la montre.']],
-    a31:[['ti', 'tc_star', 'It sings three notes when it leaves! Again! Again!', 'Il chante trois notes en partant! Encore! Encore!']],
-    b34:[['clock', 'ch_clock_w', 'Everybody off the hill! Except you, of course.', 'Tout le monde hors de la pente! Sauf toi, évidemment.']],
-    b36:[['ti', 'tc_think', 'A postcard, in pieces! Put it together, and we will see where to go next.', 'Une carte postale en morceaux! Assemble-la, et on verra où aller ensuite.']],
+    b18:[['dep', 'nb_owner', 'You are the cone everybody is talking about! Tidy these shelves with me, and you ride in my red wagon.', 'C’est toi, le cône dont tout le monde parle! Range ces tablettes avec moi, et je t’emmène dans ma voiturette rouge.']],
+    a18:[['ti', 'tc_rest_o', 'Nobody ever talked about me before.', 'C’est la première fois qu’on parle de moi.']],
+    b25:[['ti', 'tc_amazed', 'Rumble, rumble... You know what that means!', 'Broum, broum... Tu sais ce que ça veut dire!']],
+    b16:[['plateau', 'ch_plateau_h', 'On the Plateau, the stairs are outside the houses! I painted this street yesterday. Can you see what I changed?', 'Sur le Plateau, les escaliers sont dehors! J’ai repeint cette rue hier. Tu vois ce que j’ai changé?']],
+    b21:[['metro', 'ch_windsor', 'There is a whole city under the city, and trains that run on tires. Join the stations, and I will show you.', 'Il y a toute une ville sous la ville, et des trains qui roulent sur des pneus. Relie les stations, et je te la montre.']],
+    a21:[['ti', 'tc_star', 'It sings three notes when it leaves! Again! Again!', 'Il chante trois notes en partant! Encore! Encore!']],
+    b41:[['clock', 'ch_clock_w', 'Everybody off the hill! Except you, of course.', 'Tout le monde hors de la pente! Sauf toi, évidemment.']],
+    b26:[['ti', 'tc_think', 'A postcard, in pieces! Put it together, and we will see where to go next.', 'Une carte postale en morceaux! Assemble-la, et on verra où aller ensuite.']],
     a41:[['ti', 'tc_cheer_m', 'I am the fastest cone in the world! Also the only one on a sled.', 'Je suis le cône le plus rapide du monde! Et aussi le seul en traîneau.']],
-    b45:[['ti', 'tc_amazed', 'Why is it always me at the bottom of the hill?', 'Pourquoi c’est toujours moi, en bas de la pente?'],
+    b47:[['ti', 'tc_amazed', 'Why is it always me at the bottom of the hill?', 'Pourquoi c’est toujours moi, en bas de la pente?'],
         ['clock', 'ch_clock', 'Because you always ask for the view.', 'Parce que tu demandes toujours à voir la vue.']],
-    b47:[['plow', 'nb_plaid', 'Snow up to the windows! Climb in the back. Here we clear the whole city, every single street.', 'De la neige jusqu’aux fenêtres! Monte derrière. Ici, on déneige toute la ville, chaque rue sans exception.']],
-    b53:[['clock', 'ch_clock_h', 'The big crossing is open, and nobody waits for anybody. Stand in the middle, little one. It is what a cone does best.', 'Le grand carrefour est ouvert, et personne n’attend personne. Mets-toi au milieu, mon petit. C’est ce qu’un cône fait de mieux.']],
+    b33:[['plow', 'nb_plaid', 'Snow up to the windows! Climb in the back. Here we clear the whole city, every single street.', 'De la neige jusqu’aux fenêtres! Monte derrière. Ici, on déneige toute la ville, chaque rue sans exception.']],
+    b4:[['clock', 'ch_clock_h', 'The big crossing is open, and nobody waits for anybody. Stand in the middle, little one. It is what a cone does best.', 'Le grand carrefour est ouvert, et personne n’attend personne. Mets-toi au milieu, mon petit. C’est ce qu’un cône fait de mieux.']],
     a60:[['cross', 'ch_cross_h', 'Hold on tight. Three, two, one... Here we are. The very top.', 'Tiens-toi bien. Trois, deux, un... Nous y voilà. Tout en haut.', '@chap_royal_eve'],
         ['ti', 'tc_rest_o', 'I can see my corner from here. It is so small.', 'D’ici, je vois mon coin de rue. Il est tout petit.', '@chap_royal_eve'],
         ['clock', 'ch_clock_h', 'And look at all those lit windows. They were dark when you left.', 'Et regarde toutes ces fenêtres allumées. Quand tu es parti, elles étaient éteintes.', '@chap_royal_eve']]
@@ -30049,7 +30090,7 @@ window.TALES = {
     boat: {im:'rd_boat', w:744, h:312, cone:[548, 186], ext:[0, 744], f:[[6,186, 150,203, 300,203, 420,200, 560,177, 640,150, 700,112, 744,60, 744,312, 6,312], [296,186, 480,149, 486,163, 306,208]], sp:[], sit:['ch_clock_h', 226, 200, 310], water:1}
   }, HAVE = {kp_clock:1, kp_bakery:1, kp_plateau:1, kp_windsor:1, kp_market:1}, CONE = 212;
 
-  var LINE = ['clock', 'clock', 'bakery', 'bus', 'dep', 'plateau', 'metro', 'clock', 'rink', 'plow', 'bus', 'cross'];
+  var LINE = ['clock', 'bakery', 'bus', 'plateau', 'dep', 'metro', 'plow', 'clock', 'rink', 'bakery', 'bus', 'cross'];
 
   var TOWN = [['clock', 'plow', 'dep', 'bus', 'market'], ['plateau', 'bakery', 'dep', 'metro', 'bus'], ['cross', 'plateau', 'bus', 'cross', 'rink'], ['sea', 'clock', 'market', 'bus', 'sea'], ['market', 'dep', 'bakery', 'plateau', 'market'],
     ['sea', 'cross', 'metro', 'bus', 'sea'], ['bus', 'plateau', 'metro', 'dep', 'bus'], ['bakery', 'sea', 'cross', 'plow', 'sea'], ['plateau', 'bakery', 'metro', 'market', 'bakery'], ['rink', 'plow', 'clock', 'rink', 'plow']];
@@ -33380,18 +33421,21 @@ window.RestoreStory = {
 
 
 
-  var ROUTE = [['cone',-1],['syrup',0],['signs',-1],['signs',0],['move',0],['syrup',1],['cone',0],['signs',1],['syrup',2],['move',1],
-               ['bagel',0],['move',2],['syrup',3],['signs',2],['bus',-1],['move',3],['signs',3],['syrup',4],['bus',0],['move',4],
-               ['syrup',5],['dep',0],['bagel',1],['signs',4],['bus',1],['find',0],['bus',2],['signs',5],['dep',1],['move',5],
-               ['metro',-2],['syrup',6],['bagel',2],['signs',6],['metro',-1],['swap',0],['find',1],['bus',4],['move',6],['dep',2],
-               ['find',2],['syrup',7],['swap',1],['cone',1],['signs',7],['metro',0],['plow',-1],['bagel',3],['cone',2],['move',7],
-               ['bus',6],['syrup',8],['traffic',-1],['find',3],['dep',3],['signs',8],['plow',0],['traffic',0],['swap',2],['syrup',9],
-               ['dep',4],['signs',10],['cone',3],['syrup',10],['signs',12],['dep',5],['syrup',11],['cone',4],['dep',6],['move',8],
+
+
+
+  var ROUTE = [['traffic',-1],['bagel',0],['cone',-1],['traffic',0],['syrup',0],['bagel',1],['signs',-1],['cone',0],['signs',0],['move',0],
+               ['bus',-1],['syrup',1],['move',1],['traffic',1],['bus',0],['find',0],['signs',1],['dep',0],['syrup',2],['bus',1],
+               ['metro',-2],['move',2],['metro',-1],['bagel',2],['signs',2],['swap',0],['dep',1],['bus',2],['metro',0],['traffic',2],
+               ['find',1],['syrup',4],['plow',-1],['move',3],['cone',1],['bus',3],['signs',4],['plow',0],['dep',2],['swap',1],
+               ['syrup',6],['move',4],['find',2],['metro',1],['bus',4],['bagel',3],['signs',6],['move',5],['cone',2],['bus',5],
+               ['dep',3],['find',3],['syrup',8],['metro',2],['move',6],['signs',8],['bus',6],['move',7],['swap',2],['syrup',9],
+               ['dep',4],['signs',10],['cone',3],['syrup',10],['signs',12],['dep',5],['syrup',11],['cone',4],['traffic',3],['move',8],
                ['cone',5],['dep',7],['plow',3],['cone',6],['signs',14],['dep',8],['bagel',4],['cone',8],['metro',3],['find',4],
                ['dep',11],['metro',6],['cone',9],['find',7],['metro',9],['find',10],['syrup',12],['cone',10],['find',12],['bus',8],
-               ['syrup',13],['bus',9],['swap',3],['find',14],['syrup',14],['move',9],['swap',5],['find',17],['syrup',15],['swap',6],
+               ['syrup',13],['bus',9],['swap',3],['find',14],['traffic',4],['move',9],['swap',5],['find',17],['syrup',15],['swap',6],
                ['plow',5],['bus',11],['find',18],['syrup',16],['swap',8],['bus',13],['syrup',17],['find',20],['dep',12],['swap',9],
-               ['bus',15],['find',21],['syrup',18],['swap',10],['bus',17],['traffic',3],['find',22],['syrup',19],['traffic',6],['bus',18],
+               ['bus',15],['find',21],['syrup',18],['swap',10],['bus',17],['traffic',5],['find',22],['syrup',19],['traffic',6],['bus',18],
                ['bagel',5],['swap',11],['syrup',20],['bagel',6],['traffic',9],['bus',19],['swap',12],['bagel',7],['traffic',12],['move',10],
                ['cone',11],['bagel',8],['swap',13],['traffic',13],['move',11],['plow',8],['traffic',14],['plow',11],['metro',10],['traffic',16],
                ['plow',14],['signs',15],['traffic',17],['plow',16],['signs',17],['metro',13],['traffic',18],['signs',19],['plow',18],['metro',16],
@@ -33489,8 +33533,8 @@ window.RestoreStory = {
 
 
 
-  var BUILT_IN_STOPS = DISTRICTS[0].stops, LEVELS_KEY = 'detour-levels-5', LEVELS_GEN = 5;
-  try { localStorage.removeItem('detour-levels'); localStorage.removeItem('detour-levels-4'); } catch(e){}
+  var BUILT_IN_STOPS = DISTRICTS[0].stops, LEVELS_KEY = 'detour-levels-6', LEVELS_GEN = 6;
+  try { localStorage.removeItem('detour-levels'); localStorage.removeItem('detour-levels-4'); localStorage.removeItem('detour-levels-5'); } catch(e){}
   var LEVEL_GAMES = ['bus', 'metro', 'signs', 'traffic', 'run', 'plow', 'find', 'syrup', 'dep', 'move', 'bagel', 'cone', 'swap'];
   function levelsCheck(o){
     if(!o || o.v !== 1 || o.gen !== LEVELS_GEN || !Array.isArray(o.route) || o.route.length < BUILT_IN_STOPS || o.route.length > 1500) return null;
@@ -33600,7 +33644,7 @@ window.RestoreStory = {
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 174;
+  var APP_VERSION = 175;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -35921,7 +35965,10 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
       c.drawImage(im, -w*f[0], -h*f[1], w, h);
     c.restore();
     }
-    if(window.Rescue && !starsAt(i) && Rescue.at(i)) Rescue.badge(c, x - Rr*.80, y - Rr*.62, 13, reduceMotion || C.save.calm ? 0 : map.time);
+
+
+    var rbLow = current && window.Ride && Ride.riding && Ride.riding();
+    if(window.Rescue && !starsAt(i) && Rescue.at(i)) Rescue.badge(c, x - Rr*(rbLow ? 1.0 : .80), y + Rr*(rbLow ? .46 : -.62), 13, reduceMotion || C.save.calm ? 0 : map.time);
     if(!open) return;
     var ny = key === 'btn_crown' ? y + R*0.2*STOP_SQ : y + 1, nf = key === 'btn_crown' ? R*0.8 : R*0.95;
     c.font = Math.round(nf) + 'px "Fredoka", "Poppins Text", sans-serif';
