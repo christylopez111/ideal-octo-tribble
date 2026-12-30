@@ -1,7 +1,7 @@
 {
- "version": 172,
+ "version": 173,
  "api": 1,
- "built": "2026-12-29T23:15:55.626Z",
+ "built": "2026-12-30T03:46:21.975Z",
  "files": {
   "assets/app/icon-180.png": {
    "sha": "f6a827ef984846211779d3b11b05749a52f2718bdef8fedd8ba50cf3f2464e55",
@@ -2491,6 +2491,14 @@
    "sha": "86ed77cfd61988e6ab491f944bc59adf1896254e0a3626441c04065246bc439d",
    "size": 130944
   },
+  "assets/ui/cl_ahead.webp": {
+   "sha": "145a2b6ad882ce7f4d94eae7587bb69cd8ac18f5db7f4d544011a75da9ee943f",
+   "size": 4230
+  },
+  "assets/ui/cl_arrow.webp": {
+   "sha": "4bf8348cf6967f1ed088cbeb17caeb133e80d32726059e1d3cdfc113555edc7d",
+   "size": 6920
+  },
   "assets/ui/cl_disc.webp": {
    "sha": "a23586e86de107816cde5af0d4ccb1be4bda8fc8012c476a792a09633c8b17b8",
    "size": 9910
@@ -2542,6 +2550,10 @@
   "assets/ui/cr_night.webp": {
    "sha": "a192f547cddb8cc43514fce8644b9d8099dc73fa0e01c1d9358605ba85e59d45",
    "size": 293968
+  },
+  "assets/ui/cr_stop.webp": {
+   "sha": "a40511d683f0d7aafb7dfc6d4f5e0c6e8f52a99c0157d836d7e2162d87c94a85",
+   "size": 11508
   },
   "assets/ui/day_coins_1.webp": {
    "sha": "707006ce78f78494cac19180a6aa7b2602cea1b3dbf20ea62cae62c025c20ef7",
@@ -4296,8 +4308,8 @@
    "size": 5712
   },
   "assets/ui/hs_moon.webp": {
-   "sha": "58450ba024f52e5a58ff59a0338087adeb58b9ce498f5b729f787c2f7029beab",
-   "size": 2602
+   "sha": "e4de662cccdf6fefb7be4cb7c06f0af5fb7e5cdefaf042161b1e0bd3279313eb",
+   "size": 11148
   },
   "assets/ui/hs_spring_a.webp": {
    "sha": "79650d1c678966be61a0c8f776026f8f97676ea41f593ff834e60de14b8f0055",
@@ -9675,6 +9687,10 @@
    "sha": "4161125252e2daef230eb30a1f076e73a82e50dad3f1b63e1fe1804d9a72f1d6",
    "size": 4810
   },
+  "assets/ui/sy_drop_s.webp": {
+   "sha": "b7133655e186ff026b4847e7e2d9fb87b39dc79e63082c1551d6f823e5c13adc",
+   "size": 4140
+  },
   "assets/ui/sy_evap.webp": {
    "sha": "864a5e866c35d22572a83e28178b91c29d6cf982cf1a142121d68aa90dca9be6",
    "size": 26252
@@ -9707,6 +9723,10 @@
    "sha": "e020558332db9635c3e22147bef546d485dbc13c955a292ed11fb597ad19ac03",
    "size": 5232
   },
+  "assets/ui/sy_leaf_s.webp": {
+   "sha": "b8c43bbaae56f9f45aea73e025d08ab8abe185ae96ce2607ed89aafe8e1a7b8c",
+   "size": 3442
+  },
   "assets/ui/sy_logs.webp": {
    "sha": "9213933d7652171c4b3182341e3c1d79bfc527f2c5de7f384a8041a9b1945545",
    "size": 14712
@@ -9714,6 +9734,10 @@
   "assets/ui/sy_moon.webp": {
    "sha": "b070391587c9097a817a7a4cb365637e6f78d1ea5ebdbce0cd50a81eb8de890f",
    "size": 4340
+  },
+  "assets/ui/sy_moon_s.webp": {
+   "sha": "5ead07fc67c6d2b049ce08ac9317da1d0d259ce1aeb174f1bfac5988c2138c92",
+   "size": 3072
   },
   "assets/ui/sy_pland0.webp": {
    "sha": "18b0f494c88e271f96d9e467efd3b4202aeda0ff8406e52a8ee7dd20fbdaf4d8",
@@ -9835,9 +9859,25 @@
    "sha": "64a22215827950863fffbb9220abed94c4ae1595bcb24fb2174d3b789490b6e5",
    "size": 9612
   },
+  "assets/ui/sy_strip1.webp": {
+   "sha": "06a21c1f6e7f4100b67c43b14a249550d9be292cb73741ec5d5e2a56aa8288c4",
+   "size": 23008
+  },
+  "assets/ui/sy_strip2.webp": {
+   "sha": "c722a41f5e0e08dbb333c6e63161c6edb444e98340dd8f6bb4b85347116eddc4",
+   "size": 23984
+  },
+  "assets/ui/sy_strip3.webp": {
+   "sha": "4e5a2b259e66d9081305835d118da57ba19b714849b974bcd30a95d1f2220f70",
+   "size": 24226
+  },
   "assets/ui/sy_sun.webp": {
    "sha": "d157a58ea19b5def75dad492bfcec1a3775fc08e00167a8204be4fd4fb3bf267",
    "size": 4940
+  },
+  "assets/ui/sy_sun_s.webp": {
+   "sha": "427f8cd7a5b1db25495118ca31e71fe9bae655591b09ba0a9e211a2c4dc3e1e9",
+   "size": 4012
   },
   "assets/ui/sy_swing.webp": {
    "sha": "92a6c32a578866f8279893dad6a997c57ea96cdfc2bcd9060a35ce569e5aa695",
@@ -9858,6 +9898,10 @@
   "assets/ui/sy_tree.webp": {
    "sha": "57d938f03c287a644393f096dc1cd77ccb17610a7796d4951931357e50ed66d8",
    "size": 4606
+  },
+  "assets/ui/sy_tree_s.webp": {
+   "sha": "d1aa1665fbb3714b0c673f4cda86a4653ced08ddbc1fd698522b3c1e97ebea8f",
+   "size": 2846
   },
   "assets/ui/sy_vat.webp": {
    "sha": "0f66a65b9167dd3a27e41cbbfd124fc51cc5532d997e21106c4f033e49de410d",
@@ -10260,8 +10304,8 @@
    "size": 45656
   },
   "index.html": {
-   "sha": "8f70cb3c8184c9c7d5e37897a8c83e44bb7c4b6845b8250f6b6f58f37feb07a1",
-   "size": 3081461
+   "sha": "985d55c6ce04da865bc430c6da96288e40283f5d76741531b892556e98a3a4ed",
+   "size": 3083088
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
