@@ -1,7 +1,7 @@
 {
- "version": 177,
+ "version": 178,
  "api": 1,
- "built": "2026-12-30T21:17:05.243Z",
+ "built": "2026-12-30T22:12:59.080Z",
  "files": {
   "assets/app/icon-180.png": {
    "sha": "f6a827ef984846211779d3b11b05749a52f2718bdef8fedd8ba50cf3f2464e55",
@@ -10456,8 +10456,8 @@
    "size": 417126
   },
   "assets/ui/veh_3d.webp": {
-   "sha": "9fe6c4f3a3f0260503a68b75e21c5ed9a8d5a27773b8fa26532f09bdae29742d",
-   "size": 291284
+   "sha": "b31f1e2f32d1604bf66284f315c6efb8be9e3e5691e8e37d1570c8a231aa212f",
+   "size": 386732
   },
   "assets/ui/veh_iso.webp": {
    "sha": "ab61e7fac4ddf825fa279e346de8bf38d0ecbe7735fa9a16d361058f5ba17a4a",
@@ -10466,10 +10466,6 @@
   "assets/ui/veh_iso2.webp": {
    "sha": "214e270b8a899027c0b66d1d468788763459df8fcd3b7b5ba0264f2d46919ed4",
    "size": 332604
-  },
-  "assets/ui/veh_iso3.webp": {
-   "sha": "0845e0842365ec6f7bfd1a5887e4639eee056b784a897e43ec5230da27f9c1b0",
-   "size": 676074
   },
   "assets/ui/walk_dad.webp": {
    "sha": "c67450fe7ab31e327196021b3f05e43679703bd24108bbb103b20d764b4bd30d",
@@ -10496,8 +10492,8 @@
    "size": 45656
   },
   "index.html": {
-   "sha": "1151fe5848dec11bef5033c1f20b757e1f34b66f65a2d5fc3b80d4b1581243f2",
-   "size": 3116299
+   "sha": "6a694b9252fb94ae700b59bee12218684e0b79e06ffc6ab38e86fde8134d36c2",
+   "size": 3113223
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
