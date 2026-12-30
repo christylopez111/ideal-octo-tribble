@@ -2525,6 +2525,22 @@ html.calm .boost.teach{ animation:none; box-shadow:0 0 0 5px rgba(255,181,46,.6)
 .sc-gr{ background:none; box-shadow:none; border:0 solid transparent; border-image:url(assets/ui/tile_on.webp) 27 fill / 15px / 2px stretch; border-radius:0; padding:11px 11px 12px; filter:drop-shadow(0 3px 4px rgba(90,60,30,.2)); }
 .sc-ch, .sc-ch.got, .sc-ch.open, .sc-ch.test, .sc-ch.test.got{ background:none; box-shadow:none; border:0 solid transparent; border-image:url(assets/ui/tile_off.webp) 27 fill / 11px / 2px stretch; border-radius:0; }
 .sc-ch b{ -webkit-hyphens:auto; hyphens:auto; overflow-wrap:break-word; }
+
+
+
+
+.sc-ch{ min-height:58px; padding:11px 3px 6px !important; }
+
+.logbox.code{ height:54px !important; line-height:15px !important; margin:0 0 6px !important; overflow:hidden; }
+#bkIn.logbox.code{ height:40px !important; overflow:auto; }
+
+
+#film .alb-dish{ background:none !important; box-shadow:none !important; border:0 solid transparent !important; border-image:url(assets/ui/tile_on.webp) 27 fill / 13px / 2px stretch !important; border-radius:0 !important; overflow:visible !important; padding:7px 7px 8px !important; filter:drop-shadow(0 3px 4px rgba(90,60,30,.2)); }
+#film .alb-pic{ border-radius:9px; }
+#film .alb-dish.locked::before{ left:7px; right:7px; top:7px; border-radius:9px; }
+#film .alb-dish:nth-child(3) .alb-pic{ background-size:auto 175% !important; background-position:42% 66% !important; }
+#film .alb-dish:nth-child(4) .alb-pic{ background-size:auto 165% !important; background-position:36% 68% !important; }
+.sc-list{ padding-top:10px; padding-bottom:10px; -webkit-mask-image:linear-gradient(#0000, #000 12px, #000 calc(100% - 12px), #0000); mask-image:linear-gradient(#0000, #000 12px, #000 calc(100% - 12px), #0000); }
 .sc-ch.open{ border-image-source:url(assets/ui/tile_on.webp); border-image-slice:27 fill; filter:drop-shadow(0 2px 2px rgba(90,60,30,.25)); } .sc-ch.got{ border-image-source:url(assets/ui/tile_sun.webp); border-image-slice:27 fill; } .sc-ch.test{ border-image-source:url(assets/ui/tile_test.webp); border-image-slice:27 fill; }
 .rd-view{ position:relative; margin:2px auto 10px; height:min(252px, 29vh); border-radius:18px; overflow:hidden; box-shadow:0 0 0 5px #fff8ea, 0 7px 14px rgba(70,45,20,.28); }
 .rd-view canvas{ display:block; width:100%; height:100%; }
@@ -3262,7 +3278,8 @@ html.night.night #film .film-share i{background:no-repeat center/contain url(ass
 html.night.night #film .alb-card{background:var(--grain), radial-gradient(130% 90% at 25% 0%, rgba(71,63,110,0.338), rgba(71,63,110,0) 55%), var(--pp-card-lo,#443c69);box-shadow:inset 0 -8px 14px rgba(8,6,30,0.24), inset 0 4px 4px rgba(190,180,240,0.168), 0 10px 0 var(--pp-card-deep,#3d375d), 0 22px 40px rgba(8,6,30,0.525)}
 html.night.night #film .alb-card h2{color:#f6e8d4}
 html.night.night #film .alb-dish{border:0;background:var(--grain), #453e6c;box-shadow:inset 0 -4px 7px rgba(8,6,30,0.21), 0 4px 0 #3e385f, 0 8px 12px rgba(8,6,30,0.27);color:#f0eafc}
-html.night.night #film .alb-pic{background-size:cover;background-position:center 60%}
+html.night.night #film .alb-pic{background-position:center 60%}
+html.night.night #film .alb-dish{border-image-source:url(assets/ui/n_tile_on.webp) !important}
 html.night.night #film .alb-name{color:#f6e8d4}
 html.night.night #film .alb-dish.locked::before{background:url(assets/ui/bt_stone.webp) center/62% no-repeat}
 html.night.night #film .alb-dish.locked .alb-name{color:#dec8b2}
@@ -28621,11 +28638,14 @@ window.SyrupLogic = (function(){
 
 
 
-  var TW = {jgs_lookout:[2,4,6,6,5], chap_oldmtl:[2,5,4,8,12], tale_o1:[0,2,3,0,8], jgs_stairs:[0,8,5,6,8], film_1:[0,0,0,4,5], jgs_marketday:[0,0,0,2,0], chap_plateau:[2,4,2,2,7], tale_o2:[0,2,7,8,9], jgs_fireworks:[4,9,14,12,21], film_2:[0,2,4,6,12], chap_royal:[0,0,2,0,5], jgs_canalsummer:[0,2,2,0,0], tale_o3:[0,4,8,14,15], film_3:[5,10,14,17,20], jgs_dome:[0,0,0,12,6], chap_port:[0,2,9,11,12], tale_o4:[0,0,4,7,9], jgs_skating:[2,4,6,8,10], film_4:[2,6,11,9,15], chap_market:[2,2,2,5,5], jgs_lanterns:[2,4,6,6,9], film_5:[2,0,10,10,15], chap_islands:[3,3,7,6,11], jgs_sugarwoods:[0,2,0,2,2], film_6:[0,0,4,2,4], chap_fest:[2,4,6,7,11], jgs_stacked:[6,2,2,4,7], chap_lachine:[0,0,3,4,7], jgs_snowday:[0,0,0,0,0], chap_mileend:[0,2,5,5,14], jgs_parkmusic:[5,10,11,18,16], chap_xmas:[2,4,5,8,13]};
+  var TW = {jgs_lookout:[2,4,6,6,5], chap_oldmtl:[2,5,4,8,12], tale_o1:[0,2,3,0,8], jgs_stairs:[0,8,5,6,8], film_1:[0,5,8,8,9], jgs_marketday:[0,0,0,2,0], chap_plateau:[2,4,2,2,7], tale_o2:[0,2,7,8,9], jgs_fireworks:[4,9,14,12,21], film_2:[0,0,2,0,0], chap_royal:[0,0,2,0,5], jgs_canalsummer:[0,2,2,0,0], tale_o3:[0,4,8,14,15], film_3:[7,12,15,17,23], jgs_dome:[0,0,0,12,6], chap_port:[0,2,9,11,12], tale_o4:[0,0,4,7,9], jgs_skating:[2,4,6,8,10], film_4:[4,10,15,16,22], chap_market:[2,2,2,5,5], jgs_lanterns:[2,4,6,6,9], film_5:[0,4,6,8,10], chap_islands:[3,3,7,6,11], jgs_sugarwoods:[0,2,0,2,2], film_6:[0,2,6,0,2], chap_fest:[2,4,6,7,11], jgs_stacked:[6,2,2,4,7], chap_lachine:[0,0,3,4,7], jgs_snowday:[0,0,0,0,0], chap_mileend:[0,2,5,5,14], jgs_parkmusic:[5,10,11,18,16], chap_xmas:[2,4,5,8,13]};
   function twins(img, N){ var r = TW[img], i = N <= 12 ? 0 : N <= 20 ? 1 : N <= 24 ? 2 : N <= 30 ? 3 : 4; return r ? r[i]/[12, 20, 24, 30, 35][i] : 0; }
   function painting(n, N, turn){
     var L = (window.Jigsaw && window.Jigsaw.list) || [], open = L.filter(function(p){ return p.at <= Math.max(12, C.save.reached || 1); }), keep;
     if(N > 12 || turn){ keep = open.filter(function(p){ return !/^film_/.test(p.img); }); if(keep.length >= 3) open = keep; }
+
+
+    keep = open.filter(function(p){ return twins(p.img, N)*N <= 2.01; }); if(keep.length >= 3) open = keep;
     if(N > 12 && open.length > 3){ keep = open.slice().sort(function(a, b){ return twins(a.img, N) - twins(b.img, N) || a.at - b.at; }).slice(0, Math.max(3, Math.ceil(open.length/2))); open = open.filter(function(p){ return keep.indexOf(p) >= 0; }); }
     var q = open.length, k = [7, 5, 11, 13].filter(function(z){ return q % z; })[0]; return q ? open[((n*k) % q + q) % q] : {img:'jgs_lookout', en:'', fr:''}; }
   function lang(){ return C.save.lang === 'fr' ? 'fr' : 'en'; }
@@ -28828,22 +28848,22 @@ window.SyrupLogic = (function(){
     {id:'plateau', img:'chap_plateau', at:40, en:'The Plateau', fr:'Le Plateau'},
     {id:'tale2', img:'tale_o2', at:55, en:'The keepers, part 2', fr:'Les gardiens, partie 2'},
     {id:'fireworks', img:'jgs_fireworks', at:70, en:'Fireworks over the bridge', fr:'Feux d’artifice sur le pont'},
-    {id:'taffy', img:'film_2', fy:0.62, at:85, en:'Maple taffy on snow', fr:'Tire d’érable sur la neige'},
+    {id:'taffy', img:'film_2', fy:0.52, at:85, en:'Maple taffy on snow', fr:'Tire d’érable sur la neige'},
     {id:'royal', img:'chap_royal', at:100, en:'Mount Royal', fr:'Mont Royal'},
     {id:'canalsummer', img:'jgs_canalsummer', at:115, en:'Summer on the canal', fr:'L’été au canal'},
     {id:'tale3', img:'tale_o3', at:130, en:'The keepers, part 3', fr:'Les gardiens, partie 3'},
-    {id:'poutine', img:'film_3', fy:0.55, at:150, en:'Poutine', fr:'Poutine'},
+    {id:'poutine', img:'film_3', fy:0.47, at:150, en:'Poutine', fr:'Poutine'},
     {id:'dome', img:'jgs_dome', at:170, en:'The glass dome in autumn', fr:'Le dôme en automne'},
     {id:'port', img:'chap_port', at:190, en:'The Old Port', fr:'Le Vieux-Port'},
     {id:'tale4', img:'tale_o4', at:210, en:'The keepers, part 4', fr:'Les gardiens, partie 4'},
     {id:'skating', img:'jgs_skating', at:230, en:'Skating by the big wheel', fr:'Patin près de la grande roue'},
-    {id:'smoked', img:'film_4', fy:0.55, at:250, en:'Smoked meat on rye', fr:'Smoked meat sur pain de seigle'},
+    {id:'smoked', img:'film_4', fy:0.47, at:250, en:'Smoked meat on rye', fr:'Smoked meat sur pain de seigle'},
     {id:'market', img:'chap_market', at:275, en:'Market day', fr:'Jour de marché'},
     {id:'lanterns', img:'jgs_lanterns', at:300, en:'Lantern street', fr:'La rue des lanternes'},
-    {id:'shack', img:'film_5', fy:0.5, at:325, en:'Sugar shack breakfast', fr:'Repas de cabane à sucre'},
+    {id:'shack', img:'film_5', fy:0.52, at:325, en:'Sugar shack breakfast', fr:'Repas de cabane à sucre'},
     {id:'islands', img:'chap_islands', at:350, en:'The islands', fr:'Les îles'},
     {id:'sugarwoods', img:'jgs_sugarwoods', at:380, en:'Sugar shack in the woods', fr:'La cabane dans l’érablière'},
-    {id:'cafe', img:'film_6', fy:0.5, at:410, en:'Café au lait on the terrace', fr:'Café au lait en terrasse'},
+    {id:'cafe', img:'film_6', fy:0.55, at:410, en:'Café au lait on the terrace', fr:'Café au lait en terrasse'},
     {id:'fest', img:'chap_fest', at:440, en:'Festival night', fr:'Soir de festival'},
     {id:'stacked', img:'jgs_stacked', at:470, en:'The stacked houses', fr:'Les maisons empilées'},
     {id:'lachine', img:'chap_lachine', at:500, en:'Lachine Canal', fr:'Canal de Lachine'},
@@ -30815,17 +30835,17 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[230,296],[220,446],[669,297],[696
 
 
   var SHOTS = [
-    {img:'film_1', focus:[0.52, 0.6], steam:[], amb:'amb_fire', fx:'oven_in',
+    {img:'film_1', focus:[0.5, 0.6], steam:[], amb:'amb_fire', fx:'oven_in',
      en:['Bagels from the wood oven', 'Rolled by hand, baked all night'], fr:['Bagels du four à bois', 'Roulés à la main, cuits toute la nuit']},
-    {img:'film_2', focus:[0.5, 0.62], steam:[], amb:'amb_shack', fx:'pour',
+    {img:'film_2', focus:[0.5, 0.52], steam:[], amb:'amb_shack', fx:'pour',
      en:['Maple taffy on snow', 'Roll it on a stick, quick!'], fr:['Tire d’érable sur la neige', 'Enroule-la sur un bâton, vite!']},
-    {img:'film_3', focus:[0.5, 0.55], steam:[], amb:'amb_bakery', fx:'crunch',
+    {img:'film_3', focus:[0.48, 0.47], steam:[[0.47, 0.36]], amb:'amb_bakery', fx:'crunch',
      en:['Poutine', 'Fries, squeaky curds and gravy'], fr:['Poutine', 'Frites, fromage en grains et sauce brune']},
-    {img:'film_4', focus:[0.48, 0.55], steam:[], amb:'amb_shop', fx:'dough',
+    {img:'film_4', focus:[0.46, 0.47], steam:[], amb:'amb_shop', fx:'dough',
      en:['Smoked meat on rye', 'Piled high, with mustard'], fr:['Smoked meat sur pain de seigle', 'Bien garni, avec moutarde']},
-    {img:'film_5', focus:[0.42, 0.5], steam:[[0.36, 0.3]], amb:'amb_shack', fx:'pour',
+    {img:'film_5', focus:[0.5, 0.5], steam:[[0.5, 0.33]], amb:'amb_shack', fx:'pour',
      en:['Sugar shack breakfast', 'Pancakes drowned in maple syrup'], fr:['Repas de cabane à sucre', 'Crêpes noyées de sirop d’érable']},
-    {img:'film_6', focus:[0.45, 0.5], steam:[[0.3, 0.32], [0.35, 0.33]], amb:'amb_street', fx:'clink0',
+    {img:'film_6', focus:[0.42, 0.55], steam:[], amb:'amb_street', fx:'clink0',
      en:['Café au lait on the terrace', 'A croissant, and the city wakes up'], fr:['Café au lait en terrasse', 'Un croissant, et la ville se réveille']}
   ];
   var END = {en:['Hungry yet?', 'Montréal is waiting.'], fr:['Une petite faim?', 'Montréal t’attend.']};
@@ -33580,7 +33600,7 @@ window.RestoreStory = {
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 173;
+  var APP_VERSION = 174;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
