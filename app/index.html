@@ -1748,7 +1748,7 @@ html.calm #credits .cr-bg i{ animation:none; }
 #film .alb-card{ width:min(400px, 100%); border-radius:28px 24px 30px 22px / 24px 30px 22px 28px; padding:18px 16px 18px;
   background:var(--grain), radial-gradient(130% 90% at 25% 0%, rgba(255,255,255,.45), rgba(255,255,255,0) 55%), var(--pp-card-lo,#fbeee0);
   box-shadow:inset 0 -8px 14px rgba(150,90,70,.16), inset 0 4px 4px rgba(255,255,255,.6), 0 10px 0 var(--pp-card-deep,#e2c9b0), 0 22px 40px rgba(0,0,0,.35); text-align:center; }
-#film .alb-card h2{ margin:0 0 14px; font:24px "Fredoka","Poppins Text",sans-serif; color:#4a3428; }
+#film .alb-card h2{ margin:0 auto 14px; }
 #film .alb-grid{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:16px; }
 #film .alb-dish{ border:0; padding:0 0 8px; border-radius:18px 15px 19px 14px / 15px 19px 14px 18px; overflow:hidden; cursor:pointer;
   background:var(--grain), #fff6ec; box-shadow:inset 0 -4px 7px rgba(150,90,70,.14), 0 4px 0 #e6cdb5, 0 8px 12px rgba(60,40,30,.18); font:inherit; }
@@ -1756,7 +1756,7 @@ html.calm #credits .cr-bg i{ animation:none; }
 #film .alb-name{ display:block; padding:6px 6px 0; font:700 11.5px "Poppins Text",sans-serif; color:#5a3e2e; line-height:1.25; min-height:2.5em; }
 #film .alb-dish.locked{ cursor:default; }
 #film .alb-dish{ position:relative; }
-#film .alb-dish.locked .alb-pic{ filter:grayscale(1) brightness(.4) blur(4px); }
+#film .alb-dish.locked .alb-pic{ filter:sepia(.45) saturate(.55) brightness(1.12) blur(5px); opacity:.42; }
 #film .alb-dish.locked::before{ content:''; position:absolute; left:0; right:0; top:0; aspect-ratio:3/4; z-index:1; background:url(assets/ui/bt_stone.webp) center/62% no-repeat; }
 #film .alb-dish.locked .alb-name{ color:#8a7666; font-weight:600; }
 #film .alb-done{ min-width:160px; }
@@ -2545,6 +2545,7 @@ html.calm .boost.teach{ animation:none; box-shadow:0 0 0 5px rgba(255,181,46,.6)
 #film .alb-dish{ background:none !important; box-shadow:none !important; border:0 solid transparent !important; border-image:url(assets/ui/tile_on.webp) 27 fill / 13px / 2px stretch !important; border-radius:0 !important; overflow:visible !important; padding:7px 7px 8px !important; filter:drop-shadow(0 3px 4px rgba(90,60,30,.2)); }
 #film .alb-pic{ border-radius:9px; }
 #film .alb-dish.locked::before{ left:7px; right:7px; top:7px; border-radius:9px; }
+#film.album{ margin:0; } #film .alb-dish{ display:flex; flex-direction:column; justify-content:flex-start; align-items:stretch; text-align:center; } #film .alb-pic{ flex:0 0 auto; } #film .alb-card.card{ padding:24px 22px 22px !important; box-sizing:border-box; max-height:none; }      
 #film .alb-dish:nth-child(3) .alb-pic{ background-size:auto 175% !important; background-position:42% 66% !important; }
 #film .alb-dish:nth-child(4) .alb-pic{ background-size:auto 165% !important; background-position:36% 68% !important; }
 .sc-list{ padding-top:10px; padding-bottom:10px; -webkit-mask-image:linear-gradient(#0000, #000 12px, #000 calc(100% - 12px), #0000); mask-image:linear-gradient(#0000, #000 12px, #000 calc(100% - 12px), #0000); }
@@ -5586,7 +5587,7 @@ window.Core = (function(){
       rankLbl:'Rank {r} · +{p}% coins on every level', rank1Lbl:'Rank 1 · every rank up adds 5% more coins', openSetChest:'All 3 done! Open your chest', rankUp:'Rank {r}!',
       setHint:'Finish all 3 missions to open a chest and rank up.', starChest:'Star chest', open:'Open',
       repT:'Oops! The game closed by itself', repQ:'May I send a short report so it can be repaired? It tells the level, the game version and the phone model. Never your name.', repYes:'Yes, send it', repNo:'No thanks', repThanks:'Thank you! That helps a lot.', repRow:'Send error reports', repSub:'If something breaks: the level, the game version and the phone model. Never your name', credRow:'Credits', credSub:'The music, the sounds and a big thank you', wAskT:'Ti⁠-⁠Cône on your home screen?', wAsk:'A small widget shows your days in a row, your stars, and when your gift is ready. Your phone asks once more before it is added.', wAskYes:'Yes, show me', wAskNo:'No thanks', 
-      gT:'Google account', gOff:'Keeps your progress in your own Google account. On a new phone, one tap brings it back.', gOn:'On. Last saved {t}, in your Google account.', gWait:'On. Google did not answer last time. The game tries again by itself.', gAgain:'Google wants your OK once more. Tap the button.', gPick:'Save with Google', gStop:'Turn off Google save', gStopT:'Turn off Google save?', gStopP:'Your progress on this phone stays. What about the copy in your Google account?', gKeepC:'Keep the copy', gDel:'Delete the copy', gGone:'Turned off. The copy is deleted.', gLeft:'Turned off. The copy stays in your account.', gSet:'Saved in your Google account!', gNo:'Google needs your OK to keep the save. Tick the box in Google’s window and try again.', gBad:'Google did not answer. Check the internet and try again.', gHint:'The game uses only its own save there. It does not ask for your name, your e-mail or your files.', gDoing:'Asking Google…', drFile:'File in Google Drive', ageT:'How old are you?', ageOk:'OK', ageNo:'You can keep your progress in a folder on this phone.',
+      gT:'Google account', gOff:'Keeps your progress in your own Google account. On a new phone, one tap brings it back.', gOn:'On. Last saved {t}, in your Google account.', gWait:'On. Google did not answer last time. The game tries again by itself.', gAgain:'Google wants your OK once more. Tap the button.', gPick:'Save with Google', gStop:'Turn off Google save', gStopT:'Turn off Google save?', gStopP:'Your progress on this phone stays. What about the copy in your Google account?', gKeepC:'Keep the copy', gDel:'Delete the copy', gGone:'Turned off. The copy is deleted.', gLeft:'Turned off. The copy stays in your account.', gSet:'Saved in your Google account!', gNo:'Google needs your OK to keep the save. Tick the box in Google’s window and try again.', gBad:'Google did not answer. Check the internet and try again.', gHint:'The game uses only its own save there. It does not ask for your name, your e-mail or your files.', gDoing:'Asking Google…', drFile:'File in Google Drive', ageT:'How old are you?', ageWhy:'Asked once. The number itself is not kept or sent.', ageOk:'OK', ageNo:'You can keep your progress in a folder on this phone.',
       drT:'Google Drive', drOff:'Keeps a copy in your own Google Drive too, so it is safe even if the phone is lost.', drOn:'On. Last saved {t}, in your Google Drive.', drWait:'On. Google Drive did not answer last time. The game tries again by itself.', drGone:'Google Drive was disconnected. Turn it on again.', drPick:'Save to Google Drive', drFind:'Bring back from Drive', drStop:'Turn off Google Drive', drHowT:'Save to Google Drive', drHow1:'Tap ☰ at the top left.', drHow2:'Tap Drive, then My Drive.', drHow3:'Tap Save.', drHowFT:'Bring back from Google Drive', drHowF3:'Tap the file “Detour backup”.', drGo:'Open the window', drSet:'Saved in your Google Drive! The file is called “Detour backup”.', bpDoing:'Saving…', bpFail:'That did not work. Try once more.', bpOwn:'The game makes its own “Detour” folder there.', bpAuto:'Android also keeps a copy in your Google account by itself when backup is on in the phone’s settings. After a new installation it usually comes back without a tap.', drNot:'That was not Google Drive. Tap ☰, then Drive.', drBad:'Google Drive did not answer. Try again in a moment.', drNoApp:'The Google Drive app is not on this phone.', drNone:'That file has no progress in it.', bpWhereT:'Where is your backup?', bpFolder:'Folder on this phone', rescueSigns:'No move left! Here is one more pole.', rescueDep:'Counter full! Three things go back and the shelf is shuffled.', rescueRink:'No room left! Ti-Cône takes a few bolts back.', trWait:'Wait, a car is coming!', trStar1:'Crash! That costs a star.', trStar2:'Second crash! One more ends the level.', trLook:'Look both ways, then tap the next car', fgTitle:'Look at you go!', fgNote:'A little gift for your first {n} levels', bpAskT:'Keep your progress safe?', bpAsk:'The game can save your progress by itself, and find it again if you ever reinstall. Where should it go?', bpLater:'Remind me later', bpNever:'Don’t ask again', bpNeverT:'All right. You can turn it on any time in Settings.', bpT:'Automatic backup', bpOff:'Saves your progress by itself in a folder on this phone. It stays there even if the game is removed.', bpOn:'On. Last saved {t}, in the folder {f}.', bpPick:'Choose a folder', bpChange:'Change folder', bpHint:'In the next window: Use this folder, then Allow. Reinstalled the game? Choose the same folder and your progress comes back.', bpFoundT:'We found your progress!', bpFound:'Level {n}, {s} stars', bpBring:'Bring it back', bpKeep:'Keep this game', bpSet:'Backup is on. Your progress is safe!', bpNone:'No progress in that folder. Backup is on from now on.', bpBad:'The last backup did not work. Choose the folder again.', bpPlayed:'Played before?', bpNoPick:'This phone cannot open its folders from here.', bpNow:'just now', bpAt:'today at {h}', bpRow:'Phone folder, Google Drive or a code', bpWay:'Or with a code', autoRow:'Automatic updates', autoSub:'The game updates itself when you open it', updAuto:'Updating the game…', remindRow:'Daily reminder', remindSub:'A note when your daily gift is ready, only on days you have not played',
       remindBlocked:'Turned off for Détour! in your phone’s settings', remindAskT:'A reminder tomorrow?',
       remindAsk:'Want a little note when tomorrow’s gift is ready? Only on days you have not played. You can turn it off in Settings.',
@@ -5778,7 +5779,7 @@ window.Core = (function(){
       rankLbl:'Rang {r} · +{p} % de pièces à chaque niveau', rank1Lbl:'Rang 1 · chaque rang ajoute 5 % de pièces', openSetChest:'Les 3 réussies! Ouvre ton coffre', rankUp:'Rang {r}!',
       setHint:'Réussis les 3 missions pour ouvrir un coffre et monter de rang.', starChest:'Coffre étoilé', open:'Ouvrir',
       repT:'Oups! Le jeu s’est fermé tout seul', repQ:'Je peux envoyer un petit rapport pour qu’on le répare? Il dit le niveau, la version du jeu et le modèle du téléphone. Jamais ton nom.', repYes:'Oui, envoie-le', repNo:'Non merci', repThanks:'Merci! Ça aide beaucoup.', repRow:'Envoyer les rapports d’erreur', repSub:'Si quelque chose brise : le niveau, la version du jeu et le modèle du téléphone. Jamais ton nom', credRow:'Générique', credSub:'La musique, les sons et un grand merci', wAskT:'Ti⁠-⁠Cône sur ton écran d’accueil?', wAsk:'Un petit widget montre tes jours de suite, tes étoiles et quand ton cadeau est prêt. Ton téléphone te le demande encore une fois avant de l’ajouter.', wAskYes:'Oui, montre-moi', wAskNo:'Non merci', 
-      gT:'Compte Google', gOff:'Garde ta partie dans ton propre compte Google. Sur un nouveau téléphone, tu la retrouves en touchant un bouton.', gOn:'Activé. Dernière sauvegarde : {t}, dans ton compte Google.', gWait:'Activé. Google n’a pas répondu la dernière fois. Le jeu réessaie tout seul.', gAgain:'Google veut ton accord encore une fois. Touche le bouton.', gPick:'Sauvegarder avec Google', gStop:'Désactiver Google', gStopT:'Désactiver Google?', gStopP:'Ta partie reste sur ce téléphone. Et la copie dans ton compte Google?', gKeepC:'Garder la copie', gDel:'Effacer la copie', gGone:'Désactivé. La copie est effacée.', gLeft:'Désactivé. La copie reste dans ton compte.', gSet:'C’est dans ton compte Google!', gNo:'Google a besoin de ton accord pour garder la partie. Coche la case dans la fenêtre de Google et réessaie.', gBad:'Google n’a pas répondu. Vérifie Internet et réessaie.', gHint:'Le jeu utilise seulement sa propre sauvegarde. Il ne demande ni ton nom, ni ton courriel, ni tes fichiers.', gDoing:'On demande à Google…', drFile:'Fichier dans Google Drive', ageT:'Quel âge as-tu?', ageOk:'OK', ageNo:'Tu peux garder ta partie dans un dossier de ce téléphone.',
+      gT:'Compte Google', gOff:'Garde ta partie dans ton propre compte Google. Sur un nouveau téléphone, tu la retrouves en touchant un bouton.', gOn:'Activé. Dernière sauvegarde : {t}, dans ton compte Google.', gWait:'Activé. Google n’a pas répondu la dernière fois. Le jeu réessaie tout seul.', gAgain:'Google veut ton accord encore une fois. Touche le bouton.', gPick:'Sauvegarder avec Google', gStop:'Désactiver Google', gStopT:'Désactiver Google?', gStopP:'Ta partie reste sur ce téléphone. Et la copie dans ton compte Google?', gKeepC:'Garder la copie', gDel:'Effacer la copie', gGone:'Désactivé. La copie est effacée.', gLeft:'Désactivé. La copie reste dans ton compte.', gSet:'C’est dans ton compte Google!', gNo:'Google a besoin de ton accord pour garder la partie. Coche la case dans la fenêtre de Google et réessaie.', gBad:'Google n’a pas répondu. Vérifie Internet et réessaie.', gHint:'Le jeu utilise seulement sa propre sauvegarde. Il ne demande ni ton nom, ni ton courriel, ni tes fichiers.', gDoing:'On demande à Google…', drFile:'Fichier dans Google Drive', ageT:'Quel âge as-tu?', ageWhy:'Demandé une seule fois. Le nombre lui-même n’est ni gardé ni envoyé.', ageOk:'OK', ageNo:'Tu peux garder ta partie dans un dossier de ce téléphone.',
       drT:'Google Drive', drOff:'Garde aussi une copie dans ton Google Drive, en sécurité même si tu perds ton téléphone.', drOn:'Activé. Dernière sauvegarde : {t}, dans ton Google Drive.', drWait:'Activé. Google Drive n’a pas répondu la dernière fois. Le jeu réessaie tout seul.', drGone:'Google Drive a été déconnecté. Active-le de nouveau.', drPick:'Copier dans Drive', drFind:'Reprendre de Drive', drStop:'Désactiver Drive', drHowT:'Sauvegarder dans Google Drive', drHow1:'Touche ☰ en haut à gauche.', drHow2:'Touche Drive, puis Mon disque.', drHow3:'Touche Enregistrer.', drHowFT:'Reprendre de Google Drive', drHowF3:'Touche le fichier « Detour backup ».', drGo:'Ouvrir la fenêtre', drSet:'C’est dans ton Google Drive! Le fichier s’appelle « Detour backup ».', bpDoing:'Sauvegarde en cours…', bpFail:'Ça n’a pas marché. Essaie encore.', bpOwn:'Le jeu y crée son propre dossier « Detour ».', bpAuto:'Android garde aussi une copie dans ton compte Google, tout seul, si la sauvegarde est activée dans les réglages du téléphone. Après une réinstallation, elle revient en général sans rien toucher.', drNot:'Ce n’était pas Google Drive. Touche ☰, puis Drive.', drBad:'Google Drive n’a pas répondu. Réessaie dans un instant.', drNoApp:'L’application Google Drive n’est pas sur ce téléphone.', drNone:'Aucune partie dans ce fichier.', bpWhereT:'Où est ta sauvegarde?', bpFolder:'Dossier du téléphone', rescueSigns:'Plus aucun coup! Voici un poteau de plus.', rescueDep:'Comptoir plein! Trois articles retournent en place et l’étagère est mélangée.', rescueRink:'Plus de place! Ti-Cône remet quelques boulons.', trWait:'Attends, une auto arrive!', trStar1:'Collision! Tu perds une étoile.', trStar2:'Deuxième collision! À la prochaine, c’est fini.', trLook:'Regarde des deux côtés, puis touche la prochaine auto', fgTitle:'Ça avance bien!', fgNote:'Un petit cadeau pour tes {n} premiers niveaux', bpAskT:'On protège ta partie?', bpAsk:'Le jeu peut sauvegarder ta partie tout seul et la retrouver si tu le réinstalles. On la met où?', bpLater:'Me le rappeler plus tard', bpNever:'Ne plus demander', bpNeverT:'D’accord. Tu peux l’activer quand tu veux dans les réglages.', bpT:'Sauvegarde automatique', bpOff:'Garde ta partie toute seule dans un dossier de ce téléphone. Elle y reste même si le jeu est retiré.', bpOn:'Activée. Dernière sauvegarde : {t}, dans le dossier {f}.', bpPick:'Choisir un dossier', bpChange:'Changer de dossier', bpHint:'Dans la prochaine fenêtre : Utiliser ce dossier, puis Autoriser. Tu as réinstallé le jeu? Choisis le même dossier et ta partie revient.', bpFoundT:'On a retrouvé ta partie!', bpFound:'Niveau {n}, {s} étoiles', bpBring:'La reprendre', bpKeep:'Garder celle-ci', bpSet:'Sauvegarde activée. Ta partie est en sécurité!', bpNone:'Aucune partie dans ce dossier. La sauvegarde est activée.', bpBad:'La dernière sauvegarde a échoué. Choisis le dossier de nouveau.', bpPlayed:'Tu as déjà joué?', bpNoPick:'Ce téléphone ne peut pas ouvrir ses dossiers d’ici.', bpNow:'à l’instant', bpAt:'aujourd’hui à {h}', bpRow:'Dossier du téléphone, Google Drive ou code', bpWay:'Ou avec un code', autoRow:'Mises à jour automatiques', autoSub:'Le jeu se met à jour tout seul quand tu l’ouvres', updAuto:'Mise à jour du jeu…', remindRow:'Rappel du jour', remindSub:'Un petit mot quand ton cadeau du jour est prêt, seulement les jours où tu n’as pas joué',
       remindBlocked:'Désactivé pour Détour! dans les réglages du téléphone', remindAskT:'Un rappel demain?',
       remindAsk:'Tu veux un petit mot quand le cadeau de demain sera prêt? Seulement les jours où tu n’as pas joué. Tu peux l’arrêter dans Réglages.',
@@ -31426,7 +31427,7 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[230,296],[220,446],[669,297],[696
     if(root || pc) return;
     preload();
     root = document.createElement('div'); root.id = 'film'; root.className = 'album'; root.setAttribute('role', 'dialog');
-    var L = lang(), h = '<div class="alb-card"><h2>' + ALB[L] + '</h2><div class="alb-grid">';
+    var L = lang(), h = '<div class="alb-card card"><h2>' + ALB[L] + '</h2><div class="alb-grid">';
     SHOTS.forEach(function(s, i){
       var got = i < n;
       h += '<button type="button" class="alb-dish' + (got ? '' : ' locked') + '" data-i="' + i + '"' + (got ? '' : ' disabled') + '>' +
@@ -33259,6 +33260,7 @@ window.RestoreStory = {
       'Détour! ne demande ni ton vrai nom, ni courriel, ni numéro de téléphone, ni photos, ni position. Il n’y a aucune publicité et rien à acheter.',
       'Ta progression, ton surnom et ton ami restent sur cet appareil. Si la sauvegarde Google est activée dans les réglages du téléphone, Android en garde aussi une copie dans ton compte Google. Nous ne la voyons pas. Si tu choisis « Sauvegarder avec Google », le jeu garde ta partie dans un espace réservé au jeu dans ton Google Drive. Nous ne recevons rien.',
       'Pour rendre les niveaux meilleurs, le jeu envoie des statistiques anonymes : le niveau commencé, gagné ou perdu, le temps, les étoiles, la version du jeu, la langue et un numéro au hasard créé sur cet appareil. Pour arrêter : Réglages > ' + st[0] + ' > ' + st[1] + '.',
+      'Après la première victoire, le jeu demande ton âge une fois. Le téléphone retient seulement ton groupe d’âge. Si tu as moins de 14 ans, le jeu ne nous envoie rien : ni statistiques, ni commentaires, ni rapports d’erreur.',
       'Si tu envoies un commentaire, ton message part avec ce même numéro. N’y écris rien de personnel.',
       'Ces données vont dans la base de données du jeu, sur notre propre site. Seul le créateur du jeu peut les lire. Elles ne sont ni vendues ni partagées. Tu peux tout effacer dans Réglages, Jeu.',
       'Pour tout effacer sur cet appareil, désinstalle le jeu. Pour faire retirer tes statistiques, envoie ton numéro par Réglages > Commentaires ou à ' + MAIL + '.'
@@ -33266,6 +33268,7 @@ window.RestoreStory = {
       'Détour! does not ask for your real name, email, phone number, photos or location. It has no ads and nothing to buy.',
       'Your progress, your nickname and your friend stay on this device. If Google backup is on in the phone’s settings, Android also keeps a copy in your Google account. We cannot see it. If you choose “Save with Google”, the game keeps your progress in a space only the game uses in your own Google Drive. We receive nothing.',
       'To make levels better, the game sends anonymous play statistics: the level started, won or lost, the time taken, the stars, the game version, the language and a random number made on this device. To stop this: Settings > ' + st[0] + ' > ' + st[1] + '.',
+      'After the first win, the game asks your age once. The phone remembers only your age group. If you are under 14, the game sends us nothing: no statistics, no feedback and no error reports.',
       'If you send feedback, your message goes with that same number. Please do not write anything personal in it.',
       'This data goes to the game’s own database, on our own site. Only the game’s maker can read it. It is never sold or shared. You can delete all of it in Settings, Game.',
       'To erase everything on this device, uninstall the game. To have your statistics removed, send your number through Settings > Feedback or to ' + MAIL + '.'
@@ -33718,7 +33721,7 @@ window.RestoreStory = {
     s = C.save.city = {w:w, n:0, at:0, mine:0, got:0, lw:monday(1), ln:0, lmine:s && s.w === monday(1) ? s.mine : 0, lgot:s && s.w === monday(1) ? s.got : 0}; return s;
   }
   function reached(n){ var k = 0; while(k < MARKS.length && n >= MARKS[k]) k++; return k; }
-  function on(){ return C.save.stats !== false; }
+  function on(){ return C.save.stats !== false && !(C.young && C.young()); }
   function gifts(){ var s = st(); return (s.mine > 0 ? Math.max(0, reached(s.n) - s.got) : 0) + (s.lmine > 0 ? Math.max(0, reached(s.ln) - s.lgot) : 0); }
   function take(o){
     if(!o || o.game !== 'detour' || !/^\d{4}-\d\d-\d\d$/.test(o.week)) return false; var s = st(), n = Math.floor(Number(o.stars)) || 0, l = Math.floor(Number(o.lastStars)) || 0;
@@ -33732,7 +33735,7 @@ window.RestoreStory = {
   function num(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, C.save.lang === 'fr' ? '\u00a0' : ','); }
   function shown(){ return st().at > 0 && Date.now() - st().at < 3*864e5; }
   function html(){
-    if(!shown() && !gifts()) return ''; var s = st(), k = reached(s.n), t = MARKS[Math.min(k, MARKS.length - 1)], from = k ? MARKS[k - 1] : 0, pct = Math.max(3, Math.min(100, Math.round((s.n - from)/Math.max(1, t - from)*100))), g = gifts();
+    if((C.young && C.young()) || !shown() && !gifts()) return ''; var s = st(), k = reached(s.n), t = MARKS[Math.min(k, MARKS.length - 1)], from = k ? MARKS[k - 1] : 0, pct = Math.max(3, Math.min(100, Math.round((s.n - from)/Math.max(1, t - from)*100))), g = gifts();
     return '<div class="city' + (g ? ' won' : '') + '"><div class="cp" aria-hidden="true"><img alt="" src="assets/ui/city_together.webp"><i class="cg"></i><i class="k1"></i><i class="k2"></i><i class="k3"></i></div><div class="cx"><b class="ch">' + C.t('cityT') + '</b><span class="cs"><img alt="" src="assets/ui/icon_star.webp"><em>' + num(s.n) + '</em> / ' + num(t) + '</span>' +
       '<span class="mb cb"><i style="width:' + pct + '%"></i></span><small>' + (g ? C.t('cityGift') : !on() ? C.t('cityOff') : s.mine ? C.t('cityMine').replace('{m}', num(s.mine)) : C.t('cityNone')) + '</small></div>' +
       (g ? '<button class="btn mini" id="gCity">' + C.t('collect') + '</button>' : '') + '</div>';
@@ -34000,7 +34003,7 @@ window.RestoreStory = {
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 187;
+  var APP_VERSION = 188;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -34565,10 +34568,33 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
     MET.url = u; MET.from = 'list'; setTimeout(cityAsk, 3500);
   }
 
-  function cityAsk(always){ if(window.CityGoal) window.CityGoal.ask(MET.url.replace(/e$/, 'city'), always === true); }
+  function cityAsk(always){ if(window.CityGoal && maySend()) window.CityGoal.ask(MET.url.replace(/e$/, 'city'), always === true); }
   if(window.CityGoal){ window.CityGoal.wire({refresh:function(){ if(window.Rewards && window.Rewards.cityCame) window.Rewards.cityCame(); }}); setTimeout(cityAsk, 6000); }
+
+
+
+  function ageGroup(v){ try { if(v) localStorage.setItem('detour-young', v); return v || localStorage.getItem('detour-young') || (localStorage.getItem('detour-age') === 'y' ? '0' : ''); } catch(e){ return v || ageGroup.v || ''; } }
+  function maySend(){ return ageGroup() === '0'; }
+  C.young = function(){ return ageGroup() === '1'; };
+  function ageSet(n){
+    var y = n < 14; ageGroup.v = y ? '1' : '0'; ageGroup(ageGroup.v); gAge(n >= 16 ? 'y' : 'n');
+    if(y){ if((C.save.reached || 1) <= 2) delete C.save.pid; forgetMe(function(ok){ if(ok){ delete C.save.pid; C.persist(); } }); } else setTimeout(function(){ metFlush(); fbFlush(); repFlush(); cityAsk(); }, 1500);
+  }
+  function askAge(cb){
+    if(ageGroup() || (navigator.webdriver && !window.__ageTest)) return cb();
+    openOverlay('<h2>' + C.t('ageT') + '</h2>' + C.conePose('think') + '<p>' + C.t('ageWhy') + '</p><div class="nm-row age-row"><input id="ageIn" type="text" inputmode="numeric" maxlength="3" autocomplete="off" enterkeyhint="done" aria-label="' + C.t('ageT') + '"></div>' +
+      '<div class="stack"><button class="btn" id="ageOk" disabled>' + C.t('ageOk') + '</button></div>');
+    ageField(function(n){ ageSet(n); closeOverlay(); cb(); });
+  }
+  function ageField(done){
+    var inp = $('#ageIn'), ok = $('#ageOk'), val = function(){ var n = parseInt(inp.value, 10); return n >= 1 && n <= 120 ? n : 0; };
+    inp.oninput = function(){ inp.value = inp.value.replace(/[^0-9]/g, ''); ok.disabled = !val(); };
+    inp.onkeydown = function(e){ if(e.key === 'Enter'){ e.preventDefault(); inp.blur(); } };
+    ok.onclick = function(){ var n = val(); if(!n) return; C.sfx.tap(); done(n); };
+  }
+  if(C.young() && C.save.pid) setTimeout(function(){ forgetMe(function(){}); }, 12000);
   function metPush(rec){
-    if(C.save.stats === false) return;
+    if(C.save.stats === false || C.young()) return;
     if(!C.save.pid) C.save.pid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
     var q = C.save.metq || (C.save.metq = []);
     q.push([rec.at, rec.e, rec.s || 0, rec.g || '', rec.s && rec.g !== 'endless' && rec.g !== 'daily' ? levelNumFor(rec.s) : 0, rec.stars || 0, rec.sec || 0, rec.s ? failsAt(rec.s) : 0, rec.m || 0, C.save.mseq = Math.max((C.save.mseq || 0) + 1, Date.now())]);
@@ -34576,7 +34602,7 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
   }
   function metFlush(){
     var q = C.save.metq;
-    if(!MET.url || !q || !q.length || C.save.stats === false) return;
+    if(!MET.url || !q || !q.length || C.save.stats === false || !maySend()) return;
     if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) return;
     postRows('metq', 150);
   }
@@ -34598,6 +34624,7 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
 
 
   function sendFeedback(kind, text){
+    if(C.young()) return;
     if(!C.save.pid) C.save.pid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 
     text = String(text == null ? '' : text).replace(/[\u0000-\u0008\u000b-\u001f]/g, ' ').slice(0, 1000); if(/^\s*[=+\-@]/.test(text)) text = "'" + text;
@@ -34607,7 +34634,7 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
   }
   function fbFlush(){
     var q = C.save.fbq;
-    if(!MET.url || !q || !q.length) return;
+    if(!MET.url || !q || !q.length || !maySend()) return;
     if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) return;
     postRows('fbq');
   }
@@ -34621,6 +34648,7 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
     return m.replace(/^Linux; /, '').replace(/; wv$/, '').replace(/ Build\/[^;)]*/, '').slice(0, 80) + (cr ? ', WebView ' + cr : '');
   }
   function repNote(kind, text){
+    if(C.young()) return;
     var K = window.Kit3D, nm = (C.save.named && C.save.name || '').trim();
     text = String(text || '').replace(/https?:\/\/[^\s)]*\//g, '').replace(/[\u0000-\u001f]+/g, ' '); if(nm.length > 1) text = text.split(nm).join('...');
     if(/^\s*[=+\-@]/.test(text)) text = "'" + text;
@@ -34630,7 +34658,7 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
     var q = C.save.erq || (C.save.erq = []); q.push(row); if(q.length > 12) q.splice(0, q.length - 12); C.persist(); if(C.save.rep === 1) setTimeout(repFlush, 1500);
   }
   function repFlush(){
-    var q = C.save.erq; if(C.save.rep !== 1 || !MET.url || !q || !q.length) return;
+    var q = C.save.erq; if(C.save.rep !== 1 || !MET.url || !q || !q.length || !maySend()) return;
     if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) return;
     postRows('erq');
   }
@@ -34645,7 +34673,7 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
   function repSet(on){ C.save.rep = on ? 1 : -1; if(!on) C.save.erq = []; C.persist(); if(on) repFlush(); }
 
   function askReport(){
-    if(C.save.rep || !(C.save.erq || []).some(function(r){ return r[1] === 'crash'; }) || !ov.hidden || screen === 'game' || (window.DetourFilm && DetourFilm.playing()) || (window.DetourTale && DetourTale.playing())) return false;
+    if(C.save.rep || !maySend() || !(C.save.erq || []).some(function(r){ return r[1] === 'crash'; }) || !ov.hidden || screen === 'game' || (window.DetourFilm && DetourFilm.playing()) || (window.DetourTale && DetourTale.playing())) return false;
     openOverlay('<h2>' + C.t('repT') + '</h2>' + C.conePose('think') + '<p>' + C.t('repQ') + '</p><div class="stack"><button class="btn" id="rpYes">' + C.t('repYes') + '</button><button class="linkbtn" id="rpNo">' + C.t('repNo') + '</button></div>');
     $('#rpYes').onclick = function(){ closeOverlay(); repSet(true); toast(C.t('repThanks')); }; $('#rpNo').onclick = function(){ closeOverlay(); repSet(false); };
     return true;
@@ -38441,7 +38469,7 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
       ['fit1', 'fit2', 'fit3'].some(function(k){ if(cd.offsetHeight <= window.innerHeight - 30) return true; cd.classList.add(k); return false; });
     })();
 
-    function then(go){ return function(){ closeOverlay(); rideOn(function(){ afterWin(function(){ storyOn(function(){ function on(){ if(!C.save.named && gameStop > 1) askName(true, go); else go(); } var a = 'a' + gameStop; if(window.Beats && Beats.pending(a)) Beats.play(a, on); else on(); }); }); }); }; }
+    function then(go){ return function(){ closeOverlay(); askAge(function(){ rideOn(function(){ afterWin(function(){ storyOn(function(){ function on(){ if(!C.save.named && gameStop > 1) askName(true, go); else go(); } var a = 'a' + gameStop; if(window.Beats && Beats.pending(a)) Beats.play(a, on); else on(); }); }); }); }); }; }
     if(gained > 0) flyCoins(gained);
     if(!isLast) $('#wNext').onclick = then(function(){
 
@@ -38803,13 +38831,13 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
       h = choiceRow(T('lang'), T('langSub'), langSeg()) +
         togRow('hints', T('hints'), T('hintsSub')) +
         togRow('relax', T('relaxRow'), T('relaxSub')) +
-        togRow('stats', T('statsRow'), T('statsSub')) +
+        (C.young() ? '' : togRow('stats', T('statsRow'), T('statsSub'))) +
         (RM ? '<div class="row tog">' + rowText(T('remindRow'), C.save.remind === 1 && !remindAllowed() ? T('remindBlocked') : T('remindSub')) +
               '<button class="switch" role="switch" data-key="remind" aria-checked="' + (C.save.remind === 1) + '" aria-label="' + T('remindRow') + '"></button></div>' : '') +
-        '<div class="row tog">' + rowText(T('repRow'), T('repSub')) + '<button class="switch" role="switch" data-key="rep" aria-checked="' + (C.save.rep === 1) + '" aria-label="' + T('repRow') + '"></button></div>' +
+        (C.young() ? '' : '<div class="row tog">' + rowText(T('repRow'), T('repSub')) + '<button class="switch" role="switch" data-key="rep" aria-checked="' + (C.save.rep === 1) + '" aria-label="' + T('repRow') + '"></button></div>') +
         choiceRow(T('seasonLbl'), T('seasonSub'), seasonSeg()) +
         linkRow('sTut', 'restart', T('tutAgain'), T('tutAgainSub')) +
-        linkRow('sForget', 'restart', T('forgetRow'), T('forgetSub').replace('{c}', C.save.pid || '...'));
+        (C.young() ? '' : linkRow('sForget', 'restart', T('forgetRow'), T('forgetSub').replace('{c}', C.save.pid || '...')));
     } else if(tab === 'display'){
       h = choiceRow(T('nightLbl'), T('nightSub'), nightSeg()) +
         choiceRow(T('gfxLbl'), T('gfxSub'), gfxSeg()) +
@@ -38880,7 +38908,7 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
         (window.DetourNative && !waiting ? linkRow('sUpd', 'upd', T('updCheck'), T('updSub')) : '') +
         (Native && Native.restart ? '<div class="lrow tog">' + ic('upd') + rowText(T('autoRow'), T('autoSub')) + '<button class="switch" role="switch" data-key="autoUpd" aria-checked="' + (C.save.autoUpd !== false) + '" aria-label="' + T('autoRow') + '"></button></div>' : '') +
         (window.DetourNative && window.DetourNative.canPinWidget && window.DetourNative.canPinWidget() ? linkRow('sWidget', 'widget', T('widgetRow'), T('widgetSub')) : '') +
-        linkRow('sLog', 'chat', T('feedback'), T('feedbackSub')) +
+        (C.young() ? '' : linkRow('sLog', 'chat', T('feedback'), T('feedbackSub'))) +
 
 
         linkRow('sReset', 'trash', T('reset'), T('resetSub'), 'danger') +
@@ -39164,16 +39192,13 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
     openOverlay('<h2>' + C.t('ageT') + '</h2>' + C.conePose('think') + '<div class="nm-row age-row"><input id="ageIn" type="text" inputmode="numeric" maxlength="3" autocomplete="off" enterkeyhint="done" aria-label="' + C.t('ageT') + '"></div>' +
       '<div class="stack"><button class="btn" id="ageOk" disabled>' + C.t('ageOk') + '</button><button class="linkbtn" id="ageX">' + C.t('cancel') + '</button></div>');
     gTale();
-    var inp = $('#ageIn'), ok = $('#ageOk'), val = function(){ var n = parseInt(inp.value, 10); return n >= 1 && n <= 120 ? n : 0; };
-    inp.oninput = function(){ inp.value = inp.value.replace(/[^0-9]/g, ''); ok.disabled = !val(); };
-    inp.onkeydown = function(e){ if(e.key === 'Enter'){ e.preventDefault(); inp.blur(); } };
-    ok.onclick = function(){
-      var n = val(); if(!n) return; C.sfx.tap();
+    ageField(function(n){
+      if(!ageGroup()) ageSet(n);
       if(n >= 16){ gAge('y'); closeOverlay(); gGo(); return; }
       gAge('n');
       openOverlay('<h2>' + C.t('bpAskT') + '</h2>' + C.conePose('wave1') + '<p>' + C.t('ageNo') + '</p><div class="stack"><button class="btn" id="anF">' + C.t('bpFolder') + '</button><button class="linkbtn" id="anX">' + C.t('cancel') + '</button></div>');
       gTale(); $('#anF').onclick = function(){ C.sfx.tap(); closeOverlay(); BK.backupPick(); }; $('#anX').onclick = function(){ closeOverlay(); };
-    };
+    });
     $('#ageX').onclick = function(){ closeOverlay(); };
   }
   function gStop(){
