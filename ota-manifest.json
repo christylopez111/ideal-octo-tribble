@@ -1,7 +1,7 @@
 {
- "version": 180,
+ "version": 181,
  "api": 1,
- "built": "2026-12-31T05:17:45.617Z",
+ "built": "2026-12-31T06:19:29.015Z",
  "files": {
   "assets/app/icon-180.png": {
    "sha": "f6a827ef984846211779d3b11b05749a52f2718bdef8fedd8ba50cf3f2464e55",
@@ -8764,12 +8764,12 @@
    "size": 13314
   },
   "assets/ui/pl_railopen.webp": {
-   "sha": "70d79e45b96944df5d583d5b71dcde74ccb571f8c5783a9e519de56644d15e4b",
-   "size": 11412
+   "sha": "b7d9a02fe7714cf357a209f4fde6e48dd2f21072eddcfceaa72d3ca8327d91d4",
+   "size": 11904
   },
   "assets/ui/pl_railshut.webp": {
-   "sha": "fb286a8914bdc3b8e28348753fe3e9d2b38f506677009c81e3298f3a3037ec07",
-   "size": 12412
+   "sha": "802e2da800efbc86f4c95c57153fcbcb1ab35844bb12125d62f7f24e8720820d",
+   "size": 12788
   },
   "assets/ui/pl_road.webp": {
    "sha": "1edc0d0e2bcdf7bf0214f6815c0fe8de2990b33a9a3bafcc90959ac72a2f11c8",
@@ -10500,8 +10500,8 @@
    "size": 45656
   },
   "index.html": {
-   "sha": "39b59be757845bc3b0fd2328403eb5eb7da8d108b5210fd582796dab1770b470",
-   "size": 3120100
+   "sha": "855c53a32b6da476e77ad892c5c38a8a9dc997b3ab75996e45f0030d48e00644",
+   "size": 3125222
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
