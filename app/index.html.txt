@@ -5918,7 +5918,7 @@ window.Core = (function(){
   };
 
 
-  var FRESH = JSON.stringify(save), STAY = 'sound haptics symbols season gfx vol mute hints battery calm v safe safeFix61 crashes exitSeen exits fps night bigText relax remind autoUpd stats rep pid metq fbq erq'.split(' ');
+  var FRESH = JSON.stringify(save), STAY = 'sound haptics symbols season gfx vol mute hints battery calm v safe safeFix61 crashes exitSeen exits fps night bigText relax remind autoUpd stats rep pid metq fbq erq born ttw mseq'.split(' ');
   function freshStart(){
     var f = JSON.parse(FRESH); saveKeys().concat(Object.keys(save)).forEach(function(k){ if(STAY.indexOf(k) >= 0) return; if(k in f) save[k] = f[k]; else delete save[k]; });
     save.name = funName(); persist();
@@ -5928,7 +5928,7 @@ window.Core = (function(){
 
 
   var LATER = {panOut:'number', city:'object', avSeen:'number', bigText:'boolean', bonus:'object', chSeen:'number', dstreak:'object', face:'string', fbq:'array', frAsk:'number', frMet:'number', frOn:'number', frSeen:'number',
-               autoUpd:'boolean', rep:'number', erq:'array', wAsk:'number', night:'string', bkNext:'number', bkAsk:'number', said:'object', hours:'array', noteAt:'object', frame:'string', jig:'object', klass:'number', mapTour:'number', metq:'array', pid:'string', relax:'boolean', school:'object', seenAt:'number', stN:'number', stats:'boolean'};
+               autoUpd:'boolean', rep:'number', erq:'array', born:'number', ttw:'number', mseq:'number', wAsk:'number', night:'string', bkNext:'number', bkAsk:'number', said:'object', hours:'array', noteAt:'object', frame:'string', jig:'object', klass:'number', mapTour:'number', metq:'array', pid:'string', relax:'boolean', school:'object', seenAt:'number', stN:'number', stats:'boolean'};
   function saveKeys(){ return Object.keys(save).concat(Object.keys(LATER)).filter(function(k, i, a){ return a.indexOf(k) === i; }); }
 
 
@@ -7934,10 +7934,10 @@ Object.defineProperty(window.Core, 'cutTop', {get:function(){
   C.addStrings(EN, FR);
 
   C.addStrings({gameDog:'Dog run', dgRun:'to the ribbon', dgLostT:'Ouch, too many bumps!', dgLostS:'{m} of {g} m. Jump over things, duck under pigeons.',
-    statsRow:'Share play stats', statsSub:'Anonymous: which levels are hard, so we can make them better', dgHome:'Home!', dgTapStart:'Tap to run', dgOuch:'Ouch!', dgTapJump:'Tap to jump', dgSwipeDuck:'Swipe down to duck', dgRunOver:'What a run!', dgDist:'{m} m', dgBest:'Your best: {b} m', dgRecord:'New record!',
+    statsRow:'Share play stats', statsSub:'Anonymous: which levels are hard, so we can make them better', forgetRow:'Delete my play data', forgetSub:'Removes everything sent under your code: {c}', forgetSure:'Tap again to delete it', forgetDone:'Deleted. Thank you for playing!', forgetNo:'No connection. Try again later.', dgHome:'Home!', dgTapStart:'Tap to run', dgOuch:'Ouch!', dgTapJump:'Tap to jump', dgSwipeDuck:'Swipe down to duck', dgRunOver:'What a run!', dgDist:'{m} m', dgBest:'Your best: {b} m', dgRecord:'New record!',
     htDog:'Tap to jump over hydrants, bins and bikes; hold for a higher jump. Swipe down to duck under pigeons. Grab the bones!'},
    {gameDog:'Course du chien', dgRun:'jusqu’au ruban', dgLostT:'Aïe, trop de bosses!', dgLostS:'{m} m sur {g}. Saute par-dessus les obstacles, baisse-toi sous les pigeons.',
-    statsRow:'Partager les stats de jeu', statsSub:'Anonyme : quels niveaux sont difficiles, pour les améliorer', dgHome:'Arrivé!', dgTapStart:'Touche pour courir', dgOuch:'Aïe!', dgTapJump:'Touche pour sauter', dgSwipeDuck:'Glisse vers le bas pour te baisser', dgRunOver:'Belle course!', dgDist:'{m} m', dgBest:'Ton record : {b} m', dgRecord:'Nouveau record!',
+    statsRow:'Partager les stats de jeu', statsSub:'Anonyme : quels niveaux sont difficiles, pour les améliorer', forgetRow:'Effacer mes données de jeu', forgetSub:'Supprime tout ce qui a été envoyé sous ton code : {c}', forgetSure:'Touche encore pour effacer', forgetDone:'Effacé. Merci de jouer!', forgetNo:'Pas de connexion. Réessaie plus tard.', dgHome:'Arrivé!', dgTapStart:'Touche pour courir', dgOuch:'Aïe!', dgTapJump:'Touche pour sauter', dgSwipeDuck:'Glisse vers le bas pour te baisser', dgRunOver:'Belle course!', dgDist:'{m} m', dgBest:'Ton record : {b} m', dgRecord:'Nouveau record!',
     htDog:'Touche pour sauter par-dessus les bornes-fontaines, les poubelles et les vélos; garde le doigt pour sauter plus haut. Glisse vers le bas pour passer sous les pigeons. Attrape les os!'});
 })();
 (function(){
@@ -23461,7 +23461,7 @@ window.SyrupLogic = (function(){
         var sp = G.snowPat, sk = cs*2.5/SNOW_ART.width;
         if(sp && sp.setTransform && window.DOMMatrix) sp.setTransform(new DOMMatrix([sk, 0, 0, sk, G.bx, G.by]));
         c.save(); c.beginPath();
-        for(k = 0; k < W*H; k++){ if(road[k] && !S.cleared[k]){ p = cxy(k); c.rect(p.x - cs/2 - 0.3, p.y - cs/2 - 0.3, cs + 0.6, cs + 0.6); } }
+        for(k = 0; k < W*H; k++){ if((road[k] && !S.cleared[k]) || (park[k] && PINE_ART)){ p = cxy(k); c.rect(p.x - cs/2 - 0.3, p.y - cs/2 - 0.3, cs + 0.6, cs + 0.6); } }
         c.fillStyle = sp || '#f4f8fc'; c.fill(); c.restore();
         for(k = 0; k < W*H; k++){
           if(!road[k] || S.cleared[k]) continue;
@@ -23509,6 +23509,10 @@ window.SyrupLogic = (function(){
         });
         c.restore();
       }
+
+      if(PINE_ART && SNOW_ART){ var pnA = C.eveIm ? C.eveIm(PINE_ART, 'pl_pine', 0.42) : PINE_ART; for(k = 0; k < W*H; k++) if(park[k]){ var pnQ = cxy(k), pnH = cs*1.02, pnW = pnH*PINE_ART.width/PINE_ART.height; C.softShade(c, pnQ.x + cs*.04, pnQ.y + cs*.38, pnW*.44, cs*.11, .24); c.drawImage(pnA, pnQ.x - pnW/2, pnQ.y + cs*.46 - pnH, pnW, pnH); } }
+      if(!G.frm){ var fv = document.createElement('canvas'), fz = Math.min(3, window.devicePixelRatio || 1), fx9; fv.width = Math.ceil((G.bw + 90)*fz); fv.height = Math.ceil((G.bh + 90)*fz); fx9 = fv.getContext('2d'); fx9.scale(fz, fz); if(C.boardFrame(fx9, 38, 38, G.bw + 14, G.bh + 14, 14, {flat:1})) G.frm = fv; }
+      if(G.frm) c.drawImage(C.eveIm ? C.eveIm(G.frm, 'pl_frame', 1) : G.frm, G.bx - 45, G.by - 45, G.bw + 90, G.bh + 90);
 
       if(LV.depot != null){ var dim = C.uiImg('pl_depot'), dq = cxy(LV.depot); if(dim){ var dz = cs*0.98, dgo = clearedCount() >= nRoad && !S.over ? 1 + 0.06*Math.sin(S.time*7) : 1;
         c.drawImage(dim, dq.x - dz*dgo/2, dq.y - dz*dgo/2, dz*dgo, dz*dgo); } }
@@ -33256,14 +33260,14 @@ window.RestoreStory = {
       'Ta progression, ton surnom et ton ami restent sur cet appareil. Si la sauvegarde Google est activée dans les réglages du téléphone, Android en garde aussi une copie dans ton compte Google. Nous ne la voyons pas. Si tu choisis « Sauvegarder avec Google », le jeu garde ta partie dans un espace réservé au jeu dans ton Google Drive. Nous ne recevons rien.',
       'Pour rendre les niveaux meilleurs, le jeu envoie des statistiques anonymes : le niveau commencé, gagné ou perdu, le temps, les étoiles, la version du jeu, la langue et un numéro au hasard créé sur cet appareil. Pour arrêter : Réglages > ' + st[0] + ' > ' + st[1] + '.',
       'Si tu envoies un commentaire, ton message part avec ce même numéro. N’y écris rien de personnel.',
-      'Ces données vont dans un tableau privé que seul le créateur du jeu peut lire. Elles ne sont ni vendues ni partagées. Les mises à jour du jeu sont téléchargées depuis GitHub.',
+      'Ces données vont dans la base de données du jeu, sur notre propre site. Seul le créateur du jeu peut les lire. Elles ne sont ni vendues ni partagées. Tu peux tout effacer dans Réglages, Jeu.',
       'Pour tout effacer sur cet appareil, désinstalle le jeu. Pour faire retirer tes statistiques, envoie ton numéro par Réglages > Commentaires ou à ' + MAIL + '.'
     ] : [
       'Détour! does not ask for your real name, email, phone number, photos or location. It has no ads and nothing to buy.',
       'Your progress, your nickname and your friend stay on this device. If Google backup is on in the phone’s settings, Android also keeps a copy in your Google account. We cannot see it. If you choose “Save with Google”, the game keeps your progress in a space only the game uses in your own Google Drive. We receive nothing.',
       'To make levels better, the game sends anonymous play statistics: the level started, won or lost, the time taken, the stars, the game version, the language and a random number made on this device. To stop this: Settings > ' + st[0] + ' > ' + st[1] + '.',
       'If you send feedback, your message goes with that same number. Please do not write anything personal in it.',
-      'This data goes to a private sheet that only the game’s maker can read. It is never sold or shared. Game updates are downloaded from GitHub.',
+      'This data goes to the game’s own database, on our own site. Only the game’s maker can read it. It is never sold or shared. You can delete all of it in Settings, Game.',
       'To erase everything on this device, uninstall the game. To have your statistics removed, send your number through Settings > Feedback or to ' + MAIL + '.'
     ];
     api.open('<h2>' + esc(T('privRow')) + '</h2><div class="pv-txt">' + L.map(function(x){ return '<p>' + esc(x) + '</p>'; }).join('') +
@@ -33996,7 +34000,7 @@ window.RestoreStory = {
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 186;
+  var APP_VERSION = 187;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -34233,7 +34237,7 @@ window.RestoreStory = {
   var PLAY_RATE = .4;
 
 
-  var OPEN_ALL = true;
+  var OPEN_ALL = false;
   function payRate(stop){ var s = stop || 1; return s <= 20 ? 1 : s <= 60 ? .85 : s <= 150 ? .7 : s <= 400 ? .55 : .45; }
   function payPlay(d){ if(!(d > 0) || !game) return d; var f = d*PLAY_RATE*payRate(game.isDaily || game.isJigsaw || game.isEndless ? C.save.reached : gameStop) + (game.payFrac || 0), k = Math.floor(f + 1e-6); game.payFrac = f - k; game.paid = (game.paid || 0) + k; return k; }
 
@@ -34554,21 +34558,20 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
 
 
 
-  var MET = {url:null};
-  try { var mu0 = localStorage.getItem('detour.metUrl'); if(mu0) MET.url = mu0; } catch(e){}
+  var MET = {url:'https://updates.detourmontreal.com/api/e'};
+  try { localStorage.removeItem('detour.metUrl'); } catch(e){}
   function metricsUrl(u){
-    if(typeof u !== 'string' || !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]{20,}\/exec$/.test(u)) return;
-    MET.url = u; try { localStorage.setItem('detour.metUrl', u); } catch(e){}
-    setTimeout(cityAsk, 3500);
+    if(typeof u !== 'string' || !/^https:\/\/([a-z0-9-]+\.)?detourmontreal\.com\/[\w\/-]{1,40}$/.test(u)) return;
+    MET.url = u; MET.from = 'list'; setTimeout(cityAsk, 3500);
   }
 
-  function cityAsk(always){ if(window.CityGoal) window.CityGoal.ask(MET.url, always === true); }
+  function cityAsk(always){ if(window.CityGoal) window.CityGoal.ask(MET.url.replace(/e$/, 'city'), always === true); }
   if(window.CityGoal){ window.CityGoal.wire({refresh:function(){ if(window.Rewards && window.Rewards.cityCame) window.Rewards.cityCame(); }}); setTimeout(cityAsk, 6000); }
   function metPush(rec){
     if(C.save.stats === false) return;
     if(!C.save.pid) C.save.pid = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
     var q = C.save.metq || (C.save.metq = []);
-    q.push([rec.at, rec.e, rec.s || 0, rec.g || '', rec.s && rec.g !== 'endless' && rec.g !== 'daily' ? levelNumFor(rec.s) : 0, rec.stars || 0, rec.sec || 0, rec.s ? failsAt(rec.s) : 0, rec.m || 0]);
+    q.push([rec.at, rec.e, rec.s || 0, rec.g || '', rec.s && rec.g !== 'endless' && rec.g !== 'daily' ? levelNumFor(rec.s) : 0, rec.stars || 0, rec.sec || 0, rec.s ? failsAt(rec.s) : 0, rec.m || 0, C.save.mseq = Math.max((C.save.mseq || 0) + 1, Date.now())]);
     if(q.length > 300) q.splice(0, q.length - 300);
   }
   function metFlush(){
@@ -34584,8 +34587,9 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
     var rows = (C.save[key] || []).slice(0, max || 1e9), body; if(!rows.length || (BUSY[key] && Date.now() - BUSY[key] < 40000)) return; BUSY[key] = Date.now();
     body = JSON.stringify({pid:C.save.pid, v:APP_VERSION, lang:C.save.lang || 'en', r:rows});
     try {
-      fetch(MET.url, {method:'POST', mode:'no-cors', body:body, keepalive:body.length < 60000}).then(function(){
-        BUSY[key] = 0; C.save[key] = (C.save[key] || []).filter(function(r){ return rows.indexOf(r) < 0; }); C.persist();
+      fetch(MET.url, {method:'POST', body:body, keepalive:body.length < 60000}).then(function(a){
+        BUSY[key] = 0; if(!a.ok && a.status !== 400 && a.status !== 413) return;
+        C.save[key] = (C.save[key] || []).filter(function(r){ return rows.indexOf(r) < 0; }); C.persist();
       }, function(){ BUSY[key] = 0; });
     } catch(e){ BUSY[key] = 0; }
   }
@@ -34654,6 +34658,15 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
   setTimeout(metFlush, 15000);
   if(C.save.stats === undefined) C.save.stats = true;
 
+  if(!C.save.born && !Object.keys(C.save.stars || {}).length) C.save.born = Date.now();
+  setTimeout(function(){ try { metPush({e:'open', at:new Date().toISOString().slice(0, 16)}); C.persist(); metFlush(); } catch(e){} }, 9000);
+
+  function forgetMe(done){
+    var id = C.save.pid; C.save.metq = []; C.save.fbq = []; C.save.erq = []; if(!id){ C.persist(); return done(true); } C.persist();
+    if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname) && !window.__forgetTest) return done(true);
+    fetch(window.__forgetTest || MET.url.replace(/e$/, 'forget'), {method:'POST', body:JSON.stringify({pid:id})}).then(function(r){ if(!r.ok) throw 0; delete C.save.pid; C.persist(); done(true); }).catch(function(){ done(false); });
+  }
+
 
   function dayStreakTick(){
     var k = dayKey(), ds = C.save.dstreak || (C.save.dstreak = {day:'', n:0});
@@ -34680,7 +34693,7 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
                  sec:Math.round((Date.now() - playT0)/1000), at:new Date().toISOString().slice(0, 16)};
       for(var k in (extra || {})) rec[k] = extra[k];
       L.push(rec); if(L.length > 500) L.splice(0, L.length - 500);
-      metPush(rec); if(e === 'win' && rec.stars && window.CityGoal) window.CityGoal.won(rec.stars);
+      metPush(rec); if(e === 'win' && C.save.born && !C.save.ttw){ C.save.ttw = Math.max(1, Math.round((Date.now() - C.save.born)/1000)); metPush({e:'first', at:rec.at, sec:C.save.ttw}); } if(e === 'win' && rec.stars && window.CityGoal) window.CityGoal.won(rec.stars);
       C.persist();
     } catch(err){}
   }
@@ -38795,7 +38808,8 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
               '<button class="switch" role="switch" data-key="remind" aria-checked="' + (C.save.remind === 1) + '" aria-label="' + T('remindRow') + '"></button></div>' : '') +
         '<div class="row tog">' + rowText(T('repRow'), T('repSub')) + '<button class="switch" role="switch" data-key="rep" aria-checked="' + (C.save.rep === 1) + '" aria-label="' + T('repRow') + '"></button></div>' +
         choiceRow(T('seasonLbl'), T('seasonSub'), seasonSeg()) +
-        linkRow('sTut', 'restart', T('tutAgain'), T('tutAgainSub'));
+        linkRow('sTut', 'restart', T('tutAgain'), T('tutAgainSub')) +
+        linkRow('sForget', 'restart', T('forgetRow'), T('forgetSub').replace('{c}', C.save.pid || '...'));
     } else if(tab === 'display'){
       h = choiceRow(T('nightLbl'), T('nightSub'), nightSeg()) +
         choiceRow(T('gfxLbl'), T('gfxSub'), gfxSeg()) +
@@ -38975,6 +38989,10 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
       location.reload();
     });
     on('sNo', function(){ setUI.sub = null; renderPane(); });
+    on('sForget', function(){
+      var b = document.getElementById('sForget'), t = b.querySelector('small'); if(!b.__sure){ b.__sure = 1; t.textContent = C.t('forgetSure'); C.sfx.tap(); return; }
+      b.__sure = 0; b.disabled = true; forgetMe(function(ok){ b.disabled = false; t.textContent = C.t(ok ? 'forgetDone' : 'forgetNo'); if(ok) b.classList.add('ok'); });
+    });
     on('sTut', function(){
       C.save.seenTut = {}; C.save.seenTwist = {}; C.persist();
       var b = document.getElementById('sTut'); b.querySelector('small').textContent = C.t('tutAgainDone'); b.classList.add('ok');
@@ -39860,6 +39878,7 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
 
 
   window.__detour = {
+    met:function(){ return [MET.url, MET.from || ''].join(' '); },
     night:function(){ applyNight(); return C.night; }, card:function(k, a){ ({lose:showLose, name:askName, remind:askRemind, backup:askBackup, free:showFreeWin, dailywin:showDailyWin})[k](a); },
     calm:function(on){ C.save.calm = !!on; applyCalm(); }, bigText:function(on){ C.save.bigText = !!on; applyBig(); },
     stops:function(){ return totalStops(); },

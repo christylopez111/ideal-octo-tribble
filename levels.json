@@ -1,4 +1,4 @@
-{"v":1,"gen":6,"id":"montreal-1000","about":"Détour! levels. Each entry is [game, how hard]. Add entries at the end to add levels; the last one is the finale. Never remove entries.","metrics":"https://script.google.com/macros/s/AKfycbz1gMkK-IObVc3H7yOfxUFo0OSmdAJlbzVK9YmXqUXot0qP1cEGXpiT0ezsRpAtbsqZ/exec","route":[["traffic",-1],
+{"v":1,"gen":6,"id":"montreal-1000","about":"Détour! levels. Each entry is [game, how hard]. Add entries at the end to add levels; the last one is the finale. Never remove entries.","metrics":"https://updates.detourmontreal.com/api/e","route":[["traffic",-1],
 ["bagel",0],
 ["cone",-1],
 ["traffic",0],

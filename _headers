@@ -1,3 +1,9 @@
 /*
   Access-Control-Allow-Origin: *
   X-Content-Type-Options: nosniff
+
+/stats/*
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex
+  Cache-Control: no-store
