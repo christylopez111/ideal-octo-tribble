@@ -6062,20 +6062,20 @@ window.Core = (function(){
     x.fillStyle = g; x.fillRect(0, 0, 96, 96); return (SHP[k] = v);
   }
   function softShade(c, x, y, rx, ry, a, indoor, rot){
-    if(!(rx > 0 && ry > 0 && a > 0)) return; var n = indoor ? 0 : nMix, K = 1.42*(1 + 0.25*n), X = Math.max(rx*K, rx + 2), Y = Math.max(ry*K, ry + 2), g = c.globalAlpha;
-    c.globalAlpha = g*Math.min(1, a*1.42*(1 - 0.5*n));
+    if(!(rx > 0 && ry > 0 && a > 0)) return; if(!rot){ x += Math.min(5, rx*.10); y += Math.min(4, ry*.12); } var n = indoor ? 0 : nMix, K = 1.42*(1 + 0.25*n), X = Math.max(rx*K, rx + 2), Y = Math.max(ry*K, ry + 2), g = c.globalAlpha;
+    c.globalAlpha = g*Math.min(.78, a*2.0*(1 - 0.4*n));
     if(rot){ c.save(); c.translate(x, y); c.rotate(rot); c.drawImage(shadePool(Math.round(n*4)), -X, -Y, X*2, Y*2); c.restore(); }
     else c.drawImage(shadePool(Math.round(n*4)), x - X, y - Y, X*2, Y*2);
     c.globalAlpha = g;
   }
   function softRect(c, x, y, w, h, r, a, indoor){
-    if(!(w > 0 && h > 0 && a > 0)) return; var n = indoor ? 0 : nMix, q = Math.round(n*4), b = Math.max(3, Math.min(10, Math.min(w, h)*0.18))*(1 + 0.25*n), W = Math.max(4, Math.round(w/2)*2), H = Math.max(4, Math.round(h/2)*2);
+    if(!(w > 0 && h > 0 && a > 0)) return; x += Math.min(3, w*.03); y += Math.min(3, h*.03); var n = indoor ? 0 : nMix, q = Math.round(n*4), b = Math.max(3, Math.min(10, Math.min(w, h)*0.18))*(1 + 0.25*n), W = Math.max(4, Math.round(w/2)*2), H = Math.max(4, Math.round(h/2)*2);
     b = Math.round(b); r = Math.round(Math.min(r + b*0.6, Math.min(W, H)/2)); var k = q + '_' + W + '_' + H + '_' + r + '_' + b, v = SHP[k], m = b*2;
     if(!v){
       if(++SHN > 220){ SHP = {}; SHN = 0; }
       v = document.createElement('canvas'); v.width = W + 2*m; v.height = H + 2*m; var X = v.getContext('2d'); X.shadowColor = 'rgb(' + shadeRGB(q) + ')'; X.shadowBlur = b*1.5; X.shadowOffsetX = 9000; X.fillStyle = '#000'; rrect(X, m - 9000, m, W, H, r); X.fill(); SHP[k] = v;
     }
-    var g = c.globalAlpha; c.globalAlpha = g*Math.min(1, a*1.12*(1 - 0.5*n)); c.drawImage(v, x - m*w/W, y - m*h/H, v.width*w/W, v.height*h/H); c.globalAlpha = g;
+    var g = c.globalAlpha; c.globalAlpha = g*Math.min(.78, a*1.6*(1 - 0.4*n)); c.drawImage(v, x - m*w/W, y - m*h/H, v.width*w/W, v.height*h/H); c.globalAlpha = g;
   }
 
 
@@ -6690,7 +6690,7 @@ window.Core = (function(){
     if(!im) return;
     o = o || {};
     var qw = Math.max(4, Math.round(w/3)*3), qh = Math.max(4, Math.round(qw*h/w));
-    var L = litSprite(im, qw, qh, o), lift = o.lift == null ? 6 : o.lift, rot = o.rot || 0, sa = o.shadow == null ? 0.38 : o.shadow;
+    var L = litSprite(im, qw, qh, o), lift = o.lift == null ? 6 : o.lift, rot = o.rot || 0, sa = Math.min(.66, (o.shadow == null ? 0.38 : o.shadow)*1.4);
     if(!L){ c.save(); c.translate(cx, cy); if(rot) c.rotate(rot); c.drawImage(im, -w/2, -h/2, w, h); c.restore(); return; }
     var sx = w/L.w, sy = h/L.h;
     c.save();
@@ -13850,9 +13850,8 @@ window.SyrupLogic = (function(){
       var isBus = v.type === 'bus', isVan = v.type === 'van';
 
 
-      c.save(); c.translate(x + 3*s, y + (lifted ? 20 : 11)*s); c.rotate(v.ang); c.scale(s,s);
-      C.rrect(c, -len/2 + 2, -wd/2 + 2, len - 4, wd - 4, r);
-      c.fillStyle = lifted ? 'rgba(15,22,34,.16)' : 'rgba(15,22,34,.26)'; c.fill();
+      c.save(); c.translate(x + 5*s, y + (lifted ? 21 : 13)*s); c.rotate(v.ang); c.scale(s,s);
+      C.softRect(c, -len/2 + 1, -wd/2 + 1, len - 2, wd - 2, r, lifted ? .22 : .48);
       c.restore();
 
 
@@ -15911,47 +15910,6 @@ window.SyrupLogic = (function(){
     }
     function drawWalker(c, x, P, t){ var sh0 = shadeAt(P.g.x, P.g.y)*(window.Core && window.Core.night ? 0.7 : 1); walkerParts(c, x, P, t, function(A, q, k){ c.drawImage(lightOn(q.cv, sh0), -q.pad*k, -q.pad*k, q.cv.width/q.kk*k, q.cv.height/q.kk*k); }); }
 
-
-
-
-    var FOLKN = {s:['female-c', 'female-d', 'male-f', 'worker'], w:['male-d', 'male-e', 'female-f', 'female-e']}, FOLK = null, FC = null, FW = 100, FH = 130, FOOT = 0.82;
-    var STROLL = [{q:-1, way:1, who:0, at:0.30, v:0.30}, {q:1, way:-1, who:1, at:0.52, v:0.27}, {q:-1, way:-1, who:2, at:0.86, v:0.33}, {q:1, way:1, who:3, at:0.05, v:0.31}];
-    var NEAR = /^cr(01|02|10|17|20|22)$/.test(id);
-    function folkSheet(){
-      var k = D.season === 'winter' ? 'w' : 's'; if(FOLK && FOLK.k === k) return FOLK;
-      FOLK = {k:k, im:null}; var F0 = FOLK; loadImg('assets/ui/folk_' + k + '.webp', function(im){ F0.im = im; }); return FOLK;
-    }
-    var CUT = 0.62, FAR = 5.2, LEN1 = FAR - 1, ARC = CUT*1.62, LOOP = 2*(LEN1 - CUT) + ARC + 6;
-    function folkAt(q, u){
-      var wN = (arm(q < 0 ? 'N' : 'S')[1] || 1) + 0.24, wW = (arm(q < 0 ? 'W' : 'E')[1] || 1) + 0.24, a = LEN1 - CUT, x, z, hx, hz;
-      if(u < a){ x = wN; z = wW + CUT + (a - u); hx = 0; hz = -1; }
-      else if(u < a + ARC){ var e = (u - a)/ARC, i = 1 - e; x = i*i*wN + 2*i*e*(wN + 0.10) + e*e*(wN + CUT); z = i*i*(wW + CUT) + 2*i*e*(wW + 0.10) + e*e*wW; hx = 2*i*0.10 + 2*e*(CUT - 0.10); hz = 2*i*(0.10 - CUT) - 2*e*0.10; }
-      else { x = wN + CUT + (u - a - ARC); z = wW; hx = 1; hz = 0; }
-      return {x:q*x, z:q*z, hx:q*hx, hz:q*hz};
-    }
-    function folkList(t){
-      if(plain || still() || !folkSheet().im) return [];
-      var out = [], car = (Math.abs(az[0])*0.93 + Math.abs(ax[0])*0.53)*sc/300;
-      STROLL.forEach(function(S1, i){
-        var u = (S1.at*LOOP + (t || 0)*S1.v) % LOOP, run = 2*(LEN1 - CUT) + ARC; if(u > run) return;
-        var q1 = NEAR ? S1.q : -1, p = folkAt(q1, S1.way > 0 ? u : run - u), hx = p.hx*S1.way, hz = p.hz*S1.way, g = project(p.x, p.z, 0), dx = ax[0]*hx + az[0]*hz, dy = ax[1]*hx + az[1]*hz, h = 228*car;
-        out.push({folk:S1, P:{d:p.x + p.z, g:g, h:h, w:h*FW/FH, back:dy < 0, mirror:dy < 0 ? dx < 0 : dx > 0, fr:Math.floor(((u*Math.hypot(ax[0], ax[1])*sc)/(h*0.46) % 1)*8) % 8}});
-      });
-      return out;
-    }
-    function folkCell(F1, P, shade){
-      var z = Math.min(1, Math.max(0.3, P.h*(DPR0 || 1)/FH)), W = Math.ceil(FW*z), H = Math.ceil(FH*z); if(!FC) FC = document.createElement('canvas'); if(FC.width !== W || FC.height !== H){ FC.width = W; FC.height = H; }
-      var o = FC.getContext('2d'); o.globalCompositeOperation = 'copy'; o.drawImage(FOLK.im, ((P.back ? 8 : 0) + P.fr)*FW, F1.who*FH, FW, FH, 0, 0, W, H);
-      if(shade){ o.globalCompositeOperation = 'source-in'; o.fillStyle = 'rgb(' + sun.rgb + ')'; o.fillRect(0, 0, W, H); return FC; }
-      return lightOn(FC, shadeAt(P.g.x, P.g.y)*(window.Core && window.Core.night ? 0.7 : 1));
-    }
-    function shadeFolk(c, F1, P){
-      var m = P.mirror ? -1 : 1, a = sun.k*0.8*dimNow()*(1 - 0.8*shadeAt(P.g.x, P.g.y)), rx = P.h*0.15; c.save(); c.translate(P.g.x, P.g.y); c.globalAlpha *= a;
-      if(a > 0.02){ c.save(); if(m < 0) c.scale(-1, 1); c.transform(1, 0, -sun.dir[0]*0.8*m, -sun.dir[1]*0.8, 0, 0); c.drawImage(folkCell(F1, P, true), -P.w/2, -P.h*FOOT, P.w, P.h); c.restore(); }
-      c.globalAlpha = 0.34; c.fillStyle = 'rgb(26,14,22)'; c.beginPath(); c.ellipse(0, 0, rx, rx*0.42, 0, 0, 6.283); c.fill(); c.restore();
-    }
-    function drawFolk(c, F1, P){ c.save(); c.globalAlpha *= edgeFade({bot:P.g.y, dh:P.h}); c.translate(P.g.x, P.g.y); if(P.mirror) c.scale(-1, 1); c.drawImage(folkCell(F1, P), -P.w/2, -P.h*FOOT, P.w, P.h); c.restore(); }
-
     function pupTest(kind, back, walked, k, go){
       var G2 = PUP[(back ? 'r_' : 'f_') + kind], P = {k:k, G:G2, w:G2[0]*k, h:G2[1]*k, mirror:false, slope:Math.abs(az[1]/az[0]), walked:walked}, x = {kind:kind, back:back, go:go !== false, i:0, st:'go'};
       var pad = 30, o = document.createElement('canvas'); o.width = Math.ceil(P.w + pad*2); o.height = Math.ceil(P.h + pad*2); var c = o.getContext('2d'); c.translate(pad, pad);
@@ -16017,18 +15975,17 @@ window.SyrupLogic = (function(){
         if(k.state === 'run' || k.state === 'wreck') list.push({car:k, P:pose(k)});
       }
       (D.P || []).forEach(function(q){ list.push({post:q, P:{d:q[5]}}); });
-      folkList(t).forEach(function(q){ list.push(q); });
       list.sort(function(a, b){ return a.P.d - b.P.d; });
       for(i = 0; i < list.length; i++){
-        if(list[i].post) continue; if(list[i].folk){ shadeFolk(c, list[i].folk, list[i].P); continue; }
+        if(list[i].post) continue;
         var k2 = list[i].car; if(!k2){ shadeWalker(c, list[i].walk, list[i].P, t); continue; }
         if(k2.state === 'run'){ var e2 = edgeFade(list[i].P); if(e2 > 0) drawShadow(c, list[i].P, e2); }
         else if(k2.state === 'wreck' && k2.wreckT > 0.25) drawShadow(c, list[i].P, 0.6);
       }
       var NT = !!(window.Core && window.Core.night); if(NT) for(i = 0; i < list.length; i++) if(list[i].car && list[i].car.state === 'run') drawBeam(c, list[i].car, list[i].P, edgeFade(list[i].P));
-      for(i = 0; i < list.length; i++) if(list[i].P.d < 0){ if(list[i].post) drawPost(c, list[i].post); else if(list[i].folk) drawFolk(c, list[i].folk, list[i].P); else if(list[i].walk) drawWalker(c, list[i].walk, list[i].P, t); else drawOne(c, list[i].car, list[i].P, t); }
+      for(i = 0; i < list.length; i++) if(list[i].P.d < 0){ if(list[i].post) drawPost(c, list[i].post); else if(list[i].walk) drawWalker(c, list[i].walk, list[i].P, t); else drawOne(c, list[i].car, list[i].P, t); }
       drawLayer(c, 'L'); drawLayer(c, 'R');
-      for(i = 0; i < list.length; i++) if(list[i].P.d >= 0){ if(list[i].post) drawPost(c, list[i].post); else if(list[i].folk) drawFolk(c, list[i].folk, list[i].P); else if(list[i].walk) drawWalker(c, list[i].walk, list[i].P, t); else drawOne(c, list[i].car, list[i].P, t); }
+      for(i = 0; i < list.length; i++) if(list[i].P.d >= 0){ if(list[i].post) drawPost(c, list[i].post); else if(list[i].walk) drawWalker(c, list[i].walk, list[i].P, t); else drawOne(c, list[i].car, list[i].P, t); }
       drawLayer(c, 'B');
       var m = window.Places && window.Places.mood && window.Places.mood(), tint = m && TINT[m.id];
       if(tint && !NT){ c.fillStyle = tint; c.fillRect(0, 0, G.W, G.H); }
@@ -25087,7 +25044,8 @@ window.SyrupLogic = (function(){
       var cv = vessel(v, layers, part, bx.w, bx.h, want, nocork, sl);
       c.save(); c.globalAlpha = alpha == null ? 1 : alpha;
       c.translate(bx.x + bx.w/2, bx.y + bx.h/2); if(rot) c.rotate(rot);
-      C.softShade(c, rot ? 0 : 2, bx.h/2 - 2, bx.w*0.46, bx.h*0.035, .18, 1);
+      if(!rot && v !== 'jug') C.softShade(c, bx.w*.12, bx.h*.07, bx.w*.50, bx.h*.42, .17, 1);
+      C.softShade(c, rot ? 0 : 2, bx.h/2 - 2, bx.w*0.48, bx.h*0.045, .26, 1);
       var hd = v === 'jug' ? img('sy_jug_handle') : null, th = (fold || 0)*2.1, behind = th > Math.PI/2;
       function handle(){
         if(!hd) return; var pv = -bx.h/2 + 0.31*bx.h, sy = Math.cos(th);
@@ -28971,7 +28929,7 @@ window.SyrupLogic = (function(){
       L.cars.forEach(function(q, i){ hearts(c, q, i); });
       if(ROLL || COINS) marks(c); if(S.wait) driveBubble(c);
 
-      var nm = S.go >= 0 || S.hold > 0 || S.arr.c0 != null || (ROLL && S.ok[0]) ? 'tc_cheer_m' : ROLL && S.halt != null ? 'tc_amazed' : (t % 7) < 2.4 ? 'tc_wave1' : (t % 4.1) < .14 ? 'tc_rest_b' : 'tc_rest', tx = G.W/2, th = 66; C.softShade(c, tx, G.ty - 1, 20, 5, .26); if(!C.ticoneLoop(c, nm, tx, G.ty, th, t, null)){ var ti = img(nm); if(ti) c.drawImage(ti, tx - th*ti.naturalWidth/ti.naturalHeight/2, G.ty - th, th*ti.naturalWidth/ti.naturalHeight, th); }
+      var nm = S.go >= 0 || S.hold > 0 || S.arr.c0 != null || (ROLL && S.ok[0]) ? 'tc_cheer_m' : ROLL && S.halt != null ? 'tc_amazed' : (t % 7) < 2.4 ? 'tc_wave1' : (t % 4.1) < .14 ? 'tc_rest_b' : 'tc_rest', tx = G.W/2, th = 66; C.softShade(c, tx + 2, G.ty - 3, 28, 9, .32); if(!C.ticoneLoop(c, nm, tx, G.ty, th, t, null)){ var ti = img(nm); if(ti) c.drawImage(ti, tx - th*ti.naturalWidth/ti.naturalHeight/2, G.ty - th, th*ti.naturalWidth/ti.naturalHeight, th); }
       if(S.tut === 1) lesson(c);
       S.floats.forEach(function(f){ if(f.t < 0) return; c.globalAlpha = Math.min(1, (1.4 - f.t)*2.6); C.popText(c, f.txt, C.clamp(f.x, 110, G.W - 110), f.y - f.t*20, 17, {maxW:G.W - 40}); c.globalAlpha = 1; });
     }
@@ -29152,11 +29110,11 @@ window.SyrupLogic = (function(){
 
       c.save(); C.claySlab(c, th.x - 4, th.y - 4, th.w + 8, th.h + 8, 8, '#fff6e2', {lift:3}); if(SRC){ c.save(); C.rrect(c, th.x, th.y, th.w, th.h, 5); c.clip(); if(P.mirror){ c.translate(th.x*2 + th.w, 0); c.scale(-1, 1); } drawPart(c, th.x, th.y, th.w, th.h, 0, 0, H, W); c.restore(); if(P.blind) cloth(c, th.x, th.y, th.w, th.h); } if(st.two){ c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 2; c.beginPath(); c.moveTo(th.x, th.y + th.h/2); c.lineTo(th.x + th.w, th.y + th.h/2); c.stroke(); } screw(c, th.x + th.w/2, th.y - 3, 5); c.restore();
       var tx = th.x + th.w + 18, tw = G.hx + G.hw - tx - 66, words = String(inst.subtitle || '').split(' '), lines = [], cur = ''; c.save(); c.font = '600 19px "Fredoka", "Poppins Text", sans-serif'; words.forEach(function(q){ var z = cur ? cur + ' ' + q : q; if(cur && c.measureText(z).width > tw){ lines.push(cur); cur = q; } else cur = z; }); if(cur) lines.push(cur); lines = lines.slice(0, 3);
-      c.fillStyle = '#4a3428'; c.textBaseline = 'middle'; c.textAlign = 'left'; var y0 = G.hy + (G.th + 22)/2 - (lines.length*22 + 18)/2 + 11; lines.forEach(function(q, z){ c.fillText(q, tx, y0 + z*22); });
+      c.fillStyle = C.night ? '#f6e8d2' : '#4a3428'; c.textBaseline = 'middle'; c.textAlign = 'left'; var y0 = G.hy + (G.th + 22)/2 - (lines.length*22 + 18)/2 + 11; lines.forEach(function(q, z){ c.fillText(q, tx, y0 + z*22); });
       var got = N - R.groups(st).length, pw = Math.min(tw, 150), pr = got/(N - 1), py = y0 + lines.length*22 + 1; S.pr = (S.pr || 0) + (pr - (S.pr || 0))*.12; C.clayBar(c, tx + 3, py + 1, pw - 6, 8, S.pr > .02 ? Math.min(1, S.pr) : 0, '#6cc487'); c.restore();
 
       var cone = S.winT >= 0 ? (S.winT % .5 < .25 ? 'tc_cheer' : 'tc_clap') : S.cone < .9 ? 'tc_cheer' : S.sad < .8 ? 'tc_amazed' : (S.time % 3.7 < .13 ? 'tc_rest_b' : 'tc_rest'), im = pic(cone), ch = 64, hopY = S.winT >= 0 ? Math.abs(Math.sin(S.winT*7))*10 : S.cone < .45 ? Math.sin(S.cone/.45*Math.PI)*13 : Math.max(0, Math.sin(S.time*2.2))*1.6; if(calm) hopY *= .3;
-      if(im){ var iw = ch*im.naturalWidth/im.naturalHeight, ix = G.hx + G.hw - 38; C.softShade(c, ix, G.hy + G.th + 9, 19, 4, .26); if(!C.ticoneLoop(c, cone === 'tc_cheer' || cone === 'tc_clap' ? 'tc_cheer_m' : cone, ix, G.hy + G.th + 11 - hopY, ch, S.time, null)) c.drawImage(im, ix - iw/2, G.hy + G.th + 11 - ch - hopY, iw, ch); }
+      if(im){ var iw = ch*im.naturalWidth/im.naturalHeight, ix = G.hx + G.hw - 38; C.softShade(c, ix + 2, G.hy + G.th + 8, 26, 7, .30); if(!C.ticoneLoop(c, cone === 'tc_cheer' || cone === 'tc_clap' ? 'tc_cheer_m' : cone, ix, G.hy + G.th + 11 - hopY, ch, S.time, null)) c.drawImage(im, ix - iw/2, G.hy + G.th + 11 - ch - hopY, iw, ch); }
       if(S.drag) S.drag.cells.forEach(function(q){ held[st.at[q]] = 1; });
 
       if(S.drag && S.view){ c.save(); S.drag.cells.forEach(function(q){ var a = cx(q) + S.view[0]*s, b = cy(q) + S.view[1]*s; c.fillStyle = S.bad ? 'rgba(255,122,89,.20)' : 'rgba(140,226,170,.22)'; C.rrect(c, a - s/2 + 3, b - s/2 + 3, s - 6, s - 6, s*.13); c.fill(); C.clayFrame(c, a - s/2 + 4, b - s/2 + 4, s - 8, s - 8, s*.13, S.bad ? '#f27f63' : '#5fd08c', {w:4.2}); }); c.restore(); }
@@ -34005,7 +33963,7 @@ window.RestoreStory = {
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 182;
+  var APP_VERSION = 183;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
