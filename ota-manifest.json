@@ -1,7 +1,7 @@
 {
- "version": 190,
+ "version": 191,
  "api": 1,
- "built": "2027-01-01T04:49:50.125Z",
+ "built": "2027-01-01T16:07:27.195Z",
  "files": {
   "assets/app/icon-180.png": {
    "sha": "f6a827ef984846211779d3b11b05749a52f2718bdef8fedd8ba50cf3f2464e55",
@@ -4330,6 +4330,54 @@
   "assets/ui/g_water.webp": {
    "sha": "e78814f3ed2fcab47881692351eeeaeaa8cf82915a99d28aa5b915069541726e",
    "size": 25700
+  },
+  "assets/ui/gp_bagel.webp": {
+   "sha": "7816eff27e6b5191cf3c6a0b615300bdf345a194be01e39ab9ad060676498da0",
+   "size": 11790
+  },
+  "assets/ui/gp_bus.webp": {
+   "sha": "786b88e7ba884a2754cf64850e87e6765a2e4bf81554c9ca50426a8f37315b1a",
+   "size": 9726
+  },
+  "assets/ui/gp_cone.webp": {
+   "sha": "2877145bed70ba0b024699b93b647416cf389ce8cc7a2e08e3b3c171b926ec5e",
+   "size": 8936
+  },
+  "assets/ui/gp_dep.webp": {
+   "sha": "0b3a295bdc476500486970f51d4f1bf1ba4a5758b52ae68fcbd3eb4061d9f1d7",
+   "size": 9096
+  },
+  "assets/ui/gp_find.webp": {
+   "sha": "7a22745bbdb21f6aeaf6b671e0fd89996c3c78e32d1e79983c4932df55a5bbab",
+   "size": 10466
+  },
+  "assets/ui/gp_metro.webp": {
+   "sha": "8eff1ec9e049bf8c0c90f5301527d02244011429e7648cd83578029db39154cf",
+   "size": 9540
+  },
+  "assets/ui/gp_move.webp": {
+   "sha": "77a9f88d63c59841767afd8134b4a56d6aeccbcf32b773d8031d2acad949aad4",
+   "size": 9074
+  },
+  "assets/ui/gp_plow.webp": {
+   "sha": "5c3169706c9b414d9efa76a9a9205013bac6f2cb6b5da13a601cfc6ea8b1dea1",
+   "size": 9206
+  },
+  "assets/ui/gp_signs.webp": {
+   "sha": "a66ed1b726b4615089b0262c15fcbe44230ef1fedb33b69bc840927cc6bb950e",
+   "size": 9086
+  },
+  "assets/ui/gp_swap.webp": {
+   "sha": "908a6ba41daa437c592f14c57b0b71f09b0f6bf431001c790464d5bc5f095e6d",
+   "size": 8778
+  },
+  "assets/ui/gp_syrup.webp": {
+   "sha": "22b9fe988a336781cd50de7e383df6783302cb17b5371cb88a7989c04d848242",
+   "size": 7346
+  },
+  "assets/ui/gp_traffic.webp": {
+   "sha": "1591b607619716aa762cfdf842df28dcf39b274eb5e2fc5f14608fc333d9853c",
+   "size": 9986
   },
   "assets/ui/gr_b1.webp": {
    "sha": "edb7ddc645150ce30bb4502a5653892a6ce546f6c8bbd96eb4c47b090e18a6ef",
@@ -11083,9 +11131,29 @@
    "sha": "a71ee708e6c3f3274ead5143541a446a021ed4388f22b80a1f7e35abaadda210",
    "size": 45656
   },
+  "assets/ui/wk_clear.webp": {
+   "sha": "71adbd9b13497db1ef98616c004c49a4210a780352d4c9918df000145e094059",
+   "size": 143790
+  },
+  "assets/ui/wk_decor.webp": {
+   "sha": "cc1eeac32ae79fbca7eeab52c41fde0fec0ca76ec7af452d17b377e29f299f3f",
+   "size": 131064
+  },
+  "assets/ui/wk_open.webp": {
+   "sha": "62b9ec115bc19ed2aeb23a8ef1a29aeff349072c81c755397f62d9db7dfb39ee",
+   "size": 166836
+  },
+  "assets/ui/wk_paint.webp": {
+   "sha": "e058c56fab742f4634a8dbd61e93e0f0412c78e8606917dec944d4bf0b4e3554",
+   "size": 148626
+  },
+  "assets/ui/wk_repair.webp": {
+   "sha": "5729da16e8922bfb71f8748c2c4b44b687eec0f21c240b3a94bf8bdd80d3d322",
+   "size": 142614
+  },
   "index.html": {
-   "sha": "4f46fc8114df00ecba0c307c48acdb3d7176dccca6724b5f5f83e8330c03138a",
-   "size": 3229876
+   "sha": "4dc08c6e49f2794d8dc12f3ac3d1156aef57c3411c6163442b6d425b1490a436",
+   "size": 3238649
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",

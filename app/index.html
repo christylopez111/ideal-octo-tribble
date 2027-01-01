@@ -2346,7 +2346,13 @@ html.calm #credits .cr-bg i{ animation:none; }
 @media (max-height:700px){ #overlay .card .sk p.sk-word{ font-size:23px; } .sk-pic{ width:96px; height:96px; } .sk-pic.wide{ width:128px; height:110px; } .sk-opt i{ height:64px; } .sk-new i{ height:70px; } .sk-txt{ padding:9px 10px; font-size:14px; } }
 .sk-tc{ display:block; height:76px; margin:0 auto -4px; animation:rsPopIn .45s cubic-bezier(.3,1.6,.5,1) both, rsJoy 1.3s .5s ease-in-out infinite; }
 @media (max-height:700px){ .sk-tc{ height:60px; } }
-.rs-ham{ position:absolute; z-index:5; width:86px; pointer-events:none; transform-origin:60% 90%; animation:rsPopIn .25s ease-out both, rsHam .34s .25s ease-in-out infinite; }
+.goldb{ flex:0 0 58px; width:58px; height:56px; padding:3px; border:0; border-radius:18px; background:linear-gradient(#fff1c4, #f6d98c); box-shadow:inset 0 0 0 2px #e6b84e, 0 3px 0 #c99a3c; position:relative; } .goldb[hidden]{ display:none; } .goldb img{ width:100%; height:100%; object-fit:contain; display:block; } .goldb.wait img{ opacity:0; } .goldb.in{ animation:goldIn .4s cubic-bezier(.3,1.5,.5,1) both; } .goldb:active{ transform:translateY(2px); box-shadow:inset 0 0 0 2px #e6b84e, 0 1px 0 #c99a3c; }
+.goldb b{ position:absolute; right:-5px; top:-6px; min-width:20px; height:20px; line-height:20px; border-radius:10px; background:#d8453c; color:#fff; font:700 12px/20px Poppins, sans-serif; text-align:center; }
+@keyframes goldIn{ 0%{ transform:scale(1); } 40%{ transform:scale(1.22) rotate(-6deg); } 100%{ transform:none; } }
+.goldfly{ position:fixed; z-index:60; left:50%; top:42%; width:112px; height:112px; margin:-56px 0 0 -56px; object-fit:contain; pointer-events:none; filter:drop-shadow(0 6px 6px rgba(50,30,20,.3)); animation:goldFly .92s cubic-bezier(.45,.05,.5,1) both; }
+@keyframes goldFly{ 0%{ transform:scale(.2) rotate(-25deg); opacity:0; } 26%{ transform:scale(1.15) rotate(6deg); opacity:1; } 46%{ transform:scale(1); } 100%{ transform:translate(var(--dx), var(--dy)) scale(.42); opacity:1; } }
+.rs-wk{ position:absolute; z-index:5; animation:rsPopIn .25s ease-out both; transform-origin:60% 96%; filter:drop-shadow(4px 4px 4px rgba(60,36,24,.25)); } .rs-wk.bye{ transition:opacity .22s, transform .22s; opacity:0; transform:scale(.9); } .rs-wk > i{ display:block; width:100%; height:100%; background-repeat:no-repeat; background-size:600% 100%; }
+.rs-hit{ animation:rsHit .22s ease-out; } @keyframes rsHit{ 0%{ transform:translate(0,0); } 25%{ transform:translate(-2px,3px); } 55%{ transform:translate(1px,-1.5px); } 100%{ transform:none; } }
 @keyframes rsHam{ 0%,100%{ transform:rotate(-9deg) translateY(0); } 50%{ transform:rotate(9deg) translateY(-3px); } }
 
 @keyframes rsWorry{ 0%,100%{ transform:translateY(1px) rotate(-4deg); } 50%{ transform:translateY(1.5px) rotate(4deg); } }
@@ -7900,6 +7906,7 @@ Object.defineProperty(window.Core, 'cutTop', {get:function(){
   C.pw = {
     state:function(id, disabled, on){ var free = pwFree(id); return {disabled:!!disabled, on:!!on, free:free, cost:free ? 0 : C.COST[id]}; },
     pay:function(api, id){
+      if(C.pw.gift) return true;
       if(pwFree(id)){ C.save.seenTwist = C.save.seenTwist || {}; C.save.seenTwist['pw_' + id] = 1; C.persist(); return true; }
       return api.spend(C.COST[id]);
     },
@@ -7946,7 +7953,7 @@ Object.defineProperty(window.Core, 'cutTop', {get:function(){
   var EN = {
     gameJigsaw:'Jigsaw', jgTitle:'Jigsaw puzzles', jgSub:'{n} of {m} stars', jgFree:'Sugar shack free play', jgLocked:'Opens at level {n}', jgN:'{n} pieces', jgPieces:'pieces',
     jgTip:'Drag each piece to its place. Slide the tray to see more.', jgTurn:'Turned pieces', jgTurnSub:'Tap a piece to turn it. Coins ×1.5', jgTurnTip:'Tap a piece in the tray to turn it the right way up.', jgEdges:'The frame is done! +5', jgDone:'Puzzle complete!', jgNext:'Try {n} pieces', jgShareText:'I finished the jigsaw "{d}" in Détour!',
-    dishShare:'Share', dishShareText:'{d}: a taste of Montréal from Détour!', stuckHelp:'Stuck? Here is a hint', spareBtn:'Spare bottle', newPwSpare:'New helper: a spare bottle! It adds an empty bottle to the shelf when you are short of room. The first one is free.', sySpareFree:'No move left: here is a spare bottle!', sySpareAdded:'A spare bottle joins the shelf', sySpareMax:'The shelf has no room for another bottle', bsAutoShuf:'No move left: the line shuffles itself!',
+    dishShare:'Share', dishShareText:'{d}: a taste of Montréal from Détour!', goldBtn:'Golden piece', goldTip:'Five good moves in a row: a golden piece! Tap it when you need it. It is free.', goldNot:'Not now. Keep it for a better moment.', stuckHelp:'Stuck? Here is a hint', spareBtn:'Spare bottle', newPwSpare:'New helper: a spare bottle! It adds an empty bottle to the shelf when you are short of room. The first one is free.', sySpareFree:'No move left: here is a spare bottle!', sySpareAdded:'A spare bottle joins the shelf', sySpareMax:'The shelf has no room for another bottle', bsAutoShuf:'No move left: the line shuffles itself!',
     pinBtn:'Rolling pin', mittBtn:'Oven mitt', coffeeBtn:'Coffee', bubbleBtn:'Bubble wrap', tapeBtn:'Tape', saltBtn:'Salt', bladeBtn:'Wide blade',
     plowtowBtn:'Tow truck', officerBtn:'Officer', shuffleBtn:'Shuffle', busmagnetBtn:'Magnet', slowmoBtn:'Slow motion', newPwSlowmo:'New helper: slow motion! Ten seconds where every car moves at half speed. The first one is free.',
 
@@ -7969,7 +7976,7 @@ Object.defineProperty(window.Core, 'cutTop', {get:function(){
   var FR = {
     gameJigsaw:'Casse-tête', jgTitle:'Casse-têtes', jgSub:'{n} étoiles sur {m}', jgFree:'Cabane : partie libre', jgLocked:'S’ouvre au niveau {n}', jgN:'{n} morceaux', jgPieces:'morceaux',
     jgTip:'Glisse chaque morceau à sa place. Fais défiler le plateau pour en voir plus.', jgTurn:'Morceaux tournés', jgTurnSub:'Touche un morceau pour le tourner. Pièces ×1,5', jgTurnTip:'Touche un morceau du plateau pour le remettre à l’endroit.', jgEdges:'Le contour est fait! +5', jgDone:'Casse-tête terminé!', jgNext:'Essayer {n} morceaux', jgShareText:'J’ai terminé le casse-tête « {d} » dans Détour!',
-    dishShare:'Partager', dishShareText:'{d} : une saveur de Montréal dans Détour!', stuckHelp:'Coincé? Voici un indice', spareBtn:'Bouteille vide', newPwSpare:'Nouveau coup de pouce : une bouteille vide! Elle s’ajoute à la tablette quand tu manques de place. La première est gratuite.', sySpareFree:'Plus de coup : voici une bouteille vide!', sySpareAdded:'Une bouteille vide s’ajoute à la tablette', sySpareMax:'Il n’y a plus de place sur la tablette', bsAutoShuf:'Plus de coup : la file se mélange toute seule!',
+    dishShare:'Partager', dishShareText:'{d} : une saveur de Montréal dans Détour!', goldBtn:'Pièce dorée', goldTip:'Cinq bons coups de suite : une pièce dorée ! Touche-la quand tu en as besoin. Elle est gratuite.', goldNot:'Pas maintenant. Garde-la pour un meilleur moment.', stuckHelp:'Coincé? Voici un indice', spareBtn:'Bouteille vide', newPwSpare:'Nouveau coup de pouce : une bouteille vide! Elle s’ajoute à la tablette quand tu manques de place. La première est gratuite.', sySpareFree:'Plus de coup : voici une bouteille vide!', sySpareAdded:'Une bouteille vide s’ajoute à la tablette', sySpareMax:'Il n’y a plus de place sur la tablette', bsAutoShuf:'Plus de coup : la file se mélange toute seule!',
     pinBtn:'Rouleau', mittBtn:'Mitaine', coffeeBtn:'Café', bubbleBtn:'Papier bulle', tapeBtn:'Ruban', saltBtn:'Sel', bladeBtn:'Grande lame',
     plowtowBtn:'Remorqueuse', officerBtn:'Agent', shuffleBtn:'Mélanger', busmagnetBtn:'Aimant', slowmoBtn:'Ralenti', newPwSlowmo:'Nouvelle aide : le ralenti! Dix secondes où toutes les voitures roulent deux fois moins vite. Le premier est gratuit.',
     bkFrozen:'La pâte est gelée! Touche-la pour la dégeler', bkThawed:'Dégelée!', bkRefrozen:'La pâte a encore gelé!',
@@ -26531,7 +26538,7 @@ window.SyrupLogic = (function(){
   var LD_PL = {winter:'c', fruit:'c', veg:'b', candy:'c', parcel:'d', bakery:'c', pets:'c', garden:'a', beach:'c', sport:'a', toy:'c', fest:'b', road:'b', sugar:'a', dairy:'a', flower:'c', tool:'a', camp:'c', fish:'c'}, LD_FR = {winter:'d', fruit:'b', veg:'a', candy:'a', parcel:'b', bakery:'b', pets:'b', garden:'b', beach:'b', sport:'c', toy:'d', fest:'d', road:'d', sugar:'b', dairy:'b', flower:'d', tool:'d', camp:'b', fish:'b'}, TWO = {candy:'ef', pets:'ef', beach:'ef'};
   var LD_AT = null;
   function loadOf(n){
-    if(!LD_AT){ LD_AT = {}; var busy = {}, k, i = 0, t; [MV_FURN, MV_NEW, MV_PW].forEach(function(o){ for(k in o) busy[o[k]] = 1; }); for(t = 2; t <= 400; t++) if(!busy[t]){ LD_AT[t] = LOADS[(i % 2 ? Math.max(0, ((i - 1)/2) - 1 - (i*7 % 3)) : i/2) % LOADS.length]; i++; } }
+    if(!LD_AT){ LD_AT = {}; var last = [], busy = {}, k, i = 0, t; [MV_FURN, MV_NEW, MV_PW].forEach(function(o){ for(k in o) busy[o[k]] = 1; }); for(t = 2; t <= 400; t++) if(!busy[t]){ var w = i % 2 ? Math.max(0, ((i - 1)/2) - 1 - (i*7 % 3)) : i/2, g = 0; if(i % 2) while(g++ < 19 && (last.indexOf(LOADS[w % 19]) >= 0 || LOADS[w % 19] === LOADS[((i + 1)/2) % 19])) w += i < 8 ? 5 : 1; LD_AT[t] = LOADS[w % LOADS.length]; last.push(LD_AT[t]); if(last.length > 4) last.shift(); i++; } }
     return LD_AT[n] || null; }
   function dress(lv, n){
     var ld = loadOf(n); if(!ld) return null; var a = n % 4, b = n % 3, out = lv.pieces.map(function(p){ var pc = PIECES[p.name], k = pc.c.length, z = size(pc.c);
@@ -26563,7 +26570,7 @@ window.SyrupLogic = (function(){
   }
   function size(cells){ return [Math.max.apply(null, cells.map(function(c){ return c[0]; })) + 1, Math.max.apply(null, cells.map(function(c){ return c[1]; })) + 1]; }
   function params(n){
-    var g = n <= 0 ? [3, 3] : n <= 1 ? [3, 4] : n <= 3 ? [4, 4] : n <= 6 ? [4, 5] : n <= 10 ? [5, 5] : [5, 6];
+    var g = n <= 0 ? [3, 3] : n <= 1 ? [3, 4] : n <= 2 ? [4, 4] : n <= 6 ? [4, 5] : n <= 10 ? [5, 5] : [5, 6];
     return {n:n, furn:Object.keys(MV_FURN).filter(function(k){ return n >= MV_FURN[k]; }), cols:g[0], rows:g[1], finds:n <= 3 ? 0 : n <= 10 ? 1 : 2, heavy:n <= 1 ? 0 : g[0] < 4 || n <= 6 ? 1 : 2,
             maxSmall:Math.max(2, Math.round(g[0]*g[1]*(n <= 5 ? 0.25 : 0.15)))};
   }
@@ -26668,6 +26675,18 @@ window.SyrupLogic = (function(){
     if(!fw || (o && o.seed != null)) return lv;
     for(var k = 1; k < 60 && !lv.pieces.some(function(p){ return p.name === fw; }); k++) lv = generate0(n, {seed:n*104729 + k*6151});
     return lv;
+  }
+
+  var NORM = {};
+  function shapeOf(nm){ if(NORM[nm]) return NORM[nm]; return (NORM[nm] = [0, 1, 2, 3].map(function(q){ return rot(PIECES[nm].c, q).map(function(c){ return c.join(''); }).sort().join('.'); }).sort()[0]); }
+  function setOf(lv){ return lv.P.cols + 'x' + lv.P.rows + (lv.P.wells ? 'w ' : ' ') + lv.sol.map(function(q){ return shapeOf(q.name); }).sort().join(' '); }
+  var SETS = {};
+  function fresh(n, o){
+    var lv = withFurn(n, o); if(n < 2 || (o && o.seed != null)) return lv;
+    var old = [], i, k, nw = Object.keys(MV_NEW).filter(function(q){ return MV_NEW[q] === n && q !== 'lamp'; })[0], fw = Object.keys(MV_FURN).filter(function(q){ return MV_FURN[q] === n; })[0], ok = function(v){ return (!nw || v.P[nw]) && (!fw || v.pieces.some(function(p){ return p.name === fw; })); };
+    for(i = Math.max(0, n - 6); i < n; i++) old.push(SETS[i] || (SETS[i] = setOf(withFurn(i))));
+    for(k = 1; k < 90 && old.indexOf(setOf(lv)) >= 0; k++){ var v2 = generate0(n, {seed:n*104729 + k*9173}); if(ok(v2)) lv = v2; }
+    SETS[n] = setOf(lv); return lv;
   }
   function generate0(n, o){
     var P = params(n), rng = mulberry32((o && o.seed != null ? o.seed : n*104729) + 5), sol = null, t;
@@ -27313,7 +27332,7 @@ window.SyrupLogic = (function(){
   window.Games = window.Games || {};
 
   function warm(n){ preload(); if(n == null) return; try { img(streetName(n)); var DR = dress(withFurn(n), n); if(DR) DR.skin.forEach(function(k){ if(k) img('ld_' + DR.ld + '_' + k); }); } catch(e){} }
-  window.Games.move = {warm:warm, streetName:streetName, loadOf:loadOf, LOADS:LOADS, tetAt:tetAt, __cells:function(q){ return rot(PIECES[q.name].c, q.r).map(function(c){ return [q.x + c[0], q.y + c[1]]; }); }, id:'move', titleKey:'gameMove', boosters:['hint'], ambience:'amb_street', sounds:['thud', 'thud_heavy', 'clay_drop', 'clay_pick', 'scrape', 'turn', 'truck', 'found', 'ratchet'], generate:withFurn, create:create, preload:preload, _logic:{pack:pack, params:params, rot:rot, generate:withFurn, PIECES:PIECES}};
+  window.Games.move = {warm:warm, streetName:streetName, loadOf:loadOf, LOADS:LOADS, tetAt:tetAt, __cells:function(q){ return rot(PIECES[q.name].c, q.r).map(function(c){ return [q.x + c[0], q.y + c[1]]; }); }, id:'move', titleKey:'gameMove', boosters:['hint'], ambience:'amb_street', sounds:['thud', 'thud_heavy', 'clay_drop', 'clay_pick', 'scrape', 'turn', 'truck', 'found', 'ratchet'], shape:shapeOf, generate:fresh, create:create, preload:preload, _logic:{pack:pack, params:params, rot:rot, generate:withFurn, PIECES:PIECES}};
 })();
 </script>
 <script>
@@ -32813,14 +32832,34 @@ window.RestoreStory = {
       c.closePath(); c.fill(); c.restore();
     });
   }
-  function startReveal(cv, a, b, p0, p1, done){
+
+
+  var WK = {
+    clear:{r:453/456, m:.661, q:[[0,.22,0],[1,.30,.08,'scratch',12],[2,.20,.1],[3,.13,.3,'ui_whoosh'],[4,.24,.5,'thud',14],[1,.28,.58,'scratch',12],[2,.18,.6],[3,.13,.8,'ui_whoosh'],[4,.24,1,'thud',14],[5,.55,1]]},
+    repair:{r:434/450, m:.645, q:[[0,.20,0],[1,.10,0],[2,.20,0],[3,.06,0],[4,.20,.34,'thud_heavy',26],[1,.10,.34],[2,.16,.34],[3,.06,.34],[4,.20,.67,'thud_heavy',26],[1,.10,.67],[2,.22,.67],[3,.06,.67],[4,.24,1,'thud_heavy',34],[5,.6,1]]},
+    paint:{r:416/448, m:.572, q:[[0,.34,0,'pour'],[1,.24,.02],[2,.18,.14,'roll*',6],[3,.16,.28],[4,.22,.46],[3,.14,.54,'roll*',6],[2,.18,.66],[3,.16,.8,'roll*',6],[4,.24,1],[5,.65,1]]},
+    decor:{r:404/447, m:.624, q:[[0,.34,0,'clay_pick'],[1,.30,.15],[2,.26,.35],[3,.30,.6],[4,.34,.9,'cone_set',16],[5,.16,1,'happy'],[4,.12,1],[5,.16,1],[4,.12,1],[5,.5,1]]},
+    open:{r:486/465, m:.554, q:[[0,.42,0],[1,.24,.1,'flick',18],[2,.36,.4],[3,.24,.7,'happy'],[4,.34,1,null,24],[3,.16,1],[4,.34,1,null,16],[5,.6,1]]}
+  }, WKS = ['clear', 'repair', 'paint', 'decor', 'open'];
+  function wkImg(s){ return img('wk_' + WKS[s]); }
+  function worker(card, cv, s){
+    var w = WK[WKS[s]], el = document.createElement('div'), cr = card.getBoundingClientRect(), v = cv.getBoundingClientRect(), z = cr.width/(card.offsetWidth || cr.width), h = Math.max(104, Math.min(196, v.height/z*.60)), k = -1, T = 0, skip = false;
+    el.className = 'rs-wk'; el.innerHTML = '<i></i>'; var i = el.firstChild; i.style.backgroundImage = 'url(' + wkImg(s) + ')'; el.style.height = h.toFixed(0) + 'px'; el.style.width = (h*w.r).toFixed(0) + 'px';
+    var mid = Math.min((v.right - cr.left)/z - h*.36, card.clientWidth - h*.42); el.style.left = (mid - h*w.r*w.m).toFixed(0) + 'px'; el.style.top = ((v.bottom - cr.top)/z - h - 3).toFixed(0) + 'px'; card.appendChild(el);
+    w.q.forEach(function(q){ T += q[1]; }); function tap(){ skip = true; } cv.addEventListener('pointerdown', tap); el.addEventListener('pointerdown', tap);
+    return {T:T, el:el, off:function(){ cv.removeEventListener('pointerdown', tap); el.classList.add('bye'); setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 240); },
+      u:function(t){ if(skip) t = Math.max(t, T); var a = 0, n, q, was; for(n = 0; n < w.q.length - 1 && t >= a + w.q[n][1]; n++) a += w.q[n][1]; q = w.q[n];
+        if(n !== k){ for(var b = skip ? n : k + 1; b <= n; b++){ var e = w.q[b]; if(e[3] && !skip && C.snd) C.snd(e[3], .5, .94 + Math.random()*.12); if(e[4] && !skip) C.haptic([e[4]]); } k = n; i.style.backgroundPosition = (q[0]*20) + '% 0'; if(q[4] >= 20 && !skip){ cv.classList.remove('rs-hit'); void cv.offsetWidth; cv.classList.add('rs-hit'); } }
+        was = n ? w.q[n - 1][2] : 0; return {p:was + (q[2] - was)*Math.min(1, (t - a)/Math.min(q[1], .16)), moving:q[2] > was && t - a < .2, end:t >= T}; }};
+  }
+  function startReveal(cv, a, b, p0, p1, done, wk){
     if(anim) cancelAnimationFrame(anim.raf);
     var t0 = performance.now(), sparks = [], last = t0, D = p1 >= 1 ? 1700 : 1300, calm = !!C.save.calm;
     function step(now){
       var t = (now - t0)/1000, dt = Math.min(0.05, (now - last)/1000); last = now;
-      var u = calm ? 1 : Math.min(1, (now - t0)/D), e = u < 0.5 ? 4*u*u*u : 1 - Math.pow(-2*u + 2, 3)/2, p = p0 + (p1 - p0)*e;
+      var wu = wk ? wk.u(t) : null, u = calm ? 1 : wu ? (wu.end ? 1 : Math.min(.999, t/wk.T)) : Math.min(1, (now - t0)/D), e = wu ? wu.p : u < 0.5 ? 4*u*u*u : 1 - Math.pow(-2*u + 2, 3)/2, p = p0 + (p1 - p0)*e;
       var W = cv.width, H = cv.height;
-      if(!calm && u < 1){
+      if(!calm && u < 1 && (!wu || wu.moving)){
         var k2 = Math.min(W/a.naturalWidth, H/a.naturalHeight), h2 = a.naturalHeight*k2, y2 = (H - h2)/2, ey = y2 + h2*(1 - p);
         if(Math.random() < 0.6) sparks.push({x:W*(0.2 + Math.random()*0.6), y:ey, r:W*0.05, t:0, T:0.9, dust:true});
         for(var q = 0; q < 2; q++) sparks.push({x:W*(0.15 + Math.random()*0.7), y:ey + (Math.random() - 0.5)*10, r:3 + Math.random()*5, t:0, T:0.5 + Math.random()*0.5,
@@ -33095,6 +33134,7 @@ window.RestoreStory = {
     if(ksb) ksb.onclick = function(){ if(anim) return; if(C.sfx.tap) C.sfx.tap(); showKeeps(after); };
     [].forEach.call(document.querySelectorAll('#overlay .rs-th.done'), function(el){ el.onclick = function(){ if(anim) return; if(C.sfx.tap) C.sfx.tap(); showDecor(+el.getAttribute('data-j'), after); }; });
     document.getElementById('rsBack').onclick = function(){ if(anim){ cancelAnimationFrame(anim.raf); anim = null; } UI.close(); if(after) after(); else if(UI.refresh) UI.refresh(); };
+    if(c){ var pre = new Image(); pre.src = wkImg(c.s); }
     var go = document.getElementById('rsGo');
     if(go) go.onclick = function(){
       if(gate || have() < need || go.disabled) return;
@@ -33103,12 +33143,9 @@ window.RestoreStory = {
       var hv = document.querySelector('#overlay .rs-have'); if(hv) hv.innerHTML = haveHtml();
       if(C.sfx.star) C.sfx.star(c.s); C.haptic([10, 30, 10]);
       var p1 = staged ? 1 : (c.s + 1)/STEPS, last = c.s + 1 >= STEPS;
-      var cardEl = document.querySelector('#overlay .card'), ham = null;
-      if(cardEl && !C.save.calm){ var cr = cardEl.getBoundingClientRect(), vr2 = cv.getBoundingClientRect(), zk = cr.width/(cardEl.offsetWidth || cr.width);
-        ham = document.createElement('img'); ham.className = 'rs-ham'; ham.alt = ''; ham.src = img('tc_hammer');
-        ham.style.left = ((vr2.right - cr.left)/zk - 78) + 'px'; ham.style.top = ((vr2.bottom - cr.top)/zk - 92) + 'px'; cardEl.appendChild(ham); }
+      var cardEl = document.querySelector('#overlay .card'), wk = cardEl && !C.save.calm ? worker(cardEl, cv, c.s) : null;
       startReveal(cv, a, b, staged ? 0 : p, p1, function(){
-        if(ham && ham.parentNode) ham.parentNode.removeChild(ham);
+        if(wk) wk.off();
         if(last){
           if(C.sfx.win) C.sfx.win(); C.haptic([20, 40, 30]); if(C.snd){ C.snd('fw*', .45, 1, .15); C.snd('fwhistle*', .3, 1, .7); C.snd('fw*', .4, 1, 1.3); }
           if(UI.toast) UI.toast(tx('newBit').replace('{x}', nameOf(l)));
@@ -33119,8 +33156,8 @@ window.RestoreStory = {
             else show(after);
           }); }, 1700);
         } else show(after, true);
-      });
-      if(last && UI.confetti) UI.confetti();
+      }, wk);
+      if(last && UI.confetti) setTimeout(UI.confetti, wk ? 1250 : 0);
     };
   }
 
@@ -34373,7 +34410,7 @@ window.RestoreStory = {
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 190;
+  var APP_VERSION = 191;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -34574,7 +34611,7 @@ window.RestoreStory = {
 
   var runN = 0, runT = 0, wordT = 0;
   function runUp(){
-    var now = performance.now(); if(now - runT < 650){ return; } runN = now - runT < 8000 ? runN + 1 : 1; runT = now;
+    var now = performance.now(); if(now - runT < 650){ return; } runN = now - runT < 8000 ? runN + 1 : 1; runT = now; goldRun(runN);
     if(now - streakT < 500) return; if(runN >= 2 && C.sfx.chime) C.sfx.chime(Math.min(9, runN));
     if((runN === 4 || runN === 8 || (runN > 8 && runN % 5 === 3)) && now - wordT > 2600){ wordT = now; C.fx.praise(runN === 4 ? 'super' : 'wow', G.W/2, cheerY(G.H*0.46), {w:cheerW(Math.min(190, G.W*0.46)), T:0.9}); if(C.snd) C.snd('kalimba', .2, runN === 4 ? 1 : 1.12); }
   }
@@ -34672,6 +34709,28 @@ window.RestoreStory = {
 
 
 
+  var GOLD = {traffic:['allstop', 'slowmo'], bus:['busmagnet', 'shuffle', 'stop'], bagel:['coffee', 'pin', 'mitt', 'hint'], plow:['blade', 'salt', 'hint'], move:['tape', 'bubble', 'hint'], syrup:['spare', 'hint'], find:['zoom']}, goldN = 0, goldGot = 0, goldFor = null;
+  function goldGame(){ if(screen !== 'game' || !game || game.isEndless || game.isDaily || game.isJigsaw || gameStop < 8) return null; var id = gameFor(gameStop); return GOLD[id] ? id : null; }
+  function goldRun(n){
+    var id = goldGame(); if(!id || game.status !== 'play') return; if(goldFor !== game){ goldFor = game; goldN = goldGot = 0; }
+    if(!((n === 5 && goldGot === 0) || (n === 10 && goldGot === 1))) return; goldGot++; goldN++; (window.__goldHits = window.__goldHits || []).push(gameStop); goldShow(true);
+  }
+  function goldShow(fly){
+    var b = document.getElementById('goldBtn'); if(!b) return; var id = goldGame(), on = id && goldFor === game && goldN > 0; b.hidden = !on; bar.classList.toggle('many', game && game.boosters.length + (on ? 1 : 0) > 2); if(!on) return;
+    b.innerHTML = '<img alt="" src="assets/ui/gp_' + id + '.webp">' + (goldN > 1 ? '<b>' + goldN + '</b>' : ''); b.setAttribute('aria-label', C.t('goldBtn')); if(!fly) return;
+    if(C.snd) C.snd('kalimba', .45, 1.2); C.haptic([12, 30, 20]);
+    if(!reduceMotion && !C.save.calm){ var t = b.getBoundingClientRect(), im = document.createElement('img'); im.className = 'goldfly'; im.alt = ''; im.src = 'assets/ui/gp_' + id + '.webp'; im.style.setProperty('--dx', (t.left + t.width/2 - window.innerWidth/2).toFixed(0) + 'px'); im.style.setProperty('--dy', (t.top + t.height/2 - window.innerHeight*.42).toFixed(0) + 'px');
+      document.body.appendChild(im); b.classList.add('wait'); setTimeout(function(){ if(im.parentNode) im.parentNode.removeChild(im); b.classList.remove('wait'); b.classList.add('in'); if(C.snd) C.snd('cone_set', .5, 1.1); }, 900); } else b.classList.add('in');
+    if(!C.save.seenTwist.gold){ C.save.seenTwist.gold = 1; C.persist(); setTimeout(function(){ tip(C.t('goldTip')); }, 950); }
+  }
+  function goldUse(){
+    var id = goldGame(); if(!id || goldN < 1 || goldFor !== game || game.status !== 'play' || paused || !ov.hidden) return; C.ensureAudio();
+    C.pw.gift = true; var did = false; try { did = freeHelp(GOLD[id]); } finally { C.pw.gift = false; } if(!did){ toast(C.t('goldNot')); return; }
+    goldN--; C.haptic([20, 30, 30]); if(C.snd) C.snd('magic', .4); C.fx.burst(G.W/2, Math.max(96, G.H*.3), 26, 'mix', {size:18, spread:3.8}); goldShow(false);
+  }
+  window.__gold = function(n){ goldRun(n); return {n:goldN, got:goldGot, id:goldGame()}; };
+
+
   function boIcon(id){ return '<img alt="" class="bimg in" data-bo="' + id + '" src="assets/ui/bo_' + id + '.webp">'; }
   function boosterBtn(id){
     var labels = {stop:'stopBtn', tow:'tow', undo:'undo', hint:'hint', allstop:'allStop', zoom:'zoomBtn', hat:'hatBtn', magnet:'magnetBtn'};
@@ -34684,7 +34743,7 @@ window.RestoreStory = {
     var bkb = document.getElementById('bkBtn'); if(bkb && window.Ride){ var bkn = Ride.count(), bkNew = Math.max(0, bkn - ((C.save.seenTwist && C.save.seenTwist.bk_seen) || 0)), bkB = bkb.querySelector('b'); bkb.hidden = screen !== 'map' || bkn < 1; bkB.textContent = bkNew; bkB.style.display = bkNew > 0 ? '' : 'none'; bkb.setAttribute('aria-label', (C.save.lang === 'fr' ? 'Carnet de voyage : ' : 'Travel book: ') + bkn); }
     if(screen !== 'game' || !game){ bar.innerHTML = ''; bar.hidden = true; return; }
     bar.hidden = false;
-    var html = game.boosters.map(boosterBtn).join('') +
+    var html = '<button class="goldb" id="goldBtn" hidden></button>' + game.boosters.map(boosterBtn).join('') +
       '<button class="iconbtn painted" id="btnRestart" aria-label="' + C.t('restart') + '">' +
       paintedImg('restart') + '</button>';
     bar.innerHTML = html;
@@ -34693,6 +34752,7 @@ window.RestoreStory = {
       b.onclick = function(){ C.ensureAudio(); var c0 = C.save.coins, r0 = game ? game.booster(b.dataset.boost) : false; if(window.Fresh && game && (r0 || C.save.coins < c0)) window.Fresh.used(); refresh(); };
     });
     $('#btnRestart').onclick = function(){ C.ensureAudio(); if(ov.hidden) restartCurrent(); };
+    $('#goldBtn').onclick = goldUse; goldShow(false);
     refresh();
   }
 
@@ -37920,7 +37980,7 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
   function comboGood(){
     if(screen !== 'game' || !game || game.status !== 'play' || game.isEndless) return;
     var now = performance.now(); if(now - combo.t < 260) return;
-    combo.n = now - combo.t < 7000 ? combo.n + 1 : 1; combo.t = now;
+    combo.n = now - combo.t < 7000 ? combo.n + 1 : 1; combo.t = now; goldRun(combo.n);
     var m = combo.n; if(!(m === 3 || m === 5 || (m >= 8 && (m - 8) % 4 === 0))) return;
     var word = m === 3 ? 'bravo' : m === 5 ? 'super' : 'wow', px = G.W/2, py = Math.max(96, G.H*0.27), pA = game.praiseAt && game.praiseAt(); if(pA) py = pA.y;
     C.fx.praise(word, px, py, {w:pA ? pA.w : Math.min(200, G.W*0.5), T:1.15}); if(window.Fresh) window.Fresh.praise(m);
