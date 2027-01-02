@@ -278,7 +278,7 @@
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 199;
+  var APP_VERSION = 203;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -709,7 +709,7 @@
     bar.innerHTML = html;
     bar.classList.toggle('many', game.boosters.length + (window.Crew && Crew.on() ? Crew.state().team.length : 0) > 2); bar.classList.toggle('crowd', !!(window.Crew && Crew.on()) && game.boosters.length + Crew.state().team.length > 5);
     bar.querySelectorAll('[data-boost]').forEach(function(b){
-      b.onclick = function(){ C.ensureAudio(); var c0 = C.save.coins, r0 = game ? game.booster(b.dataset.boost) : false; if(window.Fresh && game && (r0 || C.save.coins < c0)) window.Fresh.used(); refresh(); };
+      b.onclick = function(){ C.ensureAudio(); if(stuck.on === b.dataset.boost){ glowOff(); if(freeHelp([b.dataset.boost])){ if(window.Fresh) window.Fresh.used(); return; } } var c0 = C.save.coins, r0 = game ? game.booster(b.dataset.boost) : false; if(window.Fresh && game && (r0 || C.save.coins < c0)) window.Fresh.used(); refresh(); };
     });
     bagTray(false); if($('#btnRestart')) $('#btnRestart').onclick = function(){ C.ensureAudio(); if(ov.hidden) restartCurrent(); };
     if($('#bagBtn')){ $('#bagBtn').onclick = function(){ C.ensureAudio(); if(!paused && ov.hidden && game && game.status === 'play') bagTray(!bagOpen); }; bagShow(); }
@@ -772,7 +772,7 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
         b.disabled = !!st.disabled;
         b.classList.toggle('on', !!st.on);
 
-        if(b.dataset.boost === 'undo' && !game.undoUsed) st.free = true; var price = st.cost != null ? st.cost : C.COST[b.dataset.boost], byStar = !st.free && jarPays(price), label = st.free ? C.t('free') : byStar ? '★' + jar().h : String(price);
+        if((b.dataset.boost === 'undo' && !game.undoUsed) || stuck.on === b.dataset.boost) st.free = true; var price = st.cost != null ? st.cost : C.COST[b.dataset.boost], byStar = !st.free && jarPays(price), label = st.free ? C.t('free') : byStar ? '★' + jar().h : String(price);
         if(b.dataset.price !== label){
           b.dataset.price = label;
           var ce = b.querySelector('.cost');
@@ -838,6 +838,8 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
     if(ptr){ coach.told = true; if(coach.mv && coach.byIdle) coach.idleUsed = true; coach.idle = 0; coach.mv = null; return; }
     coach.idle += dt;
     var fails = game.isDaily || game.isEndless ? 0 : failsAt(gameStop);
+
+    if(!game.isDaily && gameStop && C.save.seenTut[gameFor(gameStop)]){ coach.mv = null; return; }
     var asked = game.coachNow && game.coachNow();
     var idleAt = fails >= 2 ? 3.5 : fails >= 1 ? 5 : (gameStop <= 12 || game.isDaily || firstStopOf(gameFor(gameStop)) === gameStop) ? 8 : 0;
 
@@ -1269,6 +1271,7 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
   }
   function hidePlace(){ clearTimeout(placeTimer); placeTag.classList.remove('show'); pendingPlace = null; }
   function startStop(stop){
+    toastEl.classList.remove('show');
     C.uiImg.round(); if(gov.late) layout(); liveAt = stop; setTimeout(function(){ live(false); }, 800);
     if(window.Tour && !(navigator.webdriver && !window.__trio)){ var small = Tour.enter(stop); if(small) return startRound(small); }
     C.fx.clear();
@@ -1281,7 +1284,7 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
 
 
 
-    C.save.said = C.save.said || {}; var again = starsAt(stop) > 0 || !!C.save.said['st' + stop], opener = firstStopOf(id) === stop, firstTime = !again && (!C.save.seenTut[id] || opener);
+    C.save.said = C.save.said || {}; var again = starsAt(stop) > 0 || !!C.save.said['st' + stop], firstTime = !again && !C.save.seenTut[id];
     screen = 'game'; playedNow = true; gameStop = stop; paused = false; coachReset(); if(window.Lesson) Lesson.stop();
     C.setMusic(id === 'run' ? 'run' : id === 'syrup' ? 'sugar' : stop % 2 ? 'calm' : musicFor(place));
 
@@ -1307,7 +1310,7 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
     if(card){ showIntro(card); pendingPlace = place; }
     else if(!taught && !resc && !(stop === 1 && firstTime) && !((place.again || 0) % 2)) showPlace(place);
     if(game.isHard && !fin) hardSplash(game.isExam ? C.t('exam') : game.isWall ? C.t('wall') : null); else if(resc && !beat && !taught) hardSplash(Rescue.tx('splash'), Rescue.tx('sub'), 'tc_amazed');
-    stuck.t = 0; stuck.n = 0; crewHello(); bagHello();
+    glowOff(); stuck.t = 0; stuck.n = 0; crewHello(); bagHello();
     if(window.Fresh) window.Fresh.levelStart(stop, {fresh:starsAt(stop) === 0, hard:game.isHard && !fin, intro:!!card || taught || resc || !!beat});
     refresh();
     }
@@ -1330,20 +1333,20 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
   function startRound(T){
     C.uiImg.round(); if(gov.late) layout(); liveAt = 0;
     if(window.Rescue){ Rescue.stop(); Rescue.prepare(0); } if(window.Limit) Limit.stop(); C.fx.clear();
-    var mod = Games[T.id], place = T.kind === 'map' ? Places.forStop(T.stop) : Places.forDay(dayIndex() + T.i), level; window.__salt = T.salt; try { level = mod.generate(T.n, {seed:T.salt}); } finally { window.__salt = 0; }
+    var mod = Games[T.id], place = T.kind === 'map' ? Places.forStop(T.stop) : Places.forDay(dayIndex() + T.i), level; window.__salt = T.salt; try { level = mod.generate(T.n, {seed:T.salt, single:1}); } finally { window.__salt = 0; }
     applyNight(); Places.enter(place); hidePlace(); screen = 'game'; playedNow = true; gameStop = 0; paused = false; coachReset(); if(window.Lesson) Lesson.stop();
     C.setMusic(T.id === 'syrup' ? 'sugar' : T.i % 2 ? 'calm' : musicFor(place)); if(game && game.dispose) game.dispose(); if(C.preloadSnd) C.preloadSnd(mod.sounds || []); C.gameVoice(mod.voice);
     if(C.setAmbience){ var am = mod.ambience; C.setAmbience(C.seasonId() === 'winter' && (!am || am === 'amb_street' || am === 'amb_park') ? 'amb_snow' : am); }
     game = mod.create(level, T.n, makeApi(false)); if(game.clayLight == null) game.clayLight = true; game.isDaily = true; game.tour = T;
     playT0 = Date.now(); rwDone = []; combo.n = 0; logPlay('start'); picStart(); screenIn(); game.layout(G); tip(null); buildBar(); bgDirty = true; refresh();
     if(T.first){ hardSplash(Tour.tx('trio'), Tour.tx('trioS'), 'tc_point', 'trio'); if(reduceMotion || C.save.calm) tip(Tour.tx('trio') + ' ' + Tour.tx('trioS')); }
-    stuck.t = 0; stuck.n = 0; refresh();
+    glowOff(); stuck.t = 0; stuck.n = 0; refresh();
   }
   function startDaily(){
     if(window.Rescue) Rescue.stop(); if(window.Limit) Limit.stop();
     var di = dayIndex(), n = [4, 5, 6, 7, 8, 6, 7][di % 7];
     var level = Games.metro.generate(n, {seed:di*7919 + 17}), place = Places.forDay(di);
-    Places.enter(place); C.setMusic('calm');
+    applyNight(); Places.enter(place); C.setMusic('calm');
     screen = 'game'; playedNow = true; gameStop = 0; paused = false;
     if(game && game.dispose) game.dispose();
     game = Games.metro.create(level, n, makeApi(false));
@@ -1360,7 +1363,7 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
     if(window.Rescue) Rescue.stop(); if(window.Limit) Limit.stop();
     var di = dayIndex(), place = Places.forDay(di + 3), reached = C.save.reached || 1;
     var n = Math.max(3, Math.min(30, 3 + Math.round(reached/9)));
-    Places.enter(place); hidePlace(); C.setMusic('calm');
+    applyNight(); Places.enter(place); hidePlace(); C.setMusic('calm');
     screen = 'game'; playedNow = true; gameStop = 0; paused = false; coachReset(); if(window.Lesson) Lesson.stop();
     if(game && game.dispose) game.dispose();
     var firstTime = !C.save.seenTut.syrup;
@@ -1382,7 +1385,7 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
     if(C.preloadSnd) C.preloadSnd(Games.jigsaw.sounds || []); C.gameVoice(null);
     game = Games.jigsaw.create(Games.jigsaw.generate(pi, {size:size, seed:(Date.now() % 100000) + 3}), 0, makeApi(false));
     game.isEndless = true; game.isJigsaw = {pi:pi, size:size};
-    playT0 = Date.now(); rwDone = []; stuck.t = 0; stuck.n = 0;
+    playT0 = Date.now(); rwDone = []; glowOff(); stuck.t = 0; stuck.n = 0;
     game.layout(G);
     tip(game.tip || null);
     buildBar(); bgDirty = true; refresh();
@@ -3977,11 +3980,16 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
   function stuckTick(dt){
     if(screen !== 'game' || !game || paused || !ov.hidden || pendingPlace || game.status !== 'play'){ stuck.t = 0; return; }
     stuck.t += dt; PG.tick = (PG.tick || 0) + dt; if(PG.tick > 0.25){ PG.tick = 0; paintProgress(); }
-    if(stuck.t < (stuck.n ? 26 : 20)) return;
-    stuck.t = 0;
+    if(stuck.t < 15 || stuck.on || (gameStop >= 100 && !game.isDaily) || C.save.hints === false || (window.Lesson && Lesson.active())) return;
     if(stuck.n >= 1 && failsAt(gameStop) < 2) return;
-    if(freeHelp(['hint', 'zoom'])){ stuck.n++; toast(C.t('stuckHelp')); if(window.Fresh && window.Fresh.palReact) window.Fresh.palReact('think', 1500); }
+    glowHelp();
   }
+
+  function glowHelp(){
+    var id = ['hint', 'zoom', 'hat', 'undo'].filter(function(h){ if((game.boosters || []).indexOf(h) < 0) return false; var st = game.boosterState(h); return st && !st.disabled && !st.on; })[0], b = id && bar.querySelector('[data-boost="' + id + '"]');
+    if(!b) return; stuck.on = id; stuck.n++; b.classList.add('teach'); refresh(); if(C.sfx.press) C.sfx.press(); if(window.Fresh && window.Fresh.palReact) window.Fresh.palReact('think', 1500);
+  }
+  function glowOff(){ if(!stuck.on) return; stuck.on = ''; stuck.t = 0; var b = bar.querySelector('.boost.teach'); if(b) b.classList.remove('teach'); }
   function comboBad(){ if(window.Crew && Crew.bad()) return; combo.n = 0; if(window.Fresh && screen === 'game') window.Fresh.miss(); }
   (function(){
     ['clear', 'park'].forEach(function(k){ var f = C.sfx[k]; if(f) C.sfx[k] = function(){ comboGood(); return f.apply(this, arguments); }; });
@@ -4035,9 +4043,15 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
   function applyNight(){
     var on = nightK() > 0.5, was = C.night; C.night = on;
     document.documentElement.classList.toggle('night', on);
-    if(was !== on) bgDirty = true;
+    if(was !== on) bgDirty = true; return was !== on;
   }
   C.night = false;
+
+
+  var nightHid = 0; document.addEventListener('visibilitychange', function(){
+    if(document.hidden){ nightHid = Date.now(); return; } var gone = nightHid ? Date.now() - nightHid : 0; nightHid = 0;
+    if((gone > 60000 || window.__awayTest) && applyNight() && lastT > 0) layout();
+  });
 
   var EVE = {};
   C.eveIm = function(im, id, f){
@@ -5994,14 +6008,12 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
 
   window.addEventListener('detour-gl', function(e){
     if(e.detail === 'lost'){
-      clearTimeout(steady.lostT);
-      steady.lostT = setTimeout(function(){
-        if(window.Kit3D && window.Kit3D.lost && window.Kit3D.lost()){
-          safer(JSON.parse(statusLine(false)), 'the 3D view lost its graphics and did not come back', null);
-          crumb(true); setTimeout(function(){ location.reload(); }, 300);
-        }
-      }, 5000);
-    } else clearTimeout(steady.lostT);
+      clearTimeout(steady.lostT); var tries = 0;
+      (function again(){ steady.lostT = setTimeout(function(){
+        if(!window.Kit3D || !window.Kit3D.lost || !window.Kit3D.lost()) return; if(document.hidden){ again(); return; }
+        if(window.Kit3D.revive()){ repNote('crash', 'the 3D view was lost and made again'); return; } if(++tries < 12) again();
+      }, tries ? 4000 : 1200); })();
+    } else { clearTimeout(steady.lostT); if(lastT > 0) layout(); }
   });
 
   steadyStart();
@@ -6478,7 +6490,7 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
 
   window.__detour = {
     met:function(){ return [MET.url, MET.from || ''].join(' '); },
-    night:function(){ applyNight(); return C.night; }, card:function(k, a){ ({lose:showLose, name:askName, remind:askRemind, backup:askBackup, free:showFreeWin, dailywin:showDailyWin})[k](a); },
+    night:function(){ applyNight(); return C.night; }, coachOn:function(){ return !!coach.mv; }, card:function(k, a){ ({lose:showLose, name:askName, remind:askRemind, backup:askBackup, free:showFreeWin, dailywin:showDailyWin})[k](a); },
     calm:function(on){ C.save.calm = !!on; applyCalm(); }, bigText:function(on){ C.save.bigText = !!on; applyBig(); },
     stops:function(){ return totalStops(); },
     dish:function(i){ if(window.DetourFilm) DetourFilm.postcard(i); },

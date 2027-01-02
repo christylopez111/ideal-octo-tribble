@@ -1,7 +1,7 @@
 {
- "version": 201,
+ "version": 203,
  "api": 1,
- "built": "2027-01-02T06:46:43.171Z",
+ "built": "2027-01-02T16:24:25.265Z",
  "files": {
   "assets/app/icon-180.png": {
    "sha": "f6a827ef984846211779d3b11b05749a52f2718bdef8fedd8ba50cf3f2464e55",
@@ -11243,9 +11243,9 @@
    "sha": "c5187740e4e1dfad5544edcf75504d9c496d77fdabeb0c13e5985cfbc916ea47",
    "size": 45529
   },
-  "code/10-core-e9ad622ee1.js": {
-   "sha": "e9ad622ee1c9adb956e8d2eb0511011eb0ba1ac16f92213d05a5bebe0c9fa188",
-   "size": 206389
+  "code/10-core-dc3259923e.js": {
+   "sha": "dc3259923ed08e17f7178a0183a5e4e40cd0967f9c855e322c7363436bcab78a",
+   "size": 207160
   },
   "code/11-pieces-8638036c0c.js": {
    "sha": "8638036c0c7bc468a582029bfe9928afa2449b36a5cf164a579e6d13d23d9e0e",
@@ -11271,9 +11271,9 @@
    "sha": "0f8d17e7db3f16f912860f722757defd3239ce0d616c7cffe7f9a3157da52528",
    "size": 66714
   },
-  "code/20-logic-bus-8751ad95b6.js": {
-   "sha": "8751ad95b66e6fe53003cf0835739c69c800109ff883d3a211404e76ee5293ce",
-   "size": 15648
+  "code/20-logic-bus-0feb0636aa.js": {
+   "sha": "0feb0636aaa6a24b7b77eaa004e4b912a3edc82eba77ec2a742a4d9e4e803ee2",
+   "size": 15613
   },
   "code/21-logic-signs-e6cf37a6ae.js": {
    "sha": "e6cf37a6ae46588304c58e8f89b9059ef3220497c7a43d9092fb0b9aa6bc5d9a",
@@ -11287,9 +11287,9 @@
    "sha": "6d8f302ac926d130be5ae6d6dce6320be5fb66f2d16ad715719436ffb2e7e753",
    "size": 66360
   },
-  "code/24-logic-metro-93d096933f.js": {
-   "sha": "93d096933fcc796ccc0ad67802cd487af4246d9204910a05141fd5cb44c9b961",
-   "size": 16498
+  "code/24-logic-metro-26e64d920c.js": {
+   "sha": "26e64d920c845375685bd5cd9f4ee1d4c618fe30cde684dfdc03c046b0498bb1",
+   "size": 16484
   },
   "code/24y-news-c3c1c5cf36.js": {
    "sha": "c3c1c5cf363594df5737374607061038119ae791dc3bcbfec66dcf174d329641",
@@ -11323,37 +11323,37 @@
    "sha": "8e455c30e7996b1e9be41146cb653d81bbdac8b8b3ae5aa102ac912008b8fe49",
    "size": 10050
   },
-  "code/30-game-bus-b622be2a96.js": {
-   "sha": "b622be2a9696fe5fb809c47bf0665794eca5ac8a1e9c717f7634673098abb518",
-   "size": 80454
+  "code/30-game-bus-b55f0302f9.js": {
+   "sha": "b55f0302f9f11f6bdc2b6461df24a0fbf1ba316a4541561ac44d6290468aa52c",
+   "size": 80865
   },
   "code/31-game-signs-87a7796693.js": {
    "sha": "87a77966935aa8cbe34aabdfb081f736be40b270ded6e01524f68b100e6f0d5a",
    "size": 42789
   },
-  "code/32-game-traffic-cd869c2529.js": {
-   "sha": "cd869c252924051ca3870360fbb5f8c9bdfd8e5734df1d30b61f57310a387583",
-   "size": 35617
+  "code/32-game-traffic-9eeaee9db5.js": {
+   "sha": "9eeaee9db5ac62f20d3b89c0bcda8016c321546bd7e6364bd98db44a8f9b33b8",
+   "size": 36388
   },
-  "code/32a-traffic-art-faf439da3d.js": {
-   "sha": "faf439da3d6f77dddb2f29ec77d21ca73930d788261f8fc4c95191db99815370",
-   "size": 145467
+  "code/32a-traffic-art-940f16b043.js": {
+   "sha": "940f16b043306a8d8d64cfb44b908ce9ea32dd030ed14756e6fdba1f1bcae6db",
+   "size": 145726
   },
   "code/33-game-find-e7ef15ad5f.js": {
    "sha": "e7ef15ad5f08df28240a5c61da459c30697feac3f15e8a88b47548d8e140c09b",
    "size": 57584
   },
-  "code/34-kit3d-ebb921e545.js": {
-   "sha": "ebb921e54510afbb48daab795bd2d67a64394463392b31d22490eac10d3af3e0",
-   "size": 260251
+  "code/34-kit3d-96ccfd1209.js": {
+   "sha": "96ccfd12091dfcd863e60068d7795ae993f5c9c4b55755d61c6cb7e4ecb4d421",
+   "size": 260699
   },
   "code/35-kenney-3ad1ac42df.js": {
    "sha": "3ad1ac42df3ea1664b5c4a24c4f60d10b67e52e262c5ea1017a2e819cb82db83",
    "size": 11567
   },
-  "code/36-game-metro-324f34358f.js": {
-   "sha": "324f34358f6d82aeeb86ef8c4732b560b88b2ac697ecb4fe277d05e0b7700c8b",
-   "size": 41139
+  "code/36-game-metro-c04e91b6b9.js": {
+   "sha": "c04e91b6b9913c6f51e5ded36adaf170d65d5d3002f8b32237c1be22f6fe67fb",
+   "size": 41152
   },
   "code/37-game-plow-1e084be956.js": {
    "sha": "1e084be9564ebe5e2a1d47acad8f2caf11e50aa0583bd71261d129bcc8a68324",
@@ -11363,17 +11363,17 @@
    "sha": "6ed924366e3e73bae92b444bcbd8d0e0804c3cc3593742ff506be609f552e39f",
    "size": 40194
   },
-  "code/38b-game-bagel-7f5257c72c.js": {
-   "sha": "7f5257c72c8be1dab31ee95829bfa5fe5ff3777c6991e73ed7f02fd234fc7a16",
+  "code/38b-game-bagel-1c55ebf7ad.js": {
+   "sha": "1c55ebf7ad7cbf77813f1c2eb0da65051bca13b98a12cf728af76e1796d59833",
    "size": 88436
   },
   "code/38c-game-cone-0ed5258449.js": {
    "sha": "0ed5258449ea9d6d2be11e269954d52599d4c0cd26ecdebbeab15067458f4a69",
    "size": 59315
   },
-  "code/38d-game-dep-43fe93f2b5.js": {
-   "sha": "43fe93f2b5d3c0374c3075b5159fe1ee49625a1066597b79bd7ac4546bc9bac9",
-   "size": 54130
+  "code/38d-game-dep-415439704f.js": {
+   "sha": "415439704fe92626292b3cc482c046ac975c64522a2604800aa89061f966a05d",
+   "size": 54143
   },
   "code/38e-game-road-fa85726783.js": {
    "sha": "fa85726783f6c8210896c184cd22a2df1bf215210f998a10f3054598c35f12e3",
@@ -11383,9 +11383,9 @@
    "sha": "6f33802aea1f881f296628dbeb5aaf50ec0751df3474e33f53a5f56106c191e2",
    "size": 36766
   },
-  "code/38m-game-move-ac4c4aff85.js": {
-   "sha": "ac4c4aff856c3c40b6ca456c7ce68f44f1da3900a5b4ef014f89efaa4f687b84",
-   "size": 66772
+  "code/38m-game-move-72fa8d2443.js": {
+   "sha": "72fa8d2443f7c7206cd989f6bfc55ac51dbab1afb04556c8daded8bfc7636069",
+   "size": 72619
   },
   "code/38s-game-syrup-c179da59db.js": {
    "sha": "c179da59db9bd45161b75dd3d38a1d49c341b75e4257df67e7c5a14ede659bdd",
@@ -11479,16 +11479,16 @@
    "sha": "e9b9c0a67cfe218bbfcf5e1941cf775d288bc5a7e832d5bbdd062e5ed56f981f",
    "size": 40703
   },
-  "code/39z-limit-dfc6e5bbf2.js": {
-   "sha": "dfc6e5bbf24ef0113f3e75e85fffb82da9dfeb9dc5c6003882735b404d8dc476",
-   "size": 8015
+  "code/39z-limit-5334b59e23.js": {
+   "sha": "5334b59e23fc0afcd66e4d89c4ec7d422933ced216b86fe5b1d456c19401dd92",
+   "size": 8051
   },
-  "code/40-shell-211455b311.js": {
-   "sha": "211455b31142a6746db74ffc87cfd0edd419ee4483d4e9d02c1ffedc72357df5",
-   "size": 446174
+  "code/40-shell-9e320b85d9.js": {
+   "sha": "9e320b85d959f6b989d35365323c22023eaac54bfc5fd697d78e40f594690671",
+   "size": 447447
   },
   "index.html": {
-   "sha": "fb292bde051cbfb26da79dbd59f58c22dff89a948d6210fd06677e147ffb1185",
+   "sha": "9557079b05a9f133d96815ad1f64558a22971c03c445093b59f400b7f973efed",
    "size": 12652
   },
   "lib/GLTFLoader.js": {
@@ -11791,9 +11791,9 @@
    "sha": "44bc442c98b1df60d911606c36a8b53ae71a716be0954bbf6f63d9f499448495",
    "size": 262922
   },
-  "style-2-13cc1c4dbb.css": {
-   "sha": "13cc1c4dbb1c000cdac552516227a57256247792323ab369bf11a72b66db6806",
-   "size": 100258
+  "style-2-222b953fd4.css": {
+   "sha": "222b953fd44a88441e96a35039b1efe49b159d4fe09e25f66944acac63cae517",
+   "size": 100613
   }
  }
 }

@@ -433,7 +433,7 @@
     var DISC = {};
     function disc(k, s){
       var key = k + ':' + Math.round(s); if(DISC[key]) return DISC[key];
-      var d = Math.ceil(s*0.84), cv = document.createElement('canvas'); cv.width = cv.height = d;
+      var d = Math.max(4, Math.ceil(s*0.84)), cv = document.createElement('canvas'); cv.width = cv.height = d;
       var x = cv.getContext('2d'), col = KCOL[k % KCOL.length], r = d/2;
       var g = x.createRadialGradient(r*0.8, r*0.7, r*0.1, r, r, r);
       g.addColorStop(0, col[0]); g.addColorStop(1, col[1]);
@@ -685,7 +685,7 @@
     inst.coachNow = function(){ return S.tut === 1 && !S.over; };
     inst.coachMove = function(){
       if(S.over || !G) return null;
-      var fr = free(), pick = fr.filter(function(i){ return wanted(S, S.tiles[i].k) && S.cats.indexOf(i) < 0; })[0]; if(pick == null) pick = fr[0];
+      var fr = free(), pick = inst.nextMove(); if(pick == null) pick = fr[0];
       if(pick == null) return null;
       var w = inst.where(pick);
       return {kind:'tap', x:w.x, y:w.y, r:G.T*0.6, text:C.t('coDep')};

@@ -12,16 +12,17 @@ window.DetourLogic = (function(){
   function mulberry32(a){ return function(){ a|=0; a=(a+0x6D2B79F5)|0; let t=Math.imul(a^(a>>>15),1|a); t=(t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296; }; }
 
 
+
   function params(n){
-    if(n < 1) return {n, hard:false, cols:5, rows:n < 0 ? 5 : 6, nColors:2, target:n < 0 ? 3 : 5, cones:0, zones:n < 0 ? 0 : 1, park:1, bays:4, dirW:n < 0 ? {U:1,L:0,R:0,D:0} : {U:.7,L:.15,R:.15,D:0}, typeW:{car:1,van:0,bus:0}};
+    if(n < 1) return {n, hard:false, cols:6, rows:8, nColors:5, target:n < 0 ? 12 : 14, cones:0, zones:n < 0 ? 0 : 1, park:1, bays:3, dirW:n < 0 ? {U:1,L:0,R:0,D:0} : {U:.7,L:.15,R:.15,D:0}, typeW:{car:1,van:0,bus:0}};
     const hard = n>=5 && n%5===0;
-    const cols = n<=2 ? 6 : n<=6 ? 7 : 8;
-    const rows = n<=2 ? 7 : n<=6 ? 9 : n<=14 ? 10 : 11;
-    const nColors = Math.min(3 + Math.floor((n-1)/2), 8);
-    const target = n===1 ? 7 : n===2 ? 10 : Math.min(6 + n*4, 48);
+    const cols = n<=1 ? 7 : 8;
+    const rows = n<=1 ? 9 : n<=14 ? 10 : 11;
+    const nColors = Math.min(4 + Math.floor((n-1)/2), 8);
+    const target = Math.min(18 + n*3, 48);
     const cones = n<2 ? 0 : n<4 ? 1 : Math.min(1 + Math.floor((n-4)/3), 5);
     const zones = n<3 ? 0 : n<8 ? 1 : 2;
-    let park = n<=2 ? 1 : n<=9 ? 2 : 3;
+    let park = n<=9 ? 2 : 3;
     if(hard) park = Math.min(park+1, 4);
     const dirW = n<=2 ? {U:.6,L:.15,R:.15,D:.1} : {U:.31,L:.23,R:.23,D:.23};
     const typeW = n<=2 ? {car:.55,van:.4,bus:.05} : n<=6 ? {car:.35,van:.35,bus:.3} : {car:.3,van:.3,bus:.4};

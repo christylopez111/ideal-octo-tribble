@@ -43,7 +43,8 @@
 
     S = {
       P:P, gen:gen, cones:gen.cones, vehicles:vehicles, queue:queue,
-      bays:[null,null,null,null,null], bayCount:4, extraUsed:false, parkCounter:0,
+      bays:[null,null,null,null,null], bayCount:P.bays || 4,
+      extraUsed:false, parkCounter:0,
       flyers:[], parts:[], floats:[], coneShake:{},
       time:0, over:false, boardTimer:.5, stuckT:0, combo:0, lastDepart:-9,
       coinsEarned:0, towMode:false, winT:-1, bumps:0,
@@ -912,8 +913,9 @@
         if(q.umb && q.umbT < .3) umbrella(c, q.x, q.y - 21 - q.umbT*20, 1 - q.umbT/.3, q.pid, q.umbT*2);
       }
     }
-    function drawLockedSlot(c){
-      var cx = G.bayX[4], w = G.slotW - 8, x = cx - w/2, y = G.bayTop + 8, h = G.bayDepth - 10;
+    function drawLockedSlot(c){ for(var ls = S.bayCount; ls < 5; ls++) lockedAt(c, ls); }
+    function lockedAt(c, slot){
+      var cx = G.bayX[slot], w = G.slotW - 8, x = cx - w/2, y = G.bayTop + 8, h = G.bayDepth - 10;
       c.fillStyle = 'rgba(16,22,32,.45)'; C.rrect(c, x, y, w, h, 6); c.fill();
       var ly = G.bayY - h*.22, cn = C.uiImg('bc_cone'), lk = C.uiImg('bc_lock');
       if(cn && lk){
@@ -1084,7 +1086,9 @@
         S.stuckT += dt;
         if(S.stuckT > .5){
 
-          if(lineUp(99, 'shuffle', true)){ S.autoShuf = true; if(api.stat) api.stat('shuffle'); return; }
+
+          var most = C.save.relax ? 99 : Math.max(1, Math.round(S.vehicles.length/(n > 24 ? 11 : 16))) + (api.ease || 0);
+          if((S.shufs || 0) < most && lineUp(99, 'busmagnet', true)){ S.shufs = (S.shufs || 0) + 1; S.autoShuf = true; if(most < 99) api.toast(C.t(most > S.shufs ? 'bsShufMore' : 'bsShufLast')); if(api.stat) api.stat('shuffle'); return; }
           S.over = true; S.stuckT = 0; S.towMode = false; api.tip(null);
           inst.status = 'lost';
           inst.lose = {title:C.t('stuck'), sub:C.t('stuckSub'), extraStop:!S.extraUsed};
@@ -1214,9 +1218,9 @@
       launch(v, b);
     }
     function openExtraStop(){
-      S.bayCount = 5; S.extraUsed = true; S.stuckT = 0; S.over = false;
+      S.bayCount++; S.extraUsed = true; S.stuckT = 0; S.over = false;
       inst.status = 'play'; inst.lose = null;
-      burst(G.bayX[4], G.bayY, 5, 22);
+      burst(G.bayX[S.bayCount - 1], G.bayY, 5, 22);
       api.toast(C.t('stopOpened')); C.sfx.coin(); C.haptic(20); api.refresh();
     }
     function booster(id){
@@ -1281,7 +1285,9 @@
     inst.coachNow = function(){ return S.tut === 1 && S.time > 0.9 && !S.over; };
     inst.coachMove = function(){
       if(S.over || S.towMode) return null;
-      var v = tutTarget();
+      var v = tutTarget(), nm = S.tut === 1 ? null : inst.nextMove();
+      if(nm && nm[0]){ var wn = inst.where(nm[0]); return {kind:'tap', x:wn.x, y:wn.y, r:G.cell*0.7, text:C.t('coBusIdle')}; }
+      if(S.tut !== 1) return null;
       if(!v || firstFreeBay() < 0) return null;
       var p = lotCenter(v), x = p.x, y = p.y;
       if(use3d()){ var h = roofTop(v)*0.5; x += window.Kit3D.KX*h; y -= window.Kit3D.KY*h; }
@@ -1299,7 +1305,8 @@
     inst.nextMove = function(){
       if(S.over || S.flyers.length || S.vehicles.some(function(v){ return v.state === 'toBay' || v.state === 'lift' || v.state === 'bump'; })) return null;
       var parked = 0; for(var i = 0; i < S.bayCount; i++) if(S.bays[i] && S.bays[i].state !== 'leaving') parked++;
-      if(parked >= P.park) return null;
+
+      if(parked >= P.park && (!S.queue.length || S.boardTimer > 0 || S.bays.some(function(v){ return v && v.state === 'parked' && v.color === S.queue[0].c && v.reserved < v.cap; }))) return null;
       var nx = null; (gen.order || []).some(function(id){ var v = S.vehicles[id]; if(v && (v.state === 'lot' || v.state === 'garage')){ nx = v; return true; } return false; });
       if(!nx || held(nx) || blockerOf(nx) || firstFreeBay() < 0) return null;
       return [{v:nx.id}];

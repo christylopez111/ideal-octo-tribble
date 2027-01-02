@@ -88,8 +88,8 @@
   }
   function size(cells){ return [Math.max.apply(null, cells.map(function(c){ return c[0]; })) + 1, Math.max.apply(null, cells.map(function(c){ return c[1]; })) + 1]; }
   function params(n){
-    var g = n <= 0 ? [3, 3] : n <= 1 ? [3, 4] : n <= 2 ? [4, 4] : n <= 6 ? [4, 5] : n <= 10 ? [5, 5] : [5, 6];
-    return {n:n, furn:Object.keys(MV_FURN).filter(function(k){ return n >= MV_FURN[k]; }), cols:g[0], rows:g[1], finds:n <= 3 ? 0 : n <= 10 ? 1 : 2, heavy:n <= 1 ? 0 : g[0] < 4 || n <= 6 ? 1 : 2,
+    var g = n <= 0 ? [3, 3] : n <= 1 ? [4, 4] : n <= 2 ? [5, 5] : [5, 6];
+    return {n:n, furn:Object.keys(MV_FURN).filter(function(k){ return n >= MV_FURN[k]; }), cols:g[0], rows:g[1], finds:n <= 3 ? 0 : n <= 10 ? 1 : 2, heavy:n <= 1 ? 0 : n <= 6 ? 1 : 2,
             maxSmall:Math.max(2, Math.round(g[0]*g[1]*(n <= 5 ? 0.25 : 0.15)))};
   }
 
@@ -199,7 +199,18 @@
   function shapeOf(nm){ if(NORM[nm]) return NORM[nm]; return (NORM[nm] = [0, 1, 2, 3].map(function(q){ return rot(PIECES[nm].c, q).map(function(c){ return c.join(''); }).sort().join('.'); }).sort()[0]); }
   function setOf(lv){ return lv.P.cols + 'x' + lv.P.rows + (lv.P.wells ? 'w ' : ' ') + lv.sol.map(function(q){ return shapeOf(q.name); }).sort().join(' '); }
   var SETS = {};
+
+
+  var TRUCK2 = 24;
+  function loadsOf(n){ if(n < 2 || n % 6 === 5) return [0]; if(n >= TRUCK2 && n % 3 === 0) return n >= 50 && n % 2 === 0 ? [0, 0, 1] : [0, 1]; return [0, 0]; }
   function fresh(n, o){
+    var lv = first(n, o), ls = o && o.single ? [0] : loadsOf(n), had = [setOf(lv)], i, k, v;
+    for(i = 1; i < ls.length; i++){ var up = ls[i] === ls[i - 1], got = null;
+      for(k = 1; k < 240 && !got; k++){ v = generate0(n, {seed:n*104729 + i*50021 + k*3571 + (o && o.seed != null ? o.seed*13 : 0), up:up, more:1}); if(v.P.cols === lv.P.cols && v.P.rows === lv.P.rows && !!v.P.tet === !!lv.P.tet && had.indexOf(setOf(v)) < 0) got = v; }
+      if(got){ got.truck = ls[i]; had.push(setOf(got)); (lv.more = lv.more || []).push(got); } }
+    return lv;
+  }
+  function first(n, o){
     var lv = withFurn(n, o); if(n < 2 || (o && o.seed != null)) return lv;
     var old = [], i, k, nw = Object.keys(MV_NEW).filter(function(q){ return MV_NEW[q] === n && q !== 'lamp'; })[0], fw = Object.keys(MV_FURN).filter(function(q){ return MV_FURN[q] === n; })[0], ok = function(v){ return (!nw || v.P[nw]) && (!fw || v.pieces.some(function(p){ return p.name === fw; })); };
     for(i = Math.max(0, n - 6); i < n; i++) old.push(SETS[i] || (SETS[i] = setOf(withFurn(i))));
@@ -207,13 +218,13 @@
     SETS[n] = setOf(lv); return lv;
   }
   function generate0(n, o){
-    var P = params(n), rng = mulberry32((o && o.seed != null ? o.seed : n*104729) + 5), sol = null, t;
+    var P = params(n), rng = mulberry32((o && o.seed != null ? o.seed : n*104729) + 5), sol = null, t; if(o && o.up) P.heavy = 0; if(o && o.more) P.more = 1;
 
 
-    if(n >= MV_NEW.well && (n === MV_NEW.well || rng() < (n <= MV_NEW.well + 4 ? 2 : 0.5)) && P.rows >= 5){
+    if(n >= MV_NEW.well && !(o && o.up) && (n === MV_NEW.well || rng() < (n <= MV_NEW.well + 4 ? 2 : 0.5)) && P.rows >= 5){
       var wy = 1 + Math.floor(rng()*(P.rows - 3)); P.wells = [[0, wy], [P.cols - 1, wy]]; P.well = 1; }
     var tt = tetAt(n); if(tt != null){
-      for(t = 0; t < 40 && !sol; t++){ var sp = tetSpec(tt, rng); P.cols = sp[0]; P.rows = sp[1]; P.wells = null; P.well = 0; P.heavy = 0; P.finds = 0; sol = packTet(sp[0], sp[1], sp[2], rng); } P.tet = sol ? 1 : 0; P.tetNo = tt; }
+      for(t = 0; t < 40 && !sol; t++){ var sp = tetSpec(!(o && o.more) ? tt : tt < 3 ? Math.floor(rng()*3) : 6 + Math.floor(rng()*40), rng);  P.cols = sp[0]; P.rows = sp[1]; P.wells = null; P.well = 0; P.heavy = 0; P.finds = 0; sol = packTet(sp[0], sp[1], sp[2], rng); } P.tet = sol ? 1 : 0; P.tetNo = tt; }
     for(t = 0; t < 60 && !P.tet && (!sol || (sol.length > 14 && t < 40)); t++) sol = pack(P, rng) || sol;
     if(!sol){ P.maxSmall += 3; for(t = 0; t < 60 && !sol; t++) sol = pack(P, rng); }
     var finds = ['rocker', 'record', 'fern', 'books'], fi = Math.floor(rng()*4);
@@ -243,7 +254,7 @@
       var safe = sol.filter(function(q){ if(!single(q)) return false; var x = q.x, y = q.y;
         return ![[1, 0], [-1, 0], [0, 1], [0, -1]].some(function(d){ return heavyCells[(x + d[0]) + ',' + (y + d[1])]; }); });
       for(var f = 0; f < (n >= 30 ? 2 : 1); f++){ var fr = pickOne(safe.filter(function(q){ return q.name !== 'fragile'; })); if(fr){ fr.name = 'fragile'; fr.r = 0; P.fragile++; } } }
-    if(n === MV_NEW.trunk || (n > MV_NEW.trunk && (r3 < 0.45 || n <= MV_NEW.trunk + 4))){
+    if(!P.more && (n === MV_NEW.trunk || (n > MV_NEW.trunk && (r3 < 0.45 || n <= MV_NEW.trunk + 4)))){
       var tr = pickOne(sol.filter(function(q){ return q.name === 'dresser' || q.name === 'box2'; }));
       if(tr){ tr.name = 'trunk'; P.trunk = 1; }
     }
@@ -257,7 +268,7 @@
       lv.keyUnder = under.length ? under[Math.floor(r5*under.length)] : -1;
       if(lv.keyUnder < 0) P.trunk = 0;
     }
-    if(n === MV_NEW.cat || (n > MV_NEW.cat && r6 < 0.45)){
+    if(!P.more && (n === MV_NEW.cat || (n > MV_NEW.cat && r6 < 0.45))){
       var cc = Math.floor(R()*W*H), wl = (P.wells || []).map(function(w){ return w[1]*W + w[0]; });
       while(wl.indexOf(cc) >= 0) cc = (cc + 1) % (W*H);
       lv.cat = {x:cc % W, y:Math.floor(cc/W), taps:n < 40 ? 2 : 3, hop:n >= 45 ? 1 : 0}; P.cat = 1;
@@ -269,7 +280,9 @@
     preload();
     var P = level.P, DR = dress(level, n);
     if(DR) DR.skin.forEach(function(k){ if(k) img('ld_' + DR.ld + '_' + k); });
-    var S = {load:DR ? DR.ld : null, pieces:level.pieces.map(function(q, i){ return {name:q.name, r:q.r, vis:q.r, sol:q.sol, slot:i, at:null, skin:DR ? DR.skin[i] : null}; }),
+    var LOADS2 = [level].concat(level.more || []), at = 0, CNT = Math.max.apply(null, LOADS2.map(function(l){ return l.pieces.length; })), ALL = LOADS2.reduce(function(s, l){ return s + l.pieces.length; }, 0), LATER = function(){ return LOADS2.slice(at + 1).reduce(function(s, l){ return s + l.sol.filter(function(q){ return !PIECES[q.name].find; }).length; }, 0); };
+    function shelfOf(i){ var t = LOADS2[i].truck || 0, a = 0, b = 0; LOADS2.forEach(function(l, j){ if((l.truck || 0) === t){ b++; if(j < i) a++; } }); return [a, b]; }
+    var S = {deckT:-1, below:null, arrT:-1, rev:false, load:DR ? DR.ld : null, pieces:level.pieces.map(function(q, i){ return {name:q.name, r:q.r, vis:q.r, sol:q.sol, slot:i, at:null, skin:DR ? DR.skin[i] : null}; }),
       grid:[], drag:null, time:0, over:false, winT:-1, openT:-1, takeBacks:0, parts:[], floats:[], bounce:{}, msg:null,
       tut:api.firstTime ? 1 : 0, earned:0, drive:0, hintAt:null, history:[], dust:[], smoke:[], puff:[], puffT:0, shakeT:0, intro:0,
       cat:level.cat ? {x:level.cat.x, y:level.cat.y, taps:level.cat.taps, hop:level.cat.hop, shake:0, out:null} : null,
@@ -279,7 +292,8 @@
     var G = null, inst = {status:'play', result:null, lose:null, tip:null, subtitle:null, showHud:true, clayLight:true,
       boosters:['hint'].concat(C.pw.open(n, MV_PW).filter(function(id){ return id !== 'bubble' || P.fragile; }))};
     (function(){ var said = false;
-      if(P.tet) said = C.newTip(inst, api, 'mv_tet', 'newMvTet');
+      if(LOADS2.some(function(l){ return l.truck; })) said = C.newTip(inst, api, 'mv_truck2', 'newMvTruck2'); if(!said && LOADS2.length > 1) said = C.newTip(inst, api, 'mv_shelf', 'newMvShelf');
+      if(P.tet && !said) said = C.newTip(inst, api, 'mv_tet', 'newMvTet');
       if(S.load && !said) said = C.newTip(inst, api, 'ld_' + S.load, 'newLd_' + S.load);
       [['well', 'newMvWell'], ['plant', 'newMvPlant'], ['fragile', 'newMvFragile'], ['cat', 'newMvCat'], ['trunk', 'newMvTrunk']].forEach(function(q){ if(!said && P[q[0]]) said = C.newTip(inst, api, 'mv_' + q[0], q[1]); });
       if(!said && P.fragile && n >= MV_PW.bubble) said = C.newTip(inst, api, 'pw_bubble', 'newPwBubble');
@@ -299,7 +313,7 @@
       G = g; var W = G.W, H = G.H;
       G.top = Math.min(104, H*0.13); G.bot = P.tet ? 30 : 96; G.top += C.cutTop || 0;
       G.bs = Math.max(W/1080, H/1920); G.bx = (W - 1080*G.bs)/2; G.by = (H - 1920*G.bs)/2;
-      var cnt = S.pieces.length;
+      var cnt = CNT;
       G.perRow = cnt <= 5 ? cnt : Math.min(7, Math.ceil(cnt/2)); G.curbRows = Math.ceil(cnt/G.perRow);
       G.slotW = (W - 28)/G.perRow; G.slotH = P.tet ? Math.min(G.slotW*1.32, 104, H*.125) : Math.min(G.slotW*1.05, cnt <= 5 ? 96 : G.curbRows > 2 ? 58 : 70);
       G.curb = {x:8, w:W - 16, h:G.curbRows*G.slotH + 14}; G.curb.y = H - G.bot - G.curb.h - 6;
@@ -376,7 +390,13 @@
       dust(p, gx, gy);
       if(PIECES[p.name].heavy) S.shakeT = 0.18;
       if(PIECES[p.name].find && !p.paid){ p.paid = true; sound('found', .5); api.coins(5); S.earned += 5; float(G.gx + (gx + 0.5)*G.c, G.gy + gy*G.c, '+5', '#ffd34d', 18); }
-      if(!mainLeft()){ S.over = true; S.winT = 0; C.sfx.clear(); }
+      if(!mainLeft()){ S.over = true; if(LOADS2[at + 1] && (LOADS2[at + 1].truck || 0) === (level.truck || 0)){ S.deckT = 0; S.drag = null; sound('found', .7, 1, C.sfx.clear); C.haptic([8, 30, 8]); float(G.gx + P.cols*G.c/2, G.gy + P.rows*G.c*.9, C.t('mvShelfDone'), '#ffe9a8', 24); } else { S.winT = 0; C.sfx.clear(); } }
+    }
+    function nextLoad(){
+      at++; level = LOADS2[at]; P = level.P; DR = dress(level, n); S.load = DR ? DR.ld : null;
+      S.pieces = level.pieces.map(function(q, i){ return {name:q.name, r:q.r, vis:q.r, sol:q.sol, slot:i, at:null, skin:DR ? DR.skin[i] : null}; });
+      S.grid = []; for(var j = 0; j < P.cols*P.rows; j++) S.grid.push(-1); (P.wells || []).forEach(function(w){ S.grid[w[1]*P.cols + w[0]] = -2; });
+      S.cat = null; S.locked = false; S.keyUnder = -1; S.wrapped = false; S.bounce = {}; S.hintAt = null; S.drag = null; S.tut = 0;
     }
     function lift(p){ setCells(p, -1); p.at = null; }
     function say(key){ S.msg = {text:C.t(key), t:2.2}; }
@@ -511,6 +531,7 @@
       var far = G.H - G.curb.y + 10;
       if(S.winT >= 0){ var u = C.clamp(S.winT/0.3, 0, 1); return u*u*u*far; }
       if(S.over && inst.status === 'won') return far;
+      if(S.deckT >= 0 && !S.below){ var ud = C.clamp((S.deckT - .15)/0.3, 0, 1); return ud*ud*ud*far; }
       if(S.openT < 0) return far;
       var v = C.clamp((S.openT - CURB_IN)/0.45, 0, 1); return (1 - C.easeOutCubic(v))*far;
     }
@@ -524,6 +545,7 @@
     function doorK(side){
       if(S.winT >= 0) return slam(S.winT, side ? CLOSE_R : CLOSE_L);
       if(S.over && inst.status === 'won') return 1;
+      if(at > 0) return 0;
       if(S.openT < 0) return 1;
       var u = C.clamp((S.openT - (side ? 0.32 : 0.18))/0.55, 0, 1);
       return 1 - C.easeOutBack(u);
@@ -587,6 +609,9 @@
 
     var END = 4.85;
     function pose(){
+      if(S.arrT >= 0){ var zq = pose1(); var ua = 1 - C.clamp(S.arrT/ARR, 0, 1); zq.d = -G.H*.8*ua*ua*(1.35 - .35*ua); zq.x = 0; zq.a = 0; zq.t = 0; return zq; } return pose1(); }
+    var ARR = 1.5;
+    function pose1(){
       var zt = 1 - (1 - ZTRUCK)*zoomK(), pvx = G.W/2, pvy = G.ty + G.th*0.55, pk = parked(zoomK()), len = G.th*zt, t = Math.max(0, S.winT - DRIVE0), d = len*.46*Math.pow(t, 2.05), wb = len*.56, W = 250*G.ts*zt;
       function side(s){ var q = C.clamp((s - wb)/(len*1.35), 0, 1); return W*q*q*q*(q*(q*6 - 15) + 10); }
       var xr = side(d), xf = side(d + wb), rx = pvx + pk.dx + (G.tx + G.tw/2 - pvx)*zt, ry = pvy + (G.ty + G.th*.80 - pvy)*zt;
@@ -657,6 +682,16 @@
       var x = G.tx + G.tw*0.5, y = sy(1700, true);
       for(var i = 0; i < 9; i++) S.dust.push({x:x + (Math.random() - .5)*G.tw*0.5, y:y + (Math.random() - .5)*8, vx:(Math.random() - .5)*60, vy:10 + Math.random()*40, r:4 + Math.random()*6, t:0, T:0.5 + Math.random()*0.4});
     }
+
+    var SH0 = .5, SH1 = 1.2;
+    function shelf(c, tr){
+      var w = P.cols*G.c, h = P.rows*G.c, u = S.deckT >= 0 ? C.easeInOut(C.clamp((S.deckT - SH0)/(SH1 - SH0), 0, 1)) : 1, off = (u - 1)*(h + 14), z = 1 + .012*Math.sin(Math.min(1, u)*Math.PI);
+      c.beginPath(); c.rect(G.gx - 6, G.gy, w + 12, h + 14); c.clip(); c.translate(0, off);
+      for(var i = 0; i < 4; i++){ c.fillStyle = 'rgba(60,34,14,.09)'; C.rrect(c, G.gx - 3, G.gy, w + 6, h + 3 + i*3, 6); c.fill(); }
+      if(tr){ var k = tr.width/TK.W; c.drawImage(tr, TK.F0*k, (TK.F1 + 40)*k, (TK.F2 - TK.F0)*k, Math.min(G.fhPic - 44, TK.Fo - TK.F1 - 60)*k, G.gx, G.gy, w, h); } else { c.fillStyle = '#e6cda6'; c.fillRect(G.gx, G.gy, w, h); }
+      c.fillStyle = 'rgba(176,104,52,.24)'; c.fillRect(G.gx, G.gy, w, h);
+      c.lineJoin = 'round'; c.strokeStyle = '#a8713f'; c.lineWidth = 7; C.rrect(c, G.gx - 1, G.gy + 1, w + 2, h - 1, 5); c.stroke(); c.strokeStyle = 'rgba(255,232,200,.55)'; c.lineWidth = 2; C.rrect(c, G.gx - 2.5, G.gy - .5, w + 5, h + 2, 6); c.stroke();
+    }
     function draw(c){
 
       var tr = img('mv_tk_open'), dy = 0, jx = 0, jy = 0, zk = zoomK(), pvx = G.W/2, pvy = G.ty + G.th*0.55;
@@ -670,6 +705,8 @@
       c.save(); c.translate(jx, dy + jy);
       if(tr) drawTele(c, tr);
       else { c.fillStyle = '#efe8dc'; c.fillRect(G.gx - 10, G.gy - 10, G.c*P.cols + 20, G.c*P.rows + 20); }
+      if(S.below){ var bl = S.below; S.below = null; bl.forEach(function(p){ if(p.at) drawPiece(c, p, G.gx + p.at.x*G.c, G.gy + p.at.y*G.c, G.c); }); S.below = bl; }
+      c.save(); if(shelfOf(at)[0] > 0) shelf(c, tr);
 
 
       c.save();
@@ -686,6 +723,7 @@
         c.fillStyle = 'rgba(120,70,30,.10)'; C.rrect(c, px, py, w, w, G.c*0.14); c.fill();
         c.strokeStyle = 'rgba(255,245,230,.55)'; c.lineWidth = 1.5; C.rrect(c, px + 0.5, py + 1, w, w, G.c*0.14); c.stroke();
       }
+      c.restore();
       c.restore();
 
       var heavyWaiting = S.pieces.some(function(p){ return !p.at && PIECES[p.name].heavy; }), dragHeavy = S.drag && S.drag.moved && PIECES[S.drag.p.name].heavy;
@@ -785,6 +823,14 @@
       S.parts.push({x:x, y:y, vx:Math.cos(a)*v, vy:Math.sin(a)*v - 120, rot:Math.random()*6, vr:(Math.random() - .5)*10, c:col, life:0, T:0.8 + Math.random()*0.4}); } }
     function update(dt){
       S.time += dt; S.intro += dt;
+      if(S.deckT >= 0){
+        var wd = S.deckT; S.deckT += dt;
+        if(wd < SH0 && S.deckT >= SH0){ S.below = S.pieces; nextLoad(); S.openT = CURB_IN - .75; sound('scrape', .55, .8); }
+        if(wd < SH1 && S.deckT >= SH1){ sound('thud', .65, .9); C.haptic([12, 25, 8]); S.shakeT = .14; for(var sd = 0; sd < 8; sd++) S.dust.push({x:G.gx + Math.random()*P.cols*G.c, y:G.gy + P.rows*G.c, vx:(Math.random() - .5)*50, vy:8 + Math.random()*24, r:3 + Math.random()*4, t:0, T:.5 + Math.random()*.3}); }
+        if(S.deckT >= 1.5){ S.deckT = -1; S.below = null; S.over = false; api.refresh(); }
+      }
+      if(S.arrT >= 0){ S.arrT += dt; if(S.arrT >= ARR + .25){ S.arrT = -1; S.rev = true; S.winT = 2.4; S.puff = []; sound('ratchet', .45, 1.1); } }
+      if(S.rev){ S.winT -= dt*1.55; if(S.winT <= 0){ S.winT = -1; S.rev = false; S.openT = 9; S.over = false; sound('turn', .35, .8); api.refresh(); } }
       if(S.openT < 0 && !(api.cardUp && api.cardUp()) && S.time > 0.3){ S.openT = 0; }
       if(S.openT >= 0){ var wasO = S.openT; S.openT += dt; if(wasO < 0.2 && S.openT >= 0.2) sound('turn', .35, 0.8); }
       if(S.shakeT > 0) S.shakeT -= dt;
@@ -801,7 +847,7 @@
       if(S.hintAt){ S.hintAt.t -= dt; if(S.hintAt.t <= 0) S.hintAt = null; }
       for(var i = S.parts.length - 1; i >= 0; i--){ var p = S.parts[i]; p.life += dt; if(p.life > p.T){ S.parts.splice(i, 1); continue; } p.vy += 520*dt; p.x += p.vx*dt; p.y += p.vy*dt; p.rot += p.vr*dt; }
       for(i = S.floats.length - 1; i >= 0; i--){ var f = S.floats[i]; f.t += dt; f.y -= 30*dt; if(f.t > f.T) S.floats.splice(i, 1); }
-      if(S.winT >= 0){
+      if(S.winT >= 0 && S.arrT < 0 && !S.rev){
         var was = S.winT; S.winT += dt;
         if(was < 0.05 && S.winT >= 0.05) burst(G.gx + P.cols*G.c/2, G.gy + P.rows*G.c/2, '#ffd34d', 26);
         var tl = CLOSE_L + SLAM, tr2 = CLOSE_R + SLAM;
@@ -810,8 +856,9 @@
         if(was < ROOF0 && S.winT >= ROOF0) sound('scrape', .4, 0.75);
         if(was < ROOF0 + ROOFT && S.winT >= ROOF0 + ROOFT){ sound('thud', .55, 0.9); C.haptic(12); S.shakeT = Math.max(S.shakeT, 0.1); }
         if(was < 2.45 && S.winT >= 2.45) sound('truck', .75, 1);
+        if(S.winT > END && LOADS2[at + 1]){ nextLoad(); S.arrT = 0; S.winT = 2.46; S.puff = []; sound('truck', .5, .9); return; }
         if(S.winT > END){ S.winT = -1; inst.status = 'won';
-          inst.result = {stars:S.takeBacks === 0 ? 3 : S.takeBacks <= 3 ? 2 : 1, coins:S.earned}; api.refresh(); }
+          inst.result = {stars:S.takeBacks <= LOADS2.length - 1 ? 3 : S.takeBacks <= 3*LOADS2.length ? 2 : 1, coins:S.earned}; api.refresh(); }
       }
     }
     inst.layout = layoutG; inst.paintStatic = paintStatic; inst.update = update; inst.draw = draw; inst.pointer = pointer;
@@ -823,13 +870,15 @@
       if(id === 'tape') return C.pw.state(id, S.over);
       return {disabled:true, on:false, cost:0};
     };
-    inst.hud = function(){ return {main:String(mainLeft()), sub:C.t('mvLeft') + (S.load ? ' · ' + C.t('ld_' + S.load) : '')}; };
-    inst.count = function(){ return S.puts || 0; }; inst.limRef = function(){ return S.pieces.length; }; inst.busy = function(){ return !!S.drag; };
+    inst.hud = function(){ var sf = shelfOf(at), two = LOADS2[LOADS2.length - 1].truck, sub = [];
+      if(two) sub.push(C.t('mvTruckN') + ' ' + ((level.truck || 0) + 1) + '/2'); if(sf[1] > 1) sub.push(C.t('mvShelfN') + ' ' + (sf[0] + 1) + '/' + sf[1]); if(!sub.length && S.load) sub.push(C.t('ld_' + S.load));
+      return {main:String(mainLeft() + LATER()), sub:(two && sf[1] > 1 ? '' : C.t('mvLeft') + (sub.length ? ' · ' : '')) + sub.join(' · ')}; };
+    inst.count = function(){ return S.puts || 0; }; inst.limRef = function(){ return ALL; }; inst.loads = function(){ return {at:at, of:LOADS2.length, trucks:LOADS2.map(function(l){ return l.truck || 0; })}; }; inst.busy = function(){ return !!S.drag; };
     inst.state = S;
 
 
     inst.street = function(){ var p = parked(0), k = G.ts, nm = streetName(n); return {cm:Math.round((G.tx + SIDE0*k - p.x0)/((SIDE1 - SIDE0)*k)*240), left:Math.round(p.x0), right:Math.round(p.x1), truckR:Math.round(G.tx + SIDE1*k), name:nm, shown:img(nm) ? nm : 'mv_bg'}; };
-    inst.noPal = !!P.tet; inst.__auto = function(k){ level.sol.forEach(function(q, i){ var pc = S.pieces.filter(function(x){ return x.sol === i; })[0]; if(k-- > 0 && pc && !pc.at){ pc.r = q.r; place(pc, q.x, q.y); } }); };
+    inst.noPal = !!P.tet || LOADS2.length > 1; inst.__auto = function(k){ level.sol.forEach(function(q, i){ var pc = S.pieces.filter(function(x){ return x.sol === i; })[0]; if(k-- > 0 && pc && !pc.at){ pc.r = q.r; place(pc, q.x, q.y); } }); };
     inst.nextMove = function(){
       if(S.over) return null;
       if(S.cat && !S.cat.out && (!S.cat.from || S.cat.from.t > 0.4)) return [{cat:1}];
@@ -852,6 +901,7 @@
     };
     inst.spot = function(id){
       var pc = function(f){ return S.pieces.filter(function(p){ return !p.at && f(p); }).slice(0, 3).map(function(p){ var b = slotBox(p.slot); return {x:b.x + b.w/2, y:b.y + b.h/2, r:Math.min(b.w, b.h)*.56}; }); }, k = id.slice(0, 5) === 'mv_f_' ? id.slice(5) : id.slice(3);
+      if(id === 'mv_shelf' || id === 'mv_truck2') return [{x:G.gx + P.cols*G.c/2, y:G.gy + P.rows*G.c/2, w:P.cols*G.c + 10, h:P.rows*G.c + 10}];
       if(id === 'about') return [{x:G.gx + P.cols*G.c/2, y:G.gy + P.rows*G.c/2, w:P.cols*G.c + 10, h:P.rows*G.c + 10}].concat(pc(function(){ return true; }));
       if(id === 'mv_well') return (P.wells || []).map(function(w){ return {x:G.gx + (w[0] + .5)*G.c, y:G.gy + (w[1] + .5)*G.c, r:G.c*.7}; }); if(id === 'mv_cat') return S.cat ? [{x:G.gx + (S.cat.x + .5)*G.c, y:G.gy + (S.cat.y + .5)*G.c, r:G.c*.75}] : null;
       if(/^ld_|^mv_tet$/.test(id)) return S.pieces.filter(function(p){ return !p.at && (id !== 'mv_tet' || PIECES[p.name].tet); }).slice(0, 4).map(function(p){ var b = slotBox(p.slot); return {x:b.x + b.w/2, y:b.y + b.h/2, r:Math.min(b.w, b.h)*.56}; });
@@ -868,5 +918,5 @@
   window.Games = window.Games || {};
 
   function warm(n){ preload(); if(n == null) return; try { img(streetName(n)); var DR = dress(withFurn(n), n); if(DR) DR.skin.forEach(function(k){ if(k) img('ld_' + DR.ld + '_' + k); }); } catch(e){} }
-  window.Games.move = {warm:warm, streetName:streetName, loadOf:loadOf, LOADS:LOADS, tetAt:tetAt, __cells:function(q){ return rot(PIECES[q.name].c, q.r).map(function(c){ return [q.x + c[0], q.y + c[1]]; }); }, id:'move', titleKey:'gameMove', boosters:['hint'], ambience:'amb_street', sounds:['thud', 'thud_heavy', 'clay_drop', 'clay_pick', 'scrape', 'turn', 'truck', 'found', 'ratchet'], shape:shapeOf, generate:fresh, create:create, preload:preload, _logic:{pack:pack, params:params, rot:rot, generate:withFurn, PIECES:PIECES}};
+  window.Games.move = {warm:warm, streetName:streetName, loadOf:loadOf, LOADS:LOADS, tetAt:tetAt, __cells:function(q){ return rot(PIECES[q.name].c, q.r).map(function(c){ return [q.x + c[0], q.y + c[1]]; }); }, id:'move', titleKey:'gameMove', boosters:['hint'], ambience:'amb_street', sounds:['thud', 'thud_heavy', 'clay_drop', 'clay_pick', 'scrape', 'turn', 'truck', 'found', 'ratchet'], shape:shapeOf, generate:fresh, loadsOf:loadsOf, create:create, preload:preload, _logic:{pack:pack, params:params, rot:rot, generate:withFurn, PIECES:PIECES}};
 })();

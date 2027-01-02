@@ -130,21 +130,21 @@ try{ var nm = /"night":"(on|off)"/.exec(localStorage.getItem('detour-mtl-v2') ||
   <footer class="bar" id="bar" hidden></footer>
   <div class="overlay" id="overlay" hidden></div>
 </div>
-<link rel="stylesheet" href="style-2-13cc1c4dbb.css">
+<link rel="stylesheet" href="style-2-222b953fd4.css">
 <script src="code/04-safari-009c91bdcc.js"></script>
 <script src="code/05-three-fx-c5187740e4.js"></script>
-<script src="code/10-core-e9ad622ee1.js"></script>
+<script src="code/10-core-dc3259923e.js"></script>
 <script src="code/11-pieces-8638036c0c.js"></script>
 <script src="code/11s-solid-d4a859c59b.js"></script>
 <script src="code/11t-ticone-c25e868010.js"></script>
 <script src="code/11v-friend3d-5940eaf670.js"></script>
 <script src="code/12-ambient-c9979050d6.js"></script>
 <script src="code/15-places-0f8d17e7db.js"></script>
-<script src="code/20-logic-bus-8751ad95b6.js"></script>
+<script src="code/20-logic-bus-0feb0636aa.js"></script>
 <script src="code/21-logic-signs-e6cf37a6ae.js"></script>
 <script src="code/22-logic-traffic-086cbdc668.js"></script>
 <script src="code/23-logic-find-6d8f302ac9.js"></script>
-<script src="code/24-logic-metro-93d096933f.js"></script>
+<script src="code/24-logic-metro-26e64d920c.js"></script>
 <script src="code/24y-news-c3c1c5cf36.js"></script>
 <script src="code/24z-plow-levels-f5f1f94f11.js"></script>
 <script src="code/25-logic-plow-0db7150554.js"></script>
@@ -153,20 +153,20 @@ try{ var nm = /"night":"(on|off)"/.exec(localStorage.getItem('detour-mtl-v2') ||
 <script src="code/28-logic-cone-d4053e4bb6.js"></script>
 <script src="code/28r-logic-road-c7ffe27685.js"></script>
 <script src="code/29-logic-swap-8e455c30e7.js"></script>
-<script src="code/30-game-bus-b622be2a96.js"></script>
+<script src="code/30-game-bus-b55f0302f9.js"></script>
 <script src="code/31-game-signs-87a7796693.js"></script>
-<script src="code/32a-traffic-art-faf439da3d.js"></script>
-<script src="code/32-game-traffic-cd869c2529.js"></script>
+<script src="code/32a-traffic-art-940f16b043.js"></script>
+<script src="code/32-game-traffic-9eeaee9db5.js"></script>
 <script src="code/33-game-find-e7ef15ad5f.js"></script>
-<script src="code/34-kit3d-ebb921e545.js"></script>
+<script src="code/34-kit3d-96ccfd1209.js"></script>
 <script src="code/35-kenney-3ad1ac42df.js"></script>
-<script src="code/36-game-metro-324f34358f.js"></script>
+<script src="code/36-game-metro-c04e91b6b9.js"></script>
 <script src="code/37-game-plow-1e084be956.js"></script>
 <script src="code/38-game-run-6ed924366e.js"></script>
 <script src="code/38s-game-syrup-c179da59db.js"></script>
-<script src="code/38d-game-dep-43fe93f2b5.js"></script>
-<script src="code/38m-game-move-ac4c4aff85.js"></script>
-<script src="code/38b-game-bagel-7f5257c72c.js"></script>
+<script src="code/38d-game-dep-415439704f.js"></script>
+<script src="code/38m-game-move-72fa8d2443.js"></script>
+<script src="code/38b-game-bagel-1c55ebf7ad.js"></script>
 <script src="code/38c-game-cone-0ed5258449.js"></script>
 <script src="code/38e-game-road-fa85726783.js"></script>
 <script src="code/38t-game-swap-7df84169f7.js"></script>
@@ -176,7 +176,7 @@ try{ var nm = /"night":"(on|off)"/.exec(localStorage.getItem('detour-mtl-v2') ||
 <script src="code/39r-tales-8f861c93b1.js"></script>
 <script src="code/39l-lesson-2f5006f759.js"></script>
 <script src="code/39y-rescue-4e1de2012b.js"></script>
-<script src="code/39z-limit-dfc6e5bbf2.js"></script>
+<script src="code/39z-limit-5334b59e23.js"></script>
 <script src="code/39z-beats-e9b9c0a67c.js"></script>
 <script src="code/39v-ride-2757261d62.js"></script>
 <script src="code/39-rewards-c812e56bb8.js"></script>
@@ -193,6 +193,6 @@ try{ var nm = /"night":"(on|off)"/.exec(localStorage.getItem('detour-mtl-v2') ||
 <script src="code/39w-city-0f5ce5ca46.js"></script>
 <script src="code/39d-tour-e2ac564246.js"></script>
 <script src="code/39a-crew-7d91e0c528.js"></script>
-<script src="code/40-shell-211455b311.js"></script>
+<script src="code/40-shell-9e320b85d9.js"></script>
 </body>
 </html>

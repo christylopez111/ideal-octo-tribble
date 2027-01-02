@@ -26,8 +26,9 @@
 
   function params(n){
     var hard = n >= 5 && n % 5 === 0;
-    var size = n <= -2 ? 3 : n <= 0 ? 4 : n <= 1 ? 5 : n <= 3 ? 6 : n <= 6 ? 7 : 8;
-    var lines = n <= -1 ? 2 : n <= 0 ? 3 : n <= 1 ? 4 : n <= 3 ? 5 : n <= 6 ? 6 : 7;
+
+    var size = n <= -2 ? 5 : n <= -1 ? 6 : n <= 3 ? 7 : 8;
+    var lines = n <= -2 ? 5 : n <= 2 ? 6 : 7;
     if(hard){ lines = Math.max(3, lines - 1); size = Math.min(size, 7); }
     var stops = n < 0 ? 0 : n < 6 ? 1 : 2;
     return {n:n, hard:hard, size:size, lines:lines, stops:stops};

@@ -77,6 +77,7 @@
       var spare = avH - G.bw;
       G.band = spare >= 120 ? Math.min(250, spare - 44) : 0;
       G.by = G.band ? Math.round(G.top + G.band + 34) : Math.round(G.top + (avH - G.bw)/2 + 4);
+      inst.noPal = G.by + G.bw > g.H - 62;
     }
     function cxy(cell){ var x = cell % W, y = (cell - x)/W; return {x:G.bx + (x + 0.5)*G.cell, y:G.by + (y + 0.5)*G.cell}; }
     function cellAt(px, py){
@@ -160,7 +161,7 @@
         var om = ownerOf(mt); if(om >= 0 && om !== c){ var qm = S.paths[om]; qm.length = qm.indexOf(mt); S.done[om] = false; noHalf(); }
         p.push(mt); S.under = mt; S.pops.push({cell:cell, t:0}); S.pops.push({cell:mt, t:-.12}); if(C.snd) C.snd('metro_in', .3, 1.25); C.haptic([10, 40, 14]);
       }
-      if(S.time - S.lastTick > 0.035){ S.lastTick = S.time; C.sfx.board(Math.min(14, p.length)); }
+      if(S.time - S.lastTick > 0.035){ S.lastTick = S.time; C.sfx.board(Math.min(14, p.length)); C.haptic(5); }
       if(t === c && cell !== p[0]){
         S.done[c] = true; S.active = null;
         var e = cxy(cell);
