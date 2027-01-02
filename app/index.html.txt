@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="assets/app/icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/app/icon-192.png">
 <link rel="manifest" href="assets/app/manifest.webmanifest">
-<title>Détour! Montréal</title>
+<title>Détour! A Montréal puzzle game</title>
 <!-- the game's fonts travel with it (SIL Open Font Licence, see assets/fonts), so text looks the same
      offline. "Fredoka" is the gamified face for titles, buttons and numbers (always its bold); "Poppins
      Text" is Poppins for the small text, a step lighter than the weight asked for. size-adjust keeps
@@ -936,7 +936,7 @@ html.calm *, html.calm *::before, html.calm *::after{ animation-duration:.01ms !
 .hm-gear{ width:42px; height:42px; border-radius:15px 12px 16px 11px / 12px 16px 11px 15px; color:#8a5312; }
 .hm-gear svg{ width:21px; height:21px; }
 .hm-body{ padding:calc(max(12px,max(env(safe-area-inset-top,0px), var(--cut-top,0px))) + 60px) 14px calc(14px + env(safe-area-inset-bottom,0px)); }
-.hm-tag{ margin-top:8px; }
+.hm-tag{ margin-top:8px; font-size:clamp(11px,3.3vw,13.5px); text-shadow:0 0 2px #7b4a55, 0 1px 2px #7b4a55, 0 0 5px rgba(110,62,76,.9), 0 2px 10px rgba(110,62,76,.7); }
 .hm-stage{ min-height:150px; }
 .hm-panel{ padding:14px 14px 14px; }
 .hm-dist{ align-items:flex-end; }
@@ -2346,9 +2346,24 @@ html.calm #credits .cr-bg i{ animation:none; }
 @media (max-height:700px){ #overlay .card .sk p.sk-word{ font-size:23px; } .sk-pic{ width:96px; height:96px; } .sk-pic.wide{ width:128px; height:110px; } .sk-opt i{ height:64px; } .sk-new i{ height:70px; } .sk-txt{ padding:9px 10px; font-size:14px; } }
 .sk-tc{ display:block; height:76px; margin:0 auto -4px; animation:rsPopIn .45s cubic-bezier(.3,1.6,.5,1) both, rsJoy 1.3s .5s ease-in-out infinite; }
 @media (max-height:700px){ .sk-tc{ height:60px; } }
+.bagb{ flex:0 0 52px; width:52px; height:56px; padding:0; border:0; background:none; position:relative; } .bagb img{ width:100%; height:100%; object-fit:contain; display:block; filter:drop-shadow(2px 3px 2px rgba(90,60,30,.28)); } .bagb:active{ transform:scale(.94); }
+.bagb b{ position:absolute; right:-3px; top:-5px; min-width:20px; height:20px; padding:0 4px; box-sizing:border-box; border-radius:10px; background:#4f9d78; color:#fff; font:700 12px/20px Poppins, sans-serif; text-align:center; }
+.bagtray{ position:absolute; left:10px; right:10px; bottom:8px; z-index:30; padding:10px 10px 12px; border-radius:22px; background:#fbf0dc; box-shadow:inset 0 0 0 2px #ecd6ae, inset 0 -4px 0 #e6cda2, 0 10px 22px rgba(70,45,25,.30); animation:bagIn .28s cubic-bezier(.3,1.4,.5,1) both; }
+.bagtray.off{ opacity:0; transform:translateY(14px); transition:opacity .18s, transform .18s; } @keyframes bagIn{ from{ opacity:0; transform:translateY(26px) scale(.96); } }
+.bagtray p{ margin:0 0 8px; text-align:center; font:600 16px/1.2 Fredoka, sans-serif; color:#4a2f55; } .bagtray > div{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; }
+.bagtray button{ display:flex; flex-direction:column; align-items:center; gap:3px; padding:8px 4px 9px; border:0; border-radius:17px; background:#fffaf0; box-shadow:inset 0 0 0 1.5px #ecdcbd, 0 3px 0 #dfc79d; color:#4a2f55; min-width:0; } .bagtray button:active{ transform:translateY(2px); box-shadow:inset 0 0 0 1.5px #ecdcbd, 0 1px 0 #dfc79d; }
+.bagtray button > i{ position:relative; width:56px; height:56px; } .bagtray button > i img{ width:100%; height:100%; object-fit:contain; display:block; } .bagtray button > i b{ position:absolute; right:-9px; top:-3px; min-width:21px; height:21px; line-height:21px; border-radius:11px; background:#4f9d78; color:#fff; font:700 12.5px/21px Poppins, sans-serif; font-style:normal; text-align:center; }
+.bagtray strong{ font:600 14px/1.15 Fredoka, sans-serif; text-align:center; } .bagtray span{ font:500 12px/1.25 Poppins, sans-serif; text-align:center; color:#6d5570; } .bagtray em{ display:flex; align-items:center; gap:3px; font:700 13px/1 Poppins, sans-serif; } .bagtray .no{ opacity:.55; }
+html.calm .bagtray{ animation:none; }
 .goldb{ flex:0 0 58px; width:58px; height:56px; padding:3px; border:0; border-radius:18px; background:linear-gradient(#fff1c4, #f6d98c); box-shadow:inset 0 0 0 2px #e6b84e, 0 3px 0 #c99a3c; position:relative; } .goldb[hidden]{ display:none; } .goldb img{ width:100%; height:100%; object-fit:contain; display:block; } .goldb.wait img{ opacity:0; } .goldb.in{ animation:goldIn .4s cubic-bezier(.3,1.5,.5,1) both; } .goldb:active{ transform:translateY(2px); box-shadow:inset 0 0 0 2px #e6b84e, 0 1px 0 #c99a3c; }
 .goldb b{ position:absolute; right:-5px; top:-6px; min-width:20px; height:20px; line-height:20px; border-radius:10px; background:#d8453c; color:#fff; font:700 12px/20px Poppins, sans-serif; text-align:center; }
 @keyframes goldIn{ 0%{ transform:scale(1); } 40%{ transform:scale(1.22) rotate(-6deg); } 100%{ transform:none; } }
+.goldb.pair{ background:linear-gradient(#fff3c9, #ffd06e); box-shadow:inset 0 0 0 2px #e6a93a, 0 3px 0 #c98f2c, 0 0 0 4px rgba(255,214,110,.35); animation:goldPair 1.5s ease-in-out infinite; } .goldb.pair img{ position:absolute; left:3px; top:3px; width:66%; height:66%; transform:rotate(-10deg); } .goldb.pair img.two{ left:auto; top:auto; right:3px; bottom:3px; transform:rotate(9deg); }
+@keyframes goldPair{ 0%,100%{ transform:none; } 50%{ transform:scale(1.06) translateY(-1px); } } html.calm .goldb.pair{ animation:none; } @media (prefers-reduced-motion:reduce){ .goldb.pair{ animation:none; } }
+.goldhand{ position:fixed; z-index:55; left:0; top:0; width:52px; height:52px; object-fit:contain; pointer-events:none; transition:transform .24s cubic-bezier(.4,.1,.3,1), opacity .22s; filter:drop-shadow(0 4px 4px rgba(50,30,20,.35)); } .goldhand.off{ opacity:0; }
+.hm-tc .hm-hat{ position:absolute; z-index:4; background-size:100% 100%; background-repeat:no-repeat; pointer-events:none; filter:drop-shadow(1px 3px 2px rgba(60,30,20,.28)) brightness(calc(1 - .22*var(--nk, 0))); } .hm-tc.sc .hm-hat, .hm-tc.scw .hm-hat{ display:none; }
+.ht-t{ font:600 13px Poppins, sans-serif; color:#6b4a3a; margin:8px 0 4px; text-align:center; } .ht-row{ display:grid; grid-template-columns:repeat(6, 1fr); gap:5px; margin:0 6px 8px; } .ht{ border:0; padding:3px; height:42px; border-radius:12px; background:#fff6e4; box-shadow:inset 0 0 0 1.5px #e6d2ac; } .ht img{ width:100%; height:100%; object-fit:contain; display:block; } .ht.no img{ filter:brightness(0) opacity(.16); } .ht.on{ background:#ffe9ae; box-shadow:inset 0 0 0 2.5px #e6a83a; }
+@media (max-height:740px){ .rwc.fest .ev-bn img{ max-height:104px; width:100%; object-fit:cover; } .rwc.fest .wk-say{ font-size:14px; line-height:1.3; margin:5px 4px; } .ht{ height:34px; } .ht-row{ gap:4px; margin-bottom:4px; } .ht-t{ margin:3px 0 3px; } }
 .goldfly{ position:fixed; z-index:60; left:50%; top:42%; width:112px; height:112px; margin:-56px 0 0 -56px; object-fit:contain; pointer-events:none; filter:drop-shadow(0 6px 6px rgba(50,30,20,.3)); animation:goldFly .92s cubic-bezier(.45,.05,.5,1) both; }
 @keyframes goldFly{ 0%{ transform:scale(.2) rotate(-25deg); opacity:0; } 26%{ transform:scale(1.15) rotate(6deg); opacity:1; } 46%{ transform:scale(1); } 100%{ transform:translate(var(--dx), var(--dy)) scale(.42); opacity:1; } }
 .rs-wk{ position:absolute; z-index:5; animation:rsPopIn .25s ease-out both; transform-origin:60% 96%; filter:drop-shadow(4px 4px 4px rgba(60,36,24,.25)); } .rs-wk.bye{ transition:opacity .22s, transform .22s; opacity:0; transform:scale(.9); } .rs-wk > i{ display:block; width:100%; height:100%; background-repeat:no-repeat; background-size:600% 100%; }
@@ -2631,6 +2646,17 @@ button.bk-st{ cursor:pointer; } button.bk-st.sel{ z-index:2; } button.bk-st.sel 
 #beat .bt-it.fr{ box-sizing:border-box; width:min(210px, 47vw); aspect-ratio:4/5; object-fit:cover; border:6px solid #fff8ea; border-radius:16px; bottom:calc(100% - min(230px, 32vh) + 12px); }
 
 #beat{ position:fixed; inset:0; z-index:58; display:flex; align-items:flex-end; justify-content:center; background:linear-gradient(rgba(43,34,66,0) 20%, rgba(43,34,66,.52) 78%); outline:none; cursor:pointer; animation:btIn .26s ease-out; -webkit-tap-highlight-color:transparent; touch-action:none; }
+#beat .bt-show{ display:none; position:absolute; left:50%; top:calc(max(env(safe-area-inset-top,0px), 0px) + 14px); --pw:min(calc(100vw - 28px), calc((100vh - 190px)*.75), 560px); width:var(--pw); height:calc(var(--pw)*1.3333); margin-left:calc(var(--pw)/-2); box-sizing:border-box; border:7px solid #f3e6cd; border-radius:24px; overflow:hidden; box-shadow:0 14px 34px rgba(30,20,50,.45); }
+#beat.show .bt-show{ display:block; } #beat.show .bt-who, #beat.show .bt-it{ display:none; } #beat.show{ background:rgba(43,34,66,.74) !important; }
+#beat .bt-show i{ position:absolute; inset:0; background:center/cover no-repeat; animation:btShow 9s ease-out both; }
+@keyframes btShow{ from{ transform:scale(1.07); } to{ transform:scale(1); } }
+#beat .bt-show u{ display:none; position:absolute; }
+#beat.fx-lamp .bt-show u{ display:block; left:26%; top:62%; width:48%; height:36%; background:radial-gradient(closest-side, rgba(255,196,110,.42), rgba(255,196,110,0)); animation:btLamp 2.6s ease-in-out infinite; }
+@keyframes btLamp{ 0%,100%{ opacity:.45; } 35%{ opacity:.95; } 60%{ opacity:.6; } }
+#beat.fx-fog .bt-show u{ display:block; left:-30%; top:44%; width:160%; height:24%; background:radial-gradient(closest-side, rgba(226,226,232,.60), rgba(226,226,232,0)) 20% 50%/55% 100% no-repeat, radial-gradient(closest-side, rgba(214,214,222,.55), rgba(214,214,222,0)) 78% 40%/50% 90% no-repeat; animation:btFog 11s ease-in-out infinite alternate; }
+@keyframes btFog{ from{ transform:translateX(-7%); } to{ transform:translateX(8%) translateY(7%); } }
+html.calm #beat .bt-show *{ animation:none !important; }
+@media (prefers-reduced-motion:reduce){ #beat .bt-show *{ animation:none !important; } }
 #beat.gone{ opacity:0; transition:opacity .24s; pointer-events:none; }
 @keyframes btIn{ from{ opacity:0; } to{ opacity:1; } }
 #beat .bt-box{ position:relative; width:min(560px, 100%); padding:0 12px calc(max(env(safe-area-inset-bottom,0px), 0px) + 22px); box-sizing:border-box; }
@@ -5569,7 +5595,7 @@ window.Core = (function(){
       updKeep:'Your stars, coins and levels stay just as they are.', updNow:'Restart now', updBarTxt:'New version ready', updBarBtn:'Restart', updRestarting:'Restarting…',
       updDone:'Updated to version {v}',
       safeMode:'The game closed unexpectedly last time, so it now uses lighter graphics to stay steady. You can change this in Settings, Display.',
-      appName:'Détour!', tagline:'A Montréal puzzle', love:'With love from Montréal',
+      appName:'Détour!', tagline:'A Montréal puzzle game', love:'With love from Montréal',
       play:'Start', continueBtn:'Continue', home:'Home', postcards:'postcards', stopsDone:'stops', next:'Next level', retry:'Try again', done:'Done',
       level:'Level', hard:'Hard level', hardS:'Hard', left:'left', moves:'moves', best:'Best',
       gameBus:'Bus rush', gameSigns:'Sign poles', gameTraffic:'Downtown rush', gameFind:'Spot the change',
@@ -5643,7 +5669,7 @@ window.Core = (function(){
       dailyGift:'Daily gift', dailyGiftSub:'Come back every day: each day in a row pays more, and day 7 is a chest.',
       dayN:'Day {n}', collect:'Collect', dailyBack:'Come back tomorrow for {x}.', aChest:'a chest', coinsWord:'coins', tomorrow:'Tomorrow',
       garage:'Garage', slot_helmet:'Helmet', slot_shirt:'Shirt', slot_frame:'Bike', wearing:'Selected', wear:'Use',
-      chestOnly:'From chests', weekTitle:'Festival week', festBody:'Every win fills the bar, and three stars fill it twice as fast. Each medal pays coins!', festReady:'A medal is waiting! Collect it.', festDone:'All three medals! A new festival starts on Monday.', festTick:'{a}/{b} to the {m} medal', medal_bronze:'Bronze medal!', medal_silver:'Silver medal!', medal_gold:'Gold medal!', medalW_bronze:'bronze', medalW_silver:'silver', medalW_gold:'gold', signStart:'Start', signEnd:'Finish', weekBody:'Win {n} levels with 3 stars this week to get your reward!', weekReady:'You did it! Collect your reward.', weekGot:'Reward collected. A new week starts on Monday.', weekTick:'{a}/{b} three-star wins this week', tDH:'{d}d {h}h left', tHM:'{h}h {m}m left', continueBtn:'Continue', zoneGift:'Zone gift', zoneGiftNote:'You finished {z}!', z1:'City streets', z2:'By the river', z3:'Green lanes', z4:'Islands and bridges', z5:'Festival nights', zoneN:'Zone {n}', zStops:'Stops {a} to {b}', chestGot:'Gift opened: +{x} coins!', chestLocked:'Finish stop {n} to open this gift.', chestDone:'You already opened this gift.', seasonTour:'By place', newLook:'New look:', albumBtn:'Postcards and pictures',
+      chestOnly:'From chests', weekTitle:'Festival week', hatsT:'Ti\u2011Cône’s hats', hatNew:'A new hat!', hatNote:'Ti\u2011Cône wears it on your home street. Tap a hat on the festival card to change it.', festBody:'Every win fills the bar, and three stars fill it twice as fast. Silver and gold also bring a hat for Ti\u2011Cône!', festReady:'A medal is waiting! Collect it.', festDone:'All three medals! A new festival starts on Monday.', festTick:'{a}/{b} to the {m} medal', medal_bronze:'Bronze medal!', medal_silver:'Silver medal!', medal_gold:'Gold medal!', medalW_bronze:'bronze', medalW_silver:'silver', medalW_gold:'gold', signStart:'Start', signEnd:'Finish', weekBody:'Win {n} levels with 3 stars this week to get your reward!', weekReady:'You did it! Collect your reward.', weekGot:'Reward collected. A new week starts on Monday.', weekTick:'{a}/{b} three-star wins this week', tDH:'{d}d {h}h left', tHM:'{h}h {m}m left', continueBtn:'Continue', zoneGift:'Zone gift', zoneGiftNote:'You finished {z}!', z1:'City streets', z2:'By the river', z3:'Green lanes', z4:'Islands and bridges', z5:'Festival nights', zoneN:'Zone {n}', zStops:'Stops {a} to {b}', chestGot:'Gift opened: +{x} coins!', chestLocked:'Finish stop {n} to open this gift.', chestDone:'You already opened this gift.', seasonTour:'By place', newLook:'New look:', albumBtn:'Postcards and pictures',
       look_helmet_orange:'Détour orange', look_helmet_red:'Cherry red', look_helmet_blue:'Sky blue', look_helmet_mint:'Mint',
       look_helmet_night:'Midnight', look_helmet_chrome:'Chrome',
       look_shirt_teal:'Teal', look_shirt_maple:'Maple red', look_shirt_lemon:'Lemon', look_shirt_grape:'Grape', look_shirt_snow:'Snow white', look_shirt_navy:'Navy',
@@ -5836,7 +5862,7 @@ window.Core = (function(){
       dailyGift:'Cadeau du jour', dailyGiftSub:'Reviens chaque jour : chaque jour de suite rapporte plus, et le jour 7 est un coffre.',
       dayN:'Jour {n}', collect:'Récupérer', dailyBack:'Reviens demain pour {x}.', aChest:'un coffre', coinsWord:'pièces', tomorrow:'Demain',
       garage:'Garage', slot_helmet:'Casque', slot_shirt:'Chandail', slot_frame:'Vélo', wearing:'Choisi', wear:'Choisir',
-      chestOnly:'Dans les coffres', weekTitle:'Semaine du festival', festBody:'Chaque victoire remplit la barre, et trois étoiles la remplissent deux fois plus vite. Chaque médaille rapporte des pièces!', festReady:'Une médaille t’attend! Récupère-la.', festDone:'Les trois médailles! Un nouveau festival commence lundi.', festTick:'{a}/{b} vers la médaille {m}', medal_bronze:'Médaille de bronze!', medal_silver:'Médaille d’argent!', medal_gold:'Médaille d’or!', medalW_bronze:'de bronze', medalW_silver:'d’argent', medalW_gold:'d’or', signStart:'Départ', signEnd:'Arrivée', weekBody:'Gagne {n} niveaux avec 3 étoiles cette semaine pour ta récompense!', weekReady:'Bravo! Récupère ta récompense.', weekGot:'Récompense reçue. Une nouvelle semaine commence lundi.', weekTick:'{a}/{b} victoires à 3 étoiles cette semaine', tDH:'encore {d} j {h} h', tHM:'encore {h} h {m} min', continueBtn:'Continuer', zoneGift:'Cadeau de zone', zoneGiftNote:'Tu as fini : {z}!', z1:'Rues de la ville', z2:'Au bord du fleuve', z3:'Ruelles vertes', z4:'Îles et ponts', z5:'Soirs de festival', zoneN:'Zone {n}', zStops:'Arrêts {a} à {b}', chestGot:'Cadeau ouvert : +{x} pièces!', chestLocked:'Termine l’arrêt {n} pour ouvrir ce cadeau.', chestDone:'Tu as déjà ouvert ce cadeau.', seasonTour:'Par lieu', newLook:'Nouveau style :', albumBtn:'Cartes postales et images',
+      chestOnly:'Dans les coffres', weekTitle:'Semaine du festival', hatsT:'Les chapeaux de Ti\u2011Cône', hatNew:'Un nouveau chapeau!', hatNote:'Ti\u2011Cône le porte dans ta rue. Touche un chapeau sur la carte du festival pour en changer.', festBody:'Chaque victoire remplit la barre, et trois étoiles la remplissent deux fois plus vite. L’argent et l’or donnent aussi un chapeau à Ti\u2011Cône!', festReady:'Une médaille t’attend! Récupère-la.', festDone:'Les trois médailles! Un nouveau festival commence lundi.', festTick:'{a}/{b} vers la médaille {m}', medal_bronze:'Médaille de bronze!', medal_silver:'Médaille d’argent!', medal_gold:'Médaille d’or!', medalW_bronze:'de bronze', medalW_silver:'d’argent', medalW_gold:'d’or', signStart:'Départ', signEnd:'Arrivée', weekBody:'Gagne {n} niveaux avec 3 étoiles cette semaine pour ta récompense!', weekReady:'Bravo! Récupère ta récompense.', weekGot:'Récompense reçue. Une nouvelle semaine commence lundi.', weekTick:'{a}/{b} victoires à 3 étoiles cette semaine', tDH:'encore {d} j {h} h', tHM:'encore {h} h {m} min', continueBtn:'Continuer', zoneGift:'Cadeau de zone', zoneGiftNote:'Tu as fini : {z}!', z1:'Rues de la ville', z2:'Au bord du fleuve', z3:'Ruelles vertes', z4:'Îles et ponts', z5:'Soirs de festival', zoneN:'Zone {n}', zStops:'Arrêts {a} à {b}', chestGot:'Cadeau ouvert : +{x} pièces!', chestLocked:'Termine l’arrêt {n} pour ouvrir ce cadeau.', chestDone:'Tu as déjà ouvert ce cadeau.', seasonTour:'Par lieu', newLook:'Nouveau style :', albumBtn:'Cartes postales et images',
       look_helmet_orange:'Orange Détour', look_helmet_red:'Rouge cerise', look_helmet_blue:'Bleu ciel', look_helmet_mint:'Menthe',
       look_helmet_night:'Minuit', look_helmet_chrome:'Chrome',
       look_shirt_teal:'Sarcelle', look_shirt_maple:'Rouge érable', look_shirt_lemon:'Citron', look_shirt_grape:'Raisin', look_shirt_snow:'Blanc neige', look_shirt_navy:'Marine',
@@ -5968,7 +5994,7 @@ window.Core = (function(){
   };
 
 
-  var FRESH = JSON.stringify(save), STAY = 'sound haptics symbols season gfx vol mute hints battery calm v safe safeFix61 crashes exitSeen exits fps night bigText relax remind autoUpd stats rep pid metq fbq erq born ttw mseq'.split(' ');
+  var FRESH = JSON.stringify(save), STAY = 'sound haptics symbols season gfx vol mute hints battery calm v safe safeFix61 crashes exitSeen exits fps night bigText relax remind autoUpd stats rep statYes pid metq fbq erq born ttw mseq'.split(' ');
   function freshStart(){
     var f = JSON.parse(FRESH); saveKeys().concat(Object.keys(save)).forEach(function(k){ if(STAY.indexOf(k) >= 0) return; if(k in f) save[k] = f[k]; else delete save[k]; });
     save.name = funName(); persist();
@@ -5978,7 +6004,7 @@ window.Core = (function(){
 
 
   var LATER = {tour:'object', panOut:'number', city:'object', avSeen:'number', bigText:'boolean', bonus:'object', chSeen:'number', dstreak:'object', face:'string', fbq:'array', frAsk:'number', frMet:'number', frOn:'number', frSeen:'number',
-               autoUpd:'boolean', rep:'number', erq:'array', born:'number', ttw:'number', mseq:'number', wAsk:'number', night:'string', bkNext:'number', bkAsk:'number', said:'object', hours:'array', noteAt:'object', frame:'string', jig:'object', klass:'number', mapTour:'number', metq:'array', pid:'string', relax:'boolean', playAt:'number', lp:'number', medal:'object', skill:'number', cover:'object', school:'object', seenAt:'number', stN:'number', stats:'boolean'};
+               autoUpd:'boolean', hats:'array', hat:'string', bag:'object', giftDay:'string', statYes:'number', rep:'number', erq:'array', born:'number', ttw:'number', mseq:'number', wAsk:'number', night:'string', bkNext:'number', bkAsk:'number', said:'object', hours:'array', noteAt:'object', frame:'string', jig:'object', klass:'number', mapTour:'number', metq:'array', pid:'string', relax:'boolean', playAt:'number', lp:'number', medal:'object', skill:'number', cover:'object', school:'object', seenAt:'number', stN:'number', stats:'boolean'};
   function saveKeys(){ return Object.keys(save).concat(Object.keys(LATER)).filter(function(k, i, a){ return a.indexOf(k) === i; }); }
 
 
@@ -7953,7 +7979,7 @@ Object.defineProperty(window.Core, 'cutTop', {get:function(){
   var EN = {
     gameJigsaw:'Jigsaw', jgTitle:'Jigsaw puzzles', jgSub:'{n} of {m} stars', jgFree:'Sugar shack free play', jgLocked:'Opens at level {n}', jgN:'{n} pieces', jgPieces:'pieces',
     jgTip:'Drag each piece to its place. Slide the tray to see more.', jgTurn:'Turned pieces', jgTurnSub:'Tap a piece to turn it. Coins ×1.5', jgTurnTip:'Tap a piece in the tray to turn it the right way up.', jgEdges:'The frame is done! +5', jgDone:'Puzzle complete!', jgNext:'Try {n} pieces', jgShareText:'I finished the jigsaw "{d}" in Détour!',
-    dishShare:'Share', dishShareText:'{d}: a taste of Montréal from Détour!', goldBtn:'Golden piece', goldTip:'Five good moves in a row: a golden piece! Tap it when you need it. It is free.', goldNot:'Not now. Keep it for a better moment.', stuckHelp:'Stuck? Here is a hint', spareBtn:'Spare bottle', newPwSpare:'New helper: a spare bottle! It adds an empty bottle to the shelf when you are short of room. The first one is free.', sySpareFree:'No move left: here is a spare bottle!', sySpareAdded:'A spare bottle joins the shelf', sySpareMax:'The shelf has no room for another bottle', bsAutoShuf:'No move left: the line shuffles itself!',
+    dishShare:'Share', dishShareText:'{d}: a taste of Montréal from Détour!', bagBtn:'Your bag', bagTitle:'Your bag: works in every game', bagFirst:'A gift: three powers that work in every game!', bagHard:'A hard level. Take something?', bag_time:'More time', bag_hand:'Ti‑Cône’s hand', bag_start:'Head start', bagDo_time:'5 moves or 20 seconds', bagDo_hand:'He plays 3 right moves', bagDo_start:'He plays the first 6 moves', bagNoLimit:'No limit here', bagFull:'Your time is still full', bagLate:'Only before your first move', bagDone_time:'More time for you!', goldBtn:'Golden piece', goldTip:'Five good moves in a row: a golden piece! Tap it when you need it. It is free. Or keep it: two of them join and do even more.', goldPair:'Two golden pieces together!', goldPairTip:'Your two golden pieces joined! Together they help more than one after the other.', goldNot:'Not now. Keep it for a better moment.', stuckHelp:'Stuck? Here is a hint', spareBtn:'Spare bottle', newPwSpare:'New helper: a spare bottle! It adds an empty bottle to the shelf when you are short of room. The first one is free.', sySpareFree:'No move left: here is a spare bottle!', sySpareAdded:'A spare bottle joins the shelf', sySpareMax:'The shelf has no room for another bottle', bsAutoShuf:'No move left: the line shuffles itself!',
     pinBtn:'Rolling pin', mittBtn:'Oven mitt', coffeeBtn:'Coffee', bubbleBtn:'Bubble wrap', tapeBtn:'Tape', saltBtn:'Salt', bladeBtn:'Wide blade',
     plowtowBtn:'Tow truck', officerBtn:'Officer', shuffleBtn:'Shuffle', busmagnetBtn:'Magnet', slowmoBtn:'Slow motion', newPwSlowmo:'New helper: slow motion! Ten seconds where every car moves at half speed. The first one is free.',
 
@@ -7976,7 +8002,7 @@ Object.defineProperty(window.Core, 'cutTop', {get:function(){
   var FR = {
     gameJigsaw:'Casse-tête', jgTitle:'Casse-têtes', jgSub:'{n} étoiles sur {m}', jgFree:'Cabane : partie libre', jgLocked:'S’ouvre au niveau {n}', jgN:'{n} morceaux', jgPieces:'morceaux',
     jgTip:'Glisse chaque morceau à sa place. Fais défiler le plateau pour en voir plus.', jgTurn:'Morceaux tournés', jgTurnSub:'Touche un morceau pour le tourner. Pièces ×1,5', jgTurnTip:'Touche un morceau du plateau pour le remettre à l’endroit.', jgEdges:'Le contour est fait! +5', jgDone:'Casse-tête terminé!', jgNext:'Essayer {n} morceaux', jgShareText:'J’ai terminé le casse-tête « {d} » dans Détour!',
-    dishShare:'Partager', dishShareText:'{d} : une saveur de Montréal dans Détour!', goldBtn:'Pièce dorée', goldTip:'Cinq bons coups de suite : une pièce dorée ! Touche-la quand tu en as besoin. Elle est gratuite.', goldNot:'Pas maintenant. Garde-la pour un meilleur moment.', stuckHelp:'Coincé? Voici un indice', spareBtn:'Bouteille vide', newPwSpare:'Nouveau coup de pouce : une bouteille vide! Elle s’ajoute à la tablette quand tu manques de place. La première est gratuite.', sySpareFree:'Plus de coup : voici une bouteille vide!', sySpareAdded:'Une bouteille vide s’ajoute à la tablette', sySpareMax:'Il n’y a plus de place sur la tablette', bsAutoShuf:'Plus de coup : la file se mélange toute seule!',
+    dishShare:'Partager', dishShareText:'{d} : une saveur de Montréal dans Détour!', bagBtn:'Ton sac', bagTitle:'Ton sac : bon pour tous les jeux', bagFirst:'Un cadeau : trois pouvoirs pour tous les jeux!', bagHard:'Niveau difficile. Tu prends quelque chose?', bag_time:'Plus de temps', bag_hand:'Main de Ti‑Cône', bag_start:'Coup d’avance', bagDo_time:'5 coups ou 20 secondes', bagDo_hand:'Il joue 3 bons coups', bagDo_start:'Il joue les 6 premiers', bagNoLimit:'Pas de limite ici', bagFull:'Ton temps est encore plein', bagLate:'Avant ton premier coup', bagDone_time:'Du temps en plus!', goldBtn:'Pièce dorée', goldTip:'Cinq bons coups de suite : une pièce dorée ! Touche-la quand tu en as besoin. Elle est gratuite. Ou garde-la : deux pièces s’unissent et font encore plus.', goldPair:'Deux pièces dorées ensemble!', goldPairTip:'Tes deux pièces dorées se sont unies! Ensemble, elles aident plus que l’une après l’autre.', goldNot:'Pas maintenant. Garde-la pour un meilleur moment.', stuckHelp:'Coincé? Voici un indice', spareBtn:'Bouteille vide', newPwSpare:'Nouveau coup de pouce : une bouteille vide! Elle s’ajoute à la tablette quand tu manques de place. La première est gratuite.', sySpareFree:'Plus de coup : voici une bouteille vide!', sySpareAdded:'Une bouteille vide s’ajoute à la tablette', sySpareMax:'Il n’y a plus de place sur la tablette', bsAutoShuf:'Plus de coup : la file se mélange toute seule!',
     pinBtn:'Rouleau', mittBtn:'Mitaine', coffeeBtn:'Café', bubbleBtn:'Papier bulle', tapeBtn:'Ruban', saltBtn:'Sel', bladeBtn:'Grande lame',
     plowtowBtn:'Remorqueuse', officerBtn:'Agent', shuffleBtn:'Mélanger', busmagnetBtn:'Aimant', slowmoBtn:'Ralenti', newPwSlowmo:'Nouvelle aide : le ralenti! Dix secondes où toutes les voitures roulent deux fois moins vite. Le premier est gratuit.',
     bkFrozen:'La pâte est gelée! Touche-la pour la dégeler', bkThawed:'Dégelée!', bkRefrozen:'La pâte a encore gelé!',
@@ -7999,17 +8025,17 @@ Object.defineProperty(window.Core, 'cutTop', {get:function(){
   C.addStrings(EN, FR);
 
   C.addStrings({gameDog:'Dog run', dgRun:'to the ribbon', dgLostT:'Ouch, too many bumps!', dgLostS:'{m} of {g} m. Jump over things, duck under pigeons.',
-    statsRow:'Share play stats', statsSub:'Anonymous: which levels are hard, so we can make them better', forgetRow:'Delete my play data', forgetSub:'Removes everything sent under your code: {c}', forgetSure:'Tap again to delete it', forgetDone:'Deleted. Thank you for playing!', forgetNo:'No connection. Try again later.', dgHome:'Home!', dgTapStart:'Tap to run', dgOuch:'Ouch!', dgTapJump:'Tap to jump', dgSwipeDuck:'Swipe down to duck', dgRunOver:'What a run!', dgDist:'{m} m', dgBest:'Your best: {b} m', dgRecord:'New record!',
+    statsRow:'Share play stats', stAskT:'Help us make it better?', stAskQ:'May the game send us which levels you win or lose, with a random number and never your name? You can change this in Settings.', stAskY:'Yes', stAskN:'No', statsSub:'Without your name: which levels are hard, so we can make them better', forgetRow:'Delete my play data', forgetSub:'Removes everything sent under your code: {c}', forgetSure:'Tap again to delete it', forgetDone:'Deleted. Thank you for playing!', forgetNo:'No connection. Try again later.', dgHome:'Home!', dgTapStart:'Tap to run', dgOuch:'Ouch!', dgTapJump:'Tap to jump', dgSwipeDuck:'Swipe down to duck', dgRunOver:'What a run!', dgDist:'{m} m', dgBest:'Your best: {b} m', dgRecord:'New record!',
     htDog:'Tap to jump over hydrants, bins and bikes; hold for a higher jump. Swipe down to duck under pigeons. Grab the bones!'},
    {gameDog:'Course du chien', dgRun:'jusqu’au ruban', dgLostT:'Aïe, trop de bosses!', dgLostS:'{m} m sur {g}. Saute par-dessus les obstacles, baisse-toi sous les pigeons.',
-    statsRow:'Partager les stats de jeu', statsSub:'Anonyme : quels niveaux sont difficiles, pour les améliorer', forgetRow:'Effacer mes données de jeu', forgetSub:'Supprime tout ce qui a été envoyé sous ton code : {c}', forgetSure:'Touche encore pour effacer', forgetDone:'Effacé. Merci de jouer!', forgetNo:'Pas de connexion. Réessaie plus tard.', dgHome:'Arrivé!', dgTapStart:'Touche pour courir', dgOuch:'Aïe!', dgTapJump:'Touche pour sauter', dgSwipeDuck:'Glisse vers le bas pour te baisser', dgRunOver:'Belle course!', dgDist:'{m} m', dgBest:'Ton record : {b} m', dgRecord:'Nouveau record!',
+    statsRow:'Partager les stats de jeu', stAskT:'Tu nous aides à l’améliorer?', stAskQ:'Le jeu peut-il nous envoyer les niveaux que tu gagnes ou perds, avec un numéro au hasard et jamais ton nom? Tu peux changer d’avis dans les réglages.', stAskY:'Oui', stAskN:'Non', statsSub:'Sans ton nom : quels niveaux sont difficiles, pour les améliorer', forgetRow:'Effacer mes données de jeu', forgetSub:'Supprime tout ce qui a été envoyé sous ton code : {c}', forgetSure:'Touche encore pour effacer', forgetDone:'Effacé. Merci de jouer!', forgetNo:'Pas de connexion. Réessaie plus tard.', dgHome:'Arrivé!', dgTapStart:'Touche pour courir', dgOuch:'Aïe!', dgTapJump:'Touche pour sauter', dgSwipeDuck:'Glisse vers le bas pour te baisser', dgRunOver:'Belle course!', dgDist:'{m} m', dgBest:'Ton record : {b} m', dgRecord:'Nouveau record!',
     htDog:'Touche pour sauter par-dessus les bornes-fontaines, les poubelles et les vélos; garde le doigt pour sauter plus haut. Glisse vers le bas pour passer sous les pigeons. Attrape les os!'});
 })();
 (function(){
   var C = window.Core;
   C.addStrings({
     mvDoorsTag:'By doors', mvFragileTag:'Fragile', mvLockedTag:'Locked',
-    jarNew:'15 stars make a free helper. They rebuild the city too!', jarNext:'to a free helper', jarFull:'A free helper! Look for the star on the buttons.', jarUsed:'Your stars paid! Free helpers left: {n}',
+    jarNew:'30 stars bring Ti-Cône’s hand for your bag. They rebuild the city too!', jarNext:'to Ti-Cône’s hand', jarFull:'Ti-Cône’s hand is in your bag!', jarUsed:'Your stars paid! Free helpers left: {n}',
     limNewM:'New: only so many moves! The number at the top shows how many are left.', limNewT:'New: a clock! Finish before it runs out. It starts with your first touch.',
     newMvTet:'New: crates in odd shapes! Tap one to turn it, and think before you load. Everything fits.', newLd_pets:'New: a pet shop truck! Toys, bowls and a very talkative parrot.', newLd_beach:'New: a beach truck! Summer in a few boxes.', newLd_candy:'New: a candy truck! Hands off until it is loaded.', ld_winter:'Winter gear', newLd_winter:'New: a winter truck! Mittens, skates and a box of fresh snowballs.', ld_pets:'Pet shop', ld_beach:'Beach', ld_candy:'Candy',
     newLd_dairy:'New: a dairy truck! Milk, butter and cheese, fresh this morning.', newLd_flower:'New: a flower truck! Handle it gently.', newLd_tool:'New: a tool truck! Everything for the workshop.', newLd_camp:'New: a camping truck! The lake is waiting.', newLd_fish:'New: a fish truck! Quick, it has to stay cold.', ld_dairy:'Dairy', ld_flower:'Flowers', ld_tool:'Tools', ld_camp:'Camping', ld_fish:'Fish',
@@ -8031,7 +8057,7 @@ Object.defineProperty(window.Core, 'cutTop', {get:function(){
     mvCat:'Un chat fait la sieste là! Touche-le pour le chasser', mvCatGone:'Ouste!', mvCatHop:'Il a sauté ailleurs!',
     mvLocked:'Verrouillé! Sa clé est sous un objet sur le trottoir', mvKeyFound:'Déverrouillé!', mvWrapped:'Emballé! Les boîtes fragiles vont partout', mvTaped:'Fixé au ruban!',
     coMoveCat:'Touche le chat', coMoveKey:'Touche la clé',
-    jarNew:'15 étoiles donnent une aide gratuite. Elles rebâtissent aussi la ville!', jarNext:'avant une aide gratuite', jarFull:'Une aide gratuite! Cherche l’étoile sur les boutons.', jarUsed:'Tes étoiles ont payé! Aides gratuites restantes : {n}',
+    jarNew:'30 étoiles mettent une main de Ti-Cône dans ton sac. Elles rebâtissent aussi la ville!', jarNext:'avant une main de Ti-Cône', jarFull:'Une main de Ti-Cône est dans ton sac!', jarUsed:'Tes étoiles ont payé! Aides gratuites restantes : {n}',
     limNewM:'Nouveau : un nombre de coups! Le chiffre en haut montre ce qu’il te reste.', limNewT:'Nouveau : un chrono! Termine avant la fin. Il part à ta première touche.',
     newMvTet:'Nouveau : des caisses aux formes bizarres! Touche-les pour les tourner et réfléchis avant de charger. Tout entre.', newLd_pets:'Nouveau : un camion d’animalerie! Des jouets, des bols et un perroquet bavard.', newLd_beach:'Nouveau : un camion de plage! L’été en quelques boîtes.', newLd_candy:'Nouveau : un camion de bonbons! Pas touche avant la fin.', ld_winter:'Affaires d’hiver', newLd_winter:'Nouveau : un camion d’hiver! Des mitaines, des patins et une boîte de balles de neige.', ld_pets:'Animalerie', ld_beach:'Plage', ld_candy:'Bonbons',
     newLd_dairy:'Nouveau : un camion de laiterie! Du lait, du beurre et du fromage de ce matin.', newLd_flower:'Nouveau : un camion de fleurs! Tout doucement.', newLd_tool:'Nouveau : un camion d’outils! Tout pour l’atelier.', newLd_camp:'Nouveau : un camion de camping! Le lac nous attend.', newLd_fish:'Nouveau : un camion de poisson! Vite, il doit rester au froid.', ld_dairy:'Laiterie', ld_flower:'Fleurs', ld_tool:'Outils', ld_camp:'Camping', ld_fish:'Poisson',
@@ -10007,6 +10033,9 @@ window.SignLogic = (function(){
 
 
     var chains = n < 8 ? 0 : n < 50 ? 1 : n < 80 ? 2 : 3;
+
+    if(n >= 22 && [26, 32, 46, 50, 60, 76, 80, 92].indexOf(n) < 0){ var i = n % 6;
+      if(i === 1) frozen = 0; else if(i === 2) mystery = 0; else if(i === 3) chains = 0; else if(i === 4){ tags = 0; frozen = 0; } else if(i === 5){ mystery = 0; chains = 0; } }
     return {n:n, hard:hard, cap:cap, types:types, spare:spare,
             poles:types + spare, frozen:frozen, mystery:mystery, tags:tags, chains:chains};
   }
@@ -10952,9 +10981,9 @@ window.SignLogic = (function(){
   function lookOf(n){
     var i, open = [], near = ''; for(i = 0; i < LOOKS.length; i++){ var at = NEWS[LOOKS[i]]; if(n === at) return LOOKS[i]; if(n > at && n <= at + 4 && !Object.keys(NEWS).some(function(k){ return NEWS[k] === n; })) near = LOOKS[i]; if(n > at) open.push(LOOKS[i]); } if(near) return near;
     for(i in NEWS) if(NEWS[i] === n) return '';
-    if(!open.length || (n % 3) !== 1) return '';
+    if(!open.length || (n < 25 ? (n % 3) !== 1 : n % 2 !== 1)) return '';
     if(open.indexOf('mist') >= 0) open.splice(open.indexOf('fog'), 1);
-    return open[Math.floor(mulberry32(61001 + n*53)()*open.length)];
+    return n < 25 ? open[Math.floor(mulberry32(61001 + n*53)()*open.length)] : open[((n - 1)/2) % open.length];
   }
 
 
@@ -11629,7 +11658,7 @@ window.SignLogic = (function(){
 
 
 
-window.NEWS_AT = [4,6,8,9,12,13,14,15,17,19,20,22,23,24,25,27,28,29,30,32,35,37,41,42,43,49,51,53,55,56,57,58,60,61,62,63,65,66,68,69,71,72,73,74,77,78,79,80,82,84,87,89,90,91,93,94,96,97,99,101,102,103,104,105,106,108,109,113,115,116,119,120,121,122,124,125,130,132,134,137,138,142,145,146,149,151,152,155,156,158,160,163,164,165,167,169,170,171,172,174,177,181,187,188,190,192,194,195,200,201,212,214,218,220,226,232,233,236,243,244,249,258,263,265,274,276,279,282,288,291,299,308,315,321,323,326,331,343,348,355,359,362,370,373,379,383,388,392,397,403,407,409,412,414,416,421,428,432,440,441,446,449,456,460,466,477,486,493,497,501,517,526,534,539,546,551,562,564,570,574,584,588,599,605,610,615,623,624,629,633,637,649,668,672,681,689,698,703,709,731,739,754,758,767,771,798,803,818,823,826,829,833,835,836,839,847,859,889,894,898,913,917,923,935,951,983,987];
+window.NEWS_AT = [4,6,8,9,12,13,14,15,17,19,20,22,23,24,25,27,28,29,30,32,34,35,37,41,42,43,48,49,51,53,55,56,57,58,60,61,62,63,65,66,68,69,71,72,73,74,77,78,79,80,82,84,87,89,90,91,93,94,96,97,99,101,102,103,104,105,106,108,109,113,115,116,119,120,121,122,124,125,130,132,134,137,138,142,145,146,149,151,152,155,156,158,160,161,163,164,165,167,169,171,172,174,177,181,187,188,190,194,195,200,201,212,214,218,220,222,226,232,233,236,243,244,249,258,263,274,276,279,282,288,291,299,315,321,323,325,326,331,343,348,355,359,362,370,373,379,383,388,392,397,403,409,412,414,416,421,428,432,440,441,446,449,456,460,466,476,477,486,493,497,501,517,526,539,546,551,562,564,570,574,584,588,599,605,608,610,615,623,624,629,633,637,649,668,672,689,698,703,709,731,739,754,758,767,771,798,803,818,823,826,829,833,835,836,839,847,859,889,894,898,913,917,923,935,951,983,987];
 </script>
 <script>
 
@@ -13254,14 +13283,14 @@ window.SyrupLogic = (function(){
 
     var inst = {
       status:'play', result:null, lose:null, tip:null,
-      boosters:['stop','tow'].concat(C.pw.open(n, {shuffle:7, officer:17, busmagnet:29}).filter(function(id){ return id !== 'officer' || S.bars.length || Object.keys(S.asleep).length; })),
+      boosters:['stop','tow'].concat(C.pw.open(n, {shuffle:7, officer:18, busmagnet:29}).filter(function(id){ return id !== 'officer' || S.bars.length || Object.keys(S.asleep).length; })),
       subtitle:null, station:S.station,
       twist:S.zones.length ? 'work' : null
     };
 
     (function(){ var said = false;
       [['cones', S.cones.length, 'newBsCones'], ['ice', S.ice.length, 'newBsIce'], ['sleep', Object.keys(S.asleep).length, 'newBsSleep'], ['lock', !!S.lock, 'newBsLock'], ['bars', S.bars.length, 'newBsBars'], ['turn', S.turns.length, 'newBsTurn'], ['gate', S.gates.length, 'newBsGate'], ['hurry', !!S.hurry, 'newBsHurry'], ['towcar', vehicles.some(function(v){ return v.type === 'tow'; }), 'newBsTow'], ['garage', !!S.gar, 'newBsGarage'], ['snow', Object.keys(S.snow).length, 'newBsSnow'], ['meter', Object.keys(S.meter).length, 'newBsMeter'], ['rain', !!S.rain, 'newBsRain']].forEach(function(q){ if(!said && q[1]) said = C.newTip(inst, api, 'bs_' + q[0], q[2]); });
-      [['shuffle', 7, 'newPwShuffle'], ['officer', 17, 'newPwOfficer'], ['busmagnet', 29, 'newPwMagnet']].forEach(function(q){ if(!said && inst.boosters.indexOf(q[0]) >= 0) said = C.newTip(inst, api, 'pw_' + q[0], q[2]); });
+      [['shuffle', 7, 'newPwShuffle'], ['officer', 18, 'newPwOfficer'], ['busmagnet', 29, 'newPwMagnet']].forEach(function(q){ if(!said && inst.boosters.indexOf(q[0]) >= 0) said = C.newTip(inst, api, 'pw_' + q[0], q[2]); });
     })();
 
     function snowFalls(i){ if(!S.snow[i]) return; delete S.snow[i]; S.snowOff[i] = 0; var w = S.vehicles[i]; if(!w) return; w.pop = .25; for(var j = 0; j < 12; j++){ var a = Math.random()*6.28, sp = 50 + Math.random()*120; S.parts.push({x:w.x, y:w.y - 10, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp - 90, rot:0, vr:4, life:0, T:.6 + Math.random()*.3, c:j % 3 ? '#ffffff' : '#dcebf7'}); } if(!(C.snd && C.snd('snow', .5, 1.1))) C.sfx.clear(); }
@@ -15143,8 +15172,10 @@ window.SyrupLogic = (function(){
     }
 
 
+
+    function landNow(){ if(S.anim && !S.over) settle(S.anim); }
     function down(px, py){
-      if(S.over || S.anim || S.shuf) return;
+      landNow(); if(S.over || S.anim || S.shuf) return;
       var i = poleAt(px, py);
       if(i < 0) return;
       if(S.held) drop(i); else lift(i);
@@ -15156,7 +15187,7 @@ window.SyrupLogic = (function(){
     var press = null;
     function pointer(kind, px, py){
       if(kind === 'down'){
-        press = null;
+        press = null; landNow();
         if(S.over || S.anim || S.shuf) return;
         var i = poleAt(px, py);
         if(S.held){
@@ -15229,7 +15260,8 @@ window.SyrupLogic = (function(){
     function planned(poles){
       var K = function(q){ return q.map(function(p){ return p.join(','); }).join('|'); }, key = K(poles); plan = plan || {};
       if(plan[key]) return plan[key];
-      var sol = SL.greedy(poles, cap, Math.random, 240, TAGS); if(!sol || !sol.length) return null;
+      if(!planned.own){ planned.own = 1; if(level.path && level.path.length){ var q0 = SL.clone(level.poles || S.poles); level.path.forEach(function(m){ if(!q0[m[0]] || !q0[m[0]].length) return; plan[K(q0)] = m; q0[m[1]].push(q0[m[0]].pop()); }); if(plan[key]) return plan[key]; } }
+      var sol = SL.greedy(poles, cap, Math.random, 240, TAGS) || SL.greedy(poles, cap, Math.random, 900, TAGS); if(!sol || !sol.length) return null;
       plan = {}; var q = SL.clone(poles); sol.forEach(function(m){ plan[K(q)] = m; q[m[1]].push(q[m[0]].pop()); }); return plan[key] || sol[0];
     }
     inst.coachMove = function(){
@@ -15501,9 +15533,9 @@ window.SyrupLogic = (function(){
 
   function tone(x, w, h, col){ var D = x.getImageData(0, 0, w, h), d = D.data, i, a = col[0], b = col[1], c = col[2]; for(i = 0; i < d.length; i += 4) if(d[i + 3]){ d[i] *= a; d[i + 1] *= b; d[i + 2] *= c; } x.putImageData(D, 0, 0); }
   var SUN = [
-    {dir:[0.85, 0.68], soft:0.3, rgb:'30,40,66', k:0.56, tail:0.3, body:[190, 196, 214]},
+    {dir:[0.95, 0.60], soft:0.13, rgb:'26,34,58', k:0.62, tail:0.66, body:[190, 196, 214]},
     {dir:[1.36, 0.42], soft:0.1, rgb:'16,26,48', k:0.62, tail:0.8, body:[158, 172, 204]},
-    {dir:[0.7, 0.5], soft:0.26, rgb:'24,24,44', k:0.54, tail:0.35, body:[196, 200, 218]}];
+    {dir:[0.85, 0.5], soft:0.13, rgb:'24,26,46', k:0.60, tail:0.62, body:[196, 200, 218]}];
   var ROOF = {bus:[0.5, 0.48], school:[0.46, 0.46], fire:[0.5, 0.48], long:[0.5, 0.48], truck:[0.48, 0.48], amb:[0.46, 0.46], bike:[0.16, 0.3]};
 
 
@@ -15640,6 +15672,7 @@ window.SyrupLogic = (function(){
     }
     function endOf(P, car, front, side, h){ var ns = car.dir === 'N' || car.dir === 'S', f = (car.dir === 'N' || car.dir === 'W' ? 1 : -1)*(front ? 1 : -1), a = f*P.L*P.sz*.47, s = side*P.Wd*P.sz*.33; return ns ? project(P.w.x + s, P.w.z + a, h) : project(P.w.x + a, P.w.z + s, h); }
     function drawBeam(c, car, P, a){ var B = beamOf(car.dir), q = endOf(P, car, true, 0, 0); c.save(); c.globalAlpha *= a; c.drawImage(B.cv, q.x - B.R, q.y - B.R, 2*B.R, 2*B.R); c.restore(); }
+    function drawPool(c, car, P, a){ var q = endOf(P, car, true, 0, 0), r = unit()*(car.kind === 'bike' ? .5 : .8), g = c.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, 'rgba(255,232,168,' + (.62*a).toFixed(3) + ')'); g.addColorStop(1, 'rgba(255,232,168,0)'); c.save(); c.translate(q.x, q.y); c.scale(1, .55); c.fillStyle = g; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill(); c.restore(); }
     function drawLamps(c, car, P, a){
       var g = glows(), hi = car.kind === 'bus' || car.kind === 'school' || car.kind === 'truck' || car.kind === 'fire' || car.kind === 'long' ? .17 : .15, bike = car.kind === 'bike', brake = car.acc < -1 || car.v === 0, r = unit()*(P.back ? (brake ? .17 : .12) : .19)*(bike ? .7 : 1);
 
@@ -15727,7 +15760,7 @@ window.SyrupLogic = (function(){
       y.globalCompositeOperation = 'destination-in'; var g0 = [pad - x0, pad - y0], gr = y.createLinearGradient(g0[0], g0[1], g0[0] + sx*1.15, g0[1] + sy*1.15); gr.addColorStop(0, 'rgba(0,0,0,' + sun.k + ')'); gr.addColorStop(1, 'rgba(0,0,0,' + (sun.k*sun.tail).toFixed(3) + ')'); y.fillStyle = gr; y.fillRect(0, 0, W, H);
       x.drawImage(t1, 0, 0);
       var t2 = document.createElement('canvas'), z = t2.getContext('2d'); t2.width = W; t2.height = H;
-      blob(z, quad(L*0.53, Wd*0.55, 0.03), 'rgba(' + sun.rgb + ',.34)', u*0.1); blob(z, quad(L*0.49, Wd*0.49, 0.015), 'rgba(16,14,28,.5)', u*0.045);
+      blob(z, quad(L*0.495, Wd*0.49, 0.10), 'rgba(' + sun.rgb + ',.34)', u*0.06); blob(z, quad(L*0.475, Wd*0.465, 0.03), 'rgba(16,14,28,.62)', u*0.035);
       return (shadow[key] = {cv:cv, under:t2, ox:(x0 - pad)/dpr, oy:(y0 - pad)/dpr, w:W/dpr, h:H/dpr});
     }
 
@@ -15756,7 +15789,7 @@ window.SyrupLogic = (function(){
     }
 
     var SHC = null;
-    function dimNow(){ return window.Core && window.Core.night ? 0.62 : 1; }
+    function dimNow(){ return window.Core && window.Core.night ? 0.82 : 1; }
     function drawShadow(c, P, a){
       var S = shadowPic(c, P, P.key), q = c.globalAlpha, M = plain ? null : E.sh, z = P.sz, X = P.g.x + S.ox*z, Y = P.g.y + S.oy*z, im = S.cv, dn = dimNow(), sw = S.w*z, sh2 = S.h*z;
       var near = 0, far = 1, ni, nj, nv; if(M) for(ni = 0; ni < 7; ni++) for(nj = 0; nj < 5; nj++){ nv = shadeAt(X + sw*(ni + 0.5)/7, Y + sh2*(nj + 0.5)/5); if(nv > near) near = nv; if(nv < far) far = nv; }
@@ -15861,6 +15894,9 @@ window.SyrupLogic = (function(){
       var r = P.r, dw = P.dw, dh = P.dh, cy = P.bot - dh*0.5;
       var ef = edgeFade(P); if(ef <= 0) return;
       c.save(); lean(c, P); if(ef < 1) c.globalAlpha *= ef; drawOne2(c, car, P, t, r, dw, dh, cy); c.restore(); if(window.Core && window.Core.night && car.state === 'run') drawLamps(c, car, P, ef);
+
+      var held = window.Core && window.Core.pressed() === 'c' + car.i; if(held) car._lp = t; var la = car._lp == null ? 0 : held ? 1 : Math.max(0, 1 - (t - car._lp)/.9);
+      if(la > 0 && car.state === 'run'){ drawPool(c, car, P, la*ef); drawLamps(c, car, P, la*ef); if(!window.Core.night) drawLamps(c, car, P, la*ef*.8); }
     }
     function drawOne2(c, car, P, t, r, dw, dh, cy){
 
@@ -15882,7 +15918,7 @@ window.SyrupLogic = (function(){
       car._dip = (car._dip || 0) + ((car.state === 'run' && car.acc < -1.5 ? 1 : 0) - (car._dip || 0))*Math.min(1, dq*8);
       car._sq = (car._sq || 0) + ((car.bumpT > 0 ? 1 : 0) - (car._sq || 0))*Math.min(1, dq*(car.bumpT > 0 ? 22 : 9));
       if(car._sq > 0.004 || car._dip > 0.004) c.scale(1 + 0.04*car._sq + 0.01*car._dip*(1 - car._sq), 1 - 0.06*car._sq - 0.015*car._dip*(1 - car._sq));
-      var pk = window.Core.pressK('c' + car.i); if(pk !== 1) c.scale(2 - pk, pk);
+      var pk = window.Core.pressK('c' + car.i); if(pk !== 1){ pk = 1 - (1 - pk)*1.9; c.scale(1 + (1 - pk)*.6, pk); }
       if(P.mirror) c.scale(-1, 1);
       if(car.kind === 'bike' && car.state === 'run'){ var pe = (car._wa || 0)*0.5; c.translate(0, -Math.abs(Math.sin(pe))*dh*0.012); c.rotate(Math.sin(pe)*0.022); }
       drawShade(c, P, r, dw, dh, car);
@@ -17636,6 +17672,8 @@ window.SyrupLogic = (function(){
       if(!tp) return null;
       return {kind:'tap', x:tp.x, y:tp.y, r:30, text:C.t('coFind')};
     };
+    inst.handMove = function(){ if(S.over || S.time < INTRO) return null; var q = level.edits.filter(function(e){ return !S.found[e.id]; })[0], t = q && (tapPoint(1, q.id) || tapPoint(0, q.id)); return t ? {x:t.x, y:t.y} : null; };
+    inst.more = function(ask){ if(S.over || S.left > S.T - 5) return false; if(!ask) S.left = Math.min(S.T, S.left + 20); return true; }; inst.more.has = true;
     inst.spot = function(id){
       var a = G.panes, pn = function(p, k){ return {x:p.x + G.paneW/2, y:p.y + G.paneH/2, w:G.paneW + 4, h:G.paneH + 4}; }; if(id === 'about') return [pn(a[0], .47), pn(a[1], .47)]; if(id === 'fd_' + LOOK) return [pn(a[1], .47)];
       return level.star && id === 'fd_' + level.star ? [0, 1].map(function(p){ var it = level.items.filter(function(q){ return q.type === level.star || q.kind === level.star; })[0], b = it && hitBox(p, it.id); return b ? {x:b.x, y:b.y, r:Math.max(30, Math.max(b.w, b.h)*.6)} : null; }) : null;
@@ -23065,7 +23103,7 @@ window.SyrupLogic = (function(){
            (ML.turns(cand.path, W) === ML.turns(L.path, W) && cand.path.length > L.path.length)) L = cand;
       });
       if(!L) return false;
-      var free = S.freeHint && !S.freeUsed;
+      var free = !C.pw.gift && S.freeHint && !S.freeUsed;
       if(free) S.freeUsed = true;
       else if(!api.spend(C.COST.hint)) return false;
       L.path.forEach(function(cell){
@@ -23891,6 +23929,7 @@ window.SyrupLogic = (function(){
       var end = slideNow(cache.d), a = plowXY(), b = cxy(end);
       return {kind:'swipe', x:a.x, y:a.y, x2:b.x, y2:b.y, r:G.cell*0.55, text:C.t(S.tut ? 'coPlow' : 'coPlowIdle')};
     };
+    inst.more = function(ask){ if(S.over || S.fuel == null) return false; if(!ask){ S.fuel += 5; S.fuelPop = .6; } return true; };
 
     inst.nextMove = function(){ if(S.over || S.anim) return null; var sol = PL.solve(LV, S.pos, S.cleared, 90000, S.icePass, S.moves); return sol && sol.length ? [{d:sol[0]}] : null; };
     inst.where = function(m){ var a = cxy(S.pos), b = cxy(slideNow(m.d)), dx = PL.DX[m.d], dy = PL.DY[m.d];
@@ -24840,7 +24879,7 @@ window.SyrupLogic = (function(){
     var S = {s:SL.clone(level.state), sel:null, anim:null, moves:0, history:[], time:0, over:false, winT:-1,
              parts:[], floats:[], shake:{}, bounce:{}, leave:[], enter:{}, boil:0, cust:{}, drag:null, snap:null, tut:api.firstTime ? 1 : 0, hintMove:null, hintT:0};
     var SPARE_MAX = 2;
-    var G = null, inst = {status:'play', result:null, lose:null, tip:null, boosters:['undo', 'hint'].concat(C.pw.open(n, {spare:3})), subtitle:null, showHud:true, clayLight:true,
+    var G = null, inst = {status:'play', result:null, lose:null, tip:null, boosters:['undo', 'hint'].concat(C.pw.open(n, {spare:6})), subtitle:null, showHud:true, clayLight:true,
                           twist:level.P.big ? 'vat' : level.state.sort ? (level.P.hidden ? 'frost' : 'sort') : level.state.pan && (n <= 12 || !(C.save.seenTwist || {}).evap) ? 'evap' :  (level.P.hidden && n <= 22) ? 'frost' : null};
     var SORT = !!level.state.sort, capped = {}, capHit = {}, PATIENT = !level.P.sort && n >= 4 && !C.save.relax, WAITS = {};
     if(S.s.t) S.s.t = S.s.t.slice();
@@ -25743,6 +25782,8 @@ window.SyrupLogic = (function(){
     inst.continueAfterLoss = function(){ undo(); };
     inst.sets = function(){ var m = level.P.sort ? Math.max(1, level.P.kinds) : Math.max(1, level.P.orders); return [Math.round(inst.progress()*m), m]; }; inst.rescueRef = level.ref || 20;
     inst.progress = function(){ if(level.P.sort) return Object.keys(capped).length/Math.max(1, level.P.kinds); var wait = 0; S.s.at.forEach(function(v){ if(v >= 0) wait++; }); return (S.s.next - wait)/Math.max(1, S.s.q.length); };
+    inst.more = function(ask){ var w = PATIENT && !S.over ? S.s.at.filter(function(q){ return q >= 0; }).map(waitOf).filter(function(v){ return v.t > 2; }) : []; if(!ask) w.forEach(function(v){ v.t = Math.max(0, v.t - 20); }); return w.length > 0; };
+    if(PATIENT) inst.more.has = true; else inst.more = null;
     inst.count = function(){ return S.moves; }; inst.limRef = function(){ return PATIENT ? 0 : level.ref || 20; }; inst.waits = function(){ return PATIENT ? S.s.at.map(function(q){ return q < 0 ? null : waitOf(q); }) : null; };
     inst.state = S; inst.__pour = function(f, t){ pour(f, t); }; inst.busy = function(){ return !!S.shuf; }; inst.__shuffle = function(){ return shuffle(); };
     inst.__capped = function(){ return capped; }; inst.panOut = panOut; inst.panMove = panMove; inst.panWanted = panWanted;
@@ -25843,10 +25884,19 @@ window.SyrupLogic = (function(){
 
 
 
-    return {n:n, triples:n < 1 ? 3 : n <= 1 ? 6 : n <= 3 ? 8 : n <= 6 ? 10 : n <= 12 ? 12 : n <= 20 ? 14 : n < 40 ? 15 : n < 65 ? 16 : 18,
+    var D = {n:n, triples:n < 1 ? 3 : n <= 1 ? 6 : n <= 3 ? 8 : n <= 6 ? 10 : n <= 12 ? 12 : n <= 20 ? 14 : n < 40 ? 15 : n < 65 ? 16 : 18,
             kinds:Math.min(n < 40 ? 14 : n < 65 ? 15 : 16, (n < 1 ? 3 : n < 4 ? 5 : 4) + Math.floor(n/2)), layers:n <= 1 ? 1 : n <= 5 ? 2 : n <= 12 ? 3 : 4,
             slots:n < 1 ? 7 : n <= 2 ? 4 : n <= 5 ? 5 : n <= 7 ? 6 : 7, see:n <= 12 ? 2 : 3, hold:n <= 2 ? 1 : n <= 20 ? 2 : 3, mix:n < 1 ? .12 : n <= 20 ? .2 : .26,
             cats:n >= 50 ? 2 : n >= 3 ? 1 : 0, cool:n >= 40 ? [3, 3] : n >= 28 ? [4] : n >= 7 ? [3] : [], star:n >= 5, order:n >= 1};
+
+    if(n >= 9 && [28, 40, 50].indexOf(n) < 0){ var i = n % 7;
+      if(i === 1){ D.cool = []; D.star = false; }
+      else if(i === 2) D.cats = 0;
+      else if(i === 3){ D.cats = 0; D.cool = []; D.star = false; D.slots = 6; }
+      else if(i === 4) D.cool = [];
+      else if(i === 5) D.star = false;
+      else if(i === 6){ D.cats = 0; D.star = false; } }
+    return D;
   }
 
 
@@ -26034,6 +26084,8 @@ window.SyrupLogic = (function(){
     function waitOf(p){
       if(WAITS[p]) return WAITS[p]; var V = Math.max(1, S.seat.filter(function(q){ return q >= 0; }).length), taps = Math.max(3, STAY[p] || 3*V), sec = 3.6 - 1.4*Math.min(1, n/48);
       return (WAITS[p] = {t:0, max:Math.round((9 + taps*sec)*(S.time < 1 ? 1.2 : 1)*(n < 2 ? 1.15 : 1)*(api.fails ? 1.25 : 1)*(api.hard ? .88 : 1)*(api.room || 1)), cross:0, pop:0}); }
+    function more(ask){ var w = PATIENT && !S.over && !S.done ? S.view.filter(function(v){ return v.cur >= 0 && v.ph === 'wait'; }).map(function(v){ return waitOf(v.cur); }).filter(function(v){ return v.t > 2 && !v.cross; }) : []; if(!ask) w.forEach(function(v){ v.t = Math.max(0, v.t - 20); }); return w.length > 0; }
+    more.has = PATIENT;
     function waitStep(dt){
       if(!PATIENT || S.over || S.done) return;
       S.view.forEach(function(v, i){ if(v.cur < 0 || v.ph !== 'wait') return; var w = waitOf(v.cur), p = S.people[v.cur]; if(w.pop > 0) w.pop -= dt; if(!S.go || w.cross || (p.got[0] && p.got[1] && p.got[2])) return; w.t += dt;
@@ -26065,6 +26117,7 @@ window.SyrupLogic = (function(){
       var spanX = (x1 - x0)/2 + 1, spanY = (y1 - y0)/2 + 1;
       G.T = Math.min(bw/(spanX + 0.3), bh/(spanY + 0.5), 92);
       G.ox = bx0 + (bw - G.T*spanX)/2 - x0*G.T/2; G.oy = by0 + (bh - G.T*spanY)/2 - y0*G.T/2 + G.T*0.15;
+      var px = Math.max(4, G.ox + x0*G.T/2 - 13), px1 = Math.min(W - 4, G.ox + x1*G.T/2 + G.T + 13), py = Math.max(G.card.y + G.card.h - 4, G.oy + y0*G.T/2 - G.T*.34 - 10); G.pile = {x:px, y:py, w:px1 - px, h:G.counter + 2 - py};
       var tw = Math.min(W - 16, SLOTS*58 + 40), th = Math.min(W - 16, 446)*.218; G.tray = {x:(W - tw)/2, y:G.counter + 8, w:tw, h:th};
       G.slot = (tw - 34)/SLOTS;
     }
@@ -26207,6 +26260,12 @@ window.SyrupLogic = (function(){
       if(bg){ c.drawImage(bg, bx, by, 1080*bs, 1920*bs); if(C.amb) C.amb.bg(nm, bx, by, bs); }
       else { c.fillStyle = '#efe3c8'; c.fillRect(0, 0, G.W, G.H); }
       if(by + 1920*bs < G.H){ c.fillStyle = '#8a5a34'; c.fillRect(0, by + 1920*bs, G.W, G.H); }
+
+      var q = G.pile; if(q){
+        C.softRect(c, q.x + 4, q.y + 6, q.w, q.h, 20, .26, 1); C.claySlab(c, q.x, q.y, q.w, q.h, 20, '#b98a5e', {lift:3, k:.6, rim:.25}); C.claySlab(c, q.x + 7, q.y + 7, q.w - 14, q.h - 14, 15, '#dcb888', {lift:0, k:.45, rim:.15});
+        c.save(); C.rrect(c, q.x + 7, q.y + 7, q.w - 14, q.h - 14, 15); c.clip(); var n0 = Math.max(3, Math.round(q.h/64)), i0; for(i0 = 1; i0 < n0; i0++){ var yy = q.y + 7 + (q.h - 14)*i0/n0; c.fillStyle = 'rgba(112,72,40,.20)'; c.fillRect(q.x, yy, q.w, 2); c.fillStyle = 'rgba(255,240,214,.20)'; c.fillRect(q.x, yy + 2, q.w, 1.5); }
+        var g1 = c.createLinearGradient(0, q.y + 7, 0, q.y + 30); g1.addColorStop(0, 'rgba(84,50,26,.34)'); g1.addColorStop(1, 'rgba(84,50,26,0)'); c.fillStyle = g1; c.fillRect(q.x, q.y + 7, q.w, 24); g1 = c.createLinearGradient(q.x + 7, 0, q.x + 24, 0); g1.addColorStop(0, 'rgba(84,50,26,.26)'); g1.addColorStop(1, 'rgba(84,50,26,0)'); c.fillStyle = g1; c.fillRect(q.x + 7, q.y, 18, q.h); c.restore();
+      }
     }
 
 
@@ -26445,7 +26504,7 @@ window.SyrupLogic = (function(){
     inst.state = S;
     inst.where = function(i){ var p = tilePos(S.tiles[i]); return {x:p.x + G.T/2, y:p.y + G.T/2}; };
 
-    inst.nextMove = function(){
+    if(PATIENT) inst.more = more; inst.nextMove = function(){
       var fr = free(), seq = level.seq || [], i;
       for(i = 0; i < seq.length && S.tiles[seq[i]].gone; i++);
       var onTrack = seq.slice(0, i).every(function(j){ return S.tiles[j].gone; }) && S.tiles.filter(function(t){ return t.gone; }).length === i;
@@ -29026,6 +29085,7 @@ window.SyrupLogic = (function(){
     function rightTo(){ var w = routes[0].way, P0 = L.cars[0].path, m = 0; while(m < w.length && m < P0.length && w[m].k === P0[m].k && w[m].b === P0[m].b) m++; return m; }
     function lose1(){ if(S.honks < 2) S.fell = 0; S.honks++; }
     function roll(dt){
+      if(S.ease > 0){ S.ease -= dt; dt *= .4; }
       var O = lines[0], u = G.u, w = routes[0], ok = w.ok, end = ok ? O.len : Math.max(0, O.len - u*NOSE), v = u/TILE_T, all = !COINS || (S.near || []).length + S.gotN >= COINS.length; if(S.fell != null) S.fell += dt;
       if(S.from == null){ if(S.time > 7) S.from = S.time; else return; } if(S.time - S.from < 1.1) return; if(!S.off){ S.off = 1; C.sfx.go(); C.haptic([12, 40, 12]); }
       if(S.back != null){ S.s = Math.max(S.back, S.s - dt*v*2.6); if(S.s <= S.back){ S.back = null; S.stay = S.wrong; } return; }
@@ -29168,6 +29228,7 @@ window.SyrupLogic = (function(){
     inst.hud = function(){ return {main:S.ok.filter(Boolean).length + '/' + L.cars.length, sub:C.t('rdHome')}; };
     inst.progress = function(){ if(S.go >= 0) return 1; var all = 0, good = 0; L.way.forEach(function(k){ all++; if(R.same(L.P[k], S.rot[k], L.sol[k]) && !S.snow[k]) good++; }); return Math.min(.96, S.ok.filter(Boolean).length/L.cars.length*.7 + .3*good/all); };
     inst.count = function(){ return S.moves; }; inst.limRef = function(){ return ROLL ? 0 : COINS ? Math.round(L.need*1.35) + 3 : L.need; }; inst.limWide = [1.95, 1.45]; inst.busy = function(){ return S.over; };
+    inst.more = function(ask){ if(!ROLL || S.over) return false; if(!ask) S.ease = 20; return true; };
     inst.state = S; inst.__level = L; inst.__roll = function(){ return ROLL ? {t:TILE_T, honks:S.honks, s:S.s, line:lines[0] && lines[0].len, back:S.back} : null; }; inst.__street = STREET.id; inst.__home = home; inst.__cell = xy; inst.__w = function(){ return G.W; }; inst.__turn = turn; inst.__next = next; inst.focus = function(){ return null; }; inst.nextMove = function(){ var k = next(); return k == null ? null : [{k:k}]; }; inst.where = function(m){ return xy((m[0] || m).k); };
     inst.spot = function(id){ var u = G.u, f = function(t){ return function(k){ var p = xy(k); return {x:p.x, y:p.y, r:u*.52}; }; }(), all = []; L.P.forEach(function(p, k){ if(id === 'rd_works' ? p.t === 'w' : id === 'rd_bolt' ? p.bolt : id === 'rd_bridge' ? p.t === 'x' : id === 'rd_tie' ? p.tie != null : id === 'rd_one' ? p.one != null : id === 'rd_snow' ? S.snow[k] : id === 'rd_tunnel' ? p.t === 't' : id === 'rd_stop' ? stops[k] : id === 'rd_coins' ? COINS && COINS.indexOf(k) >= 0 : false) all.push(k); });
       if(id === 'rd_first' || id === 'rd_roll' || id === 'rd_two' || id === 'rd_three' || id === 'about'){ var a = []; L.cars.forEach(function(q){ var p = xy(q.k), g = goal(q); a.push({x:p.x - DX[q.d]*u*.86, y:p.y - DY[q.d]*u*.86, r:u*.40}, {x:g.x, y:g.y, r:u*.42}); }); if(id === 'rd_first'){ var k = next(); if(k != null) a.push(f(k)); } return a; } return all.length ? all.map(f) : null; };
@@ -30032,14 +30093,14 @@ window.TALES = {
     ['I looked in every drawer. No map, but I found my old whistle!', 'J’ai fouillé tous mes tiroirs. Pas de carte, mais j’ai retrouvé mon vieux sifflet!'],
     ['Rose wrote to me! The map is behind the picture in her kitchen.', 'Rose m’a écrit! La carte est derrière le tableau, dans sa cuisine.'],
     ['Here is the map. Half of it is covered in jam. Rose was seven.', 'Voici la carte. La moitié est couverte de confiture. Rose avait sept ans.'],
-    ['Under the jam there is a cross! No, wait. That is a raspberry seed.', 'Sous la confiture, il y a une croix! Non, attends. C’est un pépin de framboise.'],
-    ['Forty strokes from the pier, says the map. Count with me, I always lose my place.', 'Quarante coups de rame depuis le quai, dit la carte. Compte avec moi, je me perds toujours.'],
-    ['Forty strokes, and nothing but fish. They laughed at me, I am sure of it.', 'Quarante coups de rame, et rien que des poissons. Ils riaient de moi, j’en suis sûr.'],
-    ['Of course! I had small arms then. Forty small strokes, not forty big ones!', 'Mais oui! J’avais de petits bras. Quarante petits coups, pas quarante grands!'],
-    ['I felt something heavy down there today. My heart went ding.', 'J’ai senti quelque chose de lourd au fond, aujourd’hui. Mon cœur a fait ding.'],
-    ['I need a strong rope. Marc has one on his plow, and he says yes!', 'Il me faut une corde solide. Marc en a une sur sa déneigeuse, et il dit oui!'],
-    ['We pulled, Marc and I. The rope was strong. My trousers were not.', 'On a tiré, Marc et moi. La corde a tenu. Mon pantalon, non.'],
-    ['New trousers, new try. You keep watch, I pull.', 'Nouveau pantalon, nouvel essai. Toi, tu surveilles. Moi, je tire.'],
+    ['Yes, the boy in the photo is me. I was twelve. Hold on, there are bumps.', 'Oui, le garçon sur la photo, c’est moi. J’avais douze ans. Tiens-toi bien, ça secoue.'],
+    ['I carry you because I want to. Whatever they tell you, that part is true.', 'Je te porte parce que je le veux. Quoi qu’on te dise, ça, c’est vrai.'],
+    ['Rose says I was reading her map upside down. Fifty years, upside down!', 'Rose dit que je lisais sa carte à l’envers. Cinquante ans, à l’envers!'],
+    ['So it lies on the other side, near the big bridge. Hold on tight!', 'C’est donc de l’autre côté, près du grand pont. Tiens-toi bien!'],
+    ['Some things are better at the bottom of a river, little one.', 'Certaines choses sont mieux au fond d’un fleuve, mon petit.'],
+    ['I made a bargain when I was twelve. I have been paying for it ever since.', 'J’ai fait un marché quand j’avais douze ans. Je le paie encore.'],
+    ['Promise me something. If you hear a bell one day, come to the water.', 'Promets-moi une chose. Si un jour tu entends une cloche, viens au bord de l’eau.'],
+    ['One more street. Then another one. I wish this road were longer.', 'Encore une rue. Puis une autre. Je voudrais que cette route soit plus longue.'],
     ['It came up! It was an anchor. A very nice anchor, but still.', 'C’est remonté! C’était une ancre. Une très belle ancre, mais quand même.'],
     ['I put the anchor in front of my door. The birds like to sit on it.', 'J’ai mis l’ancre devant ma porte. Les oiseaux aiment s’y poser.'],
     ['Rose came to visit. She says I was reading the map upside down.', 'Rose est venue me voir. Elle dit que je lisais la carte à l’envers.'],
@@ -30057,7 +30118,7 @@ window.TALES = {
     ['Did you hear it? One ring for Rose, one for me, and one for you.', 'Tu l’as entendue? Un coup pour Rose, un pour moi, et un pour toi.'],
     ['Two short whistles mean all aboard. One long one means the soup is ready.', 'Deux petits coups de sifflet : tous à bord. Un long : la soupe est prête.'],
     ['Rose is moving back to the river. She brings the jam.', 'Rose revient vivre au bord du fleuve. Elle apporte la confiture.'],
-    ['I still row every day. Not to look for anything. Just to listen.', 'Je rame encore chaque jour. Je ne cherche plus rien. J’écoute, c’est tout.']],
+    ['You heard it, and you came to the water. You kept your promise, little one.', 'Tu l’as entendue, et tu es venu au bord de l’eau. Tu as tenu ta promesse, mon petit.']],
   bus:[
     ['Somebody left a red mitten on my bus. Only one. Is it yours? No?', 'Quelqu’un a oublié une mitaine rouge dans mon autobus. Une seule. C’est la tienne? Non?'],
     ['I hung the mitten on my mirror, so its owner can see it.', 'J’ai accroché la mitaine à mon rétroviseur, pour qu’on la voie bien.'],
@@ -30370,6 +30431,7 @@ window.TALES = {
       var k = 1 + Math.sin(t*4)*.07, dr = R1*.36*k, dx = x + R1*.70, dy = y - R1*.70; C.softShade(c, dx + .5, dy + dr*.8, dr*.8, dr*.3, .3); C.clayBall(c, dx, dy, dr, '#e2564b');
       c.save(); c.fillStyle = '#fffaf0'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '700 ' + Math.round(dr*1.5) + 'px "Fredoka", "Poppins Text", sans-serif'; c.fillText('!', dx, dy + dr*.06); c.restore();
     },
+    more:function(){ if(!on || on.mode !== 'roll' || on.t < 1) return false; on.t = Math.max(0, on.t - on.T*.35); on.bump = 1; if(C.snd) C.snd('thud_heavy', .6, 1.1); return true; },
     update:update, draw:draw};
   function again(){ on.used = 1; on.mode = 'roll'; on.m = 0; on.t = on.T*.30; on.game.status = 'play'; on.game.lose = null; on.bump = 1; if(C.snd) C.snd('thud_heavy', .7, 1.1); on.api.refresh(); }
   function sm(t){ t = t < 0 ? 0 : t > 1 ? 1 : t; return t*t*(3 - 2*t); }
@@ -30563,9 +30625,195 @@ window.TALES = {
   'use strict';
   var C = window.Core, TI = 'Ti\u2011Cône', root = null, raf = 0;
   var WHO = {ti:[TI, TI], clock:['Captain Émile', 'Capitaine Émile'], bakery:['Sami, the baker', 'Sami, boulanger'], bus:['The bus driver', 'La chauffeuse d’autobus'], dep:['Lucie, from the dépanneur', 'Lucie, du dépanneur'],
-    plateau:['Rosalie, the painter', 'Rosalie, peintre'], metro:['Yvette, stationmaster', 'Yvette, cheffe de gare'], rink:['Olivier, at the rink', 'Olivier, à la patinoire'], plow:['Marc, snowplow driver', 'Marc, déneigeur'], cross:['Théo, park ranger', 'Théo, gardien du parc']};
+    plateau:['Rosalie, the painter', 'Rosalie, peintre'], metro:['Yvette, stationmaster', 'Yvette, cheffe de gare'], rink:['Olivier, at the rink', 'Olivier, à la patinoire'], plow:['Marc, snowplow driver', 'Marc, déneigeur'], cross:['Théo, park ranger', 'Théo, gardien du parc'], market:['Pia, from the market', 'Pia, du marché'], con:['Cônrad', 'Cônrad'], flower:['The flower lady', 'La dame aux fleurs']};
+
+  var SHOW = {b194:{img:'tale_grey', k:1, fx:'fog'}, a263:{img:'tale_wall', k:0, fx:''}, b301:{img:'tale_cellar', k:1, fx:'lamp'}};
 
   var S = {
+
+    a171:[['flower', 'ch_flower', 'A flower for you, little one? You have such a familiar face.', 'Une fleur pour toi, mon petit? Ton visage me dit quelque chose.'],
+        ['ti', 'tc_talk', 'I have stood on one corner all my life. Everybody has seen me once!', 'J’ai passé toute ma vie au même coin de rue. Tout le monde m’a déjà vu!'],
+        ['flower', 'ch_flower', 'No. Not that. I forget so many things, you know.', 'Non. Ce n’est pas ça. J’oublie tellement de choses, tu sais.']],
+    a347:[['flower', 'ch_flower', 'My hands want to make something. Every morning. They never tell me what.', 'Mes mains veulent fabriquer quelque chose. Tous les matins. Elles ne me disent jamais quoi.']],
+    a932:[['flower', 'ch_flower', 'So many people are afraid of the Grey. I have lived with it for so long that it feels like weather.', 'Tant de gens ont peur du Gris. Je vis avec lui depuis si longtemps que, pour moi, c’est comme la météo.']],
+
+    b501:[['ti', 'tc_rest_o', 'It is the same corner. The same lamp. It looked bigger when I knew nothing else.', 'C’est le même coin de rue. Le même lampadaire. Il me semblait plus grand, quand je ne connaissais rien d’autre.']],
+    a503:[['plow', 'nb_plaid', 'Seven friends, we said. I count six. And nobody is talking.', 'Sept amis, on avait dit. J’en compte six. Et personne ne parle.']],
+    a512:[['dep', 'nb_owner', 'I was right about him. I wish I had been wrong.', 'J’avais raison à son sujet. J’aurais aimé me tromper.']],
+    a524:[['bakery', 'ch_bakery_w', 'Everybody asks me how I did not see it. I saw an old man who liked my bread.', 'Tout le monde me demande comment j’ai pu ne rien voir. J’ai vu un vieil homme qui aimait mon pain.']],
+    a537:[['ti', 'tc_talk', 'A ladybug! Are you lost too? You can sit on my head. It is a quiet corner.', 'Une coccinelle! Tu es perdue, toi aussi? Tu peux t’asseoir sur ma tête. C’est un coin tranquille.', 'av_ladybug']],
+    a549:[['ti', 'tc_think', 'She is waiting for me to walk. Nobody ever waited for that.', 'Elle attend que je marche. Personne n’a jamais attendu ça.', 'av_ladybug'],
+        ['ti', 'tc_sad', 'I tried. I fell. She is still waiting.', 'J’ai essayé. Je suis tombé. Elle attend toujours.', 'av_ladybug']],
+    a562:[['ti', 'tc_star', 'One hop. I did one hop! Did you see that? Did ANYBODY see that?', 'Un saut. J’ai fait un saut! Tu as vu? Est-ce que QUELQU’UN a vu?'],
+        ['dep', 'nb_owner', 'We all saw it, little one. From behind our curtains. We were too ashamed to come out.', 'On a tous vu, mon petit. Derrière nos rideaux. On avait trop honte pour sortir.']],
+    a574:[['market', 'ch_market_h', 'A cone learns to hop, and we cannot even say good morning? Enough! Soup at my house. All of you!', 'Un cône apprend à sauter, et nous, on ne se dit même plus bonjour? Ça suffit! De la soupe chez moi. Tout le monde!']],
+    a588:[['plateau', 'ch_plateau_w', 'I painted his face out of my big wall. Then I sat down and cried.', 'J’ai effacé son visage de mon grand mur. Puis je me suis assise et j’ai pleuré.'],
+        ['plateau', 'ch_plateau', 'Then I painted him in again. A little smaller.', 'Puis je l’ai repeint. Un peu plus petit.']],
+    a601:[['cross', 'ch_cross', 'The owl in my tree keeps saying the same thing. Two cones. One above. One below.', 'Le hibou, dans mon arbre, répète toujours la même chose. Deux cônes. Un en haut. Un en bas.', 'av_owl']],
+    a613:[['ti', 'tc_think', 'Below... Yvette, what is behind the door without a number?', 'En bas... Yvette, qu’est-ce qu’il y a derrière la porte sans numéro?'],
+        ['metro', 'ch_windsor_w', 'Nothing. Pipes. Mops.', 'Rien. Des tuyaux. Des vadrouilles.'],
+        ['ti', 'tc_wink', 'You are a very bad liar. I like that about you.', 'Tu mens très mal. C’est ce que j’aime chez toi.']],
+    b624:[['metro', 'ch_windsor_w', 'I promised him that I would never open it. But nobody should be alone that long.', 'Je lui ai promis de ne jamais l’ouvrir. Mais personne ne devrait rester seul si longtemps.']],
+    a624:[['con', 'cn_talk', 'Hello, brother. You took your time.', 'Bonjour, mon frère. Tu as pris ton temps.']],
+    b626:[['ti', 'tc_amazed', 'You have my face!', 'Tu as mon visage!'],
+        ['con', 'cn_laugh', 'No, no. You have mine. I am older. By four minutes.', 'Non, non. Tu as le mien. Je suis l’aîné. De quatre minutes.']],
+    a638:[['con', 'cn_sad', 'They told me that you never looked for me.', 'On m’a dit que tu ne m’avais jamais cherché.'],
+        ['ti', 'tc_sad', 'They told me that you were gone.', 'On m’a dit que tu n’étais plus là.']],
+    a649:[['con', 'cn_rest', 'Take my hand. Do you see it? We glow. Half and half.', 'Prends ma main. Tu vois? On brille. Moitié, moitié.']],
+    a661:[['metro', 'ch_windsor', 'When I found him, he was as small as a cup. I brought him up between two trains.', 'Quand je l’ai trouvé, il était petit comme une tasse. Je l’ai élevé entre deux métros.']],
+    a673:[['con', 'cn_talk', 'Tell me about the Lights. Down here I only ever saw the dark.', 'Parle-moi des Lumières. Ici, je n’ai jamais vu que le noir.'],
+        ['ti', 'tc_cheer_m', 'Come! I will show you where they sleep!', 'Viens! Je vais te montrer où elles dorment!']],
+    a688:[['dep', 'nb_owner', 'He never asks how you are. He only asks where, and how many.', 'Il ne te demande jamais comment tu vas. Il demande seulement où, et combien.'],
+        ['ti', 'tc_shrug', 'He has been alone for so long. He forgot how to ask.', 'Il a été seul si longtemps. Il a oublié comment demander.']],
+    a702:[['con', 'cn_sad', 'In the Storm, the boy could carry only one of us. He carried you up. And he closed the door.', 'Pendant la Tempête, le garçon ne pouvait porter que l’un de nous. Il t’a porté en haut. Et il a fermé la porte.']],
+    a714:[['ti', 'tc_sad', 'I would have come back down for you. I swear it.', 'Je serais redescendu te chercher. Je te le jure.'],
+        ['con', 'cn_rest', 'I know. That is the worst part.', 'Je sais. C’est ça, le pire.']],
+    a726:[['con', 'cn_rest', 'Good night, brother. Whatever happens, this was the best week of my life.', 'Bonne nuit, mon frère. Quoi qu’il arrive, c’était la plus belle semaine de ma vie.']],
+    a738:[['market', 'ch_market_w', 'Three Lights are gone! And his bed is empty!', 'Trois Lumières ont disparu! Et son lit est vide!'],
+        ['ti', 'tc_rest_o', 'He only went for a walk. He... he only went for a walk.', 'Il est juste allé se promener. Il... il est juste allé se promener.']],
+    b752:[['bus', 'busside', 'You again! Yesterday you told me that you hate my bus!', 'Encore toi! Hier, tu m’as dit que tu détestais mon autobus!'],
+        ['ti', 'tc_panic', 'I never said that! I love your bus!', 'Je n’ai jamais dit ça! J’adore ton autobus!']],
+    a763:[['bakery', 'ch_bakery_w', 'You ordered ninety bagels, and you told me to send the bill to the Captain.', 'Tu as commandé quatre-vingt-dix bagels, et tu m’as dit d’envoyer la facture au Capitaine.'],
+        ['ti', 'tc_amazed', 'I was asleep!', 'Mais je dormais!']],
+    a777:[['plateau', 'ch_plateau_w', 'All my orange paint is gone. Even the tube with one drop in it.', 'Toute ma peinture orange a disparu. Même le tube avec une seule goutte.']],
+    a788:[['cross', 'ch_cross_h', 'You skated, you sang, you danced with a goose! The whole park is in love with you!', 'Tu as patiné, chanté, dansé avec une oie! Tout le parc est amoureux de toi!'],
+        ['ti', 'tc_think', 'I cannot skate.', 'Je ne sais pas patiner.']],
+    a801:[['ti', 'tc_panic', 'A cellar. A lock. And outside I hear my own voice, making everybody laugh.', 'Une cave. Un cadenas. Et dehors, j’entends ma propre voix qui fait rire tout le monde.']],
+    a813:[['dep', 'nb_owner', 'Biscuit hissed at Ti-Cône today. He has never hissed at anybody. He did not even know how.', 'Biscuit a craché sur Ti-Cône aujourd’hui. Il n’avait jamais fait ça. Il ne savait même pas comment.', 'av_cat']],
+    a826:[['ti', 'tc_cheer_m', 'You bit through the whole door? You are not difficult. You are wonderful!', 'Tu as grugé toute la porte? Tu n’es pas difficile. Tu es formidable!', 'av_porcupine']],
+    a839:[['plateau', 'ch_plateau_h', 'My dress is white. That will last about one more hour. I am still me.', 'Ma robe est blanche. Pour encore une heure, à peu près. Je reste moi-même.']],
+    b851:[['ti', 'tc_thumb', 'A wedding! I love weddings! And I will give the speech!', 'Un mariage! J’adore les mariages! Et c’est moi qui fais le discours!'],
+        ['dep', 'nb_owner', 'Since when do you love speeches?', 'Depuis quand aimes-tu les discours?']],
+    a861:[['bakery', 'ch_bakery', 'If anybody has something to say, let him say it now.', 'Si quelqu’un a quelque chose à dire, qu’il parle maintenant.'],
+        ['ti', 'tc_panic', 'I do! Not about the wedding! The wedding is lovely! But that is NOT ME!', 'Moi! Pas à propos du mariage! Le mariage est très beau! Mais ça, CE N’EST PAS MOI!']],
+    a866:[['plateau', 'ch_plateau_w', 'Two of them. Two Ti-Cônes, and one cake.', 'Ils sont deux. Deux Ti-Cônes, et un seul gâteau.'],
+        ['dep', 'nb_owner', 'Biscuit. Go and find ours.', 'Biscuit. Va chercher le nôtre.', 'av_cat'],
+        ['ti', 'tc_laugh', 'He is sitting on my foot!', 'Il est assis sur mon pied!', 'av_cat']],
+    a874:[['ti', 'tc_sad', 'It is raining, brother. The orange is running down your face.', 'Il pleut, mon frère. L’orange te coule sur le visage.'],
+        ['con', 'cn_sad', 'Do not look at me.', 'Ne me regarde pas.']],
+    b877:[['market', 'ch_market_w', 'The Grey is on the stairs. I cannot find the word for... the round one. The red one. Tomato. Tomato!', 'Le Gris est dans l’escalier. Je ne trouve plus le mot pour... la ronde. La rouge. Tomate. Tomate!']],
+    a889:[['plow', 'nb_plaid', 'One street is left. We park the plows across both ends. Nobody sleeps tonight.', 'Il reste une rue. On met les déneigeuses en travers des deux bouts. Personne ne dort, cette nuit.']],
+    a902:[['con', 'cn_sad', 'I have three Lights in my hands, and I am cold. Why am I still cold?', 'J’ai trois Lumières dans les mains, et j’ai froid. Pourquoi j’ai encore froid?']],
+    a914:[['rink', 'nb_rink', 'Somebody is diving under the ice. An old man. He comes up blue, and he goes down again.', 'Quelqu’un plonge sous la glace. Un vieil homme. Il remonte tout bleu, et il redescend.']],
+    a927:[['ti', 'tc_rest_o', 'Captain, if you can hear me: I am still angry. Please do not drown.', 'Capitaine, si tu m’entends : je suis encore fâché. S’il te plaît, ne te noie pas.']],
+    a939:[['metro', 'ch_windsor_w', 'I read our names aloud every hour, so that we keep them. I read his, too.', 'Je lis nos noms à voix haute chaque heure, pour qu’on les garde. Je lis le sien aussi.']],
+    a951:[['plateau', 'ch_plateau_w', 'Say it again. What is my name?', 'Dis-le encore. Comment je m’appelle?'],
+        ['bakery', 'ch_bakery', 'Rosalie. Rosalie. I can say it all night.', 'Rosalie. Rosalie. Je peux le dire toute la nuit.']],
+    a963:[['plow', 'nb_plaid', 'The lamps are going out. One. Two. Three.', 'Les lampadaires s’éteignent. Un. Deux. Trois.'],
+        ['ti', 'tc_hard', 'Then we stand closer together.', 'Alors on se serre.']],
+    a976:[['ti', 'tc_amazed', 'Shh. Listen. Out on the river!', 'Chut. Écoutez. Là-bas, sur le fleuve!'],
+        ['ti', 'tc_star', 'That is a bell.', 'C’est une cloche.']],
+    a988:[['clock', 'ch_clock_w', 'I did not come to be forgiven, little one. I came because you were in the dark.', 'Je ne suis pas venu pour être pardonné, mon petit. Je suis venu parce que tu étais dans le noir.'],
+        ['ti', 'tc_rest', 'You are blue, and you are shaking. Come inside, you silly old man.', 'Tu es tout bleu, et tu trembles. Entre, vieux fou.']],
+    a994:[['ti', 'tc_talk', 'Brother! Everybody is holding out a hand. Stay. Please.', 'Mon frère! Tout le monde te tend la main. Reste. S’il te plaît.'],
+        ['con', 'cn_sad', 'You do not know how heavy that is. Not like this. Not as the one who broke everything.', 'Tu ne sais pas comme c’est lourd. Pas comme ça. Pas comme celui qui a tout brisé.']],
+    a999:[['ti', 'tc_think', 'The flower lady is humming in the empty square. I know that song.', 'La dame aux fleurs fredonne sur la place vide. Je connais cette chanson.', 'ch_flower'],
+        ['ti', 'tc_amazed', 'Captain! It is the song from the rain!', 'Capitaine! C’est la chanson de la pluie!'],
+        ['clock', 'ch_clock_w', 'Then she is alive. Little one... that is your mother.', 'Alors elle est vivante. Mon petit... c’est ta mère.']],
+
+    a13:[['ti', 'tc_think', 'Captain, every orange sign has the same little mark. A circle, and it is broken.', 'Capitaine, chaque panneau orange porte la même petite marque. Un cercle, et il est brisé.'],
+        ['clock', 'ch_clock_w', 'A scratch, nothing more. Come, come, the road is waiting.', 'Une égratignure, rien de plus. Allez, allez, la route nous attend.']],
+    a24:[['dep', 'nb_owner', 'Look what was in my rubbish bin. Half of a family photo.', 'Regarde ce qu’il y avait dans ma poubelle. La moitié d’une photo de famille.'],
+        ['dep', 'nb_owner', 'It did not fall apart by itself. Somebody tore it.', 'Elle ne s’est pas défaite toute seule. Quelqu’un l’a déchirée.'],
+        ['ti', 'tc_rest_o', 'Who would tear a family?', 'Qui déchirerait une famille?']],
+    a37:[['dep', 'nb_owner', 'Tell me, little one. Who put you on that corner?', 'Dis-moi, mon petit. Qui t’a posé sur ce coin de rue?'],
+        ['ti', 'tc_rest_o', 'I do not know. I remember rain. And a song.', 'Je ne sais pas. Je me souviens de la pluie. Et d’une chanson.'],
+        ['clock', 'ch_clock_w', 'It is late! Everybody to bed!', 'Il est tard! Tout le monde au lit!']],
+    a49:[['ti', 'tc_amazed', 'Captain, there is light under the Clock Tower! But the tower is closed.', 'Capitaine, il y a de la lumière sous la tour de l’Horloge! Pourtant, la tour est fermée.'],
+        ['clock', 'ch_clock_w', 'You dreamed it. Cones dream a lot.', 'Tu as rêvé. Les cônes rêvent beaucoup.']],
+    a63:[['metro', 'ch_windsor_w', 'Three nights in a row, somebody walked through my station after closing.', 'Trois nuits de suite, quelqu’un a traversé ma station après la fermeture.'],
+        ['metro', 'ch_windsor_w', 'He carried a lantern. And he wore a sailor’s cap.', 'Il portait une lanterne. Et une casquette de marin.']],
+    a74:[['ti', 'tc_amazed', 'A little door under the tower! And the broken circle is on it!', 'Une petite porte sous la tour! Avec le cercle brisé dessus!'],
+        ['clock', 'ch_clock_w', 'It is locked. And the key was lost long ago.', 'Elle est verrouillée. Et la clé est perdue depuis longtemps.'],
+        ['ti', 'tc_think', 'Then what is shining in your pocket?', 'Alors, qu’est-ce qui brille dans ta poche?']],
+    a88:[['plateau', 'ch_plateau', 'My grandmother drew that same circle. In her book, it was whole.', 'Ma grand-mère dessinait ce même cercle. Dans son cahier, il était entier.'],
+        ['plateau', 'ch_plateau_w', 'She wrote: seven Lights keep the city awake. I thought it was a fairy tale.', 'Elle a écrit : sept Lumières gardent la ville éveillée. Je croyais que c’était un conte.']],
+    a99:[['market', 'ch_market_w', 'Seven Lights? I have not heard those words for fifty years.', 'Sept Lumières? Je n’avais pas entendu ces mots depuis cinquante ans.'],
+        ['market', 'ch_market_w', 'Ask the Captain about the Great Storm. No. Do not ask him. Not yet.', 'Demande au Capitaine, pour la Grande Tempête. Non. Ne lui demande pas. Pas encore.']],
+    a112:[['dep', 'nb_owner', 'My cat Biscuit brought me a present this morning. It is a key.', 'Mon chat Biscuit m’a apporté un cadeau ce matin. C’est une clé.'],
+        ['ti', 'tc_amazed', 'That is the key from the Captain’s pocket!', 'C’est la clé de la poche du Capitaine!']],
+    b124:[['ti', 'tc_talk', 'Tonight, while the Captain sleeps, we open the door. Will you come with me?', 'Cette nuit, pendant que le Capitaine dort, on ouvre la porte. Tu viens avec moi?'],
+        ['dep', 'nb_owner', 'If anybody asks, we are only taking a walk. With a key. At midnight.', 'Si on nous demande, on fait juste une promenade. Avec une clé. À minuit.']],
+    a124:[['ti', 'tc_star', 'It was cold and grey. I only touched it, and it woke up!', 'Elle était froide et grise. Je l’ai juste touchée, et elle s’est réveillée!'],
+        ['dep', 'nb_owner', 'Old Lights do not wake up for a cone. Who are you?', 'Les vieilles Lumières ne se réveillent pas pour un cône. Qui es-tu?'],
+        ['clock', 'ch_clock_w', 'Nobody! He is nobody. Just a cone.', 'Personne! Il n’est personne. Juste un cône.'],
+        ['ti', 'tc_sad', 'Captain... How long have you been standing there?', 'Capitaine... Depuis combien de temps es-tu là?']],
+    b126:[['ti', 'tc_sad', 'Nobody, he said. Just a cone.', 'Personne, il a dit. Juste un cône.'],
+        ['bakery', 'ch_bakery_h', 'Then nobody woke the first Light of Montréal! Eat something, nobody. We have six more to find.', 'Alors personne a réveillé la première Lumière de Montréal! Mange un peu, personne. Il nous en reste six à trouver.']],
+    a138:[['clock', 'ch_clock_w', 'I was frightened. I should have told you about the Lights. Let me help you.', 'J’ai eu peur. J’aurais dû te parler des Lumières. Laisse-moi t’aider.'],
+        ['dep', 'nb_owner', 'We will all help. Seven Lights, seven friends.', 'On va tous aider. Sept Lumières, sept amis.'],
+        ['bakery', 'ch_bakery_h', 'I swear it on my best bagel!', 'Je le jure sur mon meilleur bagel!']],
+    a149:[['plow', 'nb_plaid', 'I cleared a street last night. This morning, I could not say its name.', 'J’ai déneigé une rue cette nuit. Ce matin, je ne savais plus son nom.'],
+        ['plow', 'nb_plaid', 'I have driven there for forty years. Forty years!', 'J’y passe depuis quarante ans. Quarante ans!']],
+    a162:[['cross', 'ch_cross_w', 'There is a grey fog above the city. It does not smell of rain. It smells of nothing.', 'Il y a un brouillard gris au-dessus de la ville. Il ne sent pas la pluie. Il ne sent rien.'],
+        ['cross', 'ch_cross_w', 'Even the birds fly around it.', 'Même les oiseaux font un détour.']],
+    a192:[['metro', 'ch_windsor_h', 'Théo! I kept the window seat for you, little brother!', 'Théo! Je t’ai gardé la place à la fenêtre, petit frère!'],
+        ['cross', 'ch_cross', 'I am sorry. Have we met?', 'Je suis désolé. On se connaît?'],
+        ['metro', 'ch_windsor_w', 'Théo. It is me. It is Yvette.', 'Théo. C’est moi. C’est Yvette.']],
+    b194:[['ti', 'tc_panic', 'But he has known her all his life!', 'Mais il la connaît depuis toujours!'],
+        ['market', 'ch_market_w', 'That is what the Grey takes. First the names. Then the faces. Then the way home.', 'C’est ce que prend le Gris. D’abord les noms. Puis les visages. Puis le chemin de la maison.']],
+    a203:[['bakery', 'ch_bakery_w', 'He still whistles the same tune when he works. Something of him is still in there.', 'Il siffle encore le même air en travaillant. Il reste quelque chose de lui, là-dedans.'],
+        ['ti', 'tc_hard', 'Then a Light can bring him back. We must find the second one!', 'Alors une Lumière peut le ramener. Il faut trouver la deuxième!']],
+    a213:[['market', 'ch_market_h', 'Under my own stall! Fifty years I sold turnips on top of it!', 'Sous mon propre étal! Cinquante ans que je vends des navets par-dessus!'],
+        ['ti', 'tc_star', 'It is warm already. Quick, where is Théo?', 'Elle est déjà chaude. Vite, où est Théo?']],
+    a218:[['ti', 'tc_point', 'Théo, give me your hand. Do not be afraid.', 'Théo, donne-moi la main. N’aie pas peur.'],
+        ['cross', 'ch_cross_h', 'Yvette! Why are you crying? You kept the window seat for me.', 'Yvette! Pourquoi pleures-tu? Tu m’as gardé la place à la fenêtre.'],
+        ['metro', 'ch_windsor_h', 'You are late, little brother. You are only late.', 'Tu es en retard, petit frère. Juste en retard.']],
+    a229:[['plateau', 'ch_plateau_h', 'The baker put a heart of sesame on my bagel. Do you think it was an accident?', 'Le boulanger a fait un cœur de sésame sur mon bagel. Tu crois que c’était un accident?'],
+        ['ti', 'tc_wink', 'He has never had that accident with my bagels.', 'Avec mes bagels, cet accident-là n’est jamais arrivé.']],
+    a237:[['cross', 'ch_cross_w', 'When I was lost in the Grey, somebody was there. A small, pale cone.', 'Quand j’étais perdu dans le Gris, il y avait quelqu’un. Un petit cône pâle.'],
+        ['cross', 'ch_cross_w', 'He asked me only one thing: does he ever speak of me?', 'Il m’a demandé une seule chose : est-ce qu’il parle de moi, des fois?']],
+    b251:[['ti', 'tc_talk', 'What a party! I put the second Light in the window. Look at the wall, Captain.', 'Quelle fête! J’ai mis la deuxième Lumière à la fenêtre. Regarde le mur, Capitaine.'],
+        ['ti', 'tc_amazed', 'I am alone. So why do I have two shadows?', 'Je suis tout seul. Alors pourquoi j’ai deux ombres?'],
+        ['clock', 'ch_clock_w', 'Because you are tired. Good night, little one.', 'Parce que tu es fatigué. Bonne nuit, mon petit.']],
+    a263:[['plateau', 'ch_plateau_h', 'I washed the old wall by the stairs. There is a painting under the dirt!', 'J’ai lavé le vieux mur près des escaliers. Il y a une peinture sous la saleté!'],
+        ['plateau', 'ch_plateau', 'A woman with clay on her hands. And two little cones.', 'Une femme aux mains pleines d’argile. Et deux petits cônes.']],
+    a274:[['ti', 'tc_think', 'Two. Captain, there are two of them.', 'Deux. Capitaine, ils sont deux.'],
+        ['clock', 'ch_clock_w', 'Painters drink too much coffee.', 'Les peintres boivent trop de café.']],
+    a287:[['plateau', 'ch_plateau_w', 'Somebody painted over it in the night! All of it! Grey!', 'Quelqu’un a tout repeint pendant la nuit! Tout! En gris!'],
+        ['dep', 'nb_owner', 'The paint is still wet. So he is not far.', 'La peinture est encore fraîche. Il n’est donc pas loin.']],
+    a299:[['dep', 'nb_owner', 'Captain, you have grey paint on your sleeve.', 'Capitaine, vous avez de la peinture grise sur la manche.'],
+        ['clock', 'ch_clock_w', 'I, hm. I painted my boat.', 'Je, hum. J’ai repeint mon bateau.'],
+        ['dep', 'nb_owner', 'Your boat is blue.', 'Votre bateau est bleu.']],
+    b301:[['ti', 'tc_amazed', 'Voices! In the frozen cellar! Somebody is down there!', 'Des voix! Dans la cave gelée! Il y a quelqu’un en bas!'],
+        ['ti', 'tc_cheer_m', 'An owl, a turtle, a hare and a raccoon! They have been lost since the Great Storm.', 'Un hibou, une tortue, un lièvre et un raton laveur! Ils sont perdus depuis la Grande Tempête.', 'av_owl'],
+        ['ti', 'tc_think', 'The raccoon will not let go of something. It is the other half of the photo!', 'Le raton laveur ne veut pas lâcher quelque chose. C’est l’autre moitié de la photo!', 'av_raccoon']],
+    a312:[['ti', 'tc_talk', 'The two halves fit. A woman, two small cones, and a boy in a sailor’s cap.', 'Les deux moitiés vont ensemble. Une femme, deux petits cônes, et un garçon en casquette de marin.'],
+        ['ti', 'tc_sad', 'Captain. That boy is you.', 'Capitaine. Ce garçon, c’est toi.']],
+    b314:[['clock', 'ch_clock_w', 'Yes. I knew them. They are gone, little one. I did not want you to be sad.', 'Oui. Je les connaissais. Ils ne sont plus là, mon petit. Je ne voulais pas te faire de peine.'],
+        ['ti', 'tc_rest_o', 'Who was the other cone?', 'C’était qui, l’autre cône?'],
+        ['clock', 'ch_clock_w', 'Your brother.', 'Ton frère.']],
+    a326:[['bakery', 'ch_bakery_w', 'He has lied to us since the first day.', 'Il nous ment depuis le premier jour.'],
+        ['plow', 'nb_plaid', 'He also carried him through every snowstorm. Both things are true.', 'Il l’a aussi porté dans chaque tempête. Les deux choses sont vraies.']],
+    a338:[['market', 'ch_market_w', 'The second Light is gone! The box is empty!', 'La deuxième Lumière a disparu! La boîte est vide!'],
+        ['metro', 'ch_windsor_w', 'The lock is not broken. One of us opened the door.', 'La serrure n’est pas brisée. Quelqu’un parmi nous a ouvert la porte.']],
+    a351:[['cross', 'ch_cross_w', 'There are footprints on the roofs. Square ones, like the foot of a cone.', 'Il y a des traces sur les toits. Carrées, comme le pied d’un cône.'],
+        ['ti', 'tc_think', 'But I cannot walk. So they are not mine.', 'Mais je ne sais pas marcher. Alors ce ne sont pas les miennes.']],
+    a363:[['ti', 'tc_amazed', 'There! On the roof, in the snow! He has my shape!', 'Là! Sur le toit, dans la neige! Il a ma forme!'],
+        ['ti', 'tc_rest_o', 'He looked at me. He was not angry. He was sad.', 'Il m’a regardé. Il n’était pas fâché. Il était triste.']],
+    a376:[['clock', 'ch_clock_w', 'Stop looking for him. Please. Some doors must stay closed.', 'Arrête de le chercher. S’il te plaît. Certaines portes doivent rester fermées.'],
+        ['ti', 'tc_sad', 'He is alone out there. I know how that feels.', 'Il est tout seul, dehors. Je sais ce que ça fait.']],
+    a388:[['plow', 'nb_plaid', 'The winter does not end, and the Grey has taken eleven streets.', 'L’hiver ne finit plus, et le Gris a pris onze rues.'],
+        ['plow', 'nb_plaid', 'I write their names on my hand, so that somebody knows them.', 'J’écris leurs noms sur ma main, pour que quelqu’un s’en souvienne.']],
+    a401:[['dep', 'nb_owner', 'Every closing order has a number. I kept them all. Only number one is missing.', 'Chaque avis de fermeture a un numéro. Je les ai tous gardés. Il manque seulement le numéro un.']],
+    a413:[['market', 'ch_market_w', 'In the Great Storm the river took a bell, and a tin box tied to it.', 'Pendant la Grande Tempête, le fleuve a pris une cloche, et une boîte de métal attachée avec.'],
+        ['market', 'ch_market_w', 'Everybody looked for the bell. Nobody ever asked about the box.', 'Tout le monde a cherché la cloche. Personne n’a jamais parlé de la boîte.']],
+    a426:[['bakery', 'ch_bakery_h', 'Rosalie, will you marry me? I had a speech, but it is burning. The bagels are burning!', 'Rosalie, veux-tu m’épouser? J’avais un discours, mais ça brûle. Les bagels brûlent!'],
+        ['plateau', 'ch_plateau_h', 'Yes! And turn off the oven!', 'Oui! Et éteins le four!']],
+    a438:[['rink', 'nb_rink', 'The ice is singing tonight. Something heavy moved under it.', 'La glace chante, ce soir. Quelque chose de lourd a bougé en dessous.']],
+    a451:[['plow', 'nb_plaid', 'I have the rope. One, two, three!', 'Je tiens la corde. Un, deux, trois!'],
+        ['ti', 'tc_amazed', 'It is not the bell. It is the box. And the broken circle is on the lid!', 'Ce n’est pas la cloche. C’est la boîte. Et le cercle brisé est sur le couvercle!']],
+    a463:[['metro', 'ch_windsor_w', 'The paper inside is dry. After fifty years!', 'Le papier à l’intérieur est sec. Après cinquante ans!'],
+        ['metro', 'ch_windsor_w', 'Closing order number one. “This street is closed, for ever.”', 'Avis de fermeture numéro un. « Cette rue est fermée, pour toujours. »']],
+    a474:[['dep', 'nb_owner', 'There is a name at the bottom. Read it, Yvette.', 'Il y a un nom en bas. Lis-le, Yvette.'],
+        ['metro', 'ch_windsor_w', 'I do not want to.', 'Je ne veux pas.'],
+        ['dep', 'nb_owner', 'Read it.', 'Lis-le.']],
+    a487:[['metro', 'ch_windsor_w', 'It is the handwriting of a child. It says... Émile.', 'C’est une écriture d’enfant. C’est écrit... Émile.'],
+        ['ti', 'tc_sad', 'Say it is not true, Captain.', 'Dis que ce n’est pas vrai, Capitaine.'],
+        ['clock', 'ch_clock_w', 'It is true.', 'C’est vrai.']],
+    b499:[['clock', 'ch_clock_w', 'Come. One last ride.', 'Viens. Une dernière promenade.'],
+        ['ti', 'tc_rest_o', 'Where are we going?', 'Où est-ce qu’on va?'],
+        ['clock', 'ch_clock_w', 'Home.', 'Chez toi.']],
     b2:[['clock', 'ch_clock_h', 'Up you go, into my handcart! First stop, the bakery. Nobody visits a city on an empty stomach.', 'Allez, hop, dans ma charrette! Premier arrêt, la boulangerie. On ne visite pas une ville le ventre vide.'],
         ['bakery', 'ch_bakery_h', 'So you are the cone who wants to see everything! Here the ovens burn wood, day and night. Shall we make a bagel?', 'C’est donc toi, le cône qui veut tout voir! Ici, les fours brûlent du bois, jour et nuit. On fait un bagel?']],
     b3:[['ti', 'tc_amazed', 'So this is the next street! I have been wondering about it all my life.', 'C’est donc ça, la rue d’à côté! Je me demandais depuis toujours à quoi elle ressemblait.'],
@@ -30607,17 +30855,17 @@ window.TALES = {
   function has(id){ return !!C.uiImg(id) && !!C.uiImg(id).naturalWidth; }
   function off(){ return !!navigator.webdriver && !window.__beats; }
   function pending(id){ return !!S[id] && !off() && !root && !(C.save.seenTwist || {})['bt_' + id]; }
-  function warm(id){ (S[id] || []).forEach(function(l){ C.uiImg(l[1]); if(l[4]) C.uiImg(l[4].replace('@', '')); }); }
+  function warm(id){ (S[id] || []).forEach(function(l){ C.uiImg(l[1]); if(l[4]) C.uiImg(l[4].replace('@', '')); }); if(SHOW[id]) C.uiImg(SHOW[id].img); }
   function say(l){ var fr = lang() === 'fr', w = window.Rescue && C.seasonId && C.seasonId() === 'winter', th = w ? ['A giant snowball', 'Une boule de neige géante'] : ['A giant bagel, rolling loose', 'Un bagel géant qui déboule']; return l[fr ? 3 : 2].replace('{Thing}', th[fr ? 1 : 0]).replace(/ ([:»!?])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); }
   function play(id, cb){
     var L = S[id], k = -1, busy = false, t0 = performance.now(), still = !!C.save.calm || !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     (C.save.seenTwist = C.save.seenTwist || {})['bt_' + id] = 1; C.persist();
     root = document.createElement('div'); root.id = 'beat'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.tabIndex = -1;
-    root.innerHTML = '<div class="bt-box"><canvas class="bt-who" aria-hidden="true"></canvas><img class="bt-it" alt="" hidden><div class="bt-pl"><b></b><p aria-live="polite"></p><i class="bt-go" aria-hidden="true"></i></div></div>';
+    root.innerHTML = '<div class="bt-show" aria-hidden="true"><i></i><u></u></div><div class="bt-box"><canvas class="bt-who" aria-hidden="true"></canvas><img class="bt-it" alt="" hidden><div class="bt-pl"><b></b><p aria-live="polite"></p><i class="bt-go" aria-hidden="true"></i></div></div>';
     document.body.appendChild(root); var me = root, cv = me.querySelector('canvas'), c = cv.getContext('2d'), b = me.querySelector('b'), p = me.querySelector('p'), it = me.querySelector('.bt-it'), at0 = 0, cur = null;
     function next(){
       if(busy) return; k++; if(k >= L.length) return end(); var l = L[k]; busy = true; setTimeout(function(){ busy = false; }, 380); at0 = performance.now();
-      cur = has(l[1]) ? l[1] : l[0] === 'ti' ? 'tc_rest' : has('ch_' + l[0]) ? 'ch_' + l[0] : l[1]; b.textContent = WHO[l[0]][lang() === 'fr' ? 1 : 0]; p.textContent = say(l); me.className = 'bt-' + l[0] + (k ? ' go' : ''); void me.offsetWidth; me.classList.add('on');
+      cur = has(l[1]) ? l[1] : l[0] === 'ti' ? 'tc_rest' : has('ch_' + l[0]) ? 'ch_' + l[0] : l[1]; b.textContent = WHO[l[0]][lang() === 'fr' ? 1 : 0]; p.textContent = say(l); me.className = 'bt-' + l[0] + (k ? ' go' : ''); void me.offsetWidth; me.classList.add('on'); var sh = SHOW[id]; if(sh && k >= sh.k && has(sh.img)){ me.classList.add('show'); if(sh.fx) me.classList.add('fx-' + sh.fx); me.querySelector('.bt-show i').style.backgroundImage = 'url(assets/ui/' + sh.img + '.webp)'; }
       var pi = l[4] && l[4].replace('@', ''); it.className = 'bt-it' + (l[4] && l[4].charAt(0) === '@' ? ' fr' : ''); if(pi && has(pi)){ var sr = 'assets/ui/' + pi + '.webp'; if(it.getAttribute('src') !== sr) it.src = sr; it.hidden = false; } else it.hidden = true;
       if(C.snd) C.snd('ui_pop', .35, l[0] === 'ti' ? 1.25 : .85); if(C.haptic) C.haptic(6);
     }
@@ -30685,7 +30933,28 @@ window.TALES = {
 
   var TOWN = [['clock', 'plow', 'dep', 'bus', 'market'], ['plateau', 'bakery', 'dep', 'metro', 'bus'], ['cross', 'plateau', 'bus', 'cross', 'rink'], ['sea', 'clock', 'market', 'bus', 'sea'], ['market', 'dep', 'bakery', 'plateau', 'market'],
     ['sea', 'cross', 'metro', 'bus', 'sea'], ['bus', 'plateau', 'metro', 'dep', 'bus'], ['bakery', 'sea', 'cross', 'plow', 'sea'], ['plateau', 'bakery', 'metro', 'market', 'bakery'], ['rink', 'plow', 'clock', 'rink', 'plow']];
-  function of(seg){ return LINE[seg] || TOWN[Math.floor(seg/5) % 10][seg % 5]; }
+
+  var ALT = {
+    505:['bus', 'I do not know anything about Lights. I only know that you are standing in the rain. Get in.', 'Je ne connais rien aux Lumières. Je sais juste que tu es sous la pluie. Monte.'],
+    580:['plow', 'Nobody talks at my table any more. So I talk to Gisèle. And to you.', 'Plus personne ne parle à ma table. Alors je parle à Gisèle. Et à toi.'],
+    585:['dep', 'I saw your hop from my window. I told the whole street. Twice.', 'J’ai vu ton saut de ma fenêtre. Je l’ai raconté à toute la rue. Deux fois.'],
+    600:['market', 'His cart is still in front of the tower. Nobody dares to move it.', 'Sa charrette est toujours devant la tour. Personne n’ose y toucher.'],
+    630:['bus', 'I save his seat on the bus. I know, I know. It is only a habit.', 'Je garde sa place dans l’autobus. Je sais, je sais. C’est juste une habitude.'],
+    650:['metro', 'Some doors in my station have no number. Please do not ask me why.', 'Certaines portes de ma station n’ont pas de numéro. Ne me demande pas pourquoi.'],
+    685:['dep', 'Biscuit does not like your brother. Biscuit likes everybody. Think about that.', 'Biscuit n’aime pas ton frère. Biscuit aime tout le monde. Penses-y.'],
+    700:['metro', 'I brought him soup every night, for years. I should have told you.', 'Je lui ai apporté de la soupe chaque soir, pendant des années. J’aurais dû te le dire.'],
+    740:['plow', 'Three Lights gone. The Grey is as close as the end of my street.', 'Trois Lumières disparues. Le Gris est au bout de ma rue.'],
+    755:['market', 'You bought all my carrots this morning. No? Then who was it?', 'Tu as acheté toutes mes carottes ce matin. Non? Alors, c’était qui?'],
+    830:['dep', 'My shop has no orange paint left. Not one drop. Strange, no?', 'Il ne reste plus de peinture orange dans mon magasin. Pas une goutte. Bizarre, non?'],
+    835:['bus', 'You waved at me twice today, on two different streets. At the same time.', 'Tu m’as saluée deux fois aujourd’hui, dans deux rues différentes. En même temps.'],
+    850:['market', 'The wedding is soon. I made two hundred carrot cakes. I may have panicked.', 'Le mariage approche. J’ai fait deux cents gâteaux aux carottes. J’ai peut-être paniqué.'],
+    880:['plow', 'It is the last street with lights in the windows. We hold it. All of us.', 'C’est la dernière rue avec des fenêtres allumées. On la garde. Tous ensemble.'],
+    900:['metro', 'Listen. Far out on the river. No. I thought I heard something.', 'Écoute. Loin sur le fleuve. Non. J’ai cru entendre quelque chose.'],
+    935:['bus', 'Somebody is out on the water every night, diving. In this cold!', 'Quelqu’un est sur l’eau chaque nuit, à plonger. Par ce froid!'],
+    950:['dep', 'I baked his favourite cake. Do not tell anybody. He does not deserve it. Here.', 'J’ai fait son gâteau préféré. Ne le dis à personne. Il ne le mérite pas. Tiens.']
+  };
+  function of0(seg){ return LINE[seg] || TOWN[Math.floor(seg/5) % 10][seg % 5]; }
+  function of(seg){ var z = ALT[(seg + 1)*5]; return z ? z[0] : of0(seg); }
   function segOf(stop){ return Math.floor((Math.max(1, stop) - 1)/5); }
   function won(stop){ return (C.save.stars[stop] || 0) > 0; }
   function count(){ var n = 0, i; for(i = 5; i <= 1000; i += 5) if(won(i)) n++; return n; }
@@ -30708,10 +30977,10 @@ window.TALES = {
   function person(w){ return w === 'sea' ? 'clock' : w; }
   var STEP = null;
   function stepOf(seg){
-    if(!STEP){ STEP = []; var n = {}, s, p; for(s = LINE.length; s < 200; s++){ p = person(of(s)); STEP[s] = n[p] = (n[p] || 0) + 1; } }
+    if(!STEP){ STEP = []; var n = {}, s, p; for(s = LINE.length; s < 200; s++){ p = person(of0(s)); STEP[s] = n[p] = (n[p] || 0) + 1; } }
     return (STEP[seg] || 1) - 1; }
   function line(stop){
-    var q = SAY[stop], s = segOf(stop), w = of(s); if(q) return {who:q[0], t:T(q[1], q[2])};
+    var q = SAY[stop], s = segOf(stop), w = of(s); if(q) return {who:q[0], t:T(q[1], q[2])}; q = ALT[stop]; if(q) return {who:q[0], t:T(q[1], q[2])};
     var L = (window.TALES || {})[person(w)] || [['Thank you, Ti-Cône!', 'Merci, Ti-Cône!']], m = L[Math.min(stepOf(s), L.length - 1)];
     return {who:w, t:T(m[0], m[1])};
   }
@@ -30892,7 +31161,7 @@ window.TALES = {
     document.getElementById('bkOk').onclick = function(){ if(C.sfx.tap) C.sfx.tap(); if(C.snd) C.snd('case_close', .3); api.close(); };
   }
   function warm(){ var s = segOf(Math.min(C.save.reached || 1, 1000)); [of(s), of(s + 1)].forEach(function(w){ var r = WHO[w]; [RD[r.ride], RD[r.road || r.ride]].forEach(function(R){ C.uiImg(R.im); if(R.sit) C.uiImg(R.sit[0]); R.sp.forEach(function(q){ C.uiImg(q[2]); }); }); if(HAVE[r.kp]) C.uiImg(r.kp); C.uiImg(r.face); }); ['tc_wave1', 'tc_cheer_m', 'tc_laugh', 'bk_stamp', 'bk_slot', 'bk_seal'].forEach(C.uiImg); }
-  window.Ride = {beside:beside, init:function(a){ api = a; }, strip:strip, due:due, scene:scene, book:book, token:token, riding:riding, draw:draw, warm:warm, hello:hello, count:count, of:of, segOf:segOf, name:name, left:function(stop){ return 5 - ((stop - 1) % 5); }, line:line, WHO:WHO, SAY:SAY};
+  window.Ride = {beside:beside, init:function(a){ api = a; }, strip:strip, due:due, scene:scene, book:book, token:token, riding:riding, draw:draw, warm:warm, hello:hello, count:count, of:of, segOf:segOf, name:name, left:function(stop){ return 5 - ((stop - 1) % 5); }, line:line, WHO:WHO, SAY:SAY, ALT:ALT};
 })();
 </script>
 <script>
@@ -30991,7 +31260,7 @@ window.TALES = {
   function bonusRate(){ return Math.min(1.25, 1 + 0.05*(st().rank - 1)); }
 
 
-  var STAR_STEP = 12, GIFTS = [10, 15, 20, 25, 30, 40, 'chest'];
+  var STAR_STEP = 12, GIFTS = [10, 15, 20, 'time', 30, 40, 'chest'];
   function starChestsReady(totalStars){ return Math.max(0, Math.floor(totalStars/STAR_STEP) - st().chests); }
   function daily(){
     var s = st(), d = s.daily, t = today();
@@ -31055,6 +31324,12 @@ window.TALES = {
     var m = Math.max(0, Math.floor((end - new Date())/60000)), d = Math.floor(m/1440), h = Math.floor((m % 1440)/60);
     return d > 0 ? C.t('tDH').replace('{d}', d).replace('{h}', h) : C.t('tHM').replace('{h}', h).replace('{m}', m % 60);
   }
+
+  var HATS = {tuque:[.50,.17,1.028], beret:[.58,.10,0.631], chef:[.56,.115,0.831], explorer:[.70,.13,0.642], sailor:[.56,.13,0.631], flowers:[.50,.16,0.538], cowboy:[.80,.11,0.615], propeller:[.48,.15,0.888], pilot:[.56,.26,0.812], top:[.60,.09,0.846], tricorn:[.72,.13,0.469], crown:[.44,.10,0.685]}, HORD = Object.keys(HATS);
+  function myHats(){ return (C.save.hats || []).filter(function(h){ return HATS[h]; }); }
+  function winHat(){ var have = myHats(), h = HORD.filter(function(q){ return have.indexOf(q) < 0; })[0]; if(!h) return null; C.save.hats = have.concat([h]); C.save.hat = h; C.persist(); if(window.__hat) window.__hat(); return h; }
+  function hatRow(){ var have = myHats(); return '<div class="ht-t">' + C.t('hatsT') + ' <b>' + have.length + '/' + HORD.length + '</b></div><div class="ht-row">' + HORD.map(function(h){ var on = have.indexOf(h) >= 0; return '<button class="ht' + (on ? C.save.hat === h ? ' on' : '' : ' no') + '" data-h="' + h + '"' + (on ? '' : ' disabled') + ' aria-label="' + C.t('hatsT') + '"><img alt="" src="assets/ui/ht_' + h + '.webp"></button>'; }).join('') + '</div>'; }
+  function hatTaps(){ [].forEach.call(document.querySelectorAll('#overlay .ht:not(.no)'), function(b){ b.onclick = function(){ var h = b.getAttribute('data-h'); C.save.hat = C.save.hat === h ? '' : h; C.persist(); if(C.sfx.tap) C.sfx.tap(); C.haptic(8); if(window.__hat) window.__hat(); [].forEach.call(document.querySelectorAll('#overlay .ht'), function(q){ q.classList.toggle('on', q.getAttribute('data-h') === C.save.hat); }); }; }); }
   function weekChip(){
     var w = week(), F = fest();
     return {n:w.n, goal:nextTier(w).n, ready:weekReady(), got:w.got >= TIERS.length, left:weekLeft(), title:festName(F), img:evImg(F.tok)};
@@ -31072,19 +31347,21 @@ window.TALES = {
       '<p class="wk-say">' + say + '</p>' +
       '<div class="ev-track"><img class="tok" alt="" src="' + evImg(F.tok) + '"><span><i style="width:' + pct + '%"></i></span>' + marks + '</div>' +
       '<div class="wk-time"><i></i>' + weekLeft() + ' · <b>' + Math.min(w.n, last) + '/' + last + '</b></div>' +
+      hatRow() +
       '<div class="stack"><button class="btn cont" id="wkGo">' + (ready ? C.t('collect') : C.t('continueBtn')) + '</button></div></div>';
     UI.open(html);
     var card = document.querySelector('#overlay .card');
     if(card) card.classList.add('rwcard');
+    hatTaps();
     document.getElementById('wkGo').onclick = function(){
       C.sfx.tap();
       if(!weekReady()){ if(after) after(); else { UI.close(); UI.refresh(); } return; }
-      var r2 = reached(w), coins = 0, best = TIERS[r2 - 1];
-      for(var i = w.got; i < r2; i++) coins += TIERS[i].coins;
+      var r2 = reached(w), coins = 0, best = TIERS[r2 - 1], won = []; for(var hq = Math.max(1, w.got); hq < r2; hq++){ var hw = winHat(); if(hw) won.push(hw); }
+      for(var i = w.got; i < r2; i++){ coins += TIERS[i].coins; if(i === 1) Bag.add('start', 1); }
       w.got = r2;
       var s = st(); s.medals = s.medals || {}; s.medals[F.id] = Math.max(s.medals[F.id] || 0, r2);
       UI.addCoins(coins, true); C.persist(); C.sfx.clear(); C.haptic([20, 40, 30]);
-      showReward({title:title, coins:coins, img:evImg('md_' + best.m), note:C.t('medal_' + best.m), tone:F.tone}, after);
+      showReward({title:title, coins:coins, img:evImg('md_' + best.m), note:C.t('medal_' + best.m), tone:F.tone}, won.length ? function(){ (function nextHat(i){ if(i >= won.length){ if(after) after(); else { UI.close(); UI.refresh(); } return; } C.sfx.clear(); showReward({title:C.t('hatNew'), coins:0, img:evImg('ht_' + won[i]), note:C.t('hatNote'), tone:F.tone}, function(){ nextHat(i + 1); }); })(0); } : after);
     };
   }
 
@@ -31296,10 +31573,10 @@ window.TALES = {
       '<p class="small">' + C.t('dailyGiftSub') + '</p><div class="cal">';
     GIFTS.forEach(function(g, i){
       var state = i < dd.day ? 'got' : i === dd.day ? (dd.ready ? 'now' : 'got') : '';
-      var im = g === 'chest' ? pic('chestClosed') : pic(i < 2 ? 'day1' : i < 4 ? 'day2' : 'day3');
+      var im = g === 'time' ? Bag.icon('time') : g === 'chest' ? pic('chestClosed') : pic(i < 2 ? 'day1' : i < 4 ? 'day2' : 'day3');
       html += '<span class="cd ' + state + (g === 'chest' ? ' big' : '') + '"><small>' + C.t('dayN').replace('{n}', i + 1) + '</small>' +
               (KIT ? '<img alt="" src="' + im + '">' : g === 'chest' ? '<i class="mini-chest"></i>' : '<i class="coin"></i>') +
-              (g === 'chest' ? '' : '<b>' + g + '</b>') +
+              (g === 'chest' ? '' : g === 'time' ? '<b>+1</b>' : '<b>' + g + '</b>') +
               (state === 'got' && KIT ? '<img class="ck" alt="" src="' + pic('check') + '">' : '') + '</span>';
     });
     html += '</div>';
@@ -31313,13 +31590,15 @@ window.TALES = {
     if(go) go.onclick = function(){
       var g = GIFTS[dd.day], got;
       if(dd.cover){ (C.save.cover || (C.save.cover = {})).gift = dd.cover; } s.daily.last = today(); s.daily.day = (dd.day + 1) % 7; C.persist();
+      if(g === 'time') Bag.add('time', 1); if(g === 'chest') Bag.add('start', 1);
+      if(g === 'time'){ C.sfx.clear(); C.haptic(30); showReward({title:C.t('dailyGift'), coins:0, img:Bag.icon('time'), note:C.t('bag_time') + ' +1 · ' + C.t('dailyBack').replace('{x}', giftName(GIFTS[s.daily.day]))}, function(){ UI.close(); UI.refresh(); if(after) after(); }); return; }
       got = g === 'chest' ? openChest(60, true) : (UI.addCoins(g, true), {coins:g, prize:null});
       C.sfx.clear(); C.haptic(30); if(C.snd){ C.snd('gift*', .5); C.snd('mbox*', .3, 1, .9); }
       gotCard(C.t('dailyGift'), got, C.t('dayN').replace('{n}', dd.day + 1) + ' · ' + C.t('dailyBack').replace('{x}', giftName(GIFTS[s.daily.day])), g === 'chest',
               function(){ UI.close(); UI.refresh(); if(after) after(); });
     };
   }
-  function giftName(g){ return g === 'chest' ? C.t('aChest') : g + ' ' + C.t('coinsWord'); }
+  function giftName(g){ return g === 'time' ? C.t('bag_time') : g === 'chest' ? C.t('aChest') : g + ' ' + C.t('coinsWord'); }
 
 
   function asker(i){
@@ -31369,7 +31648,7 @@ window.TALES = {
     if((b = document.getElementById('gDaily'))) b.onclick = function(){ showDaily(back); };
     if((b = document.getElementById('gWeek'))) b.onclick = function(){ showWeek(back); };
     if((b = document.getElementById('gStar'))) b.onclick = function(){
-      s.chests++; var got = openChest(30, false); C.sfx.clear(); C.haptic(30);
+      s.chests++; var got = openChest(20, false); C.sfx.clear(); C.haptic(30);
       gotCard(C.t('starChest'), got, '', true, back);
     };
     if((b = document.getElementById('gSet'))) b.onclick = function(){
@@ -31439,7 +31718,7 @@ window.TALES = {
     return out;
   }
 
-  window.Rewards = {giftReady:function(){ return !!daily().ready; }, fitRib:fitRib, cityCame:function(){ if(cityNow) cityNow(); }, 
+  window.Rewards = {HATS:HATS, winHat:winHat, giftReady:function(){ return !!daily().ready; }, fitRib:fitRib, cityCame:function(){ if(cityNow) cityNow(); }, 
     init:function(ui){ UI = Object.create(ui); UI.open = function(h){ var r = ui.open.apply(ui, arguments); fitRib(); requestAnimationFrame(fitRib); return r; }; st(); },
     event:event, bonusRate:bonusRate, daily:daily, hasNews:hasNews, starChestsReady:starChestsReady,
     showDaily:showDaily, showGoals:showGoals, showGarage:showGarage, outfit:outfit, nextGoalHTML:nextGoalHTML,
@@ -32487,14 +32766,14 @@ window.MAP_NIGHT = {"map_ch_oldmtl":{"lamps":[[230,296],[220,446],[669,297],[696
         title:{en:['Level 250', 'The street party'], fr:['Niveau 250', 'La fête de rue']},
         en:'Every part of town had its first open street. That evening the neighbours carried their tables outside, and the best chair was for ' + TI + '. For once, nobody had to take him anywhere.',
         fr:'Chaque coin de la ville avait sa première rue rouverte. Ce soir-là, les voisins ont sorti leurs tables dehors, et la meilleure chaise était pour ' + TI + '. Pour une fois, personne n’avait à l’emmener ailleurs.'},
-    21:{img:'tale_m2', key:'m2', at:'55% 55%', fx:[{t:'dial', pts:[[.7705,.3238,.0490,.0367]]}, {t:'spark', pts:[[.077,.476],[.23,.57],[.135,.64],[.346,.476],[.5,.433],[.456,.638]], r:.012}],
-        title:{en:['Level 500', 'The port reopens'], fr:['Niveau 500', 'Le port rouvre']},
-        en:'At noon sharp, the Clock Tower chimed for the first time in years. Captain Émile rang his bell, and the boats came home. “Now,” he said, “would you like to see the city from the water?”',
-        fr:'À midi pile, la tour de l’Horloge a sonné pour la première fois depuis des années. Le capitaine Émile a agité sa cloche, et les bateaux sont rentrés au port. « Et maintenant, a-t-il dit, veux-tu voir la ville depuis l’eau? »'},
+    21:{img:'tale_captain', key:'m2', at:'50% 60%', fx:[{t:'glow', x:.905, y:.415, r:.12, c:'255,205,120', a:.36, flick:1}],
+        title:{en:['Level 500', 'The old corner'], fr:['Niveau 500', 'Le vieux coin de rue']},
+        en:'The Captain drove through the silent crowd, to the corner where it all began. He lifted ' + TI + ' out of the cart and set him down. “Forgive me, little one.” Then he walked away.',
+        fr:'Le Capitaine a traversé la foule silencieuse, jusqu’au coin de rue où tout avait commencé. Il a soulevé ' + TI + ' de la charrette et l’a posé par terre. « Pardonne-moi, mon petit. » Puis il est parti.'},
     31:{img:'tale_m3', key:'m3', at:'60% 50%', fx:[{t:'glow', x:.69, y:.476, r:.2, c:'255,190,120', a:.2}, {t:'spark', pts:[[.144,.462],[.24,.455],[.385,.418],[.5,.437],[.644,.44],[.74,.429],[.885,.443],[.558,.747],[.663,.79],[.88,.83]], r:.012}, {t:'dust', n:10}],
-        title:{en:['Level 750', 'A secret'], fr:['Niveau 750', 'Un secret']},
-        en:'Lanterns, a band, crates under a tarp... Everyone who had ever carried ' + TI + ' was planning something. He pretended he had not seen a thing.',
-        fr:'Des lanternes, un orchestre, des caisses sous une bâche... Tous ceux qui avaient un jour porté ' + TI + ' préparaient quelque chose. Il a fait semblant de n’avoir rien vu.'}
+        title:{en:['Level 750', 'Paper lanterns'], fr:['Niveau 750', 'Des lanternes de papier']},
+        en:'Lanterns, a band, crates under a tarp: Sami and Rosalie are getting married! And while everybody was busy, somebody small and pale walked past the lanterns, and took the last pot of orange paint.',
+        fr:'Des lanternes, un orchestre, des caisses sous une bâche : Sami et Rosalie se marient! Et pendant que tout le monde travaillait, quelqu’un de petit et de pâle est passé devant les lanternes, et a pris le dernier pot de peinture orange.'}
   };
   function midPage(n){ var m = MID[n]; return {img:m.img, at:m.at, fx:m.fx, en:m.en, fr:m.fr, title:m.title[lang()]}; }
   function allPages(){
@@ -33547,7 +33826,7 @@ window.RestoreStory = {
     var L = F ? [
       'Détour! ne demande ni ton vrai nom, ni courriel, ni numéro de téléphone, ni photos, ni position. Il n’y a aucune publicité et rien à acheter.',
       'Ta progression, ton surnom et ton ami restent sur cet appareil. Si la sauvegarde Google est activée dans les réglages du téléphone, Android en garde aussi une copie dans ton compte Google. Nous ne la voyons pas. Si tu choisis « Sauvegarder avec Google », le jeu garde ta partie dans un espace réservé au jeu dans ton Google Drive. Nous ne recevons rien.',
-      'Pour rendre les niveaux meilleurs, le jeu envoie des statistiques anonymes : le niveau commencé, gagné ou perdu, le temps, les étoiles, la version du jeu, la langue et un numéro au hasard créé sur cet appareil. Pour arrêter : Réglages > ' + st[0] + ' > ' + st[1] + '.',
+      'Pour rendre les niveaux meilleurs, si tu dis oui, le jeu envoie des statistiques sans ton nom : le niveau commencé, gagné ou perdu, le temps, les étoiles, la version du jeu, la langue et un numéro au hasard créé sur cet appareil. Pour arrêter : Réglages > ' + st[0] + ' > ' + st[1] + '.',
       'Après la première victoire, le jeu demande ton âge une fois. Le téléphone retient seulement ton groupe d’âge. Si tu as moins de 14 ans, le jeu ne nous envoie rien : ni statistiques, ni commentaires, ni rapports d’erreur.',
       'Si tu envoies un commentaire, ton message part avec ce même numéro. N’y écris rien de personnel.',
       'Ces données vont dans la base de données du jeu, sur notre propre site. Seul le créateur du jeu peut les lire. Elles ne sont ni vendues ni partagées. Tu peux tout effacer dans Réglages, Jeu.',
@@ -33555,7 +33834,7 @@ window.RestoreStory = {
     ] : [
       'Détour! does not ask for your real name, email, phone number, photos or location. It has no ads and nothing to buy.',
       'Your progress, your nickname and your friend stay on this device. If Google backup is on in the phone’s settings, Android also keeps a copy in your Google account. We cannot see it. If you choose “Save with Google”, the game keeps your progress in a space only the game uses in your own Google Drive. We receive nothing.',
-      'To make levels better, the game sends anonymous play statistics: the level started, won or lost, the time taken, the stars, the game version, the language and a random number made on this device. To stop this: Settings > ' + st[0] + ' > ' + st[1] + '.',
+      'To make levels better, and only if you say yes, the game sends play statistics without your name: the level started, won or lost, the time taken, the stars, the game version, the language and a random number made on this device. To stop this: Settings > ' + st[0] + ' > ' + st[1] + '.',
       'After the first win, the game asks your age once. The phone remembers only your age group. If you are under 14, the game sends us nothing: no statistics, no feedback and no error reports.',
       'If you send feedback, your message goes with that same number. Please do not write anything personal in it.',
       'This data goes to the game’s own database, on our own site. Only the game’s maker can read it. It is never sold or shared. You can delete all of it in Settings, Game.',
@@ -34009,7 +34288,7 @@ window.RestoreStory = {
     s = C.save.city = {w:w, n:0, at:0, mine:0, got:0, lw:monday(1), ln:0, lmine:s && s.w === monday(1) ? s.mine : 0, lgot:s && s.w === monday(1) ? s.got : 0}; return s;
   }
   function reached(n){ var k = 0; while(k < MARKS.length && n >= MARKS[k]) k++; return k; }
-  function on(){ return C.save.stats !== false && !(C.young && C.young()); }
+  function on(){ return C.save.stats !== false && C.save.statYes === 1 && !(C.young && C.young()); }
   function gifts(){ var s = st(); return (s.mine > 0 ? Math.max(0, reached(s.n) - s.got) : 0) + (s.lmine > 0 ? Math.max(0, reached(s.ln) - s.lgot) : 0); }
   function take(o){
     if(!o || o.game !== 'detour' || !/^\d{4}-\d\d-\d\d$/.test(o.week)) return false; var s = st(), n = Math.floor(Number(o.stars)) || 0, l = Math.floor(Number(o.lastStars)) || 0;
@@ -34410,7 +34689,7 @@ window.RestoreStory = {
   var bg = document.createElement('canvas'), bgx = bg.getContext('2d');
   var mqReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var reduceMotion = mqReduce || !!C.save.calm;
-  var APP_VERSION = 191;
+  var APP_VERSION = 196;
   var dpr = 1, k = 1, bgDirty = true;
   var G = {W:420, H:800};
   var screen = 'map', game = null, gameStop = 0, paused = false;
@@ -34610,10 +34889,14 @@ window.RestoreStory = {
 
 
   var runN = 0, runT = 0, wordT = 0;
+
+
+  var WORDS = {bravo:1, 'super':2, wow:3}, wordN = 0;
+  function bigWord(w, o){ var now = performance.now(), gap = gameStop && gameStop <= 10 ? 4000 : 9000; if(now - wordT < (WORDS[w] > wordN ? gap*.5 : gap)) return false; wordT = now; wordN = WORDS[w]; C.fx.praise(w, G.W/2, cheerY(G.H*0.46), o); return true; }
   function runUp(){
     var now = performance.now(); if(now - runT < 650){ return; } runN = now - runT < 8000 ? runN + 1 : 1; runT = now; goldRun(runN);
     if(now - streakT < 500) return; if(runN >= 2 && C.sfx.chime) C.sfx.chime(Math.min(9, runN));
-    if((runN === 4 || runN === 8 || (runN > 8 && runN % 5 === 3)) && now - wordT > 2600){ wordT = now; C.fx.praise(runN === 4 ? 'super' : 'wow', G.W/2, cheerY(G.H*0.46), {w:cheerW(Math.min(190, G.W*0.46)), T:0.9}); if(C.snd) C.snd('kalimba', .2, runN === 4 ? 1 : 1.12); }
+    if((runN === 5 || runN === 10 || (runN > 10 && runN % 7 === 3)) && bigWord(runN === 5 ? 'super' : 'wow', {w:cheerW(Math.min(190, G.W*0.46)), T:0.9})){ if(C.snd) C.snd('kalimba', .2, runN === 5 ? 1 : 1.12); }
   }
   ['bump', 'bumpTone', 'miss'].forEach(function(q){ var f = C.sfx[q]; if(typeof f === 'function') C.sfx[q] = function(){ runN = 0; return f.apply(this, arguments); }; });
   C.step = runUp;
@@ -34622,9 +34905,9 @@ window.RestoreStory = {
     streakN = now - streakT < 2200 ? streakN + 1 : 1; streakT = now;
     if(screen !== 'game' || !game) return;
     if(streakN >= 2 && C.sfx.chime) C.sfx.chime(streakN);
-    if(streakN === 3) C.fx.praise('super', G.W/2, cheerY(G.H*0.46), {w:cheerW(Math.min(200, G.W*0.48)), T:0.9});
-    else if(streakN === 5 || (streakN > 5 && streakN % 3 === 2)) C.fx.praise('wow', G.W/2, cheerY(G.H*0.46), {w:cheerW(Math.min(200, G.W*0.48)), T:0.9});
-    if(C.snd && (streakN === 3 || streakN === 5)) C.snd('kalimba', .22, streakN === 5 ? 1.12 : 1);
+    var sw = false; if(streakN === 3) sw = bigWord('super', {w:cheerW(Math.min(200, G.W*0.48)), T:0.9});
+    else if(streakN === 5 || (streakN > 5 && streakN % 3 === 2)) sw = bigWord('wow', {w:cheerW(Math.min(200, G.W*0.48)), T:0.9});
+    if(C.snd && sw) C.snd('kalimba', .22, streakN === 5 ? 1.12 : 1);
   }
 
 
@@ -34648,14 +34931,14 @@ window.RestoreStory = {
     var marks = gameStop && gameStop <= 40 ? [0.33, 0.66] : [0.5, 0.8], hit = -1; marks.forEach(function(q, i){ if(PG.was < q && p >= q) hit = i; }); PG.was = p;
     if(hit < 0) return; if(C.sfx.star) C.sfx.star(hit); C.haptic([8, 24, 8]); PG.bar.classList.remove('hop'); void PG.bar.offsetWidth; PG.bar.classList.add('hop');
     if(window.Fresh && window.Fresh.palReact) window.Fresh.palReact('cheer', 1400, true);
-    if((performance.now() - streakT > 900 || streakN < 3) && performance.now() - wordT > 1400){ wordT = performance.now(); } else return; C.fx.praise(hit ? 'super' : 'bravo', G.W/2, cheerY(G.H*0.46), {w:cheerW(Math.min(190, G.W*0.46)), T:0.95});
+    if(performance.now() - streakT > 900 || streakN < 3) bigWord(hit ? 'super' : 'bravo', {w:cheerW(Math.min(190, G.W*0.46)), T:0.95});
   }
 
   var FIRST_GIFTS = {2:20, 5:25, 7:30, 13:40, 19:50, 28:60}, fgNow = 0;
 
 
 
-  var PLAY_RATE = .4;
+  var PLAY_RATE = .2;
 
 
   var OPEN_ALL = false;
@@ -34709,26 +34992,100 @@ window.RestoreStory = {
 
 
 
-  var GOLD = {traffic:['allstop', 'slowmo'], bus:['busmagnet', 'shuffle', 'stop'], bagel:['coffee', 'pin', 'mitt', 'hint'], plow:['blade', 'salt', 'hint'], move:['tape', 'bubble', 'hint'], syrup:['spare', 'hint'], find:['zoom']}, goldN = 0, goldGot = 0, goldFor = null;
-  function goldGame(){ if(screen !== 'game' || !game || game.isEndless || game.isDaily || game.isJigsaw || gameStop < 8) return null; var id = gameFor(gameStop); return GOLD[id] ? id : null; }
+  var GOLD = {traffic:['allstop', 'slowmo'], bus:['busmagnet', 'shuffle', 'stop'], bagel:['coffee', 'pin', 'mitt', 'hint'], plow:['blade', 'salt', 'hint'], move:['tape', 'bubble', 'hint'], syrup:['spare', 'hint'], find:['zoom'], metro:['hint']}, GOLDA = {signs:4, cone:3, swap:2, dep:3}, goldBusy = false, goldN = 0, goldGot = 0, goldFor = null;
+  function goldGame(){ if(screen !== 'game' || !game || game.isEndless || game.isDaily || game.isJigsaw || gameStop < 8) return null; var id = gameFor(gameStop); return GOLD[id] || GOLDA[id] ? id : null; }
   function goldRun(n){
     var id = goldGame(); if(!id || game.status !== 'play') return; if(goldFor !== game){ goldFor = game; goldN = goldGot = 0; }
-    if(!((n === 5 && goldGot === 0) || (n === 10 && goldGot === 1))) return; goldGot++; goldN++; (window.__goldHits = window.__goldHits || []).push(gameStop); goldShow(true);
+    if(!((n === 5 && goldGot === 0) || (n === 10 && goldGot === 1))) return; goldGot++; goldN++; if(goldN > 1) C.step && C.haptic([14, 40, 14, 40, 26]); (window.__goldHits = window.__goldHits || []).push(gameStop); goldShow(true);
   }
   function goldShow(fly){
     var b = document.getElementById('goldBtn'); if(!b) return; var id = goldGame(), on = id && goldFor === game && goldN > 0; b.hidden = !on; bar.classList.toggle('many', game && game.boosters.length + (on ? 1 : 0) > 2); if(!on) return;
-    b.innerHTML = '<img alt="" src="assets/ui/gp_' + id + '.webp">' + (goldN > 1 ? '<b>' + goldN + '</b>' : ''); b.setAttribute('aria-label', C.t('goldBtn')); if(!fly) return;
+    b.classList.toggle('pair', goldN > 1); b.innerHTML = '<img alt="" src="assets/ui/gp_' + id + '.webp">' + (goldN > 1 ? '<img class="two" alt="" src="assets/ui/gp_' + id + '.webp"><b>\u00d72</b>' : ''); b.setAttribute('aria-label', C.t('goldBtn')); if(!fly) return;
     if(C.snd) C.snd('kalimba', .45, 1.2); C.haptic([12, 30, 20]);
     if(!reduceMotion && !C.save.calm){ var t = b.getBoundingClientRect(), im = document.createElement('img'); im.className = 'goldfly'; im.alt = ''; im.src = 'assets/ui/gp_' + id + '.webp'; im.style.setProperty('--dx', (t.left + t.width/2 - window.innerWidth/2).toFixed(0) + 'px'); im.style.setProperty('--dy', (t.top + t.height/2 - window.innerHeight*.42).toFixed(0) + 'px');
       document.body.appendChild(im); b.classList.add('wait'); setTimeout(function(){ if(im.parentNode) im.parentNode.removeChild(im); b.classList.remove('wait'); b.classList.add('in'); if(C.snd) C.snd('cone_set', .5, 1.1); }, 900); } else b.classList.add('in');
+    if(goldN > 1 && C.save.seenTwist.gold){ var ft = !C.save.seenTwist.goldPair; C.save.seenTwist.goldPair = 1; setTimeout(function(){ if(goldN > 1) (ft ? tip : toast)(C.t(ft ? 'goldPairTip' : 'goldPair')); }, 950); }
     if(!C.save.seenTwist.gold){ C.save.seenTwist.gold = 1; C.persist(); setTimeout(function(){ tip(C.t('goldTip')); }, 950); }
   }
+
+  function goldNext(){ var g = game, m, w, id0 = gameFor(gameStop); if(id0 === 'find') return g.handMove ? g.handMove() : null; if(id0 === 'bus' && g.nextMove){ m = g.nextMove(); if(m){ w = g.where(m[0]); return {x:w.x, y:w.y}; } } if(id0 === 'dep'){ m = g.nextMove && g.nextMove(); if(m == null) return null; w = g.where(m); return {x:w.x, y:w.y}; } m = g.coachMove && g.coachMove(); return m && m.x != null ? m : null; }
+  function goldAuto(n, pic){
+    var g = game, left = n, img, tries = 0, id = gameFor(gameStop), slow = /^(traffic|bus|bagel)$/.test(id), done = 0; if(!slow && !goldNext()) return false; goldBusy = true; if(ptr){ ptr = null; C.pressOff(); }
+    img = document.createElement('img'); img.className = 'goldhand'; img.alt = ''; img.src = 'assets/ui/' + (pic || 'gp_' + id) + '.webp'; document.body.appendChild(img);
+    function at(x, y){ var q = cv.getBoundingClientRect(); img.style.transform = 'translate(' + (q.left + x*k - 26).toFixed(0) + 'px,' + (q.top + y*k - 34).toFixed(0) + 'px)'; }
+    function end(){ goldBusy = false; img.classList.add('off'); setTimeout(function(){ if(img.parentNode) img.parentNode.removeChild(img); }, 260); refresh(); }
+    function go(){
+      if(game !== g || screen !== 'game' || g.status !== 'play' || left <= 0) return end(); if(paused || !ov.hidden) return setTimeout(go, 300);
+      var S = g.state || {}, m = S.anim || (g.busy && g.busy()) ? null : goldNext(); if(!m){ if(++tries > (slow ? 70 : 14)) return end(); return setTimeout(go, 130); } tries = 0; left--; at(m.x, m.y);
+      setTimeout(function(){ if(game !== g || g.status !== 'play') return end(); var mv = S.moves, drag = m.x2 != null;
+        if(g.pointer){ g.pointer('down', m.x, m.y); if(drag) for(var i = 1; i <= 6; i++) g.pointer('move', m.x + (m.x2 - m.x)*i/6, m.y + (m.y2 - m.y)*i/6); if(drag) at(m.x2, m.y2); if(m.kind === 'hold'){ setTimeout(function(){ if(game === g && g.status === 'play') g.pointer('up', m.x, m.y); refresh(); setTimeout(go, 430); }, 700); C.haptic(12); return; } g.pointer('up', drag ? m.x2 : m.x, drag ? m.y2 : m.y); } else g.down(m.x, m.y);
+        if(typeof mv === 'number' && S.moves > mv) S.moves = mv; C.fx.burst(drag ? m.x2 : m.x, drag ? m.y2 : m.y, 8, 'mix', {size:13, spread:2.4}); C.haptic(12); refresh(); setTimeout(go, 430); }, 250);
+    }
+    go(); return true;
+  }
+
+
+  function goldPair(id){
+    var g = game, L = window.Limit && Limit.active() && Limit.state(), did; function later(ms, f){ setTimeout(function t(){ if(game !== g || g.status !== 'play' || screen !== 'game') return; if(paused || !ov.hidden || goldBusy) return setTimeout(t, 300); f(); }, ms); }
+    if(GOLDA[id]) did = goldAuto(GOLDA[id]*2 + 2);
+    else if(id === 'traffic'){ did = freeGift(['slowmo']); var d2 = freeGift(['allstop']); if(did !== d2) later(5000, function(){ freeGift(GOLD.traffic); }); did = did || d2; }
+    else if(id === 'metro'){ did = freeGift(['hint']); if(did){ later(1500, function(){ freeGift(['hint']); }); later(3200, function(){ freeGift(['hint']); }); } }
+    else { did = freeGift(GOLD[id]); if(did || goldNext()){ if(!did) did = goldAuto(4); else later(1300, function(){ goldAuto(3); }); } }
+    if(did && L) Limit.give(L.kind === 'm' ? 3 : 10); return did;
+  }
+  window.__goldBusy = function(){ return goldBusy; };
   function goldUse(){
+    if(goldBusy) return;
     var id = goldGame(); if(!id || goldN < 1 || goldFor !== game || game.status !== 'play' || paused || !ov.hidden) return; C.ensureAudio();
-    C.pw.gift = true; var did = false; try { did = freeHelp(GOLD[id]); } finally { C.pw.gift = false; } if(!did){ toast(C.t('goldNot')); return; }
-    goldN--; C.haptic([20, 30, 30]); if(C.snd) C.snd('magic', .4); C.fx.burst(G.W/2, Math.max(96, G.H*.3), 26, 'mix', {size:18, spread:3.8}); goldShow(false);
+    C.pw.gift = true; var did = false, two = goldN > 1; try { did = two ? goldPair(id) : GOLDA[id] ? goldAuto(GOLDA[id]) : freeHelp(GOLD[id]); } finally { C.pw.gift = false; } if(!did){ toast(C.t('goldNot')); return; }
+    goldN -= two ? 2 : 1; C.haptic(two ? [24, 30, 30, 40, 50] : [20, 30, 30]); if(C.snd){ C.snd('magic', .4); if(two) setTimeout(function(){ C.snd('kalimba', .45, 1.35); }, 180); } C.fx.burst(G.W/2, Math.max(96, G.H*.3), two ? 46 : 26, 'mix', {size:two ? 22 : 18, spread:3.8}); if(two) bigWord('wow', {w:cheerW(Math.min(220, G.W*0.5)), T:1}); goldShow(false);
   }
   window.__gold = function(n){ goldRun(n); return {n:goldN, got:goldGot, id:goldGame()}; };
+
+
+
+
+
+
+  var BAG_AT = 11, BAGK = ['time', 'hand', 'start'], BAGP = {time:120, hand:140, start:160}, BAGI = {time:'icon_clock', hand:'jp_strong', start:'si_flag'}, bagTouched = null, bagOpen = false;
+  function bag(){ var b = C.save.bag; if(!b || typeof b !== 'object' || Array.isArray(b)) b = C.save.bag = {time:2, hand:2, start:2}; BAGK.forEach(function(q){ b[q] = Math.max(0, Math.min(99, b[q] | 0)); }); var j = jar(); if(j.h > 0){ b.hand = Math.min(99, b.hand + j.h); j.h = 0; } return b; }
+  function bagAdd(q, n){ var b = bag(); b[q] = Math.min(99, b[q] + (n || 1)); C.persist(); bagShow(); }
+  function bagWon(q, n){ return '<p class="fr-win bagwin"><img alt="" src="assets/ui/' + BAGI[q] + '.webp"><span>' + C.t('bag_' + q) + '</span><b>+' + (n || 1) + '</b></p>'; }
+  function bagHere(){ return screen === 'game' && !!game && !game.isEndless && !game.isDaily && !game.isJigsaw && gameStop >= BAG_AT; }
+  function bagShow(){
+    var b = document.getElementById('bagBtn'); if(!b) return; var q = bag(), n = q.time + q.hand + q.start; b.hidden = !bagHere(); var t = b.querySelector('b'); t.textContent = n; t.style.display = n ? '' : 'none'; b.setAttribute('aria-label', C.t('bagBtn') + ' ' + n);
+  }
+
+  function bagCan(q){
+    var g = game; if(!bagHere() || g.status !== 'play' || goldBusy) return 'goldNot';
+    if(q === 'time') return window.Rescue && Rescue.active() && Rescue.more || (window.Limit && Limit.active()) || g.more && g.more(true) || gameFor(gameStop) === 'traffic' ? '' : g.more && g.more.has ? 'bagFull' : 'bagNoLimit';
+    if(q === 'start' && bagTouched === g) return 'bagLate'; return '';
+  }
+  function bagTime(){
+    var g = game, L = window.Limit && Limit.active() && Limit.state(); if(window.Rescue && Rescue.active() && Rescue.more) return Rescue.more(); if(L){ Limit.give(L.kind === 'm' ? 5 : 20); return true; }
+    if(g.more && g.more(true)) return !!g.more(); return gameFor(gameStop) === 'traffic' && freeGift(['allstop', 'slowmo']);
+  }
+  function freeGift(ids){ C.pw.gift = true; try { return freeHelp(ids); } finally { C.pw.gift = false; } }
+  function bagHand(n){ if(gameFor(gameStop) === 'metro'){ var ok = freeGift(['hint']); if(ok && n > 3){ var g = game; setTimeout(function(){ if(game === g && g.status === 'play') freeGift(['hint']); }, 1500); } return ok; } return goldAuto(n, BAGI.hand); }
+  function bagUse(q){
+    var why = bagCan(q), b = bag(), buy = b[q] < 1; if(why){ toast(C.t(why)); return false; } if(buy && C.save.coins < BAGP[q]){ toast(C.t('notEnough')); return false; }
+    C.ensureAudio(); var did = q === 'time' ? bagTime() : bagHand(q === 'start' ? 6 : 3); if(!did){ toast(C.t('goldNot')); return false; }
+    if(buy) addCoins(-BAGP[q]); else b[q]--; C.persist(); bagTray(false); if(window.Fresh) window.Fresh.used(); rewardEvent('helper'); logPlay('hint'); C.haptic([20, 30, 30]); if(C.snd) C.snd('magic', .4);
+    C.fx.burst(G.W/2, Math.max(96, G.H*.3), 20, 'mix', {size:16, spread:3.4}); if(q === 'time') toast(C.t('bagDone_time')); bagShow(); refresh(); return true;
+  }
+  function bagTray(on, title){
+    var t = document.getElementById('bagTray'); if(!on){ bagOpen = false; if(t){ t.classList.add('off'); setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); }, 200); } return; }
+    if(t) t.parentNode.removeChild(t); var b = bag(); t = document.createElement('div'); t.id = 'bagTray'; t.className = 'bagtray'; bagOpen = true;
+    t.innerHTML = '<p>' + C.t(title || 'bagTitle') + '</p><div>' + BAGK.map(function(q){ var why = bagCan(q); return '<button data-bag="' + q + '"' + (why ? ' class="no"' : '') + '><i><img alt="" src="assets/ui/' + BAGI[q] + '.webp">' + (b[q] ? '<b>' + b[q] + '</b>' : '') + '</i><strong>' + C.t('bag_' + q) + '</strong><span>' + C.t(why && why !== 'goldNot' ? why : 'bagDo_' + q) + '</span>' + (b[q] ? '' : '<em><i class="coin sm"></i>' + BAGP[q] + '</em>') + '</button>'; }).join('') + '</div>';
+    stage.appendChild(t); t.addEventListener('pointerdown', function(e){ e.stopPropagation(); }); t.querySelectorAll('[data-bag]').forEach(function(x){ x.onclick = function(){ C.sfx.tap(); bagUse(x.dataset.bag); }; }); if(C.snd) C.snd('ui_whoosh', .25, 1.2);
+  }
+
+  function bagHello(){
+    if(!bagHere()) return; var g = game, tw = C.save.seenTwist = C.save.seenTwist || {}, first = !tw.bag, hard = g.isHard && starsAt(gameStop) === 0 && bag().start > 0; if(!first && !hard) return; if(navigator.webdriver && !window.__bagTest) return;
+    (function wait(k){ if(game !== g || screen !== 'game' || g.status !== 'play' || bagTouched === g || k > 60) return; if(paused || !ov.hidden || bagOpen || document.querySelector('.hsplash, .lesson') || (window.Lesson && Lesson.active && Lesson.active()) || placeTag.classList.contains('show') || tipEl.classList.contains('show')) return setTimeout(function(){ wait(k + 1); }, 400);
+      if(first){ tw.bag = 1; C.persist(); } bagTray(true, first ? 'bagFirst' : 'bagHard'); })(0);
+  }
+  window.Bag = {add:bagAdd, won:bagWon, icon:function(q){ return 'assets/ui/' + BAGI[q] + '.webp'; }, get:bag, use:bagUse, can:bagCan, tray:bagTray, touched:function(){ bagTouched = game; }};
 
 
   function boIcon(id){ return '<img alt="" class="bimg in" data-bo="' + id + '" src="assets/ui/bo_' + id + '.webp">'; }
@@ -34744,14 +35101,15 @@ window.RestoreStory = {
     if(screen !== 'game' || !game){ bar.innerHTML = ''; bar.hidden = true; return; }
     bar.hidden = false;
     var html = '<button class="goldb" id="goldBtn" hidden></button>' + game.boosters.map(boosterBtn).join('') +
-      '<button class="iconbtn painted" id="btnRestart" aria-label="' + C.t('restart') + '">' +
-      paintedImg('restart') + '</button>';
+      (bagHere() ? '<button class="bagb" id="bagBtn"><img alt="" src="assets/ui/bg_bag.webp"><b></b></button>' : '<button class="iconbtn painted" id="btnRestart" aria-label="' + C.t('restart') + '">' +
+      paintedImg('restart') + '</button>');
     bar.innerHTML = html;
     bar.classList.toggle('many', game.boosters.length > 2);
     bar.querySelectorAll('[data-boost]').forEach(function(b){
       b.onclick = function(){ C.ensureAudio(); var c0 = C.save.coins, r0 = game ? game.booster(b.dataset.boost) : false; if(window.Fresh && game && (r0 || C.save.coins < c0)) window.Fresh.used(); refresh(); };
     });
-    $('#btnRestart').onclick = function(){ C.ensureAudio(); if(ov.hidden) restartCurrent(); };
+    bagTray(false); if($('#btnRestart')) $('#btnRestart').onclick = function(){ C.ensureAudio(); if(ov.hidden) restartCurrent(); };
+    if($('#bagBtn')){ $('#bagBtn').onclick = function(){ C.ensureAudio(); if(!paused && ov.hidden && game && game.status === 'play') bagTray(!bagOpen); }; bagShow(); }
     $('#goldBtn').onclick = goldUse; goldShow(false);
     refresh();
   }
@@ -34838,13 +35196,13 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
   var replayHold = false, replayHeld = 0;
 
 
-  var JAR = 15;
+  var JAR = 30;
   function jar(){ var j = C.save.jar; if(!j || typeof j !== 'object') j = C.save.jar = {n:0, h:totalStars() >= JAR ? 1 : 0}; j.n = Math.max(0, j.n | 0); j.h = Math.max(0, j.h | 0); return j; }
 
   function undoFree(n){ return n === C.COST.undo && !!game && !game.undoUsed && screen === 'game'; }
-  function jarPays(n){ return n >= 70 && jar().h > 0; }
+  function jarPays(){ return false; }
   function jarUse(){ var j = jar(); j.h--; C.persist(); if(C.sfx.star) C.sfx.star(2); C.fx.burst(G.W/2, G.H*.86, 14, 'mix'); toast(C.t('jarUsed').replace('{n}', j.h)); rewardEvent('helper'); return true; }
-  function jarAdd(k){ var j = jar(), was = j.n; if(!(k > 0)) return ''; j.n += k; var full = 0; while(j.n >= JAR){ j.n -= JAR; j.h++; full++; }
+  function jarAdd(k){ var j = jar(), was = j.n; if(!(k > 0)) return ''; j.n += k; var full = 0; while(j.n >= JAR){ j.n -= JAR; bagAdd('hand', 1); full++; }
     return '<div class="sjar' + (full ? ' full' : '') + '"><i class="ic"></i><span class="tr"><b style="width:' + Math.round((full ? 1 : j.n/JAR)*100) + '%"></b><em>' + (full ? JAR : j.n) + '/' + JAR + '</em></span><span class="tx">' + C.t(full ? 'jarFull' : was + k <= 6 && !j.h ? 'jarNew' : 'jarNext') + '</span></div>'; }
   function makeApi(firstTime, fails, replay, soft){
     var lost = fails || 0; soft = soft || 0; fails = lost + soft; replayHold = !!replay; replayHeld = 0;
@@ -35009,7 +35367,7 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
     MET.url = u; MET.from = 'list'; setTimeout(cityAsk, 3500);
   }
 
-  function cityAsk(always){ if(window.CityGoal && maySend()) window.CityGoal.ask(MET.url.replace(/e$/, 'city'), always === true); }
+  function cityAsk(always){ if(window.CityGoal && maySend() && C.save.statYes === 1 && C.save.stats !== false) window.CityGoal.ask(MET.url.replace(/e$/, 'city'), always === true); }
   if(window.CityGoal){ window.CityGoal.wire({refresh:function(){ if(window.Rewards && window.Rewards.cityCame) window.Rewards.cityCame(); }}); setTimeout(cityAsk, 6000); }
 
 
@@ -35021,7 +35379,17 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
     var y = n < 14; ageGroup.v = y ? '1' : '0'; ageGroup(ageGroup.v); gAge(n >= 16 ? 'y' : 'n');
     if(y){ if((C.save.reached || 1) <= 2) delete C.save.pid; forgetMe(function(ok){ if(ok){ delete C.save.pid; C.persist(); } }); } else setTimeout(function(){ metFlush(); fbFlush(); repFlush(); cityAsk(); }, 1500);
   }
-  function askAge(cb){
+
+
+  function statSet(yes){ C.save.statYes = yes ? 1 : -1; C.save.stats = !!yes; if(!yes) C.save.metq = []; C.persist(); if(yes) setTimeout(function(){ metFlush(); cityAsk(); }, 800); }
+  function askStats(cb){
+    if(C.save.statYes || C.young() || !ageGroup() || (navigator.webdriver && !window.__ageTest)) return cb();
+    if(C.save.stats === false){ C.save.statYes = -1; C.persist(); return cb(); }
+    openOverlay('<h2>' + C.t('stAskT') + '</h2>' + C.conePose('think') + '<p>' + C.t('stAskQ') + '</p><div class="stack"><button class="btn" id="stYes">' + C.t('stAskY') + '</button><button class="btn" id="stNo">' + C.t('stAskN') + '</button></div>');
+    $('#stYes').onclick = function(){ C.sfx.tap(); statSet(true); closeOverlay(); cb(); }; $('#stNo').onclick = function(){ C.sfx.tap(); statSet(false); closeOverlay(); cb(); };
+  }
+  function askAge(cb0){
+    var cb = function(){ askStats(cb0); };
     if(ageGroup() || (navigator.webdriver && !window.__ageTest)) return cb();
     openOverlay('<h2>' + C.t('ageT') + '</h2>' + C.conePose('think') + '<p>' + C.t('ageWhy') + '</p><div class="nm-row age-row"><input id="ageIn" type="text" inputmode="numeric" maxlength="3" autocomplete="off" enterkeyhint="done" aria-label="' + C.t('ageT') + '"></div>' +
       '<div class="stack"><button class="btn" id="ageOk" disabled>' + C.t('ageOk') + '</button></div>');
@@ -35043,7 +35411,7 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
   }
   function metFlush(){
     var q = C.save.metq;
-    if(!MET.url || !q || !q.length || C.save.stats === false || !maySend()) return;
+    if(!MET.url || !q || !q.length || C.save.stats === false || C.save.statYes !== 1 || !maySend()) return;
     if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) return;
     postRows('metq', 150);
   }
@@ -35333,7 +35701,7 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
     if(card){ showIntro(card); pendingPlace = place; }
     else if(!taught && !resc && !(stop === 1 && firstTime) && !((place.again || 0) % 2)) showPlace(place);
     if(game.isHard && !fin) hardSplash(game.isExam ? C.t('exam') : game.isWall ? C.t('wall') : null); else if(resc && !beat && !taught) hardSplash(Rescue.tx('splash'), Rescue.tx('sub'), 'tc_amazed');
-    stuck.t = 0; stuck.n = 0;
+    stuck.t = 0; stuck.n = 0; bagHello();
     if(window.Fresh) window.Fresh.levelStart(stop, {fresh:starsAt(stop) === 0, hard:game.isHard && !fin, intro:!!card || taught || resc || !!beat});
     refresh();
     }
@@ -38694,6 +39062,7 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
       if(p === 'tc_wave2' || p === 'tc_wave3') p = figT && figT.soft ? 'tc_wave1' : p;
       if(p === now) return; now = p;
       poses.forEach(function(k){ imgs[k].classList.toggle('on', k === p); });
+      placeHat(p);
     }
     function layout(){
       var h = th*H, base = h*339/383;
@@ -38707,7 +39076,17 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
         var k = TC_POSE[p], sz = TC_SIZE[p], hh = h*k[0], ww = hh*sz[0]/sz[1];
         var s = imgs[p].style; s.height = hh + 'px'; s.width = ww + 'px'; s.left = (base*0.527 - k[1]*ww) + 'px';
       });
+      if(typeof placeHat === 'function' && HTIP) placeHat();
     }
+
+    var HTIP = {tc_wave1:.542, tc_wave2:.542, tc_wave3:.542, tc_cheer:.503, tc_cheer_m:.501, tc_wave1_m:.543, tc_wave1_b:.545, tc_walk1:.499, tc_walk2:.509, tc_laugh:.508, tc_thumb:.53, tc_wink:.53, tc_think:.525, tc_talk:.557, tc_air:.504}, hatEl = null, hatP = 'tc_rest', hatH = 0;
+    function placeHat(p){
+      hatP = p || hatP; var hid = C.save.hat, F = window.Rewards && Rewards.HATS && Rewards.HATS[hid]; if(!F){ hatH = 0; if(hatEl){ hatEl.remove(); hatEl = null; } return; } if(!imgs[hatP]) return;
+      if(!hatEl){ hatEl = document.createElement('div'); hatEl.className = 'hm-hat'; tc.appendChild(hatEl); } if(hatEl.getAttribute('data-h') !== hid){ hatEl.setAttribute('data-h', hid); hatEl.style.backgroundImage = 'url(assets/ui/ht_' + hid + '.webp)'; }
+      var s = imgs[hatP].style, ww = parseFloat(s.width) || 0, hh = parseFloat(s.height) || 0, rw = hh/TC_POSE[hatP][0]*354/480, wd = F[0]*rw; if(!ww) return; hatH = Math.max(0, wd*F[2] - F[1]*rw);
+      hatEl.style.width = wd.toFixed(1) + 'px'; hatEl.style.height = (wd*F[2]).toFixed(1) + 'px'; hatEl.style.left = (parseFloat(s.left) + ww*(HTIP[hatP] || .508) - wd/2).toFixed(1) + 'px'; hatEl.style.bottom = (hh*.997 - F[1]*rw).toFixed(1) + 'px';
+    }
+    window.__hat = function(){ if(!gone) placeHat(); };
     show('tc_rest'); var came = false;
 
 
@@ -38788,7 +39167,7 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
         nightT += dt; if(nightT > 0.5){ nightT = 0; paintNight(); }
         return true;
       },
-      mascot:function(){ var h = SC ? SC.h*th*.72/274 : th, top = feet - h; return {x:tx, top:top, bottom:feet}; },
+      mascot:function(){ var h = SC ? SC.h*th*.72/274 : th + hatH/H, top = feet - h; return {x:tx, top:top, bottom:feet}; },
       greet:function(){ if(hop < 0) ti = 0.38; }, poke:function(){ if(walk < 0){ hop = 0; scT = 0; } },  talk:function(sec){ talk = sec || 2; }, walking:function(){ return walk >= 0; }, arriving:function(){ return walk >= 0 || hop >= 0 || (came && ti < 1.7); }, busy:function(){ return walk >= 0 || moving; },
       season:sid, pause:function(){ box.classList.add('rest'); }, resume:function(){ box.classList.remove('rest'); },
       dispose:function(){ gone = true; box.classList.remove('rest', 'night'); box.innerHTML = ''; box.classList.remove('isvid'); }
@@ -38955,7 +39334,7 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
     }
     if(window.Beats) Beats.warm('a' + gameStop); if(window.Ride) Ride.warm();
     var res = game.result || {stars:1, coins:0}; if(window.Limit && Limit.active()) res.stars = Math.max(1, Math.min(res.stars, Limit.stars()));
-    var bonus = Math.max(3, Math.round((game.isFinale ? 50 : game.isExam ? 40 : game.isWall ? 30 : game.isHard ? 20 : 10)*payRate(gameStop)));
+    var bonus = Math.max(3, Math.round((game.isFinale ? 50 : game.isExam ? 20 : game.isWall ? 15 : 10)*payRate(gameStop)));
 
     var fresh = starsAt(gameStop) === 0, before = starsAt(gameStop), better = fresh || res.stars > before; if(fresh && FIRST_GIFTS[gameStop] && !C.save.seenTwist['fg_' + gameStop]) fgNow = gameStop;
     if(fresh){ if(game.runWas) C.save.streak = game.runWas; C.save.streak = (C.save.streak || 0) + 1; }
@@ -38976,7 +39355,7 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
     var gained = fresh ? (game.paid || 0) + bonus : bonus + paidHeld;
     var prev = starsAt(gameStop);
     var best = Math.max(prev, res.stars);
-    var jarHTML = jarAdd(best - prev);
+    var jarHTML = jarAdd(best - prev); if(fresh && gameStop >= BAG_AT && (game.isHard || game.isWall)){ var bq = game.isWall ? 'start' : 'time'; bagAdd(bq, 1); jarHTML = bagWon(bq) + jarHTML; }
     C.save.stars[gameStop] = best;
     if(OPEN_ALL ? gameStop === C.save.reached : gameStop >= C.save.reached) C.save.reached = Math.min(gameStop + 1, DISTRICTS[0].stops);
     C.persist();
@@ -39193,13 +39572,13 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
     if(info.extraStop){
       primary = C.save.coins >= C.COST.stop
         ? '<button class="btn" id="lStop">' + boIcon('stop') + C.t('extraStop') + ' <span class="pcost"><i class="coin sm"></i>' + C.COST.stop + '</span></button>'
-        : '<button class="btn" id="lAd">' + C.t('adStop') + '</button>';
+        : C.save.giftDay === dayKey() ? '' : '<button class="btn" id="lAd">' + C.t('adStop') + '</button>';
     } else if(info.undo){
       primary = '<button class="btn" id="lUndo">' + boIcon('undo') + C.t('undo') + ' <span class="pcost">' + (game.undoUsed ? '<i class="coin sm"></i>' + C.COST.undo : C.t('free')) + '</span></button>';
     } else if(info.revive){
-      primary = info.free ? '<button class="btn" id="lStop">' + info.reviveTxt + '</button>' : C.save.coins >= C.COST.revive
+      primary = info.free ? '<button class="btn" id="lStop">' + info.reviveTxt + '</button>' : bagHere() && bag().time > 0 ? '<button class="btn" id="lBag"><img alt="" class="bimg in" src="assets/ui/' + BAGI.time + '.webp">' + (info.reviveTxt || C.t('revive')) + ' <span class="pcost">×' + bag().time + '</span></button>' : C.save.coins >= C.COST.revive
         ? '<button class="btn" id="lStop">' + (info.reviveTxt || C.t('revive')) + ' <span class="pcost"><i class="coin sm"></i>' + C.COST.revive + '</span></button>'
-        : '<button class="btn" id="lAd">' + (info.reviveTxt || C.t('adRevive')) + '</button>';
+        : C.save.giftDay === dayKey() ? '' : '<button class="btn" id="lAd">' + (info.reviveTxt || C.t('adRevive')) + '</button>';
     }
     var lf = game.isEndless || game.isDaily ? 0 : failsAt(gameStop);
     var canSkip = lf >= 3 && !game.isFinale && gameStop < DISTRICTS[0].stops;
@@ -39228,7 +39607,8 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
     };
 
 
-    if(la) la.onclick = function(){ closeOverlay(); game.continueAfterLoss(); refresh(); toast(C.t('adTitle')); };
+    var lb = $('#lBag'); if(lb) lb.onclick = function(){ if(bag().time < 1) return; bag().time--; C.persist(); closeOverlay(); game.continueAfterLoss(); bagShow(); refresh(); };
+    if(la) la.onclick = function(){ C.save.giftDay = dayKey(); C.persist(); closeOverlay(); game.continueAfterLoss(); refresh(); toast(C.t('adTitle')); };
     $('#lRetry').onclick = function(){ closeOverlay(); restartCurrent(); };
     $('#lMap').onclick = function(){
       closeOverlay();
@@ -39343,7 +39723,7 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
   function rowText(label, sub){ return '<span class="rl"><b>' + label + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span>'; }
   function togRow(key, label, sub){
     return '<div class="row tog">' + rowText(label, sub) + '<button class="switch" role="switch" data-key="' + key +
-      '" aria-checked="' + (C.save[key] !== false && !!C.save[key]) + '" aria-label="' + label + '"></button></div>';
+      '" aria-checked="' + (key === 'stats' ? C.save.statYes === 1 && C.save.stats !== false : C.save[key] !== false && !!C.save[key]) + '" aria-label="' + label + '"></button></div>';
   }
   function choiceRow(label, sub, seg){ return '<div class="row choice">' + rowText(label, sub) + seg + '</div>'; }
   function linkRow(id, icon, label, sub, cls){
@@ -39480,7 +39860,7 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
     });
     pane.querySelectorAll('.switch').forEach(function(b){
       b.onclick = function(){
-        var key = b.dataset.key;
+        var key = b.dataset.key; if(key === 'stats'){ C.ensureAudio(); var yes = !(C.save.statYes === 1 && C.save.stats !== false); statSet(yes); b.setAttribute('aria-checked', String(yes)); C.sfx.tap(); return; }
         if(key === 'rep'){ repSet(C.save.rep !== 1); b.setAttribute('aria-checked', String(C.save.rep === 1)); C.sfx.tap(); return; }
         if(key === 'remind'){ remindOn(C.save.remind !== 1); b.setAttribute('aria-checked', String(C.save.remind === 1)); C.sfx.tap(); return; }
         C.save[key] = key === 'autoUpd' ? C.save.autoUpd === false : !(C.save[key] !== false && !!C.save[key]); C.persist();
@@ -40197,7 +40577,8 @@ var shrink = function(to){ for(var fz = 17; fz >= to && titleMain.scrollWidth > 
   var ptr = null;
   cv.addEventListener('pointerdown', function(e){
     e.preventDefault(); C.ensureAudio();
-    if(paused || (screen === 'game' && window.Rescue && Rescue.blocks())) return;
+    if(paused || (goldBusy && screen === 'game') || (screen === 'game' && window.Rescue && Rescue.blocks())) return;
+    if(screen === 'game' && game){ bagTouched = game; if(bagOpen) bagTray(false); }
     var r = cv.getBoundingClientRect();
     ptr = {x:(e.clientX - r.left)/k, y:(e.clientY - r.top)/k, sx:e.clientX, sy:e.clientY, moved:0, scroll0:map.scroll};
     if(screen === 'map'){ map.drag = true; map.target = null; }
