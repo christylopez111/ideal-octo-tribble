@@ -1,7 +1,7 @@
 {
- "version": 196,
+ "version": 199,
  "api": 1,
- "built": "2027-01-02T02:03:43.889Z",
+ "built": "2027-01-02T04:23:37.024Z",
  "files": {
   "assets/app/icon-180.png": {
    "sha": "f6a827ef984846211779d3b11b05749a52f2718bdef8fedd8ba50cf3f2464e55",
@@ -11235,9 +11235,261 @@
    "sha": "5729da16e8922bfb71f8748c2c4b44b687eec0f21c240b3a94bf8bdd80d3d322",
    "size": 142614
   },
+  "code/04-safari-009c91bdcc.js": {
+   "sha": "009c91bdcc6e321ae95cbf78d41f9d32e1763a942e382af9f9d4eca45cc49a4e",
+   "size": 3281
+  },
+  "code/05-three-fx-c5187740e4.js": {
+   "sha": "c5187740e4e1dfad5544edcf75504d9c496d77fdabeb0c13e5985cfbc916ea47",
+   "size": 45529
+  },
+  "code/10-core-e9ad622ee1.js": {
+   "sha": "e9ad622ee1c9adb956e8d2eb0511011eb0ba1ac16f92213d05a5bebe0c9fa188",
+   "size": 206389
+  },
+  "code/11-pieces-8638036c0c.js": {
+   "sha": "8638036c0c7bc468a582029bfe9928afa2449b36a5cf164a579e6d13d23d9e0e",
+   "size": 50692
+  },
+  "code/11s-solid-d4a859c59b.js": {
+   "sha": "d4a859c59bf89cecb6d1d141c1e61c4e87621f382b761b12da82793089934d22",
+   "size": 10505
+  },
+  "code/11t-ticone-c25e868010.js": {
+   "sha": "c25e868010bae2e44cba225232303d8ef52ece1b4647a89d7b2533ee78060422",
+   "size": 20784
+  },
+  "code/11v-friend3d-5940eaf670.js": {
+   "sha": "5940eaf6707ae98fe99d13ac5225a5a0abe9720e395092caa9d4a90579fc71a2",
+   "size": 73775
+  },
+  "code/12-ambient-c9979050d6.js": {
+   "sha": "c9979050d6b82252a250524393f3c38d38b014ff23307de99c07c359d1dc4959",
+   "size": 14406
+  },
+  "code/15-places-0f8d17e7db.js": {
+   "sha": "0f8d17e7db3f16f912860f722757defd3239ce0d616c7cffe7f9a3157da52528",
+   "size": 66714
+  },
+  "code/20-logic-bus-8d6015e2d3.js": {
+   "sha": "8d6015e2d306d1b5c604819c17330210b3324bddc8c0083a4f7d509069c3ef2e",
+   "size": 15679
+  },
+  "code/21-logic-signs-233ce4bc1b.js": {
+   "sha": "233ce4bc1bf0637c2e2649be6e26af39d105be8cd5032d8d77b2a375d376f39f",
+   "size": 15936
+  },
+  "code/22-logic-traffic-617d1592aa.js": {
+   "sha": "617d1592aa39469f0a4ed220384da00c67b67ba48a7eae6e77364f65fae6222c",
+   "size": 26750
+  },
+  "code/23-logic-find-8a99dc5ea2.js": {
+   "sha": "8a99dc5ea25fe7835b184daa3cac6017b2a53f56618a451b9ec2d35174abb923",
+   "size": 66387
+  },
+  "code/24-logic-metro-3d59514caa.js": {
+   "sha": "3d59514caa9c6338ea38693616605e4a82da887d0535c10a30431cf9eca5463f",
+   "size": 16547
+  },
+  "code/24y-news-c3c1c5cf36.js": {
+   "sha": "c3c1c5cf363594df5737374607061038119ae791dc3bcbfec66dcf174d329641",
+   "size": 866
+  },
+  "code/24z-plow-levels-f5f1f94f11.js": {
+   "sha": "f5f1f94f11f708000b9d1e0e805da9803f200d734ce8e2d3484783b64cd7a5c1",
+   "size": 32191
+  },
+  "code/25-logic-plow-7f379db66d.js": {
+   "sha": "7f379db66d667a4b7d57f9c6bd4eba7c2c6ae6a1adaf895652e5deb0cf5310db",
+   "size": 17833
+  },
+  "code/26-logic-run-ab99d22a18.js": {
+   "sha": "ab99d22a18e39a1ebef86ab9acd1a4cec3f0748517e0de759eff6548f971c0b2",
+   "size": 15249
+  },
+  "code/27-logic-syrup-4291e461b2.js": {
+   "sha": "4291e461b2cc8524d9ad09d099dc3c1b3ed30cbea1d7141930f46a7f124e02d8",
+   "size": 18677
+  },
+  "code/28-logic-cone-d4053e4bb6.js": {
+   "sha": "d4053e4bb6215e790dbeb8520640ed58b8e86fff66efe2d3ff8658300cca24ef",
+   "size": 20316
+  },
+  "code/28r-logic-road-2c807b6741.js": {
+   "sha": "2c807b6741b59fb89e8ec8c96aa3fe4a5cde67ed1072c33d46dfb3ed09ce3f31",
+   "size": 13733
+  },
+  "code/29-logic-swap-d3bc1177ae.js": {
+   "sha": "d3bc1177ae693465d0aa37dd4062f7d1b86a56f837ff07700d7e65ccb3627f82",
+   "size": 10037
+  },
+  "code/30-game-bus-e2294f5d1b.js": {
+   "sha": "e2294f5d1bdb768bf75d43be19054f48e312a8c2ce1ea6b6c56541d6fcedf1eb",
+   "size": 80127
+  },
+  "code/31-game-signs-87a7796693.js": {
+   "sha": "87a77966935aa8cbe34aabdfb081f736be40b270ded6e01524f68b100e6f0d5a",
+   "size": 42789
+  },
+  "code/32-game-traffic-cd869c2529.js": {
+   "sha": "cd869c252924051ca3870360fbb5f8c9bdfd8e5734df1d30b61f57310a387583",
+   "size": 35617
+  },
+  "code/32a-traffic-art-faf439da3d.js": {
+   "sha": "faf439da3d6f77dddb2f29ec77d21ca73930d788261f8fc4c95191db99815370",
+   "size": 145467
+  },
+  "code/33-game-find-5997a57d15.js": {
+   "sha": "5997a57d156a9cbacab38a7d26a2a1c4f94b8d50140c1dcb987ccd3f4035eaf8",
+   "size": 57234
+  },
+  "code/34-kit3d-ebb921e545.js": {
+   "sha": "ebb921e54510afbb48daab795bd2d67a64394463392b31d22490eac10d3af3e0",
+   "size": 260251
+  },
+  "code/35-kenney-3ad1ac42df.js": {
+   "sha": "3ad1ac42df3ea1664b5c4a24c4f60d10b67e52e262c5ea1017a2e819cb82db83",
+   "size": 11567
+  },
+  "code/36-game-metro-4f1b2a6d0a.js": {
+   "sha": "4f1b2a6d0ae14f1ca95541699fb705debafc270f63c006a9a5092c34f8ff04cb",
+   "size": 41096
+  },
+  "code/37-game-plow-4b47a862fd.js": {
+   "sha": "4b47a862fd29e29b5c394a40838e5fc80b793cedd482487339cdbb16275c87a9",
+   "size": 49171
+  },
+  "code/38-game-run-6ed924366e.js": {
+   "sha": "6ed924366e3e73bae92b444bcbd8d0e0804c3cc3593742ff506be609f552e39f",
+   "size": 40194
+  },
+  "code/38b-game-bagel-7f5257c72c.js": {
+   "sha": "7f5257c72c8be1dab31ee95829bfa5fe5ff3777c6991e73ed7f02fd234fc7a16",
+   "size": 88436
+  },
+  "code/38c-game-cone-0ed5258449.js": {
+   "sha": "0ed5258449ea9d6d2be11e269954d52599d4c0cd26ecdebbeab15067458f4a69",
+   "size": 59315
+  },
+  "code/38d-game-dep-cdda1c7d16.js": {
+   "sha": "cdda1c7d16847453533fbaa80a2d65131e8a0459bf64dbc2e9248e1f86976d09",
+   "size": 54200
+  },
+  "code/38e-game-road-fa85726783.js": {
+   "sha": "fa85726783f6c8210896c184cd22a2df1bf215210f998a10f3054598c35f12e3",
+   "size": 56268
+  },
+  "code/38j-game-jigsaw-6f33802aea.js": {
+   "sha": "6f33802aea1f881f296628dbeb5aaf50ec0751df3474e33f53a5f56106c191e2",
+   "size": 36766
+  },
+  "code/38m-game-move-368170091a.js": {
+   "sha": "368170091ae9646653c260b79cf1f93cca37c58837be12462596cc3e3bb5eb03",
+   "size": 66821
+  },
+  "code/38s-game-syrup-49d83e20de.js": {
+   "sha": "49d83e20ded6f5bc6d312f4e0c7f4cb1332a989a2fe46a106dc9299c96d72bf8",
+   "size": 85646
+  },
+  "code/38t-game-swap-5911a9fa75.js": {
+   "sha": "5911a9fa7574388fe50f42c0f7445103873a84ab1bf19cf4ebb6804a1dfcd005",
+   "size": 32525
+  },
+  "code/39-rewards-c812e56bb8.js": {
+   "sha": "c812e56bb8737a2106fb1aa18dd9ad69bc1ba4896333c4880a25f816fb798b4f",
+   "size": 36971
+  },
+  "code/39a-crew-7d91e0c528.js": {
+   "sha": "7d91e0c52836369d319490d2691bfd52bbeab7653a2381297674cff91d560cbd",
+   "size": 15035
+  },
+  "code/39c-credits-f0ca10a222.js": {
+   "sha": "f0ca10a2226f514ad4208c1baaa3084a46dcf952b350a96dddd8bfca826cbb95",
+   "size": 10227
+  },
+  "code/39d-tour-e2ac564246.js": {
+   "sha": "e2ac56424646e4517003ed4fe23d9b631db64007e3b8d1156cb8ba4bd9594dfb",
+   "size": 11717
+  },
+  "code/39f-film-cd71eb6dad.js": {
+   "sha": "cd71eb6dad6ae3ed2dfe9b321b79ada7655f0570e640619041801f5e35c56dc6",
+   "size": 14874
+  },
+  "code/39k-say-36f9abcc01.js": {
+   "sha": "36f9abcc01980f223af63a2b29f4ac053ed6beb7ab0c4cd2a3ddf2927e5a358a",
+   "size": 18198
+  },
+  "code/39l-lesson-2f5006f759.js": {
+   "sha": "2f5006f7595ed9b78a79ee5085a3d8958e8549004dff96a53f44a114552fc736",
+   "size": 9693
+  },
+  "code/39m-medal-e8179457bd.js": {
+   "sha": "e8179457bd6dedf9da4bcd3e6100df27e771bfb27686de6ac0b22a84ff73e32c",
+   "size": 5273
+  },
+  "code/39n-night-87fbe639b2.js": {
+   "sha": "87fbe639b291e5b8dabc40929bf4badd6e9295fcb51bc02f1733acb9b182a64b",
+   "size": 10103
+  },
+  "code/39p-puppet-d562ac7f6c.js": {
+   "sha": "d562ac7f6c609dffac4f6ab5813c6c93b06deb8787ebec6744662fe67e6b9e2a",
+   "size": 20841
+  },
+  "code/39q-story-9acb33ef6b.js": {
+   "sha": "9acb33ef6b81f03c4d35b4a1019a50a064e3b28321a1de438532932b083d2eee",
+   "size": 26837
+  },
+  "code/39r-restore-0378f2e7e4.js": {
+   "sha": "0378f2e7e452d1c9c3b3a01bdcaafa0295035c4ca1117e505b170ab11d624487",
+   "size": 37370
+  },
+  "code/39r-tales-8f861c93b1.js": {
+   "sha": "8f861c93b17fdf6093bcc28292e61e84e5a0ff03143d092f6321b03b1e84467c",
+   "size": 29299
+  },
+  "code/39s-school-c0771b28c0.js": {
+   "sha": "c0771b28c05177672955a3bb4d13710c94ec6ccc4cc11743f688995329d4d319",
+   "size": 24584
+  },
+  "code/39t-tale-39b94bba0e.js": {
+   "sha": "39b94bba0ec4e97b78ffec33afc0fba8e46e4687ed3275c021939b0386ab9760",
+   "size": 74470
+  },
+  "code/39u-fresh-f6fa0d9d93.js": {
+   "sha": "f6fa0d9d93bf52ab8d2b4a6a71f70e33f5ac61c78e795d6b358f65b3b3692296",
+   "size": 44714
+  },
+  "code/39v-ride-2757261d62.js": {
+   "sha": "2757261d628eb4e379f4609e5d808e0cce710ce6bec8a8089c36afd6a33c37f1",
+   "size": 38177
+  },
+  "code/39w-city-0f5ce5ca46.js": {
+   "sha": "0f5ce5ca46f3c456d0c46a4584e1f5d15e5e7592969edfcba49ff228b8848a8c",
+   "size": 3961
+  },
+  "code/39x-mapfx-ab427f0552.js": {
+   "sha": "ab427f0552374407b78c8360345516e92c35556c64215dbcf68d8c075e042031",
+   "size": 6510
+  },
+  "code/39y-rescue-4e1de2012b.js": {
+   "sha": "4e1de2012b893080c958486cf791470a297df306b6b21d90d68767ed9aa81ddf",
+   "size": 17784
+  },
+  "code/39z-beats-e9b9c0a67c.js": {
+   "sha": "e9b9c0a67cfe218bbfcf5e1941cf775d288bc5a7e832d5bbdd062e5ed56f981f",
+   "size": 40703
+  },
+  "code/39z-limit-dfc6e5bbf2.js": {
+   "sha": "dfc6e5bbf24ef0113f3e75e85fffb82da9dfeb9dc5c6003882735b404d8dc476",
+   "size": 8015
+  },
+  "code/40-shell-943a667fd5.js": {
+   "sha": "943a667fd5db513196f711c2eb2f908f99bed25c00e4d79d3e7df87f34cee35e",
+   "size": 446136
+  },
   "index.html": {
-   "sha": "612a6d3dd1273e9bd81600db9458a4b0a28b146a9f97341c9a6f227d5a8c8881",
-   "size": 3299137
+   "sha": "5bb58e7025cfe32f6e2beb33c75115ad02daaac559b1feca1d5a8ad3da2f8be4",
+   "size": 12652
   },
   "lib/GLTFLoader.js": {
    "sha": "5c15967ba830918a9caea6338712c994c354bccd4edc4569bde411c3ec06a3e6",
@@ -11534,6 +11786,14 @@
   "photos/village.jpg": {
    "sha": "43d0518b13ad6a372c8ba3cc22430ca6af505272a684c53a7f7d93026ff0c555",
    "size": 226820
+  },
+  "style-1-44bc442c98.css": {
+   "sha": "44bc442c98b1df60d911606c36a8b53ae71a716be0954bbf6f63d9f499448495",
+   "size": 262922
+  },
+  "style-2-13cc1c4dbb.css": {
+   "sha": "13cc1c4dbb1c000cdac552516227a57256247792323ab369bf11a72b66db6806",
+   "size": 100258
   }
  }
 }
